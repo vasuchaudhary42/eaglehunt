@@ -7,7 +7,7 @@
 // exactly that list for offline use); and no course file exists that the list forgets.
 'use strict';
 const fs = require('fs'), path = require('path'), vm = require('vm'), { spawnSync } = require('child_process');
-const ROOT = path.resolve(__dirname, '..');
+const ROOT = path.resolve(__dirname, '..', 'web');   // everything served to browsers and packed into the apps
 const ctx = vm.createContext({});
 vm.runInContext(fs.readFileSync(path.join(ROOT, 'courses/registry.js'), 'utf8') + '\n;globalThis.__C = COURSES;', ctx);
 const COURSES = ctx.__C;

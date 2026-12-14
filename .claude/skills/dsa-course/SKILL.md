@@ -1,11 +1,11 @@
 ---
 name: dsa-course
-description: How the EagleHunt DSA course (courses/dsa) is built and how to add to it - the DSA.problem contract for a problem page and its animation, the panel helpers, the frame rules, the plain-language writing rules, the test script, strategy cards and the release checklist. Load before writing or changing anything under js/problems, js/data.js, js/algos.js, tools/check.js or sw.js.
+description: How the EagleHunt DSA course (web/courses/dsa) is built and how to add to it - the DSA.problem contract for a problem page and its animation, the panel helpers, the frame rules, the plain-language writing rules, the test script, strategy cards and the release checklist. Load before writing or changing anything under js/problems, js/data.js, js/algos.js, tools/check.js or web/sw.js.
 ---
 
 # DSA course: how to add and change content
 
-All paths below are relative to the course folder `courses/dsa/`. How the repo around it works (registry, home page, offline cache, adding a course) is in the `eaglehunt` skill.
+All paths below are relative to the course folder `web/courses/dsa/`. How the repo around it works (registry, home page, offline cache, adding a course) is in the `eaglehunt` skill.
 
 ## 1. How a problem reaches the learner
 
@@ -129,7 +129,7 @@ What it cannot check, so a reviewer must: that the explanation is correct and cl
 ## 6. Adding things
 
 - **A problem**: add it to `BANK` and `STRAT`, write `DSA.problem` in the right file (at most 8 problems per file), run the check for that file.
-- **A problem file**: wrap in an IIFE, add a `<script src>` after `js/algos.js` in `index.html` and the file to the DSA entry in `courses/registry.js` (the root check fails if you forget).
+- **A problem file**: wrap in an IIFE, add a `<script src>` after `js/algos.js` in the course's `index.html` and the file to the DSA entry in `web/courses/registry.js` (the root check fails if you forget).
 - **A strategy card**: append to `TOPICS[..].strat` in `js/data.js` (`n, when, idea, ex, cx, trap, steps`, optional `tpl` and `anim`). Append only: `STRAT` stores indexes.
 - **A panel type**: add the helper in `js/algos.js` and the drawing branch in `rPanel`; document it in the table above.
 
@@ -137,7 +137,7 @@ What it cannot check, so a reviewer must: that the explanation is correct and cl
 
 1. `node tools/check.js` (repo root) ends with "All green."
 2. Serve locally (`python3 -m http.server 8766 --directory <repo root>` and open `/courses/dsa/`) and open the changed pages. While testing, the service worker serves old files: unregister it and clear caches in DevTools, or test in a private window.
-3. Bump `VERSION` in the root `sw.js`.
+3. Bump `VERSION` in `web/sw.js`.
 4. Commit. Ask the owner before pushing.
 
 ## 8. Known gaps
