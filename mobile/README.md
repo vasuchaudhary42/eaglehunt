@@ -1,4 +1,6 @@
 # mobile
 
-The Android and iOS apps (not built yet): a Capacitor project that packs `../web` into native apps.
-Approach, storage and how to install on two phones: `docs/ECOSYSTEM.md`, section 4.
+Optional, not built. Both phones can install the website itself (Add to Home Screen / Install app).
+If a real Android app is ever wanted, a Capacitor project here packs `../web` into an APK installed
+directly, for free. iPhone native apps need a paid Apple account and are not planned.
+See `docs/ECOSYSTEM.md`, section 4.

@@ -4,13 +4,13 @@ A personal study space for interview preparation. Today it holds one course, dat
 
 Everything runs in the browser: the courses, Interview mode and your progress. There is no server code and no build step. Once the app has been opened, it works offline.
 
-## Deploy
+## Deploy (free)
 
-**GitHub Pages (set up in this repo)**: in the repository, Settings → Pages → Source: "GitHub Actions". Every push to `main` then runs the checks and publishes `web/` (workflow: `.github/workflows/pages.yml`). The app appears at `https://<your-username>.github.io/<repo>/`.
+**Cloudflare Pages** (recommended; works with a private repo): create a Pages project from the GitHub repo with build command `node tools/check.js` and build output directory `web`. Every push to `main` runs the checks and publishes the site at `https://<project>.pages.dev`.
 
 **Any static host**: serve the `web/` folder as it is. There is no build step. HTTPS is required for offline support and installation.
 
-**Own server with PostgreSQL**: planned; see `docs/ECOSYSTEM.md`, section 5.
+Progress sync with PostgreSQL (Neon) is planned; see `docs/ECOSYSTEM.md`.
 
 ## Install on iPhone
 
@@ -41,7 +41,7 @@ If you replace any file, open `web/sw.js`, change `VERSION` (for example `eagleh
 | `web/core/` | The shared look, fonts and icons |
 | `web/sw.js` | Offline support (caches every file on first visit) |
 | `web/manifest.webmanifest` | App name and home-screen icons |
-| `api/`, `db/`, `mobile/`, `infra/` | Planned: the API, PostgreSQL migrations, Android and iOS apps, hosting |
+| `api/`, `db/`, `mobile/` | Planned: the API logic, PostgreSQL migrations, an optional Android app |
 | `tools/check.js` | `node tools/check.js` runs every course's checks; it must end with "All green." |
 | `docs/ECOSYSTEM.md` | The design, and how new courses are added |
 | `CLAUDE.md`, `.claude/skills/` | Notes for building and changing the courses with Claude |

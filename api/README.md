@@ -1,4 +1,5 @@
 # api
 
-The Node.js service (not built yet): profiles, progress sync, reviews and stats, backed by PostgreSQL.
-Routes and the sync rule: `docs/ECOSYSTEM.md`, sections 6 and 7.
+The API logic (not built yet): plain `Request` -> `Response` handlers for profile, sync, today, stats
+and export, backed by Neon PostgreSQL. Cloudflare Pages Functions run it through a short adapter in
+`functions/api/`, so it can move to a Node.js server later unchanged. Design: `docs/ECOSYSTEM.md`, sections 5 and 6.

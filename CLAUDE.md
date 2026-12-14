@@ -1,8 +1,8 @@
 # EagleHunt
 
-A personal study space for interview preparation. AI writes the courses; the owner and one friend study from them on the web and, later, on Android and iOS. Today it holds one course, DSA (19 topics, 323 problems, each explained, tested and animated). More courses are added later, each in its own folder, built the same way.
+A personal study space for interview preparation. AI writes the courses; the owner studies from them on the web and on the phone (installed from the browser). Today it holds one course, DSA (19 topics, 323 problems, each explained, tested and animated). More courses are added later, each in its own folder, built the same way.
 
-The web app is static (no build step, works offline) and lives in `web/`. Planned: a Node.js API with PostgreSQL, and Capacitor apps that pack `web/`. Design: `docs/ECOSYSTEM.md`.
+The web app is static (no build step, works offline) and lives in `web/`. Everything runs on free plans: Cloudflare Pages hosts `web/`, Pages Functions will run the API, Neon will hold PostgreSQL. Design: `docs/ECOSYSTEM.md`.
 
 ## Layout
 
@@ -14,10 +14,9 @@ The web app is static (no build step, works offline) and lives in `web/`. Planne
 | `web/courses/<id>/` | One course: its own `index.html`, its content, its `check.js`. DSA's rules: `dsa-course` skill |
 | `web/core/` | Shared by every course: `style.css`, `fonts/`, `icons/` |
 | `web/sw.js` | Offline cache: the core files plus every file in the registry |
-| `api/`, `db/migrations/`, `mobile/`, `infra/` | Not built yet: the API, PostgreSQL migrations, the Capacitor apps, hosting |
+| `api/`, `db/migrations/`, `mobile/` | Not built yet: the API logic, PostgreSQL migrations, an optional Android app |
 | `tools/check.js` | Runs every course's check plus the registry check |
-| `.github/workflows/pages.yml` | Publishes `web/` to GitHub Pages after the checks pass |
-| `docs/ECOSYSTEM.md` | The design: parts, layout, hosting, database, API, plan |
+| `docs/ECOSYSTEM.md` | The design: parts, layout, free hosting, database, API, plan |
 
 ## Rules
 
@@ -32,5 +31,6 @@ The web app is static (no build step, works offline) and lives in `web/`. Planne
 9. Never push to `main` or merge without asking: that publishes the site. Feature branches may be pushed.
 10. Course content never goes into the database; it stays in files. The database holds only what a learner did.
 11. Database migrations are numbered up/down pairs in `db/migrations/`, and every one must be safe to run twice.
+12. Stay on free plans. Anything that would cost money is the owner's decision, asked first.
 
 Load the `eaglehunt` skill before changing the repo structure or adding a course; load the course's own skill (`dsa-course`) before changing its content.
