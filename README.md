@@ -1,6 +1,8 @@
-# DSA interview handbook: installable web app
+# EagleHunt
 
-Everything runs in the browser: the handbook, 18 topic labs, Interview mode and your progress. There is no server code and no build step. Once the app has been opened, it works offline.
+A personal study space for interview preparation. Today it holds one course, data structures and algorithms; more courses are added later in `courses/`.
+
+Everything runs in the browser: the courses, Interview mode and your progress. There is no server code and no build step. Once the app has been opened, it works offline.
 
 ## Deploy (pick one, about 5 minutes)
 
@@ -33,21 +35,22 @@ On Android or desktop Chrome or Edge, use the install icon in the address bar, o
 - Progress is saved on each device, in the browser storage of your app's URL. It never leaves your device.
 - To back it up or move it to another device: Handbook home → **Export progress**, then on the other device → **Import progress**.
 - Deleting the home-screen app or clearing Safari website data deletes the progress on that device, so export a backup now and then.
-- Keep one URL. Progress belongs to the address, so moving the app to a different URL starts an empty tracker (import your backup there).
+- Progress belongs to the site's domain (for example `you.github.io`), not to the path, so renaming the repository keeps it. Moving to a different domain starts an empty tracker: import your backup there.
 
 ## Updating the app later
 
-If you replace any file, open `sw.js`, change `VERSION` (for example `dsa-v1` → `dsa-v2`) and deploy again. The installed app picks up the new version the next time it is opened while online; close and reopen it once more to see it.
+If you replace any file, open `sw.js`, change `VERSION` (for example `eaglehunt-v1` → `eaglehunt-v2`) and deploy again. The installed app picks up the new version the next time it is opened while online; close and reopen it once more to see it.
 
 ## What is inside
 
 | Path | Contents |
 |---|---|
-| `index.html` | The handbook: 19 topics, strategy maps, a page and an animation for each of the 323 problems, Interview mode, progress tracker |
-| `js/` | Course data, the animation library and one file of problems per group (`js/problems/`) |
-| `labs/*.html` | Three stand-alone practice labs (two pointers, sliding window, prefix sums). The other lab addresses redirect to their topic page |
-| `tools/check.js` | Test script: `node tools/check.js` runs every shown solution and animation against a slow, clearly correct version |
-| `CLAUDE.md`, `.claude/skills/` | Notes for future work on the course |
+| `index.html` | Home: the courses and your progress in each |
+| `courses/registry.js` | The list of courses and the files each one serves |
+| `courses/dsa/` | The DSA course: 19 topics, a page and an animation for each of 323 problems, Interview mode |
+| `core/` | The shared look, fonts and icons |
 | `sw.js` | Offline support (caches every file on first visit) |
-| `manifest.webmanifest`, `icons/` | App name and home-screen icons |
-| `fonts/` | The two fonts, self-hosted so the app makes no third-party requests |
+| `manifest.webmanifest` | App name and home-screen icons |
+| `tools/check.js` | `node tools/check.js` runs every course's checks; it must end with "All green." |
+| `docs/ECOSYSTEM.md` | The design, and how new courses are added |
+| `CLAUDE.md`, `.claude/skills/` | Notes for building and changing the courses with Claude |

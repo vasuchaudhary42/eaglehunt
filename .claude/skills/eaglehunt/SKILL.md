@@ -1,0 +1,81 @@
+---
+name: eaglehunt
+description: How the EagleHunt repo is organised and how to add a new course to it - the course registry, the one-page-per-course rule, the shared core folder, the offline cache, the root check, and the step-by-step recipe (scope, syllabus, contract, model file, pilot, agent run, release) with the cost rules learned on the DSA run. Load before changing index.html, courses/registry.js, core/, sw.js or tools/check.js, or when asked to build a new course.
+---
+
+# EagleHunt: the repo and how to add a course
+
+## 1. How the pieces fit
+
+- `courses/registry.js` defines `COURSES`, one entry per course:
+
+  ```js
+  {
+    id: 'sql',                                   // folder name under courses/
+    title: 'SQL for interviews',
+    blurb: 'One or two plain sentences for the home page.',
+    path: 'courses/sql/',
+    colour: '#2f7d6d',                           // the stripe on the home card
+    progress: { key: 'sql.p', total: 120, done: v => …, label: 'problems solved' },   // optional
+    files: ['index.html', 'js/data.js', …],      // every file the course serves, relative to path
+  }
+  ```
+
+- `index.html` (home) draws one card per entry and reads the progress from `localStorage[progress.key]`.
+- `sw.js` caches the core files plus every `path + file` in the registry. One missing file makes the whole offline cache fail to install, which is why the check below exists.
+- `tools/check.js` checks for every course: the folder and `check.js` exist; every listed file exists; every script a course page loads is listed; every `.html`/`.js`/`.css` file in the folder is listed. Then it runs `courses/<id>/check.js`.
+
+## 2. Rules for a course folder
+
+- Its own `index.html` that links `../../core/fonts/fonts.css`, `../../core/style.css`, `../../manifest.webmanifest`, the icons under `../../core/icons/`, registers `../../sw.js`, and has the brand link `../../index.html` in its header.
+- It loads only its own scripts. All scripts on one page share one global scope, so keeping courses on separate pages is what stops two courses from clashing on a name.
+- Local storage keys start with the course id (`dsa.p`, `sql.p`). Never reuse another course's keys.
+- A `check.js` that exits 0 only when everything is right and accepts `--seed`, `--runs` and `--file`.
+- Its own skill, `.claude/skills/course-<id>/SKILL.md` (DSA's is `dsa-course`): the content contract, the writing rules and what its check enforces.
+- Use the classes in `core/style.css` (card, chip, lede, muted, tables, the step player) so every course looks the same. Add course-only styles in the course page.
+
+## 3. The quality bar
+
+DSA is the reference. A new course matches it:
+
+| DSA has | A new course needs |
+|---|---|
+| Strategy cards | Method cards: when to use a rule, pattern or design choice |
+| A page per problem: short statement, 3 hints, solution, traps, follow-up | A page per unit with the same parts where they fit |
+| Code run against a slow, clearly correct version on random inputs | A machine check for every answer a machine can check |
+| An animation of the real code | A worked example shown step by step |
+| Predict mode | A "predict before you see it" question in each worked example |
+| Interview mode, topic hidden, timed | Timed practice with the method hidden |
+| An author and a reviewer per file | The same; the reviewer solves blind first |
+
+Plain, simple English throughout; content in our own words.
+
+## 4. Recipe: building a new course
+
+Start when the owner names a subject. Each step ends with something to look at.
+
+| Step | Who | Result | Owner approves |
+|---|---|---|---|
+| 1. Scope | me | Goal, level, interview focus, what is out | yes |
+| 2. Syllabus | me | Topics, method cards, the full unit list with priorities | yes |
+| 3. Contract | me | The course skill and the unit shape | no |
+| 4. Check | me | `courses/<id>/check.js`, tried on one hand-written unit | no |
+| 5. Model file | me | One complete topic written by hand to the bar | yes: this is the quality the agents copy |
+| 6. Pilot | 1 agent | One more file; its report fixes the contract | no |
+| 7. Authoring | agents | One author per file (at most 8 units), one reviewer per two files | no |
+| 8. Integration | me | Check on three seeds, browser self-test, read a sample | no |
+| 9. Release | me | Branch pushed; the owner merges | yes |
+
+Cost rules, learned the hard way on the DSA run:
+
+- **State the cost before a run**: number of agents and a rough token figure. Ask before starting it.
+- **The batch list lives in the repo** (`courses/<id>/plan/batches.json`), never in a temporary folder. The DSA list was lost when the temporary folder was cleared.
+- **Waves of about 10 agents**, with a checkpoint commit after each wave. A resumed DSA run re-ran finished calls and spent about 1.8 million tokens for nothing.
+- **Prompts point at repo files only**, so any agent can be re-run later.
+- **Check files already on disk before resuming** anything; finish small gaps by hand.
+
+## 5. Not built yet (see docs/ECOSYSTEM.md)
+
+- Profiles and a database (Supabase) for progress shared across devices, for the owner and one friend, with no passwords.
+- Spaced reviews and a "Today" list across all courses.
+- Shared JavaScript in `core/` (store, review, player). It is written once a second course needs it, by moving the matching parts out of `courses/dsa/index.html`, not before.

@@ -1,7 +1,7 @@
 {
-  "name": "DSA interview handbook",
-  "short_name": "DSA",
-  "description": "Every DSA topic for coding interviews: strategies, 323 prioritised LeetCode problems each explained and animated step by step, and an interview mode.",
+  "name": "EagleHunt",
+  "short_name": "EagleHunt",
+  "description": "A personal study space for interview preparation. Courses: data structures and algorithms (323 problems, each explained and animated).",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",
@@ -10,19 +10,19 @@
   "theme_color": "#172033",
   "icons": [
     {
-      "src": "icons/icon-192.png",
+      "src": "core/icons/icon-192.png",
       "sizes": "192x192",
       "type": "image/png",
       "purpose": "any"
     },
     {
-      "src": "icons/icon-512.png",
+      "src": "core/icons/icon-512.png",
       "sizes": "512x512",
       "type": "image/png",
       "purpose": "any"
     },
     {
-      "src": "icons/icon-512.png",
+      "src": "core/icons/icon-512.png",
       "sizes": "512x512",
       "type": "image/png",
       "purpose": "maskable"

@@ -2,18 +2,18 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<link rel="manifest" href="../manifest.webmanifest">
+<link rel="manifest" href="../../../manifest.webmanifest">
 <meta name="theme-color" content="#172033">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <meta name="apple-mobile-web-app-title" content="DSA">
-<link rel="apple-touch-icon" href="../icons/apple-touch-icon.png">
-<link rel="icon" type="image/png" href="../icons/favicon-32.png">
+<link rel="apple-touch-icon" href="../../../core/icons/apple-touch-icon.png">
+<link rel="icon" type="image/png" href="../../../core/icons/favicon-32.png">
 
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Prefix sums lab</title>
-<link rel="stylesheet" href="../fonts/fonts.css">
+<link rel="stylesheet" href="../../../core/fonts/fonts.css">
 <style>
 :root{--paper:#F3F5F7;--surface:#FFFFFF;--ink:#172033;--muted:#5A6478;--line:#D6DBE3;--soft:#E9EDF2;--p1:#2563C9;--p2:#C8641C;--p3:#7A4FD0;--good:#1E7F55;--bad:#B23B3B;--kw:#7A4FD0;--num:#C8641C;--onp1:#FFFFFF;color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--paper:#12161D;--surface:#1A2029;--ink:#E7EBF2;--muted:#9AA4B5;--line:#2C3442;--soft:#222A35;--p1:#6EA2FF;--p2:#F09A55;--p3:#B394FF;--good:#4CC38A;--bad:#E57373;--kw:#B394FF;--num:#F09A55;--onp1:#0E1420;color-scheme:dark}}
@@ -1063,5 +1063,5 @@ function initTheme() { const saved = store.get('dsa.theme', null); if (saved) do
   const label = () => { $('theme').textContent = isDark() ? 'Light mode' : 'Dark mode'; };
   $('theme').addEventListener('click', () => { const n = isDark() ? 'light' : 'dark'; document.documentElement.setAttribute('data-theme', n); store.set('dsa.theme', n); label(); }); label(); }
 initTheme(); initLab(); renderMap(); renderAtlas(); renderChooser(); renderQuiz(); initPractice();
-</script><script>if ("serviceWorker" in navigator) addEventListener("load", () => navigator.serviceWorker.register("../sw.js").catch(() => {}));</script>
+</script><script>if ("serviceWorker" in navigator) addEventListener("load", () => navigator.serviceWorker.register("../../../sw.js").catch(() => {}));</script>
 </body></html>
