@@ -35,8 +35,10 @@ eaglehunt/
 │   └── courses/
 │       ├── registry.js       The list of courses and the files each serves
 │       └── dsa/              The DSA course (page, content, check.js)
-├── api/                      The API logic (later): plain Request -> Response handlers
-├── db/migrations/            PostgreSQL migrations (later): numbered up/down SQL files
+├── api/                      The API: app.mjs (plain Request -> Response), worker.mjs (Cloudflare + Neon), test.mjs
+├── db/migrations/            PostgreSQL migrations: numbered up/down SQL files
+├── wrangler.jsonc            The Worker: web/ as static files, /api/* to api/worker.mjs
+├── package.json              The Neon driver; wrangler and postgres for local runs and tests
 ├── mobile/                   (optional, later) Capacitor project for an Android APK
 ├── tools/check.js            Checks every course and the registry; also the Cloudflare build command
 ├── docs/ECOSYSTEM.md         This file
@@ -70,14 +72,16 @@ Every table carries `course`, so a new course needs no new table.
 | Table | Holds | Used for |
 |---|---|---|
 | `profiles` | name, target interview date, daily goal | countdown, daily target |
-| `unit_progress` | per unit: status, first done, review stage, next review, times done, last minutes, hints used, solution seen, confidence, updated | spaced reviews; what you did alone |
+| `unit_progress` | per unit: status (open, started, solved), first done, next review, and `state`: the device's full record (review stage, hints used, solution seen, confidence ...) | spaced reviews; what you did alone |
 | `attempts` | per try: date, minutes, result (alone, with hints, saw solution, gave up), mode | speed and success per topic |
 | `practice_rounds` | timed rounds: method chosen, right or not, solved, seconds | methods you mistake under time pressure |
 | `answers` | quiz, drill and predict answers: right or not | weak ideas |
 | `notes` | your text per unit | mistake log |
-| `daily_activity` | per day: units done, reviews, minutes | streak, on pace or not |
+| `daily_activity` (a view) | per day: units done, reviews, minutes, rounds, answers; worked out from the three event tables, so it never disagrees with them | streak, on pace or not |
 
-Migrations are numbered up/down pairs, run with `psql` from your laptop, and every file is safe to run twice (`IF NOT EXISTS`, `ON CONFLICT DO NOTHING`).
+Columns that are queried (status, dates) are real columns; the rest of a unit's record is `state` (JSON), so the app can add a field without a migration. Every row also has `changed_at`, the server's clock, which a pull reads; `updated_at` is the device's clock, which decides the newer change.
+
+Migrations are numbered up/down pairs (`00001_init`), run with `psql` from your laptop, and every file is safe to run twice (`IF NOT EXISTS`, `ON CONFLICT DO NOTHING`).
 
 **Backups**: Neon keeps a short restore window on the free plan. For your own copy, the API gets an export route, and the home page's Export button saves everything as one JSON file.
 
@@ -85,14 +89,15 @@ Migrations are numbered up/down pairs, run with `psql` from your laptop, and eve
 
 | Route | Does |
 |---|---|
+| `GET /api/health` | no key needed: whether the key and the database are set up |
 | `GET /api/me`, `PATCH /api/me` | the profile, its goal and target date |
 | `GET /api/sync?since=…` | everything changed since the last sync |
 | `POST /api/sync` | the device's changes |
-| `GET /api/today` | reviews due and next new units, across courses |
-| `GET /api/stats` | readiness, weak spots, streak |
+| `GET /api/today` (phase 4) | reviews due and next new units, across courses |
+| `GET /api/stats` (phase 4) | readiness, weak spots, streak |
 | `GET /api/export` | all your data as JSON |
 
-Every route needs the access key.
+Every route except health needs the access key, sent as `Authorization: Bearer <key>`. A pull re-reads 2 minutes before `since`, so a row saved during the last pull is not missed; merging is safe to repeat.
 
 **Sync rule**: the app always writes to the device first, so it works offline and never waits for the database to wake up. In the background it sends changes and fetches the server's. When both changed the same unit, the newer change wins. Attempts, answers and practice rounds are only ever added, so they never conflict.
 
@@ -106,7 +111,7 @@ DSA is the reference. The full table and the step-by-step recipe for a new cours
 |---|---|---|---|
 | 0 | Repo layout, new private GitHub repo | done | |
 | 1 | Cloudflare Worker connected to the repo, serving `web/` | done 2026-12-15 | |
-| 2 | Neon project, first migration, the API in the same Worker, with the access key | you sign up; I write the code | one to two sessions |
+| 2 | Neon project, first migration, the API in the same Worker, with the access key | code done 2026-12-15 (11 API tests pass on local PostgreSQL); you create Neon, run the migration, set two secrets | |
 | 3 | Web app: `core/sync.js`, access key prompt, first upload of existing progress | me | one session |
 | 4 | Spaced reviews, Today, Readiness, Weak spots, Mistake log | me | one to two sessions |
 | 5 | Phones: install the site; reminders; optional Android APK | me, you test | one session |

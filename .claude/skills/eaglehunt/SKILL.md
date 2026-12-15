@@ -79,7 +79,7 @@ Cost rules, learned the hard way on the DSA run:
 Everything stays on free plans; anything that costs money is the owner's decision.
 
 - Hosting: live at https://eaglehunt.vasuchaudhary42.workers.dev, a Cloudflare Worker serving `web/` as static assets, deployed on every push to `main` (build command `node tools/check.js`). Cloudflare redirects `*.html` to clean URLs; `web/sw.js` handles that.
-- API: logic in `api/` as plain `Request` -> `Response` handlers, run by the same Worker at `/api/*`, guarded by one secret access key.
-- Database: Neon PostgreSQL; migrations in `db/migrations/`, safe to run twice. Course content never goes into the database.
+- API (built 2026-12-15): `api/app.mjs` (plain `Request` -> `Response`, takes `db.query(text, params)`), run by `api/worker.mjs` in the same Worker at `/api/*` (`wrangler.jsonc`: `run_worker_first`, so static files never run the Worker). One secret access key as `Authorization: Bearer`. Tests: `api/test.mjs` on a local PostgreSQL. Pass JSON to SQL as `$n::text::jsonb` (postgres.js double-encodes a bare `::jsonb` parameter).
+- Database: Neon PostgreSQL; migrations in `db/migrations/` (`00001_init`), safe to run twice. Course content never goes into the database.
 - Spaced reviews and a "Today" list across all courses.
 - Shared JavaScript in `web/core/` (store, sync, review, player). It is written once a second course or the sync needs it, by moving the matching parts out of `web/courses/dsa/index.html`, not before.

@@ -1,0 +1,15 @@
+// Cloudflare Worker "eaglehunt": serves web/ as static files and runs the API at /api/*.
+// Deployed by Cloudflare on every push to main. Secrets (DATABASE_URL, ACCESS_KEY) are set
+// in the dashboard: Workers & Pages -> eaglehunt -> Settings -> Variables and Secrets.
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "eaglehunt",
+  "main": "api/worker.mjs",
+  "compatibility_date": "2025-09-01",
+  "assets": {
+    "directory": "./web",
+    "binding": "ASSETS",
+    "run_worker_first": ["/api/*"]
+  },
+  "observability": { "enabled": true }
+}

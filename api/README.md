@@ -1,4 +1,14 @@
 # api
 
-The API logic (not built yet): plain `Request` -> `Response` handlers for profile, sync, today, stats
-and export, backed by Neon PostgreSQL. the Cloudflare Worker that serves `web/` runs it at `/api/*`, so it can move to a Node.js server later unchanged. Design: `docs/ECOSYSTEM.md`, sections 5 and 6.
+The EagleHunt API, live at `/api/*` on the same address as the site.
+
+| File | Does |
+|---|---|
+| `app.mjs` | All routes: plain `Request` -> `Response`, takes `db.query(text, params)`. Runs on any host |
+| `worker.mjs` | Cloudflare entry: Neon driver, secrets `DATABASE_URL` and `ACCESS_KEY` from the dashboard |
+| `test.mjs` | Tests against a local PostgreSQL. It empties the tables, so it refuses any other host |
+
+Run the tests: create a local database, apply `db/migrations/00001_init.up.sql`, then
+`TEST_DATABASE_URL=postgres://you@127.0.0.1:5432/eaglehunt_test npm run test:api`.
+
+Routes and the sync rule: `docs/ECOSYSTEM.md`, sections 5 and 6.

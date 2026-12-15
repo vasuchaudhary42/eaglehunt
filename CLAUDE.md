@@ -2,7 +2,7 @@
 
 A personal study space for interview preparation. AI writes the courses; the owner studies from them on the web and on the phone (installed from the browser). Today it holds one course, DSA (19 topics, 323 problems, each explained, tested and animated). More courses are added later, each in its own folder, built the same way.
 
-The web app is static (no build step, works offline) and lives in `web/`. Everything runs on free plans: a Cloudflare Worker serves `web/` as static assets at https://eaglehunt.vasuchaudhary42.workers.dev (deployed on every push to `main`), the same Worker will run the API, Neon will hold PostgreSQL. Design: `docs/ECOSYSTEM.md`.
+The web app is static (no build step, works offline) and lives in `web/`. Everything runs on free plans: a Cloudflare Worker serves `web/` as static assets at https://eaglehunt.vasuchaudhary42.workers.dev (deployed on every push to `main`), the same Worker runs the API (`api/`) at `/api/*`, Neon holds PostgreSQL. Design: `docs/ECOSYSTEM.md`.
 
 ## Layout
 
@@ -14,7 +14,11 @@ The web app is static (no build step, works offline) and lives in `web/`. Everyt
 | `web/courses/<id>/` | One course: its own `index.html`, its content, its `check.js`. DSA's rules: `dsa-course` skill |
 | `web/core/` | Shared by every course: `style.css`, `fonts/`, `icons/` |
 | `web/sw.js` | Offline cache: the core files plus every file in the registry |
-| `api/`, `db/migrations/`, `mobile/` | Not built yet: the API logic, PostgreSQL migrations, an optional Android app |
+| `api/app.mjs` | The API: plain Request -> Response, takes `db.query(text, params)`, so it runs on any host |
+| `api/worker.mjs`, `wrangler.jsonc` | The Cloudflare Worker: `web/` as static files, `/api/*` to the API with Neon. Secrets `DATABASE_URL`, `ACCESS_KEY` live in the Cloudflare dashboard only |
+| `api/test.mjs` | API tests against a local PostgreSQL (`TEST_DATABASE_URL=... npm run test:api`); refuses any non-local host |
+| `db/migrations/` | PostgreSQL migrations, `NNNNN_name.up.sql` / `.down.sql` |
+| `mobile/` | Not built: an optional Android app |
 | `tools/check.js` | Runs every course's check plus the registry check |
 | `docs/ECOSYSTEM.md` | The design: parts, layout, free hosting, database, API, plan |
 
@@ -22,7 +26,7 @@ The web app is static (no build step, works offline) and lives in `web/`. Everyt
 
 1. No build step. Plain HTML, CSS and JavaScript.
 2. Each course is its own page and loads only its own scripts, so courses cannot break each other.
-3. Run `node tools/check.js` before every commit. It must end with "All green."
+3. Run `node tools/check.js` before every commit. It must end with "All green." After an API or migration change, also run `api/test.mjs` on a local database.
 4. A new file a course serves goes into its registry entry; the check fails otherwise.
 5. Any change to a served file needs a `VERSION` bump in `web/sw.js`.
 6. Plain, simple English. Short sentences, common words. No Hindi.
@@ -32,5 +36,6 @@ The web app is static (no build step, works offline) and lives in `web/`. Everyt
 10. Course content never goes into the database; it stays in files. The database holds only what a learner did.
 11. Database migrations are numbered up/down pairs in `db/migrations/`, and every one must be safe to run twice.
 12. Stay on free plans. Anything that would cost money is the owner's decision, asked first.
+13. Secrets (the Neon connection string, the access key) never go into the repo, chat or a command line Claude runs. The owner sets them in the Cloudflare dashboard.
 
 Load the `eaglehunt` skill before changing the repo structure or adding a course; load the course's own skill (`dsa-course`) before changing its content.
