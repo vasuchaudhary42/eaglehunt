@@ -13,13 +13,13 @@ Today: one course, **data structures and algorithms** (19 topics, 323 problems, 
 | Part | Choice | Why |
 |---|---|---|
 | **Web app** | Static HTML, CSS and JavaScript in `web/` | Already built. No build step. Works offline |
-| **Hosting** | Cloudflare Pages, free plan | Free HTTPS on a `*.pages.dev` address, works with a private GitHub repo, and runs the API in the same project |
-| **API** | Cloudflare Pages Functions (`/api/*`), free plan | No server to run or pay for; same address as the site, so no cross-site setup |
+| **Hosting** | A Cloudflare Worker serving `web/` as static assets, free plan | Live at https://eaglehunt.vasuchaudhary42.workers.dev. Free HTTPS, works with a private GitHub repo, deploys on every push to `main` |
+| **API** | The same Worker answers `/api/*`, free plan | No server to run or pay for; same address as the site, so no cross-site setup |
 | **Database** | Neon PostgreSQL, free plan | Real PostgreSQL. Its compute sleeps when idle and wakes on the next request; the data stays |
 | **Android** | The website installed from Chrome; later, if wanted, a Capacitor APK installed directly | No store account needed |
 | **iPhone** | The website installed from Safari (Add to Home Screen) | Free. Works offline. Native apps on iPhone need a paid Apple account, so they are left out |
 
-Costs nothing: no card for Cloudflare or Neon on the free plans, and the free `*.pages.dev` address replaces a paid domain.
+Costs nothing: no card for Cloudflare or Neon on the free plans, and the free `*.workers.dev` address replaces a paid domain. Static files cost no Worker requests; only `/api/*` calls count.
 
 Free plans have limits. The data here is tiny (a few MB after years of use), and the request counts are far below the limits. The limits and terms can change: check them when you sign up.
 
@@ -27,7 +27,7 @@ Free plans have limits. The data here is tiny (a few MB after years of use), and
 
 ```
 eaglehunt/
-├── web/                      The site, served as-is (Cloudflare Pages "output directory")
+├── web/                      The site, served as-is (the Worker's static assets)
 │   ├── index.html            Home: courses and progress
 │   ├── manifest.webmanifest  App name and icons, so phones can install it
 │   ├── sw.js                 Offline cache (core + every file in the registry)
@@ -36,10 +36,9 @@ eaglehunt/
 │       ├── registry.js       The list of courses and the files each serves
 │       └── dsa/              The DSA course (page, content, check.js)
 ├── api/                      The API logic (later): plain Request -> Response handlers
-├── functions/api/            (later) A short adapter so Cloudflare runs api/ at /api/*
 ├── db/migrations/            PostgreSQL migrations (later): numbered up/down SQL files
 ├── mobile/                   (optional, later) Capacitor project for an Android APK
-├── tools/check.js            Checks every course and the registry; also the Pages build command
+├── tools/check.js            Checks every course and the registry; also the Cloudflare build command
 ├── docs/ECOSYSTEM.md         This file
 ├── .claude/skills/           eaglehunt (repo and recipes), dsa-course (DSA contract)
 └── CLAUDE.md
@@ -105,9 +104,9 @@ DSA is the reference. The full table and the step-by-step recipe for a new cours
 
 | Phase | Work | Who | Size |
 |---|---|---|---|
-| 0 | Repo layout, new private GitHub repo | me; you create the empty repo | done, except the repo |
-| 1 | Cloudflare Pages connected to the repo (build command `node tools/check.js`, output `web`) | you sign up; I give the exact settings | 15 minutes |
-| 2 | Neon project, first migration, Pages Functions API with the access key | you sign up; I write the code | one to two sessions |
+| 0 | Repo layout, new private GitHub repo | done | |
+| 1 | Cloudflare Worker connected to the repo, serving `web/` | done 2026-12-15 | |
+| 2 | Neon project, first migration, the API in the same Worker, with the access key | you sign up; I write the code | one to two sessions |
 | 3 | Web app: `core/sync.js`, access key prompt, first upload of existing progress | me | one session |
 | 4 | Spaced reviews, Today, Readiness, Weak spots, Mistake log | me | one to two sessions |
 | 5 | Phones: install the site; reminders; optional Android APK | me, you test | one session |

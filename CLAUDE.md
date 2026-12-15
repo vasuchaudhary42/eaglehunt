@@ -2,7 +2,7 @@
 
 A personal study space for interview preparation. AI writes the courses; the owner studies from them on the web and on the phone (installed from the browser). Today it holds one course, DSA (19 topics, 323 problems, each explained, tested and animated). More courses are added later, each in its own folder, built the same way.
 
-The web app is static (no build step, works offline) and lives in `web/`. Everything runs on free plans: Cloudflare Pages hosts `web/`, Pages Functions will run the API, Neon will hold PostgreSQL. Design: `docs/ECOSYSTEM.md`.
+The web app is static (no build step, works offline) and lives in `web/`. Everything runs on free plans: a Cloudflare Worker serves `web/` as static assets at https://eaglehunt.vasuchaudhary42.workers.dev (deployed on every push to `main`), the same Worker will run the API, Neon will hold PostgreSQL. Design: `docs/ECOSYSTEM.md`.
 
 ## Layout
 

@@ -78,8 +78,8 @@ Cost rules, learned the hard way on the DSA run:
 
 Everything stays on free plans; anything that costs money is the owner's decision.
 
-- Hosting: Cloudflare Pages (build command `node tools/check.js`, output directory `web`).
-- API: logic in `api/` as plain `Request` -> `Response` handlers, run by Cloudflare Pages Functions through an adapter in `functions/api/`, guarded by one secret access key.
+- Hosting: live at https://eaglehunt.vasuchaudhary42.workers.dev, a Cloudflare Worker serving `web/` as static assets, deployed on every push to `main` (build command `node tools/check.js`). Cloudflare redirects `*.html` to clean URLs; `web/sw.js` handles that.
+- API: logic in `api/` as plain `Request` -> `Response` handlers, run by the same Worker at `/api/*`, guarded by one secret access key.
 - Database: Neon PostgreSQL; migrations in `db/migrations/`, safe to run twice. Course content never goes into the database.
 - Spaced reviews and a "Today" list across all courses.
 - Shared JavaScript in `web/core/` (store, sync, review, player). It is written once a second course or the sync needs it, by moving the matching parts out of `web/courses/dsa/index.html`, not before.

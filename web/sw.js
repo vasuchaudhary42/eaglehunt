@@ -1,6 +1,6 @@
 // Offline support for every EagleHunt page. Bump VERSION whenever you deploy changed files.
 // The course files come from courses/registry.js, so adding a course needs no edit here.
-const VERSION = 'eaglehunt-v1';
+const VERSION = 'eaglehunt-v2';
 importScripts('courses/registry.js');
 const CORE = [
   './',
@@ -19,8 +19,17 @@ const CORE = [
   'core/icons/icon-512.png',
 ];
 const FILES = CORE.concat(...self.COURSES.map(c => [c.path].concat(c.files.map(f => c.path + f))));
+// Some hosts (Cloudflare among them) redirect /x/index.html to /x/. Browsers refuse a redirected
+// response as the answer to a page load, so store and serve a plain copy instead.
+const plain = res => res.redirected
+  ? res.blob().then(b => new Response(b, { status: res.status, statusText: res.statusText, headers: res.headers }))
+  : res;
 self.addEventListener('install', e => {
-  e.waitUntil(caches.open(VERSION).then(c => c.addAll(FILES)).then(() => self.skipWaiting()));
+  e.waitUntil(caches.open(VERSION).then(c => Promise.all(FILES.map(f =>
+    fetch(f, { cache: 'reload' }).then(plain).then(res => {
+      if (!res.ok) throw new TypeError('sw: ' + f + ' returned ' + res.status);
+      return c.put(f, res);
+    })))).then(() => self.skipWaiting()));
 });
 self.addEventListener('activate', e => {
   e.waitUntil(caches.keys().then(keys => Promise.all(keys.filter(k => k !== VERSION).map(k => caches.delete(k)))).then(() => self.clients.claim()));
@@ -31,7 +40,7 @@ self.addEventListener('fetch', e => {
   if (req.method !== 'GET' || new URL(req.url).origin !== location.origin) return;
   e.respondWith(caches.open(VERSION).then(async cache => {
     const hit = await cache.match(req, { ignoreSearch: true });
-    const fresh = fetch(req).then(res => { if (res.ok) cache.put(req, res.clone()); return res; }).catch(() => hit);
+    const fresh = fetch(req).then(plain).then(res => { if (res.ok) cache.put(req, res.clone()); return res; }).catch(() => hit);
     return hit || fresh;
   }));
 });

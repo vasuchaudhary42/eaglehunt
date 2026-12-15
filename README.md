@@ -6,7 +6,9 @@ Everything runs in the browser: the courses, Interview mode and your progress. T
 
 ## Deploy (free)
 
-**Cloudflare Pages** (recommended; works with a private repo): create a Pages project from the GitHub repo with build command `node tools/check.js` and build output directory `web`. Every push to `main` runs the checks and publishes the site at `https://<project>.pages.dev`.
+**Live**: https://eaglehunt.vasuchaudhary42.workers.dev
+
+**Cloudflare Workers** (free; works with a private repo): a Worker connected to this GitHub repo serves `web/` as static assets. Build command `node tools/check.js`, so a failing check stops the deploy. Every push to `main` publishes the site. Cloudflare redirects `/x/index.html` to `/x/`; `web/sw.js` stores plain copies so offline still works.
 
 **Any static host**: serve the `web/` folder as it is. There is no build step. HTTPS is required for offline support and installation.
 
