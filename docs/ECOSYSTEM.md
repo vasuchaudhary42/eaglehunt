@@ -31,11 +31,11 @@ eaglehunt/
 │   ├── index.html            Home: courses and progress
 │   ├── manifest.webmanifest  App name and icons, so phones can install it
 │   ├── sw.js                 Offline cache (core + every file in the registry)
-│   ├── core/                 Shared look, fonts, icons; later store.js, sync.js, review.js
+│   ├── core/                 Shared look, fonts, icons, sync.js (progress across devices); later review.js
 │   └── courses/
 │       ├── registry.js       The list of courses and the files each serves
 │       └── dsa/              The DSA course (page, content, check.js)
-├── api/                      The API: app.mjs (plain Request -> Response), worker.mjs (Cloudflare + Neon), test.mjs
+├── api/                      The API: app.mjs (plain Request -> Response), worker.mjs (Cloudflare + Neon), test.mjs, dev-server.mjs (local run)
 ├── db/migrations/            PostgreSQL migrations: numbered up/down SQL files
 ├── wrangler.jsonc            The Worker: web/ as static files, /api/* to api/worker.mjs
 ├── package.json              The Neon driver; wrangler and postgres for local runs and tests
@@ -99,6 +99,8 @@ Migrations are numbered up/down pairs (`00001_init`), run with `psql` from your 
 
 Every route except health needs the access key, sent as `Authorization: Bearer <key>`. A pull re-reads 2 minutes before `since`, so a row saved during the last pull is not missed; merging is safe to repeat.
 
+**In the app** (`web/core/sync.js`): each course's registry entry names the saved keys to sync (`sync.state`: one record per unit; `sync.events`: a list that only grows) and how to turn them into rows. Pages call `EH.sync.touched(key)` after saving. The key is entered once per device on the home page, which also shows the sync state and has Export. A device's very first sync sends its units with time 0, so where both sides have a unit the online copy wins. Event ids are made from the event's content, so resending never duplicates. Settings (theme, filters) stay per device.
+
 **Sync rule**: the app always writes to the device first, so it works offline and never waits for the database to wake up. In the background it sends changes and fetches the server's. When both changed the same unit, the newer change wins. Attempts, answers and practice rounds are only ever added, so they never conflict.
 
 ## 7. The quality bar for courses
@@ -112,7 +114,7 @@ DSA is the reference. The full table and the step-by-step recipe for a new cours
 | 0 | Repo layout, new private GitHub repo | done | |
 | 1 | Cloudflare Worker connected to the repo, serving `web/` | done 2026-12-15 | |
 | 2 | Neon project, first migration, the API in the same Worker, with the access key | code done 2026-12-15 (11 API tests pass on local PostgreSQL); you create Neon, run the migration, set two secrets | |
-| 3 | Web app: `core/sync.js`, access key prompt, first upload of existing progress | me | one session |
+| 3 | Web app: `core/sync.js`, access key prompt, first upload of existing progress | done 2026-12-15 (two-device test in Chrome) | |
 | 4 | Spaced reviews, Today, Readiness, Weak spots, Mistake log | me | one to two sessions |
 | 5 | Phones: install the site; reminders; optional Android APK | me, you test | one session |
 | 6+ | New courses, one at a time, by the recipe | me and agents | per course: two sessions plus one agent run |

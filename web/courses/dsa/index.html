@@ -32,6 +32,8 @@
   <main id="view" tabindex="-1"></main>
 </div>
 <footer>Problem lists verified from public sources: NeetCode’s problem data for Blind 75 and NeetCode 150, and published copies of LeetCode Top Interview 150 and LeetCode 75. Every template was tested against brute-force solutions on random inputs. Progress is saved in this browser only.</footer>
+<script src="../../courses/registry.js"></script>
+<script src="../../core/sync.js"></script>
 <script src="js/data.js"></script>
 <script src="js/engine.js"></script>
 <script src="js/algos.js"></script>
@@ -91,7 +93,7 @@
 <script>
 
 const $ = id => document.getElementById(id);
-const store = { get(k, d) { try { const v = localStorage.getItem(k); return v === null ? d : JSON.parse(v); } catch (e) { return d; } }, set(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} } };
+const store = { get(k, d) { try { const v = localStorage.getItem(k); return v === null ? d : JSON.parse(v); } catch (e) { return d; } }, set(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} if (self.EH && EH.sync) EH.sync.touched(k); } };
 const LISTS = { B: 'Blind 75', N: 'NeetCode 150', T: 'Top Interview 150', L: 'LeetCode 75' };
 const TIERS = ['top', 'must', 'common', 'builder'];
 const TIER_NAME = { top: 'Top priority', must: 'Must know', common: 'Common', builder: 'Pattern builder' };
@@ -148,7 +150,7 @@ function viewHome() {
     <div class="card"><div class="muted" style="font-size:14px">Your progress</div><div class="stat"><b>${done} of ${total}</b><span>problems solved · top priority ${cntDone('top')} of ${cnt('top')} · must know ${cntDone('must')} of ${cnt('must')}</span></div><div class="bar2"><i style="width:${total ? done / total * 100 : 0}%"></i></div></div>
     <div class="card"><div class="muted" style="font-size:14px">Due for a re-solve</div>${due.length ? `<div class="stat"><b>${due.length}</b><span>solved a week or more ago and not yet re-solved</span></div><a class="chip" style="margin-top:8px" href="#bank" data-due="1">See them in the bank</a>` : '<p style="margin:6px 0 0">Nothing due. Problems come back here 7 days after you tick “Solved”.</p>'}</div>
   </div>
-  <div class="card" style="margin-top:12px"><div class="muted" style="font-size:14px">Back up or move your progress</div><p style="margin:6px 0 10px">Progress is stored on this device. Export it to keep a backup, or to move it to another phone or computer and import it there.</p><div class="filters" style="margin:0"><button class="chip" type="button" id="bkExport">Export progress</button><label class="chip" style="cursor:pointer">Import progress<input type="file" id="bkImport" accept="application/json,.json" style="display:none"></label><span class="muted" id="bkMsg"></span></div></div>
+  <div class="card" style="margin-top:12px"><div class="muted" style="font-size:14px">Back up or move your progress</div><p style="margin:6px 0 10px">Progress is stored on this device. Turn on sync on the <a href="../../index.html">EagleHunt home page</a> to save it online and see it on your other devices. You can also export it as a file, and import it on another device.</p><div class="filters" style="margin:0"><button class="chip" type="button" id="bkExport">Export progress</button><label class="chip" style="cursor:pointer">Import progress<input type="file" id="bkImport" accept="application/json,.json" style="display:none"></label><span class="muted" id="bkMsg"></span></div></div>
   <h2>Practise without the topic label</h2>
   <div class="card next" style="max-width:760px"><div class="t">Interview mode</div><p style="margin:6px 0 10px">A random problem with its topic hidden and a timer. Pick the technique first, then solve. It tracks which topics you misidentify, so you know what to revise.</p><a class="chip primary" href="#interview">Start a round</a></div>
   <h2>Extra practice labs</h2>
@@ -343,7 +345,7 @@ function route() {
   renderSide(h);
   if (h.startsWith('t-')) { labInit(topicAlgos(h.slice(2))); chooserInit(h.slice(2)); quizInit(h.slice(2)); }
   if (h.startsWith('p-')) { const p = BYSLUG[h.slice(2)]; labInit(p ? problemAlgos(p) : []); }
-  if (h === 'interview') { ivRender(); const r = $('ivReset'); if (r) r.addEventListener('click', () => { if (confirm('Clear your interview-mode history?')) { IV = { hist: [] }; store.set(IVK, IV); route(); } }); }
+  if (h === 'interview') { ivRender(); const r = $('ivReset'); if (r) r.addEventListener('click', () => { if (confirm('Clear your interview-mode history?')) { IV = { hist: [], cleared: Date.now() }; store.set(IVK, IV); route(); } }); }
   if (h === 'bank') {
     ['fTopic', 'fTier', 'fDiff', 'fStatus'].forEach((id, k) => { const key = ['topic', 'tier', 'diff', 'status'][k]; $(id).value = F[key]; $(id).addEventListener('change', e => { F[key] = e.target.value; store.set('dsa.filters', F); renderBankTable(); }); });
     $('fQ').value = F.q; $('fQ').addEventListener('input', e => { F.q = e.target.value; renderBankTable(); });
@@ -374,6 +376,14 @@ function initTheme() {
   try { matchMedia('(prefers-color-scheme: dark)').addEventListener('change', label); } catch (e) {} label();
 }
 window.addEventListener('hashchange', () => { labStop(); route(); });
+// Progress changed by sync (another device) or by another tab: reload it, and redraw unless a timed round is running.
+const reloadSaved = keys => {
+  if (!keys.some(k => k === 'dsa.p' || k === IVK)) return;
+  PROG = store.get('dsa.p', {}); IV = store.get(IVK, { hist: [] });
+  if (!((location.hash || '') === '#interview' && IVS.phase !== 'setup')) route();
+};
+addEventListener('eh:changed', e => reloadSaved(e.detail.keys));
+addEventListener('storage', e => { if (e.key) reloadSaved([e.key]); });
 function setTitle() { const h = (location.hash || '#home').slice(1); const t = h.startsWith('t-') && TOPIC[h.slice(2)] ? TOPIC[h.slice(2)].n : h.startsWith('p-') && BYSLUG[h.slice(2)] ? BYSLUG[h.slice(2)].num + '. ' + BYSLUG[h.slice(2)].title : ({ bank: 'Problem bank', maps: 'Strategy maps', interview: 'Interview mode', glossary: 'Glossary', cheat: 'Cheat sheet' })[h]; document.title = (t ? t + ' · ' : '') + 'DSA · EagleHunt'; }
 window.addEventListener('hashchange', setTitle);
 const LCSLUG = Object.fromEntries(BANK.map(p => [p.num, p.slug]));
@@ -532,7 +542,7 @@ function ivRender() {
   box.querySelectorAll('[data-tech]').forEach(b => b.addEventListener('click', () => { IVS.chosen = b.dataset.tech; IVS.phase = 'reveal'; ivRender(); }));
   const also = $('ivAlsoOk'); if (also) also.addEventListener('click', () => { IVS.chosen = p.topic; IVS.override = true; ivRender(); });
   box.querySelectorAll('[data-res]').forEach(b => b.addEventListener('click', () => { const solvedIt = b.dataset.res === '1', secs = IVS.limit - IVS.left;
-    IV.hist.push({ slug: p.slug, num: p.num, title: p.title, topic: p.topic, chosen: IVS.override ? p.topic : IVS.chosen, ok: IVS.chosen === p.topic, solved: solvedIt, secs, d: today() }); IV.hist = IV.hist.slice(-200); store.set(IVK, IV);
+    IV.hist.push({ slug: p.slug, num: p.num, title: p.title, topic: p.topic, chosen: IVS.override ? p.topic : IVS.chosen, ok: IVS.chosen === p.topic, solved: solvedIt, secs, d: today(), t: Date.now() }); IV.hist = IV.hist.slice(-200); store.set(IVK, IV);
     if (solvedIt) { const s2 = PROG[p.slug] || {}; if (!s2.s) { s2.s = true; s2.d = today(); PROG[p.slug] = s2; store.set('dsa.p', PROG); } }
     IVS.phase = 'setup'; IVS.override = false; route(); }));
   $('ivPause').addEventListener('click', () => { IVS.paused = !IVS.paused; if (!IVS.paused) IVS.end = Date.now() + IVS.left * 1000; ivRender(); });
@@ -550,6 +560,7 @@ document.addEventListener('change', e => { if (e.target.id !== 'bkImport' || !e.
   const r = new FileReader(); r.onload = () => { try { const j = JSON.parse(r.result); if (j.app !== 'dsa-handbook' || !j.data || typeof j.data !== 'object') throw new Error('This is not a DSA progress file.');
       const n = Object.keys(j.data).filter(k => /^(dsa|lab|sw|ps|tp)\./.test(k)).length; if (!confirm(`Replace the progress on this device with the ${n} saved item(s) from ${String(j.exported || '').slice(0, 10)}?`)) return;
       Object.keys(bkKeys()).forEach(k => localStorage.removeItem(k)); for (const [k, v] of Object.entries(j.data)) if (/^(dsa|lab|sw|ps|tp)\./.test(k) && typeof v === 'string') localStorage.setItem(k, v);
+      if (self.EH && EH.sync) ['dsa.p', 'dsa.iv'].forEach(k => EH.sync.touched(k));   // the imported file counts as a new change
       location.reload(); } catch (err) { $('bkMsg').textContent = 'Import failed: ' + err.message; } }; r.readAsText(e.target.files[0]); e.target.value = ''; });
 
 initTheme(); route(); setTitle();

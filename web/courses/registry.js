@@ -1,5 +1,6 @@
 // EagleHunt course registry. The home page, sw.js and tools/check.js all read this list.
 // To add a course: make courses/<id>/ (see .claude/skills/eaglehunt/SKILL.md), then add one entry here.
+// sync: optional; which saved keys core/sync.js keeps in step across devices (see that file).
 // files: every file the course serves, relative to its folder. tools/check.js fails if one is missing or unlisted.
 const COURSES = [
   {
@@ -9,6 +10,29 @@ const COURSES = [
     path: 'courses/dsa/',
     colour: '#2f5fd0',
     progress: { key: 'dsa.p', total: 323, done: v => Object.values(v || {}).filter(x => x && x.s).length, label: 'problems solved' },
+    // What core/sync.js keeps in step across devices. Filters, theme and other settings stay per device.
+    sync: {
+      // dsa.p: { slug: { s: solved, d: date solved, r: reviewed } }
+      state: [{
+        key: 'dsa.p', table: 'progress',
+        rows: v => Object.entries(v || {}).map(([unit, st]) => ({ unit, status: st && st.s ? 'solved' : 'open', first_done: (st && st.d) || null, state: st || {} })),
+        fromServer: r => ({ unit: r.unit, status: r.status, first_done: r.first_done, state: r.state }),
+        empty: unit => ({ unit, status: 'open', first_done: null, state: {} }),
+        apply: (v, unit, row) => Object.assign(v || {}, { [unit]: row.state }),
+      }],
+      // dsa.iv: { hist: [{ slug, topic, chosen, ok, solved, secs, d, t }] }: interview mode, last 200 kept
+      events: [{
+        key: 'dsa.iv', table: 'practice_rounds',
+        list: v => (v && v.hist) || [],
+        row: e => e && e.slug && e.d ? { unit: e.slug, day: e.d, at: e.t || `${e.d}T12:00:00Z`, chosen: e.chosen || null, method_right: Boolean(e.ok), solved: Boolean(e.solved), seconds: Math.min(86400, Math.max(0, Math.round(e.secs || 0))) } : null,
+        add: (v, entries) => {
+          v = v && Array.isArray(v.hist) ? v : { hist: [] };
+          const when = e => e.t || Date.parse(`${e.d}T12:00:00Z`);
+          v.hist = v.hist.concat(entries.filter(e => e && when(e) > (v.cleared || 0))).sort((a, b) => when(a) - when(b)).slice(-200);
+          return v;
+        },
+      }],
+    },
     files: [
       "index.html",
       "js/data.js",

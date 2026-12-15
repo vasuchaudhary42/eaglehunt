@@ -22,23 +22,73 @@
 .course h2{margin:2px 0 6px;font-size:21px}
 .course .bar2{margin-top:10px}
 .soon{opacity:.6;border-left-color:var(--line)}
+.sync{margin-top:22px;max-width:720px}
+.sync h2{margin:0 0 6px;font-size:19px}
+.sync p{margin:0 0 10px}
+.sync form,.sync .acts{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.sync input{flex:1 1 260px;min-width:0;font:inherit;padding:8px 10px;border-radius:10px;border:1.5px solid var(--line);background:var(--paper);color:var(--ink)}
+.sync .msg{margin-top:8px;font-size:14.5px;min-height:1.2em}
+.sync .msg.bad{color:var(--bad,#c0392b)}
 </style>
 </head>
 <body>
 <header class="bar"><div class="bar-in"><a class="brand" href="index.html">EagleHunt</a><span class="sp"></span><button class="chip" type="button" id="theme">Dark mode</button></div></header>
 <main class="home">
   <h1>EagleHunt</h1>
-  <p class="lede">Your study space for interview preparation. Pick a course; your progress stays on this device.</p>
+  <p class="lede">Your study space for interview preparation. Pick a course. Your progress is saved on this device first, and online once sync is on.</p>
   <div class="courses" id="courses"></div>
+  <section class="card sync" id="sync" aria-live="polite"></section>
 </main>
 <script src="courses/registry.js"></script>
+<script src="core/sync.js"></script>
 <script>
 const esc = s => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 const read = k => { try { return JSON.parse(localStorage.getItem(k)); } catch (e) { return null; } };
-document.getElementById('courses').innerHTML = COURSES.map(c => {
+const renderCourses = () => { document.getElementById('courses').innerHTML = COURSES.map(c => {
   const p = c.progress, done = p ? p.done(read(p.key)) : 0;
   return `<a class="card course" href="${esc(c.path)}index.html" style="--c:${esc(c.colour)}"><h2>${esc(c.title)}</h2><p style="margin:0">${esc(c.blurb)}</p>${p ? `<div class="muted" style="margin-top:8px;font-size:14px">${done} of ${p.total} ${esc(p.label)}</div><div class="bar2"><i style="width:${p.total ? done / p.total * 100 : 0}%"></i></div>` : ''}</a>`;
-}).join('') + '<div class="card course soon"><h2>More courses later</h2><p style="margin:0">Each new course is added in its own folder under courses/ and appears here.</p></div>';
+}).join('') + '<div class="card course soon"><h2>More courses later</h2><p style="margin:0">Each new course is added in its own folder under courses/ and appears here.</p></div>'; };
+renderCourses();
+addEventListener('eh:changed', renderCourses);
+addEventListener('storage', renderCourses);
+
+// ---------- sync card ----------
+const S = EH.sync, box = document.getElementById('sync');
+const ago = t => { const s = Math.round((Date.now() - t) / 1000); return s < 45 ? 'just now' : s < 3600 ? `${Math.round(s / 60)} min ago` : s < 86400 ? `${Math.round(s / 3600)} h ago` : new Date(t).toLocaleDateString(); };
+const say = st => ({ syncing: 'Syncing…', ok: `Synced ${st.last ? ago(st.last) : ''}.`, idle: st.last ? `Last synced ${ago(st.last)}.` : 'Ready to sync.', offline: st.error, error: `Sync failed: ${st.error}`, badkey: st.error })[st.state] || '';
+function renderSync() {
+  const st = S.status();
+  if (!S.connected() || st.state === 'badkey') {
+    box.innerHTML = `<h2>Sync across devices</h2>
+      <p class="muted">Save your progress online and see it on your other devices. Enter your access key once on each device.</p>
+      <form id="syncForm"><input id="syncKey" type="password" autocomplete="off" spellcheck="false" aria-label="Access key" placeholder="Access key" required><button class="chip primary" type="submit">Turn on sync</button></form>
+      <div class="msg ${st.state === 'badkey' ? 'bad' : ''}" id="syncMsg">${st.state === 'badkey' ? esc(st.error) : ''}</div>`;
+    document.getElementById('syncForm').addEventListener('submit', async e => {
+      e.preventDefault();
+      const btn = e.target.querySelector('button'), msg = document.getElementById('syncMsg');
+      btn.disabled = true; msg.className = 'msg'; msg.textContent = 'Checking the key…';
+      try { await S.connect(document.getElementById('syncKey').value); renderSync(); }
+      catch (err) { msg.className = 'msg bad'; msg.textContent = err.message; btn.disabled = false; }
+    });
+    return;
+  }
+  const bad = st.state === 'error' || st.state === 'offline';
+  box.innerHTML = `<h2>Sync is on</h2>
+    <p class="muted">Changes are saved here first, then sent online in the background.</p>
+    <div class="acts"><button class="chip" type="button" id="syncNow">Sync now</button><button class="chip" type="button" id="syncExport">Export my data</button><button class="chip" type="button" id="syncOff">Turn off on this device</button></div>
+    <div class="msg ${bad ? 'bad' : ''}" id="syncMsg">${esc(say(st))}</div>`;
+  document.getElementById('syncNow').addEventListener('click', () => S.now());
+  document.getElementById('syncExport').addEventListener('click', async e => {
+    const msg = document.getElementById('syncMsg'); e.target.disabled = true;
+    try { await S.exportData(); msg.className = 'msg'; msg.textContent = 'Exported: check your downloads.'; }
+    catch (err) { msg.className = 'msg bad'; msg.textContent = `Export failed: ${err.message}`; }
+    e.target.disabled = false;
+  });
+  document.getElementById('syncOff').addEventListener('click', () => { S.disconnect(); renderSync(); });
+}
+S.on(st => { const msg = document.getElementById('syncMsg'); if (!msg || !S.connected() || st.state === 'badkey') { renderSync(); return; } msg.className = `msg ${st.state === 'error' || st.state === 'offline' ? 'bad' : ''}`; msg.textContent = say(st); });
+renderSync();
+setInterval(() => { const st = S.status(); if (S.connected() && st.state === 'ok') { const msg = document.getElementById('syncMsg'); if (msg) msg.textContent = say(st); } }, 30000);
 // Theme: the same setting as inside the courses.
 const applyTheme = t => { document.documentElement.dataset.theme = t; document.getElementById('theme').textContent = t === 'dark' ? 'Light mode' : 'Dark mode'; };
 applyTheme(read('dsa.theme') || (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light'));

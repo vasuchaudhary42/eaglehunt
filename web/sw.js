@@ -1,6 +1,6 @@
 // Offline support for every EagleHunt page. Bump VERSION whenever you deploy changed files.
 // The course files come from courses/registry.js, so adding a course needs no edit here.
-const VERSION = 'eaglehunt-v2';
+const VERSION = 'eaglehunt-v3';
 importScripts('courses/registry.js');
 const CORE = [
   './',
@@ -8,6 +8,7 @@ const CORE = [
   'manifest.webmanifest',
   'courses/registry.js',
   'core/style.css',
+  'core/sync.js',
   'core/fonts/fonts.css',
   'core/fonts/atkinson-hyperlegible-latin-400-normal.woff2',
   'core/fonts/atkinson-hyperlegible-latin-700-normal.woff2',
@@ -37,7 +38,9 @@ self.addEventListener('activate', e => {
 // Serve from the cache first (instant and offline), and refresh the cache in the background.
 self.addEventListener('fetch', e => {
   const req = e.request;
-  if (req.method !== 'GET' || new URL(req.url).origin !== location.origin) return;
+  const url = new URL(req.url);
+  // The API is never cached: sync must always see the server.
+  if (req.method !== 'GET' || url.origin !== location.origin || url.pathname.startsWith(new URL('api/', self.registration.scope).pathname)) return;
   e.respondWith(caches.open(VERSION).then(async cache => {
     const hit = await cache.match(req, { ignoreSearch: true });
     const fresh = fetch(req).then(plain).then(res => { if (res.ok) cache.put(req, res.clone()); return res; }).catch(() => hit);
