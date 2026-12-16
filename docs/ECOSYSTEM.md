@@ -6,7 +6,7 @@ Updated 2026-12-14. Rule: everything runs on free plans, for one user (the owner
 
 A personal study space for interview preparation. You name a subject, AI builds a full course, and you study from the website or your phone, with one progress record.
 
-Today: one course, **data structures and algorithms** (19 topics, 323 problems, each explained, tested and animated). Later: more courses, progress saved in PostgreSQL, and the app on Android and iOS.
+Today: two courses, **data structures and algorithms** (19 topics, 323 problems, each explained, tested and animated) and **Python for JavaScript developers** (21 chapters of notes in two tracks, added 2026-12-16 from the owner's own notes). Later: more courses, progress saved in PostgreSQL, and the app on Android and iOS.
 
 ## 2. The parts, all free
 
@@ -34,7 +34,8 @@ eaglehunt/
 │   ├── core/                 Shared look, fonts, icons, sync.js (progress across devices); later review.js
 │   └── courses/
 │       ├── registry.js       The list of courses and the files each serves
-│       └── dsa/              The DSA course (page, content, check.js)
+│       ├── dsa/              The DSA course (page, content, check.js)
+│       └── python/           The Python course (page, notes/*.md, md.js renderer, check.js)
 ├── api/                      The API: app.mjs (plain Request -> Response), worker.mjs (Cloudflare + Neon), test.mjs, dev-server.mjs (local run)
 ├── db/migrations/            PostgreSQL migrations: numbered up/down SQL files
 ├── wrangler.jsonc            The Worker: web/ as static files, /api/* to api/worker.mjs
@@ -43,7 +44,7 @@ eaglehunt/
 ├── tools/check.js            Checks every course and the registry; also the Cloudflare build command
 ├── tools/setup-push.mjs      One-time reminder set-up: table, keys stored as Worker secrets
 ├── docs/ECOSYSTEM.md         This file
-├── .claude/skills/           eaglehunt (repo and recipes), dsa-course (DSA contract)
+├── .claude/skills/           eaglehunt (repo and recipes), dsa-course (DSA contract), course-python (Python notes)
 └── CLAUDE.md
 ```
 

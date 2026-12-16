@@ -1,0 +1,290 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<link rel="manifest" href="../../manifest.webmanifest">
+<meta name="theme-color" content="#172033">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="Python">
+<link rel="apple-touch-icon" href="../../core/icons/apple-touch-icon.png">
+<link rel="icon" type="image/png" href="../../core/icons/favicon-32.png">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Python · EagleHunt</title>
+<link rel="stylesheet" href="../../core/fonts/fonts.css">
+<link rel="stylesheet" href="../../core/style.css">
+<style>
+/* Python course only: the note reader. */
+.md{max-width:78ch}
+.md h1{max-width:none}
+.md h2{font-size:25px;margin:40px 0 8px;padding-top:6px;border-top:1px solid var(--line)}
+.md h3{font-size:19px;margin:26px 0 6px}
+.md h4{font-size:16.5px;margin:20px 0 4px}
+.md p,.md li{max-width:72ch}
+.md code{font-family:"JetBrains Mono",ui-monospace,Menlo,monospace;font-size:.86em;background:var(--soft);border-radius:5px;padding:1px 5px}
+.md pre code{background:none;padding:0;font-size:inherit}
+.md .codebox{margin:10px 0}
+.md blockquote{margin:12px 0;padding:8px 14px;border-left:4px solid var(--p1);background:var(--surface);border-radius:0 10px 10px 0}
+.md blockquote p{margin:4px 0}
+.md hr{border:0;border-top:1px solid var(--line);margin:26px 0}
+.md details.sol{margin:10px 0}
+.md .tbl{font-size:15px}
+.md .tbl td code{white-space:nowrap}
+.md li{margin:3px 0}
+.md input[type=checkbox]{vertical-align:-2px}
+.st{color:#1E7F55}.cm{color:var(--muted);font-style:italic}.bi{color:var(--p1)}.dc{color:var(--p2)}
+:root[data-theme="dark"] .st{color:#4CC38A}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .st{color:#4CC38A}}
+.chap{display:grid;grid-template-columns:34px minmax(0,1fr) auto;gap:4px 10px;align-items:start;padding:10px 0;border-bottom:1px solid var(--line)}
+.chap input{width:18px;height:18px;margin-top:4px;accent-color:var(--good);cursor:pointer}
+.chap .t{font-weight:700}
+.chap .d{color:var(--muted);font-size:14.5px}
+.chap .w{font-size:13.5px;color:var(--muted);white-space:nowrap;text-align:right}
+.chap.done .t a{color:var(--muted)}
+.chap .due{color:var(--p2);font-weight:700}
+aside .toc a{font-size:13.5px;padding:3px 10px 3px 22px;color:var(--muted)}
+aside .toc a.l3{padding-left:34px}
+aside a .ok{color:var(--good);font-weight:700}
+.mtoc{display:none;margin:12px 0}
+@media (max-width:900px){.mtoc{display:block}}
+.mtoc summary{cursor:pointer;font-weight:700;color:var(--p1)}
+.mtoc a{display:block;padding:3px 0;font-size:14.5px}
+.mtoc a.l3{padding-left:14px}
+.pn{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-top:28px}
+.loading{color:var(--muted);padding:30px 0}
+</style>
+</head>
+<body>
+<header class="bar"><div class="bar-in">
+  <a class="brand" href="../../index.html" title="All courses">EagleHunt</a><a class="chip" href="#home">Python</a>
+  <span class="sp"></span>
+  <a class="chip primary" href="#today">Today</a>
+  <a class="chip" href="#notes">My notes</a>
+  <button class="chip" id="theme" type="button">Dark mode</button>
+</div></header>
+<div class="wrap">
+  <aside id="side" aria-label="Chapters"></aside>
+  <main id="view" tabindex="-1"></main>
+</div>
+<footer>Course notes for JavaScript developers learning Python. Progress is saved on this device first, and online once sync is on (home page).</footer>
+<script src="../../courses/registry.js"></script>
+<script src="../../core/sync.js"></script>
+<script src="js/data.js"></script>
+<script src="js/md.js"></script>
+<script>
+const $ = id => document.getElementById(id);
+const esc = MD.esc;
+const store = { get(k, d) { try { const v = localStorage.getItem(k); return v === null ? d : JSON.parse(v); } catch (e) { return d; } }, set(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} if (self.EH && EH.sync) EH.sync.touched(k); } };
+const BYID = Object.fromEntries(CHAPTERS.map(c => [c.id, c]));
+const BYFILE = Object.fromEntries(CHAPTERS.map(c => [c.file, c]));
+const TRACK = Object.fromEntries(TRACKS.map(t => [t.id, t]));
+const today = () => { const d = new Date(); return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`; };   // the learner's own date, not UTC
+const addDays = (d, n) => { const x = new Date(`${d}T12:00:00`); x.setDate(x.getDate() + n); return `${x.getFullYear()}-${String(x.getMonth() + 1).padStart(2, '0')}-${String(x.getDate()).padStart(2, '0')}`; };
+const fmtDay = d => new Date(`${d}T12:00:00`).toLocaleDateString(undefined, { day: 'numeric', month: 'short' });
+
+/* ---------------- progress and spaced reviews ----------------
+   python.p: { chapter: { s: read, d: date read, r: mastered, v: reviews passed, n: next review, l: last review } }
+   The same shape as DSA's dsa.p, so sync, the reminder and a later shared Today treat both alike.
+   A chapter read comes back after 1 day; each review that went well moves it to the next gap; one
+   that needed a reread starts again at 1 day. Five good reviews = mastered, no more reviews. */
+const INTERVALS = [1, 3, 7, 14, 30];
+let PROG = store.get('python.p', {}), NOTES = store.get('python.notes', {}), LOG = store.get('python.log', { hist: [] });
+const isRead = c => Boolean(PROG[c.id] && PROG[c.id].s);
+const dueOn = st => !st || !st.s || st.r ? null : st.n || null;
+const isDue = st => { const n = dueOn(st); return Boolean(n) && n <= today(); };
+const logIt = e => { LOG.hist.push({ ...e, d: today(), t: Date.now() }); LOG.hist = LOG.hist.slice(-1000); store.set('python.log', LOG); };
+function setRead(id, on) {
+  const st = PROG[id] || {};
+  if (on && !st.s) { st.s = true; st.r = false; st.d = today(); st.v = 0; st.n = addDays(today(), INTERVALS[0]); delete st.l; PROG[id] = st; store.set('python.p', PROG); logIt({ slug: id, k: 'read' }); }
+  if (!on && st.s) { st.s = false; st.r = false; delete st.d; delete st.v; delete st.n; delete st.l; PROG[id] = st; store.set('python.p', PROG); }
+}
+function review(id, ok) {
+  const st = PROG[id]; if (!st || !st.s) return;
+  st.l = today();
+  if (ok) { st.v = (st.v || 0) + 1; if (st.v >= INTERVALS.length) { st.n = null; st.r = true; } else st.n = addDays(today(), INTERVALS[st.v]); }
+  else { st.v = 0; st.r = false; st.n = addDays(today(), INTERVALS[0]); }
+  store.set('python.p', PROG); logIt({ slug: id, k: 'review', ok });
+}
+const dueList = () => CHAPTERS.filter(c => isDue(PROG[c.id])).sort((a, b) => dueOn(PROG[a.id]).localeCompare(dueOn(PROG[b.id])));
+const nextChapter = () => { const last = store.get('python.last', null); const l = last && BYID[last]; if (l && !isRead(l)) return l; return CHAPTERS.find(c => !isRead(c)) || null; };
+function streak() {
+  const s = new Set(); LOG.hist.forEach(e => e.d && s.add(e.d)); Object.values(PROG).forEach(st => st && st.d && s.add(st.d));
+  let d = today(), n = 0; if (!s.has(d)) d = addDays(d, -1); while (s.has(d)) { n++; d = addDays(d, -1); } return n;
+}
+const reviewButtons = id => `<button class="chip primary" type="button" data-review="${id}" data-ok="1">Still clear</button><button class="chip" type="button" data-review="${id}" data-ok="0">Needed to reread</button>`;
+function revBox(c) {
+  const st = PROG[c.id];
+  if (!st || !st.s) return '';
+  if (isDue(st)) return `<div class="card revbox"><b>Review due.</b> Without reading, write down the main ideas of this chapter and redo one of its exercises. Then check yourself against the chapter: ${reviewButtons(c.id)}</div>`;
+  return `<div class="card revbox muted">${st.r ? 'Mastered: no more reviews for this chapter.' : `Read on ${fmtDay(st.d)}. Next review: <b>${fmtDay(st.n)}</b> (review ${(st.v || 0) + 1} of ${INTERVALS.length}).`}</div>`;
+}
+
+/* ---------------- notes (the markdown files) ---------------- */
+const TEXT = {};
+const loadNote = c => TEXT[c.id] ? Promise.resolve(TEXT[c.id]) : fetch('notes/' + c.file).then(r => { if (!r.ok) throw new Error(r.status); return r.text(); }).then(t => (TEXT[c.id] = t));
+// A link in a note: another note's file opens that chapter; "#x" is a heading in this chapter.
+const linkFor = c => href => {
+  if (/^[a-z]+:/i.test(href)) return href;
+  const [file, anchor] = href.replace(/^\.\//, '').split('#');
+  if (!file) return `#c/${c.id}/${anchor || ''}`;
+  const to = BYFILE[file];
+  return to ? `#c/${to.id}${anchor ? '/' + anchor : ''}` : '#home';
+};
+let CUR = null;   // { id, toc } of the chapter on screen
+
+/* ---------------- views ---------------- */
+function chapRow(c) {
+  const st = PROG[c.id] || {};
+  const when = st.s ? (st.r ? 'Mastered' : isDue(st) ? '<span class="due">Review due</span>' : `Review ${fmtDay(st.n)}`) : `${c.hrs} h`;
+  return `<div class="chap ${st.s ? 'done' : ''}"><input type="checkbox" data-read="${c.id}" ${st.s ? 'checked' : ''} aria-label="Read: ${esc(c.n)}"><div><div class="t"><a href="#c/${c.id}">${c.no}. ${esc(c.n)}</a></div><div class="d">${esc(c.d)}</div></div><div class="w">${when}</div></div>`;
+}
+function viewHome() {
+  const done = CHAPTERS.filter(isRead).length, due = dueList(), nx = nextChapter();
+  return `<h1>Python for JavaScript developers.</h1>
+  <p class="lede">Two tracks of notes. The first teaches the language and its tools by comparing them with JavaScript and Node.js. The second takes you through NumPy, pandas and PyTorch to a complete AI project. Read the setup chapter first, then follow either track in order. Type the examples yourself and do the exercises at the end of each chapter before you mark it read.</p>
+  <div class="grid2">
+    <div class="card stat"><b>${done} / ${CHAPTERS.length}</b><span>chapters read</span><div class="bar2"><i style="width:${Math.round(100 * done / CHAPTERS.length)}%"></i></div></div>
+    <div class="card stat"><b>${due.length}</b><span>review${due.length === 1 ? '' : 's'} due today</span></div>
+    <div class="card stat"><b>${streak()}</b><span>day streak</span></div>
+  </div>
+  ${nx ? `<div class="next" style="margin-top:14px"><div class="muted" style="font-size:14px">${store.get('python.last', null) === nx.id ? 'Continue reading' : 'Next chapter'}</div><div class="t"><a href="#c/${nx.id}">${esc(TRACK[nx.track].n)} · ${nx.no}. ${esc(nx.n)}</a></div><div class="muted">${esc(nx.d)}</div></div>` : '<div class="next" style="margin-top:14px"><div class="t">Every chapter read.</div><div class="muted">Keep up the reviews on the Today page.</div></div>'}
+  ${TRACKS.map(t => `<h2>${esc(t.n)}</h2><p class="lede">${esc(t.d)}</p><div>${t.chapters.map(chapRow).join('')}</div>`).join('')}`;
+}
+function viewToday() {
+  const due = dueList(), nx = nextChapter();
+  return `<h1>Today</h1>
+  <p class="lede">Reviews first: they keep what you read from fading. For each one, write down the main ideas without reading, redo one exercise, then check yourself against the chapter.</p>
+  <h2>Reviews due (${due.length})</h2>
+  ${due.length ? `<div class="tw"><table class="tbl"><thead><tr><th>Chapter</th><th>Due</th><th>How did it go?</th></tr></thead><tbody>${due.map(c => `<tr><td><a href="#c/${c.id}">${esc(c.n)}</a><div class="muted" style="font-size:13px">${esc(TRACK[c.track].n)}</div></td><td class="muted" style="white-space:nowrap">${fmtDay(dueOn(PROG[c.id]))} · review ${(PROG[c.id].v || 0) + 1} of ${INTERVALS.length}</td><td class="revbox" style="white-space:nowrap">${reviewButtons(c.id)}</td></tr>`).join('')}</tbody></table></div>` : '<div class="empty">Nothing due. Read on.</div>'}
+  <h2>Read next</h2>
+  ${nx ? `<div class="next"><div class="t"><a href="#c/${nx.id}">${nx.no}. ${esc(nx.n)}</a></div><div class="muted">${esc(TRACK[nx.track].n)} · about ${nx.hrs} hours · ${esc(nx.d)}</div></div>` : '<div class="empty">Every chapter is read.</div>'}`;
+}
+function viewNotes() {
+  const list = CHAPTERS.filter(c => NOTES[c.id] && NOTES[c.id].b);
+  return `<h1>My notes</h1><p class="lede">What you wrote under each chapter: things to remember, mistakes you made, questions to look up. Read these before a review.</p>
+  ${list.length ? list.map(c => `<div class="card" style="margin-top:10px"><h3><a href="#c/${c.id}">${esc(c.n)}</a></h3><div style="white-space:pre-wrap">${esc(NOTES[c.id].b)}</div></div>`).join('') : '<div class="empty">No notes yet. Each chapter has a notes box at the end.</div>'}`;
+}
+function chapterShell(c) {
+  const t = TRACK[c.track], i = CHAPTERS.indexOf(c), prev = CHAPTERS[i - 1], next = CHAPTERS[i + 1];
+  const st = PROG[c.id] || {};
+  return `<div class="muted" style="margin-top:18px;font-size:14.5px"><a href="#home">${esc(t.n)}</a> · chapter ${c.no} of ${t.chapters.length} · about ${c.hrs} hours</div>
+  <div class="pmeta"><label><input type="checkbox" data-read="${c.id}" ${st.s ? 'checked' : ''}> I have read this chapter and done its exercises</label></div>
+  <div id="rev">${revBox(c)}</div>
+  <details class="mtoc" id="mtoc"><summary>On this page</summary><div></div></details>
+  <article class="md" id="note"><div class="loading">Loading the chapter…</div></article>
+  <h2>Your notes</h2>
+  <p class="muted">What to remember, what you got wrong, what to look up. Saved as you type.</p>
+  <textarea class="note" id="noteBox" data-unit="${c.id}" placeholder="Write here…">${esc((NOTES[c.id] && NOTES[c.id].b) || '')}</textarea>
+  <div class="pmeta" style="margin-top:14px"><label><input type="checkbox" data-read="${c.id}" ${st.s ? 'checked' : ''}> I have read this chapter and done its exercises</label></div>
+  <div class="pn">${prev ? `<a class="chip" href="#c/${prev.id}">← ${esc(prev.n)}</a>` : '<span></span>'}${next ? `<a class="chip primary" href="#c/${next.id}">${esc(next.n)} →</a>` : ''}</div>`;
+}
+const tocLinks = (c, toc, cls) => toc.map(h => `<a class="l${h.level}" href="#c/${c.id}/${esc(h.id)}">${esc(h.text)}</a>`).join('');
+function side() {
+  const h = (location.hash || '#home').slice(1);
+  const cur = h.startsWith('c/') ? h.split('/')[1] : null;
+  const link = (href, text, on) => `<a href="#${href}"${on ? ' aria-current="page"' : ''}>${text}</a>`;
+  let html = link('home', 'Overview', h === 'home') + link('today', `Today${dueList().length ? ` <span class="cnt">${dueList().length}</span>` : ''}`, h === 'today') + link('notes', 'My notes', h === 'notes');
+  for (const t of TRACKS) {
+    const d = t.chapters.filter(isRead).length;
+    html += `<div class="grp">${esc(t.n)} <span class="cnt">${d}/${t.chapters.length}</span></div>`;
+    for (const c of t.chapters) {
+      html += link(`c/${c.id}`, `${isRead(c) ? '<span class="ok">✓</span> ' : ''}${c.no}. ${esc(c.n)}`, c.id === cur);
+      if (c.id === cur && CUR && CUR.id === c.id && CUR.toc.length) html += `<div class="toc">${tocLinks(c, CUR.toc.filter(x => x.level === 2))}</div>`;
+    }
+  }
+  $('side').innerHTML = html;
+}
+const mobnav = () => `<div class="mobnav"><select class="sel" id="mobsel" aria-label="Go to"><option value="home">Overview</option><option value="today">Today</option><option value="notes">My notes</option>${TRACKS.map(t => `<optgroup label="${esc(t.n)}">${t.chapters.map(c => `<option value="c/${c.id}">${c.no}. ${esc(c.n)}</option>`).join('')}</optgroup>`).join('')}</select></div>`;
+
+function scrollToAnchor(anchor) {
+  const el = anchor && document.getElementById('h-' + decodeURIComponent(anchor));
+  if (el) el.scrollIntoView(); else window.scrollTo(0, 0);
+}
+function route() {
+  const h = (location.hash || '#home').slice(1);
+  const parts = h.split('/');
+  if (parts[0] === 'c' && BYID[parts[1]]) {
+    const c = BYID[parts[1]];
+    if (CUR && CUR.id === c.id && $('note') && !$('note').querySelector('.loading')) { scrollToAnchor(parts[2]); side(); setTitle(); return; }   // same chapter: just move
+    CUR = null;
+    $('view').innerHTML = mobnav() + chapterShell(c);
+    store.set('python.last', c.id);
+    side(); setTitle(); window.scrollTo(0, 0);
+    loadNote(c).then(text => {
+      if (!location.hash.startsWith(`#c/${c.id}`)) return;
+      const r = MD.render(text, { link: linkFor(c), idPrefix: 'h-' });
+      $('note').innerHTML = r.html;
+      CUR = { id: c.id, toc: r.toc };
+      $('mtoc').querySelector('div').innerHTML = tocLinks(c, r.toc);
+      side();
+      const a = location.hash.split('/')[2]; if (a) scrollToAnchor(a);
+    }).catch(() => { $('note').innerHTML = '<div class="empty">This chapter could not be loaded. Check your connection and reload the page.</div>'; });
+    return;
+  }
+  CUR = null;
+  $('view').innerHTML = mobnav() + (h === 'today' ? viewToday() : h === 'notes' ? viewNotes() : viewHome());
+  const sel = $('mobsel'); if (sel) sel.value = ['today', 'notes'].includes(h) ? h : 'home';
+  side(); setTitle(); window.scrollTo(0, 0);
+}
+function setTitle() {
+  const h = (location.hash || '#home').slice(1), p = h.split('/');
+  const t = p[0] === 'c' && BYID[p[1]] ? BYID[p[1]].n : ({ today: 'Today', notes: 'My notes' })[h];
+  document.title = (t ? t + ' · ' : '') + 'Python · EagleHunt';
+  const sel = $('mobsel'); if (sel && p[0] === 'c') sel.value = `c/${p[1]}`;
+}
+// Redraw what shows progress without losing the reader's place in a chapter.
+function refresh() {
+  const h = (location.hash || '#home').slice(1);
+  if (h.startsWith('c/') && BYID[h.split('/')[1]]) {
+    const c = BYID[h.split('/')[1]], on = isRead(c);
+    document.querySelectorAll(`input[data-read="${c.id}"]`).forEach(x => { x.checked = on; });
+    $('rev').innerHTML = revBox(c);
+    side();
+  } else route();
+}
+
+/* ---------------- events ---------------- */
+document.addEventListener('change', e => {
+  const r = e.target.closest('input[data-read]'); if (r) { setRead(r.dataset.read, r.checked); refresh(); return; }
+  if (e.target.id === 'mobsel') location.hash = '#' + e.target.value;
+});
+document.addEventListener('click', e => {
+  const rv = e.target.closest('button[data-review]'); if (rv) { review(rv.dataset.review, rv.dataset.ok === '1'); refresh(); return; }
+  const cp = e.target.closest('button[data-copy]');
+  if (cp) {
+    const code = cp.parentElement.querySelector('pre').innerText;
+    const done = () => { cp.textContent = 'Copied'; setTimeout(() => { cp.textContent = 'Copy'; }, 1500); };
+    try { navigator.clipboard.writeText(code).then(done, () => { cp.textContent = 'Select and copy'; }); } catch (err) { cp.textContent = 'Select and copy'; }
+  }
+});
+let noteTimer = null;
+document.addEventListener('input', e => {
+  if (e.target.id !== 'noteBox') return;
+  const id = e.target.dataset.unit, body = e.target.value;
+  clearTimeout(noteTimer);
+  noteTimer = setTimeout(() => { if (body.trim()) NOTES[id] = { b: body }; else delete NOTES[id]; store.set('python.notes', NOTES); }, 400);
+});
+window.addEventListener('hashchange', route);
+// Progress changed by sync (another device) or by another tab: reload it and redraw.
+const reloadSaved = keys => {
+  if (!keys.some(k => ['python.p', 'python.notes', 'python.log'].includes(k))) return;
+  PROG = store.get('python.p', {}); NOTES = store.get('python.notes', {}); LOG = store.get('python.log', { hist: [] });
+  if (document.activeElement && document.activeElement.id === 'noteBox') return;   // do not redraw under someone typing
+  const box = $('noteBox'); if (box) box.value = (NOTES[box.dataset.unit] && NOTES[box.dataset.unit].b) || '';
+  refresh();
+};
+addEventListener('eh:changed', e => reloadSaved(e.detail.keys));
+addEventListener('storage', e => { if (e.key) reloadSaved([e.key]); });
+{
+  const saved = store.get('dsa.theme', null); if (saved) document.documentElement.setAttribute('data-theme', saved);   // one theme for the whole site; the key name is historical
+  const isDark = () => (document.documentElement.getAttribute('data-theme') || (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light')) === 'dark';
+  const label = () => { $('theme').textContent = isDark() ? 'Light mode' : 'Dark mode'; };
+  $('theme').addEventListener('click', () => { const n = isDark() ? 'light' : 'dark'; document.documentElement.setAttribute('data-theme', n); try { localStorage.setItem('dsa.theme', JSON.stringify(n)); } catch (err) {} label(); });
+  try { matchMedia('(prefers-color-scheme: dark)').addEventListener('change', label); } catch (e) {} label();
+}
+route();
+</script><script>if ("serviceWorker" in navigator) addEventListener("load", () => navigator.serviceWorker.register("../../sw.js").catch(() => {}));
+if ("serviceWorker" in navigator && navigator.serviceWorker.controller) { let reloaded = false; navigator.serviceWorker.addEventListener("controllerchange", () => { if (!reloaded) { reloaded = true; location.reload(); } }); }</script>
+</body>
+</html>

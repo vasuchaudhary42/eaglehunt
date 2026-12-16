@@ -1,6 +1,6 @@
 # EagleHunt
 
-A personal study space for interview preparation. Today it holds one course, data structures and algorithms; more courses are added later in `web/courses/`.
+A personal study space for interview preparation. Today it holds two courses, data structures and algorithms, and Python for JavaScript developers; more are added later in `web/courses/`.
 
 Everything runs in the browser: the courses, Interview mode and your progress. There is no server code and no build step. Once the app has been opened, it works offline.
 
@@ -40,6 +40,7 @@ If you replace any file, open `web/sw.js`, change `VERSION` (for example `eagleh
 | `web/index.html` | Home: the courses and your progress in each |
 | `web/courses/registry.js` | The list of courses and the files each one serves |
 | `web/courses/dsa/` | The DSA course: 19 topics, a page and an animation for each of 323 problems, Interview mode |
+| `web/courses/python/` | The Python course: 21 chapters of notes in two tracks (the language for JS developers; Python for AI), with reviews and notes |
 | `web/core/` | The shared look, fonts and icons |
 | `web/sw.js` | Offline support (caches every file on first visit) |
 | `web/manifest.webmanifest` | App name and home-screen icons |
