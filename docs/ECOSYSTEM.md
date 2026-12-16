@@ -93,13 +93,13 @@ Migrations are numbered up/down pairs (`00001_init`), run with `psql` from your 
 | `GET /api/me`, `PATCH /api/me` | the profile, its goal and target date |
 | `GET /api/sync?since=…` | everything changed since the last sync |
 | `POST /api/sync` | the device's changes |
-| `GET /api/today` (phase 4) | reviews due and next new units, across courses |
-| `GET /api/stats` (phase 4) | readiness, weak spots, streak |
 | `GET /api/export` | all your data as JSON |
 
 Every route except health needs the access key, sent as `Authorization: Bearer <key>`. A pull re-reads 2 minutes before `since`, so a row saved during the last pull is not missed; merging is safe to repeat.
 
 **In the app** (`web/core/sync.js`): each course's registry entry names the saved keys to sync (`sync.state`: one record per unit; `sync.events`: a list that only grows) and how to turn them into rows. Pages call `EH.sync.touched(key)` after saving. The key is entered once per device on the home page, which also shows the sync state and has Export. A device's very first sync sends its units with time 0, so where both sides have a unit the online copy wins. Event ids are made from the event's content, so resending never duplicates. Settings (theme, filters) stay per device.
+
+**Study features (DSA, phase 4)** are computed on the device from synced data, so they work offline: spaced reviews (a solved problem returns after 1, 3, 7, 14, 30 days; five clean reviews = mastered; needing help restarts at 1 day), Today (reviews due, then new problems up to a daily goal; streak), Readiness (share of core problems held; weak spots = reviews needing help or overdue, or wrong technique in interview mode), and the mistake log (a note per problem). The solve and review log syncs as `attempts`, notes as `notes`.
 
 **Sync rule**: the app always writes to the device first, so it works offline and never waits for the database to wake up. In the background it sends changes and fetches the server's. When both changed the same unit, the newer change wins. Attempts, answers and practice rounds are only ever added, so they never conflict.
 
@@ -115,7 +115,7 @@ DSA is the reference. The full table and the step-by-step recipe for a new cours
 | 1 | Cloudflare Worker connected to the repo, serving `web/` | done 2026-12-15 | |
 | 2 | Neon project, first migration, the API in the same Worker, with the access key | code done 2026-12-15 (11 API tests pass on local PostgreSQL); you create Neon, run the migration, set two secrets | |
 | 3 | Web app: `core/sync.js`, access key prompt, first upload of existing progress | done 2026-12-15 (two-device test in Chrome) | |
-| 4 | Spaced reviews, Today, Readiness, Weak spots, Mistake log | me | one to two sessions |
+| 4 | Spaced reviews, Today, Readiness, Weak spots, Mistake log | done 2026-12-16, worked out on the device (no server routes needed), tested on two devices | |
 | 5 | Phones: install the site; reminders; optional Android APK | me, you test | one session |
 | 6+ | New courses, one at a time, by the recipe | me and agents | per course: two sessions plus one agent run |
 

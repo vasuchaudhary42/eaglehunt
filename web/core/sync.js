@@ -65,7 +65,9 @@
     for (const c of COURSES_SYNCED) {
       for (const a of c.sync.state || []) {
         const prefix = `${c.id}/${a.table}/`, seen = new Set();
-        const when = first ? 0 : (dirty[a.key] || started);
+        // A unit that differs without a recorded save here (for example after an app update changed
+        // its shape) is sent with time 0, so it can only fill a gap online, never overwrite a newer change.
+        const when = first ? 0 : (dirty[a.key] || 0);
         for (const r of a.rows(read(a.key, null))) {
           if (!r || !UNIT.test(r.unit)) continue;
           const id = prefix + r.unit, text = canon(r);

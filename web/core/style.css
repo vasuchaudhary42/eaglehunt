@@ -194,3 +194,6 @@ details.sol{border-width:2px;margin-top:18px}
 .lk.r2{background:color-mix(in srgb,var(--p2) 15%,transparent)}
 .lk.out{opacity:.32}
 @media (prefers-reduced-motion:reduce){*{transition:none!important}}
+.note{width:100%;min-height:96px;box-sizing:border-box;font:inherit;padding:10px 12px;border-radius:12px;border:1.5px solid var(--line);background:var(--surface);color:var(--ink);resize:vertical}
+.revbox{margin-top:10px;line-height:2.1}
+.revbox .chip{margin-right:6px}

@@ -20,7 +20,8 @@
 <header class="bar"><div class="bar-in">
   <a class="brand" href="../../index.html" title="All courses">EagleHunt</a><a class="chip" href="#home">DSA</a>
   <span class="sp"></span>
-  <a class="chip primary" href="#interview">Interview mode</a>
+  <a class="chip primary" href="#today">Today</a>
+  <a class="chip" href="#interview">Interview mode</a>
   <a class="chip" href="#maps">Strategy maps</a>
   <a class="chip" href="#bank">Problem bank</a>
   <a class="chip" href="#cheat">Cheat sheet</a>
@@ -123,20 +124,52 @@ function hl(code) {
 }
 function row(p, showTopic) {
   const st = PROG[p.slug] || {};
-  return `<tr class="${st.s ? 'done' : ''}"><td class="ck"><input type="checkbox" data-slug="${p.slug}" data-f="s" ${st.s ? 'checked' : ''} aria-label="Solved ${esc(p.title)}"></td><td class="ck"><input type="checkbox" data-slug="${p.slug}" data-f="r" ${st.r ? 'checked' : ''} aria-label="Re-solved ${esc(p.title)}"></td>
+  return `<tr class="${st.s ? 'done' : ''}"><td class="ck"><input type="checkbox" data-slug="${p.slug}" data-f="s" ${st.s ? 'checked' : ''} aria-label="Solved ${esc(p.title)}"></td><td class="ck"><input type="checkbox" data-slug="${p.slug}" data-f="r" ${st.r ? 'checked' : ''} aria-label="Mastered ${esc(p.title)}"></td>
     <td class="t">${plink(p)} <a class="lcx" href="https://leetcode.com/problems/${p.slug}/" target="_blank" rel="noopener" title="Open on LeetCode">LC ↗</a> ${p.prem ? '<span class="prem">Premium</span>' : ''}${(s2 => s2 ? `<span class="sname2">${esc(s2.st.n)}</span>` : '')(stratOf(p))}</td>
     <td><span class="diff ${p.diff}">${p.diff}</span></td><td>${badge(p)}</td>${showTopic ? `<td><a href="#t-${p.topic}">${esc(TOPIC[p.topic].n)}</a></td>` : ''}<td class="lists">${esc(listsText(p))}</td></tr>`;
 }
 function table(ps, showTopic) {
   if (!ps.length) return '<div class="empty">No problems match these filters.</div>';
-  return `<div class="tw"><table class="ptable"><thead><tr><th>Solved</th><th>Re-solved</th><th>Problem</th><th>Level</th><th>Priority</th>${showTopic ? '<th>Topic</th>' : ''}<th>Appears in</th></tr></thead><tbody>${ps.map(p => row(p, showTopic)).join('')}</tbody></table></div>`;
+  return `<div class="tw"><table class="ptable"><thead><tr><th>Solved</th><th>Mastered</th><th>Problem</th><th>Level</th><th>Priority</th>${showTopic ? '<th>Topic</th>' : ''}<th>Appears in</th></tr></thead><tbody>${ps.map(p => row(p, showTopic)).join('')}</tbody></table></div>`;
 }
 function topicStats(id) { const ps = byTopic(id); return { n: ps.length, d: ps.filter(solved).length, core: ps.filter(p => p.tier === 'top' || p.tier === 'must'), coreDone: ps.filter(p => (p.tier === 'top' || p.tier === 'must') && solved(p)).length }; }
 function nextUp() {
   for (const id of ORDER) { const ps = byTopic(id).filter(p => !solved(p) && !p.prem); const pick = ps.find(p => p.tier === 'top') || ps.find(p => p.tier === 'must'); if (pick) return pick; }
   return BANK.find(p => !solved(p));
 }
-function dueList() { return BANK.filter(p => { const st = PROG[p.slug]; return st && st.s && !st.r && st.d && daysSince(st.d) >= 7; }); }
+/* ---------------- spaced reviews ---------------- */
+// A solved problem comes back after 1 day; each review solved alone moves it to the next gap; one
+// that needed help starts again at 1 day. Five clean reviews = mastered (r: true), no more reviews.
+const INTERVALS = [1, 3, 7, 14, 30];
+const addDays = (d, n) => { const x = new Date(`${d}T12:00:00`); x.setDate(x.getDate() + n); return `${x.getFullYear()}-${String(x.getMonth() + 1).padStart(2, '0')}-${String(x.getDate()).padStart(2, '0')}`; };
+const fmtDay = d => new Date(`${d}T12:00:00`).toLocaleDateString(undefined, { day: 'numeric', month: 'short' });
+// Records from before reviews existed have no n: they fall due a week after solving, as the old rule said.
+const dueOn = st => !st || !st.s ? null : 'n' in st ? st.n : st.r ? null : st.d ? addDays(st.d, 7) : null;
+const isDue = st => { const n = dueOn(st); return Boolean(n) && n <= today(); };
+let LOG = store.get('dsa.log', { hist: [] }), NOTES = store.get('dsa.notes', {});
+const logIt = e => { LOG.hist.push({ ...e, d: today(), t: Date.now() }); LOG.hist = LOG.hist.slice(-1000); store.set('dsa.log', LOG); };
+function setSolved(slug, on) {
+  const st = PROG[slug] || {};
+  if (on && !st.s) { st.s = true; st.r = false; st.d = today(); st.v = 0; st.n = addDays(today(), INTERVALS[0]); delete st.l; PROG[slug] = st; store.set('dsa.p', PROG); logIt({ slug, k: 'solve' }); }
+  if (!on && st.s) { st.s = false; st.r = false; delete st.d; delete st.v; delete st.n; delete st.l; PROG[slug] = st; store.set('dsa.p', PROG); }
+}
+function setMastered(slug, on) { const st = PROG[slug]; if (!st || !st.s) return; st.r = on; st.n = on ? null : today(); store.set('dsa.p', PROG); }
+function review(slug, ok) {
+  const st = PROG[slug]; if (!st || !st.s) return;
+  st.l = today();
+  if (ok) { st.v = (st.v || 0) + 1; if (st.v >= INTERVALS.length) { st.n = null; st.r = true; } else st.n = addDays(today(), INTERVALS[st.v]); }
+  else { st.v = 0; st.r = false; st.n = addDays(today(), INTERVALS[0]); }
+  store.set('dsa.p', PROG); logIt({ slug, k: 'review', ok });
+}
+function dueList() { return BANK.filter(p => isDue(PROG[p.slug])).sort((a, b) => dueOn(PROG[a.slug]).localeCompare(dueOn(PROG[b.slug])) || a.num - b.num); }
+function nextUps(n) {
+  const out = [];
+  for (const id of ORDER) for (const p of byTopic(id)) if (out.length < n && !solved(p) && !p.prem && (p.tier === 'top' || p.tier === 'must')) out.push(p);
+  for (const p of BANK) if (out.length < n && !solved(p) && !out.includes(p)) out.push(p);
+  return out;
+}
+function activeDays() { const s = new Set(); LOG.hist.forEach(e => e.d && s.add(e.d)); IV.hist.forEach(e => e.d && s.add(e.d)); Object.values(PROG).forEach(st => st && st.s && st.d && s.add(st.d)); return s; }
+function streak() { const s = activeDays(); let d = today(), n = 0; if (!s.has(d)) d = addDays(d, -1); while (s.has(d)) { n++; d = addDays(d, -1); } return n; }
 
 /* ---------------- views ---------------- */
 function viewHome() {
@@ -148,7 +181,7 @@ function viewHome() {
   <div class="grid2">
     <div class="card next"><div class="muted" style="font-size:14px">Next problem to solve</div>${nx ? `<div class="t"><a href="https://leetcode.com/problems/${nx.slug}/" target="_blank" rel="noopener">${nx.num}. ${esc(nx.title)}</a></div><div style="margin-top:4px">${badge(nx)} <span class="diff ${nx.diff}">${nx.diff}</span> · <a href="#t-${nx.topic}">${esc(TOPIC[nx.topic].n)}</a></div><p class="muted" style="margin:8px 0 0;font-size:14.5px">Read the topic’s strategies first, then give it 20 minutes before any hint.</p>` : '<div class="t">Everything is solved.</div>'}</div>
     <div class="card"><div class="muted" style="font-size:14px">Your progress</div><div class="stat"><b>${done} of ${total}</b><span>problems solved · top priority ${cntDone('top')} of ${cnt('top')} · must know ${cntDone('must')} of ${cnt('must')}</span></div><div class="bar2"><i style="width:${total ? done / total * 100 : 0}%"></i></div></div>
-    <div class="card"><div class="muted" style="font-size:14px">Due for a re-solve</div>${due.length ? `<div class="stat"><b>${due.length}</b><span>solved a week or more ago and not yet re-solved</span></div><a class="chip" style="margin-top:8px" href="#bank" data-due="1">See them in the bank</a>` : '<p style="margin:6px 0 0">Nothing due. Problems come back here 7 days after you tick “Solved”.</p>'}</div>
+    <div class="card"><div class="muted" style="font-size:14px">Reviews due</div>${due.length ? `<div class="stat"><b>${due.length}</b><span>solved problems waiting for a review · streak ${streak()} day${streak() === 1 ? '' : 's'}</span></div><a class="chip primary" style="margin-top:8px" href="#today">Review them</a>` : `<p style="margin:6px 0 0">Nothing due. A problem you solve comes back the next day, then after 3, 7, 14 and 30 days. <a href="#today">Today’s plan</a></p>`}</div>
   </div>
   <div class="card" style="margin-top:12px"><div class="muted" style="font-size:14px">Back up or move your progress</div><p style="margin:6px 0 10px">Progress is stored on this device. Turn on sync on the <a href="../../index.html">EagleHunt home page</a> to save it online and see it on your other devices. You can also export it as a file, and import it on another device.</p><div class="filters" style="margin:0"><button class="chip" type="button" id="bkExport">Export progress</button><label class="chip" style="cursor:pointer">Import progress<input type="file" id="bkImport" accept="application/json,.json" style="display:none"></label><span class="muted" id="bkMsg"></span></div></div>
   <h2>Practise without the topic label</h2>
@@ -260,7 +293,7 @@ function viewCheat() {
 /* ---------------- shell ---------------- */
 function renderSide(cur) {
   const link = (h, label, extra = '') => `<a href="#${h}" ${cur === h ? 'aria-current="page"' : ''}>${label}${extra}</a>`;
-  $('side').innerHTML = link('home', 'Overview') + `<div class="grp">Topics in order</div>` + TOPICS.map((t, i) => { const s = topicStats(t.id); return link('t-' + t.id, `${i + 1}. ${esc(t.n)}`, s.n ? `<span class="cnt">${s.d}/${s.n}</span><span class="mini"><i style="width:${s.d / s.n * 100}%"></i></span>` : ''); }).join('') + `<div class="grp">Reference</div>` + link('interview', 'Interview mode') + link('maps', 'Strategy maps') + link('bank', 'Problem bank') + link('cheat', 'Cheat sheet') + link('glossary', 'Glossary');
+  $('side').innerHTML = link('home', 'Overview') + link('today', 'Today', (n => n ? `<span class="cnt">${n} due</span>` : '')(dueList().length)) + link('progress', 'Readiness') + link('notes', 'Mistake log') + `<div class="grp">Topics in order</div>` + TOPICS.map((t, i) => { const s = topicStats(t.id); return link('t-' + t.id, `${i + 1}. ${esc(t.n)}`, s.n ? `<span class="cnt">${s.d}/${s.n}</span><span class="mini"><i style="width:${s.d / s.n * 100}%"></i></span>` : ''); }).join('') + `<div class="grp">Reference</div>` + link('interview', 'Interview mode') + link('maps', 'Strategy maps') + link('bank', 'Problem bank') + link('cheat', 'Cheat sheet') + link('glossary', 'Glossary');
 }
 /* ---------------- chooser and quiz (moved in from the old lab pages) ---------------- */
 function chooserInit(id) {
@@ -316,8 +349,9 @@ function viewProblem(slug) {
   return `<div class="muted" style="margin-top:22px"><a href="#t-${p.topic}">${esc(TOPIC[p.topic].n)}</a>${so ? ` · strategy: <a href="#t-${so.topic}" data-goto="${so.topic}:${so.k}">${esc(so.st.n)}</a>` : ''}</div>
   <h1 style="margin-top:6px">${p.num}. ${esc(p.title)}</h1>
   <div class="pmeta"><span class="diff ${p.diff}">${p.diff}</span>${badge(p)}<span class="muted">${esc(listsText(p))}</span>${p.prem ? '<span class="prem">Premium</span>' : ''}
-    <label><input type="checkbox" data-slug="${p.slug}" data-f="s" ${st.s ? 'checked' : ''}> Solved</label><label><input type="checkbox" data-slug="${p.slug}" data-f="r" ${st.r ? 'checked' : ''}> Re-solved</label>
+    <label><input type="checkbox" data-slug="${p.slug}" data-f="s" ${st.s ? 'checked' : ''}> Solved</label><label title="No more reviews"><input type="checkbox" data-slug="${p.slug}" data-f="r" ${st.r ? 'checked' : ''}> Mastered</label>
     <a class="chip" href="https://leetcode.com/problems/${p.slug}/" target="_blank" rel="noopener">Full statement on LeetCode ↗</a></div>
+  ${st.s ? `<div class="card revbox">${isDue(st) ? `<b>Review due.</b> Solve it again on LeetCode without opening the solution, then record how it went: <button class="chip primary" type="button" data-review="${p.slug}" data-ok="1">Solved it alone</button> <button class="chip" type="button" data-review="${p.slug}" data-ok="0">Needed help</button>` : dueOn(st) ? `Next review: <b>${fmtDay(dueOn(st))}</b> (review ${(st.v || 0) + 1} of ${INTERVALS.length}).` : 'Mastered: no more reviews for this one.'}</div>` : ''}
   ${w ? `<div class="grid2"><div class="card"><h3>The problem in short</h3><p style="margin:0">${tip(esc(w.ask))}</p></div><div class="card"><h3>How to spot it</h3>${li(w.signals)}</div></div>
   <h2>Try it first</h2><p class="lede">Give it 20 minutes on LeetCode before you read on. Stuck? Open one hint at a time.</p>
   ${w.hints.map((x, i) => `<details class="hint"><summary>Hint ${i + 1}</summary><p style="margin:8px 0 0">${tip(esc(x))}</p></details>`).join('')}` : `<p class="lede">The written explanation for this problem is not here yet.${so ? ' Its strategy card explains the idea.' : ''}</p>`}
@@ -329,6 +363,8 @@ function viewProblem(slug) {
     <dt>Complexity</dt><dd>${tip(esc(w.cx))}</dd>
     <dt>Bugs to avoid</dt><dd>${li(w.traps)}</dd>
     ${w.follow ? `<dt>If they ask more</dt><dd>${tip(esc(w.follow))}</dd>` : ''}</dl></details>` : ''}
+  <h2>My notes</h2><p class="lede" style="margin-bottom:8px">The bug you made, the idea you missed, the case you forgot. Saved as you type, and collected in the <a href="#notes">mistake log</a>.</p>
+  <textarea class="note" id="noteBox" data-slug="${p.slug}" rows="4" aria-label="My notes on ${esc(p.title)}">${esc((NOTES[p.slug] || {}).b || '')}</textarea><div class="muted" id="noteMsg" style="font-size:13.5px;min-height:1.2em"></div>
   ${so ? (tr => tr.length ? `<h2>Same strategy</h2><div class="trains">${tr.map(plink).join(' ')}</div>` : '')(trainedBy(so.topic, so.k).filter(x => x !== p)) : ''}
   <div class="filters" style="margin-top:24px">${prev ? `<a class="chip" href="#p-${prev.slug}">Previous: ${prev.num}. ${esc(prev.title)}</a>` : ''}${next ? `<a class="chip primary" href="#p-${next.slug}">Next: ${next.num}. ${esc(next.title)}</a>` : ''}</div>`;
 }
@@ -337,10 +373,10 @@ document.addEventListener('click', e => { const a = e.target.closest('a[data-got
 function route() {
   const h = (location.hash || '#home').slice(1) || 'home';
   let html;
-  if (h.startsWith('t-')) html = viewTopic(h.slice(2)); else if (h.startsWith('p-')) html = viewProblem(h.slice(2)); else if (h === 'selftest') html = viewSelftest(); else if (h === 'bank') html = viewBank(); else if (h === 'cheat') html = viewCheat(); else if (h === 'maps') html = viewMaps(); else if (h === 'interview') html = viewInterview(); else if (h === 'glossary') html = viewGlossary(); else html = viewHome();
-  const mob = `<div class="mobnav"><select class="sel" id="mobsel" aria-label="Go to"><option value="home">Overview</option>${TOPICS.map((t, i) => `<option value="t-${t.id}">${i + 1}. ${esc(t.n)}</option>`).join('')}<option value="interview">Interview mode</option><option value="maps">Strategy maps</option><option value="bank">Problem bank</option><option value="cheat">Cheat sheet</option><option value="glossary">Glossary</option></select></div>`;
+  if (h.startsWith('t-')) html = viewTopic(h.slice(2)); else if (h.startsWith('p-')) html = viewProblem(h.slice(2)); else if (h === 'selftest') html = viewSelftest(); else if (h === 'bank') html = viewBank(); else if (h === 'cheat') html = viewCheat(); else if (h === 'maps') html = viewMaps(); else if (h === 'interview') html = viewInterview(); else if (h === 'glossary') html = viewGlossary(); else if (h === 'today') html = viewToday(); else if (h === 'progress') html = viewProgress(); else if (h === 'notes') html = viewNotes(); else html = viewHome();
+  const mob = `<div class="mobnav"><select class="sel" id="mobsel" aria-label="Go to"><option value="home">Overview</option><option value="today">Today</option><option value="progress">Readiness</option><option value="notes">Mistake log</option>${TOPICS.map((t, i) => `<option value="t-${t.id}">${i + 1}. ${esc(t.n)}</option>`).join('')}<option value="interview">Interview mode</option><option value="maps">Strategy maps</option><option value="bank">Problem bank</option><option value="cheat">Cheat sheet</option><option value="glossary">Glossary</option></select></div>`;
   $('view').innerHTML = mob + html;
-  $('mobsel').value = h.startsWith('t-') || h === 'bank' || h === 'cheat' || h === 'maps' || h === 'interview' || h === 'glossary' ? h : 'home';
+  $('mobsel').value = h === 'today' || h === 'progress' || h === 'notes' || h.startsWith('t-') || h === 'bank' || h === 'cheat' || h === 'maps' || h === 'interview' || h === 'glossary' ? h : 'home';
   $('mobsel').addEventListener('change', e => { location.hash = e.target.value; });
   renderSide(h);
   if (h.startsWith('t-')) { labInit(topicAlgos(h.slice(2))); chooserInit(h.slice(2)); quizInit(h.slice(2)); }
@@ -355,12 +391,22 @@ function route() {
 }
 document.addEventListener('change', e => {
   const c = e.target; if (!c.dataset || !c.dataset.slug) return;
+  if (c.dataset.f === 's') setSolved(c.dataset.slug, c.checked); else setMastered(c.dataset.slug, c.checked);
   const st = PROG[c.dataset.slug] || {};
-  st[c.dataset.f] = c.checked; if (c.dataset.f === 's' && c.checked && !st.d) st.d = today(); if (c.dataset.f === 's' && !c.checked) { delete st.d; st.r = false; }
-  PROG[c.dataset.slug] = st; store.set('dsa.p', PROG);
+  if (c.dataset.f === 'r' && !st.s) c.checked = false;
   const tr = c.closest('tr'); if (tr) { tr.classList.toggle('done', !!st.s); const other = tr.querySelector('input[data-f="r"]'); if (other && !st.s) other.checked = false; }
   const h = (location.hash || '#home').slice(1); renderSide(h);
   if (h === 'bank') renderBankTable();
+  if (h === 'today' || h === 'progress' || h.startsWith('p-')) { const y = scrollY; route(); scrollTo(0, y); }
+});
+document.addEventListener('click', e => { const b = e.target.closest('[data-review]'); if (!b) return; review(b.dataset.review, b.dataset.ok === '1'); const y = scrollY; route(); scrollTo(0, y); });
+document.addEventListener('change', e => { if (e.target.id === 'goalSel') { store.set('dsa.goal', Number(e.target.value)); route(); } });
+let noteTimer = null;
+document.addEventListener('input', e => {
+  if (e.target.id !== 'noteBox') return;
+  const slug = e.target.dataset.slug, val = e.target.value, m = $('noteMsg'); if (m) m.textContent = '';
+  clearTimeout(noteTimer);
+  noteTimer = setTimeout(() => { if (val.trim()) NOTES[slug] = { b: val.slice(0, 20000) }; else delete NOTES[slug]; store.set('dsa.notes', NOTES); const m2 = $('noteMsg'); if (m2) m2.textContent = 'Saved.'; }, 600);
 });
 document.addEventListener('click', e => {
   const w = e.target.closest('button[data-watch]'); if (w) { const i = LS.algos.findIndex(a => a.id === w.dataset.watch); if (i >= 0) { labLoad(i); $('lab').scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth', block: 'start' }); } return; }
@@ -378,13 +424,14 @@ function initTheme() {
 window.addEventListener('hashchange', () => { labStop(); route(); });
 // Progress changed by sync (another device) or by another tab: reload it, and redraw unless a timed round is running.
 const reloadSaved = keys => {
-  if (!keys.some(k => k === 'dsa.p' || k === IVK)) return;
-  PROG = store.get('dsa.p', {}); IV = store.get(IVK, { hist: [] });
+  if (!keys.some(k => ['dsa.p', 'dsa.log', 'dsa.notes', IVK].includes(k))) return;
+  PROG = store.get('dsa.p', {}); IV = store.get(IVK, { hist: [] }); LOG = store.get('dsa.log', { hist: [] }); NOTES = store.get('dsa.notes', {});
+  if (document.activeElement && document.activeElement.id === 'noteBox') return;   // do not redraw under someone typing
   if (!((location.hash || '') === '#interview' && IVS.phase !== 'setup')) route();
 };
 addEventListener('eh:changed', e => reloadSaved(e.detail.keys));
 addEventListener('storage', e => { if (e.key) reloadSaved([e.key]); });
-function setTitle() { const h = (location.hash || '#home').slice(1); const t = h.startsWith('t-') && TOPIC[h.slice(2)] ? TOPIC[h.slice(2)].n : h.startsWith('p-') && BYSLUG[h.slice(2)] ? BYSLUG[h.slice(2)].num + '. ' + BYSLUG[h.slice(2)].title : ({ bank: 'Problem bank', maps: 'Strategy maps', interview: 'Interview mode', glossary: 'Glossary', cheat: 'Cheat sheet' })[h]; document.title = (t ? t + ' · ' : '') + 'DSA · EagleHunt'; }
+function setTitle() { const h = (location.hash || '#home').slice(1); const t = h.startsWith('t-') && TOPIC[h.slice(2)] ? TOPIC[h.slice(2)].n : h.startsWith('p-') && BYSLUG[h.slice(2)] ? BYSLUG[h.slice(2)].num + '. ' + BYSLUG[h.slice(2)].title : ({ bank: 'Problem bank', maps: 'Strategy maps', interview: 'Interview mode', glossary: 'Glossary', cheat: 'Cheat sheet', today: 'Today', progress: 'Readiness', notes: 'Mistake log' })[h]; document.title = (t ? t + ' · ' : '') + 'DSA · EagleHunt'; }
 window.addEventListener('hashchange', setTitle);
 const LCSLUG = Object.fromEntries(BANK.map(p => [p.num, p.slug]));
 // Everything the Playground of a topic can play: one entry per problem that has an animation,
@@ -487,6 +534,64 @@ function tip(escapedText) { const m = GRE.exec(escapedText); if (!m) return esca
   return escapedText.slice(0, m.index) + `<button type="button" class="term" data-term="${esc(g[0])}">${m[0]}</button>` + escapedText.slice(m.index + m[0].length); }
 document.addEventListener('click', e => { const b = e.target.closest('button.term'); const open = document.querySelector('.termpop'); if (open) open.remove(); if (!b) return; const g = GMAP.get(b.dataset.term.toLowerCase()); if (!g) return;
   const pop = document.createElement('div'); pop.className = 'termpop'; pop.innerHTML = `<b>${esc(g[0])}</b><div>${esc(g[1])}</div><a href="#glossary">All terms</a>`; const host = b.closest('dd,li,p'); if (host) host.appendChild(pop); else b.insertAdjacentElement('afterend', pop); });
+/* ---------------- today, readiness, mistake log ---------------- */
+function viewToday() {
+  const t = today(), due = dueList(), goal = store.get('dsa.goal', 3), sk = streak();
+  const newToday = LOG.hist.filter(e => e.k === 'solve' && e.d === t && PROG[e.slug] && PROG[e.slug].s).length;
+  const reviewedToday = LOG.hist.filter(e => e.k === 'review' && e.d === t).length;
+  const left = Math.max(0, goal - newToday), fresh = nextUps(left || 3);
+  const when = st => { const n = daysSince(dueOn(st)); return n <= 0 ? 'due today' : `${n} day${n > 1 ? 's' : ''} overdue`; };
+  const rrow = p => { const st = PROG[p.slug]; return `<tr><td class="t">${plink(p)} <a class="lcx" href="https://leetcode.com/problems/${p.slug}/" target="_blank" rel="noopener" title="Open on LeetCode">LC ↗</a></td><td><a href="#t-${p.topic}">${esc(TOPIC[p.topic].n)}</a></td><td class="muted">${when(st)} · review ${(st.v || 0) + 1} of ${INTERVALS.length}</td><td style="white-space:nowrap"><button class="chip primary" type="button" data-review="${p.slug}" data-ok="1">Solved it alone</button> <button class="chip" type="button" data-review="${p.slug}" data-ok="0">Needed help</button></td></tr>`; };
+  return `<h1>Today</h1>
+  <p class="lede">Reviews first, then new problems. For a review, solve the problem again on LeetCode without opening the solution, then record how it went. A problem comes back after 1, 3, 7, 14 and 30 days; after five clean reviews it is mastered.</p>
+  <div class="grid2">
+    <div class="card"><div class="muted" style="font-size:14px">Streak</div><div class="stat"><b>${sk} day${sk === 1 ? '' : 's'}</b><span>in a row with a solve, a review or an interview round</span></div></div>
+    <div class="card"><div class="muted" style="font-size:14px">Done today</div><div class="stat"><b>${newToday} new · ${reviewedToday} reviewed</b><span>goal: <select class="sel" id="goalSel" aria-label="New problems a day">${[1, 2, 3, 4, 5, 6, 8, 10].map(n => `<option value="${n}" ${n === goal ? 'selected' : ''}>${n}</option>`).join('')}</select> new problem${goal === 1 ? '' : 's'} a day</span></div></div>
+  </div>
+  <h2>Reviews due${due.length ? ` (${due.length})` : ''}</h2>
+  ${due.length ? `<div class="tw"><table class="tbl"><thead><tr><th>Problem</th><th>Topic</th><th>When</th><th>How did it go?</th></tr></thead><tbody>${due.map(rrow).join('')}</tbody></table></div>` : '<p>No reviews due. A problem you solve comes back here the next day.</p>'}
+  <h2>${left ? `New problems (${left} to reach your goal)` : 'Goal reached: more if you like'}</h2>
+  <p class="lede">Next in course order, top priority and must-know first. Tick Solved when you solve one.</p>
+  ${table(fresh, true)}`;
+}
+function topicReady(id) {
+  const core = byTopic(id).filter(p => p.tier === 'top' || p.tier === 'must');
+  const done = core.filter(solved);
+  // Held: mastered, or passed a review, or solved and not yet reviewed and not yet due. A review that needed help un-holds it.
+  const held = done.filter(p => { const st = PROG[p.slug]; return st.r || (st.v || 0) >= 1 || (!st.l && !isDue(st)); });
+  const late = done.filter(p => isDue(PROG[p.slug]) && daysSince(dueOn(PROG[p.slug])) >= 3).length;
+  const rev = LOG.hist.filter(e => e.k === 'review' && BYSLUG[e.slug] && BYSLUG[e.slug].topic === id), pass = rev.filter(e => e.ok).length;
+  const iv = IV.hist.filter(e => e.topic === id), ivOk = iv.filter(e => e.ok).length;
+  return { core: core.length, done: done.length, held: held.length, late, rev: rev.length, pass, iv: iv.length, ivOk };
+}
+function viewProgress() {
+  const rows = TECH.map(t => ({ t, ...topicReady(t.id) }));
+  const core = rows.reduce((n, r) => n + r.core, 0), held = rows.reduce((n, r) => n + r.held, 0), pct = core ? Math.round(held / core * 100) : 0;
+  const share = r => r.core ? r.held / r.core : 0;
+  const reasons = r => {
+    const out = [];
+    if (r.late >= 2) out.push(`${r.late} reviews overdue by 3 days or more`);
+    if (r.rev >= 3 && r.pass / r.rev < 0.6) out.push(`${r.rev - r.pass} of ${r.rev} reviews needed help`);
+    if (r.iv >= 3 && r.ivOk / r.iv < 0.5) out.push(`in interview mode you picked the right technique ${r.ivOk} of ${r.iv} times`);
+    return out;
+  };
+  const weak = rows.filter(r => (r.done || r.iv) && reasons(r).length).sort((a, b) => share(a) - share(b)).slice(0, 4);
+  const status = r => !r.done && !r.iv ? '<span class="muted">Not started</span>' : reasons(r).length ? '<b style="color:var(--bad)">Weak</b>' : share(r) >= 0.8 ? '<b style="color:var(--good)">Strong</b>' : 'Building';
+  return `<h1>Readiness</h1>
+  <p class="lede">How ready you are, topic by topic. Core problems are the top-priority and must-know ones. You <b>hold</b> a core problem once you have solved it and are on track with its reviews: not yet due, or a review passed. A review that needed help un-holds it until you pass the next one. Readiness is the share of core problems you hold. A topic is a weak spot when you forget it (reviews needing help or left overdue) or confuse it (wrong technique in interview mode), not just because you have not reached it yet.</p>
+  <div class="grid2">
+    <div class="card"><div class="muted" style="font-size:14px">Readiness</div><div class="stat"><b>${pct}%</b><span>${held} of ${core} core problems held</span></div><div class="bar2"><i style="width:${pct}%"></i></div></div>
+    <div class="card"><div class="muted" style="font-size:14px">Weak spots</div>${weak.length ? `<ul class="sig">${weak.map(r => `<li><a href="#t-${r.t.id}">${esc(r.t.n)}</a>: ${esc(reasons(r).join('; '))}.</li>`).join('')}</ul>` : '<p style="margin:6px 0 0">None found. A topic shows up here when its reviews need help, go overdue, or you pick the wrong technique for it in interview mode.</p>'}</div>
+  </div>
+  <h2>By topic</h2>
+  <div class="tw"><table class="tbl"><thead><tr><th>Topic</th><th>Core solved</th><th>Held</th><th>Reviews passed</th><th>Right technique in interview mode</th><th>Status</th></tr></thead><tbody>${rows.map(r => `<tr><td><a href="#t-${r.t.id}">${esc(r.t.n)}</a></td><td>${r.done} / ${r.core}</td><td>${r.held}</td><td>${r.rev ? `${r.pass} / ${r.rev}` : '–'}</td><td>${r.iv ? `${r.ivOk} / ${r.iv}` : '–'}</td><td>${status(r)}</td></tr>`).join('')}</tbody></table></div>`;
+}
+function viewNotes() {
+  const list = Object.entries(NOTES).filter(([s, n]) => BYSLUG[s] && n && n.b).map(([s, n]) => [BYSLUG[s], n.b]).sort(([a], [b]) => ORDER.indexOf(a.topic) - ORDER.indexOf(b.topic) || a.num - b.num);
+  return `<h1>Mistake log</h1>
+  <p class="lede">Your notes from the problem pages: the bug you made, the idea you missed, the case you forgot. Read them before an interview. To add one, use the notes box at the bottom of any problem page.</p>
+  ${list.length ? list.map(([p, b]) => `<div class="card" style="margin-top:10px"><div class="t">${plink(p)} <span class="muted">· <a href="#t-${p.topic}">${esc(TOPIC[p.topic].n)}</a></span></div><p style="margin:6px 0 0;white-space:pre-wrap">${esc(b)}</p></div>`).join('') : '<p>No notes yet.</p>'}`;
+}
 function viewGlossary() { return `<h1>Glossary</h1><p class="lede">Every technical word used in this handbook, in plain English. In topic pages, tap an underlined word to see its meaning.</p><div class="tw"><table class="tbl"><thead><tr><th>Term</th><th>Meaning</th></tr></thead><tbody>${GLOSS.map(g => `<tr><td><b>${esc(g[0])}</b></td><td>${esc(g[1])}</td></tr>`).join('')}</tbody></table></div>`; }
 
 /* ---------------- interview mode ---------------- */
@@ -543,7 +648,7 @@ function ivRender() {
   const also = $('ivAlsoOk'); if (also) also.addEventListener('click', () => { IVS.chosen = p.topic; IVS.override = true; ivRender(); });
   box.querySelectorAll('[data-res]').forEach(b => b.addEventListener('click', () => { const solvedIt = b.dataset.res === '1', secs = IVS.limit - IVS.left;
     IV.hist.push({ slug: p.slug, num: p.num, title: p.title, topic: p.topic, chosen: IVS.override ? p.topic : IVS.chosen, ok: IVS.chosen === p.topic, solved: solvedIt, secs, d: today(), t: Date.now() }); IV.hist = IV.hist.slice(-200); store.set(IVK, IV);
-    if (solvedIt) { const s2 = PROG[p.slug] || {}; if (!s2.s) { s2.s = true; s2.d = today(); PROG[p.slug] = s2; store.set('dsa.p', PROG); } }
+    if (solvedIt) setSolved(p.slug, true);
     IVS.phase = 'setup'; IVS.override = false; route(); }));
   $('ivPause').addEventListener('click', () => { IVS.paused = !IVS.paused; if (!IVS.paused) IVS.end = Date.now() + IVS.left * 1000; ivRender(); });
   $('ivSkip').addEventListener('click', () => { IVS.phase = 'setup'; IVS.override = false; route(); });

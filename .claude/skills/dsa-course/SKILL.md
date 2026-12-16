@@ -149,3 +149,10 @@ What it cannot check, so a reviewer must: that the explanation is correct and cl
 - Interview mode judges the topic only, and its timer drifts when the tab is in the background.
 - Re-solve is a single box; there is no 3 / 10 / 30 day review schedule.
 - "Today" for progress is in UTC.
+
+## Progress, reviews and sync (page logic in `index.html`)
+
+- `dsa.p[slug]`: `s` solved, `d` date solved, `v` reviews passed, `n` next review date (`null` = mastered), `l` last review, `r` mastered. Records without `n` are older ones: due 7 days after `d`.
+- Always change progress through `setSolved`, `setMastered` and `review`; they also write the log (`dsa.log`, synced as `attempts`). Writing `PROG` directly skips the log and the review schedule.
+- `dsa.notes[slug].b` is the mistake log (synced as `notes`). Settings (`dsa.goal`, filters, theme) stay per device.
+- Every write goes through `store.set`, which tells `EH.sync`. A new synced key needs an entry in the registry's `sync` block and a reload line in `reloadSaved`.
