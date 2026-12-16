@@ -12,7 +12,7 @@ Everything runs in the browser: the courses, Interview mode and your progress. T
 
 **Any static host**: serve the `web/` folder as it is. There is no build step. HTTPS is required for offline support and installation.
 
-Progress sync with PostgreSQL (Neon) is planned; see `docs/ECOSYSTEM.md`.
+Progress syncs through the API at `/api/*` (same Worker) into Neon PostgreSQL, and a daily reminder is sent by the Worker's schedule. One-time set-up of the reminder: `DATABASE_URL='...' node tools/setup-push.mjs`. Design: `docs/ECOSYSTEM.md`.
 
 ## Install on iPhone
 

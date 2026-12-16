@@ -206,5 +206,6 @@
     status: () => status,
     on: fn => { listeners.add(fn); return () => listeners.delete(fn); },
     now, touched, connect, disconnect, exportData,
+    request: (path, opts) => api(path, opts),   // an authorised call to /api/<path>, for other core files
   };
 })();

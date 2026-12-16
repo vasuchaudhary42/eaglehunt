@@ -1,6 +1,6 @@
 // Offline support for every EagleHunt page. Bump VERSION whenever you deploy changed files.
 // The course files come from courses/registry.js, so adding a course needs no edit here.
-const VERSION = 'eaglehunt-v4';
+const VERSION = 'eaglehunt-v5';
 importScripts('courses/registry.js');
 const CORE = [
   './',
@@ -9,6 +9,7 @@ const CORE = [
   'courses/registry.js',
   'core/style.css',
   'core/sync.js',
+  'core/push.js',
   'core/fonts/fonts.css',
   'core/fonts/atkinson-hyperlegible-latin-400-normal.woff2',
   'core/fonts/atkinson-hyperlegible-latin-700-normal.woff2',
@@ -45,5 +46,21 @@ self.addEventListener('fetch', e => {
     const hit = await cache.match(req, { ignoreSearch: true });
     const fresh = fetch(req).then(plain).then(res => { if (res.ok) cache.put(req, res.clone()); return res; }).catch(() => hit);
     return hit || fresh;
+  }));
+});
+// The daily reminder (api/app.mjs sendReminders). Tapping it opens the course's Today page.
+self.addEventListener('push', e => {
+  let m = {};
+  try { m = e.data ? e.data.json() : {}; } catch (err) { m = { body: e.data ? e.data.text() : '' }; }
+  e.waitUntil(self.registration.showNotification(m.title || 'EagleHunt', {
+    body: m.body || '', icon: 'core/icons/icon-192.png', badge: 'core/icons/icon-192.png', tag: 'eh-daily', data: { url: m.url || '' },
+  }));
+});
+self.addEventListener('notificationclick', e => {
+  e.notification.close();
+  const url = new URL((e.notification.data && e.notification.data.url) || '', self.registration.scope).href;
+  e.waitUntil(self.clients.matchAll({ type: 'window', includeUncontrolled: true }).then(wins => {
+    const w = wins.find(x => x.url.startsWith(self.registration.scope) && 'focus' in x);
+    return w ? w.navigate(url).then(x => (x || w).focus()) : self.clients.openWindow(url);
   }));
 });

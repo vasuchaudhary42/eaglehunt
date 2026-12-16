@@ -41,6 +41,7 @@ eaglehunt/
 ├── package.json              The Neon driver; wrangler and postgres for local runs and tests
 ├── mobile/                   (optional, later) Capacitor project for an Android APK
 ├── tools/check.js            Checks every course and the registry; also the Cloudflare build command
+├── tools/setup-push.mjs      One-time reminder set-up: table, keys stored as Worker secrets
 ├── docs/ECOSYSTEM.md         This file
 ├── .claude/skills/           eaglehunt (repo and recipes), dsa-course (DSA contract)
 └── CLAUDE.md
@@ -55,11 +56,11 @@ Why this shape:
 
 ## 4. Phones
 
-- **Now, free, both phones**: open the site and install it (Safari: Share → Add to Home Screen; Chrome: Install app). It runs full-screen and offline.
-- **Reminders**: installed web apps can show notifications on Android, and on iPhone since iOS 16.4. A daily "reviews due" reminder needs a push sender; that can be a free Cloudflare scheduled job later.
-- **Android APK, optional**: Capacitor wraps `web/` into an APK you install directly. Free. Worth it only if the installed website falls short.
-- **iPhone native app**: not planned. TestFlight and the App Store need a paid Apple Developer account. Without it, Xcode builds expire after 7 days.
-- **Data on the phone**: kept on the device and synced to the API. iOS may clear a web app's storage when space is short, so the server copy is the backup.
+- **Install the website itself** (free, both phones): the home page shows an **Install** button where the browser offers one (Chrome, Edge, Android), and the Add to Home Screen steps on iPhone. Installed, it runs full screen and offline.
+- **Daily reminder** (built 2026-12-16): one notification at a time you pick, only on days with reviews due; tapping it opens Today. The Worker's schedule runs every 30 minutes (`wrangler.jsonc` triggers) and sends Web Push (`api/push.mjs`: RFC 8291 encryption, RFC 8292 VAPID signing, WebCrypto only, checked byte for byte against the RFC's worked example). One-time set-up: `tools/setup-push.mjs`. On iPhone, reminders work only in the installed app (iOS 16.4+).
+- **No Android APK**: decided 2026-12-16. The installed website already has full screen, offline use and notifications on Android, so an APK adds a build toolchain and nothing for the user. Revisit only if something the installed site cannot do is needed.
+- **No iPhone native app**: TestFlight and the App Store need a paid Apple Developer account.
+- **Data on the phone**: kept on the device and synced. iOS may clear a web app's storage when space is short; the server copy is the backup, and the app asks the browser to keep its storage (`navigator.storage.persist`).
 
 ## 5. Database
 
@@ -77,6 +78,7 @@ Every table carries `course`, so a new course needs no new table.
 | `practice_rounds` | timed rounds: method chosen, right or not, solved, seconds | methods you mistake under time pressure |
 | `answers` | quiz, drill and predict answers: right or not | weak ideas |
 | `notes` | your text per unit | mistake log |
+| `push_subscriptions` (00002) | per device with reminders on: push address and keys, local hour, time-zone offset, last day checked | the daily reminder |
 | `daily_activity` (a view) | per day: units done, reviews, minutes, rounds, answers; worked out from the three event tables, so it never disagrees with them | streak, on pace or not |
 
 Columns that are queried (status, dates) are real columns; the rest of a unit's record is `state` (JSON), so the app can add a field without a migration. Every row also has `changed_at`, the server's clock, which a pull reads; `updated_at` is the device's clock, which decides the newer change.
@@ -94,6 +96,7 @@ Migrations are numbered up/down pairs (`00001_init`), run with `psql` from your 
 | `GET /api/sync?since=…` | everything changed since the last sync |
 | `POST /api/sync` | the device's changes |
 | `GET /api/export` | all your data as JSON |
+| `GET /api/push/key`, `POST /api/push/subscribe`, `POST /api/push/unsubscribe`, `POST /api/push/test` | the daily reminder: the server's public key, turn on or off for this device, send a test now |
 
 Every route except health needs the access key, sent as `Authorization: Bearer <key>`. A pull re-reads 2 minutes before `since`, so a row saved during the last pull is not missed; merging is safe to repeat.
 
@@ -116,7 +119,7 @@ DSA is the reference. The full table and the step-by-step recipe for a new cours
 | 2 | Neon project, first migration, the API in the same Worker, with the access key | code done 2026-12-15 (11 API tests pass on local PostgreSQL); you create Neon, run the migration, set two secrets | |
 | 3 | Web app: `core/sync.js`, access key prompt, first upload of existing progress | done 2026-12-15 (two-device test in Chrome) | |
 | 4 | Spaced reviews, Today, Readiness, Weak spots, Mistake log | done 2026-12-16, worked out on the device (no server routes needed), tested on two devices | |
-| 5 | Phones: install the site; reminders; optional Android APK | me, you test | one session |
+| 5 | Phones: install card, daily reminder (Web Push, every-30-minute schedule); no APK, by decision | done 2026-12-16 (16 API tests); you run `tools/setup-push.mjs` once | |
 | 6+ | New courses, one at a time, by the recipe | me and agents | per course: two sessions plus one agent run |
 
 Each phase works on its own: after phase 1 the site is live, after phase 3 your progress follows you across devices.

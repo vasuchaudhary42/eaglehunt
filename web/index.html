@@ -29,6 +29,9 @@
 .sync input{flex:1 1 260px;min-width:0;font:inherit;padding:8px 10px;border-radius:10px;border:1.5px solid var(--line);background:var(--paper);color:var(--ink)}
 .sync .msg{margin-top:8px;font-size:14.5px;min-height:1.2em}
 .sync .msg.bad{color:var(--bad,#c0392b)}
+.cards2{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:14px;margin-top:14px;max-width:1080px}
+.cards2 .sync{margin-top:0;max-width:none}
+.sync select{font:inherit;padding:6px 8px;border-radius:10px;border:1.5px solid var(--line);background:var(--paper);color:var(--ink)}
 </style>
 </head>
 <body>
@@ -38,9 +41,11 @@
   <p class="lede">Your study space for interview preparation. Pick a course. Your progress is saved on this device first, and online once sync is on.</p>
   <div class="courses" id="courses"></div>
   <section class="card sync" id="sync" aria-live="polite"></section>
+  <div class="cards2"><section class="card sync" id="remind" aria-live="polite"></section><section class="card sync" id="install" hidden></section></div>
 </main>
 <script src="courses/registry.js"></script>
 <script src="core/sync.js"></script>
+<script src="core/push.js"></script>
 <script>
 const esc = s => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 const read = k => { try { return JSON.parse(localStorage.getItem(k)); } catch (e) { return null; } };
@@ -86,8 +91,66 @@ function renderSync() {
   });
   document.getElementById('syncOff').addEventListener('click', () => { S.disconnect(); renderSync(); });
 }
+S.on(() => renderRemind());
 S.on(st => { const msg = document.getElementById('syncMsg'); if (!msg || !S.connected() || st.state === 'badkey') { renderSync(); return; } msg.className = `msg ${st.state === 'error' || st.state === 'offline' ? 'bad' : ''}`; msg.textContent = say(st); });
 renderSync();
+
+// ---------- daily reminder card ----------
+const R = EH.reminders, rbox = document.getElementById('remind');
+const hourName = h => new Date(2000, 0, 1, h).toLocaleTimeString([], { hour: 'numeric', minute: '2-digit' });
+const hourSel = sel => `<select id="remHour" aria-label="Reminder time">${Array.from({ length: 17 }, (_, i) => i + 6).map(h => `<option value="${h}" ${h === sel ? 'selected' : ''}>${hourName(h)}</option>`).join('')}</select>`;
+async function renderRemind() {
+  const head = '<h2>Daily reminder</h2>';
+  if (!R.supported()) {
+    rbox.innerHTML = head + (R.isIOS && !R.installed()
+      ? '<p class="muted">On iPhone, reminders work in the installed app. Install EagleHunt (see the next card), open it from the Home Screen, and turn the reminder on there.</p>'
+      : '<p class="muted">This browser cannot show reminders. Chrome, Edge, Firefox and Safari can.</p>');
+    return;
+  }
+  if (!S.connected()) { rbox.innerHTML = head + '<p class="muted">Turn on sync first: the reminder is sent by the server, on days when reviews are due.</p>'; return; }
+  const sub = await R.current().catch(() => null), on = sub && R.saved();
+  const blocked = Notification.permission === 'denied';
+  rbox.innerHTML = head + (on
+    ? `<p class="muted">On: one notification at <b>${hourName(R.saved().hour)}</b> on days with reviews due. Tap it to open Today.</p>
+       <form id="remForm">${hourSel(R.saved().hour)}<button class="chip" type="submit">Change time</button><button class="chip" type="button" id="remTest">Send a test</button><button class="chip" type="button" id="remOff">Turn off</button></form>`
+    : `<p class="muted">One notification a day, only when reviews are due, at the time you pick.${blocked ? ' Notifications are blocked for this site: allow them in the browser settings first.' : ''}</p>
+       <form id="remForm">${hourSel(8)}<button class="chip primary" type="submit">Turn on reminder</button></form>`)
+    + '<div class="msg" id="remMsg"></div>';
+  const msg = (t, bad) => { const m = document.getElementById('remMsg'); m.className = `msg ${bad ? 'bad' : ''}`; m.textContent = t; };
+  document.getElementById('remForm').addEventListener('submit', async e => {
+    e.preventDefault(); const h = Number(document.getElementById('remHour').value);
+    msg('Setting it up…');
+    try { await R.enable(h); await renderRemind(); msg(`Done: you will get it at ${hourName(h)} when reviews are due.`); }
+    catch (err) { msg(err.message, true); }
+  });
+  const t = document.getElementById('remTest');
+  if (t) t.addEventListener('click', async () => { msg('Sending…'); try { const r = await R.test(); msg(r.sent ? `Sent to ${r.sent} of ${r.devices} device${r.devices === 1 ? '' : 's'}. It should arrive within a minute.` : 'The push service did not accept it. Turn the reminder off and on again.', !r.sent); } catch (err) { msg(err.message, true); } });
+  const off = document.getElementById('remOff');
+  if (off) off.addEventListener('click', async () => { await R.disable(); renderRemind(); });
+}
+renderRemind();
+
+// ---------- install card ----------
+const ibox = document.getElementById('install');
+let installEvent = null;
+function renderInstall() {
+  if (R.installed()) { ibox.hidden = true; return; }
+  if (installEvent) {
+    ibox.hidden = false;
+    ibox.innerHTML = '<h2>Install as an app</h2><p class="muted">Opens full screen from your Home Screen or dock, works offline.</p><div class="acts"><button class="chip primary" type="button" id="doInstall">Install EagleHunt</button></div>';
+    document.getElementById('doInstall').addEventListener('click', async () => { installEvent.prompt(); await installEvent.userChoice.catch(() => {}); installEvent = null; renderInstall(); });
+    return;
+  }
+  if (R.isIOS) {
+    ibox.hidden = false;
+    ibox.innerHTML = '<h2>Install as an app</h2><p class="muted">In Safari, tap <b>Share</b>, then <b>Add to Home Screen</b>. Open EagleHunt from the Home Screen: it runs full screen, works offline, and can show the daily reminder.</p>';
+    return;
+  }
+  ibox.hidden = true;
+}
+addEventListener('beforeinstallprompt', e => { e.preventDefault(); installEvent = e; renderInstall(); });
+addEventListener('appinstalled', () => { installEvent = null; renderInstall(); });
+renderInstall();
 setInterval(() => { const st = S.status(); if (S.connected() && st.state === 'ok') { const msg = document.getElementById('syncMsg'); if (msg) msg.textContent = say(st); } }, 30000);
 // Theme: the same setting as inside the courses.
 const applyTheme = t => { document.documentElement.dataset.theme = t; document.getElementById('theme').textContent = t === 'dark' ? 'Light mode' : 'Dark mode'; };

@@ -12,14 +12,15 @@ The web app is static (no build step, works offline) and lives in `web/`. Everyt
 | `web/index.html` | Home: the list of courses with progress. Also sends old DSA links (`#p-…`, `#t-…`) to the DSA course |
 | `web/courses/registry.js` | The list of courses and every file each one serves. Home, `sw.js` and the checks read it |
 | `web/courses/<id>/` | One course: its own `index.html`, its content, its `check.js`. DSA's rules: `dsa-course` skill |
-| `web/core/` | Shared by every course: `style.css`, `fonts/`, `icons/`, `sync.js` (progress across devices; a course opts in with a `sync` entry in the registry and calls `EH.sync.touched(key)` after saving) |
+| `web/core/` | Shared by every course: `style.css`, `fonts/`, `icons/`, `push.js` (daily reminder sign-up), `sync.js` (progress across devices; a course opts in with a `sync` entry in the registry and calls `EH.sync.touched(key)` after saving) |
 | `web/sw.js` | Offline cache: the core files plus every file in the registry |
 | `api/app.mjs` | The API: plain Request -> Response, takes `db.query(text, params)`, so it runs on any host |
-| `api/worker.mjs`, `wrangler.jsonc` | The Cloudflare Worker: `web/` as static files, `/api/*` to the API with Neon. Secrets `DATABASE_URL`, `ACCESS_KEY` live in the Cloudflare dashboard only |
+| `api/push.mjs` | Web Push (RFC 8291 encryption, RFC 8292 VAPID) with WebCrypto only; the daily reminder uses it |
+| `api/worker.mjs`, `wrangler.jsonc` | The Cloudflare Worker: `web/` as static files, `/api/*` to the API with Neon. Also the every-30-minute schedule for reminders. Secrets `DATABASE_URL`, `ACCESS_KEY`, `VAPID_PUBLIC_KEY`, `VAPID_PRIVATE_KEY` live on Cloudflare only (`tools/setup-push.mjs` makes the VAPID pair) |
 | `api/dev-server.mjs` | Local run of the site and API on a local PostgreSQL; `localhost` and `127.0.0.1` act as two devices |
 | `api/test.mjs` | API tests against a local PostgreSQL (`TEST_DATABASE_URL=... npm run test:api`); refuses any non-local host |
 | `db/migrations/` | PostgreSQL migrations, `NNNNN_name.up.sql` / `.down.sql` |
-| `mobile/` | Not built: an optional Android app |
+| `mobile/` | No app is built: the installed website is the phone app (see its README) |
 | `tools/check.js` | Runs every course's check plus the registry check |
 | `docs/ECOSYSTEM.md` | The design: parts, layout, free hosting, database, API, plan |
 

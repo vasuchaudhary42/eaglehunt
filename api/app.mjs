@@ -1,9 +1,10 @@
 // EagleHunt API. Plain Request -> Response, no framework, no host-specific code:
 // api/worker.mjs runs it on Cloudflare with Neon; api/test.mjs runs it against a local PostgreSQL.
 //
-// handle(request, { db, accessKey })
+// handle(request, { db, accessKey, push })
 //   db.query(text, params) -> Promise<rows[]>   ($1, $2 ... placeholders)
 //   accessKey                                   the one secret every device sends as "Authorization: Bearer <key>"
+//   push                                        { publicKey, privateJwk, subject, fetch? } for reminders, or null
 //
 // Routes (design: docs/ECOSYSTEM.md, section 6):
 //   GET   /api/health         no key; says whether the key and the database are set up
@@ -12,6 +13,13 @@
 //   GET   /api/sync?since=    everything the server stored after `since` (ISO time), plus `now` for next time
 //   POST  /api/sync           { progress?, notes?, attempts?, practice_rounds?, answers? }
 //   GET   /api/export         all data, as one JSON file
+//   GET   /api/push/key       the public key a browser needs to subscribe to reminders
+//   POST  /api/push/subscribe { endpoint, keys: { p256dh, auth }, hour, tz_offset }
+//   POST  /api/push/unsubscribe { endpoint }
+//   POST  /api/push/test      send a test reminder to every subscribed device now
+// sendReminders({ db, push, now }) runs from the Worker's schedule every 30 minutes.
+
+import { sendPush } from './push.mjs';
 
 const MAX_BODY = 2_000_000;     // bytes
 const MAX_ROWS = 5_000;         // per table per request
@@ -172,7 +180,7 @@ async function patchMe(db, body) {
   return rows[0];
 }
 
-async function push(db, body) {
+async function pushSync(db, body) {
   const pid = await ownerId(db);
   const known = [...Object.keys(STATE), ...Object.keys(EVENTS)];
   const unknown = Object.keys(body).filter(k => !known.includes(k));
@@ -196,7 +204,7 @@ async function push(db, body) {
   return { stored };
 }
 
-async function pull(db, since, all) {
+async function pullSync(db, since, all) {
   const pid = await ownerId(db);
   let from = '1970-01-01T00:00:00Z';
   if (!all && since) from = time(since);
@@ -236,7 +244,84 @@ async function readBody(request) {
   return body;
 }
 
-export async function handle(request, { db, accessKey }) {
+// ---------- reminders ----------
+const GONE = [404, 410];   // the browser dropped the subscription
+const pushReady = push => Boolean(push && push.publicKey && push.privateJwk && push.subject);
+
+async function subscribe(db, body) {
+  const pid = await ownerId(db);
+  const endpoint = text(body.endpoint, 1000);
+  if (!endpoint || !/^https:\/\//.test(endpoint)) throw bad('endpoint must be an https URL');
+  const keys = body.keys || {};
+  const p256dh = text(keys.p256dh, 200), auth = text(keys.auth, 100);
+  if (!p256dh || !auth) throw bad('keys.p256dh and keys.auth are needed');
+  const hour = int(body.hour, 23);
+  if (hour === null) throw bad('hour must be 0 to 23');
+  if (!Number.isInteger(body.tz_offset) || Math.abs(body.tz_offset) > 840) throw bad('tz_offset must be minutes, -840 to 840');
+  await db.query(
+    `INSERT INTO push_subscriptions (endpoint, profile_id, p256dh, auth, hour, tz_offset) VALUES ($1, $2, $3, $4, $5, $6)
+     ON CONFLICT (endpoint) DO UPDATE SET p256dh = excluded.p256dh, auth = excluded.auth, hour = excluded.hour,
+       tz_offset = excluded.tz_offset, last_sent = NULL, updated_at = now()`,
+    [endpoint, pid, p256dh, auth, hour, body.tz_offset],
+  );
+  return { ok: true, hour };
+}
+
+// The device's local date and time for a subscription.
+const localNow = (now, tzOffset) => { const d = new Date(now.getTime() - tzOffset * 60_000); return { day: d.toISOString().slice(0, 10), hour: d.getUTCHours(), minute: d.getUTCMinutes() }; };
+
+// Reviews due by a local date. Older records have no next_review: they are due 7 days after solving.
+async function dueByCourse(db, pid, day) {
+  return db.query(
+    `SELECT course, count(*)::int AS n FROM unit_progress
+     WHERE profile_id = $1 AND status = 'solved'
+       AND coalesce(next_review, CASE WHEN coalesce((state->>'r')::boolean, false) OR state ? 'n' OR first_done IS NULL THEN NULL ELSE first_done + 7 END) <= $2::date
+     GROUP BY course ORDER BY n DESC`,
+    [pid, day],
+  );
+}
+
+const reminderText = due => {
+  const n = due.reduce((t, r) => t + r.n, 0);
+  return { title: 'EagleHunt', body: `${n} review${n === 1 ? '' : 's'} due today. A few minutes now keeps your streak going.`, url: `courses/${due[0].course}/index.html#today` };
+};
+
+async function deliver(db, push, sub, message) {
+  const status = await sendPush(sub, message, push, push.fetch || fetch).catch(() => 0);
+  if (GONE.includes(status)) await db.query('DELETE FROM push_subscriptions WHERE endpoint = $1', [sub.endpoint]);
+  return status >= 200 && status < 300;
+}
+
+export async function sendReminders({ db, push, now = new Date() }) {
+  if (!db || !pushReady(push)) return { checked: 0, sent: 0 };
+  const subs = await db.query('SELECT endpoint, profile_id, p256dh, auth, hour, tz_offset, last_sent::text AS last_sent FROM push_subscriptions');
+  let checked = 0, sent = 0;
+  for (const sub of subs) {
+    const local = localNow(now, sub.tz_offset);
+    if (local.hour !== sub.hour || local.minute >= 30 || sub.last_sent === local.day) continue;
+    checked++;
+    await db.query('UPDATE push_subscriptions SET last_sent = $2::date WHERE endpoint = $1', [sub.endpoint, local.day]);
+    const due = await dueByCourse(db, sub.profile_id, local.day);
+    if (due.length && await deliver(db, push, sub, reminderText(due))) sent++;
+  }
+  return { checked, sent };
+}
+
+async function pushTest(db, push) {
+  const pid = await ownerId(db);
+  const subs = await db.query('SELECT endpoint, p256dh, auth, tz_offset FROM push_subscriptions WHERE profile_id = $1', [pid]);
+  if (!subs.length) throw bad('no device has reminders on');
+  let sent = 0;
+  for (const sub of subs) {
+    const due = await dueByCourse(db, pid, localNow(new Date(), sub.tz_offset).day);
+    const n = due.reduce((t, r) => t + r.n, 0);
+    const message = { title: 'EagleHunt (test)', body: `Reminders work. ${n} review${n === 1 ? '' : 's'} due today.`, url: due.length ? `courses/${due[0].course}/index.html#today` : '' };
+    if (await deliver(db, push, sub, message)) sent++;
+  }
+  return { devices: subs.length, sent };
+}
+
+export async function handle(request, { db, accessKey, push = null }) {
   const url = new URL(request.url);
   const path = url.pathname.replace(/\/+$/, '');
   const m = request.method;
@@ -255,10 +340,21 @@ export async function handle(request, { db, accessKey }) {
 
     if (path === '/api/me' && m === 'GET') return json(200, await getMe(db));
     if (path === '/api/me' && m === 'PATCH') return json(200, await patchMe(db, await readBody(request)));
-    if (path === '/api/sync' && m === 'GET') return json(200, await pull(db, url.searchParams.get('since'), false));
-    if (path === '/api/sync' && m === 'POST') return json(200, await push(db, await readBody(request)));
+    if (path === '/api/sync' && m === 'GET') return json(200, await pullSync(db, url.searchParams.get('since'), false));
+    if (path === '/api/sync' && m === 'POST') return json(200, await pushSync(db, await readBody(request)));
+    if (path.startsWith('/api/push/')) {
+      if (!pushReady(push)) throw new HttpError(503, 'reminders are not set up on the server (run tools/setup-push.mjs)');
+      if (path === '/api/push/key' && m === 'GET') return json(200, { key: push.publicKey });
+      if (path === '/api/push/subscribe' && m === 'POST') return json(200, await subscribe(db, await readBody(request)));
+      if (path === '/api/push/unsubscribe' && m === 'POST') {
+        const body = await readBody(request);
+        await db.query('DELETE FROM push_subscriptions WHERE endpoint = $1', [text(body.endpoint, 1000)]);
+        return json(200, { ok: true });
+      }
+      if (path === '/api/push/test' && m === 'POST') return json(200, await pushTest(db, push));
+    }
     if (path === '/api/export' && m === 'GET') {
-      const [profile, data] = await Promise.all([getMe(db), pull(db, null, true)]);
+      const [profile, data] = await Promise.all([getMe(db), pullSync(db, null, true)]);
       return new Response(JSON.stringify({ exported_at: data.now, profile, ...data }, null, 1), {
         headers: {
           'content-type': 'application/json; charset=utf-8',

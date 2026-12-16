@@ -3,8 +3,9 @@
 // Secrets, set in the Cloudflare dashboard, never in the repo:
 //   DATABASE_URL  Neon connection string
 //   ACCESS_KEY    the one key every device sends
+//   VAPID_PUBLIC_KEY, VAPID_PRIVATE_KEY   reminders (tools/setup-push.mjs makes and stores them)
 import { neon } from '@neondatabase/serverless';
-import { handle } from './app.mjs';
+import { handle, sendReminders } from './app.mjs';
 
 let cached = null;   // one driver per Worker instance
 const dbFor = url => {
@@ -16,12 +17,18 @@ const dbFor = url => {
   return cached.db;
 };
 
+const pushFor = env => (env.VAPID_PUBLIC_KEY && env.VAPID_PRIVATE_KEY ? { publicKey: env.VAPID_PUBLIC_KEY, privateJwk: env.VAPID_PRIVATE_KEY, subject: env.VAPID_SUBJECT } : null);
+
 export default {
   async fetch(request, env) {
     const { pathname } = new URL(request.url);
     if (pathname === '/api' || pathname.startsWith('/api/')) {
-      return handle(request, { db: dbFor(env.DATABASE_URL), accessKey: env.ACCESS_KEY });
+      return handle(request, { db: dbFor(env.DATABASE_URL), accessKey: env.ACCESS_KEY, push: pushFor(env) });
     }
     return env.ASSETS.fetch(request);
+  },
+  // Every 30 minutes (wrangler.jsonc triggers): send the daily reminder to devices whose time it is.
+  async scheduled(event, env, ctx) {
+    ctx.waitUntil(sendReminders({ db: dbFor(env.DATABASE_URL), push: pushFor(env), now: new Date(event.scheduledTime) }).catch(e => console.error('reminders', e)));
   },
 };
