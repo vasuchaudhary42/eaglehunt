@@ -1,0 +1,440 @@
+// English course engine: everything that needs no page. index.html (through app.js) and check.js use the same code.
+//   text      norm, same, parseStory
+//   items     check, answerText, validate, SECONDS, shuffle
+//   content   addWeek, day, item, word (week files call addWeek through js/weeks/wNN.js)
+//   reading   scoreReading, pace, voiced, pausesAtMarks
+//   progress  dayKey, finishDay, bankAdd, bankResult, warmup, counts, streak   (the saved object english.p)
+//   partner   partnerPrompt, parseReport
+// Load ../../core/review.js before this file.
+(function (root, factory) {
+  const R = typeof module !== 'undefined' ? require('../../../core/review.js') : root.EH.review;
+  const EN = factory(R);
+  if (typeof module !== 'undefined') module.exports = EN; else root.EN = Object.assign(root.EN || {}, EN);
+})(typeof self !== 'undefined' ? self : globalThis, function (R) {
+  'use strict';
+  const TOTAL_DAYS = 144;
+
+  /* ---------------- text ---------------- */
+  // Short forms a learner may type or a machine may hear. "'s" is kept only where it can only mean "is".
+  const SHORT = {
+    "i'm": 'i am', "you're": 'you are', "we're": 'we are', "they're": 'they are',
+    "he's": 'he is', "she's": 'she is', "it's": 'it is', "that's": 'that is', "there's": 'there is', "here's": 'here is',
+    "what's": 'what is', "who's": 'who is', "where's": 'where is', "how's": 'how is',
+    "isn't": 'is not', "aren't": 'are not', "wasn't": 'was not', "weren't": 'were not',
+    "don't": 'do not', "doesn't": 'does not', "didn't": 'did not',
+    "can't": 'cannot', "couldn't": 'could not', "won't": 'will not', "wouldn't": 'would not', "shouldn't": 'should not', "mustn't": 'must not',
+    "haven't": 'have not', "hasn't": 'has not', "hadn't": 'had not',
+    "i'll": 'i will', "you'll": 'you will', "we'll": 'we will', "they'll": 'they will', "he'll": 'he will', "she'll": 'she will', "it'll": 'it will',
+    "i've": 'i have', "you've": 'you have', "we've": 'we have', "they've": 'they have', "let's": 'let us',
+  };
+  const NUM = ['zero', 'one', 'two', 'three', 'four', 'five', 'six', 'seven', 'eight', 'nine', 'ten', 'eleven', 'twelve', 'thirteen', 'fourteen', 'fifteen', 'sixteen', 'seventeen', 'eighteen', 'nineteen', 'twenty'];
+  // One spelling for comparing: lower case, no punctuation, short forms opened, small numbers as words.
+  function norm(s) {
+    return String(s == null ? '' : s).toLowerCase().replace(/[‘’ʼ`]/g, "'")
+      .replace(/[^a-z0-9' ]+/g, ' ').split(/\s+/)
+      .map(w => w.replace(/^'+|'+$/g, '')).filter(Boolean)
+      .map(w => SHORT[w] || (/^\d+$/.test(w) && NUM[Number(w)]) || w).join(' ')
+      .replace(/\bcan not\b/g, 'cannot').replace(/\bokay\b/g, 'ok');
+  }
+  const same = (a, b) => norm(a) === norm(b);
+  const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]);
+  const cap = s => s.charAt(0).toUpperCase() + s.slice(1);
+
+  // A story paragraph is a list of sentences with marks: "*word" is said stronger, "|" is a short pause.
+  // The end of a sentence is a long pause. Returns the words in order with those marks.
+  function parseStory(story) {
+    const words = [], sentences = [];
+    story.text.forEach((line, si) => {
+      const from = words.length;
+      for (const raw of line.split(/\s+/).filter(Boolean)) {
+        if (raw === '|') { if (words.length) words[words.length - 1].pause = Math.max(words[words.length - 1].pause, 1); continue; }
+        const strong = raw.startsWith('*') || /^["(]\*/.test(raw);
+        const w = raw.replace('*', '');
+        words.push({ w, strong, pause: 0, s: si, name: (story.names || []).some(n => norm(n) === norm(w)) });
+      }
+      if (words.length > from) words[words.length - 1].pause = 2;
+      sentences.push({ from, to: words.length, plain: words.slice(from).map(x => x.w).join(' ') });
+    });
+    if (words.length) words[words.length - 1].pause = 0;      // nothing to pause for after the last word
+    return { words, sentences, plain: sentences.map(s => s.plain).join(' '), marks: words.filter(w => w.pause).length };
+  }
+
+  /* ---------------- exercise items ---------------- */
+  // Rough seconds one item takes; check.js adds them up so no session runs past 30 minutes.
+  const SECONDS = { choose: 14, hear: 9, stress: 10, fill: 20, dictate: 30, fix: 32, order: 24, place: 18, match: 30, say: 14, recall: 22 };
+  const placeText = it => { const w = it.words.slice(); w.splice(it.gap, 0, it.word); return w.join(' '); };
+  const accepted = it => it.t === 'dictate' ? [it.say].concat(it.answers || []) : it.t === 'place' ? [placeText(it)] : (it.answers || []);
+  // order items: the tiles are lower case (except "I" and names); the built sentence gets its capital and end mark here.
+  const orderText = (it, tiles) => cap(tiles.join(' ')) + (it.end || '.');
+
+  function check(it, a) {
+    switch (it.t) {
+      case 'choose': case 'hear': case 'stress': return a === it.answer;
+      case 'fill': case 'dictate': return accepted(it).some(x => same(x, a));
+      case 'fix': return !same(it.wrong, a) && it.answers.some(x => same(x, a));
+      case 'order': return it.answers.some(x => same(x, Array.isArray(a) ? a.join(' ') : a));
+      case 'place': return Boolean(a) && a.gap === it.gap && a.word === it.word;
+      case 'match': return Array.isArray(a) && a.length === it.left.length && a.every((r, i) => r === i);
+      case 'say': case 'recall': return a === true;
+      default: return false;
+    }
+  }
+  function answerText(it) {
+    switch (it.t) {
+      case 'choose': return it.q && it.q.includes('___') ? it.q.replace('___', it.options[it.answer]) : it.options[it.answer];
+      case 'hear': return it.options[it.answer];
+      case 'stress': return it.syl.map((s, i) => i === it.answer ? s.toUpperCase() : s).join('-');
+      case 'fill': return it.q.replace('___', it.answers[0]);
+      case 'dictate': return it.say;
+      case 'fix': case 'order': return it.answers[0];
+      case 'place': return placeText(it);
+      case 'match': return it.left.map((l, i) => `${l} ${it.right[i]}`).join(', ');
+      case 'say': return it.text;
+      case 'recall': return it.better;
+      default: return '';
+    }
+  }
+  const sortedWords = s => norm(s).split(' ').filter(Boolean).sort().join(' ');
+  // Everything a machine can say about whether an item is well made. Returns a list of problems.
+  function validate(it) {
+    const p = [], str = v => typeof v === 'string' && v.trim().length > 0, list = v => Array.isArray(v) && v.length > 0 && v.every(str);
+    if (!SECONDS[it.t]) return [`unknown type "${it.t}"`];
+    if (['choose', 'fill', 'fix', 'order', 'place'].includes(it.t) && !str(it.why) && !(str(it.yes) && str(it.no))) p.push('no "why" explanation');
+    if (it.t === 'choose' || it.t === 'hear') {
+      if (!list(it.options) || it.options.length < 2 || it.options.length > 4) p.push('needs 2 to 4 options');
+      else {
+        if (new Set(it.options.map(o => o.trim())).size !== it.options.length) p.push('two options are the same');
+        if (!Number.isInteger(it.answer) || it.answer < 0 || it.answer >= it.options.length) p.push('answer is not an option index');
+      }
+      if (it.t === 'choose' && !str(it.q)) p.push('no question');
+      if (it.t === 'hear' && (!str(it.say) || !list(it.options) || !same(it.options[it.answer] || '', it.say))) p.push('the word spoken must be the answer option');
+    }
+    if (it.t === 'stress') {
+      if (!list(it.syl) || it.syl.length < 2) p.push('needs 2 or more syllables');
+      else if (!Number.isInteger(it.answer) || it.answer < 0 || it.answer >= it.syl.length) p.push('answer is not a syllable index');
+      if (!str(it.w) || (list(it.syl) && it.syl.join('').toLowerCase() !== it.w.toLowerCase().replace(/[^a-z]/g, ''))) p.push('the syllables do not spell the word');
+    }
+    if (it.t === 'fill') {
+      if (!str(it.q) || it.q.split('___').length !== 2) p.push('the question needs exactly one ___');
+      if (!list(it.answers)) p.push('no answers'); else if (it.answers.some(a => norm(a).split(' ').length > 4)) p.push('a fill answer is longer than 4 words');
+    }
+    if (it.t === 'dictate') { if (!str(it.say)) p.push('nothing to say'); else if (norm(it.say).split(' ').length > 12) p.push('dictation longer than 12 words'); }
+    if (it.t === 'fix') {
+      if (!str(it.wrong)) p.push('no wrong sentence');
+      if (!list(it.answers)) p.push('no answers'); else if (it.answers.some(a => same(a, it.wrong))) p.push('the wrong sentence is accepted as an answer');
+    }
+    if (it.t === 'order') {
+      if (!list(it.tiles) || it.tiles.length < 3) p.push('needs 3 or more tiles');
+      else if (!list(it.answers)) p.push('no answers');
+      else {
+        const tiles = sortedWords(it.tiles.join(' '));
+        it.answers.forEach(a => { if (sortedWords(a) !== tiles) p.push(`the tiles cannot build "${a}"`); });
+        if (!same(orderText(it, norm(it.answers[0]).split(' ')), it.answers[0])) p.push('answer and tiles disagree');
+      }
+    }
+    if (it.t === 'place') {
+      if (!list(it.words) || it.words.length < 3) p.push('needs 3 or more words');
+      else if (!Number.isInteger(it.gap) || it.gap < 0 || it.gap > it.words.length) p.push('gap is out of range');
+      if (!str(it.word)) p.push('no word to place');
+      if (it.options && (!list(it.options) || !it.options.includes(it.word))) p.push('the options do not include the word');
+    }
+    if (it.t === 'match') {
+      if (!list(it.left) || !list(it.right) || it.left.length !== it.right.length || it.left.length < 3) p.push('needs 3 or more pairs');
+      else if (new Set(it.right.map(norm)).size !== it.right.length) p.push('two right-hand entries are the same');
+    }
+    if (it.t === 'say' && !str(it.text)) p.push('nothing to say');
+    if (it.t === 'recall' && (!str(it.said) || !str(it.better))) p.push('needs said and better');
+    const right = it.t === 'choose' || it.t === 'hear' || it.t === 'stress' ? it.answer
+      : it.t === 'place' ? { gap: it.gap, word: it.word } : it.t === 'match' ? (it.left || []).map((_, i) => i)
+      : it.t === 'say' || it.t === 'recall' ? true : accepted(it)[0];
+    if (!p.length && !check(it, right)) p.push('its own answer is not accepted');
+    return p;
+  }
+  // The same order every time for the same seed, and never the order given (which is the answer).
+  function shuffle(list, seed) {
+    let h = 2166136261; for (const c of String(seed)) { h ^= c.charCodeAt(0); h = Math.imul(h, 16777619); }
+    const rnd = () => { h += 0x6D2B79F5; let t = h; t = Math.imul(t ^ (t >>> 15), t | 1); t ^= t + Math.imul(t ^ (t >>> 7), t | 61); return ((t ^ (t >>> 14)) >>> 0) / 4294967296; };
+    const idx = list.map((_, i) => i);
+    for (let i = idx.length - 1; i > 0; i--) { const j = Math.floor(rnd() * (i + 1)); [idx[i], idx[j]] = [idx[j], idx[i]]; }
+    if (idx.length > 1 && idx.every((v, i) => v === i)) idx.push(idx.shift());
+    return idx;
+  }
+
+  /* ---------------- content ---------------- */
+  const WEEKS = {}, DAYS = {}, WORDS = {}, INDEX = {};
+  const dayId = n => `d${String(n).padStart(3, '0')}`;
+  // A week file hands its content over here. Every item gets its full id, which is what progress and the mistake bank save.
+  function addWeek(n, W) {
+    WEEKS[n] = W;
+    const put = (it, id, src, day) => { if (!it.t) it.t = 'choose'; it.id = id; it.src = src; it.day = day; INDEX[id] = it; };
+    for (const day of W.days) {
+      const D = dayId(day.n);
+      day.id = D; day.week = n; DAYS[day.n] = day;
+      day.sound.def = (W.sounds || {})[day.sound.id] || null;
+      day.story.questions.forEach((q, i) => put(q, `${D}.q${i + 1}`, 'story', day.n));
+      put(day.pattern.predict, `${D}.pr`, 'predict', day.n);
+      day.pattern.drills.forEach(k => put(k, `${D}.${k.k}`, 'drill', day.n));
+      day.words.forEach(w => {
+        WORDS[w.id] = w; w.day = day.n;
+        put(w.quiz, `w.${w.id}.q`, 'word', day.n);
+        w.review.forEach((r, i) => put(r, `w.${w.id}.r${i + 1}`, 'word', day.n));
+      });
+      day.sound.pairs.forEach((x, i) => put(x, `${D}.s${String(i + 1).padStart(2, '0')}`, 'sound', day.n));
+      (day.sound.say || []).forEach((x, i) => put(x, `${D}.y${i + 1}`, 'sound', day.n));
+    }
+  }
+  const sum = (list, f) => list.reduce((t, x) => t + f(x), 0);
+  // Seconds per step of a day, and the total with a warm-up of `warm` items.
+  function dayTime(day, warm) {
+    const words = parseStory(day.story).words.length, listen = words / 2.2;      // about 130 words a minute
+    const t = {
+      warm: (warm || 0) * 18,
+      story: listen + 20 + sum(day.story.questions, q => SECONDS[q.t]),
+      pattern: 75 + SECONDS.choose + sum(day.pattern.drills, k => SECONDS[k.t]),
+      words: sum(day.words, w => 22 + SECONDS[w.quiz.t]),
+      sound: 60 + sum(day.sound.pairs, x => SECONDS[x.t]) + sum(day.sound.say || [], x => SECONDS[x.t]),
+      read: listen * 3 + 60,                                                       // hear or shadow once, record, look at the feedback
+      speak: 150,
+    };
+    t.total = t.warm + t.story + t.pattern + t.words + t.sound + t.read + t.speak;
+    return t;
+  }
+
+  /* ---------------- reading aloud ---------------- */
+  // Line up what the machine heard with the text. `free` marks words that match anything (names).
+  function align(target, heard, free) {
+    const n = target.length, m = heard.length, W = m + 1;
+    const D = new Uint16Array((n + 1) * W);
+    for (let j = 0; j <= m; j++) D[j] = j;
+    for (let i = 1; i <= n; i++) {
+      D[i * W] = i;
+      for (let j = 1; j <= m; j++) {
+        const hit = target[i - 1] === heard[j - 1] || (free && free[i - 1]);
+        D[i * W + j] = Math.min(D[(i - 1) * W + j - 1] + (hit ? 0 : 1), D[(i - 1) * W + j] + 1, D[i * W + j - 1] + 1);
+      }
+    }
+    const out = new Array(n);
+    let i = n, j = m;
+    while (i > 0) {
+      const hit = j > 0 && (target[i - 1] === heard[j - 1] || (free && free[i - 1]));
+      if (j > 0 && D[i * W + j] === D[(i - 1) * W + j - 1] + (hit ? 0 : 1)) { out[i - 1] = { ok: Boolean(hit), heard: heard[j - 1], at: j - 1 }; i--; j--; }
+      else if (D[i * W + j] === D[(i - 1) * W + j] + 1) { out[i - 1] = { ok: false, heard: null, at: -1 }; i--; }
+      else j--;
+    }
+    return out;
+  }
+  // parsed: from parseStory. heardText: what the machine wrote down. Names are lined up but not scored.
+  function scoreReading(parsed, heardText) {
+    const target = [], owner = [], free = [];
+    parsed.words.forEach((w, i) => norm(w.w).split(' ').filter(Boolean).forEach(x => { target.push(x); owner.push(i); free.push(w.name); }));
+    const heard = norm(heardText).split(' ').filter(Boolean);
+    const a = align(target, heard, free);
+    const per = parsed.words.map(() => ({ ok: true, heard: [], at: -1 }));
+    a.forEach((x, k) => { const p = per[owner[k]]; if (!x.ok) p.ok = false; if (x.heard) p.heard.push(x.heard); if (x.at >= 0) p.at = x.at; });
+    const missed = [];
+    let scored = 0, ok = 0;
+    parsed.words.forEach((w, i) => {
+      if (w.name) return;
+      scored++;
+      if (per[i].ok) ok++; else missed.push({ i, w: w.w.replace(/^["(]+|[.,!?;:")]+$/g, ''), heard: per[i].heard.join(' ') || null });
+    });
+    return { scored, ok, pct: scored ? Math.round(100 * ok / scored) : 0, missed, per, heard };
+  }
+  const PACE = [
+    [100, 'slow', 'slow, which is fine while you learn'], [120, 'careful', 'a careful pace'],
+    [151, 'clear', 'a clear pace'], [171, 'fast', 'a little fast'], [Infinity, 'toofast', 'too fast to be clear'],
+  ];
+  function pace(words, secs) {
+    if (!secs || secs < 1) return null;
+    const wpm = Math.round(words / secs * 60), row = PACE.find(r => wpm < r[0]);
+    return { wpm, key: row[1], text: row[2] };
+  }
+  // env: loudness per frame of dt seconds. Finds where the voice starts and ends and the silences inside.
+  function voiced(env, dt, minPause) {
+    minPause = minPause || 0.25;
+    if (!env || env.length < 5) return null;
+    const sorted = Array.from(env).sort((a, b) => a - b);
+    const floor = sorted[Math.floor(sorted.length * 0.1)], peak = sorted[Math.floor(sorted.length * 0.95)];
+    if (peak < 0.004 || peak < floor * 2.5) return { silent: true, start: 0, end: 0, speech: 0, pauses: [] };
+    const th = floor + (peak - floor) * 0.12;
+    const runs = [];                                   // [from, to) frames of voice
+    for (let i = 0; i < env.length; i++) if (env[i] > th) { if (runs.length && i - runs[runs.length - 1][1] <= Math.round(0.12 / dt)) runs[runs.length - 1][1] = i + 1; else runs.push([i, i + 1]); }
+    const kept = runs.filter(r => (r[1] - r[0]) * dt >= 0.06);
+    if (!kept.length) return { silent: true, start: 0, end: 0, speech: 0, pauses: [] };
+    const pauses = [];
+    for (let i = 1; i < kept.length; i++) { const len = (kept[i][0] - kept[i - 1][1]) * dt; if (len >= minPause) pauses.push({ at: kept[i - 1][1] * dt, len }); }
+    return { silent: false, start: kept[0][0] * dt, end: kept[kept.length - 1][1] * dt, speech: sum(kept, r => (r[1] - r[0]) * dt), pauses };
+  }
+  // With a time for every heard word: was there a gap where the text marks a pause?
+  // times[k] = { start, end } for heard word k. Returns { kept, known, total }.
+  function pausesAtMarks(parsed, score, times) {
+    let kept = 0, known = 0, total = 0;
+    parsed.words.forEach((w, i) => {
+      if (!w.pause || i + 1 >= parsed.words.length) return;
+      total++;
+      const a = score.per[i].at, b = score.per[i + 1].at;
+      if (a < 0 || b < 0 || !times[a] || !times[b] || b <= a) return;
+      known++;
+      if (times[b].start - times[a].end >= 0.18) kept++;
+    });
+    return { kept, known, total };
+  }
+
+  /* ---------------- progress: the saved object english.p ----------------
+     One record per unit, the same shape as the other courses ({ s, d, r, v, n, l }), so the same sync rows fit.
+       d.001      a day. The newest finished day carries n = the next day, so the daily reminder has something due.
+       w.<word>   a word learnt; reviewed after 1, 3, 7, 14, 30 days.
+       x.<item>   an item in the mistake bank; leaves after three right answers (gaps 1, 3, 7 days). m = times missed. */
+  const BANK_GAPS = [1, 3, 7];
+  const dayKey = n => `d.${String(n).padStart(3, '0')}`;
+  const isDayDone = (P, n) => Boolean(P[dayKey(n)] && P[dayKey(n)].s);
+  const currentDay = P => { for (let n = 1; n <= TOTAL_DAYS; n++) if (!isDayDone(P, n)) return n; return null; };
+  function finishDay(P, day, today, extra) {
+    for (const [u, st] of Object.entries(P)) if (u.startsWith('d.') && st && st.s && !st.r) { st.r = true; st.n = null; }
+    const last = day.n >= TOTAL_DAYS;
+    P[dayKey(day.n)] = Object.assign({ s: true, d: today, r: last, v: 0, n: last ? null : R.addDays(today, 1) }, extra || {});
+    for (const w of day.words) if (!(P[`w.${w.id}`] && P[`w.${w.id}`].s)) P[`w.${w.id}`] = R.start({}, today);
+    return P;
+  }
+  function bankAdd(P, id, today) {
+    const st = P[`x.${id}`] || { d: today, m: 0 };
+    P[`x.${id}`] = Object.assign(st, { s: true, r: false, v: 0, n: R.addDays(today, 1), m: (st.m || 0) + 1 });
+  }
+  function bankResult(P, id, ok, today) {
+    const st = P[`x.${id}`]; if (!st || !st.s) return;
+    R.review(st, ok, today, BANK_GAPS);
+    if (!ok) st.m = (st.m || 0) + 1;
+  }
+  // "I think my answer is right": the item stops counting against the learner.
+  function bankDrop(P, id) { const st = P[`x.${id}`]; if (st) { st.r = true; st.n = null; st.f = true; } }
+  const wordResult = (P, id, ok, today) => { const st = P[`w.${id}`]; if (st && st.s) R.review(st, ok, today); };
+  // The warm-up: missed items first, then words due, oldest first. `has(id)` says whether the item's content is loaded.
+  function warmup(P, today, has, max) {
+    max = max || 12;
+    const due = Object.entries(P).filter(([, st]) => R.isDue(st, today)).sort((a, b) => a[1].n.localeCompare(b[1].n) || a[0].localeCompare(b[0]));
+    const bank = due.filter(([u]) => u.startsWith('x.')).map(([u]) => ({ id: u.slice(2), kind: 'bank' })).filter(x => has(x.id));
+    const words = due.filter(([u]) => u.startsWith('w.')).map(([u, st]) => {
+      const w = WORDS[u.slice(2)]; if (!w) return null;
+      return { id: `w.${w.id}.r${((st.v || 0) % w.review.length) + 1}`, kind: 'word', word: w.id };
+    }).filter(Boolean);
+    const nb = Math.min(bank.length, max - Math.min(words.length, 5));      // words keep up to 5 places
+    return bank.slice(0, nb).concat(words.slice(0, max - nb));
+  }
+  function counts(P, today) {
+    const c = { days: 0, words: 0, mastered: 0, bank: 0, cleared: 0, due: 0 };
+    for (const [u, st] of Object.entries(P)) {
+      if (!st || !st.s) continue;
+      if (u.startsWith('d.')) c.days++;
+      else if (u.startsWith('w.')) { c.words++; if (st.r) c.mastered++; if (R.isDue(st, today)) c.due++; }
+      else if (u.startsWith('x.')) { if (st.f) continue; if (st.r) c.cleared++; else c.bank++; if (R.isDue(st, today)) c.due++; }   // f: flagged as "my answer is right"
+    }
+    return c;
+  }
+  function streak(log, today) {
+    const s = new Set(((log && log.hist) || []).map(e => e.d).filter(Boolean));
+    let d = today, n = 0;
+    if (!s.has(d)) d = R.addDays(d, -1);
+    while (s.has(d)) { n++; d = R.addDays(d, -1); }
+    return n;
+  }
+
+  /* ---------------- talk partner ----------------
+     Once a week the learner talks with ChatGPT or Claude in voice mode. This writes the prompt to paste there,
+     and reads the report that comes back. The report format is fixed here, in the prompt, and in parseReport. */
+  const TYPES = ['article', 'verb form', 'tense', 'word order', 'preposition', 'plural', 'word choice', 'missing word', 'other'];
+  function partnerPrompt(talk) {
+    return [
+      'You are my English speaking partner. Please follow these rules exactly.',
+      '',
+      'About me: I am a software developer in India. I am learning to speak clear, correct English for work and for interviews.',
+      '',
+      `Today's talk: ${talk.topic}`,
+      talk.focus && talk.focus.length ? `This week I practised: ${talk.focus.join('; ')}. Ask questions that make me use these.` : '',
+      '',
+      'How to talk with me:',
+      '1. Speak only English. Use short, clear sentences at a normal, friendly pace.',
+      '2. Ask me ONE question at a time, then wait. Let me do most of the talking.',
+      '3. Do NOT correct me during the talk. If you cannot understand me, ask me to say it again, as a real colleague would.',
+      '4. Ask follow-up questions about what I said. Make me explain, give reasons and give examples.',
+      '5. Keep going for about 10 minutes, or until I say "report".',
+      '6. You hear me through speech recognition. If a word in my sentence makes no sense, I probably said it unclearly: put it under UNCLEAR WORDS, not under MISTAKES.',
+      '',
+      `Start now: greet me in one sentence, then ask: "${talk.opener}"`,
+      '',
+      'When I say "report", stop the talk and write the report below. Use exactly these headings and labels, as plain text with no other formatting. Quote my real sentences and do not invent mistakes. List at most 12 mistakes, the most important first. If something has no entries, write "none".',
+      '',
+      '=== EAGLEHUNT REPORT ===',
+      `Talk: ${talk.id}`,
+      'Minutes: <how long we talked>',
+      'Easy to understand: <1-5>/5',
+      'Grammar: <1-5>/5',
+      'Words: <1-5>/5',
+      'Flow: <1-5>/5',
+      '',
+      'MISTAKES',
+      '1. Said: <my exact sentence>',
+      '   Better: <the corrected sentence, changing as little as possible>',
+      `   Type: <one of: ${TYPES.join(', ')}>`,
+      '',
+      'UNCLEAR WORDS',
+      '- <the word you think I meant> (heard "<what it sounded like>")',
+      '',
+      'GOOD',
+      '- <one thing I did well, with my sentence as the example>',
+      '',
+      'NEXT',
+      '- <the one thing I should practise first>',
+      '=== END ===',
+    ].filter((l, i, all) => !(l === '' && all[i - 1] === '')).join('\n');
+  }
+  // Reads a pasted report. Assistants add bold, bullets and curly quotes; all of that is ignored.
+  function parseReport(raw) {
+    const text = String(raw || '').replace(/\r/g, '').replace(/[*_`#>]/g, '').replace(/[“”]/g, '"').replace(/[‘’]/g, "'");
+    const out = { ok: false, talk: null, minutes: null, scores: {}, mistakes: [], unclear: [], good: '', next: '', marked: /EAGLEHUNT REPORT/i.test(text) };
+    const bare = s => s.replace(/^[\s\-•\d.)]+/, '').trim(), unquote = s => s.trim().replace(/^"+|"+$/g, '').trim();
+    const none = s => /^(none|n\/a|nil|-+|no (mistakes|unclear words))\.?$/i.test(s.trim());
+    const score = v => { const m = String(v).match(/([1-5])(\.\d)?\s*(\/|out of)?/); return m ? Number(m[1]) : null; };
+    let section = 'head', cur = null;
+    for (let line of text.split('\n')) {
+      line = line.trim(); if (!line) continue;
+      const head = line.toUpperCase().replace(/[^A-Z ]/g, ' ').replace(/\s+/g, ' ').trim();
+      if (head === 'MISTAKES') { section = 'mistakes'; continue; }
+      if (head === 'UNCLEAR WORDS') { section = 'unclear'; continue; }
+      if (head === 'GOOD') { section = 'good'; continue; }
+      if (head === 'NEXT') { section = 'next'; continue; }
+      if (head === 'END' || head === 'EAGLEHUNT REPORT') { if (head === 'END') section = 'end'; continue; }
+      const kv = bare(line).match(/^([A-Za-z ]{2,24}?)\s*:\s*(.*)$/), k = kv && kv[1].toLowerCase().trim(), v = kv ? kv[2].trim() : '';
+      if (section === 'head' && kv) {
+        if (k === 'talk' || k === 'week') out.talk = v.toLowerCase().replace(/[^a-z0-9]/g, '') || null;
+        else if (k === 'minutes') { const m = v.match(/\d+/); out.minutes = m ? Number(m[0]) : null; }
+        else if (k === 'easy to understand') out.scores.clear = score(v);
+        else if (k === 'grammar') out.scores.grammar = score(v);
+        else if (k === 'words') out.scores.words = score(v);
+        else if (k === 'flow') out.scores.flow = score(v);
+      } else if (section === 'mistakes' && kv && k === 'said') { cur = { said: unquote(v), better: '', type: 'other' }; if (cur.said && !none(cur.said)) out.mistakes.push(cur); }
+      else if (section === 'mistakes' && kv && k === 'better' && cur) cur.better = unquote(v);
+      else if (section === 'mistakes' && kv && k === 'type' && cur) { const t = v.toLowerCase().replace(/[^a-z ]/g, '').trim(); cur.type = TYPES.includes(t) ? t : 'other'; }
+      else if (section === 'unclear') {
+        const b = bare(line); if (none(b)) continue;
+        const m = b.match(/^"?([^("]+?)"?\s*(?:\(\s*(?:heard|sounded like)\s*:?\s*"?([^")]*)"?\s*\))?\s*$/i);
+        if (m && m[1].trim() && m[1].trim().split(/\s+/).length <= 4) out.unclear.push({ w: m[1].trim(), heard: (m[2] || '').trim() || null });
+      } else if (section === 'good' || section === 'next') { const b = bare(line); if (!none(b)) out[section] = (out[section] ? out[section] + ' ' : '') + b; }
+    }
+    out.mistakes = out.mistakes.filter(m => m.said && m.better && !same(m.said, m.better)).slice(0, 20);
+    out.scores = Object.fromEntries(Object.entries(out.scores).filter(([, v]) => v));
+    out.ok = out.mistakes.length > 0 || Object.keys(out.scores).length >= 2;
+    return out;
+  }
+  // A mistake from a report becomes a "say it better" card in the mistake bank.
+  const reportItem = (talkId, i, m) => ({ t: 'recall', id: `r.${talkId}.m${String(i + 1).padStart(2, '0')}`, src: 'report', said: m.said, better: m.better, kind: m.type });
+
+  return {
+    TOTAL_DAYS, SECONDS, TYPES, BANK_GAPS, review: R,
+    norm, same, esc, cap, parseStory,
+    check, answerText, orderText, placeText, accepted, validate, shuffle,
+    WEEKS, DAYS, WORDS, INDEX, dayId, addWeek, dayTime, day: n => DAYS[n] || null, item: id => INDEX[id] || null, word: id => WORDS[id] || null,
+    align, scoreReading, pace, voiced, pausesAtMarks,
+    dayKey, isDayDone, currentDay, finishDay, bankAdd, bankResult, bankDrop, wordResult, warmup, counts, streak,
+    partnerPrompt, parseReport, reportItem,
+  };
+});

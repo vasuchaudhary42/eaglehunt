@@ -18,11 +18,12 @@ const KEY = 'test-key-0123456789abcdef';
 const BASE = 'https://eaglehunt.test';
 
 let PUSH = null;   // set by the reminder tests
+let AI = null;     // set by the speech tests
 const call = async (method, path, { body, key = KEY, raw } = {}) => {
   const headers = {};
   if (key) headers.authorization = `Bearer ${key}`;
   if (body !== undefined || raw !== undefined) headers['content-type'] = 'application/json';
-  const res = await handle(new Request(BASE + path, { method, headers, body: raw ?? (body === undefined ? undefined : JSON.stringify(body)) }), { db, accessKey: KEY, push: PUSH });
+  const res = await handle(new Request(BASE + path, { method, headers, body: raw ?? (body === undefined ? undefined : JSON.stringify(body)) }), { db, accessKey: KEY, push: PUSH, ai: AI });
   const text = await res.text();
   return { status: res.status, body: text ? JSON.parse(text) : null, headers: res.headers };
 };
@@ -275,6 +276,59 @@ await test('reminders: a subscription the browser dropped is removed', async () 
   assert.equal((await sql`SELECT count(*)::int AS n FROM push_subscriptions`)[0].n, 0);
   replyStatus = 201;
   assert.equal((await call('POST', '/api/push/unsubscribe', { body: { endpoint: ENDPOINT } })).status, 200);
+});
+
+// ---------- speech to text ----------
+const AUDIO = Buffer.from('x'.repeat(600)).toString('base64');
+await test('speech: refused until the server has a model, and needs the key', async () => {
+  let r = await call('POST', '/api/speech', { body: { audio: AUDIO } });
+  assert.equal(r.status, 503);
+  AI = { run: async () => ({ text: '' }) };
+  r = await call('POST', '/api/speech', { body: { audio: AUDIO }, key: 'wrong-key-0123456789' });
+  assert.equal(r.status, 401);
+});
+
+await test('speech: the recording goes to the model, text and word times come back', async () => {
+  const seen = [];
+  AI = { run: async (model, input) => {
+    seen.push({ model, input });
+    return { text: ' I am a web developer. ', word_count: 5, transcription_info: { language: 'en', duration: 2.4 }, segments: [
+      { words: [{ word: ' I', start: 0.1, end: 0.2 }, { word: ' am', start: 0.2, end: 0.4 }, { word: ' a', start: 0.4, end: 0.5 }] },
+      { words: [{ word: ' web', start: 0.9, end: 1.2 }, { word: ' developer.', start: 1.2, end: 1.9 }, { word: ' ', start: 2, end: 2 }, { word: 'x' }] },
+    ] };
+  } };
+  const r = await call('POST', '/api/speech', { body: { audio: AUDIO, type: 'audio/webm' } });
+  assert.equal(r.status, 200);
+  assert.equal(r.body.text, 'I am a web developer.');
+  assert.deepEqual(r.body.words.map(w => w.w), ['I', 'am', 'a', 'web', 'developer.']);
+  assert.deepEqual(r.body.words[3], { w: 'web', start: 0.9, end: 1.2 });
+  assert.equal(r.body.secs, 2.4);
+  assert.equal(seen.length, 1);
+  assert.equal(seen[0].model, '@cf/openai/whisper-large-v3-turbo');
+  assert.deepEqual(seen[0].input, { audio: AUDIO, language: 'en' });      // the model is told the language, never the text being read
+});
+
+await test('speech: a model with no word times still answers; bad input is refused before the model runs', async () => {
+  let runs = 0;
+  AI = { run: async () => { runs++; return { text: 'hello' }; } };
+  const r = await call('POST', '/api/speech', { body: { audio: AUDIO } });
+  assert.deepEqual(r.body, { text: 'hello', words: [], secs: null });
+  for (const body of [{}, { audio: 5 }, { audio: 'short' }, { audio: `${AUDIO.slice(0, 500)} not base64 !` }]) {
+    assert.equal((await call('POST', '/api/speech', { body })).status, 400, JSON.stringify(body).slice(0, 60));
+  }
+  assert.equal((await call('POST', '/api/speech', { raw: `{"audio":"${'A'.repeat(2_000_001)}"}` })).status, 413);
+  assert.equal(runs, 1);
+});
+
+await test('speech: an unreadable recording is 422, a used-up allowance is 429', async () => {
+  const quiet = console.error; console.error = () => {};
+  AI = { run: async () => { throw new Error('5006: could not decode the audio'); } };
+  let r = await call('POST', '/api/speech', { body: { audio: AUDIO } });
+  assert.equal(r.status, 422);
+  AI = { run: async () => { throw new Error('4006: you have used up your daily free allocation of 10,000 neurons'); } };
+  r = await call('POST', '/api/speech', { body: { audio: AUDIO } });
+  console.error = quiet;
+  assert.equal(r.status, 429); assert.ok(r.body.error);
 });
 
 await sql.end();

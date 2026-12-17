@@ -1,0 +1,49 @@
+// The English course plan: 24 weeks in 3 stages. Each week has one work situation, three sentence
+// patterns (two days each) and two sound points (three days each). Day 7 is the checkpoint.
+// ready: how many days of the week are written. A week with ready 0 is shown on the Path as "coming".
+// talk: the first question of that week's talk-partner prompt (EN.partnerPrompt in engine.js).
+(function (root) {
+  'use strict';
+  const STAGES = [
+    { n: 1, name: 'Say it correctly', weeks: [1, 8], d: 'The sentence patterns behind most everyday mistakes, in the situations you meet every day at work.' },
+    { n: 2, name: 'Say more, and connect it', weeks: [9, 16], d: 'Longer answers: experience, problems, reasons, what-ifs, and how a system works.' },
+    { n: 3, name: 'Say it the way professionals do', weeks: [17, 24], d: 'Meetings, emails, interviews, feedback, demos and offers.' },
+  ];
+  const W = (n, situation, patterns, sounds, talk, ready) => ({ n, situation, patterns, sounds, talk, ready: ready || 0 });
+  const WEEKS = [
+    W(1, 'Introducing yourself', ['am / is / are', 'a / an / the with jobs', 'present simple: he works'], ['v and w', 'word stress basics'], 'Tell me about yourself and your job.', 2),
+    W(2, 'Your daily work and the stand-up', ['do / does questions and negatives', 'word order with always, usually, often', '"I work" or "I am working"'], ['the endings -s', 'th'], 'What do you do on a normal working day?'),
+    W(3, 'Asking for help', ['question word order', 'can / could requests', 'questions with what, why, how'], ['question tone', 'p, t, k'], 'Imagine I am a senior colleague. Ask me for help with a problem you have at work.'),
+    W(4, 'What you did yesterday', ['past simple and -ed', 'the 40 irregular verbs', 'did + base form'], ['the endings -ed', 'bad and bed'], 'What did you do at work yesterday?'),
+    W(5, 'Things and amounts', ['countable or not: information, feedback, code', 'some / any / much / many', 'there is / there are'], ['weak syllables', 'school, start, script'], 'Describe your project: what is in it, and how much work is left?'),
+    W(6, 'Time and place', ['in / on / at for time', 'place and movement', 'ago, last, this morning'], ['z and j, s and sh', 'numbers and dates'], 'Tell me about your week: what happens on which day, and where?'),
+    W(7, 'Plans and promises', ['will or going to', '"I\'m meeting" for fixed plans', 'if / when + present'], ['I\'ll, I\'m, don\'t', 'weak to, for, of'], 'What are your plans for the next month at work?'),
+    W(8, 'Stage review: "Tell me about yourself"', ['better / best', 'me / my / mine, one of my friends'], ['sentence stress', 'pausing'], 'Tell me about yourself. Take two minutes.'),
+    W(9, 'Your experience', ['have done or did', 'for and since', 'have been doing'], ['work, word, world', 'linking words'], 'How long have you worked in software, and what have you built?'),
+    W(10, 'Explaining a bug', ['was doing when...', 'because, so, although', 'it seems, it looks like'], ['stress with -tion, -ity, -ic', 'long and short o'], 'Tell me about a bug you found. What was happening, and why?'),
+    W(11, 'Can, must, should', ['can / be able to', 'must / have to / should', 'don\'t have to or mustn\'t'], ['can and can\'t', 'asked, text, next'], 'What are the rules in your team? What must you do before you merge code?'),
+    W(12, 'Suggesting fixes and code review', ['might / may / could', 'how about, why don\'t we', 'enjoy doing, want to do'], ['polite tone', 'ship and sheep'], 'I will describe a slow web page. Suggest ways to fix it.'),
+    W(13, 'Trade-offs and what-ifs', ['if + present, will', 'if I were, would', 'unless, as long as'], ['contrast stress', 'I\'d, we\'ll'], 'If you could change one thing in your project, what would it be, and what would happen?'),
+    W(14, 'Describing a system', ['is deployed, was fixed', 'which / that / who', 'first, then, finally'], ['CODE review, DAtabase', 'REcord and reCORD'], 'Explain how a request moves through your system, step by step.'),
+    W(15, 'Natural work phrases', ['30 phrasal verbs: set up, roll back, look into', 'discuss it, depend on, wait for', 'make / do, say / tell'], ['phrasal verb stress', 'next day, last week'], 'Tell me how you set up a new project from the start.'),
+    W(16, 'Stage review: "Walk me through your project"', ['"Could you tell me where it is?"', 'he said, she told me, they asked'], ['pace', 'rhythm by shadowing'], 'Walk me through your current project.'),
+    W(17, 'Meetings', ['agreeing and disagreeing politely', 'interrupting and taking turns', '"..., right?"'], ['polite tone', 'emphasis'], 'Let us hold a short meeting. I will suggest rewriting the app from zero; tell me what you think.'),
+    W(18, 'Emails and chat', ['requests: "Could you please"', 'formal, neutral, casual', 'punctuation and spelling traps'], ['letters, versions, URLs aloud', 'numbers'], 'Tell me what you would write to a client to say a release is late.'),
+    W(19, 'Explaining decisions', ['whereas, on the other hand', 'so that, due to, as a result', 'probably, likely, I\'d say'], ['tech words: parameter, cache, query', 'long sentences'], 'Tell me about a technical decision you made, and why you chose it.'),
+    W(20, 'Interview: your stories', ['story tenses: had done', 'strengths and weaknesses', 'used to'], ['story tone', 'stress on results'], 'Tell me about a time you solved a difficult problem.'),
+    W(21, 'Interview: technical', ['thinking aloud while coding', 'clarifying questions', 'answering "I don\'t know" well'], ['code and symbols aloud', 'clear at speed'], 'I will give you a small coding problem. Think aloud while you solve it.'),
+    W(22, 'Feedback and pushback', ['saying no, moving a deadline', 'giving and taking feedback', 'should have, if we had'], ['firm, friendly tone', 'sounding sure'], 'I am your manager. I want this feature by Friday; you know it needs two weeks. Talk to me.'),
+    W(23, 'Presenting and demos', ['signposting', 'numbers and trends', 'handling questions'], ['pacing and pauses', 'emphasis'], 'Present your project to me in three minutes, then I will ask questions.'),
+    W(24, 'Offers and the final run', ['salary talk', 'questions for the interviewer', 'small talk and endings'], ['your full trouble list'], 'I am an interviewer at the end of an interview. I ask: do you have any questions for us?'),
+  ];
+  const dayOf = (week, d) => (week - 1) * 6 + d;            // days 1..6 of a week; the checkpoint has no day number
+  const weekOf = day => Math.ceil(day / 6);
+  // The talks: one before the course starts (to find the learner's real mistakes), then one a week.
+  const TALKS = [{
+    id: 'base', name: 'First talk', week: 0,
+    topic: 'a first talk, so that we find my real mistakes. Ask me about: myself and my job; what I did last week; a problem I solved at work; my plans for next year; and one opinion (for example, working from the office or from home).',
+    focus: [], opener: 'Tell me about yourself and your job.',
+  }].concat(WEEKS.map(w => ({ id: `w${String(w.n).padStart(2, '0')}`, name: `Week ${w.n}`, week: w.n, topic: `${w.situation.replace(/^Stage review: /, '')}.`, focus: w.patterns, opener: w.talk })));
+  const api = { STAGES, WEEKS, TALKS, dayOf, weekOf, DAYS_A_WEEK: 6 };
+  if (typeof module !== 'undefined') module.exports = api; else root.EN = Object.assign(root.EN || {}, { plan: api });
+})(typeof self !== 'undefined' ? self : globalThis);

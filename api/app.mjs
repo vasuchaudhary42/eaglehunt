@@ -1,10 +1,11 @@
 // EagleHunt API. Plain Request -> Response, no framework, no host-specific code:
 // api/worker.mjs runs it on Cloudflare with Neon; api/test.mjs runs it against a local PostgreSQL.
 //
-// handle(request, { db, accessKey, push })
+// handle(request, { db, accessKey, push, ai })
 //   db.query(text, params) -> Promise<rows[]>   ($1, $2 ... placeholders)
 //   accessKey                                   the one secret every device sends as "Authorization: Bearer <key>"
 //   push                                        { publicKey, privateJwk, subject, fetch? } for reminders, or null
+//   ai                                          { run(model, input) } (Cloudflare Workers AI) for speech to text, or null
 //
 // Routes (design: docs/ECOSYSTEM.md, section 6):
 //   GET   /api/health         no key; says whether the key and the database are set up
@@ -17,6 +18,7 @@
 //   POST  /api/push/subscribe { endpoint, keys: { p256dh, auth }, hour, tz_offset }
 //   POST  /api/push/unsubscribe { endpoint }
 //   POST  /api/push/test      send a test reminder to every subscribed device now
+//   POST  /api/speech         { audio: base64 } -> { text, words: [{ w, start, end }], secs }; nothing is stored
 // sendReminders({ db, push, now }) runs from the Worker's schedule every 30 minutes.
 
 import { sendPush } from './push.mjs';
@@ -244,6 +246,31 @@ async function readBody(request) {
   return body;
 }
 
+// ---------- speech to text ----------
+// The English course asks "did a machine understand me?". The recording is turned into text and sent
+// back; it is not stored here. The model is never given the text the learner was reading.
+// Free plan: 10,000 units a day, about 47 a minute of audio; over that the model refuses and we answer 429.
+const SPEECH_MODEL = '@cf/openai/whisper-large-v3-turbo';
+async function speech(ai, body) {
+  const audio = body.audio;
+  if (typeof audio !== 'string' || audio.length < 400 || !/^[A-Za-z0-9+/]+={0,2}$/.test(audio)) throw bad('audio must be a recording as base64');
+  let out;
+  try { out = await ai.run(SPEECH_MODEL, { audio, language: 'en' }); }
+  catch (e) {
+    const msg = String((e && e.message) || e);
+    console.error('speech', msg);
+    if (/neuron|allocation|quota|rate limit|429|4006/i.test(msg)) throw new HttpError(429, 'the free daily allowance for speech is used up');
+    throw new HttpError(422, 'the recording could not be read');
+  }
+  const words = [];
+  for (const seg of (out && out.segments) || []) for (const w of seg.words || []) {
+    const word = String(w.word ?? '').trim();
+    if (word && Number.isFinite(w.start) && Number.isFinite(w.end)) words.push({ w: word, start: w.start, end: w.end });
+  }
+  const secs = out && out.transcription_info && out.transcription_info.duration;
+  return { text: String((out && out.text) ?? '').trim(), words, secs: Number.isFinite(secs) ? secs : null };
+}
+
 // ---------- reminders ----------
 const GONE = [404, 410];   // the browser dropped the subscription
 const pushReady = push => Boolean(push && push.publicKey && push.privateJwk && push.subject);
@@ -321,7 +348,7 @@ async function pushTest(db, push) {
   return { devices: subs.length, sent };
 }
 
-export async function handle(request, { db, accessKey, push = null }) {
+export async function handle(request, { db, accessKey, push = null, ai = null }) {
   const url = new URL(request.url);
   const path = url.pathname.replace(/\/+$/, '');
   const m = request.method;
@@ -352,6 +379,10 @@ export async function handle(request, { db, accessKey, push = null }) {
         return json(200, { ok: true });
       }
       if (path === '/api/push/test' && m === 'POST') return json(200, await pushTest(db, push));
+    }
+    if (path === '/api/speech' && m === 'POST') {
+      if (!ai || typeof ai.run !== 'function') throw new HttpError(503, 'the speech check is not set up on the server');
+      return json(200, await speech(ai, await readBody(request)));
     }
     if (path === '/api/export' && m === 'GET') {
       const [profile, data] = await Promise.all([getMe(db), pullSync(db, null, true)]);

@@ -1,6 +1,6 @@
 # EagleHunt
 
-A personal study space for interview preparation. AI writes the courses; the owner studies from them on the web and on the phone (installed from the browser). Today it holds two courses: DSA (19 topics, 323 problems, each explained, tested and animated) and Python (21 chapters of notes in two tracks). More courses are added later, each in its own folder, built the same way.
+A personal study space for interview preparation. AI writes the courses; the owner studies from them on the web and on the phone (installed from the browser). Today it holds three courses: DSA (19 topics, 323 problems, each explained, tested and animated), Python (21 chapters of notes in two tracks) and English for your career (24 weeks of daily sessions; days 1 and 2 are written, the rest is being written). More courses are added later, each in its own folder, built the same way.
 
 The web app is static (no build step, works offline) and lives in `web/`. Everything runs on free plans: a Cloudflare Worker serves `web/` as static assets at https://eaglehunt.vasuchaudhary42.workers.dev (deployed on every push to `main`), the same Worker runs the API (`api/`) at `/api/*`, Neon holds PostgreSQL. Design: `docs/ECOSYSTEM.md`.
 
@@ -11,7 +11,7 @@ The web app is static (no build step, works offline) and lives in `web/`. Everyt
 | `web/` | Everything served to browsers and packed into the apps. The only folder ever served |
 | `web/index.html` | Home: the list of courses with progress. Also sends old DSA links (`#p-…`, `#t-…`) to the DSA course |
 | `web/courses/registry.js` | The list of courses and every file each one serves. Home, `sw.js` and the checks read it |
-| `web/courses/<id>/` | One course: its own `index.html`, its content, its `check.js`. DSA's rules: `dsa-course` skill; Python's: `course-python` skill |
+| `web/courses/<id>/` | One course: its own `index.html`, its content, its `check.js`. DSA's rules: `dsa-course` skill; Python's: `course-python` skill; English's: `course-english` skill |
 | `web/core/` | Shared by every course: `style.css`, `fonts/`, `icons/`, `push.js` (daily reminder sign-up), `sync.js` (progress across devices; a course opts in with a `sync` entry in the registry and calls `EH.sync.touched(key)` after saving) |
 | `web/sw.js` | Offline cache: the core files plus every file in the registry |
 | `api/app.mjs` | The API: plain Request -> Response, takes `db.query(text, params)`, so it runs on any host |
@@ -40,4 +40,4 @@ The web app is static (no build step, works offline) and lives in `web/`. Everyt
 12. Stay on free plans. Anything that would cost money is the owner's decision, asked first.
 13. Secrets (the Neon connection string, the access key) never go into the repo, chat or a command line Claude runs. The owner sets them in the Cloudflare dashboard.
 
-Load the `eaglehunt` skill before changing the repo structure or adding a course; load the course's own skill (`dsa-course`, `course-python`) before changing its content.
+Load the `eaglehunt` skill before changing the repo structure or adding a course; load the course's own skill (`dsa-course`, `course-python`, `course-english`) before changing its content.

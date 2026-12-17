@@ -1,0 +1,212 @@
+#!/usr/bin/env node
+// Check for the English course. Dev only: not shipped (web/.assetsignore).
+//
+//   node courses/english/check.js            run everything
+//   (--seed, --runs and --file are accepted, as tools/check.js passes them to every course, and ignored)
+//
+// It fails unless: the registry and the plan agree with the week files; every day has all its parts;
+// every exercise item passes EN.validate (its own answer is accepted, a "fix" item rejects its wrong
+// sentence, tiles can build every accepted answer); each paragraph holds its five words, its pattern
+// phrases and its sound words, and is the right length; every id is a valid unit id and unique; no session
+// runs past 30 minutes; explanations use plain words; there is no Devanagari text; the engine's own
+// self-tests pass; and every script parses.
+'use strict';
+const fs = require('fs'), path = require('path'), vm = require('vm'), { spawnSync } = require('child_process');
+const ROOT = __dirname;
+let bad = 0;
+const fail = m => { bad++; console.log('FAIL ' + m); };
+const ok = (cond, m) => { if (!cond) fail(m); };
+
+const EN = require('./js/engine.js');
+const PLAN = require('./js/plan.js');
+const ctx = vm.createContext({});
+vm.runInContext(fs.readFileSync(path.join(ROOT, '..', 'registry.js'), 'utf8') + '\n;globalThis.__C = COURSES;', ctx);
+const reg = ctx.__C.find(c => c.id === 'english');
+const UNIT = /^[a-z0-9][a-z0-9._-]{0,119}$/;
+const JARGON = /\b(auxiliar|determiner|copula|participle|conjugat|gerund|infinitive|transitive|predicate|syntax|morpholog|subject-verb)/i;
+const LENGTH = n => n <= 8 ? [60, 100] : n <= 16 ? [90, 140] : [110, 170];        // words in a paragraph, by week
+
+/* ---------- plan and registry ---------- */
+ok(PLAN.WEEKS.length === 24, `the plan has ${PLAN.WEEKS.length} weeks, not 24`);
+ok(PLAN.dayOf(24, 6) === EN.TOTAL_DAYS, 'the plan and the engine disagree on the number of days');
+ok(Boolean(reg), 'registry has no english entry');
+if (reg) ok(reg.progress.total === EN.TOTAL_DAYS, `registry progress.total is ${reg.progress.total}, not ${EN.TOTAL_DAYS}`);
+const weekFile = n => `js/weeks/w${String(n).padStart(2, '0')}.js`;
+for (const w of PLAN.WEEKS) {
+  ok(w.patterns.length >= 2 && w.sounds.length >= 1 && w.talk, `plan week ${w.n}: needs patterns, sounds and a talk opener`);
+  const f = weekFile(w.n), there = fs.existsSync(path.join(ROOT, f));
+  if (!w.ready) { ok(!there, `${f} exists but the plan says week ${w.n} is not ready`); continue; }
+  if (!there) { fail(`plan says week ${w.n} has ${w.ready} days, but ${f} is missing`); continue; }
+  if (reg) ok(reg.files.includes(f), `registry does not list ${f}`);
+  const W = require('./' + f);
+  ok(W.n === w.n, `${f}: n is ${W.n}`);
+  ok(W.days.length === w.ready, `${f}: ${W.days.length} days, the plan says ${w.ready}`);
+  W.days.forEach((d, i) => ok(d.n === PLAN.dayOf(w.n, i + 1), `${f}: day ${i + 1} has n ${d.n}, expected ${PLAN.dayOf(w.n, i + 1)}`));
+  const text = fs.readFileSync(path.join(ROOT, f), 'utf8');
+  ok(!/[ऀ-ॿ]/.test(text), `${f}: contains Devanagari text (the course is English only)`);
+  EN.addWeek(w.n, W);
+}
+
+/* ---------- every day ---------- */
+const str = v => typeof v === 'string' && v.trim().length > 0;
+const has = (hay, needle) => (' ' + EN.norm(hay) + ' ').includes(' ' + EN.norm(needle) + ' ');
+const wordIds = new Set(), itemIds = new Set();
+const plainWords = [];
+function checkItem(it, where) {
+  for (const p of EN.validate(it)) fail(`${where} (${it.id}): ${p}`);
+  ok(UNIT.test('x.' + it.id), `${where}: "${it.id}" is not a valid unit id`);
+  ok(!itemIds.has(it.id), `${where}: id ${it.id} is used twice`); itemIds.add(it.id);
+  for (const k of ['why', 'yes', 'no']) if (it[k]) plainWords.push([`${where} (${it.id}) ${k}`, it[k]]);
+  if (it.t === 'order') ok(!EN.shuffle(it.tiles, it.id).every((v, i) => v === i), `${where} (${it.id}): the tiles are shown already in order`);
+}
+let days = 0, items = 0;
+for (const day of Object.values(EN.DAYS)) {
+  days++;
+  const D = `day ${day.n}`, s = day.story, p = day.pattern, parsed = EN.parseStory(s), [lo, hi] = LENGTH(day.week);
+  ok(str(day.title), `${D}: no title`);
+  // story
+  ok(str(s.title) && Array.isArray(s.text) && s.text.length >= 5, `${D}: the story needs a title and 5 or more sentences`);
+  ok(parsed.words.length >= lo && parsed.words.length <= hi, `${D}: the paragraph has ${parsed.words.length} words; week ${day.week} needs ${lo} to ${hi}`);
+  ok(parsed.marks >= parsed.words.length / 9, `${D}: too few pause marks (${parsed.marks} for ${parsed.words.length} words)`);
+  ok(parsed.words.filter(w => w.strong).length >= s.text.length, `${D}: mark at least one strong word per sentence on average`);
+  ok(!/\*\s|\|\S|\S\|/.test(s.text.join(' ')), `${D}: a "*" must touch its word and a "|" must stand alone`);
+  (s.names || []).forEach(n => ok(has(parsed.plain, n), `${D}: name "${n}" is not in the paragraph`));
+  ok(s.questions.length === 2, `${D}: the story needs exactly 2 questions`);
+  s.questions.forEach(q => checkItem(q, `${D} story`));
+  // pattern
+  for (const k of ['id', 'name', 'short', 'from', 'wrong', 'right']) ok(str(p[k]), `${D}: pattern has no ${k}`);
+  ok(has(parsed.plain, p.from.replace(/"/g, '')) || p.from.split('"').filter(x => x.trim()).every(x => has(parsed.plain, x)), `${D}: pattern.from is not in the paragraph`);
+  ok(Array.isArray(p.inText) && p.inText.length >= 3, `${D}: the paragraph must use the pattern 3 or more times (pattern.inText)`);
+  (p.inText || []).forEach(x => ok(has(parsed.plain, x), `${D}: pattern phrase "${x}" is not in the paragraph`));
+  ok(Array.isArray(p.points) && p.points.length >= 2 && p.points.length <= 5, `${D}: 2 to 5 pattern points`);
+  (p.points || []).forEach((x, i) => plainWords.push([`${D} point ${i + 1}`, x]));
+  const a = p.anim || {};
+  ok(a.kind === 'frames' && Array.isArray(a.frames) && a.frames.length >= 2, `${D}: the animation needs kind "frames" and 2 or more frames`);
+  (a.frames || []).forEach((f, i) => {
+    ok(str(f.tab) && str(f.say) && str(f.note) && Array.isArray(f.blocks) && f.blocks.length >= 2, `${D}: animation frame ${i + 1} needs tab, say, note and blocks`);
+    (f.blocks || []).forEach(b => ok(a.labels && str(a.labels[b[0]]) && str(b[1]), `${D}: animation frame ${i + 1}: block "${b[0]}" has no label or no text`));
+    ok(new Set((f.blocks || []).map(b => b[0])).size === (f.blocks || []).length, `${D}: animation frame ${i + 1} uses a block twice`);
+    ok(EN.same(f.say.replace(/n't\b/g, ' not'), (f.blocks || []).map(b => b[1]).join(' ')) || EN.same(f.say, (f.blocks || []).map(b => b[1]).join(' ')), `${D}: animation frame ${i + 1}: "say" does not match its blocks`);
+    plainWords.push([`${D} animation note ${i + 1}`, f.note || '']);
+  });
+  ok(Number.isInteger(p.predict.show) && p.predict.show >= 0 && p.predict.show < (a.frames || []).length, `${D}: predict.show is not a frame`);
+  checkItem(p.predict, `${D} predict`);
+  ok(p.drills.length === 10, `${D}: ${p.drills.length} drills, not 10`);
+  ok(new Set(p.drills.map(k => k.t)).size >= 4, `${D}: the drills use fewer than 4 exercise types`);
+  p.drills.forEach(k => { ok(/^k\d\d$/.test(k.k || ''), `${D}: drill key "${k.k}" must look like k01`); checkItem(k, `${D} drill`); });
+  // words
+  ok(day.words.length === 5, `${D}: ${day.words.length} words, not 5`);
+  for (const w of day.words) {
+    const X = `${D} word "${w.w}"`;
+    ok(/^[a-z0-9][a-z0-9-]*$/.test(w.id || ''), `${X}: bad id`);
+    ok(!wordIds.has(w.id), `${X}: id used twice in the course`); wordIds.add(w.id);
+    ok(UNIT.test('w.' + w.id), `${X}: not a valid unit id`);
+    for (const k of ['w', 'pos', 'means']) ok(str(w[k]), `${X}: no ${k}`);
+    ok(Array.isArray(w.syl) && w.syl.join('').toLowerCase() === w.w.toLowerCase().replace(/[^a-z]/g, ''), `${X}: the syllables do not spell the word`);
+    ok(Number.isInteger(w.stress) && w.stress >= 0 && w.stress < (w.syl || []).length, `${X}: stress is not a syllable`);
+    ok(Array.isArray(w.ex) && w.ex.length === 2 && w.ex.every(e => [w.w].concat(w.forms || []).some(f => has(e, f))), `${X}: needs 2 example sentences that use the word`);
+    ok(Array.isArray(w.with) && w.with.length >= 2, `${X}: needs 2 or more word partners`);
+    ok(w.trap && str(w.trap.wrong) && str(w.trap.right) && str(w.trap.note) && !EN.same(w.trap.wrong, w.trap.right), `${X}: needs a trap with wrong, right and note`);
+    ok([w.w].concat(w.forms || []).some(f => has(parsed.plain, f)), `${X}: the word is not in the day's paragraph`);
+    ok(w.review.length >= 2, `${X}: needs 2 or more review items`);
+    [w.quiz].concat(w.review).forEach(it => { checkItem(it, X); if (it.t === 'stress') ok(it.answer === w.stress && it.syl.join() === w.syl.join(), `${X}: a stress item disagrees with the word`); });
+    plainWords.push([`${X} means`, w.means], [`${X} note`, w.trap ? w.trap.note : '']);
+  }
+  // sound
+  const so = day.sound;
+  ok(Boolean(so.def), `${D}: sound "${so.id}" is not defined in the week's sounds`);
+  if (so.def) for (const side of ['a', 'b']) for (const k of ['key', 'label', 'mouth', 'how', 'feel']) ok(str(so.def[side] && so.def[side][k]), `${D}: sound ${so.id}.${side} has no ${k}`);
+  ok(str(so.tip), `${D}: sound has no tip`);
+  ok(so.pairs.length >= 6 && so.pairs.every(x => x.t === 'hear'), `${D}: the sound needs 6 or more listen-and-choose pairs`);
+  ok(Math.abs(so.pairs.filter(x => x.answer === 0).length - so.pairs.length / 2) <= 1, `${D}: the sound pairs lean to one side`);
+  ok((so.say || []).length >= 2, `${D}: the sound needs 2 or more things to say`);
+  ok(Array.isArray(so.inText) && so.inText.length >= 8, `${D}: the paragraph must hold the sound 8 or more times (sound.inText)`);
+  (so.inText || []).forEach(x => ok(has(parsed.plain, x), `${D}: sound word "${x}" is not in the paragraph`));
+  so.pairs.concat(so.say || []).forEach(x => checkItem(x, `${D} sound`));
+  // speak
+  const sp = day.speak;
+  ok(str(sp.title) && str(sp.intro) && str(sp.model) && Number.isInteger(sp.secs), `${D}: speak needs title, intro, model and secs`);
+  ok(Array.isArray(sp.checklist) && sp.checklist.length >= 2 && sp.checklist.length <= 4, `${D}: speak needs a checklist of 2 to 4 lines`);
+  ok(Boolean(sp.frames) !== Boolean(sp.ask), `${D}: speak needs either frames or ask`);
+  (sp.frames || []).flat().filter(x => x && x.slot).forEach(x => ok(UNIT.test('l.' + x.slot), `${D}: speak slot "${x.slot}" is not a valid id`));
+  (sp.ask || []).forEach(x => ok(str(x.q) && str(x.yes) && str(x.no), `${D}: each speak question needs q, yes and no`));
+  // time
+  const t = EN.dayTime(day, 12);
+  ok(t.total <= 30 * 60, `${D}: the session takes about ${Math.round(t.total / 60)} minutes with a full warm-up; the limit is 30`);
+  items += itemIds.size;
+}
+// plain words: short sentences, no grammar jargon
+for (const [where, text] of plainWords) {
+  if (JARGON.test(text)) fail(`${where}: uses a grammar term a learner may not know: "${text}"`);
+  for (const sent of String(text).split(/(?<=[.!?])\s+/)) if (sent.split(/\s+/).length > 28) fail(`${where}: a sentence is longer than 28 words`);
+}
+
+/* ---------- the engine tests itself ---------- */
+const eq = (a, b, m) => ok(JSON.stringify(a) === JSON.stringify(b), `engine: ${m}: got ${JSON.stringify(a)}, expected ${JSON.stringify(b)}`);
+eq(EN.norm("  She’s  NOT here, OK? "), 'she is not here ok', 'norm');
+eq(EN.same("I'm Neha, and I'm a tester.", 'I am Neha and I am a tester'), true, 'short forms compare equal');
+eq(EN.same("They aren't managers", 'They are not managers.'), true, "aren't = are not");
+eq(EN.same('There are 5 of us', 'there are five of us'), true, 'small numbers');
+eq(EN.check({ t: 'fix', wrong: 'We are developer.', answers: ['We are developers.'] }, 'we are developer'), false, 'a fix item rejects the wrong sentence');
+eq(EN.check({ t: 'fix', wrong: 'We are developer.', answers: ['We are developers.'] }, "We're developers"), true, 'a fix item accepts the short form');
+eq(EN.check({ t: 'place', words: ['She', 'is', 'engineer'], gap: 2, word: 'an' }, { gap: 2, word: 'a' }), false, 'place needs the right word');
+eq(EN.check({ t: 'place', words: ['She', 'is', 'engineer'], gap: 2, word: 'an' }, { gap: 1, word: 'an' }), false, 'place needs the right gap');
+eq(EN.orderText({ end: '?' }, ['are', 'you', 'ready']), 'Are you ready?', 'order text');
+eq(EN.validate({ t: 'order', tiles: ['a', 'b', 'c'], answers: ['A b d.'], why: 'x' }).length > 0, true, 'validate catches tiles that cannot build the answer');
+{
+  const parsed = EN.parseStory({ names: ['Vikram'], text: ['My name is *Vikram.', 'I am a *web developer, | and I work here.'] });
+  eq([parsed.words.length, parsed.marks, parsed.words[3].name, parsed.words[8].pause, parsed.words[3].pause], [13, 2, true, 1, 2], 'parseStory');
+  const r = EN.scoreReading(parsed, 'my name is bickram i am a vet developer and i work here');
+  eq([r.scored, r.ok, r.missed.map(m => `${m.w}>${m.heard}`)], [12, 11, ['web>vet']], 'scoreReading: names are free, a wrong word is reported');
+  const r2 = EN.scoreReading(parsed, 'my name is vikram i am web developer and i work here');
+  eq([r2.ok, r2.missed.map(m => m.w)], [11, ['a']], 'scoreReading: a dropped word is reported');
+  const times = r.heard.map((_, i) => ({ start: i * 0.4 + (i >= 4 ? 0.5 : 0) + (i >= 9 ? 0.3 : 0), end: i * 0.4 + 0.3 + (i >= 4 ? 0.5 : 0) + (i >= 9 ? 0.3 : 0) }));
+  eq(EN.pausesAtMarks(parsed, r, times), { kept: 2, known: 2, total: 2 }, 'pausesAtMarks');
+}
+eq(EN.pace(69, 27).wpm, 153, 'pace');
+eq([EN.pace(69, 27).key, EN.pace(60, 30).key, EN.pace(40, 30).key], ['fast', 'clear', 'slow'], 'pace labels');
+{
+  const env = [].concat(Array(20).fill(0.001), Array(50).fill(0.2), Array(30).fill(0.001), Array(60).fill(0.25), Array(5).fill(0.001), Array(40).fill(0.2), Array(20).fill(0.001));
+  const v = EN.voiced(env, 0.02);
+  eq([v.silent, Math.round(v.start * 100), Math.round(v.end * 100), v.pauses.length, Math.round(v.pauses[0].len * 100)], [false, 40, 410, 1, 60], 'voiced: start, end and one pause');
+  eq(EN.voiced(Array(100).fill(0.001), 0.02).silent, true, 'voiced: silence');
+}
+{
+  const R = EN.review, P = {}, d1 = '2026-12-17';
+  EN.finishDay(P, EN.day(1), d1);
+  eq([P['d.001'].s, P['d.001'].n, P['w.advice'].n], [true, '2026-12-18', '2026-12-18'], 'finishDay: tomorrow is due, words are learnt');
+  EN.bankAdd(P, 'd001.k03', d1);
+  const w = EN.warmup(P, '2026-12-18', id => Boolean(EN.item(id)));
+  eq([w.length, w[0].id, w[1].kind], [6, 'd001.k03', 'word'], 'warmup: the missed item first, then the five words');
+  EN.bankResult(P, 'd001.k03', true, '2026-12-18'); EN.bankResult(P, 'd001.k03', true, '2026-12-21');
+  eq([P['x.d001.k03'].r, P['x.d001.k03'].n], [false, '2026-12-28'], 'bank: two right answers, a third is still due');
+  EN.bankResult(P, 'd001.k03', true, '2026-12-28');
+  eq(P['x.d001.k03'].r, true, 'bank: three right answers clear the item');
+  EN.finishDay(P, EN.day(2), '2026-12-18');
+  eq([P['d.001'].r, P['d.001'].n, P['d.002'].n, EN.currentDay(P)], [true, null, '2026-12-19', 3], 'finishDay: only the newest day is due tomorrow');
+  eq(EN.counts(P, '2026-12-19').words, 10, 'counts');
+  eq(R.isDue(P['w.advice'], '2026-12-18'), true, 'a word is due the next day');
+}
+{
+  const talk = PLAN.TALKS[1], prompt = EN.partnerPrompt(talk);
+  ok(prompt.includes('=== EAGLEHUNT REPORT ===') && prompt.includes(`Talk: ${talk.id}`) && EN.TYPES.every(t => prompt.includes(t)), 'engine: the prompt must carry the report format');
+  const r = EN.parseReport(`Here is your report!\n\n**=== EAGLEHUNT REPORT ===**\nTalk: w01\nMinutes: about 9\n**Easy to understand:** 4/5\nGrammar: 3/5\nWords: 3 out of 5\nFlow: 3/5\n\n## MISTAKES\n1. **Said:** “She give me many advices.”\n   **Better:** "She gives me a lot of advice."\n   Type: Verb form\n2. Said: I am working here since 2 years.\n   Better: I have worked here for 2 years.\n   Type: tense\n3. Said: Same.\n   Better: Same.\n   Type: other\n\nUNCLEAR WORDS\n- view (heard "few")\n- wise\n\nGOOD\n- You answered in full sentences.\n\nNEXT\n- Practise a and an before jobs.\n=== END ===`);
+  eq([r.ok, r.talk, r.minutes, r.scores, r.mistakes.length, r.mistakes[0], r.unclear, r.good, r.next],
+    [true, 'w01', 9, { clear: 4, grammar: 3, words: 3, flow: 3 }, 2, { said: 'She give me many advices.', better: 'She gives me a lot of advice.', type: 'verb form' }, [{ w: 'view', heard: 'few' }, { w: 'wise', heard: null }], 'You answered in full sentences.', 'Practise a and an before jobs.'], 'parseReport');
+  eq(EN.parseReport('hello, how are you?').ok, false, 'parseReport refuses text that is not a report');
+  eq(EN.parseReport('MISTAKES\nnone\nUNCLEAR WORDS\nnone').mistakes.length, 0, 'parseReport: none');
+  ok(UNIT.test('x.' + EN.reportItem('w01', 0, r.mistakes[0]).id), 'engine: a report item id must be a valid unit');
+}
+
+/* ---------- every script parses; the page loads what the registry lists ---------- */
+for (const f of fs.readdirSync(path.join(ROOT, 'js')).filter(f => f.endsWith('.js')).map(f => 'js/' + f)) {
+  const r = spawnSync(process.execPath, ['--check', path.join(ROOT, f)]);
+  if (r.status !== 0) fail(`${f} does not parse: ${String(r.stderr).split('\n').slice(0, 4).join(' ')}`);
+  if (reg) ok(reg.files.includes(f), `registry does not list ${f}`);
+}
+if (reg) for (const k of ['english.p', 'english.notes', 'english.log', 'english.ans']) ok([...(reg.sync.state || []), ...(reg.sync.events || [])].some(a => a.key === k), `registry sync does not cover ${k}`);
+
+const mins = Object.values(EN.DAYS).map(d => Math.round(EN.dayTime(d, 12).total / 60));
+console.log(`${days} day${days === 1 ? '' : 's'} written of ${EN.TOTAL_DAYS}, ${itemIds.size} exercise items, ${wordIds.size} words. Longest session: about ${Math.max(0, ...mins)} minutes.`);
+console.log(bad ? `english: ${bad} problem${bad === 1 ? '' : 's'}.` : 'english: all good.');
+process.exit(bad ? 1 : 0);

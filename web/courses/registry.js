@@ -189,5 +189,62 @@ const COURSES = [
       "notes/14-final-projects.md"
     ],
   },
+  {
+    id: 'english',
+    title: 'English for your career',
+    blurb: 'Speak clear, correct English at work and in interviews: 24 weeks, 20 minutes a day. One story a day gives the pattern, the words, the sound and a paragraph to read aloud.',
+    path: 'courses/english/',
+    colour: '#8a4f1d',
+    progress: { key: 'english.p', total: 144, done: v => Object.entries(v || {}).filter(([u, x]) => u.startsWith('d.') && x && x.s).length, label: 'days done' },
+    // english.p holds three kinds of unit in the DSA record shape (s, d, r, v, n, l): d.001 a day,
+    // w.<word> a word under review, x.<item> an item in the mistake bank (m = times missed).
+    // Recordings and voice settings stay on the device.
+    sync: {
+      state: [{
+        key: 'english.p', table: 'progress',
+        rows: v => Object.entries(v || {}).map(([unit, st]) => ({ unit, status: st && st.s ? 'solved' : 'open', first_done: (st && st.d) || null, next_review: (st && st.s && st.n) || null, state: st || {} })),
+        fromServer: r => ({ unit: r.unit, status: r.status, first_done: r.first_done, next_review: r.next_review, state: r.state }),
+        empty: unit => ({ unit, status: 'open', first_done: null, next_review: null, state: {} }),
+        apply: (v, unit, row) => Object.assign(v || {}, { [unit]: row.state }),
+      }, {
+        // english.notes: { unit: { b: text } }: l.<slot> My lines, r.<talk> a talk-partner report, f.<item> "my answer is right"
+        key: 'english.notes', table: 'notes',
+        rows: v => Object.entries(v || {}).filter(([, n]) => n && n.b).map(([unit, n]) => ({ unit, body: n.b })),
+        fromServer: r => ({ unit: r.unit, body: r.body }),
+        empty: unit => ({ unit, body: '' }),
+        apply: (v, unit, row) => { v = v || {}; if (row.body) v[unit] = { b: row.body }; else delete v[unit]; return v; },
+      }],
+      events: [{
+        // english.log: { hist: [{ slug, k: 'day' | 'short' | 'review' | 'read' | 'speak' | 'talk', mins, d, t, ... }] }, last 2000 kept
+        key: 'english.log', table: 'attempts',
+        list: v => (v && v.hist) || [],
+        row: e => e && e.slug && e.d ? { unit: e.slug, day: e.d, at: e.t || `${e.d}T12:00:00Z`, mode: String(e.k || 'day').slice(0, 20), result: 'solved', minutes: Number.isInteger(e.mins) ? Math.min(1440, Math.max(0, e.mins)) : null } : null,
+        add: (v, entries) => {
+          v = v && Array.isArray(v.hist) ? v : { hist: [] };
+          v.hist = v.hist.concat(entries.filter(Boolean)).sort((a, b) => (a.t || 0) - (b.t || 0)).slice(-2000);
+          return v;
+        },
+      }, {
+        // english.ans: { hist: [{ id: item id, k: item type, ok, src, d, t }] }: every answer given, last 3000 kept
+        key: 'english.ans', table: 'answers',
+        list: v => (v && v.hist) || [],
+        row: e => e && e.id && e.d ? { unit: e.id, day: e.d, at: e.t || `${e.d}T12:00:00Z`, kind: String(e.k || '').slice(0, 20), is_right: Boolean(e.ok) } : null,
+        add: (v, entries) => {
+          v = v && Array.isArray(v.hist) ? v : { hist: [] };
+          v.hist = v.hist.concat(entries.filter(Boolean)).sort((a, b) => (a.t || 0) - (b.t || 0)).slice(-3000);
+          return v;
+        },
+      }],
+    },
+    files: [
+      "index.html",
+      "js/engine.js",
+      "js/plan.js",
+      "js/audio.js",
+      "js/anim.js",
+      "js/app.js",
+      "js/weeks/w01.js"
+    ],
+  },
 ];
 if (typeof self !== 'undefined') self.COURSES = COURSES;

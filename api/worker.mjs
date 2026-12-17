@@ -4,6 +4,7 @@
 //   DATABASE_URL  Neon connection string
 //   ACCESS_KEY    the one key every device sends
 //   VAPID_PUBLIC_KEY, VAPID_PRIVATE_KEY   reminders (tools/setup-push.mjs makes and stores them)
+// env.AI is the Workers AI binding from wrangler.jsonc (speech to text for the English course; free daily allowance).
 import { neon } from '@neondatabase/serverless';
 import { handle, sendReminders } from './app.mjs';
 
@@ -23,7 +24,7 @@ export default {
   async fetch(request, env) {
     const { pathname } = new URL(request.url);
     if (pathname === '/api' || pathname.startsWith('/api/')) {
-      return handle(request, { db: dbFor(env.DATABASE_URL), accessKey: env.ACCESS_KEY, push: pushFor(env) });
+      return handle(request, { db: dbFor(env.DATABASE_URL), accessKey: env.ACCESS_KEY, push: pushFor(env), ai: env.AI || null });
     }
     return env.ASSETS.fetch(request);
   },

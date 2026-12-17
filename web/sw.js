@@ -1,6 +1,6 @@
 // Offline support for every EagleHunt page. Bump VERSION whenever you deploy changed files.
 // The course files come from courses/registry.js, so adding a course needs no edit here.
-const VERSION = 'eaglehunt-v6';
+const VERSION = 'eaglehunt-v7';
 importScripts('courses/registry.js');
 const CORE = [
   './',
@@ -10,6 +10,7 @@ const CORE = [
   'core/style.css',
   'core/sync.js',
   'core/push.js',
+  'core/review.js',
   'core/fonts/fonts.css',
   'core/fonts/atkinson-hyperlegible-latin-400-normal.woff2',
   'core/fonts/atkinson-hyperlegible-latin-700-normal.woff2',

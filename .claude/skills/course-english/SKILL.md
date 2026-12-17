@@ -1,0 +1,126 @@
+---
+name: course-english
+description: The English course in EagleHunt (web/courses/english), "English for your career" - a 20-minute session a day for 24 weeks (story, sentence pattern, words, sound, a paragraph read aloud, speaking), the weekly talk partner (a prompt for ChatGPT or Claude and the report that comes back), the word check for recordings (POST /api/speech on Workers AI), the mistake bank and word reviews saved in english.p, the week file contract (js/weeks/wNN.js), the engine both the page and check.js use (js/engine.js), and what the check enforces. Load before writing or changing a lesson, an exercise type, the session flow, the read-aloud tool, the talk-partner prompt or report format, or the speech route.
+---
+
+# The English course
+
+Started 2026-12-17. The plan the owner approved is in `~/.claude/plans/memoized-dazzling-dongarra.md`; the screen designs are on a design canvas (link in that plan). This skill is the working contract.
+
+## Who it is for, and what it promises
+
+- The owner: a software developer in India. Understands English well; makes the same few mistakes again and again (question word order, missing a/the, verb forms), and wants clear speech for work and interviews.
+- 20 to 25 minutes a day, never more than 30. 24 weeks, 6 numbered days a week (144 days); day 7 is a checkpoint with no day number.
+- **Promise only what is real.** About 60 to 70 hours buys: 72 sentence patterns right in prepared speech, about 700 work words in use, 144 paragraphs read aloud, a script for about 25 work situations. It does not buy a native accent or fluency on any topic. Never write a claim beyond this in the course.
+- A machine cannot score each sound. The page shows what a machine understood, the pace and the pauses, and says so.
+- Plain English, British spelling, no Hindi (repo rules 6 and 7). Stories and examples are our own words.
+
+## Files
+
+| File | What it is |
+|---|---|
+| `index.html` | The page and its CSS. Loads `core/review.js`, then `js/engine.js`, `plan.js`, `audio.js`, `anim.js`, `app.js`. Week files are loaded by `app.js`, not by script tags |
+| `js/engine.js` | Every rule that needs no page: text compare, the item checker and validator, content index, reading score, pace, pauses, progress, mistake bank, warm-up, talk-partner prompt and report reader. The page and `check.js` use the same code |
+| `js/plan.js` | `STAGES`, the 24 `WEEKS` (situation, 3 patterns, sounds, talk opener, `ready` = days written), `TALKS`, `dayOf`, `weekOf` |
+| `js/weeks/wNN.js` | One week of lessons. Calls `EN.addWeek(n, W)` |
+| `js/audio.js` | Browser voices, recording, takes in IndexedDB, loudness analysis, the word check, the camera mirror |
+| `js/anim.js` | The sentence-block animation, the mouth picture, the word-stress beats |
+| `js/app.js` | The views and the session |
+| `check.js` | The course check |
+| `web/core/review.js` | Shared review dates (`INTERVALS` 1, 3, 7, 14, 30; `start`, `review`, `isDue`). DSA and Python still carry their own copy |
+
+## A day
+
+`full`: warm-up (if anything is due), story, pattern, drills, words, sound, read aloud, speak, done. `short`: warm-up, read aloud, speak. `review` (when the next day is not written yet): warm-up, read aloud.
+
+One paragraph drives the day: the pattern, the five words, the sound and the speaking task all come out of it. Each pattern runs two days; each sound point three.
+
+## Week file contract (`js/weeks/wNN.js`)
+
+Copy the shape of `w01.js` exactly. **Never change an id that is in use**: progress, the mistake bank and sync save them.
+
+```
+W = { n, sounds: { '<id>': { name, lead, a: { key, label, mouth, how, feel, words[4] }, b: { ... } } }, days: [ day x 6 ] }
+day = { n, title, story, pattern, words[5], sound, speak }
+story   = { title, names[], text[], questions[2] }
+pattern = { id, name, short, from, wrong, right, inText[], points[], anim, predict, drills[10] }
+word    = { id, w, forms?, pos, syl[], stress, means, ex[2], with[3], trap { wrong, right, note }, quiz, review[2] }
+sound   = { id, part, tip, inText[], pairs[6-8], say[3] }
+speak   = { title, intro, frames | ask, secs, checklist[3], model }
+```
+
+- **Story text** is a list of sentences. `*word` is said stronger (shown bold in the read-aloud step); ` | ` is a short pause; the end of a sentence is a long pause. `names` are lined up but not scored in the word check, because machines mishear names. Length: 60 to 100 words in weeks 1 to 8, growing to about 150 by Stage 3.
+- A paragraph must hold its day's five words, its pattern at least three times (`pattern.inText` quotes them) and its sound at least eight times (`sound.inText` lists them). The check reads these lists against the text.
+- **Pattern**: starts from the mistake (`wrong`, `right`). `anim` is `{ kind: 'frames', labels: { role: caption }, frames: [{ tab, blocks: [[role, text]], end?, say, note }] }`; a role appears once in a frame and is the block's identity, so a block slides when its place changes. Roles with a colour: `who`, `verb`, `small`, `what`, `neg`, `ask`. `predict` is asked before the animation shows frame `show`.
+- **Drills**: ten, each `{ k: 'k01'..., t, ... , why }`. Mix the types; end with the hardest. Every drill is a new sentence, not one from the story.
+- **Words**: words the learner half knows, chosen for the trap (article, preposition, stress, a wrong Indian English habit). `quiz` is asked on the card; `review` items are asked on later days and must be new sentences.
+- **Speak**: `frames` (lines of text with `{ slot, ph, w }` inputs and `{ pick, options }` choices; a slot is saved as My line `l.<slot>`) or `ask` (questions with a yes and a no frame).
+
+### Item types
+
+| `t` | Fields | Checked by |
+|---|---|---|
+| `choose` | `q` (may hold `___`), `options[2-4]`, `answer` | index |
+| `hear` | `say`, `options[2]`, `answer` | index; the spoken word must be the answer option |
+| `stress` | `w`, `syl[]`, `answer` | index; the syllables must spell the word |
+| `fill` | `q` with one `___`, `answers[]` | text compare |
+| `dictate` | `say` (12 words at most), `answers?` | text compare |
+| `fix` | `wrong`, `answers[]` | text compare; the wrong sentence is never accepted |
+| `order` | `tiles[]` (lower case except I and names), `end?`, `answers[]` | text compare |
+| `place` | `words[]`, `gap`, `word`, `options?` | gap and word |
+| `match` | `left[]`, `right[]` (pair i with i) | pairs |
+| `say`, `recall` | `text`; `said`, `better`, `kind` | the learner's own judgement |
+
+`choose`, `fill`, `fix`, `order` and `place` need a `why` (or `yes` and `no`). Text compare (`EN.norm`) ignores case and punctuation, opens short forms ("I'm" = "I am") and reads 0 to 20 as words, so list an answer once, not in both forms.
+
+Item ids are given by `addWeek`: `d001.q1` (story question), `d001.pr` (predict), `d001.k01` (drill), `d001.s01` (sound pair), `d001.y1` (say), `w.<word>.q`, `w.<word>.r1`. A talk report's mistake is `r.<talk>.m01`.
+
+## What is saved
+
+| Key | Synced to | Holds |
+|---|---|---|
+| `english.p` | `progress` | `d.001` a day; `w.<word>` a word under review; `x.<item id>` a mistake-bank item (`m` times missed, `f` flagged). The same record shape as DSA |
+| `english.notes` | `notes` | `l.<slot>` My lines; `r.<talk>` a pasted talk report; `f.<item id>` "I think my answer is right" with the answer given |
+| `english.log` | `attempts` | `{ slug, k: day, short, review, read, speak or talk, mins, ... }`; a `read` entry carries understood %, pace, pauses, missed words |
+| `english.ans` | `answers` | every answer: `{ id, k: type, ok, src }` |
+| `english.cur`, `english.set`, `english.own` | this device only | the session in progress; voice settings; the learner's own text |
+| IndexedDB `english` | this device only | recordings (`<day>.read`, `<day>.read.first`, `<day>.speak`) |
+
+- The newest finished day keeps `n` = the next day, so the daily reminder always has one thing due; older days are `r: true`.
+- Words review after 1, 3, 7, 14 and 30 days. A mistake-bank item leaves after three right answers (gaps 1, 3, 7 days).
+- The warm-up takes up to 12: missed items first, but words keep up to five places.
+- A flagged item leaves the bank, is not asked again in "once more", and its note is for Claude to read and fix (widen the answers, or correct the item).
+
+## The word check
+
+- Level 1: every drill is checked exactly, offline.
+- Level 2: `POST /api/speech` (see `api/app.mjs`) turns a recording into text on Workers AI. The model is told the language and never the text being read, so it cannot guess from it. The page scores the text against the paragraph (`EN.scoreReading`), and with word times finds whether there was a gap at each pause mark (`EN.pausesAtMarks`).
+- The page sends the browser's own recording; if the server answers 422 it sends a 16 kHz WAV instead. Limit 1.3 MB per upload.
+- Without sync, a desktop browser's own recognition listens while recording; a phone shows pace and pauses only.
+- Pace and pauses are measured from the loudness of the recording (`EN.voiced`), with or without the server.
+- Free allowance: 10,000 units a day; a minute of audio is about 47. Over it the server answers 429 and the page says the check is back tomorrow.
+- Local test without Cloudflare: `FAKE_SPEECH="text" ... node api/dev-server.mjs` (it reads only WAV, which exercises the fallback).
+
+## The talk partner
+
+Once a week (and once before the course, talk `base`) the learner copies a prompt from `#talk/<id>` into ChatGPT or Claude, talks for ten minutes in voice mode and says "report". The report format is fixed in three places that must change together: `EN.partnerPrompt`, `EN.parseReport`, and the self-tests in `check.js`. Pasted back, each mistake becomes a `recall` card in the mistake bank, and the report is saved as note `r.<talk>`.
+
+Progress has "Send your results to Claude": readings, the mistake bank, flags, My lines and every report as text. **Read it before writing the next stage**, and shape the drills around what it shows.
+
+## check.js
+
+It fails unless: the plan and the week files agree; every day has every part; every item passes `EN.validate` (its own answer is accepted, a wrong sentence is not, tiles can build the answer); a paragraph is in its length range and holds its words, pattern lines and sound words; ids are unique and valid unit ids; no session runs past 30 minutes (`EN.dayTime`); explanations use plain words and short sentences; there is no Devanagari; the engine's self-tests pass; every script parses; the registry lists every file and syncs the four keys.
+
+Not yet in the check (planned with the pronouncing dictionary, to be downloaded only with the owner's yes): the stressed syllable of every word and that the two words of a sound pair differ by one sound. Until then these are checked by hand, so be careful with them.
+
+## Adding a week
+
+1. Write `js/weeks/wNN.js` to the contract. Set that week's `ready` in `js/plan.js` to the number of days written.
+2. Add the file to the registry `files`.
+3. Bump `VERSION` in `web/sw.js`.
+4. `node tools/check.js` must end "All green."
+5. Run the new days in a browser at phone width: story audio, the animation and its predict question, every drill type, a wrong answer returning in the next warm-up.
+
+## Not built yet
+
+The day-0 diagnostic, days 3 to 6 and the checkpoint of week 1, weeks 2 to 24, the exercise types `build`, `upgrade`, `role-play` and `write`, the time-line animation for tenses, the voice diary, the weekly mission, and the mock interview.
