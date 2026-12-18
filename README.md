@@ -41,7 +41,7 @@ If you replace any file, open `web/sw.js`, change `VERSION` (for example `eagleh
 | `web/courses/registry.js` | The list of courses and the files each one serves |
 | `web/courses/dsa/` | The DSA course: 19 topics, a page and an animation for each of 323 problems, Interview mode |
 | `web/courses/python/` | The Python course: 21 chapters of notes in two tracks (the language for JS developers; Python for AI), with reviews and notes |
-| `web/courses/english/` | The English course: a 20-minute session a day for 24 weeks (story, sentence pattern, words, sound, a paragraph read aloud, speaking), a weekly talk with ChatGPT or Claude, and a word check for recordings |
+| `web/courses/english/` | The English course: a 20-minute session a day for 24 weeks (story, sentence pattern, words, sound, a paragraph read aloud, writing, speaking), a Grammar tab and a Write tab open at any time, a weekly talk with ChatGPT or Claude, and a word check for recordings |
 | `web/core/` | The shared look, fonts and icons |
 | `web/sw.js` | Offline support (caches every file on first visit) |
 | `web/manifest.webmanifest` | App name and home-screen icons |

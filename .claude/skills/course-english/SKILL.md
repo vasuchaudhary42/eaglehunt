@@ -23,6 +23,7 @@ Started 2026-12-17. The plan the owner approved is in `~/.claude/plans/memoized-
 | `js/engine.js` | Every rule that needs no page: text compare, the item checker and validator, content index, reading score, pace, pauses, progress, mistake bank, warm-up, talk-partner prompt and report reader. The page and `check.js` use the same code |
 | `js/plan.js` | `STAGES`, the 24 `WEEKS` (situation, 3 patterns, sounds, talk opener, `ready` = days written), `TALKS`, `dayOf`, `weekOf` |
 | `js/weeks/wNN.js` | One week of lessons. Calls `EN.addWeek(n, W)` |
+| `js/diag.js` | The first check ("day 0"): 22 pattern items tagged `p: [week, index]`, 6 word items, 8 sound pairs with a `name`, 6 stress items, one paragraph. Never reorder a list: ids `g0.e01`... are saved |
 | `js/audio.js` | Browser voices, recording, takes in IndexedDB, loudness analysis, the word check, the camera mirror |
 | `js/anim.js` | The sentence-block animation, the mouth picture, the word-stress beats |
 | `js/app.js` | The views and the session |
@@ -31,7 +32,9 @@ Started 2026-12-17. The plan the owner approved is in `~/.claude/plans/memoized-
 
 ## A day
 
-`full`: warm-up (if anything is due), story, pattern, drills, words, sound, read aloud, speak, done. `short`: warm-up, read aloud, speak. `review` (when the next day is not written yet): warm-up, read aloud.
+`full`: warm-up (if anything is due), story, pattern, drills, words, sound, read aloud, write, speak, done. `short`: warm-up, read aloud, speak. `review` (when the next day is not written yet): warm-up, read aloud. `check` (the day-7 checkpoint, offered on Today once days 1 to 6 of a week are done): a test built by `EN.checkItems` (drills k02, k05, k09 of every day and one review item for the first two words of every day), the week's first paragraph again, the longer written piece. `diag`: the first check.
+
+**The owner's decision, 2026-12-18:** not everything has to fit in the daily session. Grammar and writing are also open at any time from their own tabs: `#grammar` (all 72 patterns with their "many say / say" pair from `plan.js` `FIX`, and a lesson page `#grammar/d/<day>` for every written day: animation, points, the 10 drills) and `#write` (every writing task up to the current day, and each finished week's longer piece). The Path is reached from Today and More.
 
 One paragraph drives the day: the pattern, the five words, the sound and the speaking task all come out of it. Each pattern runs two days; each sound point three.
 
@@ -41,7 +44,9 @@ Copy the shape of `w01.js` exactly. **Never change an id that is in use**: progr
 
 ```
 W = { n, sounds: { '<id>': { name, lead, a: { key, label, mouth, how, feel, words[4] }, b: { ... } } }, days: [ day x 6 ] }
-day = { n, title, story, pattern, words[5], sound, speak }
+day = { n, title, story, pattern, words[5], sound, write, speak }
+write   = { title, ask, min, need[{ label, any | start (+ n) | re }], avoid[{ label, any }], model }
+W.check = { title, piece (a write task), mission }      // needed once a week has six days
 story   = { title, names[], text[], questions[2] }
 pattern = { id, name, short, from, wrong, right, inText[], points[], anim, predict, drills[10] }
 word    = { id, w, forms?, pos, syl[], stress, means, ex[2], with[3], trap { wrong, right, note }, quiz, review[2] }
@@ -54,6 +59,8 @@ speak   = { title, intro, frames | ask, secs, checklist[3], model }
 - **Pattern**: starts from the mistake (`wrong`, `right`). `anim` is `{ kind: 'frames', labels: { role: caption }, frames: [{ tab, blocks: [[role, text]], end?, say, note }] }`; a role appears once in a frame and is the block's identity, so a block slides when its place changes. Roles with a colour: `who`, `verb`, `small`, `what`, `neg`, `ask`. `predict` is asked before the animation shows frame `show`.
 - **Drills**: ten, each `{ k: 'k01'..., t, ... , why }`. Mix the types; end with the hardest. Every drill is a new sentence, not one from the story.
 - **Words**: words the learner half knows, chosen for the trap (article, preposition, stress, a wrong Indian English habit). `quiz` is asked on the card; `review` items are asked on later days and must be new sentences.
+- **Sound**: a pair sound has sides `a` and `b` with a mouth picture and `hear` pairs. A sound def with `kind: 'stress'` has `lead`, `how`, `feel` and example `words[{ w, syl, stress }]`; its `pairs` are `stress` items on words from the paragraph, and not all with the strong part first.
+- **Write**: `EN.checkWriting` checks only the shape: sentence count, capitals, end marks, a capital "I", then `need` (phrases compared after `EN.norm`, so write them opened: `i am a`) and `avoid`. The model answer must pass its own checks. The text is the note `t.<day id>` (`t.c01` for a week's piece) and is logged as `k: 'write'`.
 - **Speak**: `frames` (lines of text with `{ slot, ph, w }` inputs and `{ pick, options }` choices; a slot is saved as My line `l.<slot>`) or `ask` (questions with a yes and a no frame).
 
 ### Item types
@@ -79,8 +86,8 @@ Item ids are given by `addWeek`: `d001.q1` (story question), `d001.pr` (predict)
 
 | Key | Synced to | Holds |
 |---|---|---|
-| `english.p` | `progress` | `d.001` a day; `w.<word>` a word under review; `x.<item id>` a mistake-bank item (`m` times missed, `f` flagged). The same record shape as DSA |
-| `english.notes` | `notes` | `l.<slot>` My lines; `r.<talk>` a pasted talk report; `f.<item id>` "I think my answer is right" with the answer given |
+| `english.p` | `progress` | `d.001` a day; `c.w01` a finished checkpoint (`k`: right, total); `w.<word>` a word under review; `x.<item id>` a mistake-bank item (`m` times missed, `f` flagged). The same record shape as DSA |
+| `english.notes` | `notes` | `l.<slot>` My lines; `r.<talk>` a pasted talk report; `f.<item id>` "I think my answer is right" with the answer given; `t.<day id>` and `t.cNN` the learner's writing; `g.base` the first check's result as JSON |
 | `english.log` | `attempts` | `{ slug, k: day, short, review, read, speak or talk, mins, ... }`; a `read` entry carries understood %, pace, pauses, missed words |
 | `english.ans` | `answers` | every answer: `{ id, k: type, ok, src }` |
 | `english.cur`, `english.set`, `english.own` | this device only | the session in progress; voice settings; the learner's own text |
@@ -109,7 +116,7 @@ Progress has "Send your results to Claude": readings, the mistake bank, flags, M
 
 ## check.js
 
-It fails unless: the plan and the week files agree; every day has every part; every item passes `EN.validate` (its own answer is accepted, a wrong sentence is not, tiles can build the answer); a paragraph is in its length range and holds its words, pattern lines and sound words; ids are unique and valid unit ids; no session runs past 30 minutes (`EN.dayTime`); explanations use plain words and short sentences; there is no Devanagari; the engine's self-tests pass; every script parses; the registry lists every file and syncs the four keys.
+It fails unless: the plan and the week files agree; every writing task's model passes its own checks; a week of six days has a checkpoint with 20 or more test items; the first check's items are valid and name a real pattern; every day has every part; every item passes `EN.validate` (its own answer is accepted, a wrong sentence is not, tiles can build the answer); a paragraph is in its length range and holds its words, pattern lines and sound words; ids are unique and valid unit ids; no session runs past 30 minutes (`EN.dayTime`); explanations use plain words and short sentences; there is no Devanagari; the engine's self-tests pass; every script parses; the registry lists every file and syncs the four keys.
 
 Not yet in the check (planned with the pronouncing dictionary, to be downloaded only with the owner's yes): the stressed syllable of every word and that the two words of a sound pair differ by one sound. Until then these are checked by hand, so be careful with them.
 
@@ -123,4 +130,4 @@ Not yet in the check (planned with the pronouncing dictionary, to be downloaded 
 
 ## Not built yet
 
-The day-0 diagnostic, days 3 to 6 and the checkpoint of week 1, weeks 2 to 24, the exercise types `build`, `upgrade`, `role-play` and `write`, the time-line animation for tenses, the voice diary, the weekly mission, and the mock interview.
+Weeks 2 to 24, the exercise types `build`, `upgrade` and `role-play`, testing out of a pattern from the first check, the time-line animation for tenses, the voice diary, the weekly mission, and the mock interview.

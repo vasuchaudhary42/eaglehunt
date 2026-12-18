@@ -11,7 +11,7 @@
   ];
   const W = (n, situation, patterns, sounds, talk, ready) => ({ n, situation, patterns, sounds, talk, ready: ready || 0 });
   const WEEKS = [
-    W(1, 'Introducing yourself', ['am / is / are', 'a / an / the with jobs', 'present simple: he works'], ['v and w', 'word stress basics'], 'Tell me about yourself and your job.', 2),
+    W(1, 'Introducing yourself', ['am / is / are', 'a / an / the with jobs', 'present simple: he works'], ['v and w', 'word stress basics'], 'Tell me about yourself and your job.', 6),
     W(2, 'Your daily work and the stand-up', ['do / does questions and negatives', 'word order with always, usually, often', '"I work" or "I am working"'], ['the endings -s', 'th'], 'What do you do on a normal working day?'),
     W(3, 'Asking for help', ['question word order', 'can / could requests', 'questions with what, why, how'], ['question tone', 'p, t, k'], 'Imagine I am a senior colleague. Ask me for help with a problem you have at work.'),
     W(4, 'What you did yesterday', ['past simple and -ed', 'the 40 irregular verbs', 'did + base form'], ['the endings -ed', 'bad and bed'], 'What did you do at work yesterday?'),
@@ -36,6 +36,35 @@
     W(23, 'Presenting and demos', ['signposting', 'numbers and trends', 'handling questions'], ['pacing and pauses', 'emphasis'], 'Present your project to me in three minutes, then I will ask questions.'),
     W(24, 'Offers and the final run', ['salary talk', 'questions for the interviewer', 'small talk and endings'], ['your full trouble list'], 'I am an interviewer at the end of an interview. I ask: do you have any questions for us?'),
   ];
+
+  // The mistake each pattern fixes, in plan order: [what many people say, what to say]. Shown on the Grammar page.
+  const FIX = [
+    [['Myself Vikram. I am developer.', "I'm Vikram. I'm a developer."], ['She is team lead of backend team.', 'She is the team lead of the backend team.'], ['He write code and she test it.', 'He writes code and she tests it.']],
+    [["He don't know. Does she knows?", "He doesn't know. Does she know?"], ['I go always by bus.', 'I always go by bus.'], ['I am knowing the answer.', 'I know the answer.']],
+    [['Why you are late?', 'Why are you late?'], ['Give me the file.', 'Could you send me the file, please?'], ['What means this error?', 'What does this error mean?']],
+    [['Yesterday I fix the bug.', 'Yesterday I fixed the bug.'], ['I sended the mail and he taked it.', 'I sent the mail and he took it.'], ["I didn't went.", "I didn't go."]],
+    [['I need some informations and feedbacks.', 'I need some information and feedback.'], ['How much bugs are there?', 'How many bugs are there?'], ['Two bugs is there in the page.', 'There are two bugs on the page.']],
+    [['The call is in Monday on 5 pm.', 'The call is on Monday at 5 pm.'], ['I reached to office.', 'I reached the office.'], ['I joined before two years.', 'I joined two years ago.']],
+    [['I will going to fix it.', 'I am going to fix it.'], ['I will meet the client tomorrow at ten; it is fixed.', "I'm meeting the client tomorrow at ten."], ['If it will fail, I will tell you.', 'If it fails, I will tell you.']],
+    [['This way is more better.', 'This way is better.'], ['He is one of my friend.', 'He is one of my friends.']],
+    [['I have fixed it yesterday.', 'I fixed it yesterday.'], ['I am working here since two years.', 'I have worked here for two years.'], ['I am waiting since morning.', 'I have been waiting since morning.']],
+    [['I tested the page when the server crashed.', 'I was testing the page when the server crashed.'], ['Although it was late, but we finished.', 'Although it was late, we finished.'], ['It is seeming slow.', 'It seems slow.']],
+    [['I will can do it tomorrow.', 'I will be able to do it tomorrow.'], ['You must to test it.', 'You must test it.'], ["You mustn't come on Saturday; it is your choice.", "You don't have to come on Saturday; it is your choice."]],
+    [['It may be can work.', 'It might work.'], ['Why not we try a cache?', "Why don't we try a cache?"], ['I enjoy to work here.', 'I enjoy working here.']],
+    [['If we will add a cache, it will be faster.', 'If we add a cache, it will be faster.'], ['If I was you, I will wait.', 'If I were you, I would wait.'], ["Unless you don't test it, do not merge.", 'Unless you test it, do not merge.']],
+    [['The fix deployed yesterday.', 'The fix was deployed yesterday.'], ['The service who sends emails is down.', 'The service that sends emails is down.'], ['First we will build then after test.', 'First we build it, then we test it.']],
+    [['I will check into this issue.', 'I will look into this issue.'], ['We discussed about it.', 'We discussed it.'], ['I did a mistake and he said me.', 'I made a mistake and he told me.']],
+    [['Can you tell me where is the file?', 'Could you tell me where the file is?'], ['He told that he is busy.', 'He said that he was busy.']],
+    [['You are wrong.', 'I see it differently.'], ['Wait, let me talk.', 'Sorry, may I add something?'], ['You have tested it, no?', "You have tested it, haven't you?"]],
+    [['Do the needful.', 'Could you please update the ticket?'], ['Send it now.', 'Hi Asha, could you send it today?'], ['Its ready, please revert back.', "It's ready. Please reply."]],
+    [['Java is fast but Python is easy, both are there.', 'Java is fast, whereas Python is easier to write.'], ['Because of the timeout so it failed.', 'It failed due to a timeout.'], ['It will sure work.', 'It will probably work.']],
+    [['When I reached, the server already crashed.', 'When I arrived, the server had already crashed.'], ['My weakness is that I work too hard.', 'I took on too much before. Now I plan my week.'], ['Before I was using Java.', 'I used to use Java.']],
+    [['(you code in silence)', 'First, I will check the empty case.'], ['I did not understand.', 'Do you mean the list is already sorted?'], ["I don't know.", "I haven't used it, but here is how I would find out."]],
+    [['No, not possible.', "I can't finish it by Friday, but I can by Wednesday."], ['Your code is bad.', 'This part is hard to read. Could we split it?'], ['We should tested it.', 'We should have tested it.']],
+    [['So, yeah, next slide.', 'Now let us look at the results.'], ['Sales increased 20 percent up.', 'Sales went up by 20 percent.'], ['I have no idea.', 'Good question. Let me check and come back to you.']],
+    [['Give me 20 lakhs.', 'From my experience, I am looking for around 20 lakhs.'], ['No questions.', 'What does a good first month look like in this role?'], ['Ok bye.', 'Thank you for your time. It was good to talk to you.']],
+  ];
+  WEEKS.forEach((w, i) => { w.fix = FIX[i]; });
   const dayOf = (week, d) => (week - 1) * 6 + d;            // days 1..6 of a week; the checkpoint has no day number
   const weekOf = day => Math.ceil(day / 6);
   // The talks: one before the course starts (to find the learner's real mistakes), then one a week.

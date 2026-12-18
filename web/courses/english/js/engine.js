@@ -1,7 +1,8 @@
 // English course engine: everything that needs no page. index.html (through app.js) and check.js use the same code.
 //   text      norm, same, parseStory
 //   items     check, answerText, validate, SECONDS, shuffle
-//   content   addWeek, day, item, word (week files call addWeek through js/weeks/wNN.js)
+//   content   addWeek, day, item, word (week files call addWeek through js/weeks/wNN.js), addItems, checkItems
+//   writing   checkWriting
 //   reading   scoreReading, pace, voiced, pausesAtMarks
 //   progress  dayKey, finishDay, bankAdd, bankResult, warmup, counts, streak   (the saved object english.p)
 //   partner   partnerPrompt, parseReport
@@ -184,6 +185,39 @@
     }
   }
   const sum = (list, f) => list.reduce((t, x) => t + f(x), 0);
+  // Items that belong to no day (the first check): they get their ids here so that answers can be saved.
+  function addItems(prefix, list, src) { list.forEach((it, i) => { if (!it.t) it.t = 'choose'; it.id = `${prefix}${String(i + 1).padStart(2, '0')}`; it.src = src; INDEX[it.id] = it; }); return list; }
+  // The checkpoint test of a week: three drills from every day and one review item for two words of every day.
+  function checkItems(W) {
+    const out = [];
+    for (const day of W.days) {
+      ['k02', 'k05', 'k09'].forEach(k => { const it = day.pattern.drills.find(x => x.k === k); if (it) out.push(it); });
+      day.words.slice(0, 2).forEach(w => out.push(w.review[1]));
+    }
+    return out;
+  }
+  const checkKey = week => `c.w${String(week).padStart(2, '0')}`;
+
+  /* ---------------- writing ----------------
+     A machine cannot mark free writing. It can check the shape: enough sentences, capitals, end marks, and that
+     the day's pattern is there. task: { min, need: [{ label, any | start (+ n) | re }], avoid: [{ label, any }] } */
+  const sentencesOf = text => (String(text || '').replace(/\s+/g, ' ').trim().match(/[^.!?]+[.!?]+["')\]]*|[^.!?]+$/g) || []).map(s => s.trim()).filter(Boolean);
+  function checkWriting(task, text) {
+    const sents = sentencesOf(text), n = ' ' + norm(text) + ' ', min = task.min || 2, out = [];
+    const hasAny = list => list.some(p => n.includes(' ' + norm(p) + ' '));
+    out.push({ ok: sents.length >= min, text: `${min} sentences or more (you wrote ${sents.length})` });
+    if (sents.length) {
+      out.push({ ok: sents.every(s => /^["'(]?[A-Z0-9]/.test(s)), text: 'Every sentence starts with a capital letter' });
+      out.push({ ok: sents.every(s => /[.!?]["')\]]*$/.test(s)), text: 'Every sentence ends with a full stop or a question mark' });
+      out.push({ ok: !/(^|[\s"(])i(?=[\s'’.,!?]|$)/.test(String(text)), text: '"I" is a capital letter every time' });
+    }
+    for (const c of task.need || []) {
+      const hit = c.re ? new RegExp(c.re).test(n.trim()) : c.start ? sents.filter(s => c.start.includes(norm(s).split(' ')[0])).length >= (c.n || 1) : hasAny(c.any);
+      out.push({ ok: hit, text: c.label });
+    }
+    for (const c of task.avoid || []) out.push({ ok: !hasAny(c.any), text: c.label });
+    return { sentences: sents.length, words: norm(text).split(' ').filter(Boolean).length, checks: out, ok: out.every(x => x.ok) };
+  }
   // Seconds per step of a day, and the total with a warm-up of `warm` items.
   function dayTime(day, warm) {
     const words = parseStory(day.story).words.length, listen = words / 2.2;      // about 130 words a minute
@@ -194,9 +228,10 @@
       words: sum(day.words, w => 22 + SECONDS[w.quiz.t]),
       sound: 60 + sum(day.sound.pairs, x => SECONDS[x.t]) + sum(day.sound.say || [], x => SECONDS[x.t]),
       read: listen * 3 + 60,                                                       // hear or shadow once, record, look at the feedback
+      write: day.write ? 120 : 0,
       speak: 150,
     };
-    t.total = t.warm + t.story + t.pattern + t.words + t.sound + t.read + t.speak;
+    t.total = t.warm + t.story + t.pattern + t.words + t.sound + t.read + t.write + t.speak;
     return t;
   }
 
@@ -432,7 +467,7 @@
     TOTAL_DAYS, SECONDS, TYPES, BANK_GAPS, review: R,
     norm, same, esc, cap, parseStory,
     check, answerText, orderText, placeText, accepted, validate, shuffle,
-    WEEKS, DAYS, WORDS, INDEX, dayId, addWeek, dayTime, day: n => DAYS[n] || null, item: id => INDEX[id] || null, word: id => WORDS[id] || null,
+    WEEKS, DAYS, WORDS, INDEX, dayId, addWeek, addItems, checkItems, checkKey, checkWriting, dayTime, day: n => DAYS[n] || null, item: id => INDEX[id] || null, word: id => WORDS[id] || null,
     align, scoreReading, pace, voiced, pausesAtMarks,
     dayKey, isDayDone, currentDay, finishDay, bankAdd, bankResult, bankDrop, wordResult, warmup, counts, streak,
     partnerPrompt, parseReport, reportItem,

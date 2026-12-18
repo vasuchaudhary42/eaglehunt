@@ -59,6 +59,17 @@ function checkItem(it, where) {
   for (const k of ['why', 'yes', 'no']) if (it[k]) plainWords.push([`${where} (${it.id}) ${k}`, it[k]]);
   if (it.t === 'order') ok(!EN.shuffle(it.tiles, it.id).every((v, i) => v === i), `${where} (${it.id}): the tiles are shown already in order`);
 }
+// A writing task: its own model answer must pass every check, and a bad text must not.
+function checkWrite(w, where, unit) {
+  if (!w) { fail(`${where}: no writing task`); return; }
+  ok(str(w.title) && str(w.ask) && str(w.model) && Number.isInteger(w.min) && w.min >= 2, `${where}: needs title, ask, model and min`);
+  ok(UNIT.test(unit), `${where}: "${unit}" is not a valid unit id`);
+  (w.need || []).concat(w.avoid || []).forEach(c => ok(str(c.label) && (Array.isArray(c.any) || Array.isArray(c.start) || str(c.re)), `${where}: a check needs a label and any, start or re`));
+  const r = EN.checkWriting(w, w.model || '');
+  r.checks.filter(c => !c.ok).forEach(c => fail(`${where}: the model answer fails its own check "${c.text}"`));
+  ok(!EN.checkWriting(w, 'ok').ok, `${where}: a one-word text passes the checks`);
+  plainWords.push([`${where} ask`, w.ask || '']);
+}
 let days = 0, items = 0;
 for (const day of Object.values(EN.DAYS)) {
   days++;
@@ -115,10 +126,19 @@ for (const day of Object.values(EN.DAYS)) {
   // sound
   const so = day.sound;
   ok(Boolean(so.def), `${D}: sound "${so.id}" is not defined in the week's sounds`);
-  if (so.def) for (const side of ['a', 'b']) for (const k of ['key', 'label', 'mouth', 'how', 'feel']) ok(str(so.def[side] && so.def[side][k]), `${D}: sound ${so.id}.${side} has no ${k}`);
+  const stressKind = Boolean(so.def && so.def.kind === 'stress');
+  if (stressKind) {
+    for (const k of ['name', 'lead', 'how', 'feel']) ok(str(so.def[k]), `${D}: sound ${so.id} has no ${k}`);
+    ok(Array.isArray(so.def.words) && so.def.words.length >= 3 && so.def.words.every(x => str(x.w) && Array.isArray(x.syl) && x.syl.join('').toLowerCase() === x.w.toLowerCase() && Number.isInteger(x.stress) && x.stress < x.syl.length), `${D}: sound ${so.id} needs 3 or more example words with syllables and stress`);
+    ok(so.pairs.length >= 6 && so.pairs.every(x => x.t === 'stress'), `${D}: a stress sound needs 6 or more tap-the-strong-part items`);
+    ok(so.pairs.some(x => x.answer !== 0), `${D}: every stress item has the strong part first; add words where it is later`);
+    so.pairs.forEach(x => ok(has(parsed.plain, x.w), `${D}: stress word "${x.w}" is not in the paragraph`));
+  } else {
+    if (so.def) for (const side of ['a', 'b']) for (const k of ['key', 'label', 'mouth', 'how', 'feel']) ok(str(so.def[side] && so.def[side][k]), `${D}: sound ${so.id}.${side} has no ${k}`);
+    ok(so.pairs.length >= 6 && so.pairs.every(x => x.t === 'hear'), `${D}: the sound needs 6 or more listen-and-choose pairs`);
+    ok(Math.abs(so.pairs.filter(x => x.answer === 0).length - so.pairs.length / 2) <= 1, `${D}: the sound pairs lean to one side`);
+  }
   ok(str(so.tip), `${D}: sound has no tip`);
-  ok(so.pairs.length >= 6 && so.pairs.every(x => x.t === 'hear'), `${D}: the sound needs 6 or more listen-and-choose pairs`);
-  ok(Math.abs(so.pairs.filter(x => x.answer === 0).length - so.pairs.length / 2) <= 1, `${D}: the sound pairs lean to one side`);
   ok((so.say || []).length >= 2, `${D}: the sound needs 2 or more things to say`);
   ok(Array.isArray(so.inText) && so.inText.length >= 8, `${D}: the paragraph must hold the sound 8 or more times (sound.inText)`);
   (so.inText || []).forEach(x => ok(has(parsed.plain, x), `${D}: sound word "${x}" is not in the paragraph`));
@@ -130,11 +150,36 @@ for (const day of Object.values(EN.DAYS)) {
   ok(Boolean(sp.frames) !== Boolean(sp.ask), `${D}: speak needs either frames or ask`);
   (sp.frames || []).flat().filter(x => x && x.slot).forEach(x => ok(UNIT.test('l.' + x.slot), `${D}: speak slot "${x.slot}" is not a valid id`));
   (sp.ask || []).forEach(x => ok(str(x.q) && str(x.yes) && str(x.no), `${D}: each speak question needs q, yes and no`));
+  // write
+  checkWrite(day.write, `${D} write`, 't.' + day.id);
   // time
   const t = EN.dayTime(day, 12);
   ok(t.total <= 30 * 60, `${D}: the session takes about ${Math.round(t.total / 60)} minutes with a full warm-up; the limit is 30`);
   items += itemIds.size;
 }
+/* ---------- checkpoints ---------- */
+for (const [n, W] of Object.entries(EN.WEEKS)) {
+  if (W.days.length < 6) continue;
+  const c = W.check, X = `week ${n} checkpoint`;
+  if (!c) { fail(`${X}: a week with six days needs a check block`); continue; }
+  ok(str(c.title) && str(c.mission), `${X}: needs a title and a mission`);
+  checkWrite(c.piece, `${X} piece`, 't.c' + String(n).padStart(2, '0'));
+  const list = EN.checkItems(W);
+  ok(list.length >= 20 && list.every(Boolean) && new Set(list.map(x => x.id)).size === list.length, `${X}: the test needs 20 or more different items, it has ${list.length}`);
+  ok(UNIT.test(EN.checkKey(Number(n))), `${X}: bad unit id`);
+}
+
+/* ---------- the first check (js/diag.js) ---------- */
+{
+  const G = require('./js/diag.js');
+  const all = EN.addItems('g0.e', G.errors, 'diag').concat(EN.addItems('g0.w', G.words, 'diag'), EN.addItems('g0.s', G.sounds, 'diag'), EN.addItems('g0.t', G.stress, 'diag'));
+  all.forEach(it => checkItem(it, 'first check'));
+  ok(G.errors.length >= 16 && G.errors.every(x => Array.isArray(x.p) && PLAN.WEEKS[x.p[0] - 1] && PLAN.WEEKS[x.p[0] - 1].patterns[x.p[1]]), 'first check: every error item must name a pattern of the plan as p: [week, index]');
+  ok(G.sounds.every(x => x.t === 'hear' && str(x.name)) && G.stress.every(x => x.t === 'stress'), 'first check: sounds are hear items with a name; stress items are stress items');
+  const gp = EN.parseStory(G.story);
+  ok(gp.words.length >= 60 && gp.words.length <= 110 && gp.marks >= gp.words.length / 9, `first check: the paragraph has ${gp.words.length} words and ${gp.marks} pause marks`);
+}
+
 // plain words: short sentences, no grammar jargon
 for (const [where, text] of plainWords) {
   if (JARGON.test(text)) fail(`${where}: uses a grammar term a learner may not know: "${text}"`);
@@ -162,6 +207,13 @@ eq(EN.validate({ t: 'order', tiles: ['a', 'b', 'c'], answers: ['A b d.'], why: '
   eq([r2.ok, r2.missed.map(m => m.w)], [11, ['a']], 'scoreReading: a dropped word is reported');
   const times = r.heard.map((_, i) => ({ start: i * 0.4 + (i >= 4 ? 0.5 : 0) + (i >= 9 ? 0.3 : 0), end: i * 0.4 + 0.3 + (i >= 4 ? 0.5 : 0) + (i >= 9 ? 0.3 : 0) }));
   eq(EN.pausesAtMarks(parsed, r, times), { kept: 2, known: 2, total: 2 }, 'pausesAtMarks');
+}
+{
+  const task = { min: 2, need: [{ label: 'q', start: ['are', 'is'], n: 1 }, { label: 's', re: '\\b(he|she)\\s+\\w+s\\b' }], avoid: [{ label: 'm', any: ['myself'] }] };
+  eq(EN.checkWriting(task, 'Is she here? She works in Pune.').ok, true, 'checkWriting: a good text passes');
+  eq(EN.checkWriting(task, 'is she here? she work in pune').checks.filter(c => !c.ok).length, 3, 'checkWriting: capitals, end mark and the pattern are caught');
+  eq(EN.checkWriting(task, "Is she here? She works. i'm ok.").checks.find(c => /capital letter every/.test(c.text)).ok, false, 'checkWriting: a small "i" is caught');
+  eq(EN.checkWriting(task, 'Myself Ravi. Is she here? She works.').ok, false, 'checkWriting: avoid');
 }
 eq(EN.pace(69, 27).wpm, 153, 'pace');
 eq([EN.pace(69, 27).key, EN.pace(60, 30).key, EN.pace(40, 30).key], ['fast', 'clear', 'slow'], 'pace labels');
