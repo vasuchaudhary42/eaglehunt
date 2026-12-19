@@ -636,7 +636,7 @@
               t: 'order',
               tiles: ['the', 'client', 'sometimes', 'changes', 'the', 'plan'],
               answers: ['The client sometimes changes the plan.', 'Sometimes the client changes the plan.', 'The client changes the plan sometimes.'],
-              why: '"sometimes" goes before the action. It is the one word that can also go first or last.',
+              why: '"sometimes" goes before the action. It can also go first or last.',
             },
             { k: 'k09', t: 'fix', wrong: 'The client is happy never with the first design.', answers: ['The client is never happy with the first design.'], why: '"never" goes straight after "is": is never happy.' },
             {
@@ -658,7 +658,7 @@
             means: 'On most days, or most of the time, but not every time.',
             ex: ['Vidya usually speaks first.', 'I usually start work at nine.'],
             with: ['usually on time', 'usually works', 'not usually'],
-            trap: { wrong: 'I use to reach the office at nine.', right: 'I usually reach the office at nine.', note: 'For a habit you have now, say "usually", not "use to". Say three parts, the first one strong: YOO-zhu-ly.' },
+            trap: { wrong: 'I use to get to the office at nine.', right: 'I usually get to the office at nine.', note: 'For a habit you have now, say "usually", not "use to". Say three parts, the first one strong: YOO-zhu-ly.' },
             quiz: {
               t: 'choose',
               q: 'Which one is right for a habit you have now?',

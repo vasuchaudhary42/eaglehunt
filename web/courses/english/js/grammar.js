@@ -45,7 +45,7 @@
                 not: 'Please read carefully the contract.',
               },
               {
-                r: '"good" is an adjective, and its adverb is "well". The words fast, hard and late are both kinds, with no -ly. "hardly" means "almost not", and "lately" means "these days".',
+                r: '"good" is an adjective, and its adverb is "well". The words fast, hard and late are both kinds, with no -ly. "hardly" means "almost not", and "lately" means "recently".',
                 ex: ['Her English is good. She speaks English well.', 'It is a fast laptop. It starts fast.', 'Vikram works hard.'],
                 not: 'Vikram works hardly.',
               },
@@ -158,7 +158,7 @@
             ],
             traps: [
               { wrong: 'I like very much my team.', right: 'I like my team very much.', note: 'Nothing goes between the action and its what. "very much" comes after "my team".' },
-              { wrong: 'I sent the file yesterday only.', right: 'I sent the file only yesterday.', note: '"only" goes before the word it limits, not at the end of the sentence.' },
+              { wrong: 'I sent the file yesterday only.', right: 'I sent the file only yesterday.', note: 'In India "only" is often added at the end for stress. Standard English puts it before the word it limits: only yesterday.' },
               { wrong: 'Always he comes late.', right: 'He always comes late.', note: '"always" goes before the action, not at the start of the sentence.' },
               { wrong: 'My manager he is on leave today.', right: 'My manager is on leave today.', note: 'The doer is named once. "My manager" and "he" are the same person.' },
             ],
@@ -258,7 +258,7 @@
               { t: 'fix', wrong: 'Myself Asha.', answers: ["I'm Asha.", 'My name is Asha.'], why: "Start with \"I am\" or \"I'm\", never with \"Myself\"." },
               { t: 'fix', wrong: 'She is engineer.', answers: ['She is an engineer.'], why: 'A job needs "a" or "an" before it. "engineer" starts with a vowel sound: an.' },
               { t: 'order', tiles: ['is', 'the', 'build', 'ready'], end: '?', answers: ['Is the build ready?'], why: 'In a question, "is" comes first.' },
-              { t: 'fill', q: 'Kavita and I ___ on the same team.', answers: ['are'], why: '"Kavita and I" means "we", so: are.' },
+              { t: 'fill', q: 'Kavita and I ___ on the same team. (am, is or are)', answers: ['are'], why: '"Kavita and I" means "we", so: are.' },
               { t: 'fix', wrong: 'The report not ready.', answers: ['The report is not ready.'], why: 'There is no verb. Add "is" before "not".' },
               { t: 'choose', q: 'Which one is right?', options: ['I am agree with Rohan.', 'I agree with Rohan.'], answer: 1, why: '"agree" is a verb, so there is no "am" before it.' },
               { t: 'place', words: ['You', 'free', 'at', 'four?'], gap: 0, word: 'Are', options: ['Are', 'Is', 'Do'], why: 'A question with no action starts with "Are" for "you".' },
@@ -332,7 +332,7 @@
             ],
             traps: [
               { wrong: 'Everyone have submitted their timesheets.', right: 'Everyone has submitted their timesheets.', note: '"Everyone" takes "has", like "he" or "she". "Their" after it is normal English.' },
-              { wrong: 'The details of the release is in the mail.', right: 'The details of the release are in the mail.', note: 'The main word is "details", so the verb is for more than one. "Release" is only the nearest word.' },
+              { wrong: 'The details of the release is in the email.', right: 'The details of the release are in the email.', note: 'The main word is "details", so the verb is for more than one. "Release" is only the nearest word.' },
               { wrong: 'People in my team is very helpful.', right: 'People in my team are very helpful.', note: '"People" is always more than one, so it takes "are". One of them is "a person".' },
               { wrong: 'Each of the developers have a laptop.', right: 'Each of the developers has a laptop.', note: '"Each" looks at them one by one, so the verb is for one: has.' },
             ],
@@ -380,9 +380,9 @@
                 },
                 {
                   tab: 'details',
-                  blocks: [['who', 'the details'], ['small', 'of the release'], ['verb', 'are'], ['what', 'in the mail']],
+                  blocks: [['who', 'the details'], ['small', 'of the release'], ['verb', 'are'], ['what', 'in the email']],
                   end: '.',
-                  say: 'The details of the release are in the mail.',
+                  say: 'The details of the release are in the email.',
                   note: 'Now the main word is more than one, so "are". Ignore "of the release".',
                 },
                 { tab: 'One of', blocks: [['who', 'one'], ['small', 'of the servers'], ['verb', 'is'], ['what', 'down']], end: '.', say: 'One of the servers is down.', note: 'The main word is "one". Many say "One of the servers are down".' },
@@ -1034,15 +1034,15 @@
               },
               {
                 t: 'fix',
-                wrong: 'I am having this laptop since 2020, and it is giving trouble since last week.',
-                answers: ['I have had this laptop since 2020, and it has been giving trouble since last week.', 'I have had this laptop since 2020, and it has given trouble since last week.'],
-                why: '"have" for what you own takes no -ing: have had. An action from last week until now takes "has been giving".',
+                wrong: 'I am having this laptop since 2020, and it is crashing since last week.',
+                answers: ['I have had this laptop since 2020, and it has been crashing since last week.'],
+                why: '"have" for what you own takes no -ing: have had. An action that keeps happening from last week until now takes "has been crashing".',
               },
             ],
             anim: {
               kind: 'time',
               frames: [
-                { tab: 'Now only', say: 'I am working on the report.', note: 'The present continuous shows this moment only. It cannot carry "for" or "since".', marks: [{ k: 'span', from: -1, to: 1, label: 'this moment only' }] },
+                { tab: 'Now only', say: 'I am working on the report.', note: 'The present continuous shows this moment only. It cannot carry "since", or "for" up to now.', marks: [{ k: 'span', from: -1, to: 1, label: 'this moment only' }] },
                 {
                   tab: 'since',
                   say: 'I have been working on the report since morning.',
@@ -1062,7 +1062,7 @@
             use: 'To show that one past event came before another, and to speak of what you wish were different.',
             form: [
               ['the earlier of two past events', 'had + third form', "When I arrived, the meeting had started. (I'd, they'd)"],
-              ['not', "hadn't + third form", "I hadn't seen your mail when you called."],
+              ['not', "hadn't + third form", "I hadn't seen your email when you called."],
               ['question', 'had + who + third form', 'Had you met him before the interview?'],
               ['going on up to a past moment', 'had been + -ing', 'We had been waiting for an hour when he came.'],
               ['a regret about now', 'I wish + past form', 'I wish I knew the answer.'],
@@ -1075,7 +1075,7 @@
                 r: 'When you tell of two past events, use "had" and the third form for the earlier one. The later one takes the plain past.',
                 ex: ['When I arrived, the meeting had started. (It started before I came.)', 'When I arrived, the meeting started. (It started after I came.)', 'I could not log in because my password had expired.'],
               },
-              { r: 'Do not use "had" for one past event on its own, even with a time. The plain past is enough.', ex: ['I sent the mail yesterday.', 'We released the build last week.'], not: 'I had sent the mail yesterday.' },
+              { r: 'Do not use "had" for one past event on its own, even with a time. The plain past is enough.', ex: ['I sent the email yesterday.', 'We released the build last week.'], not: 'I had sent the email yesterday.' },
               { r: 'Use "had" only when the order would be unclear without it. Events told in the order they happened take the plain past.', ex: ['I checked the logs and then restarted the server.', 'After we tested the fix, we deployed it.'] },
               {
                 r: '"already", "just" and "never" go after "had". "before" goes at the end. "By the time" often starts the later event.',
@@ -1137,7 +1137,7 @@
             anim: {
               kind: 'time',
               frames: [
-                { tab: 'One event', say: 'I sent the mail yesterday.', note: 'One past event on its own takes the plain past, even with a time. Many say "I had sent the mail yesterday".', marks: [{ k: 'point', at: -1, label: 'yesterday' }] },
+                { tab: 'One event', say: 'I sent the email yesterday.', note: 'One past event on its own takes the plain past, even with a time. Many say "I had sent the email yesterday".', marks: [{ k: 'point', at: -1, label: 'yesterday' }] },
                 {
                   tab: 'In order',
                   say: 'I arrived, and then the meeting started.',
@@ -1174,7 +1174,7 @@
               { r: 'Use "going to" for a plan you made before now. It needs am, is or are before it.', ex: ["I'm going to take Friday off.", "We're going to move the release to next week."], not: 'I going to take Friday off.' },
               { r: 'Use am, is or are with -ing for a fixed arrangement: the time is set and other people know.', ex: ["I'm meeting the client tomorrow at eleven.", 'Asha is flying to Delhi on Monday.'] },
               {
-                r: 'After if, when, until, before, after and as soon as, use the present, even for the future. "will" goes in the other half of the sentence.',
+                r: 'After if, when, until, before, after and as soon as, use the present, even for the future. "will" goes in the other half of the sentence. Only a question inside a sentence keeps it: "I don\'t know when he will come."',
                 ex: ['If it fails, I will tell you.', "I'll call you when I reach the office.", "We won't deploy until the tests pass."],
                 not: 'I will call you when I will reach the office.',
               },
@@ -1187,7 +1187,7 @@
               { r: 'Use "shall" to offer or suggest, in questions with I or we. Everywhere else, "will" is the everyday word.', ex: ['Shall I book the room?', 'Shall we start?'] },
             ],
             traps: [
-              { wrong: 'I will inform you when I will get the update.', right: 'I will inform you when I get the update.', note: 'After "when" and "if", use the present. Only the other half takes "will".' },
+              { wrong: 'I will let you know when I will get the update.', right: 'I will let you know when I get the update.', note: 'After "when" and "if", use the present. Only the other half takes "will".' },
               { wrong: 'I will can join after four.', right: 'I will be able to join after four.', note: '"will" and "can" never stand together. "I can join after four" is also right.' },
               { wrong: 'He will comes tomorrow.', right: 'He will come tomorrow.', note: 'After "will", the plain verb: no -s.' },
             ],
@@ -1398,11 +1398,11 @@
               },
               {
                 r: "After did, didn't and to, use the plain verb, not the second or third form. The same holds after will, can and should.",
-                ex: ['Did you see my mail?', "I didn't know about the change.", 'I want to speak to her.'],
-                not: 'Did you saw my mail?',
+                ex: ['Did you see my email?', "I didn't know about the change.", 'I want to speak to her.'],
+                not: 'Did you saw my email?',
               },
               { r: 'come, become and run go back to the first form after have, has or had.', ex: ['The courier has come.', 'The page has become slow.', 'The job ran last night. It has run twice this week.'], not: 'The courier has came.' },
-              { r: '"read" is spelt the same in all three forms. Only the sound changes: "reed" for now, "red" for the past and after have.', ex: ['I read your mail last night. (say "red")', 'Have you read the design document? (say "red")'] },
+              { r: '"read" is spelt the same in all three forms. Only the sound changes: "reed" for now, "red" for the past and after have.', ex: ['I read your email last night. (say "red")', 'Have you read the design document? (say "red")'] },
             ],
             traps: [
               { wrong: 'He has came to the office today.', right: 'He has come to the office today.', note: 'After "has" comes the third form. For "come" it is "come" again, not "came".' },
@@ -1474,7 +1474,7 @@
               ['inside a polite sentence', 'who first, then the verb', 'Could you tell me where the file is?'],
             ],
             rules: [
-              { r: 'With am, is, are, was or were, move that word before who. There is no "do".', ex: ['Are you on the call?', 'Was the client happy?'], not: 'You are on the call?' },
+              { r: 'With am, is, are, was or were, move that word before who. There is no "do". People do say "You are on the call?" to show surprise, but it is not the plain way to ask.', ex: ['Are you on the call?', 'Was the client happy?'], not: 'You are on the call?' },
               { r: 'To ask about an action, start with do or does, or did for the past. Then who, then the verb.', ex: ['Do you use Slack?', 'Does Rohan know about the delay?', 'Did the tests pass?'], not: 'Rohan knows about the delay?' },
               { r: 'After do, does or did, the verb is plain: no -s and no past form.', ex: ['Does she work on Saturdays?', 'Did you see my message?'], not: 'Did you saw my message?' },
               { r: 'With can, will, have, should or would, move that word before who. Do not add "do".', ex: ['Can you share your screen?', 'Have you tested it?', 'Will Anita join us?'], not: 'You will join us?' },
@@ -1626,7 +1626,7 @@
               ['the same is true for me', 'So + helper + I; Neither + helper + I', "\"I work from home.\" \"So do I.\" \"I can't open it.\" \"Neither can I.\""],
               ['the same, in casual talk', 'Me too. / Me neither.', '"I need a coffee." "Me too."'],
               ['an opinion as a short answer', "I think so, I hope so, I don't think so, I hope not", '"Is it fixed?" "I think so."'],
-              ['answer to a negative question', 'Yes = it is so; No = it is not so', "\"Didn't you get the mail?\" \"No, I didn't.\""],
+              ['answer to a negative question', 'Yes = it is so; No = it is not so', "\"Didn't you get the email?\" \"No, I didn't.\""],
             ],
             rules: [
               {
@@ -1634,7 +1634,7 @@
                 ex: ["You have tested it, haven't you?", "Meera is on leave, isn't she?", "It isn't ready, is it?"],
                 not: "You have tested it, isn't it?",
               },
-              { r: 'If the sentence has no helper, the tag uses do, does or did, as a question would.', ex: ["She works here, doesn't she?", "You got my mail, didn't you?", "The clients like the design, don't they?"], not: "She works here, isn't she?" },
+              { r: 'If the sentence has no helper, the tag uses do, does or did, as a question would.', ex: ["She works here, doesn't she?", "You got my email, didn't you?", "The clients like the design, don't they?"], not: "She works here, isn't she?" },
               {
                 r: "Do not put \"isn't it?\" or \"no?\" on every sentence. \"Isn't it?\" fits only when the doer is one thing and the verb is \"is\".",
                 ex: ["The build is ready, isn't it?", "You are coming to the offsite, aren't you?"],
@@ -1648,7 +1648,7 @@
               },
               {
                 r: 'To say "the same is true for me", use So + helper + I after a positive sentence. After a negative one, use Neither or Nor + helper + I.',
-                ex: ['"I work from home on Fridays." "So do I."', '"I am tired." "So am I."', '"I have not seen the mail." "Neither have I."'],
+                ex: ['"I work from home on Fridays." "So do I."', '"I am tired." "So am I."', '"I have not seen the email." "Neither have I."'],
                 not: '"I am tired." "So do I."',
               },
               {
@@ -1658,8 +1658,8 @@
               },
               {
                 r: 'Answer a negative question as if it were a positive one. "Yes" means it is so, and "No" means it is not so.',
-                ex: ["\"Didn't you get the mail?\" \"No, I didn't.\" (I did not get it.)", "\"Isn't Farhan coming?\" \"Yes, he is.\" (He is coming.)"],
-                not: "\"Didn't you get the mail?\" \"Yes, I didn't.\"",
+                ex: ["\"Didn't you get the email?\" \"No, I didn't.\" (I did not get it.)", "\"Isn't Farhan coming?\" \"Yes, he is.\" (He is coming.)"],
+                not: "\"Didn't you get the email?\" \"Yes, I didn't.\"",
               },
             ],
             traps: [
@@ -1967,7 +1967,7 @@
               },
               { r: 'Use "an" before a vowel sound and "a" before any other sound. Go by the sound, not the letter.', ex: ['The call took an hour.', 'She has an MBA.', 'A user reported it.'], not: 'The call took a hour.' },
               {
-                r: 'Use "the" before an "of" phrase and before best, first, last, same, only and next. Time phrases differ: next week, last month.',
+                r: 'Use "the" before best, first, last, same, only and next, and before a thing that "of" makes exact: the status of the release. Time phrases differ: next week, last month.',
                 ex: ['We use the same database.', 'What is the status of the release?', 'What is the next step?'],
                 not: 'We use same database.',
               },
@@ -1980,7 +1980,7 @@
               { r: 'Some phrases take nothing: at home, at work, in production, by bus, by email. But "office" needs "the".', ex: ['The fix is in production.', 'I come to the office by metro.', 'She is at work today.'], not: 'I come to office by the metro.' },
             ],
             traps: [
-              { wrong: 'I am going to office.', right: 'I am going to the office.', note: '"Office" needs "the". Only "home" and "work" take nothing: go home, go to work.' },
+              { wrong: 'I am going to office.', right: 'I am going to the office.', note: '"Office" needs "the". A few places take nothing: go home, go to work, go to school, go to bed.' },
               { wrong: 'She has a MBA from an university in Pune.', right: 'She has an MBA from a university in Pune.', note: 'Go by the sound. "MBA" starts with the sound "em". "University" starts with the sound "yoo".' },
               { wrong: 'Client wants report by Friday.', right: 'The client wants the report by Friday.', note: 'Both people know which client and which report, so both take "the".' },
               { wrong: 'The life in Bengaluru is expensive.', right: 'Life in Bengaluru is expensive.', note: 'Life in general takes nothing, even with a place after it.' },
@@ -2073,7 +2073,7 @@
               { t: 'choose', q: 'How ___ bugs are still open?', options: ['much', 'many'], answer: 1, why: 'Bugs can be counted, so: how many.' },
               { t: 'choose', q: 'We do not have ___ time before the release.', options: ['many', 'much', 'few'], answer: 1, why: 'Time cannot be counted here, so: much. It often goes with "not".' },
               { t: 'fix', wrong: 'Thanks for your feedbacks.', answers: ['Thanks for your feedback.'], why: 'Feedback has no plural.' },
-              { t: 'fill', q: 'Asha gave me a useful ___ of advice.', answers: ['piece', 'bit'], why: 'Advice cannot be counted. To mean one, say "a piece of advice" or "a bit of advice".' },
+              { t: 'fill', q: 'Asha gave me a useful ___ of advice.', answers: ['piece', 'bit', 'word'], why: 'Advice cannot be counted. To mean one, say "a piece of advice" or "a bit of advice".' },
               { t: 'place', words: ['Do', 'you', 'have', 'questions', 'for', 'me?'], gap: 3, word: 'any', options: ['any', 'much', 'a'], why: 'In a question, use "any" before a plural: any questions.' },
               { t: 'fix', wrong: 'The news are good: the client signed.', answers: ['The news is good: the client signed.'], why: 'News looks plural but it is one thing you cannot count. It takes "is".' },
               { t: 'order', tiles: ['how', 'much', 'time', 'do', 'you', 'need'], end: '?', answers: ['How much time do you need?'], why: '"How much" stays together with "time", then the question order: do you need.' },
@@ -2177,7 +2177,7 @@
               },
             ],
             traps: [
-              { wrong: 'Every team members got the mail.', right: 'Every team member got the mail.', note: '"Every" takes one thing. For more than one, say "all the team members".' },
+              { wrong: 'Every team members got the email.', right: 'Every team member got the email.', note: '"Every" takes one thing. For more than one, say "all the team members".' },
               { wrong: 'Most of people in my office take the metro.', right: 'Most people in my office take the metro.', note: 'Say "most people" or "most of the people". After "of" you need "the".' },
               { wrong: 'Both of them did not reply.', right: 'Neither of them replied.', note: 'For "not one of the two", say "neither" with a positive verb. "Both ... not" is unclear.' },
               { wrong: 'I worked on this bug whole day.', right: 'I worked on this bug the whole day.', note: '"Whole" needs "the" or "my" before it: the whole day. You can also say "all day".' },
@@ -2380,8 +2380,8 @@
               },
               {
                 r: 'To say how an action is done, add -ly to the describing word: quick / quickly, careful / carefully, clear / clearly, easy / easily.',
-                ex: ['Please read the mail carefully.', 'She explained the design clearly.', 'The page loads quickly now.'],
-                not: 'Please read the mail careful.',
+                ex: ['Please read the email carefully.', 'She explained the design clearly.', 'The page loads quickly now.'],
+                not: 'Please read the email careful.',
               },
               {
                 r: 'Four common words break the pattern: "good" becomes "well", and fast, hard and late stay the same. "Hardly" means almost not, and "lately" means recently.',
@@ -2948,7 +2948,7 @@
                 answer: 2,
                 why: '"Would you mind" + the -ing form is the most polite way to ask.',
               },
-              { t: 'place', words: ['The', 'deploy', 'fail', 'if', 'the', 'disk', 'is', 'full.'], gap: 2, word: 'might', options: ['might', 'maybe', 'may be'], why: '"might" goes before the plain verb. "maybe" cannot stand between the thing and its verb.' },
+              { t: 'place', words: ['The', 'deployment', 'fail', 'if', 'the', 'disk', 'is', 'full.'], gap: 2, word: 'might', options: ['might', 'maybe', 'may be'], why: '"might" goes before the plain verb. "maybe" cannot stand between the thing and its verb.' },
               { t: 'fix', wrong: 'Would you mind to check my pull request?', answers: ['Would you mind checking my pull request?'], why: 'After "Would you mind" the verb takes -ing.' },
               { t: 'fill', q: 'I ___ like to take leave on Friday.', answers: ['would'], why: '"would like" is the polite form of "want".' },
               { t: 'choose', q: 'After the training, you will ___ write the tests yourself.', options: ['can', 'be able to', 'able to'], answer: 1, why: '"can" has no form after "will". Use "be able to".' },
@@ -3118,7 +3118,7 @@
                 not: 'We were late because of the build failed.',
               },
               {
-                r: 'To say why someone does something, use "to" + the plain verb, or "so that" + a sentence. Do not use "for" + the -ing form.',
+                r: 'To say why someone does something, use "to" + the plain verb, or "so that" + a sentence. Do not use "for" + the -ing form. That form is right only for what a thing is used for: a tool for testing.',
                 ex: ['I am writing to confirm the meeting.', 'I added logs so that we can trace the error.'],
                 not: 'I am writing for confirming the meeting.',
               },
@@ -3240,7 +3240,7 @@
             ],
             rules: [
               {
-                r: 'For something that may happen, use the present after "if" and "will" in the other part. Never put "will" after "if".',
+                r: 'For something that may happen, use the present after "if" and "will" in the other part. In such a condition, "will" does not follow "if". But "I don\'t know if he will come" is right: there "if" means "whether".',
                 ex: ['If it rains, I will work from home.', 'If the client agrees, we will start on Monday.'],
                 not: 'If it will rain, I will work from home.',
               },
@@ -3273,20 +3273,20 @@
               { r: 'When the "if" part comes first, put a comma after it. When it comes second, there is no comma.', ex: ['If you need help, call me.', 'Call me if you need help.'] },
             ],
             traps: [
-              { wrong: 'If you will send the file, I will check it.', right: 'If you send the file, I will check it.', note: 'No "will" after "if". The present already means the future here.' },
+              { wrong: 'If you will send the file, I will check it.', right: 'If you send the file, I will check it.', note: 'In a condition, there is no "will" after "if". The present already means the future here.' },
               { wrong: 'I will call you when I will reach home.', right: 'I will call you when I reach home.', note: 'After "when" the present means the future. "will" stays in the other part only.' },
               { wrong: 'If I would have known, I would have told you.', right: 'If I had known, I would have told you.', note: 'After "if" say "had known". "would have" belongs in the other part.' },
               { wrong: "Unless you don't test it, we cannot release.", right: 'Unless you test it, we cannot release.', note: '"unless" already means "if not", so there is no second "not".' },
             ],
             practice: [
               { t: 'choose', q: 'If the server ___ again, we will call the vendor.', options: ['will fail', 'fails', 'would fail'], answer: 1, why: 'After "if" comes the present, not "will".' },
-              { t: 'fix', wrong: 'If I will get time, I will review your code.', answers: ['If I get time, I will review your code.'], why: 'No "will" after "if": if I get time.' },
+              { t: 'fix', wrong: 'If I will get time, I will review your code.', answers: ['If I get time, I will review your code.'], why: 'This is a condition, so there is no "will" after "if": if I get time.' },
               { t: 'fill', q: 'I will send the notes when the meeting ___. (end)', answers: ['ends', 'has ended'], why: 'After "when" the present means the future: when the meeting ends.' },
               { t: 'choose', q: 'If a file is larger than 10 MB, the upload ___. It happens every time.', options: ['fails', 'would fail', 'failed'], answer: 0, why: 'What is always true takes the present in both parts.' },
               {
                 t: 'order',
-                tiles: ['we', 'will', 'roll', 'back', 'if', 'the', 'deploy', 'fails'],
-                answers: ['We will roll back if the deploy fails.', 'If the deploy fails, we will roll back.'],
+                tiles: ['we', 'will', 'roll', 'back', 'if', 'the', 'deployment', 'fails'],
+                answers: ['We will roll back if the deployment fails.', 'If the deployment fails, we will roll back.'],
                 why: '"will" goes with "roll back". After "if" comes the present: fails.',
               },
               {
@@ -3305,7 +3305,7 @@
               { t: 'fill', q: 'If I ___ you, I would ask for the deadline in writing.', answers: ['were', 'was'], why: 'Advice takes "If I were you". In casual speech people also say "If I was you".' },
               { t: 'place', words: ['If', 'we', 'had', 'a', 'bigger', 'team,', 'we', 'finish', 'sooner.'], gap: 7, word: 'would', options: ['would', 'will'], why: 'The team is not real now: past after "if", and "would" before the plain verb.' },
               { t: 'fix', wrong: 'If we would have tested it on staging, we would have found the bug.', answers: ['If we had tested it on staging, we would have found the bug.'], why: 'After "if" say "had tested". "would have" goes only in the other part.' },
-              { t: 'choose', q: 'Take a printout of the ticket ___ your phone battery dies.', options: ['in case', 'unless', 'as long as'], answer: 0, why: 'You get ready for something that may happen: in case.' },
+              { t: 'choose', q: 'Print your ticket ___ your phone battery dies.', options: ['in case', 'unless', 'as long as'], answer: 0, why: 'You get ready for something that may happen: in case.' },
               {
                 t: 'fix',
                 wrong: 'When Meera will come back from leave, we will start if the client will approve the plan.',
@@ -3517,7 +3517,7 @@
             traps: [
               { wrong: 'What was happened to the build?', right: 'What happened to the build?', note: '"Happen" never takes "was". Things simply happen.' },
               { wrong: 'I am born in Jaipur.', right: 'I was born in Jaipur.', note: 'Your birth is in the past, so say "was born". Never "am born" or "I born".' },
-              { wrong: 'The mail has sent to the client.', right: 'The mail has been sent to the client.', note: 'The mail did not send anything. Someone sent it, so it needs "been".' },
+              { wrong: 'The email has sent to the client.', right: 'The email has been sent to the client.', note: 'The email did not send anything. Someone sent it, so it needs "been".' },
               { wrong: 'The bug is fixed yesterday.', right: 'The bug was fixed yesterday.', note: 'With a finished time like "yesterday", use "was", not "is".' },
             ],
             practice: [
@@ -3579,7 +3579,7 @@
                   blocks: [['what', 'the server'], ['small', 'has been'], ['verb', 'restarted']],
                   end: '.',
                   say: 'The server has been restarted.',
-                  note: 'For other times change only "was": has been, will be, can be. Many say "The mail has sent".',
+                  note: 'For other times change only "was": has been, will be, can be. Many say "The email has sent".',
                 },
                 { tab: 'happen', blocks: [['what', 'the outage'], ['verb', 'happened'], ['when', 'at night']], end: '.', say: 'The outage happened at night.', note: '"happen" acts on nothing, so it never takes "was". Many say "What was happened?"' },
               ],
@@ -3663,7 +3663,7 @@
                 why: '"told" cannot stand without a person. Use "said that", or add the person: told me that.',
               },
               { t: 'fill', q: 'Our lead told us ___ deploy on Friday evenings: it is too risky. (not)', answers: ['not to'], why: 'An order with "do not" becomes: told + person + not to + verb.' },
-              { t: 'choose', q: '___ in my last mail, the build is ready for testing.', options: ['As I told', 'As I said', 'As I spoke'], answer: 1, why: 'With no person after it, the phrase is "as I said". "As I told you" would also be right.' },
+              { t: 'choose', q: '___ in my last email, the build is ready for testing.', options: ['As I told', 'As I said', 'As I spoke'], answer: 1, why: 'With no person after it, the phrase is "as I said". "As I told you" would also be right.' },
               { t: 'fix', wrong: 'Do you know what time does the meeting start?', answers: ['Do you know what time the meeting starts?'], why: 'After "Do you know", use normal order: no "does", and the verb takes its -s back.' },
               { t: 'order', tiles: ['he', 'asked', 'me', 'why', 'I', 'had', 'not', 'joined', 'the', 'call'], answers: ['He asked me why I had not joined the call.'], why: 'After "why" comes normal order: I, had, not, joined. Not "why had I not".' },
               {
@@ -3760,7 +3760,7 @@
               { r: 'After make or let + person comes the plain verb, with no "to".', ex: ['The manager made us rewrite the module.', 'Let me share my screen.'], not: 'He made me to wait for an hour.' },
               {
                 r: 'With stop and remember, -ing is the action that was already there. "To" + verb is the action that comes next.',
-                ex: ['She stopped checking her mail. (She does not check it now.)', 'She stopped to check her mail. (She paused her work and checked it.)', 'I remember sending the invite. Please remember to send the invite.'],
+                ex: ['She stopped checking her email. (She does not check it now.)', 'She stopped to check her email. (She paused her work and checked it.)', 'I remember sending the invite. Please remember to send the invite.'],
               },
               { r: '"Used to" + plain verb is a past habit that is over. "Be used to" + -ing means it is normal for you now.', ex: ['I used to work in support.', 'I am used to working night shifts.'], not: 'I am used to work night shifts.' },
             ],
@@ -3890,9 +3890,9 @@
               },
             ],
             traps: [
-              { wrong: 'The router is hanging. Please switch off it and switch on it again.', right: 'The router is hanging. Please switch it off and switch it on again.', note: '"it" goes in the middle of the pair, never after it.' },
+              { wrong: 'The router has frozen. Please switch off it and switch on it again.', right: 'The router has frozen. Please switch it off and switch it on again.', note: '"it" goes in the middle of the pair, never after it.' },
               { wrong: 'Please revert back by Friday.', right: 'Please reply by Friday.', note: '"Revert" means go back to an old state: revert the commit. For an answer, say "reply" or "get back to me".' },
-              { wrong: 'I will check into this and let you know.', right: 'I will look into this and let you know.', note: 'To study a problem, the usual pair is "look into". Most speakers keep "check in" for hotels and airports.' },
+              { wrong: 'Please fill up this form and send it to HR.', right: 'Please fill in this form and send it to HR.', note: '"Fill up" means make full: fill up the tank. A form is filled in. American speakers say "fill out".' },
               { wrong: 'I have logined to the VPN.', right: 'I have logged in to the VPN.', note: 'The verb is two words and only the first changes: log in, logged in. "A login" is the thing.' },
             ],
             practice: [
@@ -4041,7 +4041,7 @@
             name: 'Punctuation and spelling',
             id: 'writing',
             title: "Writing it right: capitals, commas, it's and its",
-            use: 'To write a mail or a message with the right capitals, marks and spellings, so that nothing distracts the reader.',
+            use: 'To write an email or a message with the right capitals, marks and spellings, so that nothing distracts the reader.',
             form: [
               ['capital letter', 'the first word, I, names, days, months, languages, countries', 'On Monday I spoke to Meera in Hindi.'],
               ['end of a sentence', 'one full stop or question mark, no space before it, one space after it', 'The build passed. Can you check it?'],
@@ -4064,7 +4064,7 @@
               },
               {
                 r: 'End every sentence with one full stop or one question mark. Put no space before the mark and one space after it. Never use double marks or a string of dots.',
-                ex: ['The fix is ready. Can you test it today?', 'Ok, I will do it.'],
+                ex: ['The fix is ready. Can you test it today?', 'OK, I will do it.'],
                 not: 'Ok....I will do it now !!',
               },
               {
@@ -4073,7 +4073,7 @@
                 not: 'The build failed, I am checking it.',
               },
               {
-                r: "The mark ' shows letters left out (don't, I'm) or an owner (Meera's desk, the client's mail). Never use it to show more than one.",
+                r: "The mark ' shows letters left out (don't, I'm) or an owner (Meera's desk, the client's email). Never use it to show more than one.",
                 ex: ["I don't have Meera's number.", 'We ordered two laptops and three monitors.', 'Both APIs are down.'],
                 not: "We ordered two laptop's.",
               },
@@ -4084,7 +4084,7 @@
               },
               {
                 r: 'Some pairs differ by one or two letters, and a spell-check passes both. Learn each with a short phrase: lose a key, a loose cable, faster than, and then, too late.',
-                ex: ['We cannot afford to lose this client.', 'This build is faster than the last one, and then it crashed.', 'Please advise. I need your advice on whether to accept the offer.'],
+                ex: ['We cannot afford to lose this client.', 'The build ran faster than the last one, and then it crashed.', 'Please advise. I need your advice on whether to accept the offer.'],
                 not: 'We cannot afford to loose this client.',
               },
               {

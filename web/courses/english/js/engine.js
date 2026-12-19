@@ -391,6 +391,7 @@
     if (!s(set.id) || !/^[a-z0-9-]+$/.test(set.id)) p.push('set id: small letters, digits and -');
     if (!BANK_LISTS.includes(set.list)) p.push(`list must be one of ${BANK_LISTS.join(', ')}`);
     if (!s(set.name)) p.push('no name');
+    if (set.why !== undefined && (!s(set.why) || wc(set.why) > 40)) p.push('why: at most 40 words');
     if (!Array.isArray(set.words) || set.words.length < 6 || set.words.length > 40) { p.push('a set holds 6 to 40 words'); return p; }
     const seenW = new Set(), seenM = new Set();
     set.words.forEach((w, i) => {
@@ -520,6 +521,63 @@
     else x.hard.forEach(h => { if (!s(h.w) || !s(h.pr) || !/[A-Z]{2}/.test(h.pr)) p.push(`hard word "${h.w}": needs pr with the strong part in capitals`); else if (!gapRe(h.w).test(all)) p.push(`hard word "${h.w}" is not in the text`); });
     return p;
   }
+  // Books (js/books.js): Sounds, Speaking, Writing. A book has parts, a part has units, one unit a day.
+  // unit = { id, title, why, goal, blocks: [...], practice: [items], task: { kind, ask, secs | min, checklist[3], model } }
+  // Progress is saved as b.<unit id> (k: [best score, of]); a practice item is bk.<unit id>.NN by position.
+  const BOOK_IDS = ['sounds', 'speaking', 'writing'];
+  const BLOCK_KINDS = ['p', 'tip', 'say', 'pairs', 'fix', 'talk', 'frame', 'steps', 'mouth', 'mail', 'words'];
+  const MOUTH_IDS = ['rest', 'v', 'w', 'th', 's', 't', 'p', 'sh', 'ee', 'ih', 'e', 'a', 'ah', 'o', 'oo', 'uh', 'r', 'l'];
+  function checkUnit(u) {
+    const p = [], s = v => typeof v === 'string' && v.trim().length > 0, wc = t => String(t).trim().split(/\s+/).length;
+    const arr = (v, lo, hi) => Array.isArray(v) && v.length >= lo && v.length <= hi;
+    const long = (t, n, what) => { if (!s(t)) { p.push(`${what}: missing`); return; } if (wc(t) > n) p.push(`${what}: ${wc(t)} words, at most ${n}`); };
+    const sent = (t, what) => String(t).split(/(?<=[.?!])\s+/).forEach(x => { if (wc(x) > 30) p.push(`${what}: a sentence of more than 30 words ("${x.slice(0, 40)}...")`); });
+    if (!/^[a-z][a-z0-9-]{2,40}$/.test(u.id || '')) p.push('bad id');
+    long(u.title, 9, 'title'); long(u.why, 45, 'why'); long(u.goal, 25, 'goal'); if (s(u.why)) sent(u.why, 'why');
+    if (!arr(u.blocks, 4, 10)) { p.push('blocks: 4 to 10'); return p; }
+    if (new Set(u.blocks.map(b => b.t)).size < 3) p.push('use at least 3 different kinds of block');
+    u.blocks.forEach((b, i) => {
+      const at = `block ${i + 1} (${b.t})`;
+      if (!BLOCK_KINDS.includes(b.t)) { p.push(`${at}: unknown kind`); return; }
+      if (b.title !== undefined) long(b.title, 9, `${at} title`);
+      if (b.t === 'p') { long(b.text, 70, at); sent(b.text || '', at); }
+      if (b.t === 'tip') { long(b.text, 45, at); sent(b.text || '', at); }
+      if (b.t === 'say') { if (!arr(b.lines, 2, 8) || !b.lines.every(s)) p.push(`${at}: 2 to 8 lines`); else b.lines.forEach(x => { if (wc(x) > 28) p.push(`${at}: a line of more than 28 words`); if (/\*\s|\|\S|\S\|/.test(x)) p.push(`${at}: a "*" must touch its word and a "|" must stand alone`); }); }
+      if (b.t === 'pairs') { if (!s(b.a) || !s(b.b)) p.push(`${at}: needs the two labels a and b`); if (!arr(b.rows, 4, 10) || !b.rows.every(r => arr(r, 2, 2) && r.every(s) && !same(r[0], r[1]))) p.push(`${at}: 4 to 10 rows of two different words`); }
+      if (b.t === 'fix') { if (!arr(b.rows, 2, 6) || !b.rows.every(r => arr(r, 3, 3) && r.every(s) && !same(r[0], r[1]))) p.push(`${at}: 2 to 6 rows of [weak or wrong, better, why]`); else b.rows.forEach(r => long(r[2], 28, `${at} why`)); }
+      if (b.t === 'talk') { if (!arr(b.lines, 4, 14) || !b.lines.every(r => arr(r, 2, 2) && r.every(s))) p.push(`${at}: 4 to 14 lines of [who, text]`); else { if (new Set(b.lines.map(r => r[0])).size < 2) p.push(`${at}: needs two speakers`); b.lines.forEach(r => { if (wc(r[1]) > 40) p.push(`${at}: a turn of more than 40 words`); }); } }
+      if (b.t === 'frame') { if (!arr(b.rows, 2, 6) || !b.rows.every(r => arr(r, 2, 2) && r.every(s) && r[0].includes('___') && !r[1].includes('___'))) p.push(`${at}: 2 to 6 rows of [a frame with ___, the same line filled in]`); }
+      if (b.t === 'steps') { if (!arr(b.items, 2, 7) || !b.items.every(s)) p.push(`${at}: 2 to 7 steps`); else b.items.forEach(x => long(x, 32, `${at} step`)); }
+      if (b.t === 'mouth') { if (!MOUTH_IDS.includes(b.id)) p.push(`${at}: id must be one of ${MOUTH_IDS.join(', ')}`); long(b.text, 45, at); }
+      if (b.t === 'mail') {
+        if (!['email', 'chat'].includes(b.kind)) p.push(`${at}: kind must be email or chat`);
+        if (b.kind === 'email' && !s(b.subject)) p.push(`${at}: an email needs a subject`);
+        if (b.tone !== undefined && !['weak', 'strong'].includes(b.tone)) p.push(`${at}: tone must be weak or strong`);
+        if (!arr(b.lines, 1, 14) || !b.lines.every(s)) p.push(`${at}: 1 to 14 lines`); else if (wc(b.lines.join(' ')) > 180) p.push(`${at}: more than 180 words`);
+        if (b.notes !== undefined && (!arr(b.notes, 1, 4) || !b.notes.every(s))) p.push(`${at}: notes: 1 to 4`); else (b.notes || []).forEach(x => long(x, 30, `${at} note`));
+      }
+      if (b.t === 'words') { if (!arr(b.rows, 3, 12) || !b.rows.every(r => arr(r, 2, 3) && r.every(s))) p.push(`${at}: 3 to 12 rows of [word, how to say it, note?]`); else b.rows.forEach(r => { if (!/[A-Z]{2}/.test(r[1]) && wc(r[0]) === 1 && r[0].length > 4) p.push(`${at}: "${r[0]}": write the strong part in capitals`); if (r[2]) long(r[2], 20, `${at} note`); }); }
+    });
+    if (!arr(u.practice, 6, 10)) p.push('practice: 6 to 10 items');
+    else {
+      if (new Set(u.practice.map(x => x.t)).size < 3) p.push('practice: at least 3 different types');
+      u.practice.forEach((it, i) => { if (!['choose', 'fill', 'fix', 'order', 'place', 'hear', 'stress', 'dictate'].includes(it.t)) p.push(`practice ${i + 1}: type ${it.t} is not allowed here`); else validate(it).forEach(m => p.push(`practice ${i + 1}: ${m}`)); if (it.why) { long(it.why, 40, `practice ${i + 1} why`); } });
+      const seen = new Set(); u.practice.forEach((it, i) => { const k = norm(it.q || it.wrong || it.say || it.w || (it.tiles || it.words || []).join(' ')); if (seen.has(k)) p.push(`practice ${i + 1}: the same question twice`); seen.add(k); });
+    }
+    const t = u.task;
+    if (!t || !['speak', 'write'].includes(t.kind)) p.push('task: kind must be speak or write');
+    else {
+      long(t.ask, 60, 'task ask'); if (!s(t.model)) p.push('task: no model answer'); else if (wc(t.model) > 190) p.push('task model: more than 190 words');
+      if (!arr(t.checklist, 3, 3) || !t.checklist.every(s)) p.push('task: a checklist of exactly 3 things'); else t.checklist.forEach(x => long(x, 18, 'task checklist line'));
+      if (t.kind === 'speak' && !(Number.isInteger(t.secs) && t.secs >= 15 && t.secs <= 150)) p.push('task: secs 15 to 150');
+      if (t.kind === 'write' && !(Number.isInteger(t.min) && t.min >= 1 && t.min <= 12)) p.push('task: min (sentences) 1 to 12');
+    }
+    const all = JSON.stringify(u);
+    if (/[ऀ-ॿ]/.test(all)) p.push('contains Devanagari');
+    if (/—/.test(all)) p.push('contains an em dash: use a colon or a full stop');
+    return p;
+  }
+  const unitItems = u => (u.practice || []).map((it, i) => Object.assign({}, it, { id: `bk.${u.id}.${String(i + 1).padStart(2, '0')}`, src: 'book' }));
   // The warm-up: missed items first, then words due, oldest first. `has(id)` says whether the item's content is loaded.
   function warmup(P, today, has, max) {
     max = max || 12;
@@ -644,7 +702,7 @@
     TOTAL_DAYS, SECONDS, TYPES, BANK_GAPS, review: R,
     norm, same, esc, cap, parseStory,
     check, answerText, orderText, placeText, accepted, validate, shuffle,
-    WEEKS, DAYS, WORDS, INDEX, dayId, addWeek, addItems, addBank, BANK, BANK_LISTS, bankSlug, checkBankSet, bankItems, checkAnim, checkList, listRows, listItem, checkPassage, checkItems, checkKey, topicKey, checkTopic, checkWriting, dayTime, day: n => DAYS[n] || null, item: id => INDEX[id] || null, word: id => WORDS[id] || null,
+    WEEKS, DAYS, WORDS, INDEX, dayId, addWeek, addItems, addBank, BANK, BANK_LISTS, bankSlug, checkBankSet, bankItems, checkAnim, checkList, listRows, listItem, checkPassage, BOOK_IDS, BLOCK_KINDS, MOUTH_IDS, checkUnit, unitItems, checkItems, checkKey, topicKey, checkTopic, checkWriting, dayTime, day: n => DAYS[n] || null, item: id => INDEX[id] || null, word: id => WORDS[id] || null,
     align, scoreReading, pace, voiced, pausesAtMarks,
     dayKey, isDayDone, currentDay, finishDay, bankAdd, bankResult, bankDrop, wordResult, warmup, counts, streak,
     partnerPrompt, parseReport, reportItem,

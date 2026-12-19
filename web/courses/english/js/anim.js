@@ -67,6 +67,18 @@
     th: { lips: [60, 30], open: [42, 13], teeth: 1, tongue: 1, alt: 'The mouth for th: the tip of the tongue shows between the teeth' },
     s: { lips: [64, 24], open: [46, 8], teeth: 1, tongue: 0, alt: 'The mouth for s and z: the teeth are almost closed and the lips are a little wide' },
     t: { lips: [58, 28], open: [40, 11], teeth: 1, tongue: 0, alt: 'The mouth for t and d: the tongue stays hidden behind the top teeth' },
+    p: { lips: [56, 18], open: [30, 1], teeth: 0, tongue: 0, alt: 'The mouth for p and b: the lips are closed, then burst open' },
+    sh: { lips: [40, 34], open: [22, 12], teeth: 1, tongue: 0, alt: 'The mouth for sh: the lips are round and pushed forward, the teeth close together' },
+    ee: { lips: [68, 22], open: [50, 7], teeth: 1, tongue: 0, alt: 'The mouth for ee: a wide smile, almost closed' },
+    ih: { lips: [58, 26], open: [40, 10], teeth: 1, tongue: 0, alt: 'The mouth for the short i: relaxed, a little open' },
+    e: { lips: [60, 31], open: [42, 15], teeth: 1, tongue: 0, alt: 'The mouth for e as in bed: half open' },
+    a: { lips: [66, 40], open: [48, 24], teeth: 0, tongue: 0, alt: 'The mouth for a as in bad: wide and open, the jaw dropped' },
+    ah: { lips: [52, 44], open: [34, 29], teeth: 0, tongue: 0, alt: 'The mouth for ah as in car: tall and open' },
+    o: { lips: [40, 40], open: [22, 21], teeth: 0, tongue: 0, alt: 'The mouth for o: round and open' },
+    oo: { lips: [30, 32], open: [12, 9], teeth: 0, tongue: 0, alt: 'The mouth for oo: a small tight circle' },
+    uh: { lips: [54, 27], open: [36, 11], teeth: 0, tongue: 0, alt: 'The mouth for the weak vowel uh: relaxed, hardly open' },
+    r: { lips: [42, 32], open: [24, 11], teeth: 0, tongue: 0, alt: 'The mouth for r: the lips a little round, the tongue touching nothing' },
+    l: { lips: [58, 30], open: [40, 15], teeth: 1, tongue: 1, alt: 'The mouth for l: the tongue tip touches the ridge behind the top teeth' },
   };
   function mouth(el, key) {
     if (!el.querySelector('svg')) {

@@ -317,6 +317,33 @@ for (const f of fs.readdirSync(path.join(ROOT, 'js')).filter(f => f.endsWith('.j
 }
 if (reg) for (const k of ['english.p', 'english.notes', 'english.log', 'english.ans']) ok([...(reg.sync.state || []), ...(reg.sync.events || [])].some(a => a.key === k), `registry sync does not cover ${k}`);
 
+/* ---------- the books: Sounds, Speaking, Writing ---------- */
+{
+  const f = 'js/books.js';
+  if (fs.existsSync(path.join(ROOT, f))) {
+    const B = require('./' + f), ids = new Set(); let nu = 0, ni = 0;
+    if (reg) ok(reg.files.includes(f), `registry does not list ${f}`);
+    { const an = fs.readFileSync(path.join(ROOT, 'js/anim.js'), 'utf8'); EN.MOUTH_IDS.forEach(k => ok(new RegExp('\\b' + k + ': \\{ lips').test(an), `books: mouth "${k}" has no drawing in anim.js`)); }
+    for (const b of B) {
+      ok(EN.BOOK_IDS.includes(b.id) && str(b.name) && str(b.tag) && str(b.about), `book ${b.id}: needs a known id, name, tag and about`);
+      for (const part of b.parts) {
+        ok(str(part.name) && str(part.note), `book ${b.id}: a part needs name and note`);
+        for (const u of part.units) {
+          nu++; ok(!ids.has(u.id), `book unit ${u.id}: id used twice`); ids.add(u.id);
+          EN.checkUnit(u).forEach(m => fail(`book unit ${u.id}: ${m}`));
+          for (const it of EN.unitItems(u)) {
+            ni++; let fine = true;
+            if (it.t === 'fill' || it.t === 'fix') fine = (it.answers || []).every(a => EN.check(it, a));
+            if (it.t === 'order') fine = (it.answers || []).every(a => EN.check(it, EN.norm(a).split(' ')) || EN.check(it, a)) && !EN.shuffle(it.tiles, it.id).every((v, i) => v === i);
+            ok(fine, `book unit ${u.id}: ${it.id} refuses its own answer or shows its tiles in order`);
+          }
+        }
+      }
+    }
+    console.log(`Books: ${B.map(b => `${b.name} ${b.parts.reduce((a, p) => a + p.units.length, 0)}`).join(', ')}; ${nu} units, ${ni} practice items.`);
+  }
+}
+
 const mins = Object.values(EN.DAYS).map(d => Math.round(EN.dayTime(d, 12).total / 60));
 console.log(`${days} day${days === 1 ? '' : 's'} written of ${EN.TOTAL_DAYS}, ${itemIds.size} exercise items, ${wordIds.size} words. Longest session: about ${Math.max(0, ...mins)} minutes.`);
 console.log(bad ? `english: ${bad} problem${bad === 1 ? '' : 's'}.` : 'english: all good.');

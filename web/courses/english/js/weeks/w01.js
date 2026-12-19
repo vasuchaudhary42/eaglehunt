@@ -82,7 +82,7 @@
             { k: 'k03', t: 'place', words: ['I', 'am', 'developer', 'at', 'a', 'small', 'company.'], gap: 2, word: 'a', options: ['a', 'an'], why: 'One person and a job: "a developer". "developer" starts with a d sound, so it is "a", not "an".' },
             { k: 'k04', t: 'place', words: ['She', 'is', 'engineer', 'at', 'a', 'travel', 'company.'], gap: 2, word: 'an', options: ['a', 'an'], why: '"engineer" starts with a vowel sound, so: an engineer.' },
             { k: 'k05', t: 'fix', wrong: 'Myself Rohan.', answers: ["I'm Rohan.", 'My name is Rohan.'], why: 'Start with "I\'m" or "My name is". "Myself" is not a way to begin.' },
-            { k: 'k06', t: 'fill', q: 'Rohan and I ___ on the same team.', answers: ['are'], why: '"Rohan and I" means "we", so: are.' },
+            { k: 'k06', t: 'fill', q: 'Rohan and I ___ on the same team.', answers: ['are', 'work'], why: '"Rohan and I" means "we", so: are.' },
             { k: 'k07', t: 'order', tiles: ["I'm", 'a', 'backend', 'developer'], answers: ["I'm a backend developer."], why: 'The order is: who, am, a, what kind, job.' },
             { k: 'k08', t: 'dictate', say: "She's our new manager.", why: 'In speech "She is" becomes "She\'s". Both spellings are right.' },
             { k: 'k09', t: 'fix', wrong: 'We are developer.', answers: ['We are developers.'], why: 'More than one person: the job gets -s.' },
@@ -143,8 +143,8 @@
             means: 'Glad to have someone with you. Also what you say when a person arrives, or after "thank you".',
             ex: ['Everyone is welcome to give advice.', 'Welcome to the team!'],
             with: ['welcome to the team', "you're welcome", 'a warm welcome'],
-            trap: { wrong: 'Welcome in our team.', right: 'Welcome to our team.', note: 'It is always "welcome to" a place or a group.' },
-            quiz: { t: 'fill', q: 'Welcome ___ the team!', answers: ['to'], why: 'It is always "welcome to".' },
+            trap: { wrong: 'Welcome in our team.', right: 'Welcome to our team.', note: 'The greeting is "welcome to" a place or a group, never "welcome in".' },
+            quiz: { t: 'fill', q: 'Welcome ___ the team!', answers: ['to'], why: 'The greeting is "welcome to".' },
             review: [
               { t: 'choose', q: '"Thank you for your help." "___"', options: ['You are welcomed.', "You're welcome.", 'Welcome you.'], answer: 1, why: 'The fixed answer to "thank you" is "You\'re welcome."' },
               { t: 'fix', wrong: 'Welcome in our office.', answers: ['Welcome to our office.'], why: 'It is "welcome to" a place.' },
@@ -230,7 +230,7 @@
           inText: ['Are you the new web developer', 'Yes, I am', "I'm not a developer", 'Is Vivian available today', "No, she isn't", 'Are you worried', "No, I'm not"],
           points: [
             'To ask, move am, is or are to the front. "She is a tester." becomes "Is she a tester?"',
-            'With where, who, why or how, the order stays the same: "Where is she?", not "Where she is?"',
+            'After where, who, why or how, am, is or are still comes before the person: "Where is she?", not "Where she is?"',
             'To say no, add "not": "I\'m not a developer." "She isn\'t here." "We aren\'t ready."',
             'A short answer with "yes" uses the full form: "Yes, I am." "Yes, she is." Never "Yes, I\'m."',
           ],
@@ -267,7 +267,7 @@
             trap: { wrong: 'I am tensed about the demo.', right: 'I am nervous about the demo.', note: '"tensed" is not used this way. Say "nervous", or "tense".' },
             quiz: { t: 'choose', q: 'Which one is right?', options: ["I'm tensed about the interview.", "I'm nervous about the interview."], answer: 1, why: 'Say "nervous" (or "tense"), not "tensed".' },
             review: [
-              { t: 'fill', q: 'She is nervous ___ the client call.', answers: ['about'], why: 'The phrase is "nervous about something".' },
+              { t: 'fill', q: 'She is nervous ___ the client call.', answers: ['about', 'before'], why: 'The phrase is "nervous about something".' },
               { t: 'stress', w: 'nervous', syl: ['ner', 'vous'], answer: 0 },
             ],
           },
@@ -753,7 +753,7 @@
         words: [
           {
             id: 'update', w: 'update', forms: ['updates'], pos: 'verb and noun', syl: ['up', 'date'], stress: 1,
-            means: 'To add the newest facts to something, or to give someone the newest news.',
+            means: 'To add the latest facts to something, or to give someone the latest news.',
             ex: ['Every evening he updates the status of his tasks.', 'Please update the ticket.'],
             with: ['update the ticket', 'give an update', 'a quick update'],
             trap: { wrong: 'I will update to you tomorrow.', right: 'I will update you tomorrow.', note: 'No "to" after the verb. As a verb the second part is strong: up-DATE.' },
@@ -911,7 +911,7 @@
             { k: 'k05', t: 'choose', q: 'Everybody ___ the Friday lunch.', options: ['like', 'likes'], answer: 1, why: '"Everybody" takes -s, like he or she: likes.' },
             { k: 'k06', t: 'order', tiles: ['she', 'does', 'her', 'work', 'very', 'carefully'], answers: ['She does her work very carefully.'], why: 'The order is: who, does, what, how.' },
             { k: 'k07', t: 'dictate', say: 'She carries a laptop to every meeting.', why: 'carry becomes carries.' },
-            { k: 'k08', t: 'fix', wrong: 'He is work in the backend team.', answers: ['He works in the backend team.', 'He works on the backend team.'], why: 'No "is" before the action. The verb takes -s: He works.' },
+            { k: 'k08', t: 'fix', wrong: 'He is work in the backend team.', answers: ['He works in the backend team.', 'He works on the backend team.', 'He is working in the backend team.', 'He is working on the backend team.'], why: 'No "is" before the action. The verb takes -s: He works.' },
             { k: 'k09', t: 'fill', q: 'Kavita ___ a code review every Friday. (do)', answers: ['does'], why: 'do becomes does.' },
             { k: 'k10', t: 'fix', wrong: 'She go to office and she have a laptop.', answers: ['She goes to the office and she has a laptop.', 'She goes to office and she has a laptop.'], why: 'Two verbs to fix: goes and has. "the office" is better too.' },
           ],
