@@ -174,3 +174,5 @@ Owner's rules for all content (2026-12-19): fix the baseline first, then fill it
 - **Animations.** A handbook topic may carry `anim`: the sentence builder (`kind: 'frames'`) or the time line (`kind: 'time'`, `EN.anim.time`); `EN.anim.draw` picks. Rules: `EN.checkAnim`.
 - **Wide screens.** From 960 px the six tabs become a side bar, the page widens to 920 px and `.lst.days` and `.bwl` run in two columns (the media query at the end of the page's style block).
 - New log kinds: `words`, `list`, `game`.
+- **Sources of the generated files.** `grammar.js`, `bank.js`, `lists.js` and `passages.js` were assembled by the scripts kept in `build/` from per-author part files that lived in a session scratch folder and are gone. The served files are now the source: edit them directly, and use the scripts only as a record of the order and the editor's fixes.
+- **Counts on 2026-12-19:** 40 grammar topics (480 questions, 40 animations), 1,241 bank words in 56 sets, 21 lists (2,545 rows, 1,256 of them quizzed), 60 passages. Every part was rated by a reviewer and raised to 9 or above.
