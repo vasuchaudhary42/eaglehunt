@@ -17,7 +17,7 @@ The web app is static (no build step, works offline) and lives in `web/`. Everyt
 | `api/app.mjs` | The API: plain Request -> Response, takes `db.query(text, params)`, so it runs on any host |
 | `api/push.mjs` | Web Push (RFC 8291 encryption, RFC 8292 VAPID) with WebCrypto only; the daily reminder uses it |
 | `api/worker.mjs`, `wrangler.jsonc` | The Cloudflare Worker: `web/` as static files, `/api/*` to the API with Neon. Also the every-30-minute schedule for reminders. Secrets `DATABASE_URL`, `ACCESS_KEY`, `VAPID_PUBLIC_KEY`, `VAPID_PRIVATE_KEY` live on Cloudflare only (`tools/setup-push.mjs` makes the VAPID pair) |
-| `api/dev-server.mjs` | Local run of the site and API on a local PostgreSQL; `localhost` and `127.0.0.1` act as two devices |
+| `api/dev-server.mjs` | Local run of the site and API on a local PostgreSQL; `localhost` and `127.0.0.1` act as two devices. `npm run dev:hot` adds `--hot`: pages reload when a file under `web/` changes, and the offline cache is switched off |
 | `api/test.mjs` | API tests against a local PostgreSQL (`TEST_DATABASE_URL=... npm run test:api`); refuses any non-local host |
 | `db/migrations/` | PostgreSQL migrations, `NNNNN_name.up.sql` / `.down.sql` |
 | `mobile/` | No app is built: the installed website is the phone app (see its README) |

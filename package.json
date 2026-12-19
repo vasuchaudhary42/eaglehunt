@@ -6,6 +6,7 @@
     "check": "node tools/check.js",
     "test:api": "node api/test.mjs",
     "dev": "wrangler dev",
+    "dev:hot": "node api/dev-server.mjs 8790 --hot",
     "deploy:dry": "wrangler deploy --dry-run --outdir .wrangler/dry"
   },
   "dependencies": {
