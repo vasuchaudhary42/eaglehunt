@@ -638,7 +638,7 @@
       ${strip}${cpCard}${main}${first}
       <section class="card"><div class="between"><h2>Talk partner</h2><span class="kick">10 min, once a week</span></div><p class="small">${talkDone('base') ? 'A real conversation with ChatGPT or Claude. The report it writes feeds your mistake bank.' : 'Start here if you can: a first talk with ChatGPT or Claude finds your real mistakes, and the course then works on those.'}</p><a class="btn ghost" href="#talk${talkDone('base') ? '' : '/base'}">${talkDone('base') ? 'Open the talks' : 'Do the first talk'}</a></section>
       ${c.bank ? `<p class="small kick">Mistake bank: ${plural(c.bank, 'item')} still to clear. <a href="#more">See them</a></p>` : ''}
-      <p class="small kick"><a href="#path">See the whole path: 24 weeks</a></p>`, {
+      <div class="two">${EN.day(n) ? `<a class="btn ghost" href="#day/${n}">Whole lesson on one page</a>` : '<span></span>'}<a class="btn ghost" href="#path">Day-by-day plan</a></div>`, {
       cp: () => { if (cur && cur.kind === 'check') { S = cur; S.at = Date.now(); location.hash = '#s'; } else startSession(PLAN.dayOf(cp, 1), 'check', cp); },
       start: () => startSession(n, 'full'),
       resume: () => { S = cur; S.at = Date.now(); if (location.hash === '#s') route(); else location.hash = '#s'; },
@@ -711,14 +711,64 @@
     });
   }
 
+  /* ---------------- One day, everything on one page ---------------- */
+  function viewDay(arg) {
+    const day = EN.day(Number(arg));
+    if (!day) { viewPath(); return; }
+    const s = day.story, text = EN.parseStory(s), p = day.pattern, so = day.sound, def = so.def, sp = day.speak, wr = day.write;
+    const cur = EN.currentDay(P), prev = EN.day(day.n - 1), nxt = EN.day(day.n + 1);
+    const ask = it => it.t === 'fix' ? `<span class="strike">${esc(it.wrong)}</span>` : it.t === 'order' ? `Put in order: ${esc(it.tiles.join(' / '))}` : it.t === 'dictate' ? 'Listen and type' : it.t === 'place' ? `Add the missing word: ${esc(it.words.join(' '))}` : it.t === 'stress' ? `Strong part of "${esc(it.w)}"` : it.t === 'hear' ? `Listen: ${esc(it.options.join(' or '))}` : it.t === 'say' ? 'Say' : `${esc(it.q)}${it.options && !(it.q || '').includes('___') ? ` <span class="kick">(${esc(it.options.join(' / '))})</span>` : ''}`;
+    const item = (it, i) => `<div class="qa"><span class="dn">${i + 1}</span><div class="grow"><span class="small">${ask(it)}</span><b>${esc(it.t === 'say' ? it.text : EN.answerText(it))}</b>${it.why ? `<span class="small kick">${esc(it.why)}</span>` : ''}</div></div>`;
+    const frameText = line => line.map(x => typeof x === 'string' ? x : x.pick ? `[${x.options.join(' / ')}]` : `[${x.ph}]`).join('');
+    const sec = (id, kick, title, body) => `<section class="card" id="${id}"><div><p class="kick">${kick}</p><h2>${esc(title)}</h2></div>${body}</section>`;
+    paint(`<div><p class="kick">Week ${day.week} · day ${day.n} of ${EN.TOTAL_DAYS}${EN.isDayDone(P, day.n) ? ' · done' : ''}</p><h1>${esc(day.title)}</h1></div>
+      <nav class="glinks">${[['d-story', 'Story'], ['d-pattern', 'Pattern'], ['d-drills', 'Drills'], ['d-words', 'Words'], ['d-sound', 'Sound'], ['d-write', 'Write'], ['d-speak', 'Speak']].map(x => `<a href="#" data-a="jump" data-to="${x[0]}">${x[1]}</a>`).join('')}</nav>
+      ${day.n === cur ? '<a class="btn" href="#today">This is today\'s lesson: start the session</a>' : ''}
+      ${sec('d-story', '1 · Story and the paragraph to read aloud', s.title, `<p class="para tap" id="para">${text.words.map(w => `<span class="w" data-a="sent" data-s="${w.s}">${w.strong ? `<b>${esc(w.w)}</b>` : esc(w.w)} </span>`).join('')}</p>
+        <p class="small kick">${A.canListen ? 'Tap a sentence to hear it. ' : ''}Bold words are said stronger.</p>
+        <div class="lst">${s.questions.map(q => `<div><div class="grow"><span class="small">${esc(q.q)}</span><br><b>${esc(q.options[q.answer])}</b></div></div>`).join('')}</div>
+        <a class="btn ghost" href="#read/${day.n}">Read it aloud and record</a>`)}
+      ${sec('d-pattern', '2 · Sentence pattern', p.name, `<div class="trap"><b class="small">Many say</b><span class="strike">${esc(p.wrong)}</span><b class="small">Say</b><b>${esc(p.right)}</b></div>
+        <div id="anim"></div>
+        <ul class="pts">${p.points.map(x => `<li>${esc(x)}</li>`).join('')}</ul>
+        <div><span class="kick">In the story</span><div class="withs">${p.inText.map(x => `<span>${esc(x)}</span>`).join('')}</div></div>`)}
+      ${sec('d-drills', '3 · The ten drills, with answers', 'Drills', `<div class="qas">${p.drills.map(item).join('')}</div><a class="btn ghost" href="#grammar/d/${day.n}">Practise these drills</a>`)}
+      <div id="d-words"><p class="kick">4 · Five words from the story</p></div>
+      ${day.words.map(wordHtml).join('')}
+      ${sec('d-sound', `5 · Sound · part ${so.part} of 3`, def.lead || def.name, `${def.kind === 'stress' ? `<p>${esc(def.how)}</p><p class="small">${esc(def.feel)}</p>` : ['a', 'b'].map(k => `<div class="gp"><b>${esc(def[k].label)}</b><span class="small">${esc(def[k].how)}</span><span class="small kick">${esc(def[k].feel)}</span><div class="withs">${def[k].words.map(x => `<span>${esc(x)}</span>`).join('')}</div></div>`).join('')}
+        <p class="small">${esc(so.tip)}</p>
+        <div><span class="kick">In the story</span><div class="withs">${so.inText.map(x => `<span>${esc(x)}</span>`).join('')}</div></div>
+        <div class="qas">${so.pairs.concat(so.say || []).map(item).join('')}</div>`)}
+      ${wr ? sec('d-write', '6 · Writing', wr.title, `<p>${esc(wr.ask)}</p><div class="lst">${(wr.need || []).concat(wr.avoid || []).map(c => `<div><span class="small">${esc(c.label)}</span></div>`).join('')}</div>
+        <div class="exbox"><span class="kick">A model answer</span><br>${esc(wr.model)}</div><a class="btn ghost" href="#write/${day.n}">Write it now</a>`) : ''}
+      ${sec('d-speak', '7 · Speaking', sp.title, `<p>${esc(sp.intro)}</p>
+        ${sp.frames ? `<div class="lst">${sp.frames.map(l => `<div><b>${esc(frameText(l))}</b></div>`).join('')}</div>` : `<div class="lst">${sp.ask.map(q => `<div><div class="grow"><b>${esc(q.q)}</b><div class="small kick">${esc(q.yes)} / ${esc(q.no)}</div></div></div>`).join('')}</div>`}
+        <div><span class="kick">Check yourself</span><ul class="pts">${sp.checklist.map(c => `<li>${esc(c)}</li>`).join('')}</ul></div>
+        <div class="exbox"><span class="kick">A model answer</span><br>${esc(sp.model)}</div>`)}
+      <div class="two">${prev ? `<a class="btn ghost" href="#day/${prev.n}">Day ${prev.n}</a>` : '<span></span>'}${nxt ? `<a class="btn ghost" href="#day/${nxt.n}">Day ${nxt.n}</a>` : '<span></span>'}</div>
+      <a class="btn ghost" href="#path">The day-by-day plan</a>`, Object.assign({
+      sent: t => A.speak(text.sentences[Number(t.dataset.s)].plain),
+      jump: t => { const n = $(t.dataset.to); if (n) n.scrollIntoView({ behavior: 'smooth', block: 'start' }); },
+    }, wordActs));
+    EN.anim.frames($('anim'), p.anim);
+    drawBeats();
+  }
+
   function viewPath() {
     const n = EN.currentDay(P) || EN.TOTAL_DAYS + 1;
-    paint(`<div><p class="kick">24 weeks, 6 days a week, 20 to 25 minutes a day</p><h1>The path</h1></div>
+    paint(`<div><p class="kick">24 weeks, 6 days a week, 20 to 25 minutes a day</p><h1>The day-by-day plan</h1></div>
+      <p class="small">All 144 days. Open a written day to see its whole lesson on one page.</p>
       ${PLAN.STAGES.map(st => `<section class="card" style="gap:0"><div style="padding-bottom:8px"><h2>Stage ${st.n}: ${esc(st.name)}</h2><p class="small kick">${esc(st.d)}</p></div>
         ${PLAN.WEEKS.filter(w => w.n >= st.weeks[0] && w.n <= st.weeks[1]).map(w => {
           const days = [1, 2, 3, 4, 5, 6].map(d => PLAN.dayOf(w.n, d)), done = days.filter(d => EN.isDayDone(P, d)).length;
           const tag = done === 6 ? '<span class="tag ok">done</span>' : days.includes(n) && w.ready ? `<span class="tag on">${done} of 6</span>` : w.ready >= 6 ? '<span class="tag">ready</span>' : w.ready ? `<span class="tag">preview: ${w.ready} days</span>` : '<span class="tag">coming</span>';
-          return `<div class="wk"><div class="hd"><span>${w.n}. ${esc(w.situation)}</span>${tag}</div><span class="small">${w.patterns.map(esc).join(' · ')}</span><span class="small kick">Sounds: ${w.sounds.map(esc).join(' · ')}</span></div>`;
+          const rows = days.map((d, i) => {
+            const day = EN.day(d), pat = w.patterns[Math.min(Math.floor(i / 2), w.patterns.length - 1)], snd = w.sounds[Math.min(Math.floor(i / 3), w.sounds.length - 1)];
+            const mark = EN.isDayDone(P, d) ? '<span class="tag ok">done</span>' : d === n && day ? '<span class="tag on">today</span>' : '';
+            return day ? `<a href="#day/${d}"><span class="dn">${d}</span><div class="grow"><b>${esc(day.title)}</b><div class="small kick">${esc(day.pattern.name)} · ${esc(day.sound.def.name)} · ${esc(day.words.map(x => x.w).join(', '))}</div></div>${mark}</a>`
+              : `<div><span class="dn">${d}</span><div class="grow small">${esc(pat)}<div class="kick">Sound: ${esc(snd)}</div></div></div>`;
+          }).join('');
+          return `<div class="wk"><div class="hd"><span>${w.n}. ${esc(w.situation)}</span>${tag}</div><div class="lst days">${rows}<div><span class="dn">T</span><div class="grow small">Checkpoint: a mixed test, a paragraph again, a longer written piece, the weekly talk</div></div></div></div>`;
         }).join('')}</section>`).join('')}
       <p class="small kick">What 24 weeks can do: the 72 patterns behind most mistakes come out right, about 700 work words and phrases are yours to use, and you have your own script for about 25 work situations. It will not make you sound like a native speaker. Free conversation grows by talking, which is what the weekly talk is for.</p>`, {});
   }
@@ -859,7 +909,7 @@
         <p class="small kick">Sound practice always uses a British or American voice, because the Indian voices can say v and w the same way.</p>
         <label class="ck"><input type="checkbox" id="check"${s.check === false ? '' : ' checked'}><span>Word check: let a machine tell me which words it understood</span></label>
         <p class="small kick">${A.serverReady() ? 'On. Your recording goes to the EagleHunt server to be turned into text, and is not kept there. Recordings themselves stay on this device.' : self.EH && EH.sync.connected() ? 'Sync is on, but you are offline or the check is switched off.' : 'The word check on a phone needs sync: turn it on once on the EagleHunt home page.'}</p></section>
-      <section class="card"><h2>The course</h2><a class="btn ghost" href="#path">The path: 24 weeks</a><a class="btn ghost" href="#first">The first check</a><a class="btn ghost" href="#talk">Talk partner</a></section>
+      <section class="card"><h2>The course</h2><a class="btn ghost" href="#path">The day-by-day plan: 144 days</a><a class="btn ghost" href="#first">The first check</a><a class="btn ghost" href="#talk">Talk partner</a></section>
       <section class="card"><h2>Display</h2><button type="button" class="btn ghost" data-a="theme" id="theme">${isDark() ? 'Light mode' : 'Dark mode'}</button><a class="btn ghost" href="../../index.html">All courses, sync and the daily reminder</a></section>`, {
       test: () => A.speak('We review every Wednesday, and everyone is welcome to give advice.'),
       theme: () => { const n = isDark() ? 'light' : 'dark'; document.documentElement.setAttribute('data-theme', n); try { localStorage.setItem('dsa.theme', JSON.stringify(n)); } catch (e) { /* not kept */ } $('theme').textContent = isDark() ? 'Light mode' : 'Dark mode'; },
@@ -879,10 +929,10 @@
       if (!S) { location.replace('#today'); return; }
       tabs(''); SCREEN[S.screens[S.i]](); window.scrollTo(0, 0); return;
     }
-    const V = { today: viewToday, path: viewPath, read: () => viewRead(p[1]), words: viewWords, progress: viewProgress, talk: () => viewTalk(p[1]), more: viewMore, grammar: () => viewGrammar(p[1], p[2]), write: () => viewWrite(p[1]), first: viewFirst };
-    tabs(V[p[0]] ? p[0] : 'today');
+    const V = { today: viewToday, path: viewPath, day: () => viewDay(p[1]), read: () => viewRead(p[1]), words: viewWords, progress: viewProgress, talk: () => viewTalk(p[1]), more: viewMore, grammar: () => viewGrammar(p[1], p[2]), write: () => viewWrite(p[1]), first: viewFirst };
+    tabs(V[p[0]] ? (p[0] === 'day' ? 'path' : p[0]) : 'today');
     (V[p[0]] || viewToday)();
-    document.title = `${({ path: 'Path · ', grammar: 'Grammar · ', write: 'Write · ', first: 'First check · ', read: 'Read aloud · ', words: 'Words · ', progress: 'Progress · ', talk: 'Talk partner · ', more: 'More · ' })[p[0]] || ''}English · EagleHunt`;
+    document.title = `${({ path: 'Plan · ', day: 'Day plan · ', grammar: 'Grammar · ', write: 'Write · ', first: 'First check · ', read: 'Read aloud · ', words: 'Words · ', progress: 'Progress · ', talk: 'Talk partner · ', more: 'More · ' })[p[0]] || ''}English · EagleHunt`;
     window.scrollTo(0, 0);
   }
   addEventListener('hashchange', route);

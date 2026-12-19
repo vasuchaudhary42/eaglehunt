@@ -36,6 +36,8 @@ Started 2026-12-17. The plan the owner approved is in `~/.claude/plans/memoized-
 
 **The owner's decision, 2026-12-18:** not everything has to fit in the daily session. Grammar and writing are also open at any time from their own tabs: `#grammar` (all 72 patterns with their "many say / say" pair from `plan.js` `FIX`, and a lesson page `#grammar/d/<day>` for every written day: animation, points, the 10 drills) and `#write` (every writing task up to the current day, and each finished week's longer piece). The Path is reached from Today and More.
 
+**The owner's request, 2026-12-19:** both ways of seeing a day are kept. The step-by-step session is one; the other is `#day/<n>`, the whole lesson of a written day on one page (story, pattern, the ten drills with answers, the five word cards, the sound, the writing task and the speaking task with their model answers). `#path` is the day-by-day plan: all 144 days under their weeks, a written day linking to its page, an unwritten day showing its pattern and sound from `plan.js`. A new part of a day must be added to `viewDay` too.
+
 One paragraph drives the day: the pattern, the five words, the sound and the speaking task all come out of it. Each pattern runs two days; each sound point three.
 
 ## Week file contract (`js/weeks/wNN.js`)
