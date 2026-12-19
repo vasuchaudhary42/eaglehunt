@@ -197,6 +197,48 @@ for (const [n, W] of Object.entries(EN.WEEKS)) {
   console.log(`Handbook: ${topics} topics, ${gItems} practice items.`);
 }
 
+/* ---------- the word bank (js/bank.js) ---------- */
+{
+  const B = require('./js/bank.js'), setIds = new Set(), wordIds = new Map();
+  let nWords = 0;
+  ok(B.lists.map(l => l.id).join() === EN.BANK_LISTS.join(), 'word bank: the lists must be the eight of the baseline, in order');
+  for (const l of B.lists) {
+    ok(str(l.name) && str(l.about), `word bank: list ${l.id} needs a name and a reason`);
+    for (const set of l.sets) {
+      ok(set.list === l.id, `word bank: set ${set.id} is in the wrong list`);
+      ok(!setIds.has(set.id), `word bank: set id ${set.id} is used twice`); setIds.add(set.id);
+      const probs = EN.checkBankSet(set); probs.forEach(m => fail(`word bank ${set.id}: ${m}`));
+      if (probs.length) continue;
+      for (const w of set.words) {
+        const id = EN.bankSlug(w.w); nWords++;
+        ok(!wordIds.has(id), `word bank: "${w.w}" is in ${set.id} and in ${wordIds.get(id)}`); wordIds.set(id, set.id);
+        EN.bankItems(set, w).forEach((it, i) => EN.validate(Object.assign({ id: 'x' }, it)).forEach(m => fail(`word bank ${set.id}: ${w.w}: practice ${i + 1}: ${m}`)));
+      }
+    }
+  }
+  ok(!/[ऀ-ॿ]/.test(fs.readFileSync(path.join(ROOT, 'js/bank.js'), 'utf8')), 'word bank: contains Devanagari text');
+  console.log(`Word bank: ${nWords} words in ${setIds.size} sets.`);
+}
+
+/* ---------- reference lists and read-aloud passages ---------- */
+{
+  const L = require('./js/lists.js'), C = require('./js/passages.js'), ids = new Set();
+  let rows = 0, np = 0;
+  for (const l of L) {
+    ok(!ids.has('l.' + l.id), `lists: id ${l.id} is used twice`); ids.add('l.' + l.id);
+    const probs = EN.checkList(l); probs.forEach(m => fail(`list ${l.id}: ${m}`));
+    if (probs.length) continue;
+    rows += EN.listRows(l).length;
+    if (l.quiz) EN.listRows(l).forEach(r => EN.validate(Object.assign({ id: 'x' }, EN.listItem(l, r))).forEach(m => fail(`list ${l.id}: ${r[0]}: quiz: ${m}`)));
+  }
+  for (const c of C) {
+    ok(str(c.id) && str(c.name) && str(c.about), 'passages: a collection needs id, name and about');
+    for (const x of c.passages) { np++; ok(!ids.has('p.' + x.id), `passages: id ${x.id} is used twice`); ids.add('p.' + x.id); EN.checkPassage(x).forEach(m => fail(`passage ${x.id}: ${m}`)); }
+  }
+  ok(!/[ऀ-ॿ]/.test(fs.readFileSync(path.join(ROOT, 'js/lists.js'), 'utf8') + fs.readFileSync(path.join(ROOT, 'js/passages.js'), 'utf8')), 'lists or passages: contain Devanagari text');
+  console.log(`Lists: ${L.length} with ${rows} rows. Passages: ${np}.`);
+}
+
 // plain words: short sentences, no grammar jargon
 for (const [where, text] of plainWords) {
   if (JARGON.test(text)) fail(`${where}: uses a grammar term a learner may not know: "${text}"`);

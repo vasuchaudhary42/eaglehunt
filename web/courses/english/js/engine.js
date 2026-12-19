@@ -205,6 +205,7 @@
     if (!s(t.title) || !s(t.use)) p.push('needs title and use');
     if (!Array.isArray(t.form) || t.form.length < 3 || t.form.length > (t.terms ? 13 : 8) || !t.form.every(r => Array.isArray(r) && r.length === 3 && r.every(s))) p.push('form: 3 to 8 rows of [who or when, form, example] (13 for a topic with terms: true)');
     if (t.name !== undefined && !s(t.name)) p.push('name must be text');
+    if (t.anim !== undefined) checkAnim(t.anim).forEach(m => p.push(m));
     if (!Array.isArray(t.rules) || t.rules.length < 5 || t.rules.length > 8) p.push('rules: 5 to 8');
     (t.rules || []).forEach((r, i) => {
       if (!s(r.r) || !Array.isArray(r.ex) || r.ex.length < 1 || r.ex.length > 3 || !r.ex.every(s)) p.push(`rule ${i + 1}: needs r and 1 to 3 examples`);
@@ -378,6 +379,147 @@
   // "I think my answer is right": the item stops counting against the learner.
   function bankDrop(P, id) { const st = P[`x.${id}`]; if (st) { st.r = true; st.n = null; st.f = true; } }
   const wordResult = (P, id, ok, today) => { const st = P[`w.${id}`]; if (st && st.s) R.review(st, ok, today); };
+  // The word bank (js/bank.js): lists of sets of words, apart from the day lessons. A set's page shows every word; a word
+  // the learner starts is the unit w.<id>, the same as a lesson word, so it returns in the warm-up after 1, 3, 7, 14, 30 days.
+  // Its two review items are made here from the entry itself: pick the meaning, then use the word.
+  const BANK_LISTS = ['phrases', 'work', 'global', 'people', 'strong', 'life', 'reading', 'slang'];
+  const bankSlug = w => w.toLowerCase().replace(/['’.,?!…()]/g, '').replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
+  const escRe = x => x.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+  const gapRe = f => new RegExp(`(^|[^A-Za-z])(${escRe(f)})(?![A-Za-z])`, 'i');
+  function checkBankSet(set) {
+    const p = [], s = v => typeof v === 'string' && v.trim().length > 0, wc = t => t.trim().split(/\s+/).length;
+    if (!s(set.id) || !/^[a-z0-9-]+$/.test(set.id)) p.push('set id: small letters, digits and -');
+    if (!BANK_LISTS.includes(set.list)) p.push(`list must be one of ${BANK_LISTS.join(', ')}`);
+    if (!s(set.name)) p.push('no name');
+    if (!Array.isArray(set.words) || set.words.length < 6 || set.words.length > 40) { p.push('a set holds 6 to 40 words'); return p; }
+    const seenW = new Set(), seenM = new Set();
+    set.words.forEach((w, i) => {
+      const at = `${s(w.w) ? w.w : '#' + (i + 1)}:`;
+      if (!s(w.w)) { p.push(`${at} no word`); return; }
+      if (seenW.has(bankSlug(w.w))) p.push(`${at} twice in the set`); seenW.add(bankSlug(w.w));
+      if (!['noun', 'verb', 'adjective', 'adverb', 'phrase'].includes(w.pos)) p.push(`${at} pos must be noun, verb, adjective, adverb or phrase`);
+      if (!s(w.m) || wc(w.m) > 16) p.push(`${at} meaning: 1 to 16 words`);
+      else { if (seenM.has(norm(w.m))) p.push(`${at} same meaning as another word of the set`); seenM.add(norm(w.m)); if (gapRe(w.w).test(w.m) && wc(w.w) === 1) p.push(`${at} the meaning uses the word itself`); }
+      if (!Array.isArray(w.ex) || w.ex.length !== 2 || !w.ex.every(s)) { p.push(`${at} needs exactly 2 example sentences`); return; }
+      w.ex.forEach((e, k) => { if (!/^["'A-Z0-9]/.test(e) || !/[.?!]["']?$/.test(e)) p.push(`${at} example ${k + 1} must be a full sentence`); if (wc(e) > 20) p.push(`${at} example ${k + 1} is longer than 20 words`); if (wc(e) < 4 && set.list !== 'phrases' && set.list !== 'slang') p.push(`${at} example ${k + 1} is shorter than 4 words`); });
+      if (same(w.ex[0], w.ex[1])) p.push(`${at} the two examples are the same`);
+      const f = w.f || w.w;
+      if (set.list !== 'global') { if (!gapRe(f).test(w.ex[0])) p.push(`${at} example 1 must contain "${f}" (set f to the form used)`); if (norm(f).split(' ').length > 4 && wc(w.ex[0]) < 3) p.push(`${at} example 1 too short to practise`); }
+      if (set.list === 'work' && !['Easy', 'Medium', 'Hard'].includes(w.lv)) p.push(`${at} lv must be Easy, Medium or Hard`);
+      if (set.list === 'slang' && !['ok', 'casual', 'avoid'].includes(w.use)) p.push(`${at} use must be ok, casual or avoid`);
+      if (set.list === 'global') { if (!s(w.say)) p.push(`${at} no "say" (the global form)`); if (!s(w.wrong) || same(w.wrong, w.ex[0])) p.push(`${at} "wrong" must be a sentence that differs from example 1`); }
+      if (w.note !== undefined && (!s(w.note) || wc(w.note) > 24)) p.push(`${at} note: at most 24 words`);
+      if (w.pr !== undefined && (!s(w.pr) || !/[A-Z]{2}/.test(w.pr) || w.pr.replace(/[^a-z]/gi, '').length < 2)) p.push(`${at} pr: syllables with -, the strong one in capitals, like de-VEL-op`);
+    });
+    return p;
+  }
+  // The two review items of a bank word. `others` are the other words of its set, in order.
+  function bankItems(set, w) {
+    const k = set.words.indexOf(w), n = set.words.length, pick = d => set.words[(k + d) % n];
+    const a = pick(1 + (k % 2)), b = pick(3 + (k % 2));
+    const at = k % 3, f = w.f || w.w;
+    if (set.list === 'global') {
+      const opts = [a.say, b.say]; opts.splice(at, 0, w.say);
+      return [{ t: 'choose', q: `Outside India, "${w.w}" may not be understood. What do you say instead?`, options: opts, answer: at, why: w.m },
+        { t: 'fix', wrong: w.wrong, answers: [w.ex[0]].concat(w.alt || []), why: `Say "${w.say}". ${w.m}` }];
+    }
+    const opts = [a.m, b.m]; opts.splice(at, 0, w.m);
+    const first = { t: 'choose', q: `What does "${w.w}" mean?`, options: opts, answer: at, why: `"${w.w}": ${w.m}. ${w.ex[1]}` };
+    const words = w.ex[0].replace(/[.?!,;:"]/g, ' ').split(/\s+/).filter(Boolean);
+    const use = norm(f).split(' ').length > 2 && words.length >= 4 && words.length <= 12
+      ? { t: 'order', tiles: words, answers: [w.ex[0]], why: `"${w.w}": ${w.m}.` }
+      : { t: 'fill', q: `${w.ex[0].replace(gapRe(f), '$1___')} (${w.m})`, answers: [f].concat(w.also || []), why: `"${f}": ${w.m}.` };
+    return [first, use];
+  }
+  const BANK = [];
+  function addBank(sets) {
+    for (const set of sets) {
+      BANK.push(set);
+      for (const w of set.words) {
+        w.id = bankSlug(w.w); w.set = set.id; w.list = set.list;
+        if (WORDS[w.id]) { w.lesson = WORDS[w.id].day; continue; }      // taught in a day lesson: that entry is the one reviewed
+        w.bank = true; w.review = bankItems(set, w);
+        WORDS[w.id] = w;
+        w.review.forEach((r, i) => { r.id = `w.${w.id}.r${i + 1}`; r.src = 'word'; INDEX[r.id] = r; });
+      }
+    }
+  }
+  // The animation of a handbook topic: the sentence builder (kind 'frames') or the time line (kind 'time').
+  const ROLES = ['who', 'verb', 'small', 'ask', 'what', 'neg', 'when'];
+  function checkAnim(a) {
+    const p = [], s = v => typeof v === 'string' && v.trim().length > 0, wc = t => t.trim().split(/\s+/).length;
+    if (!a || !['frames', 'time'].includes(a.kind)) return ['anim kind must be frames or time'];
+    if (!Array.isArray(a.frames) || a.frames.length < 2 || a.frames.length > 5) return ['anim: 2 to 5 frames'];
+    if (a.kind === 'frames' && (!a.labels || Object.keys(a.labels).some(k => !ROLES.includes(k) || !s(a.labels[k])))) p.push(`anim labels: roles are ${ROLES.join(', ')}`);
+    a.frames.forEach((f, i) => {
+      const at = `anim frame ${i + 1}:`;
+      if (!s(f.tab) || f.tab.length > 12) p.push(`${at} tab of 12 letters at most`);
+      if (!s(f.say) || wc(f.say) > 14) p.push(`${at} say: a sentence of 14 words at most`);
+      if (!s(f.note) || wc(f.note) > 26) p.push(`${at} note of 26 words at most`);
+      if (a.kind === 'frames') {
+        if (!Array.isArray(f.blocks) || f.blocks.length < 2 || f.blocks.length > 6) { p.push(`${at} 2 to 6 blocks`); return; }
+        const seen = new Set();
+        f.blocks.forEach(b => { if (!Array.isArray(b) || !a.labels || !a.labels[b[0]] || !s(b[1])) p.push(`${at} a block is [role, text] with a labelled role`); else { if (seen.has(b[0])) p.push(`${at} role ${b[0]} twice`); seen.add(b[0]); } });
+        if (f.blocks.every(b => Array.isArray(b) && s(b[1])) && !same(f.blocks.map(b => b[1]).join(' '), f.say)) p.push(`${at} the blocks must spell the sentence in "say"`);
+        if (f.end !== undefined && !['.', '?', '!'].includes(f.end)) p.push(`${at} end is . ? or !`);
+      } else {
+        if (!Array.isArray(f.marks) || !f.marks.length || f.marks.length > 4) { p.push(`${at} 1 to 4 marks`); return; }
+        const pos = v => Number.isInteger(v) && v >= -4 && v <= 4;
+        f.marks.forEach(m => {
+          if (m.k === 'point') { if (!pos(m.at)) p.push(`${at} point needs at from -4 to 4`); }
+          else if (['span', 'link', 'many'].includes(m.k)) { if (!pos(m.from) || !pos(m.to) || m.from >= m.to) p.push(`${at} ${m.k} needs from < to, each from -4 to 4`); }
+          else p.push(`${at} mark k is point, span, link or many`);
+          if (m.label !== undefined && (!s(m.label) || m.label.length > 22)) p.push(`${at} label of 22 letters at most`);
+        });
+        if (f.marks.filter(m => m.label).length > 2) p.push(`${at} at most 2 labels`);
+      }
+    });
+    return p;
+  }
+  // Reference lists (js/lists.js): tables to look things up and to learn by heart, such as the verb forms.
+  // list = { id, name, about, how, cols: [..], groups: [{ name, note?, rows: [[..]] }], quiz?: { show, ask, q } }
+  // quiz: the cell `show` is shown in the question text q ("{0}" stands for it) and the cell `ask` is the typed answer ("a / b" = either).
+  function checkList(l) {
+    const p = [], s = v => typeof v === 'string' && v.trim().length > 0, wc = t => t.trim().split(/\s+/).length;
+    if (!s(l.id) || !/^[a-z0-9-]+$/.test(l.id)) p.push('id: small letters, digits and -');
+    if (!s(l.name) || !s(l.about) || !s(l.how)) p.push('needs name, about (why it matters) and how (how to learn it)');
+    else if (wc(l.about) > 45 || wc(l.how) > 45) p.push('about and how: 45 words at most each');
+    if (!Array.isArray(l.cols) || l.cols.length < 2 || l.cols.length > 4 || !l.cols.every(s)) { p.push('cols: 2 to 4 column titles'); return p; }
+    if (!Array.isArray(l.groups) || !l.groups.length) { p.push('no groups'); return p; }
+    const seen = new Set(); let n = 0;
+    l.groups.forEach(g => {
+      if (!s(g.name)) p.push('a group has no name');
+      if (g.note !== undefined && (!s(g.note) || wc(g.note) > 40)) p.push(`${g.name}: note of 40 words at most`);
+      if (!Array.isArray(g.rows) || g.rows.length < 2) { p.push(`${g.name}: needs 2 or more rows`); return; }
+      g.rows.forEach(r => {
+        n++;
+        if (!Array.isArray(r) || r.length !== l.cols.length || !r.every(s)) { p.push(`${g.name}: row "${r && r[0]}" must have ${l.cols.length} text cells`); return; }
+        if (seen.has(norm(r[0]) + '|' + norm(r[1]))) p.push(`${g.name}: row "${r[0]}" is there twice`); seen.add(norm(r[0]) + '|' + norm(r[1]));
+        if (r.some(c => c.length > 110)) p.push(`${g.name}: row "${r[0]}" has a cell longer than 110 letters`);
+      });
+    });
+    if (n < 12) p.push('a list needs 12 or more rows');
+    if (l.quiz) { const q = l.quiz; if (!Number.isInteger(q.show) || !Number.isInteger(q.ask) || q.show === q.ask || q.show >= l.cols.length || q.ask >= l.cols.length || !s(q.q) || !q.q.includes('{0}')) p.push('quiz: { show, ask, q with {0} }'); }
+    return p;
+  }
+  const listRows = l => l.groups.flatMap(g => g.rows);
+  function listItem(l, row) { const q = l.quiz; return { t: 'fill', q: `${q.q.replace('{0}', row[q.show])} ___`, answers: row[q.ask].split(' / ').map(x => x.replace(/\(.*?\)/g, '').trim()).filter(Boolean), why: row.join(' · ') }; }
+  // Read-aloud passages (js/passages.js): long paragraphs for the Read tab, apart from the day stories.
+  // passage = { id, title, focus, tip, text: [paragraphs], hard: [{ w, pr }] }
+  function checkPassage(x) {
+    const p = [], s = v => typeof v === 'string' && v.trim().length > 0, wc = t => t.trim().split(/\s+/).length;
+    if (!s(x.id) || !/^[a-z0-9-]+$/.test(x.id)) p.push('id: small letters, digits and -');
+    if (!s(x.title) || wc(x.title) > 9) p.push('title: 1 to 9 words');
+    if (!s(x.focus) || wc(x.focus) > 30) p.push('focus: what this passage trains and why, 30 words at most');
+    if (!s(x.tip) || wc(x.tip) > 30) p.push('tip: how to read it, 30 words at most');
+    if (!Array.isArray(x.text) || x.text.length < 2 || x.text.length > 5 || !x.text.every(s)) { p.push('text: 2 to 5 paragraphs'); return p; }
+    const all = x.text.join(' '), n = wc(all);
+    if (n < 150 || n > 280) p.push(`text has ${n} words: 150 to 280`);
+    all.split(/(?<=[.?!])\s+/).forEach(t => { if (wc(t) > 30) p.push(`a sentence of more than 30 words: "${t.slice(0, 50)}..."`); });
+    if (!Array.isArray(x.hard) || x.hard.length < 4 || x.hard.length > 8) p.push('hard: 4 to 8 words to say with care');
+    else x.hard.forEach(h => { if (!s(h.w) || !s(h.pr) || !/[A-Z]{2}/.test(h.pr)) p.push(`hard word "${h.w}": needs pr with the strong part in capitals`); else if (!gapRe(h.w).test(all)) p.push(`hard word "${h.w}" is not in the text`); });
+    return p;
+  }
   // The warm-up: missed items first, then words due, oldest first. `has(id)` says whether the item's content is loaded.
   function warmup(P, today, has, max) {
     max = max || 12;
@@ -502,7 +644,7 @@
     TOTAL_DAYS, SECONDS, TYPES, BANK_GAPS, review: R,
     norm, same, esc, cap, parseStory,
     check, answerText, orderText, placeText, accepted, validate, shuffle,
-    WEEKS, DAYS, WORDS, INDEX, dayId, addWeek, addItems, checkItems, checkKey, topicKey, checkTopic, checkWriting, dayTime, day: n => DAYS[n] || null, item: id => INDEX[id] || null, word: id => WORDS[id] || null,
+    WEEKS, DAYS, WORDS, INDEX, dayId, addWeek, addItems, addBank, BANK, BANK_LISTS, bankSlug, checkBankSet, bankItems, checkAnim, checkList, listRows, listItem, checkPassage, checkItems, checkKey, topicKey, checkTopic, checkWriting, dayTime, day: n => DAYS[n] || null, item: id => INDEX[id] || null, word: id => WORDS[id] || null,
     align, scoreReading, pace, voiced, pausesAtMarks,
     dayKey, isDayDone, currentDay, finishDay, bankAdd, bankResult, bankDrop, wordResult, warmup, counts, streak,
     partnerPrompt, parseReport, reportItem,

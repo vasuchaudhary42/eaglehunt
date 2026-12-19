@@ -158,3 +158,19 @@ Week 1 was written by hand. Week 2 (2026-12-19) was written by three authors in 
 ## Not built yet
 
 Weeks 3 to 24, the exercise types `build`, `upgrade` and `role-play`, testing out of a pattern from the first check, the time-line animation for tenses, the voice diary, the weekly mission, and the mock interview.
+
+## Added 2026-12-19: word bank, lists, passages, day plans, games, wide screens
+
+Owner's rules for all content (2026-12-19): fix the baseline first, then fill it; every category shows BOTH a day-by-day plan and the whole content; every part is rated out of 10 by an independent reviewer and raised to 9 or above before it ships (`reviewer-brief.md`); a reason stands behind every item; the page must work on a phone and on a wide screen.
+
+| File | What |
+|---|---|
+| `js/bank.js` | The word bank (`EN.BANK_DATA.lists`): eight lists in a fixed order (`EN.BANK_LISTS`: phrases, work, global, people, strong, life, reading, slang), each of sets of 6 to 40 words. Built from the owner's vocabulary sheet (1,103 rows), rewritten by six authors (`author-brief-word-bank.md`). |
+| `js/lists.js` | Reference lists (`EN.LISTS`): verb forms, prepositions, sounds, spelling. Tables in groups; an optional `quiz` makes one typed question a row (`author-brief-lists.md`). |
+| `js/passages.js` | Read-aloud passages (`EN.PASSAGES`): six collections of ten, 150 to 280 words each, each with `focus`, `tip` and `hard` words (`author-brief-passages.md`). |
+
+- **Word bank.** A word's id is `EN.bankSlug(w.w)`; its unit is `w.<id>`, the same as a lesson word, so it returns in the warm-up. Its two review items are made at load by `EN.bankItems` (pick the meaning among two neighbours of its set; then fill the gap in example 1, or rebuild it from tiles for a phrase of three or more words, or fix the `wrong` sentence in the `global` list) and get the ids `w.<id>.r1`, `.r2`. Never change a live word's text. A word that a day lesson already teaches is shown with "Taught in the lesson of day N" and is not registered twice. Rules: `EN.checkBankSet`.
+- **Routes.** `#words` (today card, due review, the eight lists), `#words/s/<set>` (every word, and "Learn the next 8 words": read, then two questions a word, then the words start their reviews), `#words/plan`. `#grammar/plan` (one topic a day, a mixed review day `#grammar/r/<n>` after each group, saved as `hr.g<n>`), `#grammar/mix` (15 mixed questions), `#grammar/l/<list>` (the whole table and ten rows a day; progress `q.<list>`, `k: [rows learnt, rows]`; quiz items `ls.<list>.<row>`). `#read/p/<passage>` (logged under `p.<id>`), `#read/plan` (the collections take turns). `#play`, `#play/<sprint|pairs|rush|forms>` (best score `g.<game>`, `k: [best, plays]`).
+- **Animations.** A handbook topic may carry `anim`: the sentence builder (`kind: 'frames'`) or the time line (`kind: 'time'`, `EN.anim.time`); `EN.anim.draw` picks. Rules: `EN.checkAnim`.
+- **Wide screens.** From 960 px the six tabs become a side bar, the page widens to 920 px and `.lst.days` and `.bwl` run in two columns (the media query at the end of the page's style block).
+- New log kinds: `words`, `list`, `game`.

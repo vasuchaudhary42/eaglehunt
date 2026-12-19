@@ -38,9 +38,9 @@
                 r: 'A noun names a person, place, thing or idea. An article, one of the small words a, an and the, often goes before it. A pronoun, a word like I, she, it or them, stands in place of a noun.',
                 ex: ['Meera wrote a script. She tested it on Friday.', 'The client liked the idea.'],
               },
-              { r: 'An adjective describes a noun. It goes before the noun, or after am, is, are, was or were.', ex: ['We need a quick fix.', 'The fix was quick.', 'It is a serious problem.'], not: 'We need a fix quick.' },
+              { r: 'An adjective describes a noun. It goes before the noun, or after am, is, are, was or were.', ex: ['We need a quick fix.', 'The fix was quick.', 'It is a serious problem.'], not: 'It is a problem serious.' },
               {
-                r: 'An adverb says how, when, where or how often something is done. Many are an adjective with -ly: quick, quickly; careful, carefully. It usually goes after the object, never between the verb and its object.',
+                r: 'An adverb says how, when, where or how often something is done. Many are an adjective with -ly: quick, quickly; careful, carefully. Never put it between the verb and its object.',
                 ex: ['She fixed the bug quickly.', 'Please read the contract carefully.', 'He speaks Tamil very well.'],
                 not: 'Please read carefully the contract.',
               },
@@ -73,7 +73,7 @@
               { t: 'choose', q: 'In "The client approved the design", which word is the verb?', options: ['client', 'approved', 'design'], answer: 1, why: 'The verb is the word for the action. It says what the client did: approved.' },
               { t: 'choose', q: 'In "Vidya writes clear emails", what kind of word is "clear"?', options: ['a noun', 'an adjective', 'an adverb'], answer: 1, why: 'It describes the noun "emails", so it is an adjective.' },
               { t: 'fill', q: 'Please check the numbers ___. (careful)', answers: ['carefully'], why: 'The word says how to check, so it is an adverb: careful + -ly.' },
-              { t: 'place', words: ['We', 'need', 'a', 'solution', 'by', 'Monday.'], gap: 3, word: 'quick', options: ['quick', 'quickly'], why: 'The word describes the noun "solution", so it is the adjective "quick". It goes between "a" and the noun.' },
+              { t: 'place', words: ['Thank', 'you', 'for', 'the', 'reply.'], gap: 4, word: 'quick', options: ['quick', 'quickly'], why: 'The word describes the noun "reply", so it is the adjective "quick". It goes between "the" and the noun.' },
               { t: 'fix', wrong: 'Please advice us before Friday.', answers: ['Please advise us before Friday.'], why: 'After "please" comes a verb. The verb is "advise". "advice" is the noun.' },
               { t: 'choose', q: 'In "We delayed the release because two tests failed", what kind of word is "because"?', options: ['a preposition', 'a conjunction', 'an adverb'], answer: 1, why: 'It joins two halves of the sentence, so it is a conjunction.' },
               { t: 'fill', q: 'Arjun types very ___. (fast)', answers: ['fast'], why: '"fast" is both the adjective and the adverb. It never takes -ly.' },
@@ -87,7 +87,7 @@
               {
                 t: 'order',
                 tiles: ['Priya', 'answered', 'the', 'question', 'politely'],
-                answers: ['Priya answered the question politely.', 'Priya politely answered the question.'],
+                answers: ['Priya answered the question politely.', 'Priya politely answered the question.', 'Politely, Priya answered the question.'],
                 why: 'Subject, verb, object. The adverb "politely" never goes between the verb and its object.',
               },
               {
@@ -105,6 +105,22 @@
                 why: 'The adverb of "hard" is "hard". "hardly" means "almost not". After "did not" comes the verb "succeed", not the noun "success".',
               },
             ],
+            anim: {
+              kind: 'frames',
+              labels: { who: 'subject', verb: 'verb', what: 'object', small: 'adjective', when: 'adverb' },
+              frames: [
+                { tab: 'Three parts', blocks: [['who', 'she'], ['verb', 'speaks'], ['what', 'English']], end: '.', say: 'She speaks English.', note: 'Subject, verb, object: who does it, the action, and what receives it. The order is fixed.' },
+                {
+                  tab: 'Adverb',
+                  blocks: [['who', 'she'], ['verb', 'speaks'], ['what', 'English'], ['when', 'well']],
+                  end: '.',
+                  say: 'She speaks English well.',
+                  note: 'An adverb says how she speaks. It goes after the object. Many say "very good" here, but "good" is an adjective.',
+                },
+                { tab: 'Adjective', blocks: [['who', 'her English'], ['verb', 'is'], ['small', 'good']], end: '.', say: 'Her English is good.', note: 'An adjective describes a noun. Here "good" describes her English, so it is right after "is".' },
+                { tab: 'No -ly', blocks: [['who', 'she'], ['verb', 'works'], ['when', 'hard']], end: '.', say: 'She works hard.', note: '"hard", "fast" and "late" are adjective and adverb in one, with no -ly. "hardly" means "almost not".' },
+              ],
+            },
           },
           {
             name: 'Sentence structure and word order',
@@ -175,6 +191,34 @@
                 why: '"always" goes before the action. The time cannot split "check" from "my email".',
               },
             ],
+            anim: {
+              kind: 'frames',
+              labels: { who: 'who', small: 'also, always', verb: 'action', what: 'what', ask: 'where', when: 'when' },
+              frames: [
+                { tab: 'Basic', blocks: [['who', 'we'], ['verb', 'met'], ['what', 'the client']], end: '.', say: 'We met the client.', note: 'Who, action, what. The action and its "what" stay together: nothing goes between them.' },
+                {
+                  tab: 'Where, when',
+                  blocks: [['who', 'we'], ['verb', 'met'], ['what', 'the client'], ['ask', 'in Pune'], ['when', 'last week']],
+                  end: '.',
+                  say: 'We met the client in Pune last week.',
+                  note: 'Where and when go after the "what". Where comes first, then when.',
+                },
+                {
+                  tab: 'Time first',
+                  blocks: [['when', 'last week'], ['who', 'we'], ['verb', 'met'], ['what', 'the client'], ['ask', 'in Pune']],
+                  end: '.',
+                  say: 'Last week we met the client in Pune.',
+                  note: 'The time can also jump to the very start. It never goes in the middle.',
+                },
+                {
+                  tab: 'also',
+                  blocks: [['who', 'we'], ['small', 'also'], ['verb', 'met'], ['what', 'the client'], ['ask', 'in Pune']],
+                  end: '.',
+                  say: 'We also met the client in Pune.',
+                  note: '"also", "always" and "never" stand before the action. Many say "We met also the client".',
+                },
+              ],
+            },
           },
           {
             name: 'The verb "to be"',
@@ -216,6 +260,17 @@
               { t: 'choose', q: '"Are they developers?" "No, ___."', options: ["they aren't", "they don't", "they isn't"], answer: 0, why: "Answer with the same verb as the question: are, so \"they aren't\"." },
               { t: 'fix', wrong: 'Are you agree with the plan?', answers: ['Do you agree with the plan?'], why: '"agree" is a verb, so the question takes "do", not "are".' },
             ],
+            anim: {
+              kind: 'frames',
+              labels: { who: 'who', small: 'am, is, are', neg: 'not', verb: 'action', what: 'the rest' },
+              frames: [
+                { tab: 'Say it', blocks: [['who', 'she'], ['small', 'is'], ['what', 'busy']], end: '.', say: 'She is busy.', note: 'There is no action, so the verb is "is". It must be there: never "She busy".' },
+                { tab: 'Ask it', blocks: [['small', 'is'], ['who', 'she'], ['what', 'busy']], end: '?', say: 'Is she busy?', note: '"is" moves to the front. There is no "do" in this question.' },
+                { tab: 'Say no', blocks: [['who', 'she'], ['small', 'is'], ['neg', 'not'], ['what', 'busy']], end: '.', say: "She isn't busy.", note: "\"not\" comes in right after \"is\". In speech the two join: isn't." },
+                { tab: 'I am', blocks: [['who', 'I'], ['small', 'am'], ['what', 'a developer']], end: '.', say: "I'm a developer.", note: 'Start with "I am", never with "Myself". A job needs "a" or "an" before it.' },
+                { tab: 'No "am"', blocks: [['who', 'I'], ['verb', 'agree'], ['what', 'with you']], end: '.', say: 'I agree with you.', note: 'An action word comes in, so "am" goes out. Many say "I am agree".' },
+              ],
+            },
           },
           {
             name: 'Subject-verb agreement',
@@ -305,6 +360,29 @@
                 why: '"Each of" and "one of" take the verb for one: has, does not.',
               },
             ],
+            anim: {
+              kind: 'frames',
+              labels: { who: 'main word', small: 'of ...', verb: 'is or are', what: 'the rest' },
+              frames: [
+                { tab: 'One', blocks: [['who', 'the list'], ['verb', 'is'], ['what', 'long']], end: '.', say: 'The list is long.', note: 'One list, so "is". The verb looks at the main word.' },
+                {
+                  tab: 'of bugs',
+                  blocks: [['who', 'the list'], ['small', 'of bugs'], ['verb', 'is'], ['what', 'long']],
+                  end: '.',
+                  say: 'The list of bugs is long.',
+                  note: '"bugs" now stands next to the verb, but the main word is still "list". So it stays "is".',
+                },
+                {
+                  tab: 'details',
+                  blocks: [['who', 'the details'], ['small', 'of the release'], ['verb', 'are'], ['what', 'in the mail']],
+                  end: '.',
+                  say: 'The details of the release are in the mail.',
+                  note: 'Now the main word is more than one, so "are". Ignore "of the release".',
+                },
+                { tab: 'One of', blocks: [['who', 'one'], ['small', 'of the servers'], ['verb', 'is'], ['what', 'down']], end: '.', say: 'One of the servers is down.', note: 'The main word is "one". Many say "One of the servers are down".' },
+                { tab: 'Everyone', blocks: [['who', 'everyone'], ['verb', 'is'], ['what', 'ready']], end: '.', say: 'Everyone is ready.', note: '"everyone" speaks of one person at a time: is, has, does. Many say "Everyone are" or "Everyone have".' },
+              ],
+            },
           },
         ],
         coming: [],
@@ -348,7 +426,7 @@
                 ex: ['Yesterday, finished: I sent the file.', 'Now, going on: I am sending the file.', 'Before now, and it matters now: I have sent the file.'],
               },
               {
-                r: 'Time words are signals. Every day, usually, never: present simple. Now, at the moment, this week: present continuous. Yesterday, last week, ago, in 2022: past simple. Since, so far, already, yet: present perfect. Tomorrow, next week: future.',
+                r: 'Time words are signals. Every day, usually, never: present simple. Now, right now, at the moment: present continuous. Yesterday, last week, ago, in 2022: past simple. Since, so far, already, yet: present perfect. Tomorrow, next week: future.',
                 ex: ['We release every Thursday.', 'We released two days ago.', 'We have already released twice this month.'],
               },
               {
@@ -377,7 +455,12 @@
               { t: 'fill', q: 'Kavita ___ the invoice yesterday. (send)', answers: ['sent'], why: '"Yesterday" is a finished time, so the past simple: sent.' },
               { t: 'choose', q: 'Look, the client ___ in the lobby right now.', options: ['waits', 'is waiting', 'has waited'], answer: 1, why: '"Right now" signals an action in progress, so the present continuous: is waiting.' },
               { t: 'fill', q: 'I ___ three bugs so far today. (fix)', answers: ['have fixed'], why: '"So far today" runs up to now, so the present perfect: have fixed.' },
-              { t: 'order', tiles: ['she', 'has', 'worked', 'here', 'since', '2019'], answers: ['She has worked here since 2019.'], why: '"Since 2019" runs up to now, so the present perfect: has worked. The time goes at the end.' },
+              {
+                t: 'order',
+                tiles: ['she', 'has', 'worked', 'here', 'since', '2019'],
+                answers: ['She has worked here since 2019.', 'Since 2019 she has worked here.'],
+                why: '"Since 2019" runs up to now, so the present perfect: has worked. The time goes at the end.',
+              },
               { t: 'choose', q: 'Which tense is "By then, the team had left"?', options: ['past simple', 'past perfect', 'present perfect'], answer: 1, why: '"had" + the third form is the past perfect: done before another past moment.' },
               { t: 'fix', wrong: 'I have finished the review last night.', answers: ['I finished the review last night.'], why: '"Last night" is a finished time, so the past simple, without "have".' },
               { t: 'place', words: ['We', 'been', 'using', 'this', 'tool', 'since', '2022.'], gap: 1, word: 'have', options: ['have', 'are', 'were'], why: '"Since 2022" runs up to now, so the present perfect continuous: have been using.' },
@@ -401,6 +484,21 @@
                 why: '"Yesterday" is a finished time: tested. "Now" is an action in progress: am writing.',
               },
             ],
+            anim: {
+              kind: 'time',
+              frames: [
+                { tab: 'Every day', say: 'I test every build.', note: 'Present simple: a habit or a fact. It is true before now, now and after now.', marks: [{ k: 'many', from: -4, to: 4, label: 'every build' }] },
+                { tab: 'Now', say: 'I am testing one now.', note: 'Present continuous: in progress around now. It has started, and it has not finished.', marks: [{ k: 'span', from: -1, to: 1, label: 'in progress' }] },
+                { tab: 'Yesterday', say: 'I tested it yesterday.', note: 'Past simple: finished at a past time. Nothing ties it to now.', marks: [{ k: 'point', at: -2, label: 'yesterday' }] },
+                {
+                  tab: 'Done, so',
+                  say: 'I have tested it, so you can merge.',
+                  note: 'Present perfect: done before now, and the result matters now. It never takes "yesterday": then use the past simple.',
+                  marks: [{ k: 'point', at: -2, label: 'tested' }, { k: 'link', from: -2, to: 0 }],
+                },
+                { tab: 'Tomorrow', say: 'I will test it tomorrow.', note: 'Future with "will": after now. These five tenses carry about 90 per cent of everyday speech.', marks: [{ k: 'point', at: 2, label: 'tomorrow' }] },
+              ],
+            },
           },
           {
             name: 'Present simple tense',
@@ -461,6 +559,20 @@
                 why: "\"understand\" never takes -ing, so \"not\" needs \"doesn't\". \"the test\" is \"it\", so: fails.",
               },
             ],
+            anim: {
+              kind: 'time',
+              frames: [
+                { tab: 'Habit', say: 'I start work at ten.', note: 'A habit: it happens again and again, before now and after now. Use the plain verb.', marks: [{ k: 'many', from: -4, to: 4, label: 'every day' }] },
+                { tab: 'Fact', say: 'Asha leads the team.', note: 'A fact that stays true. After he, she, it or one name, the verb gets -s.', marks: [{ k: 'span', from: -4, to: 4, label: 'true all the time' }] },
+                {
+                  tab: 'This month',
+                  say: 'This month I am working in Delhi.',
+                  note: 'Only for a short time around now: the plain verb does not fit. Use am, is or are with -ing.',
+                  marks: [{ k: 'many', from: -4, to: 4 }, { k: 'span', from: -1, to: 1, label: 'only this month' }],
+                },
+                { tab: 'know', say: 'I know the answer.', note: '"know", "need" and "want" are not actions. They keep the plain form even for right now. Many say "I am knowing".', marks: [{ k: 'span', from: -2, to: 2, label: 'not an action' }] },
+              ],
+            },
           },
           {
             name: 'Present continuous tense',
@@ -529,6 +641,16 @@
                 why: '"need" never takes -ing. "This month" is a short time, so: is handling.',
               },
             ],
+            anim: {
+              kind: 'time',
+              frames: [
+                { tab: 'Right now', say: "I'm sharing my screen.", note: 'It has started and has not finished. "am", "is" or "are" must be there: never "I sharing".', marks: [{ k: 'span', from: -1, to: 1, label: 'happening now' }] },
+                { tab: 'These days', say: "I'm working on the payment module this week.", note: 'Going on for a short time, even if not at this very second. The form is the same.', marks: [{ k: 'span', from: -3, to: 3, label: 'this week' }] },
+                { tab: 'Usual', say: 'The office opens at nine.', note: 'What is usual or always true takes the plain verb, not -ing.', marks: [{ k: 'many', from: -4, to: 4, label: 'every day' }] },
+                { tab: 'Fixed plan', say: "I'm meeting the client tomorrow.", note: 'Arranged already, with a time: the same form can speak of later.', marks: [{ k: 'point', at: 2, label: 'tomorrow' }, { k: 'link', from: 0, to: 2 }] },
+                { tab: 'Up to now', say: 'I have been working here for two years.', note: 'From the past up to now it is "have been", not "am". Many say "I am working here since two years".', marks: [{ k: 'span', from: -3, to: 0, label: 'for two years' }] },
+              ],
+            },
           },
           {
             name: 'Past simple tense',
@@ -586,6 +708,20 @@
               { t: 'fix', wrong: 'Did you went to the office before three days?', answers: ['Did you go to the office three days ago?'], why: 'After "did" the verb is plain: go. Counting back from now takes "ago": three days ago.' },
               { t: 'fix', wrong: 'We was testing the release when the server goes down.', answers: ['We were testing the release when the server went down.'], why: 'After "we" it is "were". The short event that cut in takes the plain past: went down.' },
             ],
+            anim: {
+              kind: 'time',
+              frames: [
+                { tab: 'Finished', say: 'I completed the task yesterday.', note: 'A finished time, so the plain past with no "have". Many say "I have completed the task yesterday".', marks: [{ k: 'point', at: -1, label: 'yesterday' }] },
+                { tab: 'ago', say: 'I joined two years ago.', note: '"ago" counts back from now and stands after the length of time. Never "before two years".', marks: [{ k: 'point', at: -3, label: 'two years ago' }, { k: 'link', from: -3, to: 0 }] },
+                { tab: 'In a row', say: 'I tested it, fixed it and deployed it.', note: 'Actions one after another: each one takes the plain past.', marks: [{ k: 'point', at: -3 }, { k: 'point', at: -2, label: 'one after another' }, { k: 'point', at: -1 }] },
+                {
+                  tab: 'Cut in',
+                  say: 'I was fixing the bug when the client called.',
+                  note: 'The long action was going on: "was" and -ing. The short one that cut into it takes the plain past.',
+                  marks: [{ k: 'span', from: -3, to: -1 }, { k: 'point', at: -2, label: 'the client called' }],
+                },
+              ],
+            },
           },
           {
             name: 'Past continuous tense',
@@ -640,7 +776,7 @@
               { t: 'choose', q: 'At nine last night I ___ the release notes.', options: ['was writing', 'were writing', 'am writing'], answer: 0, why: 'An action in progress at a past moment takes was + -ing. After "I" it is "was".' },
               { t: 'fill', q: 'We ___ waiting for the cab at six. (be)', answers: ['were'], why: 'After "we" the past form is "were".' },
               { t: 'fix', wrong: 'They was having lunch when I called.', answers: ['They were having lunch when I called.'], why: 'After "they" it is "were", not "was".' },
-              { t: 'order', tiles: ['what', 'were', 'you', 'doing', 'at', 'ten'], end: '?', answers: ['What were you doing at ten?'], why: 'The question word comes first, then "were", then the subject "you".' },
+              { t: 'order', tiles: ['where', 'were', 'you', 'going', 'this', 'morning'], end: '?', answers: ['Where were you going this morning?'], why: 'The question word comes first, then "were", then the subject "you".' },
               { t: 'choose', q: 'I was reviewing the code when the lights ___ out.', options: ['went', 'were going', 'go'], answer: 0, why: 'The short action that cut in takes the past simple: went.' },
               { t: 'place', words: ['Kavita', 'was', 'listening', 'during', 'the', 'demo.'], gap: 2, word: 'not', why: '"not" goes after "was" and before the -ing form: was not listening.' },
               {
@@ -653,8 +789,8 @@
               { t: 'choose', q: 'When the alert came, Joseph ___ the server at once.', options: ['restarted', 'was restarting', 'restarts'], answer: 0, why: 'He did it after the alert: one action, then the next. That takes the past simple.' },
               {
                 t: 'fix',
-                wrong: 'In my first job I was going to the office by train every day.',
-                answers: ['In my first job I went to the office by train every day.', 'In my first job I used to go to the office by train every day.'],
+                wrong: 'In my first job I was taking the train to the office every day.',
+                answers: ['In my first job I took the train to the office every day.', 'In my first job I used to take the train to the office every day.'],
                 why: '"Every day" shows a past habit. A habit takes the past simple or "used to", not was + -ing.',
               },
               {
@@ -671,6 +807,35 @@
                 why: 'After "we" it is "were going to", for a plan that changed. "want" names a state, so no -ing: wanted.',
               },
             ],
+            anim: {
+              kind: 'time',
+              frames: [
+                {
+                  tab: 'At ten',
+                  say: 'At ten I was presenting to the client.',
+                  note: 'In progress at a past moment: it began before ten and went on after ten. "was" or "were" with -ing.',
+                  marks: [{ k: 'span', from: -3, to: -1 }, { k: 'point', at: -2, label: 'at ten' }],
+                },
+                {
+                  tab: 'Cut in',
+                  say: 'I was deploying when the VPN dropped.',
+                  note: 'A short action cuts into the longer one. The short one takes the past simple, usually after "when".',
+                  marks: [{ k: 'span', from: -3, to: -1 }, { k: 'point', at: -2, label: 'the VPN dropped' }],
+                },
+                {
+                  tab: 'One by one',
+                  say: 'When the client called, I opened the ticket.',
+                  note: 'Two past simple verbs: one action, then the next. Nothing was in progress when the call came.',
+                  marks: [{ k: 'point', at: -3, label: 'called' }, { k: 'point', at: -1, label: 'opened' }],
+                },
+                {
+                  tab: 'Past habit',
+                  say: 'In college I went to class by bus every day.',
+                  note: 'A past habit was repeated, not in progress: past simple or "used to". Many say "I was going by bus".',
+                  marks: [{ k: 'many', from: -4, to: -1, label: 'every day' }],
+                },
+              ],
+            },
           },
           {
             name: 'Present perfect tense',
@@ -740,6 +905,26 @@
                 why: '2021 is a finished time, so: joined. "Since last year" runs up to now, so: has led, or has been leading.',
               },
             ],
+            anim: {
+              kind: 'time',
+              frames: [
+                { tab: 'I fixed', say: 'I fixed the bug yesterday.', note: 'A finished time: the plain past. It has no link to now.', marks: [{ k: 'point', at: -2, label: 'yesterday' }] },
+                {
+                  tab: "I've fixed",
+                  say: "I've fixed the bug. You can test it now.",
+                  note: 'No time is said. What matters is the result now. With "yesterday", go back to "I fixed".',
+                  marks: [{ k: 'point', at: -2, label: 'fixed' }, { k: 'link', from: -2, to: 0 }],
+                },
+                { tab: 'for', say: 'I have worked here for two years.', note: 'It started in the past and is still true: "have", not "am". "for" takes the length of time.', marks: [{ k: 'span', from: -2, to: 0, label: 'for two years' }] },
+                {
+                  tab: 'since',
+                  say: 'I have worked here since 2022.',
+                  note: '"since" takes the starting point. Never "since two years": that is a length, so it takes "for".',
+                  marks: [{ k: 'span', from: -2, to: 0 }, { k: 'point', at: -2, label: 'since 2022' }],
+                },
+                { tab: 'ever', say: 'Have you ever used Kubernetes?', note: 'Your experience at any time up to now. The time is not said, and "ever" asks about it.', marks: [{ k: 'span', from: -4, to: 0, label: 'any time up to now' }] },
+              ],
+            },
           },
           {
             name: 'Present perfect continuous tense',
@@ -769,7 +954,7 @@
                 not: 'She has been testing since three hours.',
               },
               {
-                r: 'Do not use the present continuous (I am working) with "for" or "since" up to now. It shows only this moment.',
+                r: 'Do not use the present continuous (I am working) with "for" or "since" up to now. It cannot show the time up to now.',
                 ex: ['I am working on the report. (now)', 'I have been working on the report since morning. (from morning until now)'],
                 not: 'I am working on the report since morning.',
               },
@@ -802,11 +987,17 @@
               { t: 'fill', q: 'Rohan ___ been working on this ticket since Monday. (have)', answers: ['has'], why: 'After one name, "have" becomes "has".' },
               { t: 'choose', q: 'We have been using this framework ___ three years.', options: ['since', 'for', 'from'], answer: 1, why: 'Three years is a length of time, so: for.' },
               { t: 'fix', wrong: 'She is preparing the slides since morning.', answers: ['She has been preparing the slides since morning.'], why: 'The present continuous never takes "since". From morning until now takes "has been preparing".' },
-              { t: 'order', tiles: ['how', 'long', 'have', 'you', 'been', 'waiting'], end: '?', answers: ['How long have you been waiting?'], why: '"How long" comes first, then "have", then the subject, then "been" and the -ing form.' },
+              {
+                t: 'order',
+                tiles: ['how', 'long', 'has', 'Farhan', 'been', 'living', 'in', 'Mumbai'],
+                end: '?',
+                answers: ['How long has Farhan been living in Mumbai?'],
+                why: '"How long" comes first, then "has", then the subject, then "been" and the -ing form.',
+              },
               { t: 'fill', q: 'It has been ___ all day, so the roads are flooded. (rain)', answers: ['raining'], why: 'After "has been" comes the -ing form. You can see the result now.' },
               { t: 'place', words: ['Anita', 'has', 'working', 'late', 'all', 'week.'], gap: 2, word: 'been', options: ['been', 'be', 'being'], why: 'Between "has" and the -ing form comes "been": has been working.' },
               { t: 'fix', wrong: 'I have been knowing Priya for ten years.', answers: ['I have known Priya for ten years.'], why: '"know" does not take -ing. Use have + the third form: known.' },
-              { t: 'choose', q: 'I ___ four tickets today.', options: ['have closed', 'have been closing', 'am closing'], answer: 0, why: 'Four tickets is a count of finished work, so the present perfect simple: have closed.' },
+              { t: 'choose', q: 'I ___ four tickets so far today.', options: ['have closed', 'have been closing', 'am closing'], answer: 0, why: 'Four tickets is a count of finished work, so the present perfect simple: have closed.' },
               {
                 t: 'choose',
                 q: '"Your eyes are red." "Yes, I ___ at the screen all day, and I ___ only two of the five bugs."',
@@ -814,7 +1005,12 @@
                 answer: 0,
                 why: 'The activity and its length take "have been staring". A count of finished work takes "have fixed".',
               },
-              { t: 'fix', wrong: 'How long you are working on this bug?', answers: ['How long have you been working on this bug?'], why: '"How long" up to now takes "have been working". In a question, "have" comes before "you".' },
+              {
+                t: 'fix',
+                wrong: 'How long you are working on this bug?',
+                answers: ['How long have you been working on this bug?', 'How long have you worked on this bug?'],
+                why: '"How long" up to now takes "have been working". In a question, "have" comes before "you".',
+              },
               {
                 t: 'fix',
                 wrong: 'I am having this laptop since 2020, and it is giving trouble since last week.',
@@ -822,6 +1018,26 @@
                 why: '"have" for what you own takes no -ing: have had. An action from last week until now takes "has been giving".',
               },
             ],
+            anim: {
+              kind: 'time',
+              frames: [
+                { tab: 'Now only', say: 'I am working on the report.', note: 'The present continuous shows this moment only. It cannot carry "for" or "since".', marks: [{ k: 'point', at: 0, label: 'this moment' }] },
+                {
+                  tab: 'since',
+                  say: 'I have been working on the report since morning.',
+                  note: 'From a starting point until now, and still going on: have been + -ing. Many say "I am working since morning".',
+                  marks: [{ k: 'span', from: -3, to: 0 }, { k: 'point', at: -3, label: 'since morning' }],
+                },
+                { tab: 'for', say: 'I have been working on the report for three hours.', note: '"for" takes the length, and "since" takes the starting point. Never "since three hours".', marks: [{ k: 'span', from: -3, to: 0, label: 'for three hours' }] },
+                {
+                  tab: 'Just stopped',
+                  say: 'I have been debugging all night.',
+                  note: 'The activity may have just stopped, but its result shows now: you look tired.',
+                  marks: [{ k: 'span', from: -4, to: -1, label: 'all night' }, { k: 'link', from: -1, to: 0 }],
+                },
+                { tab: 'A count', say: 'I have written ten emails.', note: 'A count or a finished result takes the present perfect simple. Not "I have been writing ten emails".', marks: [{ k: 'many', from: -3, to: 0, label: 'ten emails, done' }] },
+              ],
+            },
           },
           {
             name: 'Past perfect tense, and "I wish"',
@@ -902,6 +1118,25 @@
                 why: 'One past event with a time takes the plain past: deployed. The regret about the past takes "had tested".',
               },
             ],
+            anim: {
+              kind: 'time',
+              frames: [
+                { tab: 'One event', say: 'I sent the mail yesterday.', note: 'One past event on its own takes the plain past, even with a time. Many say "I had sent the mail yesterday".', marks: [{ k: 'point', at: -1, label: 'yesterday' }] },
+                {
+                  tab: 'In order',
+                  say: 'I arrived, and then the meeting started.',
+                  note: 'Told in the order they happened: the plain past for both. No "had" is needed.',
+                  marks: [{ k: 'point', at: -3, label: 'arrived' }, { k: 'point', at: -1, label: 'started' }],
+                },
+                {
+                  tab: 'Earlier',
+                  say: 'When I arrived, the meeting had started.',
+                  note: 'Now the later event is told first, so "had" marks the earlier one. It started before I came.',
+                  marks: [{ k: 'point', at: -3, label: 'started' }, { k: 'point', at: -1, label: 'arrived' }, { k: 'link', from: -3, to: -1 }],
+                },
+                { tab: 'I wish', say: 'I wish I had taken a backup.', note: 'A regret now about the past: "had" and the third form. Never "I wish I would have taken".', marks: [{ k: 'point', at: -2, label: 'no backup' }, { k: 'link', from: -2, to: 0 }] },
+              ],
+            },
           },
           {
             name: 'Future: will, going to, present continuous',
@@ -975,6 +1210,30 @@
                 why: 'After "will" the verb is plain: rain. After "before", use the present: we reach.',
               },
             ],
+            anim: {
+              kind: 'time',
+              frames: [
+                {
+                  tab: 'will',
+                  say: "I'll look at it after lunch.",
+                  note: 'Decided while you speak, or a promise: "will" and the plain verb.',
+                  marks: [{ k: 'point', at: 0, label: 'decided now' }, { k: 'point', at: 3, label: 'after lunch' }, { k: 'link', from: 0, to: 3 }],
+                },
+                {
+                  tab: 'going to',
+                  say: "I'm going to take Friday off.",
+                  note: 'A plan made before now. "am", "is" or "are" must stand before "going to".',
+                  marks: [{ k: 'point', at: -2, label: 'planned earlier' }, { k: 'point', at: 3, label: 'Friday' }, { k: 'link', from: -2, to: 3 }],
+                },
+                { tab: 'Fixed', say: "I'm meeting the client tomorrow at eleven.", note: 'The time is set and other people know, like a calendar entry: am, is or are with -ing.', marks: [{ k: 'point', at: 2, label: 'tomorrow at eleven' }] },
+                {
+                  tab: 'when',
+                  say: 'I will call you when I reach the office.',
+                  note: 'After when, if, until and as soon as, use the present for later. Many say "when I will reach".',
+                  marks: [{ k: 'point', at: 1, label: 'I reach' }, { k: 'point', at: 3, label: 'I call' }, { k: 'link', from: 1, to: 3 }],
+                },
+              ],
+            },
           },
           {
             name: 'Future continuous and future perfect tenses',
@@ -1033,7 +1292,7 @@
               { t: 'fill', q: 'Do not call at two. I will be ___ lunch with the client. (have)', answers: ['having'], why: 'After "will be" comes the -ing form. Lunch will be in progress at two.' },
               { t: 'choose', q: 'By Friday we ___ all the test cases.', options: ['will have written', 'will have wrote', 'will be written'], answer: 0, why: 'Finished before Friday takes will have + the third form: written.' },
               { t: 'fix', wrong: 'At nine tomorrow I will driving to the airport.', answers: ['At nine tomorrow I will be driving to the airport.'], why: 'The -ing form needs "be" after "will": will be driving.' },
-              { t: 'order', tiles: ['will', 'you', 'be', 'joining', 'the', 'stand-up', 'tomorrow'], end: '?', answers: ['Will you be joining the stand-up tomorrow?'], why: 'The question starts with "will", then the subject, then "be" and the -ing form.' },
+              { t: 'order', tiles: ['will', 'Meera', 'be', 'attending', 'the', 'review', 'tomorrow'], end: '?', answers: ['Will Meera be attending the review tomorrow?'], why: 'The question starts with "will", then the subject, then "be" and the -ing form.' },
               { t: 'fill', q: 'By the time the client ___, we will have fixed the bug. (call)', answers: ['calls'], why: 'After "by the time", use the present. "The client" is one person, so: calls.' },
               { t: 'place', words: ['By', 'June', 'Arjun', 'will', 'completed', 'his', 'training.'], gap: 4, word: 'have', options: ['have', 'be', 'has'], why: 'Finished before June takes "will have" and the third form. After "will" it is always "have".' },
               { t: 'choose', q: 'By the end of this year I ___ here for ten years.', options: ['will have been working', 'will be working', 'am working'], answer: 0, why: 'A length of time seen from a future point takes will have been + -ing.' },
@@ -1058,6 +1317,31 @@
                 why: 'After "when", use the present: you land. After "will be" comes the -ing form: waiting.',
               },
             ],
+            anim: {
+              kind: 'time',
+              frames: [
+                { tab: 'will', say: 'I will call you at six.', note: 'Plain "will": the call starts at six.', marks: [{ k: 'point', at: 2, label: 'at six' }] },
+                { tab: 'will be', say: 'I will be driving at six.', note: 'will be + -ing: at six the action is in the middle. It started before six. Never "will driving".', marks: [{ k: 'span', from: 1, to: 3 }, { k: 'point', at: 2, label: 'at six' }] },
+                {
+                  tab: 'will have',
+                  say: 'By six I will have finished the report.',
+                  note: 'will have + the third form: done before that future point. Not "will have finish".',
+                  marks: [{ k: 'point', at: 1, label: 'finished' }, { k: 'point', at: 3, label: 'by six' }, { k: 'link', from: 1, to: 3 }],
+                },
+                {
+                  tab: 'by the time',
+                  say: 'By the time you arrive, we will have started.',
+                  note: 'After "by the time" use the present, not "will". "will have" goes in the other half.',
+                  marks: [{ k: 'point', at: 1, label: 'started' }, { k: 'point', at: 3, label: 'you arrive' }, { k: 'link', from: 1, to: 3 }],
+                },
+                {
+                  tab: 'How long',
+                  say: 'In March I will have been working here for five years.',
+                  note: 'will have been + -ing with "for": how long it will have lasted at that future point.',
+                  marks: [{ k: 'span', from: -3, to: 2, label: 'for five years' }, { k: 'point', at: 2, label: 'March' }],
+                },
+              ],
+            },
           },
           {
             name: 'Irregular verbs: the three forms',
@@ -1135,6 +1419,22 @@
                 why: 'After "has" it is "run", not "ran". "seen" cannot stand alone: say "saw", or "has seen".',
               },
             ],
+            anim: {
+              kind: 'frames',
+              labels: { who: 'who', small: 'has, did', neg: 'not', verb: 'go, went, gone', what: 'where' },
+              frames: [
+                { tab: 'went', blocks: [['who', 'she'], ['verb', 'went'], ['what', 'home']], end: '.', say: 'She went home.', note: 'The second form stands alone and tells the past. No helper before it.' },
+                { tab: 'has gone', blocks: [['who', 'she'], ['small', 'has'], ['verb', 'gone'], ['what', 'home']], end: '.', say: 'She has gone home.', note: 'After has, have or had comes the third form. Many say "She has went home".' },
+                { tab: 'Did...?', blocks: [['small', 'did'], ['who', 'she'], ['verb', 'go'], ['what', 'home']], end: '?', say: 'Did she go home?', note: '"did" already holds the past, so the verb goes back to the first form. Not "Did she went".' },
+                {
+                  tab: "didn't",
+                  blocks: [['who', 'she'], ['small', 'did'], ['neg', 'not'], ['verb', 'go'], ['what', 'home']],
+                  end: '.',
+                  say: "She didn't go home.",
+                  note: "The same after \"didn't\": the first form. The third form \"gone\" never stands alone.",
+                },
+              ],
+            },
           },
         ],
         coming: [],
@@ -1197,6 +1497,22 @@
                 why: '"can" comes before "you". Then "who" is the doer of "has", so no "does" is needed.',
               },
             ],
+            anim: {
+              kind: 'frames',
+              labels: { ask: 'question word', small: 'did', who: 'who', verb: 'action', what: 'what' },
+              frames: [
+                { tab: 'Say it', blocks: [['who', 'you'], ['verb', 'joined'], ['what', 'the team']], end: '.', say: 'You joined the team.', note: 'A statement about the past: who, action, what.' },
+                { tab: 'Ask it', blocks: [['small', 'did'], ['who', 'you'], ['verb', 'join'], ['what', 'the team']], end: '?', say: 'Did you join the team?', note: '"did" comes in before who and takes the past. The verb is plain again: join.' },
+                {
+                  tab: 'When...?',
+                  blocks: [['ask', 'when'], ['small', 'did'], ['who', 'you'], ['verb', 'join'], ['what', 'the team']],
+                  end: '?',
+                  say: 'When did you join the team?',
+                  note: 'The question word goes first, and the order after it stays. Many say "When you joined the team?"',
+                },
+                { tab: 'Who...?', blocks: [['ask', 'who'], ['verb', 'joined'], ['what', 'the team']], end: '?', say: 'Who joined the team?', note: 'Here "who" asks about the doer itself. So "did" goes away and the verb keeps its past form.' },
+              ],
+            },
           },
           {
             name: 'Negative sentences',
@@ -1257,6 +1573,29 @@
               },
               { t: 'fix', wrong: "She don't said nothing in the review.", answers: ["She didn't say anything in the review.", 'She said nothing in the review.'], why: "The past takes \"didn't\" and the plain verb. One \"no\" word only: didn't say anything." },
             ],
+            anim: {
+              kind: 'frames',
+              labels: { who: 'who', small: 'helper', neg: 'not, no', verb: 'action', what: 'the rest' },
+              frames: [
+                { tab: 'Say it', blocks: [['who', 'I'], ['verb', 'got'], ['what', 'the invite']], end: '.', say: 'I got the invite.', note: 'A statement about the past. There is no helper yet.' },
+                {
+                  tab: 'Say no',
+                  blocks: [['who', 'I'], ['small', 'did'], ['neg', 'not'], ['verb', 'get'], ['what', 'the invite']],
+                  end: '.',
+                  say: "I didn't get the invite.",
+                  note: "\"did\" and \"not\" come in before the verb. \"did\" holds the past, so the verb is \"get\". Many say \"didn't got\".",
+                },
+                { tab: 'With is', blocks: [['who', 'the report'], ['small', 'is'], ['neg', 'not'], ['what', 'ready']], end: '.', say: "The report isn't ready.", note: 'With am, is, are, was or were, "not" goes right after that word. There is no "do".' },
+                {
+                  tab: "can't",
+                  blocks: [['who', 'I'], ['small', 'can'], ['neg', 'not'], ['verb', 'open'], ['what', 'the file']],
+                  end: '.',
+                  say: "I can't open the file.",
+                  note: 'The same with can, will, have and should: "not" joins that word. There is no "do".',
+                },
+                { tab: 'no', blocks: [['who', 'I'], ['verb', 'have'], ['neg', 'no'], ['what', 'idea']], end: '.', say: 'I have no idea.', note: '"no" stands before a thing and means "not any". Never "no any idea" or "not idea".' },
+              ],
+            },
           },
           {
             name: 'Question tags and short answers',
@@ -1289,7 +1628,7 @@
               {
                 r: "Three tags are special: \"I am\" takes \"aren't I?\", \"Let's\" takes \"shall we?\", and \"there is\" takes \"isn't there?\".",
                 ex: ["I am late, aren't I?", "Let's start, shall we?", "There is a call at four, isn't there?"],
-                not: "I am late, amn't I?",
+                not: 'I am late, am not I?',
               },
               {
                 r: 'To say "the same is true for me", use So + helper + I after a positive sentence. After a negative one, use Neither or Nor + helper + I.',
@@ -1360,6 +1699,41 @@
                 why: "After a negative sentence, agree with \"Me neither\" or \"Neither do I\". \"We can't\" is negative, so its tag is positive: can we.",
               },
             ],
+            anim: {
+              kind: 'frames',
+              labels: { who: 'doer', small: 'helper', verb: 'action', what: 'the rest', neg: 'tag', ask: 'doer again' },
+              frames: [
+                {
+                  tab: 'have',
+                  blocks: [['who', 'you'], ['small', 'have'], ['verb', 'tested'], ['what', 'it,'], ['neg', "haven't"], ['ask', 'you']],
+                  end: '?',
+                  say: "You have tested it, haven't you?",
+                  note: "The tag repeats the helper with the opposite sign, then the doer: have, haven't you.",
+                },
+                { tab: 'is', blocks: [['who', 'Meera'], ['small', 'is'], ['what', 'on leave,'], ['neg', "isn't"], ['ask', 'she']], end: '?', say: "Meera is on leave, isn't she?", note: "The helper is \"is\", so the tag is \"isn't\". Meera becomes \"she\"." },
+                {
+                  tab: 'No helper',
+                  blocks: [['who', 'she'], ['verb', 'works'], ['what', 'here,'], ['neg', "doesn't"], ['ask', 'she']],
+                  end: '?',
+                  say: "She works here, doesn't she?",
+                  note: "With no helper in the sentence, the tag borrows \"does\", as a question would. Not \"isn't she\".",
+                },
+                {
+                  tab: "aren't you",
+                  blocks: [['who', 'you'], ['small', 'are'], ['verb', 'coming,'], ['neg', "aren't"], ['ask', 'you']],
+                  end: '?',
+                  say: "You are coming, aren't you?",
+                  note: "Many put \"isn't it?\" on every sentence. It fits only when the doer is \"it\" and the helper is \"is\".",
+                },
+                {
+                  tab: 'right?',
+                  blocks: [['who', 'you'], ['small', 'have'], ['verb', 'merged'], ['what', 'the branch,'], ['neg', 'right']],
+                  end: '?',
+                  say: 'You have merged the branch, right?',
+                  note: 'When you are not sure of the tag, "right?" is safe after any sentence.',
+                },
+              ],
+            },
           },
           {
             name: 'There is, there are',
@@ -1414,6 +1788,23 @@
                 why: 'Start with "there were", for more than one in the past. Then "no" or "not any", never the two together.',
               },
             ],
+            anim: {
+              kind: 'frames',
+              labels: { small: 'there', verb: 'is, are', neg: 'no', what: 'the thing', when: 'where', who: 'it' },
+              frames: [
+                { tab: 'One', blocks: [['small', 'there'], ['verb', 'is'], ['what', 'a bug'], ['when', 'on the page']], end: '.', say: 'There is a bug on the page.', note: 'To say that something exists, start with "there is". The thing comes after it.' },
+                {
+                  tab: 'Many',
+                  blocks: [['small', 'there'], ['verb', 'are'], ['what', 'two bugs'], ['when', 'on the page']],
+                  end: '.',
+                  say: 'There are two bugs on the page.',
+                  note: 'Look at the thing: more than one, so "are". Many say "Two bugs are there on the page".',
+                },
+                { tab: 'Ask it', blocks: [['verb', 'are'], ['small', 'there'], ['what', 'any bugs'], ['when', 'on the page']], end: '?', say: 'Are there any bugs on the page?', note: 'The two words change places. In a question "some" becomes "any".' },
+                { tab: 'Say no', blocks: [['small', 'there'], ['verb', 'are'], ['neg', 'no'], ['what', 'bugs'], ['when', 'on the page']], end: '.', say: 'There are no bugs on the page.', note: '"no" stands before the thing. Never "no any bugs".' },
+                { tab: 'Then "it"', blocks: [['who', 'it'], ['verb', 'is'], ['when', 'in the search box']], end: '.', say: 'It is in the search box.', note: '"there is" brings in something new. Once we know the bug, "there" gives way to "it".' },
+              ],
+            },
           },
         ],
         coming: [],
@@ -1429,17 +1820,17 @@
             use: 'To show one or more than one, who something belongs to, and which thing you mean.',
             form: [
               ['more than one', '-s; -es after s, sh, ch, x; -y becomes -ies', 'two bugs, two branches, two boxes, two companies'],
-              ['not regular', 'people, children, men, women, feet, teeth, lives', 'Three people joined. Two women lead the team.'],
+              ['not regular', 'people, children, men, women, feet, teeth, lives, criteria', 'Three people joined. Two women lead the team.'],
               ['number + unit before a thing', 'no -s, with a hyphen', 'a two-day workshop, a five-year plan'],
-              ['hundred, thousand, lakh after a number', 'no -s', 'two hundred users, five thousand rows'],
-              ['the owner is one person', "owner + 's", "Meera's laptop, my manager's email"],
+              ['hundred, thousand, lakh after a number', 'no -s (but: hundreds of users)', 'two hundred users, five thousand rows'],
+              ['the owner is one person, or people / children', "owner + 's", "Meera's laptop, my manager's email, the children's school"],
               ['the owner is a plural in -s', "only the mark '", "the developers' laptops, two weeks' notice"],
               ['a part of a thing', 'the ... of the ...', 'the end of the sprint'],
               ['which one', 'this, that + one; these, those + more than one', 'this ticket, those tickets'],
             ],
             rules: [
               {
-                r: 'For more than one, add -s. Add -es after s, sh, ch and x. A final -y becomes -ies, but stays after a, e or o: days, keys.',
+                r: 'For more than one, add -s. Add -es after s, sh, ch and x. A final -y becomes -ies, but stays after a, e, o or u: days, keys.',
                 ex: ['We fixed three bugs and merged two branches.', 'Both companies use the same tool.', 'I took two days off.'],
                 not: 'Both companys use the same tool.',
               },
@@ -1461,21 +1852,21 @@
                 not: 'This logs are from today.',
               },
               {
-                r: 'A number and a unit before another thing work as one describing word: no -s, and a hyphen in writing.',
-                ex: ['We ran a two-day workshop.', 'I have a ten-minute break.', 'The company has a five-year plan.'],
-                not: 'We ran a two-days workshop.',
+                r: 'A number and a unit before another thing take no -s: a two-day workshop. After a number, hundred, thousand, lakh and million take no -s either.',
+                ex: ['We ran a two-day workshop.', 'The company has a five-year plan.', 'We have two hundred users.'],
+                not: 'We have two hundreds users.',
               },
               {
-                r: 'After a number, hundred, thousand, lakh and million take no -s. They take -s only without a number: hundreds of users.',
-                ex: ['We have two hundred users.', 'The table has five million rows.', 'Thousands of people use the app.'],
-                not: 'We have two hundreds users.',
+                r: 'One criterion, two criteria: never "criterias". "Data" takes no -s, and "the data is" is fine at work.',
+                ex: ['Price is the main criterion.', 'We have three criteria for the choice.', 'The data is stored in Mumbai.'],
+                not: 'We have three criterias for the choice.',
               },
             ],
             traps: [
               { wrong: 'I borrowed my friend laptop for the demo.', right: "I borrowed my friend's laptop for the demo.", note: "The owner needs 's. Without it, the two words do not connect." },
               { wrong: "All the laptop's are new.", right: 'All the laptops are new.', note: "The mark 's shows an owner. It never makes a word mean more than one." },
               { wrong: 'I am planning a three-days trip to Goa.', right: 'I am planning a three-day trip to Goa.', note: 'Before another thing, the unit has no -s: a three-day trip. Alone it does: the trip lasts three days.' },
-              { wrong: 'We have three criterias for this files.', right: 'We have three criteria for these files.', note: '"Criteria" is already more than one; one of them is "a criterion". "Files" is more than one, so it takes "these".' },
+              { wrong: 'Please check this files before the call.', right: 'Please check these files before the call.', note: '"Files" is more than one, so it takes "these". "This" goes with one thing only.' },
             ],
             practice: [
               { t: 'choose', q: 'Both ___ use the same payment gateway.', options: ['companys', 'companies', "company's"], answer: 1, why: "A final -y after a letter like n becomes -ies. The mark 's is for an owner only." },
@@ -1489,7 +1880,7 @@
               {
                 t: 'choose',
                 q: 'Which one is right?',
-                options: ["I have to serve two week's notice.", "I have to serve two weeks' notice.", 'I have to serve a two-weeks notice.'],
+                options: ["She has to give two week's notice.", "She has to give two weeks' notice.", 'She has to give a two-weeks notice.'],
                 answer: 1,
                 why: '"Weeks" is a plural that ends in -s, so only the mark is added, after the s.',
               },
@@ -1512,6 +1903,22 @@
                 why: "Both owners take 's: children's, friend's. A number and a unit before a thing take no -s: a ten-minute walk.",
               },
             ],
+            anim: {
+              kind: 'frames',
+              labels: { small: 'this, these', who: 'owner', what: 'thing', verb: 'is, are', when: 'the rest' },
+              frames: [
+                { tab: 'One', blocks: [['small', 'this'], ['what', 'ticket'], ['verb', 'is'], ['when', 'urgent']], end: '.', say: 'This ticket is urgent.', note: 'One thing: "this", no -s, and "is".' },
+                { tab: 'Many', blocks: [['small', 'these'], ['what', 'tickets'], ['verb', 'are'], ['when', 'urgent']], end: '.', say: 'These tickets are urgent.', note: 'Three words change together: these, tickets, are. Many say "this tickets".' },
+                {
+                  tab: 'Owner',
+                  blocks: [['who', "Meera's"], ['what', 'ticket'], ['verb', 'is'], ['when', 'urgent']],
+                  end: '.',
+                  say: "Meera's ticket is urgent.",
+                  note: "The owner takes 's and stands before the thing. Never leave it out: not \"Meera ticket\".",
+                },
+                { tab: 'Owners', blocks: [['who', "the testers'"], ['what', 'tickets'], ['verb', 'are'], ['when', 'urgent']], end: '.', say: "The testers' tickets are urgent.", note: 'When the owners already end in -s, add only the mark, after the s.' },
+              ],
+            },
           },
           {
             name: 'Articles: a, an, the',
@@ -1586,6 +1993,17 @@
                 why: 'A job takes "an" here. "European" starts with the sound "yoo", so: a European client. "The US" is right.',
               },
             ],
+            anim: {
+              kind: 'frames',
+              labels: { who: 'who', verb: 'action', small: 'a, an, the', what: 'thing' },
+              frames: [
+                { tab: 'First time', blocks: [['who', 'I'], ['verb', 'found'], ['small', 'a'], ['what', 'bug']], end: '.', say: 'I found a bug.', note: 'One thing you can count cannot stand alone. Said for the first time, it takes "a".' },
+                { tab: 'Known', blocks: [['who', 'I'], ['verb', 'fixed'], ['small', 'the'], ['what', 'bug']], end: '.', say: 'I fixed the bug.', note: 'Now we both know which bug, so "a" becomes "the".' },
+                { tab: 'an', blocks: [['who', 'it'], ['verb', 'took'], ['small', 'an'], ['what', 'hour']], end: '.', say: 'It took an hour.', note: 'Go by the sound, not the letter: "hour" starts with a vowel sound, so "an". Also "an MBA".' },
+                { tab: 'In general', blocks: [['who', 'I'], ['verb', 'fix'], ['what', 'bugs']], end: '.', say: 'I fix bugs.', note: 'Bugs in general, more than one: the small word goes away.' },
+                { tab: 'the office', blocks: [['who', 'I'], ['verb', 'am going to'], ['small', 'the'], ['what', 'office']], end: '.', say: 'I am going to the office.', note: '"office" needs "the". Many say "I am going to office".' },
+              ],
+            },
           },
           {
             name: 'Countable and uncountable nouns',
@@ -1665,6 +2083,23 @@
                 why: 'Bugs can be counted: fewer. Work cannot be counted and has no plural: less work.',
               },
             ],
+            anim: {
+              kind: 'frames',
+              labels: { who: 'who', verb: 'action', small: 'how much', what: 'thing' },
+              frames: [
+                { tab: 'Count', blocks: [['who', 'we'], ['verb', "don't have"], ['small', 'many'], ['what', 'testers']], end: '.', say: "We don't have many testers.", note: 'Testers can be counted: one tester, two testers. So "many".' },
+                { tab: 'No count', blocks: [['who', 'we'], ['verb', "don't have"], ['small', 'much'], ['what', 'time']], end: '.', say: "We don't have much time.", note: 'Time cannot be counted here, so "much". The thing has no -s.' },
+                {
+                  tab: 'a lot of',
+                  blocks: [['who', 'we'], ['verb', 'have'], ['small', 'a lot of'], ['what', 'work']],
+                  end: '.',
+                  say: 'We have a lot of work.',
+                  note: '"a lot of" fits both kinds and sounds natural in a plain statement. "work" takes no -s: not "works".',
+                },
+                { tab: 'No -s', blocks: [['who', 'I'], ['verb', 'need'], ['small', 'some'], ['what', 'information']], end: '.', say: 'I need some information.', note: 'No -s and no "an": information, advice, feedback, software. Many say "informations".' },
+                { tab: 'Count it', blocks: [['who', 'I'], ['verb', 'have'], ['small', 'two pieces of'], ['what', 'feedback']], end: '.', say: 'I have two pieces of feedback.', note: 'To count it, count the pieces. The thing itself still has no -s.' },
+              ],
+            },
           },
           {
             name: 'Determiners: all, every, each, both',
@@ -1742,7 +2177,7 @@
                 why: 'Say "most users" for users in general, or "most of the users" for a known group. Never "most of users".',
               },
               { t: 'order', tiles: ['none', 'of', 'us', 'knew', 'about', 'the', 'outage'], answers: ['None of us knew about the outage.'], why: '"None of" is followed by "us", then the verb.' },
-              { t: 'place', words: ['She', 'read', 'the', 'document', 'before', 'the', 'call.'], gap: 3, word: 'whole', options: ['whole', 'all', 'every'], why: '"Whole" goes between "the" and one thing: the whole document.' },
+              { t: 'place', words: ['She', 'read', 'the', 'document', 'in', 'an', 'hour.'], gap: 3, word: 'whole', options: ['whole', 'all', 'every'], why: '"Whole" goes between "the" and one thing: the whole document.' },
               { t: 'fill', q: 'Rohan and Kavita sit next to each ___.', answers: ['other'], why: 'When A does it to B and B does it to A, say "each other".' },
               { t: 'fix', wrong: 'Neither of the two builds did not pass.', answers: ['Neither of the two builds passed.', 'Neither of the builds passed.', 'Neither build passed.'], why: '"Neither" already says no, so the verb stays positive: passed.' },
               {
@@ -1777,6 +2212,35 @@
                 why: '"Every" takes one thing: every developer. The second of two is "the other".',
               },
             ],
+            anim: {
+              kind: 'frames',
+              labels: { small: 'every, all', what: 'thing', verb: 'has, have', when: 'the rest' },
+              frames: [
+                {
+                  tab: 'every',
+                  blocks: [['small', 'every'], ['what', 'developer'], ['verb', 'has'], ['when', 'access']],
+                  end: '.',
+                  say: 'Every developer has access.',
+                  note: 'After "every" comes one thing, and the verb is for one. Many say "Every developers have".',
+                },
+                { tab: 'all', blocks: [['small', 'all'], ['what', 'the developers'], ['verb', 'have'], ['when', 'access']], end: '.', say: 'All the developers have access.', note: 'After "all" comes more than one. The -s comes in and "has" becomes "have".' },
+                { tab: 'most of', blocks: [['small', 'most of'], ['what', 'the developers'], ['verb', 'have'], ['when', 'access']], end: '.', say: 'Most of the developers have access.', note: 'After "of" you need the, my, these or them: a known group.' },
+                {
+                  tab: 'most',
+                  blocks: [['small', 'most'], ['what', 'developers'], ['verb', 'have'], ['when', 'access']],
+                  end: '.',
+                  say: 'Most developers have access.',
+                  note: 'Developers in general: "of" and "the" go away together. Never "most of developers".',
+                },
+                {
+                  tab: 'neither',
+                  blocks: [['small', 'neither'], ['what', 'developer'], ['verb', 'has'], ['when', 'access']],
+                  end: '.',
+                  say: 'Neither developer has access.',
+                  note: 'Two people, and not one of them. "neither" already says no. Many say "Both developers do not have".',
+                },
+              ],
+            },
           },
           {
             name: 'Pronouns',
@@ -1835,6 +2299,28 @@
                 why: 'It is "a friend of mine". After the verb "told", it is "me", not "I".',
               },
             ],
+            anim: {
+              kind: 'frames',
+              labels: { who: 'doer', verb: 'action', what: 'receiver', small: 'without help' },
+              frames: [
+                { tab: 'I', blocks: [['who', 'I'], ['verb', 'called'], ['what', 'the client']], end: '.', say: 'I called the client.', note: 'The doer, before the verb, is "I".' },
+                {
+                  tab: 'Rohan and I',
+                  blocks: [['who', 'Rohan and I'], ['verb', 'called'], ['what', 'the client']],
+                  end: '.',
+                  say: 'Rohan and I called the client.',
+                  note: 'Name the other person first. Take Rohan away to test it: "I called". Many say "Myself and Rohan".',
+                },
+                { tab: 'me', blocks: [['who', 'the client'], ['verb', 'called'], ['what', 'Rohan and me']], end: '.', say: 'The client called Rohan and me.', note: 'The two change places. After the verb, "I" becomes "me": "The client called me".' },
+                {
+                  tab: 'myself',
+                  blocks: [['who', 'I'], ['verb', 'called'], ['what', 'the client'], ['small', 'myself']],
+                  end: '.',
+                  say: 'I called the client myself.',
+                  note: '"myself" means without help, or comes when doer and receiver are the same. It never replaces "I" or "me".',
+                },
+              ],
+            },
           },
         ],
         coming: [],
@@ -1940,6 +2426,23 @@
                 why: '"Hard" stays the same for an action; "hardly" means almost not. How people feel takes -ed: tired.',
               },
             ],
+            anim: {
+              kind: 'frames',
+              labels: { who: 'who or what', verb: 'is, was', small: 'very, too, enough', what: 'describing word', when: 'where' },
+              frames: [
+                { tab: 'boring', blocks: [['who', 'the meeting'], ['verb', 'was'], ['what', 'boring']], end: '.', say: 'The meeting was boring.', note: 'The -ing form describes the thing that causes the feeling.' },
+                {
+                  tab: 'bored',
+                  blocks: [['who', 'I'], ['verb', 'was'], ['what', 'bored'], ['when', 'in the meeting']],
+                  end: '.',
+                  say: 'I was bored in the meeting.',
+                  note: 'The -ed form says how a person feels. "I am boring" means that you bore other people.',
+                },
+                { tab: 'very', blocks: [['who', 'the demo'], ['verb', 'was'], ['small', 'very'], ['what', 'good']], end: '.', say: 'The demo was very good.', note: '"very" makes the word stronger. This is praise.' },
+                { tab: 'too', blocks: [['who', 'the laptop'], ['verb', 'is'], ['small', 'too'], ['what', 'slow']], end: '.', say: 'The laptop is too slow.', note: '"too" means more than is good, so it names a problem. "The demo was too good" is not praise.' },
+                { tab: 'enough', blocks: [['who', 'the laptop'], ['verb', 'is'], ['what', 'fast'], ['small', 'enough']], end: '.', say: 'The laptop is fast enough.', note: '"enough" goes after the describing word. Not "enough fast".' },
+              ],
+            },
           },
           {
             name: 'Comparatives and superlatives',
@@ -2028,6 +2531,35 @@
                 why: '"senior" takes "to". Between "as" and "as" comes the plain word: as good as.',
               },
             ],
+            anim: {
+              kind: 'frames',
+              labels: { who: 'what', verb: 'is', small: 'more, much, the', what: 'describing word', when: 'than ..., in ...' },
+              frames: [
+                { tab: 'Plain', blocks: [['who', 'this laptop'], ['verb', 'is'], ['what', 'fast']], end: '.', say: 'This laptop is fast.', note: 'One thing, with no comparing yet.' },
+                { tab: '-er', blocks: [['who', 'this laptop'], ['verb', 'is'], ['what', 'faster'], ['when', 'than mine']], end: '.', say: 'This laptop is faster than mine.', note: 'A short word takes -er, and the next word is "than". Not "faster from mine".' },
+                {
+                  tab: 'more',
+                  blocks: [['who', 'this laptop'], ['verb', 'is'], ['small', 'more'], ['what', 'reliable'], ['when', 'than mine']],
+                  end: '.',
+                  say: 'This laptop is more reliable than mine.',
+                  note: 'A long word takes "more" and no -er. Never both: not "more faster" or "more better".',
+                },
+                {
+                  tab: 'much',
+                  blocks: [['who', 'this laptop'], ['verb', 'is'], ['small', 'much'], ['what', 'faster'], ['when', 'than mine']],
+                  end: '.',
+                  say: 'This laptop is much faster than mine.',
+                  note: 'To say how big the difference is, use much, a lot or a bit. Never "very faster".',
+                },
+                {
+                  tab: 'the -est',
+                  blocks: [['who', 'this laptop'], ['verb', 'is'], ['small', 'the'], ['what', 'fastest'], ['when', 'in the office']],
+                  end: '.',
+                  say: 'This laptop is the fastest in the office.',
+                  note: 'Above all the others: -est, with "the" before it. Many leave it out: "She is best tester".',
+                },
+              ],
+            },
           },
           {
             name: 'Prepositions of time',
@@ -2105,6 +2637,21 @@
                 why: 'A length of time takes "for", not "during". When you name the day, use "on": on Saturday night.',
               },
             ],
+            anim: {
+              kind: 'time',
+              frames: [
+                { tab: 'at, on, in', say: 'The release is on Friday at ten.', note: 'One moment on the line. A clock time takes "at", a day takes "on", a month or a year takes "in".', marks: [{ k: 'point', at: 2, label: 'on Friday at ten' }] },
+                {
+                  tab: 'since',
+                  say: 'I have worked here since 2022.',
+                  note: '"since" takes the starting point, and "for" takes the length: for two years. Never "since two years".',
+                  marks: [{ k: 'span', from: -3, to: 0 }, { k: 'point', at: -3, label: 'since 2022' }],
+                },
+                { tab: 'by', say: 'Please send the report by Friday.', note: 'Any moment up to Friday will do, and Friday is the last one. Many say "till Friday" here.', marks: [{ k: 'many', from: 0, to: 2 }, { k: 'point', at: 3, label: 'by Friday' }] },
+                { tab: 'until', say: 'I am in meetings until four.', note: 'It goes on all the way to that moment and then stops. "by" is a last moment, "until" is a stretch.', marks: [{ k: 'span', from: 0, to: 3, label: 'until four' }] },
+                { tab: 'in', say: 'I will send it in two days.', note: 'Counting from now takes "in" and a length of time. Many say "after two days".', marks: [{ k: 'point', at: 2, label: 'in two days' }, { k: 'link', from: 0, to: 2 }] },
+              ],
+            },
           },
           {
             name: 'Prepositions of place and movement',
@@ -2174,6 +2721,17 @@
                 why: 'A floor takes "on". "Discuss" takes no "about". "At the meeting" and "in the meeting" are both fine.',
               },
             ],
+            anim: {
+              kind: 'frames',
+              labels: { who: 'who', verb: 'action', small: 'to, at, in', what: 'place' },
+              frames: [
+                { tab: 'go to', blocks: [['who', 'I'], ['verb', 'went'], ['small', 'to'], ['what', 'the office']], end: '.', say: 'I went to the office.', note: 'Movement to a place takes "to".' },
+                { tab: 'home', blocks: [['who', 'I'], ['verb', 'went'], ['what', 'home']], end: '.', say: 'I went home.', note: '"to" goes away before home, here, there and abroad. Many say "I went to home".' },
+                { tab: 'reach', blocks: [['who', 'I'], ['verb', 'reached'], ['what', 'the office']], end: '.', say: 'I reached the office.', note: 'No small word after reach, enter, attend or visit. Many say "I reached to office".' },
+                { tab: 'arrive', blocks: [['who', 'I'], ['verb', 'arrived'], ['small', 'at'], ['what', 'the office']], end: '.', say: 'I arrived at the office.', note: '"arrive" takes "at" for a building and "in" for a city. Never "arrived to".' },
+                { tab: 'in a city', blocks: [['who', 'I'], ['verb', 'work'], ['small', 'in'], ['what', 'Bengaluru']], end: '.', say: 'I work in Bengaluru.', note: 'A city is a space you are inside, so "in". Many say "at Bengaluru".' },
+              ],
+            },
           },
           {
             name: 'Verbs and adjectives with prepositions',
@@ -2280,6 +2838,29 @@
                 why: '"Contact" and "answer" take no small word. You ask for a thing: asked for a refund.',
               },
             ],
+            anim: {
+              kind: 'frames',
+              labels: { who: 'who', verb: 'action', what: 'thing', small: 'small word', when: 'person' },
+              frames: [
+                { tab: 'discuss', blocks: [['who', 'we'], ['verb', 'discussed'], ['what', 'the plan']], end: '.', say: 'We discussed the plan.', note: 'The thing comes straight after "discuss". Many say "discussed about the plan".' },
+                {
+                  tab: 'talk',
+                  blocks: [['who', 'we'], ['verb', 'talked'], ['small', 'about'], ['what', 'the plan']],
+                  end: '.',
+                  say: 'We talked about the plan.',
+                  note: 'The meaning is the same, but "talk" needs "about". Each verb has its own small word, or none.',
+                },
+                { tab: 'reply', blocks: [['who', 'I'], ['verb', 'replied'], ['small', 'to'], ['when', 'the client']], end: '.', say: 'I replied to the client.', note: '"reply" takes "to" before the person. Many say "Please reply me".' },
+                { tab: 'call', blocks: [['who', 'I'], ['verb', 'called'], ['when', 'the client']], end: '.', say: 'I called the client.', note: 'The person comes straight after call, contact, ask and tell. Not "contact to".' },
+                {
+                  tab: 'explain',
+                  blocks: [['who', 'I'], ['verb', 'explained'], ['what', 'the plan'], ['small', 'to'], ['when', 'the client']],
+                  end: '.',
+                  say: 'I explained the plan to the client.',
+                  note: 'After "explain" the thing comes first, then "to" and the person. Many say "explain me this".',
+                },
+              ],
+            },
           },
         ],
         coming: [],
@@ -2357,6 +2938,23 @@
                 why: 'A question with "can" has no "do": "can" itself moves to the front.',
               },
             ],
+            anim: {
+              kind: 'frames',
+              labels: { who: 'who', small: 'can, might, will', verb: 'action', what: 'the rest' },
+              frames: [
+                { tab: 'Fact', blocks: [['who', 'she'], ['verb', 'speaks'], ['what', 'Tamil']], end: '.', say: 'She speaks Tamil.', note: 'A fact. After "she" the verb has -s.' },
+                { tab: 'can', blocks: [['who', 'she'], ['small', 'can'], ['verb', 'speak'], ['what', 'Tamil']], end: '.', say: 'She can speak Tamil.', note: 'After "can" the verb is plain: the -s falls off, and there is no "to". Many say "can speaks".' },
+                { tab: 'Ask it', blocks: [['small', 'can'], ['who', 'she'], ['verb', 'speak'], ['what', 'Tamil']], end: '?', say: 'Can she speak Tamil?', note: '"can" moves to the front. There is no "do": not "Does she can".' },
+                { tab: 'might', blocks: [['who', 'she'], ['small', 'might'], ['verb', 'join'], ['what', 'late']], end: '.', say: 'She might join late.', note: '"might" already means "perhaps". One word is enough: never "may be can join".' },
+                {
+                  tab: 'will',
+                  blocks: [['who', 'she'], ['small', 'will be able to'], ['verb', 'join'], ['what', 'tomorrow']],
+                  end: '.',
+                  say: 'She will be able to join tomorrow.',
+                  note: '"can" has no form after "will", so it turns into "be able to". Many say "will can" or "can able to".',
+                },
+              ],
+            },
           },
           {
             name: 'Modals: must, have to, should',
@@ -2427,6 +3025,35 @@
               { t: 'order', tiles: ['you', 'should', 'have', 'told', 'me', 'earlier'], answers: ['You should have told me earlier.'], why: 'A past mistake: should, then have, then the third form "told".' },
               { t: 'fix', wrong: 'The client supposed to call us at ten, but he must to cancel.', answers: ['The client was supposed to call us at ten, but he had to cancel.'], why: '"supposed to" needs "was" before it. The past of "must" is "had to".' },
             ],
+            anim: {
+              kind: 'frames',
+              labels: { who: 'who', small: 'must, have to', neg: 'not', verb: 'action', what: 'the rest' },
+              frames: [
+                { tab: 'must', blocks: [['who', 'we'], ['small', 'must'], ['verb', 'come'], ['what', 'on Saturday']], end: '.', say: 'We must come on Saturday.', note: 'It is necessary. After "must" the verb is plain, with no "to": never "must to come".' },
+                {
+                  tab: 'have to',
+                  blocks: [['who', 'we'], ['small', 'have to'], ['verb', 'come'], ['what', 'on Saturday']],
+                  end: '.',
+                  say: 'We have to come on Saturday.',
+                  note: 'The meaning is the same, but this one keeps its "to". After he or she: "has to".',
+                },
+                {
+                  tab: 'Not allowed',
+                  blocks: [['who', 'we'], ['small', 'must'], ['neg', 'not'], ['verb', 'come'], ['what', 'on Saturday']],
+                  end: '.',
+                  say: 'We must not come on Saturday.',
+                  note: '"must not" means it is not allowed: the office is closed to us.',
+                },
+                {
+                  tab: 'No need',
+                  blocks: [['who', 'we'], ['neg', "don't"], ['small', 'have to'], ['verb', 'come'], ['what', 'on Saturday']],
+                  end: '.',
+                  say: "We don't have to come on Saturday.",
+                  note: "No need: we may choose. This is not \"must not\". Many say \"mustn't\" when they mean this.",
+                },
+                { tab: 'Past', blocks: [['who', 'we'], ['small', 'had to'], ['verb', 'come'], ['what', 'on Saturday']], end: '.', say: 'We had to come on Saturday.', note: '"must" has no past. For the past say "had to". Not "Yesterday we must come".' },
+              ],
+            },
           },
         ],
         coming: [],
@@ -2539,6 +3166,35 @@
                 why: 'Before a thing say "such a long meeting". After "even though" there is no "but".',
               },
             ],
+            anim: {
+              kind: 'frames',
+              labels: { what: 'one half', small: 'joining word', verb: 'other half' },
+              frames: [
+                { tab: 'but', blocks: [['what', 'I was tired,'], ['small', 'but'], ['verb', 'I finished the review']], end: '.', say: 'I was tired, but I finished the review.', note: '"but" stands between the two halves and shows a contrast.' },
+                {
+                  tab: 'although',
+                  blocks: [['small', 'although'], ['what', 'I was tired,'], ['verb', 'I finished the review']],
+                  end: '.',
+                  say: 'Although I was tired, I finished the review.',
+                  note: '"although" goes to the front and "but" goes away. One of them is enough. Many keep both.',
+                },
+                { tab: 'so', blocks: [['what', 'the server was down,'], ['small', 'so'], ['verb', 'we could not test']], end: '.', say: 'The server was down, so we could not test.', note: 'The reason first, then "so" and the result.' },
+                {
+                  tab: 'because',
+                  blocks: [['verb', 'we could not test'], ['small', 'because'], ['what', 'the server was down']],
+                  end: '.',
+                  say: 'We could not test because the server was down.',
+                  note: 'The halves change places: the result first, then "because" and the reason. Never "because" and "so" together.',
+                },
+                {
+                  tab: 'because of',
+                  blocks: [['verb', 'we could not test'], ['small', 'because of'], ['what', 'the outage']],
+                  end: '.',
+                  say: 'We could not test because of the outage.',
+                  note: 'After "because of" and "due to" comes only a thing, not a full sentence.',
+                },
+              ],
+            },
           },
           {
             name: 'Conditionals (if clauses)',
@@ -2633,6 +3289,47 @@
                 why: 'After "when" and after "if" the present means the future. Only the middle part keeps "will".',
               },
             ],
+            anim: {
+              kind: 'frames',
+              labels: { ask: 'if, when', what: 'the if half', who: 'who', small: 'will, would', verb: 'action' },
+              frames: [
+                {
+                  tab: 'Maybe',
+                  blocks: [['ask', 'if'], ['what', 'we have time,'], ['who', 'we'], ['small', 'will'], ['verb', 'test it']],
+                  end: '.',
+                  say: 'If we have time, we will test it.',
+                  note: 'It may happen. After "if" the verb is in the present, and "will" stands only in the other half. Never "if we will have".',
+                },
+                {
+                  tab: 'Turn it',
+                  blocks: [['who', 'we'], ['small', 'will'], ['verb', 'test it'], ['ask', 'if'], ['what', 'we have time']],
+                  end: '.',
+                  say: 'We will test it if we have time.',
+                  note: 'The halves can change places. With the "if" half second, there is no comma.',
+                },
+                {
+                  tab: 'Sure',
+                  blocks: [['ask', 'when'], ['what', 'we have time,'], ['who', 'we'], ['small', 'will'], ['verb', 'test it']],
+                  end: '.',
+                  say: 'When we have time, we will test it.',
+                  note: '"when" means it is sure to happen. Still no "will" after it: not "when we will have time".',
+                },
+                {
+                  tab: 'Not real',
+                  blocks: [['ask', 'if'], ['what', 'we had time,'], ['who', 'we'], ['small', 'would'], ['verb', 'test it']],
+                  end: '.',
+                  say: 'If we had time, we would test it.',
+                  note: 'We have no time: it is not real now. Both halves step back: "had" and "would". Never "if we would have".',
+                },
+                {
+                  tab: 'Too late',
+                  blocks: [['ask', 'if'], ['what', 'we had had time,'], ['who', 'we'], ['small', 'would have'], ['verb', 'tested it']],
+                  end: '.',
+                  say: 'If we had had time, we would have tested it.',
+                  note: 'A past that did not happen. One more step back: "had" + third form, and "would have" + third form.',
+                },
+              ],
+            },
           },
           {
             name: 'Relative clauses: who, which, that',
@@ -2724,6 +3421,41 @@
                 why: 'After "all" use "that" or nothing, not "what". A tool is a thing, so "that" or "which".',
               },
             ],
+            anim: {
+              kind: 'frames',
+              labels: { who: 'person or thing', small: 'who, that, whose', verb: 'which one', what: 'the main point' },
+              frames: [
+                { tab: 'Plain', blocks: [['who', 'the tester'], ['what', 'has left']], end: '.', say: 'The tester has left.', note: 'A full sentence. But which tester?' },
+                {
+                  tab: 'who',
+                  blocks: [['who', 'the tester'], ['small', 'who'], ['verb', 'found the bug'], ['what', 'has left']],
+                  end: '.',
+                  say: 'The tester who found the bug has left.',
+                  note: 'The answer opens up right after the person. "who" stands for the tester: never "who she found".',
+                },
+                {
+                  tab: 'that',
+                  blocks: [['who', 'the link'], ['small', 'that'], ['verb', 'Priya shared'], ['what', 'is broken']],
+                  end: '.',
+                  say: 'The link that Priya shared is broken.',
+                  note: 'For a thing use "that" or "which". It stands for the link, so never add "it": not "shared it".',
+                },
+                {
+                  tab: 'Leave out',
+                  blocks: [['who', 'the link'], ['verb', 'Priya shared'], ['what', 'is broken']],
+                  end: '.',
+                  say: 'The link Priya shared is broken.',
+                  note: 'Another doer, Priya, follows, so "that" can go. In "who found the bug" it is the doer and must stay.',
+                },
+                {
+                  tab: 'whose',
+                  blocks: [['who', 'the colleague'], ['small', 'whose'], ['verb', 'laptop crashed'], ['what', 'is using mine']],
+                  end: '.',
+                  say: 'The colleague whose laptop crashed is using mine.',
+                  note: '"whose" stands for his or her, with the thing right after it. Never "who his laptop".',
+                },
+              ],
+            },
           },
           {
             name: 'Active and passive voice',
@@ -2795,6 +3527,35 @@
                 why: '"happen" takes no "was". But the server received the action from the team, so it needs "was".',
               },
             ],
+            anim: {
+              kind: 'frames',
+              labels: { who: 'the doer', small: 'was, has been', verb: 'action', what: 'the thing', when: 'when' },
+              frames: [
+                { tab: 'Doer first', blocks: [['who', 'Farhan'], ['verb', 'restarted'], ['what', 'the server']], end: '.', say: 'Farhan restarted the server.', note: 'The normal way: doer, action, thing. Use it when the doer matters.' },
+                {
+                  tab: 'Thing first',
+                  blocks: [['what', 'the server'], ['small', 'was'], ['verb', 'restarted'], ['who', 'by Farhan']],
+                  end: '.',
+                  say: 'The server was restarted by Farhan.',
+                  note: 'The thing moves to the front and "was" comes in. The doer goes to the end with "by".',
+                },
+                {
+                  tab: 'No doer',
+                  blocks: [['what', 'the server'], ['small', 'was'], ['verb', 'restarted'], ['when', 'at night']],
+                  end: '.',
+                  say: 'The server was restarted at night.',
+                  note: 'The doer is not known or not important, so it goes away. "was" must stay before the third form.',
+                },
+                {
+                  tab: 'has been',
+                  blocks: [['what', 'the server'], ['small', 'has been'], ['verb', 'restarted']],
+                  end: '.',
+                  say: 'The server has been restarted.',
+                  note: 'For other times change only "was": has been, will be, can be. Many say "The mail has sent".',
+                },
+                { tab: 'happen', blocks: [['what', 'the outage'], ['verb', 'happened'], ['when', 'at night']], end: '.', say: 'The outage happened at night.', note: '"happen" acts on nothing, so it never takes "was". Many say "What was happened?"' },
+              ],
+            },
           },
           {
             name: 'Reported (indirect) speech',
@@ -2893,6 +3654,47 @@
                 why: 'With no person, use "said". With a person and "to" + verb, use "told me" or "asked me".',
               },
             ],
+            anim: {
+              kind: 'frames',
+              labels: { who: 'who', verb: 'said, told, asked', when: 'person', small: 'that, if, to', what: 'the words' },
+              frames: [
+                {
+                  tab: 'said',
+                  blocks: [['who', 'he'], ['verb', 'said'], ['small', 'that'], ['what', 'the server was down']],
+                  end: '.',
+                  say: 'He said that the server was down.',
+                  note: 'After "said" come the words, with no person. His words were "The server is down": "is" steps back to "was".',
+                },
+                {
+                  tab: 'told',
+                  blocks: [['who', 'he'], ['verb', 'told'], ['when', 'me'], ['small', 'that'], ['what', 'the server was down']],
+                  end: '.',
+                  say: 'He told me that the server was down.',
+                  note: '"told" needs a person right after it. Many say "He told that" or "He said me".',
+                },
+                {
+                  tab: 'asked if',
+                  blocks: [['who', 'he'], ['verb', 'asked'], ['when', 'me'], ['small', 'if'], ['what', 'I was free']],
+                  end: '.',
+                  say: 'He asked me if I was free.',
+                  note: 'His words were "Are you free?" In the report the order is normal: "I was", with no question mark.',
+                },
+                {
+                  tab: 'asked where',
+                  blocks: [['who', 'he'], ['verb', 'asked'], ['when', 'me'], ['small', 'where'], ['what', 'the file was']],
+                  end: '.',
+                  say: 'He asked me where the file was.',
+                  note: 'After a question word the order is normal too: "the file was". Many say "where was the file".',
+                },
+                {
+                  tab: 'told to',
+                  blocks: [['who', 'he'], ['verb', 'told'], ['when', 'me'], ['small', 'to'], ['what', 'wait']],
+                  end: '.',
+                  say: 'He told me to wait.',
+                  note: 'An order or a request: told or asked, the person, "to", the verb. Not "He said me to wait".',
+                },
+              ],
+            },
           },
           {
             name: 'Gerund or infinitive: -ing or to',
@@ -2976,6 +3778,35 @@
                 why: '"Am used to" means it is normal for you, and it takes -ing. "mind" also takes -ing.',
               },
             ],
+            anim: {
+              kind: 'frames',
+              labels: { who: 'who', verb: 'first verb', when: 'person', small: 'to', what: 'second verb' },
+              frames: [
+                { tab: 'hope', blocks: [['who', 'I'], ['verb', 'hope'], ['small', 'to'], ['what', 'meet you']], end: '.', say: 'I hope to meet you.', note: 'After hope, want, plan and decide comes "to" and the plain verb.' },
+                { tab: 'enjoy', blocks: [['who', 'I'], ['verb', 'enjoyed'], ['what', 'meeting you']], end: '.', say: 'I enjoyed meeting you.', note: 'After enjoy, finish, avoid and suggest, "to" goes away and the verb takes -ing.' },
+                {
+                  tab: 'look forward',
+                  blocks: [['who', 'I'], ['verb', 'look forward'], ['small', 'to'], ['what', 'meeting you']],
+                  end: '.',
+                  say: 'I look forward to meeting you.',
+                  note: 'This "to" is a small word like "for", so -ing follows it. Many say "look forward to meet you".',
+                },
+                {
+                  tab: 'want you',
+                  blocks: [['who', 'I'], ['verb', 'want'], ['when', 'you'], ['small', 'to'], ['what', 'check this']],
+                  end: '.',
+                  say: 'I want you to check this.',
+                  note: 'What you want from someone: the person goes in before "to". Never "I want that you check".',
+                },
+                {
+                  tab: 'made me',
+                  blocks: [['who', 'she'], ['verb', 'made'], ['when', 'me'], ['what', 'check it twice']],
+                  end: '.',
+                  say: 'She made me check it twice.',
+                  note: 'After make or let and a person, the verb is plain. "to" goes away. Many say "made me to check".',
+                },
+              ],
+            },
           },
         ],
         coming: [],
@@ -3072,6 +3903,17 @@
                 why: 'After "have" comes the third form: taken over. A thing after "follow up" needs "on": follow up on them.',
               },
             ],
+            anim: {
+              kind: 'frames',
+              labels: { ask: 'please', who: 'who', verb: 'verb', small: 'its small word', what: 'thing' },
+              frames: [
+                { tab: 'Together', blocks: [['ask', 'please'], ['verb', 'turn'], ['small', 'off'], ['what', 'the projector']], end: '.', say: 'Please turn off the projector.', note: '"turn off" is one meaning in two words. The thing can come after the pair.' },
+                { tab: 'Middle', blocks: [['ask', 'please'], ['verb', 'turn'], ['what', 'the projector'], ['small', 'off']], end: '.', say: 'Please turn the projector off.', note: 'The thing can also go in the middle. Both are right.' },
+                { tab: 'it', blocks: [['ask', 'please'], ['verb', 'turn'], ['what', 'it'], ['small', 'off']], end: '.', say: 'Please turn it off.', note: 'The short words it, them and me go only in the middle. Many say "switch off it".' },
+                { tab: 'look into', blocks: [['ask', 'please'], ['verb', 'look'], ['small', 'into'], ['what', 'it']], end: '.', say: 'Please look into it.', note: 'A few pairs never split: look into, go through. Even "it" comes after them.' },
+                { tab: 'Past', blocks: [['who', 'we'], ['verb', 'rolled'], ['small', 'back'], ['what', 'the release']], end: '.', say: 'We rolled back the release.', note: 'In the past only the first word changes: rolled back. Not "roll backed".' },
+              ],
+            },
           },
           {
             name: 'Collocations: make, do, take, have',
@@ -3149,6 +3991,23 @@
                 why: 'A mistake is made. Your best is done: do your best.',
               },
             ],
+            anim: {
+              kind: 'frames',
+              labels: { who: 'who', verb: 'make, do, take', what: 'thing', small: 'third form' },
+              frames: [
+                { tab: 'make', blocks: [['who', 'I'], ['verb', 'made'], ['what', 'a mistake']], end: '.', say: 'I made a mistake.', note: '"make" when something new comes out: a mistake, a plan, a decision. Many say "did a mistake".' },
+                { tab: 'do', blocks: [['who', 'I'], ['verb', 'did'], ['what', 'the testing']], end: '.', say: 'I did the testing.', note: '"do" for work and activity: the work, a task, the testing, research.' },
+                { tab: 'take', blocks: [['who', 'I'], ['verb', 'took'], ['what', 'the AWS exam']], end: '.', say: 'I took the AWS exam.', note: 'The person who sits an exam takes it. The examiner gives it. Many say "I gave the exam".' },
+                { tab: 'have', blocks: [['who', 'I'], ['verb', 'have'], ['what', 'a question']], end: '.', say: 'I have a question.', note: 'You have a question, a call, a meeting, a problem. Many say "I have a doubt".' },
+                {
+                  tab: 'get it done',
+                  blocks: [['who', 'I'], ['verb', 'got'], ['what', 'my laptop'], ['small', 'repaired']],
+                  end: '.',
+                  say: 'I got my laptop repaired.',
+                  note: 'Someone else did the work for you: got, the thing, then the third form. Not "got repaired my laptop".',
+                },
+              ],
+            },
           },
           {
             name: 'Punctuation and spelling',
@@ -3267,6 +4126,34 @@
               },
               { t: 'fix', wrong: 'Please advice weather we should except the offer.', answers: ['Please advise whether we should accept the offer.'], why: 'The verb is "advise", with s. "whether" means if, and "accept" means take.' },
             ],
+            anim: {
+              kind: 'frames',
+              labels: { what: 'one sentence', small: 'joining word', verb: 'the next one' },
+              frames: [
+                {
+                  tab: 'Full stop',
+                  blocks: [['what', 'the server is down.'], ['verb', 'We are checking it']],
+                  end: '.',
+                  say: 'The server is down. We are checking it.',
+                  note: 'Two sentences: a full stop between them, and a capital letter to start the second.',
+                },
+                {
+                  tab: 'and',
+                  blocks: [['what', 'the server is down,'], ['small', 'and'], ['verb', 'we are checking it']],
+                  end: '.',
+                  say: 'The server is down, and we are checking it.',
+                  note: 'A comma alone cannot join two sentences. It needs a joining word. Many write "is down, we are checking".',
+                },
+                { tab: 'so', blocks: [['what', 'the server is down,'], ['small', 'so'], ['verb', 'we cannot test']], end: '.', say: 'The server is down, so we cannot test.', note: 'Before "so" or "but" with a full sentence after it, put a comma.' },
+                {
+                  tab: 'However',
+                  blocks: [['what', 'the fix works.'], ['small', 'However,'], ['verb', 'it is slow']],
+                  end: '.',
+                  say: 'The fix works. However, it is slow.',
+                  note: '"However" starts a new sentence and takes a comma after it. A comma before it is not enough.',
+                },
+              ],
+            },
           },
         ],
         coming: [],

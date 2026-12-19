@@ -97,5 +97,41 @@
     };
   }
 
-  EN.anim = { frames, mouth, beats, MOUTHS };
+  // A time line for a tense. spec: { kind: 'time', frames: [{ tab, say, note, marks: [mark] }] }
+  // mark: { k: 'point', at, label } an action at one moment · { k: 'span', from, to, label } an action going on ·
+  //       { k: 'link', from, to } a bridge from an earlier moment to a later one · { k: 'many', from, to, label } a habit.
+  // Positions run from -4 (far past) through 0 (now) to 4 (far future).
+  function time(el, spec) {
+    let cur = -1;
+    const X = v => 160 + v * 34, Y = 64;
+    el.innerHTML = `<div class="fr-tabs" role="group" aria-label="Versions of the sentence">${spec.frames.map((f, i) => `<button type="button" class="pick" data-fr="${i}" aria-pressed="false">${esc(f.tab)}</button>`).join('')}</div>
+      <svg class="tl-svg" viewBox="0 0 320 104" role="img" aria-label="Time line"><line x1="10" y1="${Y}" x2="310" y2="${Y}" class="tl-axis"/><path d="M304 ${Y - 5}l8 5-8 5" class="tl-axis" fill="none"/>
+        <line x1="${X(0)}" y1="${Y - 26}" x2="${X(0)}" y2="${Y + 10}" class="tl-now"/><text x="${X(0)}" y="${Y + 26}" class="tl-cap" text-anchor="middle">now</text>
+        <text x="16" y="${Y + 26}" class="tl-cap">past</text><text x="304" y="${Y + 26}" class="tl-cap" text-anchor="end">future</text><g class="tl-marks"></g></svg>
+      <div class="fr-say"><button type="button" class="round" data-fr-say aria-label="Hear the sentence">${PLAY}</button><div><div class="mono fr-text"></div><div class="fr-note"></div></div></div>`;
+    const g = el.querySelector('.tl-marks');
+    const mark = m => {
+      const lab = (x, t) => (t ? `<text x="${Math.max(30, Math.min(290, x))}" y="${Y - 34}" class="tl-lab" text-anchor="middle">${esc(t)}</text>` : '');
+      if (m.k === 'point') return `<circle cx="${X(m.at)}" cy="${Y}" r="7" class="tl-pt"/>${lab(X(m.at), m.label)}`;
+      if (m.k === 'span') return `<rect x="${X(m.from)}" y="${Y - 7}" width="${X(m.to) - X(m.from)}" height="14" rx="7" class="tl-span"/>${lab((X(m.from) + X(m.to)) / 2, m.label)}`;
+      if (m.k === 'many') { let o = ''; for (let v = m.from; v <= m.to; v++) o += `<circle cx="${X(v)}" cy="${Y}" r="4.5" class="tl-pt"/>`; return o + lab((X(m.from) + X(m.to)) / 2, m.label); }
+      if (m.k === 'link') { const a = X(m.from), b = X(m.to); return `<path d="M${a} ${Y - 9} Q${(a + b) / 2} ${Y - 44} ${b} ${Y - 9}" class="tl-link" fill="none"/>`; }
+      return '';
+    };
+    function show(i) {
+      const f = spec.frames[i]; if (!f || i === cur) return;
+      cur = i; g.innerHTML = f.marks.map(mark).join('');
+      if (!still()) [...g.children].forEach((n, k) => n.animate([{ opacity: 0, transform: 'translateY(-8px)' }, { opacity: 1, transform: 'none' }], { duration: 380, delay: k * 140, fill: 'backwards', easing: 'ease-out' }));
+      el.querySelectorAll('[data-fr]').forEach(b => b.setAttribute('aria-pressed', String(Number(b.dataset.fr) === i)));
+      el.querySelector('.fr-text').textContent = f.say; el.querySelector('.fr-note').textContent = f.note;
+    }
+    el.addEventListener('click', e => {
+      const t = e.target.closest('[data-fr]'); if (t) { show(Number(t.dataset.fr)); return; }
+      if (e.target.closest('[data-fr-say]') && EN.audio) EN.audio.speak(spec.frames[cur].say);
+    });
+    show(0);
+    return { show };
+  }
+  const draw = (el, spec) => (spec.kind === 'time' ? time(el, spec) : frames(el, spec));
+  EN.anim = { frames, time, draw, mouth, beats, MOUTHS };
 })(self);
