@@ -124,6 +124,13 @@ Not yet in the check (planned with the pronouncing dictionary, to be downloaded 
 
 ## Adding a week
 
+Week 1 was written by hand. Week 2 (2026-12-19) was written by three authors in parallel, one per pattern (two days each), from one brief, then read and edited by hand. That brief is kept beside this file as `author-brief-week-2.md`: copy it for the next week and change the story so far, the table of six days and the used word ids and slots. What made it work:
+- The outline is fixed before anyone writes: per day the scene, the pattern id and its mistake, the five words with their traps, the sound and its part. The week's sound definitions are written first, by hand.
+- Each author writes one plain data file (two days) and checks it alone, in a throwaway copy of `web/` where its days stand in as the week's first two, until the check is clean. Then a blind pass: answer every item without looking.
+- Their reports list what they were unsure of (a stress, a pair, a second right answer). Read those first.
+- The animation has one more block role since week 2: `when` (a time phrase). Mouth pictures: `v`, `w`, `th`, `s` (s and z), `t` (t and d).
+- Speaking slots of week 2 start with `su-`; together they are the learner's stand-up update.
+
 1. Write `js/weeks/wNN.js` to the contract. Set that week's `ready` in `js/plan.js` to the number of days written.
 2. Add the file to the registry `files`.
 3. Bump `VERSION` in `web/sw.js`.
@@ -132,4 +139,4 @@ Not yet in the check (planned with the pronouncing dictionary, to be downloaded 
 
 ## Not built yet
 
-Weeks 2 to 24, the exercise types `build`, `upgrade` and `role-play`, testing out of a pattern from the first check, the time-line animation for tenses, the voice diary, the weekly mission, and the mock interview.
+Weeks 3 to 24, the exercise types `build`, `upgrade` and `role-play`, testing out of a pattern from the first check, the time-line animation for tenses, the voice diary, the weekly mission, and the mock interview.

@@ -65,6 +65,8 @@
     v: { lips: [64, 34], open: [44, 12], teeth: 1, drop: 7, tongue: 0, alt: 'The mouth for v: the top teeth rest on the bottom lip' },
     w: { lips: [32, 36], open: [13, 12], teeth: 0, tongue: 0, alt: 'The mouth for w: the lips make a small round circle' },
     th: { lips: [60, 30], open: [42, 13], teeth: 1, tongue: 1, alt: 'The mouth for th: the tip of the tongue shows between the teeth' },
+    s: { lips: [64, 24], open: [46, 8], teeth: 1, tongue: 0, alt: 'The mouth for s and z: the teeth are almost closed and the lips are a little wide' },
+    t: { lips: [58, 28], open: [40, 11], teeth: 1, tongue: 0, alt: 'The mouth for t and d: the tongue stays hidden behind the top teeth' },
   };
   function mouth(el, key) {
     if (!el.querySelector('svg')) {

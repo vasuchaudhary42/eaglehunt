@@ -244,7 +244,7 @@ const COURSES = [
       "js/anim.js",
       "js/app.js",
       "js/diag.js",
-      "js/weeks/w01.js"
+      "js/weeks/w01.js", "js/weeks/w02.js"
     ],
   },
 ];
