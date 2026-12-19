@@ -203,7 +203,8 @@
     const p = [], s = v => typeof v === 'string' && v.trim().length > 0, plain = [];
     if (!/^[a-z][a-z0-9-]{1,30}$/.test(t.id || '')) p.push('bad id');
     if (!s(t.title) || !s(t.use)) p.push('needs title and use');
-    if (!Array.isArray(t.form) || t.form.length < 3 || t.form.length > 8 || !t.form.every(r => Array.isArray(r) && r.length === 3 && r.every(s))) p.push('form: 3 to 8 rows of [who or when, form, example]');
+    if (!Array.isArray(t.form) || t.form.length < 3 || t.form.length > (t.terms ? 13 : 8) || !t.form.every(r => Array.isArray(r) && r.length === 3 && r.every(s))) p.push('form: 3 to 8 rows of [who or when, form, example] (13 for a topic with terms: true)');
+    if (t.name !== undefined && !s(t.name)) p.push('name must be text');
     if (!Array.isArray(t.rules) || t.rules.length < 5 || t.rules.length > 8) p.push('rules: 5 to 8');
     (t.rules || []).forEach((r, i) => {
       if (!s(r.r) || !Array.isArray(r.ex) || r.ex.length < 1 || r.ex.length > 3 || !r.ex.every(s)) p.push(`rule ${i + 1}: needs r and 1 to 3 examples`);
@@ -225,7 +226,7 @@
     });
     plain.push(['use', t.use || '']);
     for (const [where, text] of plain) {
-      if (GR_JARGON.test(text)) p.push(`${where}: uses a grammar term a learner may not know: "${text}"`);
+      if (!t.terms && GR_JARGON.test(text)) p.push(`${where}: uses a grammar term a learner may not know: "${text}"`);
       for (const sent of String(text).split(/(?<=[.!?])\s+/)) if (sent.split(/\s+/).length > 28) p.push(`${where}: a sentence is longer than 28 words`);
     }
     return p;

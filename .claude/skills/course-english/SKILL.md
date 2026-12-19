@@ -24,7 +24,7 @@ Started 2026-12-17. The plan the owner approved is in `~/.claude/plans/memoized-
 | `js/plan.js` | `STAGES`, the 24 `WEEKS` (situation, 3 patterns, sounds, talk opener, `ready` = days written), `TALKS`, `dayOf`, `weekOf` |
 | `js/weeks/wNN.js` | One week of lessons. Calls `EN.addWeek(n, W)` |
 | `js/diag.js` | The first check ("day 0"): 22 pattern items tagged `p: [week, index]`, 6 word items, 8 sound pairs with a `name`, 6 stress items, one paragraph. Never reorder a list: ids `g0.e01`... are saved |
-| `js/grammar.js` | The grammar handbook: 25 topics in 6 groups, each with a form table, rules, common mistakes and 12 practice items |
+| `js/grammar.js` | The grammar handbook: the 40-topic syllabus in 8 groups, each topic with a form table, rules, common mistakes and 12 practice items |
 | `js/audio.js` | Browser voices, recording, takes in IndexedDB, loudness analysis, the word check, the camera mirror |
 | `js/anim.js` | The sentence-block animation, the mouth picture, the word-stress beats |
 | `js/app.js` | The views and the session |
@@ -90,15 +90,17 @@ Item ids are given by `addWeek`: `d001.q1` (story question), `d001.pr` (predict)
 **The owner's request, 2026-12-19:** "English grammar rules, then their practice", and "the main English grammar used on a daily basis". It is the first card on the Grammar tab, above the course's 72 patterns, and it is independent of the daily session.
 
 ```
-EN.GRAMMAR = { groups: [{ name, topics: [topic] }] }
-topic = { id, title, use, form[3-8 rows of [who or when, form, example]], rules[5-8 of { r, ex[1-3], not? }], traps[2-4 of { wrong, right, note }], practice[12] }
+EN.GRAMMAR = { groups: [{ name, topics: [topic], coming: [{ id, name }], order: [ids] }] }
+topic = { id, name, terms?, title, use, form[3-8 rows of [who or when, form, example]], rules[5-8 of { r, ex[1-3], not? }], traps[2-4 of { wrong, right, note }], practice[12] }
 ```
 
 - `#grammar/t/<id>` shows the page; "Practise it" runs the 12 items. A wrong answer goes to the mistake bank. The best score is the unit `h.<id>` in `english.p` (`k`: right, total) and each run is logged as `k: 'grammar'`.
 - Practice items are `choose`, `fill`, `fix`, `order` or `place` only, at most 5 `choose`, each with a `why`. Their ids are `gr.<id>.01` ... by position: never reorder or remove one, add at the end.
 - `EN.checkTopic` (engine.js) is the rule set; the check runs it on every topic. It also rejects grammar terms (adverb, tense, clause, pronoun...): the handbook speaks in plain words ("the third form", "small words like in, on, at").
 - It teaches standard international English. A sentence that good speakers say is never marked wrong: where British and American usage differ, both are accepted.
-- Written by five authors from one brief (`author-brief-handbook.md`, beside this file), then read and edited by hand. To add a topic, write it to that brief and put it in a group.
+- **The baseline comes first (owner, 2026-12-19: "First think about baseline or topic we going to cover, then fill").** The 40 topics and their order are fixed in one list (the build script that assembles `grammar.js`); a topic not written yet is a `coming` entry and shows on the page as "coming". `name` is the standard school name the learner searches for ("Present perfect tense", "Articles: a, an, the"); `title` is the plain one. The owner could not find "tense" when only plain titles were shown.
+- `terms: true` (the tenses chart, parts of speech and the three extra tense topics) lets a topic use grammar terms, each explained in plain words where it first appears, and a form table of up to 13 rows.
+- Written by eight authors from one brief (`author-brief-handbook.md`, beside this file), then read and edited by hand. To add a topic, write it to that brief and put it in a group.
 
 ## What is saved
 

@@ -184,7 +184,8 @@ for (const [n, W] of Object.entries(EN.WEEKS)) {
 {
   const G = require('./js/grammar.js'), seen = new Set();
   let topics = 0, gItems = 0;
-  ok(Array.isArray(G.groups) && G.groups.length >= 1 && G.groups.every(g => str(g.name) && Array.isArray(g.topics) && g.topics.length), 'handbook: every group needs a name and topics');
+  ok(Array.isArray(G.groups) && G.groups.length >= 1 && G.groups.every(g => str(g.name) && Array.isArray(g.topics) && (g.topics.length || (g.coming || []).length)), 'handbook: every group needs a name and topics');
+  for (const g of G.groups) for (const c of g.coming || []) { ok(str(c.id) && str(c.name), `handbook: a coming topic needs id and name`); ok(!seen.has(c.id), `handbook: ${c.id} is both written and coming`); seen.add(c.id); }
   for (const g of G.groups) for (const t of g.topics) {
     topics++;
     ok(!seen.has(t.id), `handbook: topic id ${t.id} is used twice`); seen.add(t.id);

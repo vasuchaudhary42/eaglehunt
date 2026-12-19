@@ -653,7 +653,7 @@
     const all = TOPICS(), k = all.findIndex(x => x.id === id), t = all[k];
     if (!t) return false;
     const best = P[EN.topicKey(t.id)], prev = all[k - 1], nxt = all[k + 1];
-    paint(`<div><p class="kick">Everyday grammar · ${k + 1} of ${all.length}${best && best.k ? ` · best ${best.k[0]} of ${best.k[1]}` : ''}</p><h1>${esc(t.title)}</h1></div>
+    paint(`<div><p class="kick">${esc(t.name || 'Everyday grammar')} · ${k + 1} of ${all.length}${best && best.k ? ` · best ${best.k[0]} of ${best.k[1]}` : ''}</p><h1>${esc(t.title)}</h1></div>
       <p>${esc(t.use)}</p>
       <section class="card"><h2>The form</h2><div class="ftab">${t.form.map(r => `<span>${esc(r[0])}</span><span class="f">${esc(r[1])}</span><span class="x">${esc(r[2])}</span>`).join('')}</div></section>
       <section class="card" style="gap:0"><h2 style="padding-bottom:8px">The rules</h2>${t.rules.map((r, i) => `<div class="rule"><b>${i + 1}. ${esc(r.r)}</b><div class="exs">${r.ex.map(e => `<span>${esc(e)}</span>`).join('')}</div>${r.not ? `<span class="no strike small">${esc(r.not)}</span>` : ''}</div>`).join('')}</section>
@@ -712,8 +712,8 @@
         ${days.length ? `<div class="glinks">${days.map(d => `<a href="#grammar/d/${d.n}">${esc(d.pattern.name)}</a>`).join('')}</div>` : ''}</div>`;
     };
     paint(`<div><p class="kick">Rules first, then practice. Open at any time.</p><h1>Grammar</h1></div>
-      ${EN.GRAMMAR ? `<section class="card" style="gap:0"><div style="padding-bottom:4px"><h2>Everyday grammar: ${TOPICS().length} rules, each with practice</h2><p class="small kick">The grammar you use every day. Read the rules, see the common mistakes, then answer 12 questions.</p></div>
-        ${EN.GRAMMAR.groups.map(g => `<div class="wk"><div class="hd"><span>${esc(g.name)}</span></div><div class="lst days">${g.topics.map(t => { const b = P[EN.topicKey(t.id)]; return `<a href="#grammar/t/${t.id}"><div class="grow"><b>${esc(t.title)}</b><div class="small kick">${esc(t.use)}</div></div>${b && b.k ? `<span class="tag ${b.k[0] >= b.k[1] - 1 ? 'ok' : 'on'}">${b.k[0]} of ${b.k[1]}</span>` : '<span class="tag">open</span>'}</a>`; }).join('')}</div></div>`).join('')}</section>
+      ${EN.GRAMMAR ? `<section class="card" style="gap:0"><div style="padding-bottom:4px"><h2>English grammar: the full syllabus</h2><p class="small kick">${TOPICS().length} of ${TOPICS().length + EN.GRAMMAR.groups.reduce((n, g) => n + (g.coming || []).length, 0)} topics written. Each one: the rules, the common mistakes, then 12 questions.</p></div>
+        ${EN.GRAMMAR.groups.map(g => `<div class="wk"><div class="hd"><span>${esc(g.name)}</span></div><div class="lst days">${(g.order || g.topics.map(t => t.id)).map(id => g.topics.find(t => t.id === id) || (g.coming || []).find(c => c.id === id)).filter(Boolean).map(t => { if (!t.title) return `<div><div class="grow"><b class="kick">${esc(t.name)}</b></div><span class="tag">coming</span></div>`; const b = P[EN.topicKey(t.id)]; return `<a href="#grammar/t/${t.id}"><div class="grow"><b>${esc(t.name || t.title)}</b><div class="small kick">${esc(t.name ? t.title : t.use)}</div></div>${b && b.k ? `<span class="tag ${b.k[0] >= b.k[1] - 1 ? 'ok' : 'on'}">${b.k[0]} of ${b.k[1]}</span>` : '<span class="tag">open</span>'}</a>`; }).join('')}</div></div>`).join('')}</section>
       <div><h2>The course's 72 sentence patterns</h2><p class="small kick">Each one starts from a common mistake. The daily session teaches them in this order.</p></div>` : ''}
       <p class="small">Open any lesson that is written, in any order and as often as you like. It does not change your daily session.${watch.size ? ' "watch" marks what you missed in the first check.' : ''}</p>
       ${PLAN.STAGES.map(st => `<section class="card" style="gap:0"><div style="padding-bottom:8px"><h2>Stage ${st.n}: ${esc(st.name)}</h2></div>
