@@ -180,6 +180,22 @@ for (const [n, W] of Object.entries(EN.WEEKS)) {
   ok(gp.words.length >= 60 && gp.words.length <= 110 && gp.marks >= gp.words.length / 9, `first check: the paragraph has ${gp.words.length} words and ${gp.marks} pause marks`);
 }
 
+/* ---------- the grammar handbook (js/grammar.js) ---------- */
+{
+  const G = require('./js/grammar.js'), seen = new Set();
+  let topics = 0, gItems = 0;
+  ok(Array.isArray(G.groups) && G.groups.length >= 1 && G.groups.every(g => str(g.name) && Array.isArray(g.topics) && g.topics.length), 'handbook: every group needs a name and topics');
+  for (const g of G.groups) for (const t of g.topics) {
+    topics++;
+    ok(!seen.has(t.id), `handbook: topic id ${t.id} is used twice`); seen.add(t.id);
+    ok(UNIT.test(EN.topicKey(t.id)), `handbook: ${t.id} is not a valid unit id`);
+    EN.checkTopic(t).forEach(m => fail(`handbook ${t.id}: ${m}`));
+    EN.addItems(`gr.${t.id}.`, t.practice || [], 'grammar').forEach(it => { ok(!itemIds.has(it.id), `handbook: id ${it.id} is used twice`); itemIds.add(it.id); gItems++; });
+  }
+  ok(!/[ऀ-ॿ]/.test(fs.readFileSync(path.join(ROOT, 'js/grammar.js'), 'utf8')), 'handbook: contains Devanagari text');
+  console.log(`Handbook: ${topics} topics, ${gItems} practice items.`);
+}
+
 // plain words: short sentences, no grammar jargon
 for (const [where, text] of plainWords) {
   if (JARGON.test(text)) fail(`${where}: uses a grammar term a learner may not know: "${text}"`);

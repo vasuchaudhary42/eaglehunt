@@ -648,7 +648,40 @@
   }
 
   /* ---------------- Grammar: the 72 patterns, and every written lesson, open at any time ---------------- */
+  const TOPICS = () => (EN.GRAMMAR ? EN.GRAMMAR.groups.flatMap(g => g.topics) : []);
+  function viewTopic(id) {
+    const all = TOPICS(), k = all.findIndex(x => x.id === id), t = all[k];
+    if (!t) return false;
+    const best = P[EN.topicKey(t.id)], prev = all[k - 1], nxt = all[k + 1];
+    paint(`<div><p class="kick">Everyday grammar · ${k + 1} of ${all.length}${best && best.k ? ` · best ${best.k[0]} of ${best.k[1]}` : ''}</p><h1>${esc(t.title)}</h1></div>
+      <p>${esc(t.use)}</p>
+      <section class="card"><h2>The form</h2><div class="ftab">${t.form.map(r => `<span>${esc(r[0])}</span><span class="f">${esc(r[1])}</span><span class="x">${esc(r[2])}</span>`).join('')}</div></section>
+      <section class="card" style="gap:0"><h2 style="padding-bottom:8px">The rules</h2>${t.rules.map((r, i) => `<div class="rule"><b>${i + 1}. ${esc(r.r)}</b><div class="exs">${r.ex.map(e => `<span>${esc(e)}</span>`).join('')}</div>${r.not ? `<span class="no strike small">${esc(r.not)}</span>` : ''}</div>`).join('')}</section>
+      <section class="card"><h2>Common mistakes</h2>${t.traps.map(x => `<div class="trap"><span class="strike">${esc(x.wrong)}</span><b>${esc(x.right)}</b><span class="small">${esc(x.note)}</span></div>`).join('')}</section>
+      <div id="run"><button type="button" class="btn" data-a="practise">Practise it · ${t.practice.length} questions</button></div>
+      <div class="two">${prev ? `<a class="btn ghost" href="#grammar/t/${prev.id}">Back: ${esc(prev.title)}</a>` : '<span></span>'}${nxt ? `<a class="btn ghost" href="#grammar/t/${nxt.id}">Next: ${esc(nxt.title)}</a>` : '<span></span>'}</div>
+      <a class="btn ghost" href="#grammar">All grammar</a>`, {
+      practise: () => {
+        const t0 = Date.now();
+        RUN = Runner($('run'), t.practice, {
+          label: 'Question', src: 'grammar', again: true,
+          onItem: (it, ok) => { if (!ok) { EN.bankAdd(P, it.id, today()); saveP(); } },
+          onFlag: it => { EN.bankDrop(P, it.id); saveP(); },
+          onEnd: r => {
+            RUN = null;
+            const key = EN.topicKey(t.id), old = P[key], mins = Math.max(1, Math.round((Date.now() - t0) / 60000));
+            if (!old || !old.k || r.right >= old.k[0]) P[key] = { s: true, d: (old && old.d) || today(), r: true, v: 0, n: null, t: mins, k: [r.right, r.total] };
+            saveP(); logIt({ slug: key, k: 'grammar', mins, right: r.right, total: r.total });
+            $('run').innerHTML = `<p class="msg good"><b>${r.right} of ${r.total}</b> right the first time. A wrong answer is in your mistake bank and returns in the warm-up.</p><button type="button" class="btn ghost" data-a="practise">Practise again</button>`;
+          },
+        });
+        $('run').scrollIntoView({ behavior: 'smooth', block: 'start' });
+      },
+    });
+    return true;
+  }
   function viewGrammar(a, b) {
+    if (a === 't' && viewTopic(b)) return;
     const day = a === 'd' ? EN.day(Number(b)) : null;
     if (day) {
       const p = day.pattern;
@@ -678,7 +711,10 @@
         <span class="strike small">${esc(fx[0])}</span><span class="small">${esc(fx[1])}</span>
         ${days.length ? `<div class="glinks">${days.map(d => `<a href="#grammar/d/${d.n}">${esc(d.pattern.name)}</a>`).join('')}</div>` : ''}</div>`;
     };
-    paint(`<div><p class="kick">72 sentence patterns. Each one starts from a common mistake.</p><h1>Grammar</h1></div>
+    paint(`<div><p class="kick">Rules first, then practice. Open at any time.</p><h1>Grammar</h1></div>
+      ${EN.GRAMMAR ? `<section class="card" style="gap:0"><div style="padding-bottom:4px"><h2>Everyday grammar: ${TOPICS().length} rules, each with practice</h2><p class="small kick">The grammar you use every day. Read the rules, see the common mistakes, then answer 12 questions.</p></div>
+        ${EN.GRAMMAR.groups.map(g => `<div class="wk"><div class="hd"><span>${esc(g.name)}</span></div><div class="lst days">${g.topics.map(t => { const b = P[EN.topicKey(t.id)]; return `<a href="#grammar/t/${t.id}"><div class="grow"><b>${esc(t.title)}</b><div class="small kick">${esc(t.use)}</div></div>${b && b.k ? `<span class="tag ${b.k[0] >= b.k[1] - 1 ? 'ok' : 'on'}">${b.k[0]} of ${b.k[1]}</span>` : '<span class="tag">open</span>'}</a>`; }).join('')}</div></div>`).join('')}</section>
+      <div><h2>The course's 72 sentence patterns</h2><p class="small kick">Each one starts from a common mistake. The daily session teaches them in this order.</p></div>` : ''}
       <p class="small">Open any lesson that is written, in any order and as often as you like. It does not change your daily session.${watch.size ? ' "watch" marks what you missed in the first check.' : ''}</p>
       ${PLAN.STAGES.map(st => `<section class="card" style="gap:0"><div style="padding-bottom:8px"><h2>Stage ${st.n}: ${esc(st.name)}</h2></div>
         ${PLAN.WEEKS.filter(w => w.n >= st.weeks[0] && w.n <= st.weeks[1]).map(w => `<div class="wk"><div class="hd"><span>${w.n}. ${esc(w.situation)}</span>${w.ready ? '' : '<span class="tag">lessons coming</span>'}</div>${w.patterns.map((name, i) => row(w, name, i)).join('')}</div>`).join('')}</section>`).join('')}`, {});
@@ -944,6 +980,7 @@
 
   // Week files are loaded here, not by script tags, so a new week needs no change to index.html.
   const loadWeek = n => new Promise((res, rej) => { const s = document.createElement('script'); s.src = `js/weeks/w${String(n).padStart(2, '0')}.js`; s.onload = res; s.onerror = () => rej(new Error(`week ${n}`)); document.head.appendChild(s); });
+  TOPICS().forEach(t => EN.addItems(`gr.${t.id}.`, t.practice, 'grammar'));
   if (EN.DIAG) { const G = EN.DIAG; EN.addItems('g0.e', G.errors, 'diag'); EN.addItems('g0.w', G.words, 'diag'); EN.addItems('g0.s', G.sounds, 'diag'); EN.addItems('g0.t', G.stress, 'diag'); }
   Promise.all(PLAN.WEEKS.filter(w => w.ready).map(w => loadWeek(w.n))).then(route, () => { view.innerHTML = '<p class="msg bad">The course could not be loaded. Check your connection and reload the page.</p>'; });
 })();

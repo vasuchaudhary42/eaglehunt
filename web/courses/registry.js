@@ -243,7 +243,7 @@ const COURSES = [
       "js/audio.js",
       "js/anim.js",
       "js/app.js",
-      "js/diag.js",
+      "js/diag.js", "js/grammar.js",
       "js/weeks/w01.js", "js/weeks/w02.js"
     ],
   },

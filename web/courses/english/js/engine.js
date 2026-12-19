@@ -196,6 +196,40 @@
     }
     return out;
   }
+  // The grammar handbook (js/grammar.js). A topic's practice items get the ids gr.<topic>.01 ...; its score is the unit h.<topic>.
+  const topicKey = id => `h.${id}`;
+  const GR_JARGON = /\b(auxiliar|determiner|copula|participle|conjugat|gerund|infinitive|transitive|predicate|syntax|morpholog|subject-verb|adverb|adjective|preposition|stative|clause|tense\b|pronoun|modal)/i;
+  function checkTopic(t) {
+    const p = [], s = v => typeof v === 'string' && v.trim().length > 0, plain = [];
+    if (!/^[a-z][a-z0-9-]{1,30}$/.test(t.id || '')) p.push('bad id');
+    if (!s(t.title) || !s(t.use)) p.push('needs title and use');
+    if (!Array.isArray(t.form) || t.form.length < 3 || t.form.length > 8 || !t.form.every(r => Array.isArray(r) && r.length === 3 && r.every(s))) p.push('form: 3 to 8 rows of [who or when, form, example]');
+    if (!Array.isArray(t.rules) || t.rules.length < 5 || t.rules.length > 8) p.push('rules: 5 to 8');
+    (t.rules || []).forEach((r, i) => {
+      if (!s(r.r) || !Array.isArray(r.ex) || r.ex.length < 1 || r.ex.length > 3 || !r.ex.every(s)) p.push(`rule ${i + 1}: needs r and 1 to 3 examples`);
+      if (r.not !== undefined && (!s(r.not) || (r.ex || []).some(e => same(e, r.not)))) p.push(`rule ${i + 1}: "not" must be a wrong sentence, different from the examples`);
+      plain.push([`rule ${i + 1}`, r.r]);
+    });
+    if (!Array.isArray(t.traps) || t.traps.length < 2 || t.traps.length > 4 || !t.traps.every(x => s(x.wrong) && s(x.right) && s(x.note) && !same(x.wrong, x.right))) p.push('traps: 2 to 4, each with wrong, right, note');
+    (t.traps || []).forEach((x, i) => plain.push([`trap ${i + 1}`, x.note || '']));
+    const pr = t.practice || [];
+    if (pr.length !== 12) p.push(`practice: ${pr.length} items, not 12`);
+    if (new Set(pr.map(x => x.t)).size < 4) p.push('practice: fewer than 4 exercise types');
+    if (pr.filter(x => x.t === 'choose').length > 5) p.push('practice: more than 5 "choose" items');
+    pr.forEach((it, i) => {
+      const k = `practice ${i + 1}`;
+      if (!['choose', 'fill', 'fix', 'order', 'place'].includes(it.t)) p.push(`${k}: type "${it.t}" is not allowed here`);
+      validate(Object.assign({ id: 'x' }, it)).forEach(m => p.push(`${k}: ${m}`));
+      if (!s(it.why)) p.push(`${k}: no why`);
+      plain.push([k, it.why || '']);
+    });
+    plain.push(['use', t.use || '']);
+    for (const [where, text] of plain) {
+      if (GR_JARGON.test(text)) p.push(`${where}: uses a grammar term a learner may not know: "${text}"`);
+      for (const sent of String(text).split(/(?<=[.!?])\s+/)) if (sent.split(/\s+/).length > 28) p.push(`${where}: a sentence is longer than 28 words`);
+    }
+    return p;
+  }
   const checkKey = week => `c.w${String(week).padStart(2, '0')}`;
 
   /* ---------------- writing ----------------
@@ -467,7 +501,7 @@
     TOTAL_DAYS, SECONDS, TYPES, BANK_GAPS, review: R,
     norm, same, esc, cap, parseStory,
     check, answerText, orderText, placeText, accepted, validate, shuffle,
-    WEEKS, DAYS, WORDS, INDEX, dayId, addWeek, addItems, checkItems, checkKey, checkWriting, dayTime, day: n => DAYS[n] || null, item: id => INDEX[id] || null, word: id => WORDS[id] || null,
+    WEEKS, DAYS, WORDS, INDEX, dayId, addWeek, addItems, checkItems, checkKey, topicKey, checkTopic, checkWriting, dayTime, day: n => DAYS[n] || null, item: id => INDEX[id] || null, word: id => WORDS[id] || null,
     align, scoreReading, pace, voiced, pausesAtMarks,
     dayKey, isDayDone, currentDay, finishDay, bankAdd, bankResult, bankDrop, wordResult, warmup, counts, streak,
     partnerPrompt, parseReport, reportItem,
