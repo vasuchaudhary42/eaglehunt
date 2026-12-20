@@ -114,7 +114,7 @@
   function line(el, text, end) {
     const toks = String(text).split(/\s+/).filter(Boolean);
     el.innerHTML = `<span class="tune">${toks.map(t => t === '|' ? '<span class="tp" aria-label="pause">|</span>'
-      : t[0] === '*' ? `<span class="tw st">${esc(t.slice(1))}</span>` : t[0] === '~' ? `<span class="tw wk">${esc(t.slice(1))}</span>` : `<span class="tw">${esc(t)}</span>`).join(' ')}${end ? `<span class="tend ${end === 'up' ? 'up' : 'down'}" aria-label="the voice goes ${end}">${end === 'up' ? '&#8599;' : '&#8600;'}</span>` : ''}</span>`;
+      : t[0] === '*' ? `<span class="tw st">${esc(t.slice(1))}</span>` : t[0] === '~' ? `<span class="tw wq">${esc(t.slice(1))}</span>` : `<span class="tw">${esc(t)}</span>`).join(' ')}${end ? `<span class="tend ${end === 'up' ? 'up' : 'down'}" aria-label="the voice goes ${end}">${end === 'up' ? '&#8599;' : '&#8600;'}</span>` : ''}</span>`;
     const strong = [...el.querySelectorAll('.tw.st')];
     return {
       pulse() {

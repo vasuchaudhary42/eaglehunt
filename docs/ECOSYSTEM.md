@@ -6,7 +6,7 @@ Updated 2026-12-14. Rule: everything runs on free plans, for one user (the owner
 
 A personal study space for interview preparation. You name a subject, AI builds a full course, and you study from the website or your phone, with one progress record.
 
-Today: three courses, **data structures and algorithms** (19 topics, 323 problems, each explained, tested and animated), **Python for JavaScript developers** (21 chapters of notes in two tracks, added 2026-12-16 from the owner's own notes) and **English for your career** (a daily speaking session for 24 weeks, started 2026-12-17; weeks 1 and 2 are written). Later: more courses, progress saved in PostgreSQL, and the app on Android and iOS.
+Today: three courses, **data structures and algorithms** (19 topics, 323 problems, each explained, tested and animated), **Python for JavaScript developers** (21 chapters of notes in two tracks, added 2026-12-16 from the owner's own notes) and **English for your career** (a daily speaking session for 24 weeks, started 2026-12-17; weeks 1 to 8, Stage 1, are written, with three books: Sounds, Speaking and Writing). Later: more courses, progress saved in PostgreSQL, and the app on Android and iOS.
 
 ## 2. The parts, all free
 

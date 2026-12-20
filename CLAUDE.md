@@ -1,6 +1,6 @@
 # EagleHunt
 
-A personal study space for interview preparation. AI writes the courses; the owner studies from them on the web and on the phone (installed from the browser). Today it holds three courses: DSA (19 topics, 323 problems, each explained, tested and animated), Python (21 chapters of notes in two tracks) and English for your career (24 weeks of daily sessions; weeks 1 and 2 are written, the rest is being written). More courses are added later, each in its own folder, built the same way.
+A personal study space for interview preparation. AI writes the courses; the owner studies from them on the web and on the phone (installed from the browser). Today it holds three courses: DSA (19 topics, 323 problems, each explained, tested and animated), Python (21 chapters of notes in two tracks) and English for your career (24 weeks of daily sessions; weeks 1 to 8 are written, the rest is being written; plus the Sounds, Speaking and Writing books). More courses are added later, each in its own folder, built the same way.
 
 The web app is static (no build step, works offline) and lives in `web/`. Everything runs on free plans: a Cloudflare Worker serves `web/` as static assets at https://eaglehunt.vasuchaudhary42.workers.dev (deployed on every push to `main`), the same Worker runs the API (`api/`) at `/api/*`, Neon holds PostgreSQL. Design: `docs/ECOSYSTEM.md`.
 

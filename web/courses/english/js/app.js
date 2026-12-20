@@ -1362,13 +1362,17 @@
     const gStep = gi >= 0 ? { c: 'grammar', t: `Grammar: ${gTitle(gd[gi])}`, s: `Day ${gi + 1} of ${gd.length} · rules, animation, 12 questions`, m: 12, href: gHref(gd[gi], gi), done: didToday('grammar') } : null;
     if (gStep) (day ? extra : core).push(gStep);
     const wd = WDAYS().find(x => x.x.words.some(w => !w.lesson && !wst(w.id)));
-    if (wd) core.push({ c: 'words', t: `8 new words: ${wd.x.name}`, s: wd.l.name, m: 8, href: `#words/s/${wd.x.id}`, done: didToday('words') });
+    // A lesson day is already a full 20 to 30 minutes: its own words, sound and paragraph read aloud. Then the
+    // lesson is the whole core and everything else waits under "more time", so the promise of the plan holds.
+    const side = day ? extra : core;
+    if (wd) side.push({ c: 'words', t: `8 new words: ${wd.x.name}`, s: wd.l.name, m: 8, href: `#words/s/${wd.x.id}`, done: didToday('words') });
     const fb = BOOKS().find(b => b.id === FOCUS[new Date().getDay()]) || BOOKS()[0];
-    BOOKS().forEach(b => { const u = bUnits(b).find(x => !uDone(x)); if (!u) return; const st = { c: b.id, t: `${b.name}: ${u.title}`, s: `Unit ${bUnits(b).indexOf(u) + 1} of ${bUnits(b).length}`, m: 10, href: `#unit/${u.id}`, done: didToday('unit', 'b.' + (b.id === 'sounds' ? 'sn-' : b.id === 'speaking' ? 'sp-' : 'wr-')) }; (b === fb ? core : extra).push(st); });
+    BOOKS().forEach(b => { const u = bUnits(b).find(x => !uDone(x)); if (!u) return; const st = { c: b.id, t: `${b.name}: ${u.title}`, s: `Unit ${bUnits(b).indexOf(u) + 1} of ${bUnits(b).length}`, m: 10, href: `#unit/${u.id}`, done: didToday('unit', 'b.' + (b.id === 'sounds' ? 'sn-' : b.id === 'speaking' ? 'sp-' : 'wr-')) }; (b === fb ? side : extra).push(st); });
     const np = nextPassage();
-    if (np) core.push({ c: 'read', t: `Read aloud: ${np.x.title}`, s: `Passage ${np.n} of 60 · your voice, out loud`, m: 6, href: `#read/p/${np.x.id}`, done: didToday('read', 'p.') });
+    if (np) side.push({ c: 'read', t: `Read aloud: ${np.x.title}`, s: `Passage ${np.n} of 60 · your voice, out loud`, m: 6, href: `#read/p/${np.x.id}`, done: didToday('read', 'p.') });
     const l = LISTS().find(x => { const st = P['q.' + x.id]; return !st || !st.r; });
     if (l) extra.push({ c: 'lists', t: `Ten rows: ${l.name}`, s: 'A list to know by heart', m: 5, href: `#grammar/l/${l.id}`, done: didToday('list') });
+    if (day) { const i = extra.findIndex(x => x.c === fb.id); if (i > 0) extra.unshift(extra.splice(i, 1)[0]); }   // the book of the day first
     extra.push({ c: 'play', t: 'A three-minute game', s: 'Word sprint, pairs, sentence rush', m: 3, href: '#play', done: didToday('game') });
     return { n, day, cp, warm, cur, core, extra };
   }
@@ -1383,7 +1387,7 @@
     const talkWeek = PLAN.TALKS.find(t => t.week === wk), talkCard = talkWeek && !talkDone(talkWeek.id) ? `<a class="step" data-c="talk" href="#talk/${talkDone('base') ? talkWeek.id : 'base'}"><span class="ic">${UI.talk}</span><span class="grow"><b>This week's talk: ${esc(talkDone('base') ? talkWeek.topic.replace(/\.$/, '') : 'find your real mistakes')}</b><span>Ten minutes of real conversation with ChatGPT or Claude, once a week</span></span><span class="chev">${UI.chev}</span></a>` : '';
     paint(`<div><p class="kick">${new Date().toLocaleDateString(undefined, { weekday: 'long', day: 'numeric', month: 'long' })}</p><h1>${hour < 12 ? 'Good morning' : hour < 17 ? 'Good afternoon' : 'Good evening'}${name ? ', ' + esc(name) : ''}</h1></div>
       <div class="today2"><div class="ta">
-      <section class="hero"><div><p class="hk">Week ${sw} of 24 · ${esc(PLAN.WEEKS[sw - 1].situation)}</p><h2>${nextStep ? (left <= 30 ? `${left} minutes to finish today` : `Today's plan: about ${left} minutes`) : 'Today is done. Well earned.'}</h2><p class="hs">${pl.core.filter(s => s.done).length} of ${pl.core.length} steps done${pl.day ? '' : n ? ` · lesson ${n} is being written` : ''}</p></div>
+      <section class="hero"><div><p class="hk">Week ${sw} of 24 · ${esc(PLAN.WEEKS[sw - 1].situation)}</p><h2>${nextStep ? (left <= 30 ? `${left} minutes to finish today` : `Today's plan: about ${left} minutes`) : 'Today is done. Well earned.'}</h2><p class="hs">${pl.core.filter(s => s.done).length} of ${pl.core.length} ${pl.core.length === 1 ? 'step' : 'steps'} done${pl.day ? '' : n ? ` · lesson ${n} is being written` : ''}</p></div>
         ${ring(xpToday(), XP.goal, 'daily goal')}${strip}${cta}</section>
       ${first}
       </div><div class="tb">

@@ -236,7 +236,8 @@
 
   /* ---------------- writing ----------------
      A machine cannot mark free writing. It can check the shape: enough sentences, capitals, end marks, and that
-     the day's pattern is there. task: { min, need: [{ label, any | start (+ n) | re }], avoid: [{ label, any }] } */
+     the day's pattern is there. task: { min, need: [{ label, any | start (+ n) | re }], avoid: [{ label, any | begins }] }
+     `begins` flags a phrase only where a sentence starts with it: "How to fix it?" but not "I know how to fix it." */
   const sentencesOf = text => (String(text || '').replace(/\s+/g, ' ').trim().match(/[^.!?]+[.!?]+["')\]]*|[^.!?]+$/g) || []).map(s => s.trim()).filter(Boolean);
   function checkWriting(task, text) {
     const sents = sentencesOf(text), n = ' ' + norm(text) + ' ', min = task.min || 2, out = [];
@@ -251,7 +252,8 @@
       const hit = c.re ? new RegExp(c.re).test(n.trim()) : c.start ? sents.filter(s => c.start.includes(norm(s).split(' ')[0])).length >= (c.n || 1) : hasAny(c.any);
       out.push({ ok: hit, text: c.label });
     }
-    for (const c of task.avoid || []) out.push({ ok: !hasAny(c.any), text: c.label });
+    const begins = list => sents.some(s => list.some(p => (norm(s) + ' ').startsWith(norm(p) + ' ')));
+    for (const c of task.avoid || []) out.push({ ok: !(c.begins ? begins(c.begins) : hasAny(c.any)), text: c.label });
     return { sentences: sents.length, words: norm(text).split(' ').filter(Boolean).length, checks: out, ok: out.every(x => x.ok) };
   }
   // Seconds per step of a day, and the total with a warm-up of `warm` items.

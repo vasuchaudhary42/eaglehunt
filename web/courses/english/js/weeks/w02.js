@@ -1347,7 +1347,7 @@
             { label: 'A time word for now: today, now, this week, currently or at the moment', any: ['today', 'now', 'this week', 'this month', 'currently', 'at the moment'] },
             { label: 'A word for a habit: usually, normally, always or every', any: ['usually', 'normally', 'always', 'often', 'every'] },
           ],
-          avoid: [{ label: 'No "I am usually working", and no "this week I work"', any: ['i am usually working', 'usually i am working', 'i am working every day', 'this week i work'] }],
+          avoid: [{ label: 'No "I am usually working": a habit takes "I usually work"', any: ['i am usually working', 'usually i am working', 'i am always working', 'i am often working'] }],
           model: 'I usually work on the search page. I fix two or three bugs every day. This week I am working on the payment page with my team lead. Today we are testing the new form together.',
         },
         speak: {
@@ -1624,7 +1624,7 @@
             { label: 'know, understand, need or want in the simple form, after "I"', re: '\\bi (do not )?(know|understand|need|want)\\b' },
             { label: '"by" before the day you want to finish', any: ['by'] },
           ],
-          avoid: [{ label: 'No -ing on know, understand, need, want or have', any: ['knowing', 'understanding', 'needing', 'wanting', 'am having', 'am not having', 'are having'] }],
+          avoid: [{ label: 'No -ing on know, understand, need, want or have', any: ['am knowing', 'is knowing', 'are knowing', 'am understanding', 'is understanding', 'are understanding', 'am needing', 'is needing', 'are needing', 'am wanting', 'is wanting', 'are wanting', 'am having access', 'am having experience', 'am having a doubt', 'am having two', 'am not having access'] }],
           model: "Today I am working on the export for the reports page. I know how the old export works. I don't understand the new file format yet. I need a sample file from the client. I want to finish the first version by Wednesday.",
         },
         speak: {
@@ -1656,7 +1656,7 @@
           { label: 'A question with "do" or "does"', re: '\\b(do|does) (you|we|they|he|she|it|the|i|anyone|anybody|someone|everyone|my|our|your|this|that)\\b' },
         ],
         avoid: [
-          { label: 'No -ing on know, understand, need or want', any: ['knowing', 'understanding', 'needing', 'wanting', 'am having'] },
+          { label: 'No -ing on know, understand, need or want', any: ['am knowing', 'is knowing', 'are knowing', 'am understanding', 'is understanding', 'are understanding', 'am needing', 'is needing', 'are needing', 'am wanting', 'is wanting', 'are wanting', 'am having access', 'am having experience', 'am having a doubt', 'am having two'] },
           { label: "No \"does not works\", no \"he don't\", no \"always is\"", any: ['does not works', 'does not knows', 'does not has', 'he do not', 'she do not', 'it do not', 'always is', 'always am'] },
         ],
         model: "I usually work on the search page. This week I am working on the payment form with Kavita. I push my code every day, and I always test it first. I know the reason for two bugs, but I don't understand the third one yet. The deploy script doesn't run on my machine, so I need access to the test environment. Does anyone have ten minutes after the stand-up?",

@@ -176,7 +176,7 @@
           ask: 'Write three sentences: who you are, what your job is, and where you work.',
           min: 3,
           need: [{ label: '"I\'m" or "I am" at the start', any: ['i am'] }, { label: '"a" or "an" before your job', any: ['i am a', 'i am an'] }],
-          avoid: [{ label: 'No "Myself" at the start', any: ['myself'] }],
+          avoid: [{ label: 'No "Myself" at the start', begins: ['myself'] }],
           model: "I'm Meera Nair. I'm an engineer. I work at a software company in Kochi.",
         },
         speak: {
@@ -669,7 +669,7 @@
           ask: 'Write a short message to a team lead you have not met. Say who you are and what your question is about.',
           min: 3,
           need: [{ label: '"the" before a team or a page', any: ['the'] }, { label: 'The word "question"', any: ['question', 'questions'] }],
-          avoid: [{ label: 'No "doubt": when you want to ask, it is a "question"', any: ['doubt', 'doubts'] }],
+          avoid: [{ label: 'No "doubt": when you want to ask, it is a "question"', any: ['a doubt', 'one doubt', 'my doubt', 'small doubt', 'some doubts', 'i have doubts'] }],
           model: 'Hello Kavita. I am the new developer on the search page. I have a question about the payment page. Are you available today?',
         },
         speak: {
@@ -1003,7 +1003,7 @@
           ask: 'Write five sentences about a normal week at your work. Say what you do, and what two other people do.',
           min: 5,
           need: [{ label: 'has, goes or does at least once', any: ['has', 'goes', 'does'] }, { label: 'A day of the week with "On"', any: ['on monday', 'on tuesday', 'on wednesday', 'on thursday', 'on friday', 'on saturday', 'on sunday'] }],
-          avoid: [{ label: 'No "am agree" and no "is work"', any: ['am agree', 'is agree', 'is work', 'am work'] }],
+          avoid: [{ label: 'No "am agree" and no "is work"', any: ['am agree', 'is agree', 'he is work', 'she is work', 'am work'] }],
           model: 'On Monday we plan the week. My manager has a call with the client every Tuesday. I write code on most days. Our tester does a full test on Thursday. On Friday everybody relaxes a little.',
         },
         speak: {
@@ -1033,7 +1033,7 @@
           { label: '"the" for the one lead, manager or team', any: ['the'] },
           { label: 'A sentence with "he" or "she" and a verb that ends in -s', re: '\\b(he|she)\\s+(\\w+\\s+)?\\w+s\\b' },
         ],
-        avoid: [{ label: 'No "Myself" at the start, no "am agree", no "she have"', any: ['myself', 'am agree', 'she have', 'he have'] }],
+        avoid: [{ label: 'No "Myself" at the start', begins: ['myself'] }, { label: 'No "am agree", no "she have"', any: ['am agree', 'she have', 'he have'] }],
         model: "Hello. I'm Vikram Verma, and I'm a web developer on the search team. Kavita is the lead of the backend team. She plans our work and reviews the code. Waseem is the designer. He designs every screen of the app. Vidya is our tester, and she reports every bug to me. We are a small team, and we are happy to work with you.",
       },
       mission: 'This week, introduce yourself in English to one person at work or on a call. Use three sentences from My lines.',

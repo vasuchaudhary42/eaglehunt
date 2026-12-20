@@ -64,7 +64,8 @@ function checkWrite(w, where, unit) {
   if (!w) { fail(`${where}: no writing task`); return; }
   ok(str(w.title) && str(w.ask) && str(w.model) && Number.isInteger(w.min) && w.min >= 2, `${where}: needs title, ask, model and min`);
   ok(UNIT.test(unit), `${where}: "${unit}" is not a valid unit id`);
-  (w.need || []).concat(w.avoid || []).forEach(c => ok(str(c.label) && (Array.isArray(c.any) || Array.isArray(c.start) || str(c.re)), `${where}: a check needs a label and any, start or re`));
+  (w.need || []).forEach(c => ok(str(c.label) && (Array.isArray(c.any) || Array.isArray(c.start) || str(c.re)), `${where}: a check needs a label and any, start or re`));
+  (w.avoid || []).forEach(c => ok(str(c.label) && (Array.isArray(c.any) || Array.isArray(c.begins)), `${where}: an avoid check needs a label and any or begins`));
   const r = EN.checkWriting(w, w.model || '');
   r.checks.filter(c => !c.ok).forEach(c => fail(`${where}: the model answer fails its own check "${c.text}"`));
   ok(!EN.checkWriting(w, 'ok').ok, `${where}: a one-word text passes the checks`);
@@ -292,6 +293,9 @@ eq(EN.validate({ t: 'order', tiles: ['a', 'b', 'c'], answers: ['A b d.'], why: '
   eq(EN.checkWriting(task, 'is she here? she work in pune').checks.filter(c => !c.ok).length, 3, 'checkWriting: capitals, end mark and the pattern are caught');
   eq(EN.checkWriting(task, "Is she here? She works. i'm ok.").checks.find(c => /capital letter every/.test(c.text)).ok, false, 'checkWriting: a small "i" is caught');
   eq(EN.checkWriting(task, 'Myself Ravi. Is she here? She works.').ok, false, 'checkWriting: avoid');
+  const t2 = { min: 1, need: [], avoid: [{ label: 'h', begins: ['how to'] }] };
+  eq(EN.checkWriting(t2, 'How to fix it?').ok, false, 'checkWriting: begins catches a sentence start');
+  eq(EN.checkWriting(t2, 'I know how to fix it.').ok, true, 'checkWriting: begins ignores the middle');
 }
 eq(EN.pace(69, 27).wpm, 153, 'pace');
 eq([EN.pace(69, 27).key, EN.pace(60, 30).key, EN.pace(40, 30).key], ['fast', 'clear', 'slow'], 'pace labels');

@@ -157,7 +157,7 @@ Week 1 was written by hand. Week 2 (2026-12-19) was written by three authors in 
 
 ## Not built yet
 
-Weeks 9 to 24 (3 to 8: see below), the exercise types `build`, `upgrade` and `role-play`, testing out of a pattern from the first check, the time-line animation for tenses, the voice diary, the weekly mission, and the mock interview.
+Weeks 9 to 24, the exercise types `build`, `upgrade` and `role-play`, testing out of a pattern from the first check, the time-line animation for tenses, the voice diary, the weekly mission, and the mock interview.
 
 ## Added 2026-12-19: word bank, lists, passages, day plans, games, wide screens
 
@@ -198,3 +198,14 @@ Owner's request (2026-12-19): the content must feel like a paid course, every it
 **The second audit** (2026-12-19, `audit-brief.md`): every existing part re-read for wrong facts, Indian English in model lines, exam-only words, reason and order. Word bank 1,275 words, each set with a `why` shown on its page; grammar 7 facts fixed; lists 2,554 rows; passages one respelling key. Audited bank built by `build/build-bank-audited.js`.
 
 **Stage 1 (weeks 3 to 8)** is written to `stage-1-outline.md` (story, people, calendar, grammar budget, per day the scene, pattern, words, sound part, slots, checkpoint; its section 6 lists what the plan got wrong, now fixed: was / were in week 4, 40 verbs as 20 a day, week 3's split). Authors write two days each to `author-brief-stage-1.md` and check them with `build/tryweek.js <week> <part file>`; then a reviewer per week; then the editor joins the parts, adds the checkpoint from the outline and sets `ready`.
+
+**Stage 1 shipped (2026-12-20).** Weeks 3 to 8 are live (days 13 to 48). Per week: three authors, then one reviewer-editor (`reviewer-brief-week.md`) who makes the six days one story, settles the authors' doubts, writes the checkpoint `check-wNN.js` and proves the week; then `build/joinweek.js <weeks> [--write]` (parts folder in `PARTS`) joins the part files, sounds and checkpoint, runs the real check on a throwaway copy with those weeks at `ready` 6, and with `--write` writes `js/weeks/wNN.js`, the plan and the registry. Reviews raised every day from 6 to 8 to 9 to 10.
+
+What the reviews kept finding, so check it first next time:
+- **Writing `avoid` lists that flag correct English.** `any` matches a phrase anywhere, so "when you are" failed "Tell me when you are free", "are there in" failed "How many bugs are there in the app?", "on march" failed "on March 3", "myself and" failed "I introduced myself and asked". A question-shaped mistake goes in `begins` (fails only when a sentence starts with it); anything else must be a phrase no correct sentence can contain. Weeks 1 and 2 were fixed the same way.
+- **Story facts across days** written by different authors (who said a praise, which weekday, a meeting time). The reviewer reads all six days as one story against the outline's calendar.
+- **Traps that are only less usual** ("comments about", "my joining date", "deploy on the server") taught as mistakes. Mark wrong only what a good speaker never says.
+- **Phrase `hear` pairs** the British voice cannot really separate ("I check" / "I'll check"): use a `choose` item instead.
+- Class names: a new style must not reuse an old class (`.wk` is a word card; the tune's weak word is `.wq`).
+
+**Today keeps the promise of 20 to 30 minutes.** On a lesson day the lesson alone is the core (it has its own words, sound and read-aloud); the book of the day, new words and a passage go under "If you have more time". With no lesson, words, the book of the day and a passage are the core.
