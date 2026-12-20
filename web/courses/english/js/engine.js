@@ -23,7 +23,7 @@
     "what's": 'what is', "who's": 'who is', "where's": 'where is', "how's": 'how is',
     "isn't": 'is not', "aren't": 'are not', "wasn't": 'was not', "weren't": 'were not',
     "don't": 'do not', "doesn't": 'does not', "didn't": 'did not',
-    "can't": 'cannot', "couldn't": 'could not', "won't": 'will not', "wouldn't": 'would not', "shouldn't": 'should not', "mustn't": 'must not',
+    "can't": 'cannot', "couldn't": 'could not', "won't": 'will not', "wouldn't": 'would not', "shouldn't": 'should not', "mustn't": 'must not', "needn't": 'need not',
     "haven't": 'have not', "hasn't": 'has not', "hadn't": 'had not',
     "i'll": 'i will', "you'll": 'you will', "we'll": 'we will', "they'll": 'they will', "he'll": 'he will', "she'll": 'she will', "it'll": 'it will',
     "i've": 'i have', "you've": 'you have', "we've": 'we have', "they've": 'they have', "let's": 'let us',
@@ -32,6 +32,7 @@
   // One spelling for comparing: lower case, no punctuation, short forms opened, small numbers as words.
   function norm(s) {
     return String(s == null ? '' : s).toLowerCase().replace(/[‘’ʼ`]/g, "'")
+      .replace(/\b(he|she|it|that|there|who|what|where|how|everyone|nobody)'s (been|got|had)\b/g, '$1 has $2')   // "'s" is "has" before been, got, had
       .replace(/[^a-z0-9' ]+/g, ' ').split(/\s+/)
       .map(w => w.replace(/^'+|'+$/g, '')).filter(Boolean)
       .map(w => SHORT[w] || (/^\d+$/.test(w) && NUM[Number(w)]) || w).join(' ')

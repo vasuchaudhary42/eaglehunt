@@ -57,7 +57,7 @@ sound   = { id, part, tip, inText[], pairs[6-8], say[3] }   // the sound's kind 
 speak   = { title, intro, frames | ask, secs, checklist[3], model }
 ```
 
-- **Story text** is a list of sentences. `*word` is said stronger (shown bold in the read-aloud step); ` | ` is a short pause; the end of a sentence is a long pause. `names` are lined up but not scored in the word check, because machines mishear names. Length: 60 to 100 words in weeks 1 to 8, growing to about 150 by Stage 3.
+- **Story text** is a list of sentences. `*word` is said stronger (shown bold in the read-aloud step); ` | ` is a short pause; the end of a sentence is a long pause. `names` are lined up but not scored in the word check, because machines mishear names. Length (check.js `LENGTH`): 60 to 100 words in weeks 1 to 8, 90 to 140 in weeks 9 to 16, 110 to 170 in weeks 17 to 24.
 - A paragraph must hold its day's five words, its pattern at least three times (`pattern.inText` quotes them) and its sound at least eight times (`sound.inText` lists them). The check reads these lists against the text.
 - **Pattern**: starts from the mistake (`wrong`, `right`). `anim` is `{ kind: 'frames', labels: { role: caption }, frames: [{ tab, blocks: [[role, text]], end?, say, note }] }`; a role appears once in a frame and is the block's identity, so a block slides when its place changes. Roles with a colour: `who`, `verb`, `small`, `what`, `neg`, `ask`. `predict` is asked before the animation shows frame `show`.
 - **Drills**: ten, each `{ k: 'k01'..., t, ... , why }`. Mix the types; end with the hardest. Every drill is a new sentence, not one from the story.
@@ -155,9 +155,19 @@ Week 1 was written by hand. Week 2 (2026-12-19) was written by three authors in 
 4. `node tools/check.js` must end "All green."
 5. Run the new days in a browser at phone width: story audio, the animation and its predict question, every drill type, a wrong answer returning in the next warm-up.
 
+## Pitfalls found writing Stages 2 and 3
+
+- Write numbers and dates in words in `story.text` ("the third of July", "one point eight seconds"): the paragraph is scored against speech, and "3" never matches "third". Speak models may keep digits; they are only shown.
+- A slot reused on a later day (day 95, 96, 114, 132, 144) holds exactly what the learner typed after the earlier frame. Rebuild the new frame around that fragment (a slot typed after "By the time I ___" has no "I" in it).
+- Do not teach as wrong what good speakers say: "check into", ", no?", "I don't know what is the reason", "percent up on last year", "decreased by 40 to 12". Indian habits that are understood are called habits, not errors.
+- `avoid` entries must not fail correct English: test each against right sentences ("then after lunch", "I will revert the commit", "What is your native language?").
+- `EN.norm` opens "'s" as "has" before been, got and had, and opens "needn't". It does not open "I'd": list both forms.
+- Keep story facts in one place across a week (ticket numbers, who approved what, the date of a scene); the reviewers found clashes in almost every week.
+- A story question without a kind makes the session time NaN; the time check then fails.
+
 ## Not built yet
 
-Weeks 9 to 24, the exercise types `build`, `upgrade` and `role-play`, testing out of a pattern from the first check, the time-line animation for tenses, the voice diary, the weekly mission, and the mock interview.
+All 24 weeks are written (Stages 2 and 3 joined 2026-12-20). Still to build: the exercise types `build`, `upgrade` and `role-play`, testing out of a pattern from the first check, the time-line animation for tenses, the voice diary, the weekly mission, and the mock interview.
 
 ## Added 2026-12-19: word bank, lists, passages, day plans, games, wide screens
 
