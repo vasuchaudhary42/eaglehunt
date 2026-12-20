@@ -292,7 +292,7 @@
           inText: ['nums of i plus nums of j equals the target', 'O of n squared', 'in a hash map', 'target minus nums of i', 'an empty list'],
           pairs: [
             { t: 'choose', q: 'How do you say nums[i] aloud?', options: ['nums of i', 'nums bracket i bracket'], answer: 0, why: 'Square brackets with a position are said "of": "nums of i". Many people also say "nums at i".' },
-            { t: 'choose', q: 'How do you say a == b in an if?', options: ['a equal equal b', 'a is equal to b'], answer: 1, why: 'Say what it means: "is equal to", or just "equals". Nobody reads the two marks one by one.' },
+            { t: 'choose', q: 'How do you say a == b in an if?', options: ['a equal equal b', 'a is equal to b'], answer: 1, why: 'In a talk, say what it means: "is equal to", or just "equals". It is clearer than reading the two marks.' },
             { t: 'choose', q: 'How do you say a != b aloud?', options: ['a is not equal to b', 'a not equal equal b'], answer: 0, why: '!= means "is not equal to". Say the meaning, not the marks.' },
             { t: 'choose', q: 'How do you say O(n²) aloud?', options: ['O n square', 'O of n squared'], answer: 1, why: 'The brackets are "of", and the small 2 is "squared", with -d.' },
             {
@@ -914,9 +914,9 @@
             ex: ['So the requirement is one pair or an empty list.', 'Let me read the requirements once more before I start.'],
             with: ['meet a requirement', 'the requirements are', 'a clear requirement'],
             trap: {
-              wrong: 'My requirement is a second monitor.',
+              wrong: 'I have a requirement of a second monitor.',
               right: 'I need a second monitor.',
-              note: 'A task has requirements. For what you yourself want, "my requirement is" is understood in India but sounds stiff elsewhere: say "I need". The middle part is strong: re-QUIRE-ment.',
+              note: 'A task has requirements, and a requirement is "for" a thing, never "of". For what you yourself want, "requirement" sounds stiff: say "I need". The middle part is strong: re-QUIRE-ment.',
             },
             quiz: {
               t: 'choose',
@@ -979,7 +979,7 @@
               q: 'How do you read prices[i] + prices[j] == budget aloud?',
               options: ['prices bracket i plus prices bracket j equal equal budget', 'prices of i plus prices of j equals the budget'],
               answer: 1,
-              why: '[i] is "of i", and == is "equals" or "is equal to". Nobody says "equal equal".',
+              why: '[i] is "of i", and == is "equals" or "is equal to". In a talk, say the meaning, not the marks.',
             },
           ],
           say: [

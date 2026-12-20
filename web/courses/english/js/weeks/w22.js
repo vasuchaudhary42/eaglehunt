@@ -1575,7 +1575,7 @@
             trap: {
               wrong: "Don't blame on Rohan for the outage.",
               right: "Don't blame Rohan for the outage.",
-              note: 'You blame a person, with no "on": "blame Rohan". "on" comes only with the noun: "put the blame on Rohan". One part, with a long "ay", like "name".',
+              note: 'You blame a person for a thing, or blame a thing on a person: "blame Rohan for it", "blame it on Rohan". Never "blame on" a person. One part, with a long "ay", like "name".',
             },
             quiz: {
               t: 'choose',
@@ -1589,8 +1589,8 @@
               {
                 t: 'fix',
                 wrong: 'Farhan blamed on the network for the slow build.',
-                answers: ['Farhan blamed the network for the slow build.', 'Farhan put the blame on the network for the slow build.'],
-                why: '"blame" takes the thing straight after it. "on" goes only with "put the blame".',
+                answers: ['Farhan blamed the network for the slow build.', 'Farhan blamed the slow build on the network.', 'Farhan put the blame on the network for the slow build.'],
+                why: '"blame" takes the one at fault straight after it: blamed the network for it. Or: blamed the slow build on the network.',
               },
             ],
           },
@@ -1936,8 +1936,8 @@
             ex: ['Vikram puts the phone down, grateful and a little stunned.', 'I am grateful to Sam for his trust.'],
             with: ['grateful to', 'grateful for', 'really grateful'],
             trap: {
-              wrong: 'I am really grateful for Sam.',
-              right: 'I am really grateful to Sam.',
+              wrong: 'I am really grateful for Sam for the review.',
+              right: 'I am really grateful to Sam for the review.',
               note: 'The person takes "to", the help takes "for": "grateful to Zoya for her patience". It is spelt "grate", though it sounds like "great". The first part is strong: GRATE-ful.',
             },
             quiz: { t: 'choose', q: 'I am grateful ___ Tarun for his review.', options: ['for', 'to'], answer: 1, why: 'The person takes "to"; the review takes "for".' },

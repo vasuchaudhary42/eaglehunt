@@ -223,9 +223,9 @@
             ex: ['Compare it with your first day.', 'Compare the new numbers with last week.'],
             with: ['compare it with', 'compare the results', 'compare two versions'],
             trap: {
-              wrong: 'As compared to last month, the page is fast.',
+              wrong: 'The page is more faster than last month.',
               right: 'The page is faster than it was last month.',
-              note: 'Many start with "as compared to" and then forget to compare. Use the -er word and "than". The second part is strong: com-PARE.',
+              note: 'A short word takes -er and "than", never "more" as well: faster than. It is shorter than "as compared to". The second part is strong: com-PARE.',
             },
             quiz: {
               t: 'choose',
@@ -722,7 +722,7 @@
               {
                 t: 'fix',
                 wrong: 'I did my graduation in mechanical engineering.',
-                answers: ['I did my degree in mechanical engineering.', 'I have a degree in mechanical engineering.', 'I studied mechanical engineering.'],
+                answers: ['I did my degree in mechanical engineering.', 'I have a degree in mechanical engineering.', 'I studied mechanical engineering.', 'I graduated in mechanical engineering.'],
                 why: '"graduation" is the day you finish, or the event. The course itself is your degree.',
               },
               { t: 'stress', w: 'degree', syl: ['de', 'gree'], answer: 1 },
@@ -759,13 +759,13 @@
               right: 'My home town is Valsad.',
               note: '"native" needs a word after it, as in "my native language". For a place, say "my home town" or "I am from Valsad". Two words, with a little more weight on "town".',
             },
-            quiz: { t: 'fix', wrong: 'My native place is Indore.', answers: ['My home town is Indore.', 'I am from Indore.'], why: 'For the place you come from, say "my home town" or "I am from".' },
+            quiz: { t: 'fix', wrong: 'My native place is Indore.', answers: ['My home town is Indore.', 'My hometown is Indore.', 'I am from Indore.'], why: 'For the place you come from, say "my home town" or "I am from".' },
             review: [
               { t: 'fill', q: "Meera's home ___ is Shillong, but she lives in Bengaluru now.", answers: ['town'], why: 'The place of your childhood is your home town.' },
               {
                 t: 'fix',
                 wrong: 'My native is Jaipur, but I live in Delhi.',
-                answers: ['My home town is Jaipur, but I live in Delhi.', 'I am from Jaipur, but I live in Delhi.'],
+                answers: ['My home town is Jaipur, but I live in Delhi.', 'My hometown is Jaipur, but I live in Delhi.', 'I am from Jaipur, but I live in Delhi.'],
                 why: '"native" needs a word after it. For a place, say "my home town" or "I am from".',
               },
             ],
@@ -953,7 +953,7 @@
             quiz: {
               t: 'fix',
               wrong: 'I have many experiences in React.',
-              answers: ['I have a lot of experience in React.', 'I have lots of experience in React.'],
+              answers: ['I have a lot of experience in React.', 'I have lots of experience in React.', 'I have a lot of experience with React.', 'I have lots of experience with React.'],
               why: 'Experience of a skill has no -s, so it takes "a lot of", not "many".',
             },
             review: [

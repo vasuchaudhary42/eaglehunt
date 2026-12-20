@@ -230,9 +230,9 @@
             ex: ['He closes his mail to Zoya with "Best regards".', 'Please give my regards to the team in Vizag.'],
             with: ['best regards', 'kind regards', 'give my regards to'],
             trap: {
-              wrong: 'With regards to your mail, the demo has moved.',
-              right: 'About your mail: the demo has moved to Thursday.',
-              note: '"With regards to" is heard a lot, but careful writers prefer "with regard to", and "about" is shorter than both. To close a mail, "Best regards". The second part is strong: re-GARDS.',
+              wrong: 'Regarding to your mail, the demo has moved.',
+              right: 'Regarding your mail, the demo has moved.',
+              note: '"regarding" takes no "to". "with regard to" is the formal form, and "about" is shorter than both. To close a mail, "Best regards". The second part is strong: re-GARDS.',
             },
             quiz: { t: 'choose', q: 'How do you close a mail to Zoya?', options: ['Best regard,', 'Best regards,'], answer: 1, why: 'The closing always takes -s: "Best regards" or "Kind regards".' },
             review: [{ t: 'fill', q: 'Kind ___, Zoya', answers: ['regards'], why: 'A mail closes with "Kind regards" or "Best regards", always with -s.' }, { t: 'stress', w: 'regards', syl: ['re', 'gards'], answer: 1 }],
@@ -247,9 +247,9 @@
             ex: ['His subject says the news: "Saved searches: an iOS bug".', 'Put the new date in the subject, so Zoya sees it in her inbox.'],
             with: ['the subject line', 'in the subject', 'change the subject'],
             trap: {
-              wrong: 'Subject: Urgent',
+              wrong: 'Subject: Regarding about saved searches',
               right: 'Subject: Saved searches: new date 3 July',
-              note: '"Urgent", "Regarding" or "Request" in the subject tells the reader nothing. Write the news itself, so it is read before the mail is opened. The first part is strong: SUB-ject.',
+              note: '"regarding" already means "about", so never both. And "Urgent" or "Regarding" in the subject tells the reader nothing. Write the news itself, so it is read before the mail is opened. The first part is strong: SUB-ject.',
             },
             quiz: {
               t: 'choose',
@@ -1205,7 +1205,7 @@
             {
               k: 'k10',
               t: 'fix',
-              wrong: 'Hi Sam, pls check the new date and revert back by five.',
+              wrong: 'Hi Sam, please check the new date and revert back by five.',
               answers: [
                 'Hi Sam, please check the new date and get back to me by five.',
                 'Hi Sam, could you please check the new date and get back to me by five?',
@@ -1217,7 +1217,7 @@
                 'Hi Sam, could you please check the new date and let me know by five?',
                 'Hi Sam, could you check the new date and let me know by five?',
               ],
-              why: 'To a client, write "please" in full. And "revert back" is undo twice: ask him to "get back to me" or "reply".',
+              why: 'To a developer "revert" means undo a commit, and "revert back" says back twice. Ask him to "get back to me", "reply" or "let me know".',
             },
           ],
         },
@@ -1538,7 +1538,7 @@
               t: 'fix',
               wrong: 'Whose testing the iPhone build tonight?',
               answers: ["Who's testing the iPhone build tonight?"],
-              why: "\"Who is joining\" makes sense, so who's. \"whose\" asks for an owner: whose laptop?",
+              why: "\"Who is testing\" makes sense, so who's. \"whose\" asks for an owner: whose laptop?",
             },
             {
               k: 'k10',
@@ -1910,9 +1910,9 @@
             ex: ['Thank you for your patience since the beginning of the week.', 'We will release at the beginning of July.'],
             with: ['at the beginning of', 'from the beginning', 'the beginning of the sprint'],
             trap: {
-              wrong: 'We release in the beginning of July.',
+              wrong: 'We release on the beginning of July.',
               right: 'We release at the beginning of July.',
-              note: '"At the beginning of July" is the usual form, like "at the end of the day"; "in the beginning" on its own means "at first". Spell it with a double n. be-GIN-ning, the middle part strong.',
+              note: '"At the beginning of July" is the usual form, like "at the end of the day", never "on"; "in the beginning" on its own means "at first". Spell it with a double n. be-GIN-ning, the middle part strong.',
             },
             quiz: {
               t: 'fix',

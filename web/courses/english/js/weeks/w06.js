@@ -197,10 +197,10 @@
               right: 'I have a flight to Vizag, and I work on the flight.',
               note: 'A flight goes "to" a place, and you are "on" it, as you are on a train. One part: say f and l together, with no small vowel between them.',
             },
-            quiz: { t: 'choose', q: 'We have a flight ___ Vizag on Wednesday.', options: ['to', 'for'], answer: 0, why: 'A flight goes "to" a place: a flight to Vizag.' },
+            quiz: { t: 'choose', q: 'We have a flight ___ Vizag on Wednesday.', options: ['to', 'till'], answer: 0, why: 'A flight goes "to" a place: a flight to Vizag.' },
             review: [
               { t: 'fix', wrong: 'I check my email in the flight.', answers: ['I check my email on the flight.'], why: 'You are "on" a flight, as you are on a train or on a bus.' },
-              { t: 'choose', q: 'Which one is right?', options: ['Is there a direct flight for Pune?', 'Is there a direct flight to Pune?'], answer: 1, why: 'A flight goes "to" a place.' },
+              { t: 'choose', q: 'Which one is right?', options: ['Is there a direct flight till Pune?', 'Is there a direct flight to Pune?'], answer: 1, why: 'A flight goes "to" a place. "till" is for time: till Friday.' },
             ],
           },
           {

@@ -494,9 +494,9 @@
             ex: ['Vikram reached home after midnight.', 'The backup starts at midnight every day.'],
             with: ['after midnight', 'at midnight', 'until midnight'],
             trap: {
-              wrong: 'The job runs at 12 am.',
+              wrong: 'The job runs at 12 in the night.',
               right: 'The job runs at midnight.',
-              note: '"12 am" and "12 pm" confuse people, even in one team. Say "midnight" and "noon", and nobody can get it wrong. The first part is strong: MID-night.',
+              note: 'Twelve at night is "midnight", and twelve in the day is "noon". "12 am" and "12 pm" are correct, but people mix them up, so the words are safer. The first part is strong: MID-night.',
             },
             quiz: {
               t: 'choose',
@@ -1654,7 +1654,7 @@
               k: 'k05',
               t: 'fix',
               wrong: 'Anita told sorry to the support team.',
-              answers: ['Anita said sorry to the support team.', 'Anita apologised to the support team.'],
+              answers: ['Anita said sorry to the support team.', 'Anita apologised to the support team.', 'Anita apologized to the support team.'],
               why: '"say sorry" is fixed. "tell" needs a person straight after it.',
             },
             {
@@ -1725,7 +1725,7 @@
             quiz: {
               t: 'fix',
               wrong: 'Please tell sorry to Asha for the confusion.',
-              answers: ['Please say sorry to Asha for the confusion.', 'Please apologise to Asha for the confusion.'],
+              answers: ['Please say sorry to Asha for the confusion.', 'Please apologise to Asha for the confusion.', 'Please apologize to Asha for the confusion.'],
               why: '"say sorry" is fixed. "tell" needs a person straight after it.',
             },
             review: [{ t: 'choose', q: 'I am sorry ___ the late reply.', options: ['of', 'for'], answer: 1, why: 'You are sorry "for" something.' }, { t: 'stress', w: 'sorry', syl: ['sor', 'ry'], answer: 0 }],
@@ -1819,9 +1819,9 @@
             {
               t: 'choose',
               q: "In \"I'm telling you now\", is the t of \"telling\" clear?",
-              options: ['Yes: a vowel on each side keeps it.', 'No: it is almost gone.'],
+              options: ['Yes: it starts the word, before a vowel.', 'No: it is almost gone.'],
               answer: 0,
-              why: 'The t drops only between two other consonants. In "telling" it sits between two vowels, so it stays.',
+              why: 'The t starts "telling", and a vowel follows it, so it stays clear. A t drops when it is squeezed between two other consonants, as in "next week".',
             },
             {
               t: 'choose',

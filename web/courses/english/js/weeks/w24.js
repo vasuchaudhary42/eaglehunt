@@ -1650,7 +1650,7 @@
             trap: {
               wrong: 'I visited Goa in monsoon.',
               right: 'I visited Goa in the monsoon.',
-              note: 'There is one monsoon a year, so standard English says "the monsoon": in the monsoon, during the monsoon. Indian news often drops the "the", but a reader abroad expects it. "the monsoons" means the rains of several years. The second part is strong: mon-SOON.',
+              note: 'There is one monsoon a year, so standard English says "the monsoon": in the monsoon, during the monsoon. Indian news often drops the "the", but a reader abroad expects it. The second part is strong: mon-SOON.',
             },
             quiz: { t: 'choose', q: 'Standard English: "The Mumbai roads flood every year ___."', options: ['in monsoon', 'in the monsoon'], answer: 1, why: 'The season of rain takes "the": in the monsoon.' },
             review: [{ t: 'stress', w: 'monsoon', syl: ['mon', 'soon'], answer: 1 }, { t: 'fill', q: 'Our Chennai team often works from home during ___ monsoon.', answers: ['the'], why: 'One season of rain each year: "the monsoon".' }],
@@ -1999,7 +1999,7 @@
               answer: 0,
               why: 'Pause after the opening time phrase, then say the rest in one breath. A pause inside "nearly two seconds" breaks the number.',
             },
-            { t: 'stress', w: 'under one', syl: ['under', 'one'], answer: 1 },
+            { t: 'stress', w: 'pleasure', syl: ['plea', 'sure'], answer: 0 },
             { t: 'stress', w: 'developer', syl: ['de', 'vel', 'op', 'er'], answer: 1 },
             { t: 'choose', q: 'Up or down at the end? "It was a pleasure to talk to you."', options: ['up', 'down'], answer: 1, why: 'The last line falls, so the listeners know you have finished.' },
             { t: 'choose', q: 'Up or down at the end? "What does a good first month look like for you?"', options: ['down', 'up'], answer: 0, why: 'A what question comes down at the end.' },

@@ -143,7 +143,7 @@
               answer: 1,
               why: 'For later, "can" becomes "will be able to". "will can" and "can able to" are never English.',
             },
-            { k: 'k03', t: 'fill', q: 'I ___ open the file: it says "access denied" every time.', answers: ["can't", 'am not able to'], why: "Access is denied, so it is not possible now: \"can't\", or \"am not able to\"." },
+            { k: 'k03', t: 'fill', q: 'I ___ open the file: it says "access denied" every time.', answers: ["can't", 'am not able to', "couldn't"], why: "Access is denied, so it is not possible now: \"can't\", or \"am not able to\"." },
             { k: 'k04', t: 'place', words: ['Asha', 'will', 'be', 'to', 'review', 'it', 'tomorrow.'], gap: 3, word: 'able', options: ['able', 'can', 'could'], why: 'After "will be" comes "able to": "will be able to review".' },
             {
               k: 'k05',
@@ -913,10 +913,10 @@
               right: 'Our lead is very strict about the rules.',
               note: 'You are strict "about" rules and "with" people: "strict with new joiners". It is one part: say s, t and r together, with no vowel before them.',
             },
-            quiz: { t: 'fill', q: 'Varsha is strict ___ naming in the code.', answers: ['about'], why: 'You are strict "about" a thing, such as rules or naming.' },
+            quiz: { t: 'fill', q: 'Varsha is strict ___ naming in the code.', answers: ['about', 'on'], why: 'You are strict "about" a thing, such as rules or naming. "strict on" is also British.' },
             review: [
               { t: 'choose', q: 'Kavita is strict ___ new joiners, but kind.', options: ['with', 'for'], answer: 0, why: 'With people it is "strict with".' },
-              { t: 'fix', wrong: 'Sam is strict for page speed.', answers: ['Sam is strict about page speed.'], why: 'You are strict "about" a thing.' },
+              { t: 'fix', wrong: 'Sam is strict for page speed.', answers: ['Sam is strict about page speed.', 'Sam is strict on page speed.'], why: 'You are strict "about" a thing.' },
             ],
           },
         ],
@@ -1105,8 +1105,8 @@
             means: 'The live system that real users use, not the test server.',
             ex: ['He has to answer if production breaks.', 'Only Kavita can deploy to production.'],
             with: ['deploy to production', 'in production', 'a production bug'],
-            trap: { wrong: 'Tarun deployed the fix in production.', right: 'Tarun deployed the fix to production.', note: 'You deploy "to" production, but a bug is "in" production. The middle part is strong: pro-DUC-tion.' },
-            quiz: { t: 'choose', q: 'We deploy ___ production on Thursday evening.', options: ['in', 'to'], answer: 1, why: 'Deploying moves code somewhere, so it is "to production".' },
+            trap: { wrong: 'Tarun deployed the fix on the production.', right: 'Tarun deployed the fix to production.', note: 'You deploy "to" production, with no "the", and a bug is "in" production. The middle part is strong: pro-DUC-tion.' },
+            quiz: { t: 'choose', q: 'We deploy ___ production on Thursday evening.', options: ['at', 'to'], answer: 1, why: 'Deploying moves code somewhere, so it is "to production".' },
             review: [
               { t: 'fill', q: 'This bug is only ___ production, not on the test server.', answers: ['in'], why: 'A bug is "in" production: it is there now.' },
               { t: 'stress', w: 'production', syl: ['pro', 'duc', 'tion'], answer: 1 },
@@ -1155,7 +1155,7 @@
               why: 'Extra hours are "stay late", and the place is "at the office", with "the".',
             },
             review: [
-              { t: 'fix', wrong: 'Rohan stayed back in office for the release.', answers: ['Rohan stayed late at the office for the release.'], why: 'Say "stayed late", and "at the office" with "the".' },
+              { t: 'fix', wrong: 'Rohan stayed back in office for the release.', answers: ['Rohan stayed late at the office for the release.', 'Rohan stayed late in the office for the release.'], why: 'Say "stayed late", and "at the office" with "the".' },
               { t: 'dictate', say: 'Someone has to stay online until the build is green.' },
             ],
           },
@@ -1816,9 +1816,9 @@
             ex: ["Follow the rules, and there's no need to ask anyone.", 'We follow the same steps for every release.'],
             with: ['follow the rules', 'follow the steps', 'easy to follow'],
             trap: {
-              wrong: 'Following are the rules for merging.',
+              wrong: 'PFB the rules for merging.',
               right: 'Here are the rules for merging.',
-              note: '"Following are..." comes from old office letters. Say "Here are the rules", or "The rules are as follows". The first part is strong: FOL-low.',
+              note: '"PFB" (please find below) and "Following are..." come from old office letters. Say "Here are the rules", or "The rules are as follows". The first part is strong: FOL-low.',
             },
             quiz: {
               t: 'choose',
@@ -1828,7 +1828,7 @@
               why: '"Here are" is how people open a list today. "Following are" sounds like an old letter.',
             },
             review: [
-              { t: 'fix', wrong: 'Following are the new rules.', answers: ['Here are the new rules.', 'The new rules are as follows.'], why: 'Open with "Here are", or end with "as follows".' },
+              { t: 'fix', wrong: 'PFB the new rules.', answers: ['Here are the new rules.', 'The new rules are as follows.', 'Please find the new rules below.'], why: 'Open with "Here are", or end with "as follows".' },
               { t: 'stress', w: 'follow', syl: ['fol', 'low'], answer: 0 },
             ],
           },
@@ -1847,10 +1847,10 @@
             { t: 'hear', say: 'ask', options: ['ask', 'asked'], answer: 0 },
             {
               t: 'choose',
-              q: '"asked" ends in three sounds: s, k, t. Which one do people drop most often?',
+              q: '"asked" ends in three sounds: s, k, t. Which one tells the listener it is the past?',
               options: ['the k', 'the t'],
               answer: 1,
-              why: 'The t is short and comes after two other sounds, so it gets lost and "asked" sounds like "ask". Touch it.',
+              why: 'The t makes it past. It is short and comes after two other sounds, so it gets lost and "asked" sounds like "ask". Touch it.',
             },
             { t: 'choose', q: 'How many sounds come after the i in "sixth"?', options: ['two', 'three'], answer: 1, why: 'Three: k, s, th. Many people stop at "six". Put your tongue between your teeth for the th.' },
           ],

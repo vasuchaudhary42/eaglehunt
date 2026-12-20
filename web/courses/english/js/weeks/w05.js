@@ -996,7 +996,7 @@
               why: '"a few" means a small number. "few" alone means almost none.',
             },
             review: [
-              { t: 'fix', wrong: 'Few changes are pending in the payment code.', answers: ['A few changes are pending in the payment code.'], why: 'For a small number, keep the "a": a few changes.' },
+              { t: 'fix', wrong: 'Few changes are pending, so I need one more day.', answers: ['A few changes are pending, so I need one more day.'], why: '"few" alone means almost none, which does not fit "one more day". For a small number, keep the "a": a few changes.' },
               { t: 'choose', q: 'We need ___ time to test it.', options: ['a few', 'a little'], answer: 1, why: 'Time cannot be counted, so it is "a little". "a few" goes with things you count.' },
             ],
           },
@@ -1056,7 +1056,7 @@
             },
             quiz: { t: 'place', words: ['The', 'bug', 'is', 'open', 'on', 'staging.'], gap: 3, word: 'still', why: '"still" comes right after "is": the bug is still open.' },
             review: [
-              { t: 'fix', wrong: 'Still now the build fails.', answers: ['The build still fails.'], why: 'Drop "now", and put "still" before the action: the build still fails.' },
+              { t: 'fix', wrong: 'Still now the build fails.', answers: ['The build still fails.', 'The build is still failing.'], why: 'Drop "now", and put "still" before the action: the build still fails.' },
               { t: 'choose', q: 'Kavita is ___ in the meeting.', options: ['yet', 'still'], answer: 1, why: '"still" says it goes on now. "yet" belongs in "not ... yet".' },
             ],
           },
@@ -1591,7 +1591,7 @@
             quiz: {
               t: 'fix',
               wrong: 'I am completed with the login screen.',
-              answers: ['The login screen is complete.', 'I completed the login screen.', 'I am done with the login screen.', 'I finished the login screen.'],
+              answers: ['The login screen is complete.', 'I completed the login screen.', 'I have completed the login screen.', 'I am done with the login screen.', 'I am finished with the login screen.', 'I finished the login screen.', 'I have finished the login screen.'],
               why: 'The work is complete, or you completed it. You yourself are not "completed".',
             },
             review: [

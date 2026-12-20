@@ -241,10 +241,10 @@
               right: 'Vidya tested the fix for the login bug.',
               note: 'A fix is "for" a problem. And you fix a bug, but you solve a problem or a puzzle. "fix" is one short part: say the k and the s.',
             },
-            quiz: { t: 'choose', q: 'Yesterday I ___ the bug in the filters.', options: ['fixed', 'solved'], answer: 0, why: 'A bug is fixed. "solve" goes with a problem or a puzzle.' },
+            quiz: { t: 'choose', q: 'Yesterday I ___ the bug in the filters.', options: ['fixed', 'repaired'], answer: 0, why: 'A bug is fixed. "repair" is for a machine, a road or a pipe, not for code.' },
             review: [
               { t: 'fill', q: 'Is there a fix ___ this error?', answers: ['for'], why: 'A fix is "for" a problem: a fix for this error.' },
-              { t: 'fix', wrong: 'Can you solve this bug before the release?', answers: ['Can you fix this bug before the release?'], why: 'You fix a bug. You solve a problem.' },
+              { t: 'fix', wrong: 'Can you repair this bug before the release?', answers: ['Can you fix this bug before the release?'], why: 'You fix a bug. You repair a machine or a road.' },
             ],
           },
           {
@@ -427,10 +427,10 @@
             means: 'Not correct, or not working as it should.',
             ex: ['The reason was only a wrong value in a config file.', 'Something is wrong with the build.'],
             with: ['the wrong value', 'something is wrong', 'wrong with the code'],
-            trap: { wrong: 'What is wrong in this query?', right: 'What is wrong with this query?', note: 'Something is wrong "with" a thing or a person: wrong with the query. The w is silent: say "rong".' },
+            trap: { wrong: 'What is wrong in your laptop?', right: 'What is wrong with your laptop?', note: 'Something is wrong "with" a thing or a person: wrong with the laptop. "in" works only for a place inside it: an error in line ten. The w is silent: say "rong".' },
             quiz: { t: 'fill', q: 'Is something wrong ___ the login page?', answers: ['with'], why: 'It is "wrong with" a thing.' },
             review: [
-              { t: 'fix', wrong: 'What was wrong in the payment form?', answers: ['What was wrong with the payment form?'], why: 'Something is wrong "with" a thing: wrong with the form.' },
+              { t: 'fix', wrong: 'What is wrong in your phone?', answers: ['What is wrong with your phone?'], why: 'Something is wrong "with" a thing or a person: wrong with your phone.' },
               { t: 'choose', q: 'Which letter in "wrong" is silent?', options: ['g', 'w'], answer: 1, why: 'The w is not said: "wrong" sounds like "rong".' },
             ],
           },
@@ -460,7 +460,7 @@
             ex: ["The third fix wasn't ready.", 'Is the build ready for testing?'],
             with: ['ready for review', 'ready to deploy', 'get ready'],
             trap: { wrong: 'The build is ready for deploy.', right: 'The build is ready to deploy.', note: 'Ready "for" a thing (ready for review) or ready "to" do something (ready to deploy). "I am ready with the slides" is fine too. The first part is strong and sounds like "red": RED-y.' },
-            quiz: { t: 'choose', q: 'Is the fix ready ___ test?', options: ['to', 'for'], answer: 0, why: 'Before an action word, ready takes "to": ready to test. "ready for" takes a thing: ready for testing.' },
+            quiz: { t: 'choose', q: 'Is the fix ready ___ go live?', options: ['to', 'for'], answer: 0, why: 'Before an action word, ready takes "to": ready to go live. "ready for" takes a thing: ready for release.' },
             review: [{ t: 'fill', q: 'Is the page ready ___ the client call?', answers: ['for'], why: 'You are ready "for" an event, and ready "to" do something.' }, { t: 'stress', w: 'ready', syl: ['rea', 'dy'], answer: 0 }],
           },
           {
@@ -493,14 +493,14 @@
             ex: ['It was only a wrong value in a config file.', 'Only Tarun knows the auth service.'],
             with: ['only one', 'only today', 'only a small change'],
             trap: {
-              wrong: 'It was a config value only.',
-              right: 'It was only a config value.',
-              note: 'Put "only" just before the part it limits: only a config value, only today. "only" at the end is an Indian English habit, not a grammar error, but listeners from outside India often miss it or misread it. The first part is strong: OHN-ly.',
+              wrong: 'I will send it now only.',
+              right: 'I will send it right now.',
+              note: 'In India "now only" means "right now". Outside India it sounds like "now and never again". For a limit, put "only" just before the part it limits: only a config value. The first part is strong: OHN-ly.',
             },
-            quiz: { t: 'fix', wrong: 'We need two minutes only.', answers: ['We need only two minutes.', 'We only need two minutes.'], why: 'For listeners outside India, "only" goes just before the part it limits: only two minutes.' },
+            quiz: { t: 'choose', q: 'Which one is clearest for a listener abroad?', options: ['We need two minutes only.', 'We only need two minutes.'], answer: 1, why: 'Both are English, but "only" just before the part it limits is the usual place, and the easiest to catch: only need two minutes.' },
             review: [
-              { t: 'choose', q: 'Which one sounds natural at work?', options: ['It takes only five minutes.', 'It takes five minutes only.'], answer: 0, why: 'Both are said in India, but the standard place for "only" is before the part it limits: only five minutes.' },
-              { t: 'fix', wrong: 'The bug was on the test server only.', answers: ['The bug was only on the test server.'], why: 'Put "only" before the part it limits: only on the test server.' },
+              { t: 'choose', q: 'Which one is the usual order?', options: ['It takes only five minutes.', 'It takes five minutes only.'], answer: 0, why: 'Both are said in India, but the standard place for "only" is before the part it limits: only five minutes.' },
+              { t: 'fix', wrong: 'Today only I will send the report.', answers: ['I will send the report today.', 'I will send the report later today.', 'I will send the report by the end of today.'], why: '"Today only" sounds like "today and no other day". To promise it today, just say "today".' },
             ],
           },
         ],
@@ -954,7 +954,7 @@
               right: 'I gave a demo of the search page to the client.',
               note: 'The one who shows it "gives" a demo; the client "sees" it. Say DEM-o: the first part is strong, with the e of "bed".',
             },
-            quiz: { t: 'choose', q: 'Every Friday Asha ___ a demo of the new work to the client.', options: ['gives', 'takes'], answer: 0, why: 'Asha shows the filters, so she "gives" a demo.' },
+            quiz: { t: 'choose', q: 'Every Friday Asha ___ a demo of the new work to the client.', options: ['gives', 'takes'], answer: 0, why: 'Asha shows the new work, so she "gives" a demo.' },
             review: [
               {
                 t: 'fix',
@@ -976,11 +976,11 @@
             ex: ['On Thursday evening he forgot the full tests.', 'I forgot to send the invite.'],
             with: ['forget to run', 'forget the password', 'forget about it'],
             trap: {
-              wrong: 'I forgot my laptop at home.',
-              right: 'I left my laptop at home.',
-              note: 'With a place, say "left": you leave a thing somewhere. And "forgot to run", not "forgot running". The second part is strong: for-GET.',
+              wrong: 'I forgot running the tests.',
+              right: 'I forgot to run the tests.',
+              note: 'For a task you missed, say "forgot to" and the plain verb: forgot to run. With a place, "I left my laptop at home" is the usual way. The second part is strong: for-GET.',
             },
-            quiz: { t: 'choose', q: 'Sorry, I ___ my ID card at home.', options: ['forgot', 'left'], answer: 1, why: 'A place follows, "at home", so say "left". "forgot" stands without a place: "I forgot my ID card."' },
+            quiz: { t: 'choose', q: 'Sorry, I ___ to send the invite.', options: ['forgot', 'left'], answer: 0, why: 'A task you missed is "forgot to" and the plain verb. "left" goes with a thing and a place: I left my ID card at home.' },
             review: [
               {
                 t: 'fix',
@@ -1038,7 +1038,7 @@
             ex: ['"That felt bad," he said.', 'I feel bad about the demo.'],
             with: ['feel bad', 'bad news', 'bad at'],
             trap: { wrong: 'The demo went bad.', right: 'The demo went badly.', note: 'How something went takes "badly": "It went badly." How you feel takes "bad": "I feel bad." One part, with a wide a and the chin down.' },
-            quiz: { t: 'choose', q: 'The release went ___, and we rolled it back.', options: ['bad', 'badly'], answer: 1, why: 'How something went takes "badly". "went bad" is for milk.' },
+            quiz: { t: 'choose', q: 'Rohan handled the outage ___, and the client was upset.', options: ['bad', 'badly'], answer: 1, why: 'How someone did something takes "badly": handled it badly. "bad" describes a thing: a bad day.' },
             review: [
               { t: 'fix', wrong: 'I am bad in remembering passwords.', answers: ['I am bad at remembering passwords.'], why: 'You are good or bad "at" something, not "in" it.' },
               { t: 'hear', say: 'bad', options: ['bad', 'bed'], answer: 0 },

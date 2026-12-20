@@ -570,7 +570,7 @@
             trap: {
               wrong: 'As per rumours, the office is moving.',
               right: "There's a rumour that the office is moving.",
-              note: "\"as per\" belongs to rules and contracts: \"as per the contract\". For talk that people pass on, say \"there's a rumour\" or \"I heard a rumour\"; \"as per rumours\" sounds like a newspaper in India and odd elsewhere. British spelling ends in -our; American is \"rumor\". The first part is strong: ROO-mer.",
+              note: "\"as per\" belongs to rules and contracts: \"as per the contract\". For talk that people pass on, say \"there's a rumour\", \"I heard a rumour\" or \"according to rumours\". \"as per rumours\" sounds like a newspaper in India and odd elsewhere. British spelling ends in -our; American is \"rumor\". The first part is strong: ROO-mer.",
             },
             quiz: {
               t: 'choose',
@@ -601,7 +601,7 @@
             },
             quiz: { t: 'choose', q: 'With this bug, the chances of a Friday release are ___.', options: ['less', 'low'], answer: 1, why: 'Chances are high or low, never "less".' },
             review: [
-              { t: 'fix', wrong: 'The chances of a crash are more on old phones.', answers: ['The chances of a crash are higher on old phones.'], why: 'Chances are high or low, so a bigger chance is "higher", not "more".' },
+              { t: 'fix', wrong: 'The chances of a crash are more on old phones.', answers: ['The chances of a crash are higher on old phones.', 'The chances of a crash are greater on old phones.'], why: 'Chances are high or low, so a bigger chance is "higher", not "more".' },
               { t: 'dictate', say: 'Is there any chance we can move the call?', why: '"Is there any chance" is the polite way to ask whether something is possible.' },
             ],
           },
@@ -1332,13 +1332,13 @@
             ex: ["Only a warning: don't exaggerate.", 'The build shows a warning about an old library.'],
             with: ['a warning about', 'a fair warning', 'ignore a warning'],
             trap: {
-              wrong: 'Tarun gave warning before the release.',
-              right: 'Tarun gave us a warning before the release.',
-              note: 'One warning takes "a": "a warning", or say "warned us". "warn" sounds like "worn", with the "or" of "walk": WARN-ing.',
+              wrong: 'The build shows warning about an old library.',
+              right: 'The build shows a warning about an old library.',
+              note: 'One warning takes "a": "a warning", or say "it warned us". "warn" sounds like "worn", with the "or" of "walk": WARN-ing.',
             },
             quiz: {
               t: 'fix',
-              wrong: 'Kavita gave warning about the Friday merges.',
+              wrong: 'Kavita gave us a warn about the Friday merges.',
               answers: [
                 'Kavita gave a warning about the Friday merges.',
                 'Kavita gave us a warning about the Friday merges.',
@@ -1348,7 +1348,7 @@
                 'Kavita warned the team about the Friday merges.',
                 'Kavita warned me about the Friday merges.',
               ],
-              why: 'One warning takes "a": gave us a warning. Or use the action: warned us.',
+              why: '"warn" is the action; the thing is "a warning": gave us a warning. Or use the action: warned us.',
             },
             review: [
               { t: 'stress', w: 'warning', syl: ['warn', 'ing'], answer: 0 },
@@ -1774,9 +1774,9 @@
             ex: ['"Your journey? Did you come by train?"', 'The journey from Pune to Mumbai takes about three hours by train.'],
             with: ['a long journey', 'a train journey', 'the journey home'],
             trap: {
-              wrong: 'Let me tell you about my journey in this company.',
-              right: 'Let me tell you about my time at this company.',
-              note: 'Not a grammar slip, but in a work answer "my journey" sounds like a speech. Say "my time here" or "my four years in software", and keep "journey" for travel. JOUR-ney, with the "er" of week 9.',
+              wrong: 'The journey till Mumbai takes three hours.',
+              right: 'The journey to Mumbai takes three hours.',
+              note: 'A journey goes "to" a place; "till" is for time. In a work answer, "my journey" sounds like a speech: say "my time here", and keep "journey" for travel. JOUR-ney, with the "er" of week 9.',
             },
             quiz: {
               t: 'choose',
@@ -2176,11 +2176,11 @@
             ex: ['On Friday he tells her that he will apply.', 'Anita applied for a senior role at a bank in Kochi.'],
             with: ['apply for a role', 'apply to a company', 'apply online'],
             trap: {
-              wrong: 'I want to apply to the Senior Developer role.',
-              right: 'I want to apply for the Senior Developer role.',
-              note: 'You apply for a job or a role, and to a company. Some job sites say "apply to this job", but "apply for" is the safe choice everywhere. The second part is strong, like "fly": ap-PLY.',
+              wrong: 'I applied in three companies last month.',
+              right: 'I applied to three companies last month.',
+              note: 'You apply to a company, and for a job or a role. Some job sites say "apply to this job", but "apply for" a role is the safe choice everywhere. The second part is strong, like "fly": ap-PLY.',
             },
-            quiz: { t: 'choose', q: 'Meera is going to apply ___ the team lead role.', options: ['to', 'for'], answer: 1, why: 'You apply for a role, and to the company that offers it.' },
+            quiz: { t: 'choose', q: 'Meera is going to apply ___ the team lead role.', options: ['on', 'for'], answer: 1, why: 'You apply for a role, and to the company that offers it.' },
             review: [
               { t: 'fill', q: 'Rohan applied ___ three companies last month.', answers: ['to'], why: 'A company is where the application goes: apply to a company, for a role.' },
               { t: 'stress', w: 'apply', syl: ['ap', 'ply'], answer: 1 },

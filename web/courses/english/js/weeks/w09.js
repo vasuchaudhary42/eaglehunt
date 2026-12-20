@@ -596,9 +596,9 @@
             ex: ['Have you tested on old phones yet?', 'The build has not finished yet.'],
             with: ['not yet', 'not done yet', 'have you heard yet'],
             trap: {
-              wrong: 'Still I have not finished the review.',
+              wrong: 'I have yet not finished the review.',
               right: "I haven't finished the review yet.",
-              note: "\"yet\" closes the sentence; \"still\" does not open it. (\"I still haven't finished\" is also right: \"still\" goes before \"haven't\".) It is one short part.",
+              note: "\"yet\" closes the sentence: \"I haven't finished it yet.\" (\"I still haven't finished\" is also right: \"still\" goes before \"haven't\".) It is one short part.",
             },
             quiz: { t: 'fix', wrong: 'Kavita did not reply till now.', answers: ["Kavita hasn't replied yet.", "Kavita still hasn't replied."], why: "Up to now: \"hasn't replied\", with \"yet\" at the end." },
             review: [
@@ -900,7 +900,7 @@
               right: 'I have four years of experience in Java.',
               note: 'The number goes with "experience": "four years of experience". Use "experienced" with no number: "an experienced tester". The strong part is the second: ex-PE-ri-enced.',
             },
-            quiz: { t: 'fix', wrong: 'She is six years experienced.', answers: ['She has six years of experience.'], why: 'The number goes with "experience", and you "have" it: "six years of experience".' },
+            quiz: { t: 'fix', wrong: 'She is six years experienced.', answers: ['She has six years of experience.', "She has six years' experience."], why: 'The number goes with "experience", and you "have" it: "six years of experience".' },
             review: [
               { t: 'choose', q: 'Which one is right?', options: ['Farhan is an experience tester.', 'Farhan is an experienced tester.'], answer: 1, why: 'Before a person the word ends in -d: "an experienced tester".' },
               { t: 'stress', w: 'experienced', syl: ['ex', 'pe', 'ri', 'enced'], answer: 1 },
@@ -1527,9 +1527,9 @@
             ex: ['Neha has a new laptop with no tools on it yet.', 'My laptop restarts every time it updates.'],
             with: ['work laptop', 'on my laptop', 'laptop charger'],
             trap: {
-              wrong: 'My system is not working, so I cannot join the call.',
-              right: 'My laptop is not working, so I cannot join the call.',
-              note: 'In Indian offices "my system" often means my own computer. To a client, a system is a whole product, such as "the payment system", so "my system is down" sounds like an outage. Say "my laptop". The first part is strong: LAP-top.',
+              wrong: 'I am working in my old laptop today.',
+              right: 'I am working on my old laptop today.',
+              note: 'You work "on" a laptop. And to a client say "my laptop", not "my system": to them a system is a whole product, so "my system is down" sounds like an outage. The first part is strong: LAP-top.',
             },
             quiz: {
               t: 'choose',

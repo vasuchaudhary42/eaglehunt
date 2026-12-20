@@ -720,8 +720,8 @@
             means: 'After the planned time.',
             ex: ['Waseem is often late.', 'Sorry, I am ten minutes late.'],
             with: ['late for a meeting', 'ten minutes late', 'work late'],
-            trap: { wrong: 'I am late by ten minutes.', right: 'I am ten minutes late.', note: 'Put the amount first: "ten minutes late", "two days late". And "lately" does not mean "late": it means "in the last few days".' },
-            quiz: { t: 'choose', q: 'Which one does a good speaker say?', options: ['The build is late by two days.', 'The build is two days late.'], answer: 1, why: 'The amount comes first: two days late.' },
+            trap: { wrong: 'Sorry, I am ten minutes lately.', right: 'Sorry, I am ten minutes late.', note: '"lately" does not mean "late": it means "in the last few days". And put the amount first: "ten minutes late" is the usual order.' },
+            quiz: { t: 'choose', q: 'Which one is more usual?', options: ['The build is late by two days.', 'The build is two days late.'], answer: 1, why: 'The amount usually comes first: two days late. "late by two days" is heard, but less often.' },
             review: [
               {
                 t: 'fix',
@@ -963,7 +963,7 @@
             trap: { wrong: 'I am thinking it is right.', right: 'I think it is right.', note: 'For an opinion say "I think", not "I am thinking". Start with th, the tongue between the teeth: "think", not "tink".' },
             quiz: { t: 'fix', wrong: 'I am thinking the fix is correct.', answers: ['I think the fix is correct.', 'I think that the fix is correct.'], why: 'An opinion takes the simple form: I think.' },
             review: [
-              { t: 'choose', q: 'Which one does a good speaker say?', options: ['I think it is not ready.', "I don't think it is ready."], answer: 1, why: "English puts the \"not\" on \"think\": I don't think it is ready." },
+              { t: 'choose', q: 'Which one is more usual?', options: ['I think it is not ready.', "I don't think it is ready."], answer: 1, why: "English usually puts the \"not\" on \"think\": I don't think it is ready. It also sounds softer." },
               { t: 'fix', wrong: 'She is thinking that the plan is good.', answers: ['She thinks that the plan is good.', 'She thinks the plan is good.'], why: 'An opinion takes the simple form, with -s after she: she thinks.' },
             ],
           },
@@ -976,13 +976,13 @@
             means: 'The one and also the other: two out of two.',
             ex: ['"I think we both need that rest."', 'Both of them work on the backend.'],
             with: ['both of us', 'both teams', 'we both'],
-            trap: { wrong: 'Both builds are not ready.', right: 'Neither build is ready.', note: 'For "not" about two things say "neither", with "is". Say "both of them", not "both of they". End with th, not t: "both", not "boat".' },
+            trap: { wrong: 'Both the build is ready.', right: 'Both builds are ready.', note: '"both" means two, so the word and the verb are plural: both builds are. For "not" about two, "neither build is ready" is clearest. End with th: "both", not "boat".' },
             quiz: {
               t: 'choose',
-              q: 'There are two servers, and not one of them works. Which one does a good speaker say?',
+              q: 'There are two servers, and not one of them works. Which one is clearest?',
               options: ['Both servers do not work.', 'Neither server works.'],
               answer: 1,
-              why: 'Zero out of two is "neither", and the action takes -s: neither server works.',
+              why: '"Both servers do not work" can sound like "only one works". Zero out of two is "neither", and the action takes -s: neither server works.',
             },
             review: [
               { t: 'fix', wrong: 'Both of they are on leave.', answers: ['Both of them are on leave.', 'They are both on leave.', 'Both are on leave.'], why: 'After "both of" comes them, us or you: both of them.' },
@@ -1208,9 +1208,9 @@
             ex: ['Currently he is working on the payment page with Kavita.', 'We are currently testing the new build.'],
             with: ['currently working on', 'currently on leave', 'currently in a meeting'],
             trap: {
-              wrong: 'Presently I am working on the payment page.',
+              wrong: 'Currently I am work on the payment page.',
               right: 'Currently I am working on the payment page.',
-              note: 'Outside India "presently" sounds old, and to some people it means "soon". Say "currently" or "at the moment". The first part is strong: CUR-rent-ly.',
+              note: 'After "am", the action takes -ing: "I am working". "presently" can also mean "now", but to some people it means "soon", so "currently" is clearer. The first part is strong: CUR-rent-ly.',
             },
             quiz: {
               t: 'choose',

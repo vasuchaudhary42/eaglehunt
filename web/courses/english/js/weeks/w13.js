@@ -146,7 +146,7 @@
               k: 'k05',
               t: 'fix',
               wrong: 'If suppose the payment fails, what will the user see?',
-              answers: ['If the payment fails, what will the user see?', 'Suppose the payment fails. What will the user see?'],
+              answers: ['If the payment fails, what will the user see?', 'Suppose the payment fails. What will the user see?', 'What will the user see if the payment fails?'],
               why: '"if" and "suppose" do the same job. Keep one of them.',
             },
             {
@@ -219,7 +219,7 @@
             quiz: {
               t: 'fix',
               wrong: 'If suppose Kavita is on leave, who will approve it?',
-              answers: ['If Kavita is on leave, who will approve it?', 'Suppose Kavita is on leave. Who will approve it?'],
+              answers: ['If Kavita is on leave, who will approve it?', 'Suppose Kavita is on leave. Who will approve it?', 'Who will approve it if Kavita is on leave?'],
               why: 'Keep "if" or "suppose", not both.',
             },
             review: [
@@ -892,9 +892,9 @@
             trap: {
               wrong: 'We will re-write it again next month.',
               right: 'We will rewrite it next month.',
-              note: '"re" already means "again", so "rewrite again" says it twice. It is one word. The verb has the beat on the second part, re-WRITE; the thing, "a rewrite", has it on the first.',
+              note: '"re" already means "again", so "again" is extra, and "rewrite" is one word. The verb has the beat on the second part, re-WRITE; the thing, "a rewrite", has it on the first.',
             },
-            quiz: { t: 'fix', wrong: 'Let us rewrite this function again.', answers: ['Let us rewrite this function.'], why: '"rewrite" already holds "again" in its first part.' },
+            quiz: { t: 'fix', wrong: 'Let us re write this function.', answers: ['Let us rewrite this function.'], why: '"rewrite" is one word, with no space and no hyphen.' },
             review: [
               { t: 'stress', w: 'rewrite', syl: ['re', 'write'], answer: 1 },
               { t: 'fill', q: 'The old code is hard to read, so Meera wants to ___ it. (write it again)', answers: ['rewrite'], why: 'To write code again in a better way is to rewrite it: one word, no "again".' },
@@ -937,9 +937,9 @@
             ex: ['If we had two weeks, I would rewrite the query.', 'The hotel query takes 1.8 seconds in the busy hours.'],
             with: ['run a query', 'a slow query', 'rewrite the query'],
             trap: {
-              wrong: 'The query is slow. (said "kway-ree" or "kweh-ree")',
+              wrong: 'The query is slow. (said "kway-ree")',
               right: 'The query is slow. (said "KWEER-ee", the first part like "here")',
-              note: 'Many speakers say the first part like "way" or "bed". In English it is "kweer", with the vowel of "here", and it is strong: KWEER-ee. "I have a query" is fine British English for "I have a question".',
+              note: 'Many speakers say the first part like "way". In British English it is "kweer", with the vowel of "here", and it is strong: KWEER-ee. Americans may also say "kwair-ee". "I have a query" is fine British English for "I have a question".',
             },
             quiz: { t: 'choose', q: 'How does "query" start?', options: ['"kweer", like "here"', '"kway", like "day"'], answer: 0, why: 'The first part of "query" has the vowel of "here": KWEER-ee. "kway-ree" is a common slip.' },
             review: [{ t: 'stress', w: 'query', syl: ['que', 'ry'], answer: 0 }, { t: 'dictate', say: 'The hotel query is slow between eight and ten.' }],
@@ -1606,8 +1606,8 @@
             ex: ["As long as we invalidate it when a hotel changes, users won't see old hotels.", 'We invalidate every session when a user changes the password.'],
             with: ['invalidate the cache', 'invalidate a token', 'invalidate a session'],
             trap: {
-              wrong: 'The cache got invalid, so we cleared it.',
-              right: 'The cache was out of date, so we invalidated it.',
+              wrong: 'We invalid the cache every night.',
+              right: 'We invalidate the cache every night.',
               note: '"invalid" describes a thing: "an invalid token". "invalidate" is what you do to it: "We invalidate the cache." The second part is strong: in-VAL-i-date.',
             },
             quiz: { t: 'choose', q: 'When a hotel changes, we ___ its old result.', options: ['invalid', 'invalidate'], answer: 1, why: 'You need an action here, so the verb "invalidate". "invalid" only describes a thing.' },

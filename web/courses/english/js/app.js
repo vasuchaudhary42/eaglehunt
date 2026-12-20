@@ -865,7 +865,7 @@
       const hit = order.find(o => o.x.id === arg2);
       if (hit) {
         const x = hit.x, k = order.indexOf(hit), nxt = order[k + 1];
-        paint(`<div><p class="kick">${esc(hit.c.name)} · day ${k + 1} of ${order.length} · ${x.text.join(' ').split(/\s+/).length} words</p><h1>${esc(x.title)}</h1></div>
+        paint(`<div><p class="kick">${esc(hit.c.name)} · passage ${k + 1} of ${order.length} · ${x.text.join(' ').split(/\s+/).length} words</p><h1>${esc(x.title)}</h1></div>
           <section class="card"><div><b>What this trains</b><p style="margin:2px 0 0">${esc(x.focus)}</p></div><div><b>How to read it</b><p style="margin:2px 0 0">${esc(x.tip)}</p></div>
             <div><b>Say these with care</b><div class="hards">${x.hard.map(h => `<button type="button" class="pick" data-a="hearW" data-t="${esc(h.w)}">${esc(h.w)} <span class="small kick">${esc(h.pr)}</span></button>`).join('')}</div></div></section>
           <div id="tool"></div>
@@ -886,7 +886,7 @@
     const cur = EN.currentDay(P), list = Object.values(EN.DAYS).filter(d => EN.isDayDone(P, d.n) || d.n === cur).sort((a, b) => b.n - a.n);
     const nextP = order.find(o => !pdone(o.x));
     paint(`<div><p class="kick">One paragraph a day, read aloud</p><h1>Read aloud</h1></div>
-      ${order.length ? `<section class="card today"><p class="kick" style="margin:0">Day by day · ${order.filter(o => pdone(o.x)).length} of ${order.length} passages read</p>${nextP ? `<h2>Day ${order.indexOf(nextP) + 1}: ${esc(nextP.x.title)}</h2><a class="btn" href="#read/p/${nextP.x.id}">Read today's passage</a>` : '<h2>You have read every passage</h2>'}<a class="btn ghost" href="#read/plan">The day-by-day plan</a></section>
+      ${order.length ? `<section class="card today"><p class="kick" style="margin:0">Extra passages, apart from your lessons · ${order.filter(o => pdone(o.x)).length} of ${order.length} read</p>${nextP ? `<h2>Passage ${order.indexOf(nextP) + 1}: ${esc(nextP.x.title)}</h2><a class="btn" href="#read/p/${nextP.x.id}">Read today's passage</a>` : '<h2>You have read every passage</h2>'}<a class="btn ghost" href="#read/plan">The day-by-day plan</a></section>
       ${cols.map(c => `<section class="card" style="gap:0"><div style="padding-bottom:4px"><h2>${esc(c.name)}</h2><p class="small kick">${esc(c.about)}</p></div><div class="lst days">${c.passages.map(x => { const e = last['p.' + x.id]; return `<a href="#read/p/${x.id}"><div class="grow"><b>${esc(x.title)}</b><div class="small kick">${x.text.join(' ').split(/\s+/).length} words${e && e.wpm ? ` · last time ${e.u === null || e.u === undefined ? '' : e.u + '% understood, '}${e.wpm} words a minute` : ''}</div></div>${e ? '<span class="tag ok">read</span>' : '<span class="tag">open</span>'}</a>`; }).join('')}</div></section>`).join('')}<h2 style="margin:8px 0 0">The stories of your day lessons</h2>` : ''}
       <section class="card" style="gap:0"><div class="lst">${list.map(d => { const e = last[EN.dayKey(d.n)]; return `<a href="#read/${d.n}"><div class="grow"><b>${esc(d.story.title)}</b><div class="small kick">Day ${d.n} · ${EN.parseStory(d.story).words.length} words${e && e.wpm ? ` · last time ${e.u === null ? '' : e.u + '% understood, '}${e.wpm} words a minute` : ''}</div></div><span class="tag on">Read</span></a>`; }).join('') || '<div class="kick">Your paragraphs appear here from day 1.</div>'}</div></section>
       <section class="card"><h2>Practise my own text</h2><p class="small kick">Paste what you must say tomorrow: a stand-up update, a demo opening, an email. It stays on this device.</p>

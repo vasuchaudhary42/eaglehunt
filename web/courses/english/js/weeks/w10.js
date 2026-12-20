@@ -893,9 +893,9 @@
             ex: ['The behaviour is the same on every device.', 'The new version changes the behaviour of the back button.'],
             with: ['strange behaviour', 'the expected behaviour', 'change the behaviour'],
             trap: {
-              wrong: 'The app is behaving weird after the update.',
-              right: 'The app is behaving strangely after the update.',
-              note: 'After "behaving", use the -ly word: "strangely", "differently", "normally". In a bug report, "weird" is too casual. British spelling ends in -our. The middle part is strong: be-HAV-iour.',
+              wrong: 'The app is behaving different after the update.',
+              right: 'The app is behaving differently after the update.',
+              note: 'After "behaving", use the -ly word that tells how: "differently", "strangely", "normally". British spelling ends in -our. The middle part is strong: be-HAV-iour.',
             },
             quiz: { t: 'choose', q: 'After the update, the filter is behaving ___.', options: ['different', 'differently'], answer: 1, why: 'After "behaving", the -ly word tells you how: differently.' },
             review: [
@@ -933,8 +933,8 @@
             means: 'To put a new thing where the old one was, or to take the place of something.',
             ex: ['The Mumbai answer replaced the Pune list.', 'Replace the old logo with the new one.'],
             with: ['replace it with', 'replace the old one', 'replace a library'],
-            trap: { wrong: 'Replace the old answer by the new one.', right: 'Replace the old answer with the new one.', note: 'At work you replace the old thing "with" the new thing. The second part is strong: re-PLACE.' },
-            quiz: { t: 'choose', q: 'We replaced the old library ___ a smaller one.', options: ['by', 'with'], answer: 1, why: 'You replace one thing "with" another.' },
+            trap: { wrong: 'Replace the old answer to the new one.', right: 'Replace the old answer with the new one.', note: 'You replace the old thing "with" the new thing. British English also uses "by". The second part is strong: re-PLACE.' },
+            quiz: { t: 'choose', q: 'We replaced the old library ___ a smaller one.', options: ['to', 'with'], answer: 1, why: 'You replace one thing "with" another.' },
             review: [
               { t: 'order', tiles: ['replace', 'the', 'old', 'key', 'with', 'the', 'new', 'one'], answers: ['Replace the old key with the new one.'], why: '"replace", the old thing, then "with" and the new thing.' },
               { t: 'stress', w: 'replace', syl: ['re', 'place'], answer: 1 },
@@ -1106,7 +1106,7 @@
               answer: 1,
               why: '"the slow wifi" is a thing, and a good demo on slow wifi is a surprise, so "despite".',
             },
-            { k: 'k03', t: 'fill', q: 'The page is slow ___ the large images. (two words for the reason)', answers: ['because of'], why: '"the large images" is a thing, with no verb, so "because of".' },
+            { k: 'k03', t: 'fill', q: 'The page is slow ___ the large images. (two words for the reason)', answers: ['because of', 'due to', 'owing to'], why: '"the large images" is a thing, with no verb, so "because of" (or "due to").' },
             {
               k: 'k04',
               t: 'choose',

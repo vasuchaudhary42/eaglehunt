@@ -207,7 +207,7 @@
             ex: ['Is he busy now?', 'Kavita is busy with the release today.'],
             with: ['busy with work', 'a busy day', 'busy all morning'],
             trap: { wrong: 'He is busy in work today.', right: 'He is busy with work today.', note: 'You are busy "with" a thing, or just busy. Say BIZ-zy: the first part is strong and has a z sound.' },
-            quiz: { t: 'choose', q: 'Asha is busy ___ the release notes.', options: ['in', 'with', 'on'], answer: 1, why: 'You are busy "with" a piece of work.' },
+            quiz: { t: 'choose', q: 'Asha is busy ___ the release notes.', options: ['in', 'with', 'for'], answer: 1, why: 'You are busy "with" a piece of work.' },
             review: [
               { t: 'fix', wrong: 'Rohan is busy in testing today.', answers: ['Rohan is busy with testing today.', 'Rohan is busy testing today.'], why: 'Say "busy with" a thing, or "busy" and the -ing form. Not "busy in".' },
               { t: 'stress', w: 'busy', syl: ['bus', 'y'], answer: 0 },
@@ -783,9 +783,9 @@
             ex: ['A polite question gets a quick answer.', 'I have a quick question about the API.'],
             with: ['a quick question', 'a quick call', 'a quick look'],
             trap: {
-              wrong: 'Can you check it quick?',
-              right: 'Can you check it quickly?',
-              note: 'Before a thing, say "quick": a quick call. To describe an action, say "quickly": check it quickly. You may hear "check it quick" in casual talk, but at work and in writing "quickly" is the safe form. One part; "qu" sounds like kw.',
+              wrong: 'Can you do a quickly check?',
+              right: 'Can you do a quick check?',
+              note: 'Before a thing, say "quick": a quick check, a quick call. To describe an action, say "quickly": check it quickly. One part; "qu" sounds like kw.',
             },
             quiz: { t: 'choose', q: 'Could you ___ check the logs?', options: ['quick', 'quickly'], answer: 1, why: 'It describes the action "check", so it is "quickly".' },
             review: [
@@ -803,7 +803,7 @@
             ex: ['Could you look at this log with me tomorrow?', 'Can you have a look at my pull request?'],
             with: ['look at the code', 'have a look at', 'a quick look'],
             trap: { wrong: 'Can you look the code once?', right: 'Can you look at the code?', note: '"look" needs "at" before the thing: look at the code. Drop the "once" at the end too: it is an Indian habit. "look" is one part.' },
-            quiz: { t: 'fix', wrong: 'Could you look my query?', answers: ['Could you look at my query?', 'Could you have a look at my query?', 'Can you look at my query?'], why: '"look" needs "at" before the thing: look at my query.' },
+            quiz: { t: 'fix', wrong: 'Could you look my query?', answers: ['Could you look at my query?', 'Could you have a look at my query?', 'Could you take a look at my query?', 'Can you look at my query?', 'Can you have a look at my query?', 'Can you take a look at my query?'], why: '"look" needs "at" before the thing: look at my query.' },
             review: [
               { t: 'choose', q: 'Can you have a quick look ___ the error?', options: ['on', 'at', 'in'], answer: 1, why: 'You look "at" something, and you have a look "at" it.' },
               { t: 'place', words: ['Rohan', 'looks', 'the', 'failing', 'test.'], gap: 2, word: 'at', options: ['on', 'at', 'to'], why: '"look" takes "at" before the thing: looks at the failing test.' },
@@ -1012,7 +1012,7 @@
             trap: {
               wrong: 'Can you repeat it again?',
               right: 'Can you repeat that, please?',
-              note: '"repeat" already means "say it again", so "again" is extra. Ask "Could you repeat that, please?" rather than the casual "Come again?". The second part is strong: re-PEAT.',
+              note: '"repeat" already means "say it again", so the first time you ask, "again" is extra. Ask "Could you repeat that, please?" rather than the casual "Come again?". The second part is strong: re-PEAT.',
             },
             quiz: {
               t: 'fix',

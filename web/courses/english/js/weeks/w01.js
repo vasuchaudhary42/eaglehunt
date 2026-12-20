@@ -107,8 +107,8 @@
             means: 'The person who leads a team and decides its work.',
             ex: ['My manager is Vivian West.', 'Ask the project manager about the date.'],
             with: ['my manager', 'a project manager', 'report to a manager'],
-            trap: { wrong: 'She is manager of our team.', right: 'She is the manager of our team.', note: 'A team has one manager, so it is "the manager". You can also say: "She manages our team."' },
-            quiz: { t: 'choose', q: 'Which one is right?', options: ['She is manager of our team.', 'She is the manager of our team.'], answer: 1, why: 'The team has only one manager, so: the manager.' },
+            trap: { wrong: 'She is very good manager.', right: 'She is a very good manager.', note: 'With a word like "good" before the job, "a" comes first: a very good manager. For the one manager of your team, say "the manager" or "our manager".' },
+            quiz: { t: 'choose', q: 'Which one is right?', options: ['She is very good manager.', 'She is a very good manager.'], answer: 1, why: 'A job word with "good" before it needs "a": a very good manager.' },
             review: [
               { t: 'stress', w: 'manager', syl: ['man', 'a', 'ger'], answer: 0 },
               { t: 'fill', q: 'I report ___ my manager.', answers: ['to'], why: 'The phrase is "report to someone".' },
@@ -288,10 +288,10 @@
             means: 'A person you work with.',
             ex: ["I'm a tester, so we are colleagues now.", 'A colleague from the backend team helped me.'],
             with: ['a colleague of mine', 'a senior colleague', 'my colleagues'],
-            trap: { wrong: 'She is my senior.', right: 'She is a senior colleague.', note: '"senior" needs a noun after it. Say the word in two parts: COL-league, like "KOL-eeg".' },
+            trap: { wrong: 'She is one of my colleague.', right: 'She is one of my colleagues.', note: 'After "one of my", the word takes -s: one of my colleagues. Say the word in two parts: COL-league, like "KOL-eeg".' },
             quiz: { t: 'stress', w: 'colleague', syl: ['col', 'league'], answer: 0 },
             review: [
-              { t: 'choose', q: 'Which one is right for a person above you at work?', options: ['She is my senior.', 'She is a senior colleague.'], answer: 1, why: '"senior" needs a noun: a senior colleague, a senior developer.' },
+              { t: 'choose', q: 'Which one is right?', options: ['Vidya is one of my colleague.', 'Vidya is one of my colleagues.'], answer: 1, why: '"one of" picks one from many, so the word after it takes -s: one of my colleagues.' },
               { t: 'fill', q: 'Vidya is a ___ of mine. We work on the same project.', answers: ['colleague'], why: 'A person you work with is a colleague.' },
             ],
           },
@@ -572,7 +572,7 @@
           drills: [
             { k: 'k01', t: 'choose', q: 'Kavita is ___ lead of the backend team.', options: ['a', 'the'], answer: 1, why: 'The backend team has one lead: the lead.' },
             { k: 'k02', t: 'choose', q: 'He is ___ good tester. We have four good testers.', options: ['a', 'the'], answer: 0, why: 'He is one of four, so: a good tester.' },
-            { k: 'k03', t: 'fix', wrong: 'She is team lead.', answers: ['She is the team lead.', 'She is a team lead.'], why: 'A job word needs a small word before it. For the lead of your own team: the team lead.' },
+            { k: 'k03', t: 'fix', wrong: 'She is good team lead.', answers: ['She is a good team lead.'], why: 'A job word with a word like "good" before it needs "a": a good team lead.' },
             { k: 'k04', t: 'place', words: ['I', 'work', 'in', 'IT', 'department.'], gap: 3, word: 'the', why: 'A company has one IT department: the IT department.' },
             { k: 'k05', t: 'fill', q: 'The answer is in ___ project document.', answers: ['the'], why: 'Both people know which document: the project document.' },
             { k: 'k06', t: 'fix', wrong: 'The Kavita is my lead.', answers: ['Kavita is my lead.'], why: 'No "the" before the name of a person.' },

@@ -156,7 +156,7 @@
               answers: ['The login test might fail on Friday.', 'The login test may fail on Friday.', 'The login test could fail on Friday.'],
               why: 'After "might" the verb never takes -s: "might fail".',
             },
-            { k: 'k05', t: 'fix', wrong: 'May be the token has expired.', answers: ['Maybe the token has expired.'], why: 'At the start of a sentence, "maybe" is one word. "may be" in two words needs a "who or what" before it.' },
+            { k: 'k05', t: 'fix', wrong: 'May be the token has expired.', answers: ['Maybe the token has expired.', 'The token may have expired.', 'The token might have expired.', 'Perhaps the token has expired.'], why: 'At the start of a sentence, "maybe" is one word. "may be" in two words needs a "who or what" before it.' },
             { k: 'k06', t: 'order', tiles: ['the', 'slow', 'might', 'make', 'page', 'the', 'photos'], answers: ['The photos might make the page slow.'], why: 'The thing first, then "might", the plain verb "make", and the rest.' },
             { k: 'k07', t: 'dictate', say: 'Maybe it is the new library. It might be too heavy.', why: '"Maybe" in one word starts a sentence. "might be" is two words after "It".' },
             {
@@ -252,15 +252,15 @@
             ex: ['We load all two thousand hotels at once.', 'The page loads slowly on old phones.'],
             with: ['load time', 'load slowly', 'load at once'],
             trap: {
-              wrong: 'The page is loading slow.',
-              right: 'The page loads slowly.',
-              note: 'You will hear "loading slow" in chat, but in a stand-up update or a ticket say "slowly", with -ly. Or put "slow" after "is": "The page is slow." "load" is one part, with the long o of "go".',
+              wrong: 'The page is very slowly.',
+              right: 'The page is very slow.',
+              note: 'After "is", describe the thing: "The page is slow." To describe the action, use -ly: "It loads slowly." "load" is one part, with the long o of "go".',
             },
             quiz: {
               t: 'fix',
-              wrong: 'The map is loading very slow today.',
-              answers: ['The map is loading very slowly today.', 'The map loads very slowly today.', 'The map is very slow today.'],
-              why: 'How it loads takes -ly: "loading very slowly".',
+              wrong: 'The map is very slowly today.',
+              answers: ['The map is very slow today.', 'The map is loading very slowly today.', 'The map loads very slowly today.'],
+              why: 'After "is", describe the map: very slow. To describe how it loads, use -ly: loading very slowly.',
             },
             review: [
               { t: 'choose', q: 'The list ___ in half a second.', options: ['loads', 'is load'], answer: 0, why: '"loads" is the verb itself. "is load" puts two verbs together.' },
@@ -565,16 +565,16 @@
             ex: ['Half its storage is free.', 'This phone has 64 GB of storage and 4 GB of memory.'],
             with: ['free storage', 'cloud storage', 'run out of storage'],
             trap: {
-              wrong: 'The phone has 64 GB memory.',
+              wrong: 'The phone has 64 GB storages.',
               right: 'The phone has 64 GB of storage.',
-              note: 'Storage keeps your files. Memory is the working space an app uses while it runs. After a size, put "of" before it. Said STOR-ij: the first part is strong.',
+              note: 'Storage has no -s, and after a size put "of": 64 GB of storage. Storage keeps your files; memory is the working space an app uses while it runs. Said STOR-ij: the first part is strong.',
             },
             quiz: {
               t: 'choose',
-              q: 'The phone is full of photos and videos. It has no ___ left.',
+              q: 'A laptop has 512 GB for files and 16 GB for apps while they run. The 512 GB is its ___.',
               options: ['memory', 'storage'],
               answer: 1,
-              why: 'Photos and videos are files, and files live in storage. Memory is for apps while they run.',
+              why: 'Files live in storage. Memory is the working space for apps while they run: here, the 16 GB.',
             },
             review: [
               { t: 'fix', wrong: 'My laptop has 512 GB memory.', answers: ['My laptop has 512 GB of storage.'], why: 'A laptop keeps its files in storage, and the size takes "of": "512 GB of storage".' },

@@ -516,7 +516,7 @@
               right: 'We plan to do the release on Friday.',
               note: 'After the verb "plan" comes "to" and the action: plan to release. The noun takes "for" and a thing: a plan for the release. One short beat.',
             },
-            quiz: { t: 'fix', wrong: 'Everything went as per plan.', answers: ['Everything went as planned.', 'Everything went to plan.'], why: 'Say "as planned" or "to plan". "As per plan" sounds like an old office form.' },
+            quiz: { t: 'fix', wrong: 'Everything went as per plan.', answers: ['Everything went as planned.', 'Everything went to plan.', 'Everything went according to plan.'], why: 'Say "as planned" or "to plan". "As per plan" sounds like an old office form.' },
             review: [
               { t: 'choose', q: 'We ___ the new filters in April.', options: ['plan for adding', 'plan to add'], answer: 1, why: 'The verb "plan" takes "to" and the action: plan to add.' },
               { t: 'fill', q: 'Kavita has a clear plan ___ the release.', answers: ['for'], why: 'The noun takes "for" and a thing: a plan for the release.' },
@@ -554,8 +554,8 @@
             ex: ['"I expect him to be angry."', 'We expect the client to reply on Monday.'],
             with: ['expect a reply', 'expect him to come', 'as expected'],
             trap: {
-              wrong: 'I expect that he comes on time.',
-              right: 'I expect him to come on time.',
+              wrong: 'I expect that he comes on time tomorrow.',
+              right: 'I expect him to come on time tomorrow.',
               note: 'After "expect" put the person, then "to" and the action. And you expect a reply, but you wait for it: two different things. The second part is strong: ex-PECT.',
             },
             quiz: {
@@ -893,14 +893,14 @@
             ex: ["I'm inviting Sam to the release call.", 'Kavita invited the whole team to the review.'],
             with: ['invite someone to a call', 'send an invite', 'accept the invite'],
             trap: {
-              wrong: 'Kavita invited me for the review.',
+              wrong: 'Kavita invited me in the review.',
               right: 'Kavita invited me to the review.',
               note: 'You invite someone "to" a meeting or an event. The action is strong at the end: in-VITE. The thing, "an invite", is strong at the start: IN-vite.',
             },
             quiz: { t: 'fill', q: 'I want to invite Joseph ___ the demo.', answers: ['to'], why: 'You invite a person "to" a meeting or a demo.' },
             review: [
               { t: 'stress', w: 'invite', syl: ['in', 'vite'], answer: 1 },
-              { t: 'fix', wrong: 'Can you invite Priya for the planning meeting?', answers: ['Can you invite Priya to the planning meeting?'], why: 'A meeting takes "to": invite Priya to the meeting.' },
+              { t: 'fix', wrong: 'Can you invite Priya in the planning meeting?', answers: ['Can you invite Priya to the planning meeting?'], why: 'A meeting takes "to": invite Priya to the meeting.' },
             ],
           },
           {
@@ -1174,13 +1174,13 @@
             ex: ['Do you prefer a call to a long email?', 'Our clients prefer short updates.'],
             with: ['prefer A to B', 'prefer a call', 'prefer to wait'],
             trap: { wrong: 'I prefer calls than emails.', right: 'I prefer calls to emails.', note: 'After "prefer", the second thing takes "to", not "than". The second part is strong: pre-FER.' },
-            quiz: { t: 'fill', q: 'I prefer a short call ___ a long email.', answers: ['to', 'rather than'], why: 'The second thing takes "to": prefer a call to an email.' },
+            quiz: { t: 'fill', q: 'I prefer a short call ___ a long email.', answers: ['to', 'rather than', 'over'], why: 'The second thing takes "to": prefer a call to an email. "over" is also common.' },
             review: [
               { t: 'stress', w: 'prefer', syl: ['pre', 'fer'], answer: 1 },
               {
                 t: 'fix',
                 wrong: 'Meera prefers remote work than office work.',
-                answers: ['Meera prefers remote work to office work.', 'Meera prefers remote work rather than office work.'],
+                answers: ['Meera prefers remote work to office work.', 'Meera prefers remote work rather than office work.', 'Meera prefers remote work over office work.'],
                 why: '"prefer" takes "to" before the second thing, never "than".',
               },
             ],
@@ -1215,9 +1215,9 @@
             ex: ['Are you free after lunch?', 'The tool is free for small teams.'],
             with: ['free on Friday', 'free time', 'free of charge'],
             trap: {
-              wrong: 'The first month is free of cost.',
-              right: 'The first month is free.',
-              note: 'Say "free", or "free of charge" in a formal email. "Free of cost" is common in India, but clients abroad rarely say it. One part, with a long ee.',
+              wrong: "I am not free on four o'clock.",
+              right: "I am not free at four o'clock.",
+              note: 'A time takes "at" and a day takes "on": free at four, free on Friday. For a price, clients abroad say "free" or "free of charge"; "free of cost" is mostly Indian. One part, with a long ee.',
             },
             quiz: {
               t: 'choose',
@@ -1745,7 +1745,7 @@
             trap: { wrong: 'We achieved the deadline.', right: 'We met the deadline.', note: 'You meet a deadline or miss it. You do not "achieve" or "complete" it. Strong part: DEAD-line.' },
             quiz: { t: 'choose', q: 'Which one is right?', options: ['We completed the deadline.', 'We met the deadline.'], answer: 1, why: 'A deadline is met or missed. You complete the work, not the deadline.' },
             review: [
-              { t: 'fill', q: 'Can we ___ the deadline if Tarun is on leave next week?', answers: ['meet'], why: 'You "meet" a deadline when the work is ready in time.' },
+              { t: 'fill', q: 'Can we ___ the deadline if Tarun is on leave next week?', answers: ['meet', 'make', 'hit'], why: 'You "meet" a deadline when the work is ready in time.' },
               { t: 'stress', w: 'deadline', syl: ['dead', 'line'], answer: 0 },
             ],
           },
@@ -1807,7 +1807,7 @@
             ex: ["I'll write to him by Thursday at the latest.", 'Send me the file by six at the latest.'],
             with: ['at the latest', 'by Friday at the latest', 'the latest build'],
             trap: { wrong: 'Send it latest by Friday.', right: 'Send it by Friday at the latest.', note: '"at the latest" goes after the time, with "at the" in front. Strong part: LAT-est.' },
-            quiz: { t: 'fix', wrong: 'I will reply latest by tomorrow.', answers: ['I will reply by tomorrow at the latest.'], why: 'The time comes first, then "at the latest".' },
+            quiz: { t: 'fix', wrong: 'I will reply latest by tomorrow.', answers: ['I will reply by tomorrow at the latest.', 'I will reply tomorrow at the latest.'], why: 'The time comes first, then "at the latest".' },
             review: [
               { t: 'order', tiles: ['send', 'it', 'by', 'Monday', 'at', 'the', 'latest'], answers: ['Send it by Monday at the latest.'], why: 'First the time with "by", then "at the latest" at the end.' },
               { t: 'stress', w: 'latest', syl: ['lat', 'est'], answer: 0 },

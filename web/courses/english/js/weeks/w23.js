@@ -240,11 +240,11 @@
             ex: ['Neha looks at the slides: he skipped two.', 'The numbers are on the next slide.'],
             with: ['on this slide', 'the next slide', 'a slide deck'],
             trap: {
-              wrong: 'The numbers are in the next slide.',
+              wrong: 'The numbers are at the next slide.',
               right: 'The numbers are on the next slide.',
-              note: 'Words and pictures are "on" a slide, as they are on a page or on the screen. "in the slide" is heard, but "on" is what listeners expect. It is one part: slide.',
+              note: 'Words and pictures are "on" a slide, as they are on a page or on the screen. "in the slide" is also heard, but "on" is what listeners expect. It is one part: slide.',
             },
-            quiz: { t: 'choose', q: 'The architecture diagram is ___ slide four.', options: ['on', 'in'], answer: 0, why: 'Things are "on" a slide, as on a page. "on" is the usual word.' },
+            quiz: { t: 'choose', q: 'The architecture diagram is ___ slide four.', options: ['on', 'at'], answer: 0, why: 'Things are "on" a slide, as on a page. "on" is the usual word.' },
             review: [{ t: 'fill', q: "Now let's move to ___ next slide.", answers: ['the'], why: 'There is only one next slide, so it takes "the".' }, { t: 'dictate', say: 'The results are on the last slide.' }],
           },
           {
@@ -491,7 +491,7 @@
               k: 'k01',
               t: 'choose',
               q: 'As you can see ___ this slide, the build is green again.',
-              options: ['in', 'on', 'at'],
+              options: ['by', 'on', 'at'],
               answer: 1,
               why: 'Things are "on" a slide, as they are on a page or on the screen. "on" is the word listeners expect.',
             },
@@ -839,7 +839,7 @@
             no: 'Zero point nine is where the number is now, so it takes "to". "by" is for the size of the change.',
           },
           drills: [
-            { k: 'k01', t: 'choose', q: 'After the fix, page load time went down ___ 30 percent.', options: ['by', 'to', 'with'], answer: 0, why: '30 percent is the size of the fall, not the new number, so it takes "by".' },
+            { k: 'k01', t: 'choose', q: 'Page load time fell from 2 seconds to 1.4. It went down ___ 30 percent.', options: ['by', 'to', 'with'], answer: 0, why: '30 percent is the size of the fall, not the new number, so it takes "by".' },
             { k: 'k02', t: 'choose', q: 'Crash reports dropped from forty a day ___ six a day.', options: ['at', 'by', 'to'], answer: 2, why: '"from" gives the old number and "to" the new one. They come as a pair.' },
             { k: 'k03', t: 'fill', q: 'Our test coverage rose ___ 60 to 75 percent this quarter.', answers: ['from'], why: 'Two numbers, the old one and the new one, need "from ... to".' },
             { k: 'k04', t: 'fill', q: 'Sign-ups stayed steady ___ about 300 a day all through March.', answers: ['at'], why: 'A number that does not move stays steady "at" its level.' },
@@ -1012,9 +1012,9 @@
             ex: ['Since then they have stayed steady at zero.', 'Sign-ups were steady at about two hundred a day.'],
             with: ['stay steady at', 'hold steady', 'steady growth'],
             trap: {
-              wrong: 'Errors remained steady on zero all week.',
-              right: 'Errors remained steady at zero all week.',
-              note: 'A number stays steady "at" a level: "at zero", "at two seconds". "stable" is also fine. Strong part first: STEAD-y, with "stead" like "bed", never "steedy".',
+              wrong: 'Errors were steady at zero since Monday.',
+              right: 'Errors have been steady at zero since Monday.',
+              note: 'From a past day up to now, use "have been": "have been steady since Monday". A number stays steady "at" a level: "at zero", "at two seconds". Strong part first: STEAD-y, with "stead" like "bed", never "steedy".',
             },
             quiz: { t: 'choose', q: 'How do you say "steady"?', options: ['STEE-dy, like "need"', 'STEAD-y, like "bed"'], answer: 1, why: 'The "ea" in "steady" is short, as in "head" and "ready".' },
             review: [
@@ -1347,9 +1347,9 @@
             ex: ['Half: that figure surprised us too.', 'Let me check the latest figures before the meeting.'],
             with: ['this figure', 'the latest figures', 'sales figures'],
             trap: {
-              wrong: 'Please share the figures of July.',
+              wrong: "Please share the July's figures.",
               right: 'Please share the figures for July.',
-              note: 'Figures belong to a period with "for": "the figures for July". "figure out" is different: it means to find the answer. Strong part first: FIG-ure, said "figger" in British English.',
+              note: '"the" and "July\'s" never go together. Say "the figures for July", "the July figures" or "July\'s figures". "figure out" is different: it means to find the answer. Strong part first: FIG-ure, said "figger" in British English.',
             },
             quiz: {
               t: 'choose',
@@ -1358,7 +1358,7 @@
               answer: 2,
               why: 'In a talk or a report, a figure is a number. "figure out" means to work something out.',
             },
-            review: [{ t: 'fill', q: 'Can you send me the sales figures ___ June?', answers: ['for'], why: 'Figures for a period take "for": the figures for June.' }, { t: 'stress', w: 'figure', syl: ['fig', 'ure'], answer: 0 }],
+            review: [{ t: 'fill', q: 'Can you send me the sales figures ___ June?', answers: ['for', 'from'], why: 'Figures for a period usually take "for": the figures for June. "from June" is also fine.' }, { t: 'stress', w: 'figure', syl: ['fig', 'ure'], answer: 0 }],
           },
           {
             id: 'sharply',

@@ -253,9 +253,9 @@
             ex: ['A search is sent from the app to the API layer.', 'The cache is a layer between the search service and the database.'],
             with: ['the API layer', 'a cache layer', 'add a layer'],
             trap: {
-              wrong: 'the API lay-yer, two full parts',
-              right: 'the API layer, almost one part, like "lair"',
-              note: 'Many say two full parts with a y between them. In British English "layer" runs together and sounds almost like "lair". The strong part is the first: LAY-er.',
+              wrong: 'The cache is a layer in between of the API and the database.',
+              right: 'The cache is a layer between the API and the database.',
+              note: '"between" needs no "in" or "of". In British English "layer" runs together and sounds close to "lair"; Americans say LAY-er. The strong part is the first.',
             },
             quiz: { t: 'choose', q: 'In British English, "layer" sounds close to which word?', options: ['lawyer', 'lair'], answer: 1, why: 'The two parts run together into almost one: "lair". "lawyer" has a different first sound.' },
             review: [
@@ -1222,7 +1222,7 @@
               right: 'Keep a record of every search.',
               note: 'As a thing it is one record or many records, so it needs "a" or "the". The thing is strong first, RE-cord; the action strong last, re-CORD: "We re-CORD every search."',
             },
-            quiz: { t: 'fix', wrong: 'We keep record of every failed login.', answers: ['We keep a record of every failed login.'], why: 'A record is one thing you can count, so it needs "a": "keep a record of".' },
+            quiz: { t: 'fix', wrong: 'We keep record of every failed login.', answers: ['We keep a record of every failed login.', 'We keep records of every failed login.'], why: 'A record is one thing you can count, so it needs "a": "keep a record of".' },
             review: [
               { t: 'stress', w: 'record', syl: ['re', 'cord'], answer: 0 },
               { t: 'fill', q: 'Each ___ in the audit table has its own ID and a time.', answers: ['record', 'row'], why: 'One saved entry of a table is a record (or a row).' },
@@ -1616,9 +1616,9 @@
             ex: ['He reads the sequence back in his own words.', 'Run the migrations in sequence, not all together.'],
             with: ['in sequence', 'the right sequence', 'a sequence of steps'],
             trap: {
-              wrong: 'The jobs run in a sequential manner.',
+              wrong: 'The jobs run sequence wise.',
               right: 'The jobs run in sequence.',
-              note: '"In a ___ manner" makes a sentence long and stiff. Say "in sequence" or "in order". Strong on the first part: SE-quence, said SEE-kwens.',
+              note: '"wise" after a word is an Indian habit. Say "in sequence" or "in order"; "in a sequential manner" is correct, but long and stiff. Strong on the first part: SE-quence, said SEE-kwens.',
             },
             quiz: { t: 'choose', q: 'Which sounds natural in a stand-up?', options: ['The jobs run in a sequential manner.', 'The jobs run in sequence.'], answer: 1, why: '"in sequence" says the same thing in two words.' },
             review: [
@@ -1928,7 +1928,7 @@
               right: 'We combine the hotels and the prices.',
               note: '"combine" already means "put together", so "together" says it twice. Combine one thing "with" another. Strong on the second part: com-BINE.',
             },
-            quiz: { t: 'choose', q: 'Which one is right?', options: ['Combine the two lists together.', 'Combine the two lists.'], answer: 1, why: '"combine" already means "put together". Leave "together" out.' },
+            quiz: { t: 'choose', q: 'Which one says it with no spare word?', options: ['Combine the two lists together.', 'Combine the two lists.'], answer: 1, why: '"combine" already means "put together". Leave "together" out.' },
             review: [
               {
                 t: 'fix',
