@@ -459,8 +459,8 @@
             means: 'Finished and prepared, so that it can be used or start now.',
             ex: ["The third fix wasn't ready.", 'Is the build ready for testing?'],
             with: ['ready for review', 'ready to deploy', 'get ready'],
-            trap: { wrong: 'I am ready with the report.', right: 'The report is ready.', note: 'The thing is ready; you are ready "for" a meeting or ready "to" start. The first part is strong and sounds like "red": RED-y.' },
-            quiz: { t: 'choose', q: 'Which one is right?', options: ['The test report is ready.', 'I am ready with the test report.'], answer: 0, why: 'Say that the thing is ready: the test report is ready.' },
+            trap: { wrong: 'The build is ready for deploy.', right: 'The build is ready to deploy.', note: 'Ready "for" a thing (ready for review) or ready "to" do something (ready to deploy). "I am ready with the slides" is fine too. The first part is strong and sounds like "red": RED-y.' },
+            quiz: { t: 'choose', q: 'Is the fix ready ___ test?', options: ['to', 'for'], answer: 0, why: 'Before an action word, ready takes "to": ready to test. "ready for" takes a thing: ready for testing.' },
             review: [{ t: 'fill', q: 'Is the page ready ___ the client call?', answers: ['for'], why: 'You are ready "for" an event, and ready "to" do something.' }, { t: 'stress', w: 'ready', syl: ['rea', 'dy'], answer: 0 }],
           },
           {
@@ -495,11 +495,11 @@
             trap: {
               wrong: 'It was a config value only.',
               right: 'It was only a config value.',
-              note: 'Put "only" just before the part it limits: only a config value, only today. Indian English often puts it at the end. The first part is strong: OHN-ly.',
+              note: 'Put "only" just before the part it limits: only a config value, only today. "only" at the end is an Indian English habit, not a grammar error, but listeners from outside India often miss it or misread it. The first part is strong: OHN-ly.',
             },
-            quiz: { t: 'fix', wrong: 'We need two minutes only.', answers: ['We need only two minutes.', 'We only need two minutes.'], why: '"only" goes just before the part it limits: only two minutes.' },
+            quiz: { t: 'fix', wrong: 'We need two minutes only.', answers: ['We need only two minutes.', 'We only need two minutes.'], why: 'For listeners outside India, "only" goes just before the part it limits: only two minutes.' },
             review: [
-              { t: 'choose', q: 'Which one sounds natural at work?', options: ['It takes only five minutes.', 'It takes five minutes only.'], answer: 0, why: '"only" goes before the part it limits: only five minutes.' },
+              { t: 'choose', q: 'Which one sounds natural at work?', options: ['It takes only five minutes.', 'It takes five minutes only.'], answer: 0, why: 'Both are said in India, but the standard place for "only" is before the part it limits: only five minutes.' },
               { t: 'fix', wrong: 'The bug was on the test server only.', answers: ['The bug was only on the test server.'], why: 'Put "only" before the part it limits: only on the test server.' },
             ],
           },
@@ -585,8 +585,8 @@
           name: 'I went, I found, I sent',
           short: 'common verbs have a past form of their own, the same for every person',
           from: 'I wrote it all down and sent it to Kavita.',
-          wrong: 'I sended the mail and he taked it. She goed home. He telled me.',
-          right: 'I sent the mail and he took it. She went home. He told me.',
+          wrong: 'I sended the email and he taked it. She goed home. He telled me.',
+          right: 'I sent the email and he took it. She went home. He told me.',
           inText: ["I went to Tarun's desk", 'I thought he was angry', 'He took off his headphones', 'he knew that service', 'we read the config together and found the cause', 'I wrote it all down and sent it to Kavita'],
           points: [
             'Most verbs add -ed for the past, but the most common ones have a form of their own: go, went; take, took; send, sent.',
@@ -1250,7 +1250,7 @@
             syl: ['mis', 'take'],
             stress: 1,
             means: 'Something done in the wrong way, or a wrong choice.',
-            ex: ['"I made a mistake, and it was my fault," he says.', 'I sent the mail to the wrong team by mistake.'],
+            ex: ['"I made a mistake, and it was my fault," he says.', 'I sent the email to the wrong team by mistake.'],
             with: ['make a mistake', 'by mistake', 'a small mistake'],
             trap: { wrong: 'I did a mistake in the config.', right: 'I made a mistake in the config.', note: 'You "make" a mistake, never "do" one. And "by mistake" takes no -ly. The second part is strong: mis-TAKE.' },
             quiz: { t: 'choose', q: 'Sorry, I ___ a mistake in the query.', options: ['made', 'did'], answer: 0, why: 'You make a mistake: I made a mistake.' },
@@ -1271,7 +1271,7 @@
             trap: {
               wrong: 'It was my mistake only.',
               right: 'It was my fault.',
-              note: 'A mistake is the wrong action; "my fault" says who is responsible. "only" at the end, to make it stronger, is an Indian habit: drop it. One strong part, said like "folt".',
+              note: 'A mistake is the wrong action; "my fault" says who is responsible. "only" at the end, to make it stronger, is an Indian habit that listeners from outside India misread: drop it. One strong part, said like "folt".',
             },
             quiz: {
               t: 'choose',
@@ -1281,7 +1281,7 @@
               why: "A crash at night is no person's action, so it cannot be anyone's mistake. \"nobody's fault\" says that nobody is responsible.",
             },
             review: [
-              { t: 'fix', wrong: 'The delay was my mistake only.', answers: ['The delay was my fault.', 'The delay was my mistake.'], why: '"only" at the end adds nothing. To say you are responsible, say "my fault".' },
+              { t: 'fix', wrong: 'The delay was my mistake only.', answers: ['The delay was my fault.', 'The delay was my mistake.'], why: 'To a listener outside India, "only" at the end adds nothing. To say you are responsible, say "my fault".' },
               { t: 'fill', q: "It wasn't Rohan's ___: the server was down.", answers: ['fault'], why: "\"Rohan's fault\" says he is not the one responsible." },
             ],
           },
@@ -1432,7 +1432,7 @@
           ],
           questions: [
             { q: 'What did Sam see?', options: ['An error message', 'A blank page', 'A slow page'], answer: 1, why: 'Vikram says: "A blank page."' },
-            { q: 'What does Kavita ask Vikram to write for Stuti?', options: ['Honest notes', 'A new checklist', 'A mail to Sam'], answer: 0, why: 'She says: "Write her honest notes, and mention the button."' },
+            { q: 'What does Kavita ask Vikram to write for Stuti?', options: ['Honest notes', 'A new checklist', 'An email to Sam'], answer: 0, why: 'She says: "Write her honest notes, and mention the button."' },
           ],
         },
         pattern: {

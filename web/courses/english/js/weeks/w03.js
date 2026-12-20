@@ -676,7 +676,7 @@
             {
               k: 'k08',
               t: 'choose',
-              q: 'Your VPN password does not work. Which mail to the support team says what you need?',
+              q: 'Your VPN password does not work. Which email to the support team says what you need?',
               options: ['Kindly do the needful at the earliest.', 'Could you reset my VPN password?', 'Please do the needful.'],
               answer: 1,
               why: '"Do the needful" does not say what you need. A request with "could you" names the exact action.',
@@ -1042,17 +1042,17 @@
             ex: ['Could you copy that line?', 'I copy the error and paste it into the ticket.'],
             with: ['copy and paste', 'copy the link', 'copy me in'],
             trap: {
-              wrong: 'Please keep me in copy on that mail.',
-              right: 'Please copy me in on that mail.',
-              note: 'On a mail, say "copy me in" (or "cc me"), not "keep me in copy". In writing, "copy and paste it" is the safe form. The first part is strong: COP-y.',
+              wrong: 'Please keep me in copy on that email.',
+              right: 'Please copy me in on that email.',
+              note: 'On an email, say "copy me in" (or "cc me"), not "keep me in copy". In writing, "copy and paste it" is the safe form. The first part is strong: COP-y.',
             },
             quiz: {
               t: 'fix',
-              wrong: 'Please keep me in copy on the release mail.',
-              answers: ['Please copy me in on the release mail.', 'Please cc me on the release mail.', 'Please copy me on the release mail.'],
-              why: 'On a mail, the natural phrase is "copy me in" or "cc me".',
+              wrong: 'Please keep me in copy on the release email.',
+              answers: ['Please copy me in on the release email.', 'Please cc me on the release email.', 'Please copy me on the release email.'],
+              why: 'On an email, the natural phrase is "copy me in" or "cc me".',
             },
-            review: [{ t: 'fill', q: 'Could you copy me ___ on your mail to the client?', answers: ['in'], why: 'The phrase is "copy me in": then you get the mail too.' }, { t: 'stress', w: 'copy', syl: ['cop', 'y'], answer: 0 }],
+            review: [{ t: 'fill', q: 'Could you copy me ___ on your email to the client?', answers: ['in'], why: 'The phrase is "copy me in": then you get the email too.' }, { t: 'stress', w: 'copy', syl: ['cop', 'y'], answer: 0 }],
           },
           {
             id: 'password',
@@ -1543,8 +1543,8 @@
             {
               k: 'k08',
               t: 'fix',
-              wrong: 'Which service does sends the reset mail?',
-              answers: ['Which service sends the reset mail?', 'Which service sends the reset email?'],
+              wrong: 'Which service does sends the reset email?',
+              answers: ['Which service sends the reset email?'],
               why: '"Which service" does the action, so "does" goes away, and "sends" keeps its -s.',
             },
             {
@@ -1653,7 +1653,7 @@
             means: 'Correct or true; also the best one for a job.',
             ex: ['You ask the right people the right questions.', 'You are right: the token expires too early.'],
             with: ['the right person', 'You are right', 'Am I right?'],
-            trap: { wrong: 'You are correct only.', right: 'You are right.', note: '"only" adds nothing here in English. To check an idea, ask "Am I right?" in place of "right, no?" One part: stop the t cleanly.' },
+            trap: { wrong: 'You are correct only.', right: 'You are right.', note: '"only" at the end is an Indian habit that listeners from outside India misread. To check an idea, ask "Am I right?" in place of "right, no?" One part: stop the t cleanly.' },
             quiz: {
               t: 'choose',
               q: 'You want to check your idea. You say:',

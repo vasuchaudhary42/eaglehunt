@@ -60,7 +60,7 @@
             'Vikram *smiles, | but part of him | is *sad | to give the page *back.',
           ],
           questions: [
-            { q: 'Where is the new code?', options: ["On Stuti's desk", 'In one branch', 'In a mail from Sam'], answer: 1, why: 'Vikram says: "The new code is in one branch."' },
+            { q: 'Where is the new code?', options: ["On Stuti's desk", 'In one branch', 'In an email from Sam'], answer: 1, why: 'Vikram says: "The new code is in one branch."' },
             { q: 'How does Vikram feel at the end?', options: ['Glad, and a little sad', 'Angry with Stuti', 'Afraid of the server'], answer: 0, why: 'He smiles, but part of him is sad to give the payment page back.' },
           ],
         },
@@ -73,7 +73,8 @@
           right: 'I need some information and feedback. I wrote some code. It is good software.',
           inText: ['some information about the payment page', 'I have feedback from Sam Menon', 'The new code is in one branch', 'the software runs on the test server', 'Did you make progress on the form', 'This is useful information'],
           points: [
-            'Some words name a thing you cannot count: information, feedback, code, work, progress, software, advice, help, time. They take no "a" and no -s.',
+            'Some words name a thing you cannot count: information, feedback, code, work, progress, software, advice, time. They take no "a" and no -s.',
+            '"help" is usually like these: "I need help", "some help", never "helps" for an amount. But a person or thing that helps is "a help": "You were a big help." "The checklist is a great help."',
             'Put "some" or "the" in front, or nothing at all: "I wrote some code." "The feedback is clear." "We made progress."',
             'For one part of it, say "a piece of": "a piece of code", "a piece of advice". "a code" is a secret number, like a discount code.',
             'A describing word in front does not change this: "good software", "useful information". Never "a good software".',
@@ -497,7 +498,7 @@
             trap: {
               wrong: 'Please reply my comment on the ticket.',
               right: 'Please reply to my comment on the ticket.',
-              note: 'You reply "to" a comment, as to a mail or a person. And you can count comments: three comments. The first part is strong, and the second is not weak: COM-ment.',
+              note: 'You reply "to" a comment, as to an email or a person. And you can count comments: three comments. The first part is strong, and the second is not weak: COM-ment.',
             },
             quiz: { t: 'fill', q: "Can you reply ___ Vidya's comment on the PR?", answers: ['to'], why: 'You reply "to" a comment: reply to her comment.' },
             review: [
@@ -1419,8 +1420,8 @@
             '"There is *one risk: | the *speed | on *slow phones.',
             "*Last week | there were *five bugs. | Now there *aren't any, | and there *isn't much work *left.",
             'We go *step | by step."',
-            '"*Good," | says Vivian. | "The client wants to *see it | in *Vizag.',
-            'Zoya Joshi | *sends the schedule | on *Monday, | and *you come | with *us."',
+            '"*Good," | says Vivian. | "The client wants to *see it | in *Vizag | next *week.',
+            'Zoya Joshi | has the *schedule, | and *your name | is *on it."',
             '"*Me?" | "*Yes. | It is *your search."',
           ],
           questions: [

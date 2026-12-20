@@ -89,7 +89,7 @@
               answer: 1,
               why: 'Vivian reads: "The demo is at ten thirty in the morning." Six fifty is the flight, and five fifteen is the cab.',
             },
-            { q: 'Where does Zoya meet the team?', options: ['At the airport', "At the client's office", 'At the hotel'], answer: 2, why: 'The mail says: "Zoya meets us at the hotel in the evening."' },
+            { q: 'Where does Zoya meet the team?', options: ['At the airport', "At the client's office", 'At the hotel'], answer: 2, why: 'The email says: "Zoya meets us at the hotel in the evening."' },
           ],
         },
         pattern: {
@@ -199,7 +199,7 @@
             },
             quiz: { t: 'choose', q: 'We have a flight ___ Vizag on Wednesday.', options: ['to', 'for'], answer: 0, why: 'A flight goes "to" a place: a flight to Vizag.' },
             review: [
-              { t: 'fix', wrong: 'I check my mail in the flight.', answers: ['I check my mail on the flight.'], why: 'You are "on" a flight, as you are on a train or on a bus.' },
+              { t: 'fix', wrong: 'I check my email in the flight.', answers: ['I check my email on the flight.'], why: 'You are "on" a flight, as you are on a train or on a bus.' },
               { t: 'choose', q: 'Which one is right?', options: ['Is there a direct flight for Pune?', 'Is there a direct flight to Pune?'], answer: 1, why: 'A flight goes "to" a place.' },
             ],
           },
@@ -276,19 +276,19 @@
         sound: {
           id: 'z-j',
           part: 1,
-          tip: 'First train your ear. You can stretch a z for as long as you like: zzzone. A j is over at once, after a short stop: Joan.',
+          tip: 'First train your ear. You can stretch a z for as long as you like: zzzone. A j is over at once, after a short stop: jacket.',
           inText: ['message', 'Zoya', 'Joshi', 'reads', 'visit', 'is', 'Thursday', 'Vizag', 'Wednesday', 'agenda', 'items', 'hands', 'his', 'calls', 'says', 'jacket'],
           pairs: [
-            { t: 'hear', say: 'zone', options: ['zone', 'Joan'], answer: 0 },
-            { t: 'hear', say: 'jest', options: ['zest', 'jest'], answer: 1 },
-            { t: 'hear', say: 'Zack', options: ['Zack', 'Jack'], answer: 0 },
-            { t: 'hear', say: 'jealous', options: ['zealous', 'jealous'], answer: 1 },
+            { t: 'hear', say: 'gaze', options: ['gaze', 'gauge'], answer: 0 },
+            { t: 'hear', say: 'dodge', options: ['doze', 'dodge'], answer: 1 },
+            { t: 'hear', say: 'fuzz', options: ['fuzz', 'fudge'], answer: 0 },
+            { t: 'hear', say: 'raging', options: ['raising', 'raging'], answer: 1 },
             { t: 'hear', say: 'raise', options: ['raise', 'rage'], answer: 0 },
             { t: 'hear', say: 'page', options: ['pays', 'page'], answer: 1 },
             { t: 'hear', say: 'ways', options: ['ways', 'wage'], answer: 0 },
             { t: 'hear', say: 'budge', options: ['buzz', 'budge'], answer: 1 },
           ],
-          say: [{ t: 'say', text: 'zone, Joan. raise, rage.' }, { t: 'say', text: 'Zoya Joshi is in Vizag on Thursday.' }, { t: 'say', text: 'The agenda has three items, and the visit is on Thursday.' }],
+          say: [{ t: 'say', text: 'gaze, gauge. raise, rage.' }, { t: 'say', text: 'Zoya Joshi is in Vizag on Thursday.' }, { t: 'say', text: 'The agenda has three items, and the visit is on Thursday.' }],
         },
         write: {
           title: 'Your week, with its times',
@@ -518,7 +518,7 @@
             stress: 1,
             means: 'To say that something is now certain or correct.',
             ex: ['So I confirm: Thursday, ten thirty.', 'Can you confirm the time of the call?'],
-            with: ['confirm the time', 'confirm the booking', 'confirm by mail'],
+            with: ['confirm the time', 'confirm the booking', 'confirm by email'],
             trap: {
               wrong: 'Please confirm me the time.',
               right: 'Please confirm the time.',
@@ -531,7 +531,7 @@
               why: '"confirm" never takes the person straight after it. Say "let me know", "confirm it" or "confirm with me".',
             },
             review: [
-              { t: 'choose', q: 'Which mail is natural?', options: ['Please confirm me the room.', 'Please confirm the room.'], answer: 1, why: 'You confirm a thing, not a person: confirm the room.' },
+              { t: 'choose', q: 'Which email is natural?', options: ['Please confirm me the room.', 'Please confirm the room.'], answer: 1, why: 'You confirm a thing, not a person: confirm the room.' },
               { t: 'stress', w: 'confirm', syl: ['con', 'firm'], answer: 1 },
             ],
           },
@@ -574,7 +574,7 @@
           say: [{ t: 'say', text: 'see, she. same, shame. sort, short.' }, { t: 'say', text: 'Sure, the session starts at six sharp.' }, { t: 'say', text: 'She speaks fast, so I check each short point.' }],
         },
         write: {
-          title: 'Fix a time by mail',
+          title: 'Fix a time by email',
           ask: 'A colleague wants a meeting with you. Write four or five sentences. Ask a "What time" question, and say when you are not free and until when you are busy. Offer a day with "next" or "this", and give one deadline with "by".',
           min: 4,
           need: [
@@ -680,7 +680,7 @@
               answers: ['We arrived in Hyderabad at noon.', 'We reached Hyderabad at noon.', 'We got to Hyderabad at noon.'],
               why: '"arrive" never takes "to". For a city it is "arrive in".',
             },
-            { k: 'k06', t: 'dictate', say: 'Anita goes home at six and checks her mail at nine.', why: '"home" takes no "to": goes home.' },
+            { k: 'k06', t: 'dictate', say: 'Anita goes home at six and checks her email at nine.', why: '"home" takes no "to": goes home.' },
             {
               k: 'k07',
               t: 'place',
@@ -831,7 +831,7 @@
             { t: 'hear', say: 'class', options: ['class', 'clash'], answer: 0 },
             { t: 'hear', say: 'leash', options: ['lease', 'leash'], answer: 1 },
             { t: 'hear', say: 'stays', options: ['stays', 'stage'], answer: 0 },
-            { t: 'hear', say: 'siege', options: ['seize', 'siege'], answer: 1 },
+            { t: 'hear', say: 'shy', options: ['sigh', 'shy'], answer: 1 },
           ],
           say: [{ t: 'say', text: 'Zoya Joshi shows us the same short schedule.' }, { t: 'say', text: 'Stuti shares the jobs list with Sam on Tuesday.' }, { t: 'say', text: 'Is the shared drive on the same server?' }],
         },
