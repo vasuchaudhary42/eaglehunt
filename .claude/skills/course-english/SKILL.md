@@ -53,7 +53,7 @@ W.check = { title, piece (a write task), mission }      // needed once a week ha
 story   = { title, names[], text[], questions[2] }
 pattern = { id, name, short, from, wrong, right, inText[], points[], anim, predict, drills[10] }
 word    = { id, w, forms?, pos, syl[], stress, means, ex[2], with[3], trap { wrong, right, note }, quiz, review[2] }
-sound   = { id, part, tip, inText[], pairs[6-8], say[3] }
+sound   = { id, part, tip, inText[], pairs[6-8], say[3] }   // the sound's kind is set by its definition in W.sounds: pair (a, b), stress (words), line (lines)
 speak   = { title, intro, frames | ask, secs, checklist[3], model }
 ```
 
@@ -157,7 +157,7 @@ Week 1 was written by hand. Week 2 (2026-12-19) was written by three authors in 
 
 ## Not built yet
 
-Weeks 3 to 24, the exercise types `build`, `upgrade` and `role-play`, testing out of a pattern from the first check, the time-line animation for tenses, the voice diary, the weekly mission, and the mock interview.
+Weeks 9 to 24 (3 to 8: see below), the exercise types `build`, `upgrade` and `role-play`, testing out of a pattern from the first check, the time-line animation for tenses, the voice diary, the weekly mission, and the mock interview.
 
 ## Added 2026-12-19: word bank, lists, passages, day plans, games, wide screens
 
@@ -176,3 +176,25 @@ Owner's rules for all content (2026-12-19): fix the baseline first, then fill it
 - New log kinds: `words`, `list`, `game`.
 - **Sources of the generated files.** `grammar.js`, `bank.js`, `lists.js` and `passages.js` were assembled by the scripts kept in `build/` from per-author part files that lived in a session scratch folder and are gone. The served files are now the source: edit them directly, and use the scripts only as a record of the order and the editor's fixes.
 - **Counts on 2026-12-19:** 40 grammar topics (480 questions, 40 animations), 1,241 bank words in 56 sets, 21 lists (2,545 rows, 1,256 of them quizzed), 60 passages. Every part was rated by a reviewer and raised to 9 or above.
+
+## Added 2026-12-20: the app shell, points, the books, the second audit, Stage 1 tooling
+
+Owner's request (2026-12-19): the content must feel like a paid course, every item with a reason; the product must be easy to understand, well arranged, modern, animated and engaging; improve only what really needs it.
+
+**The shell.** Four tabs: Today, Library, Practice, Progress (`TABS()` in `app.js`; from 960 px a side bar). Every part has a colour and an icon (`data-c` on a card: lesson, grammar, words, lists, sounds, speaking, writing, read, play, talk) and the category tiles, rings and bars come from one style block (`.hero`, `.ring`, `.step`, `.cat`, `.bar2`). Pages rise in (`view.in`), rings and bars fill after a paint (`wake()`), a finished step celebrates (`celebrate()`, `toast()`); all of it stops under reduced motion. A sub-page gets a back link from the map in `route()`.
+- Routes added: `#library`, `#lists` (the lists moved out of the Grammar page), `#practice`, `#book/<id>`, `#unit/<id>`, `#flash/<set>` (flashcards of a word set), `#find/<q>` (search across lessons, grammar, words, lists, passages, units).
+- **Today** is `planToday()`: the core steps of the day (lesson or review, word set, the day's book unit, a passage, the week's talk) with minutes, then "If you have more time". The book of the day follows `FOCUS` (Sunday first). Never a dead end: when the next lesson is not written, the plan still fills.
+- **Points** are device-only, in `localStorage['english.xp']` `{ total, days: { date: points }, goal }`: `XP_FOR` per log kind (a day 100, a unit 60...), 10 a right answer and 3 a wrong one; a level is `LEVEL` = 600 points; the daily goal (100 to 400) is changed on Progress. Seeded from the log on a new device. Progress shows the level, the four-week map, a bar per part and 12 badges (`progressHead()`).
+- **Answer options are shuffled**, in a fixed order per question (`EN.shuffle(options, id)` in the Runner). So a `why` must never name an option by its place ("the third option"): quote its words.
+
+**The books** (`js/books.js`, `EN.BOOKS`): Sounds (34 units), Speaking (44), Writing (29). `book = { id, name, tag, about, parts: [{ name, note, units }] }`; `unit = { id, title, why, goal, blocks, practice, task }`. Block kinds `p, tip, say, pairs, fix, talk, frame, steps, mouth, mail, words`; practice types `choose, fill, fix, order, place, hear, stress, dictate`; task `{ kind: 'speak' | 'write', ask, secs | min, checklist[3], model }`. All limits are in `EN.checkUnit` (engine.js); check.js runs it on every unit and proves every practice item accepts its own answer.
+- Saved: a unit's practice as `b.<unit id>` in `english.p` (`k: [best, of]`); its items `bk.<unit id>.NN` (by position: add items at the end only, never change a unit id); a written task as note `u.<unit id>`. Log kinds `unit` and `write`.
+- Text the device voice reads when tapped (say lines, talk lines, pairs, the middle column of fix rows) must be ordinary spelling: no capitals or stars inside a word. Stress goes in a `words` block or a `stress` item.
+- Made by nine authors from `author-brief-books.md`, each part then rated and raised by an independent reviewer (all units 9 or above). The served `books.js` is now the source; `build/build-books.js` shows how the parts were joined (`BOOKS=sounds,speaking` to build only some). `build/trybook.js` checks one part file.
+- Mouth pictures now: rest, v, w, th, s, t, p, sh, ee, ih, e, a, ah, o, oo, uh, r, l (`EN.MOUTH_IDS`; check.js fails if one has no drawing in `anim.js`). Week sounds must use these too.
+
+**Sound kinds in a week** (check.js): `pair` (a, b; 6 or more items, 4 or more `hear`, the hear answers balanced), `stress` (words; 4 or more `stress` items on words or phrases of the paragraph; a phrase item asks "Tap the strongest word"), and `line` (new, for tune, short forms, weak words, sentence stress, pauses): `lines` of 3 to 5 `{ text, end?: 'up'|'down', note? }` with `*strong`, `~weak` and ` | `; `inText` 5 or more phrases; 6 or more `choose`, `hear` or `stress` items. Drawn by `EN.anim.line`. Up to two items of another type may sit in any kind.
+
+**The second audit** (2026-12-19, `audit-brief.md`): every existing part re-read for wrong facts, Indian English in model lines, exam-only words, reason and order. Word bank 1,275 words, each set with a `why` shown on its page; grammar 7 facts fixed; lists 2,554 rows; passages one respelling key. Audited bank built by `build/build-bank-audited.js`.
+
+**Stage 1 (weeks 3 to 8)** is written to `stage-1-outline.md` (story, people, calendar, grammar budget, per day the scene, pattern, words, sound part, slots, checkpoint; its section 6 lists what the plan got wrong, now fixed: was / were in week 4, 40 verbs as 20 a day, week 3's split). Authors write two days each to `author-brief-stage-1.md` and check them with `build/tryweek.js <week> <part file>`; then a reviewer per week; then the editor joins the parts, adds the checkpoint from the outline and sets `ready`.
