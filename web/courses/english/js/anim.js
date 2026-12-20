@@ -109,6 +109,21 @@
     };
   }
 
+  // A whole line with its tune: *word strong, ~word weak and quick, " | " a short pause; end 'up' or 'down' draws
+  // an arrow after the last word. pulse() beats the strong words in turn. Used by the sound kind 'line'.
+  function line(el, text, end) {
+    const toks = String(text).split(/\s+/).filter(Boolean);
+    el.innerHTML = `<span class="tune">${toks.map(t => t === '|' ? '<span class="tp" aria-label="pause">|</span>'
+      : t[0] === '*' ? `<span class="tw st">${esc(t.slice(1))}</span>` : t[0] === '~' ? `<span class="tw wk">${esc(t.slice(1))}</span>` : `<span class="tw">${esc(t)}</span>`).join(' ')}${end ? `<span class="tend ${end === 'up' ? 'up' : 'down'}" aria-label="the voice goes ${end}">${end === 'up' ? '&#8599;' : '&#8600;'}</span>` : ''}</span>`;
+    const strong = [...el.querySelectorAll('.tw.st')];
+    return {
+      pulse() {
+        if (still()) return;
+        strong.forEach((p, i) => p.animate([{ transform: 'none' }, { transform: 'scale(1.25)' }, { transform: 'none' }], { duration: 380, delay: 150 + i * 520, easing: 'ease-out' }));
+      },
+    };
+  }
+
   // A time line for a tense. spec: { kind: 'time', frames: [{ tab, say, note, marks: [mark] }] }
   // mark: { k: 'point', at, label } an action at one moment · { k: 'span', from, to, label } an action going on ·
   //       { k: 'link', from, to } a bridge from an earlier moment to a later one · { k: 'many', from, to, label } a habit.
@@ -145,5 +160,5 @@
     return { show };
   }
   const draw = (el, spec) => (spec.kind === 'time' ? time(el, spec) : frames(el, spec));
-  EN.anim = { frames, time, draw, mouth, beats, MOUTHS };
+  EN.anim = { frames, time, draw, mouth, beats, line, MOUTHS };
 })(self);

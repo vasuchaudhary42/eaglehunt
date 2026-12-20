@@ -74,11 +74,12 @@
       const x = st.it;
       switch (x.t) {
         case 'choose':
-          return `<div class="q">${qHtml(x.q)}</div><div class="opts${x.options.every(s => s.length <= 9) ? ' side' : ''}">${x.options.map((s, k) => `<button type="button" class="opt${mark(k)}" data-a="opt" data-i="${k}"${dis()}>${esc(s)}</button>`).join('')}</div>`;
+          // The options are shown in a fixed, per-question shuffled order, so the place of the answer gives nothing away.
+          return `<div class="q">${qHtml(x.q)}</div><div class="opts${x.options.every(s => s.length <= 9) ? ' side' : ''}">${EN.shuffle(x.options, x.id || x.q).map(k => `<button type="button" class="opt${mark(k)}" data-a="opt" data-i="${k}"${dis()}>${esc(x.options[k])}</button>`).join('')}</div>`;
         case 'hear':
           return `<h2>Which word do you hear?</h2><div class="rowx"><button type="button" class="round big" data-a="hear" aria-label="Play the word again">${ICON.play}</button><div class="opts side grow">${x.options.map((s, k) => `<button type="button" class="opt${mark(k)}" data-a="opt" data-i="${k}"${dis()}>${esc(s)}</button>`).join('')}</div></div>`;
         case 'stress':
-          return `<h2>Tap the strong part of the word</h2><div class="rowx"><button type="button" class="round line" data-a="hear" aria-label="Hear the word">${ICON.play}</button><div class="opts side grow">${x.syl.map((s, k) => `<button type="button" class="pick${mark(k)}" data-a="opt" data-i="${k}"${dis()}>${esc(s)}</button>`).join('')}</div></div>`;
+          return `<h2>${x.w.includes(' ') ? 'Tap the strongest word' : 'Tap the strong part of the word'}</h2><div class="rowx"><button type="button" class="round line" data-a="hear" aria-label="Hear the word">${ICON.play}</button><div class="opts side grow">${x.syl.map((s, k) => `<button type="button" class="pick${mark(k)}" data-a="opt" data-i="${k}"${dis()}>${esc(s)}</button>`).join('')}</div></div>`;
         case 'fill': {
           const [a, b] = x.q.split('___');
           return `<h2>Type the missing word</h2><div class="q">${esc(a)}<input class="inp" id="ans" size="8" data-enter="check" aria-label="The missing word" value="${esc(st.a || '')}" ${NOFIX}${dis()}>${esc(b)}</div>`;
@@ -403,6 +404,19 @@
       onItem: (it, ok) => { if (!ok) { EN.bankAdd(P, it.id, today()); saveP(); } },
       onEnd: next,
     }); };
+    if (def.kind === 'line') {
+      const tn = {};
+      paint(`${sbar('Sound')}
+        <div><p class="kick">Today's sound</p><h1>${esc(def.lead)}</h1></div>
+        <section class="card"><b>${esc(def.how)}</b><p class="small kick">${esc(def.feel)}</p>
+          <div class="lst">${def.lines.map((x, i) => `<div><button type="button" class="round line" data-a="sl" data-i="${i}" aria-label="Hear the line">${ICON.play}</button><span class="grow"><span data-tl="${i}"></span>${x.note ? `<span class="small kick" style="display:block">${esc(x.note)}</span>` : ''}</span></div>`).join('')}</div>
+          <p class="small kick">Bold words are strong; small grey words are quick; a bar is a short pause; the arrow shows where the voice goes at the end. The machine voice is only a rough guide to the tune: trust the marks, record yourself and compare.</p></section>
+        <p class="small">${esc(so.tip)}</p>
+        <div id="run"></div>`, { sl: t => { const i = t.dataset.i; A.speak(def.lines[Number(i)].text, { model: true }); if (tn[i]) tn[i].pulse(); } }, 'session');
+      view.querySelectorAll('[data-tl]').forEach(n => { const x = def.lines[Number(n.dataset.tl)]; tn[n.dataset.tl] = EN.anim.line(n, x.text, x.end); });
+      practise();
+      return;
+    }
     if (def.kind === 'stress') {
       const bt = {};
       paint(`${sbar('Sound')}
@@ -790,7 +804,7 @@
       ${sec('d-drills', '3 · The ten drills, with answers', 'Drills', `<div class="qas">${p.drills.map(item).join('')}</div><a class="btn ghost" href="#grammar/d/${day.n}">Practise these drills</a>`)}
       <div id="d-words"><p class="kick">4 · Five words from the story</p></div>
       ${day.words.map(wordHtml).join('')}
-      ${sec('d-sound', `5 · Sound · part ${so.part} of 3`, def.lead || def.name, `${def.kind === 'stress' ? `<p>${esc(def.how)}</p><p class="small">${esc(def.feel)}</p>` : ['a', 'b'].map(k => `<div class="gp"><b>${esc(def[k].label)}</b><span class="small">${esc(def[k].how)}</span><span class="small kick">${esc(def[k].feel)}</span><div class="withs">${def[k].words.map(x => `<span>${esc(x)}</span>`).join('')}</div></div>`).join('')}
+      ${sec('d-sound', `5 · Sound · part ${so.part} of 3`, def.lead || def.name, `${def.kind === 'line' ? `<p>${esc(def.how)}</p><p class="small">${esc(def.feel)}</p><div class="lst">${def.lines.map(x => `<div><span class="grow" data-tune="${esc(x.text)}" data-end="${esc(x.end || '')}"></span></div>`).join('')}</div>` : def.kind === 'stress' ? `<p>${esc(def.how)}</p><p class="small">${esc(def.feel)}</p>` : ['a', 'b'].map(k => `<div class="gp"><b>${esc(def[k].label)}</b><span class="small">${esc(def[k].how)}</span><span class="small kick">${esc(def[k].feel)}</span><div class="withs">${def[k].words.map(x => `<span>${esc(x)}</span>`).join('')}</div></div>`).join('')}
         <p class="small">${esc(so.tip)}</p>
         <div><span class="kick">In the story</span><div class="withs">${so.inText.map(x => `<span>${esc(x)}</span>`).join('')}</div></div>
         <div class="qas">${so.pairs.concat(so.say || []).map(item).join('')}</div>`)}
@@ -807,6 +821,7 @@
     }, wordActs));
     EN.anim.frames($('anim'), p.anim);
     drawBeats();
+    view.querySelectorAll('[data-tune]').forEach(n => EN.anim.line(n, n.dataset.tune, n.dataset.end));
   }
 
   function viewPath() {

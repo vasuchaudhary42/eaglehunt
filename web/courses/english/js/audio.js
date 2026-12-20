@@ -38,7 +38,7 @@
       if (!synth || !text) { resolve(false); return; }
       const my = ++token, busy = synth.speaking || synth.pending;
       synth.cancel();
-      const u = new SpeechSynthesisUtterance(String(text).replace(/["*|]/g, ''));
+      const u = new SpeechSynthesisUtterance(String(text).replace(/["*|~]/g, ''));
       const v = pickVoice(opts.model);
       if (v) { u.voice = v; u.lang = v.lang; } else u.lang = 'en-GB';
       u.rate = (opts.slow ? 0.7 : 0.95) * (settings().rate || 1);

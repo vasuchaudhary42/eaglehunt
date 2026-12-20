@@ -126,21 +126,40 @@ for (const day of Object.values(EN.DAYS)) {
   // sound
   const so = day.sound;
   ok(Boolean(so.def), `${D}: sound "${so.id}" is not defined in the week's sounds`);
-  const stressKind = Boolean(so.def && so.def.kind === 'stress');
-  if (stressKind) {
+  const kind = so.def ? so.def.kind || 'pair' : 'pair', MIXED = ['choose', 'hear', 'stress'];
+  if (kind === 'line') {
+    for (const k of ['name', 'lead', 'how', 'feel']) ok(str(so.def[k]), `${D}: sound ${so.id} has no ${k}`);
+    const L = so.def.lines;
+    ok(Array.isArray(L) && L.length >= 3 && L.length <= 5, `${D}: a line sound needs 3 to 5 lines`);
+    (L || []).forEach((x, i) => {
+      const toks = String(x.text || '').split(/\s+/).filter(Boolean);
+      ok(str(x.text), `${D}: sound ${so.id} line ${i + 1} has no text`);
+      ok(toks.every(t => t === '|' || !/[|]/.test(t)), `${D}: sound ${so.id} line ${i + 1}: a | must stand alone`);
+      ok(toks.every(t => !/^[*~]$/.test(t) && !/.[*~]/.test(t)), `${D}: sound ${so.id} line ${i + 1}: a * or ~ must touch the start of its word`);
+      ok(toks.some(t => t[0] === '*'), `${D}: sound ${so.id} line ${i + 1} needs one strong word or more`);
+      ok(x.end === undefined || x.end === 'up' || x.end === 'down', `${D}: sound ${so.id} line ${i + 1}: end is 'up' or 'down'`);
+      ok(x.note === undefined || str(x.note), `${D}: sound ${so.id} line ${i + 1}: an empty note`);
+    });
+    ok(so.pairs.length >= 6 && so.pairs.every(x => MIXED.includes(x.t)), `${D}: a line sound needs 6 or more choose, hear or stress items`);
+    const cs = so.pairs.filter(x => x.t === 'choose' && x.options.length === 2);
+    if (cs.length >= 4) ok(Math.abs(cs.filter(x => x.answer === 0).length - cs.length / 2) <= 1, `${D}: the two-way choose items lean to one side`);
+  } else if (kind === 'stress') {
     for (const k of ['name', 'lead', 'how', 'feel']) ok(str(so.def[k]), `${D}: sound ${so.id} has no ${k}`);
     ok(Array.isArray(so.def.words) && so.def.words.length >= 3 && so.def.words.every(x => str(x.w) && Array.isArray(x.syl) && x.syl.join('').toLowerCase() === x.w.toLowerCase() && Number.isInteger(x.stress) && x.stress < x.syl.length), `${D}: sound ${so.id} needs 3 or more example words with syllables and stress`);
-    ok(so.pairs.length >= 6 && so.pairs.every(x => x.t === 'stress'), `${D}: a stress sound needs 6 or more tap-the-strong-part items`);
-    ok(so.pairs.some(x => x.answer !== 0), `${D}: every stress item has the strong part first; add words where it is later`);
-    so.pairs.forEach(x => ok(has(parsed.plain, x.w), `${D}: stress word "${x.w}" is not in the paragraph`));
+    const st = so.pairs.filter(x => x.t === 'stress');
+    ok(so.pairs.length >= 6 && st.length >= 4 && so.pairs.every(x => MIXED.includes(x.t)), `${D}: a stress sound needs 6 or more items, 4 or more of them tap-the-strong-part`);
+    ok(st.some(x => x.answer !== 0), `${D}: every stress item has the strong part first; add words where it is later`);
+    st.forEach(x => ok(has(parsed.plain, x.w), `${D}: stress word "${x.w}" is not in the paragraph`));
   } else {
     if (so.def) for (const side of ['a', 'b']) for (const k of ['key', 'label', 'mouth', 'how', 'feel']) ok(str(so.def[side] && so.def[side][k]), `${D}: sound ${so.id}.${side} has no ${k}`);
-    ok(so.pairs.length >= 6 && so.pairs.every(x => x.t === 'hear'), `${D}: the sound needs 6 or more listen-and-choose pairs`);
-    ok(Math.abs(so.pairs.filter(x => x.answer === 0).length - so.pairs.length / 2) <= 1, `${D}: the sound pairs lean to one side`);
+    if (so.def) for (const side of ['a', 'b']) ok(EN.MOUTH_IDS.includes(so.def[side] && so.def[side].mouth), `${D}: sound ${so.id}.${side}: mouth must be one of ${EN.MOUTH_IDS.join(', ')}`);
+    const hr = so.pairs.filter(x => x.t === 'hear');
+    ok(so.pairs.length >= 6 && hr.length >= 4 && so.pairs.every(x => MIXED.includes(x.t)), `${D}: the sound needs 6 or more items, 4 or more of them listen-and-choose pairs`);
+    ok(Math.abs(hr.filter(x => x.answer === 0).length - hr.length / 2) <= 1, `${D}: the sound pairs lean to one side`);
   }
   ok(str(so.tip), `${D}: sound has no tip`);
   ok((so.say || []).length >= 2, `${D}: the sound needs 2 or more things to say`);
-  ok(Array.isArray(so.inText) && so.inText.length >= 8, `${D}: the paragraph must hold the sound 8 or more times (sound.inText)`);
+  ok(Array.isArray(so.inText) && so.inText.length >= (kind === 'line' ? 5 : 8), `${D}: the paragraph must hold the sound ${kind === 'line' ? 5 : 8} or more times (sound.inText)`);
   (so.inText || []).forEach(x => ok(has(parsed.plain, x), `${D}: sound word "${x}" is not in the paragraph`));
   so.pairs.concat(so.say || []).forEach(x => checkItem(x, `${D} sound`));
   // speak

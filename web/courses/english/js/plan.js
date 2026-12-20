@@ -13,8 +13,8 @@
   const WEEKS = [
     W(1, 'Introducing yourself', ['am / is / are', 'a / an / the with jobs', 'present simple: he works'], ['v and w', 'word stress basics'], 'Tell me about yourself and your job.', 6),
     W(2, 'Your daily work and the stand-up', ['do / does questions and negatives', 'word order with always, usually, often', '"I work" or "I am working"'], ['the endings -s', 'th'], 'What do you do on a normal working day?', 6),
-    W(3, 'Asking for help', ['question word order', 'can / could requests', 'questions with what, why, how'], ['question tone', 'p, t, k'], 'Imagine I am a senior colleague. Ask me for help with a problem you have at work.'),
-    W(4, 'What you did yesterday', ['past simple and -ed', 'the 40 irregular verbs', 'did + base form'], ['the endings -ed', 'bad and bed'], 'What did you do at work yesterday?'),
+    W(3, 'Asking for help', ['questions with is, are and can', 'can / could requests', 'questions with do, and who as the doer'], ['question tone', 'p, t, k'], 'Imagine I am a senior colleague. Ask me for help with a problem you have at work.'),
+    W(4, 'What you did yesterday', ['past with -ed, and was / were', 'the 40 most used irregular verbs', 'did + base form'], ['the endings -ed', 'bad and bed'], 'What did you do at work yesterday?'),
     W(5, 'Things and amounts', ['countable or not: information, feedback, code', 'some / any / much / many', 'there is / there are'], ['weak syllables', 'school, start, script'], 'Describe your project: what is in it, and how much work is left?'),
     W(6, 'Time and place', ['in / on / at for time', 'place and movement', 'ago, last, this morning'], ['z and j, s and sh', 'numbers and dates'], 'Tell me about your week: what happens on which day, and where?'),
     W(7, 'Plans and promises', ['will or going to', '"I\'m meeting" for fixed plans', 'if / when + present'], ['I\'ll, I\'m, don\'t', 'weak to, for, of'], 'What are your plans for the next month at work?'),

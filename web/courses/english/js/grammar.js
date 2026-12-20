@@ -1579,7 +1579,7 @@
                 q: 'Which one sounds most natural?',
                 options: ['I think it is not a good idea.', "I don't think it is a good idea.", "I don't think it is not a good idea."],
                 answer: 1,
-                why: 'With "think", the "not" normally goes on "think". The third option has two "no" words.',
+                why: 'With "think", the "not" normally goes on "think". "I don\'t think it is not" has two "no" words.',
               },
               {
                 t: 'fix',
