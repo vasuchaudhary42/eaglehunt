@@ -197,7 +197,7 @@ const COURSES = [
     colour: '#8a4f1d',
     progress: { key: 'english.p', total: 144, done: v => Object.entries(v || {}).filter(([u, x]) => u.startsWith('d.') && x && x.s).length, label: 'days done' },
     // english.p holds three kinds of unit in the DSA record shape (s, d, r, v, n, l): d.001 a day,
-    // w.<word> a word under review, x.<item> an item in the mistake bank (m = times missed).
+    // w.<word> a word under review, x.<item> an item in the mistake bank (m = times missed), iv.<question> a mock interview run.
     // Recordings and voice settings stay on the device.
     sync: {
       state: [{
@@ -207,7 +207,8 @@ const COURSES = [
         empty: unit => ({ unit, status: 'open', first_done: null, next_review: null, state: {} }),
         apply: (v, unit, row) => Object.assign(v || {}, { [unit]: row.state }),
       }, {
-        // english.notes: { unit: { b: text } }: l.<slot> My lines, r.<talk> a talk-partner report, f.<item> "my answer is right"
+        // english.notes: { unit: { b: text } }: l.<slot> My lines, r.<talk> a talk-partner report, f.<item> "my answer is right",
+        // m.wNN a weekly mission's note, v.<point> a voice diary take's numbers as JSON (the audio stays on the device)
         key: 'english.notes', table: 'notes',
         rows: v => Object.entries(v || {}).filter(([, n]) => n && n.b).map(([unit, n]) => ({ unit, body: n.b })),
         fromServer: r => ({ unit: r.unit, body: r.body }),
@@ -244,6 +245,7 @@ const COURSES = [
       "js/anim.js",
       "js/app.js",
       "js/diag.js", "js/grammar.js", "js/bank.js", "js/lists.js", "js/passages.js", "js/books.js",
+      "js/confidence.js", "css/confidence.css",
       "js/weeks/w01.js", "js/weeks/w02.js", "js/weeks/w03.js", "js/weeks/w04.js", "js/weeks/w05.js", "js/weeks/w06.js", "js/weeks/w07.js", "js/weeks/w08.js", "js/weeks/w09.js", "js/weeks/w10.js", "js/weeks/w11.js", "js/weeks/w12.js", "js/weeks/w13.js", "js/weeks/w14.js", "js/weeks/w15.js", "js/weeks/w16.js", "js/weeks/w17.js", "js/weeks/w18.js", "js/weeks/w19.js", "js/weeks/w20.js", "js/weeks/w21.js", "js/weeks/w22.js", "js/weeks/w23.js", "js/weeks/w24.js"
     ],
   },
