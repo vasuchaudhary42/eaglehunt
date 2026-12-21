@@ -61,7 +61,7 @@
 
   /* ---------------- one exercise item after another ---------------- */
   const NOFIX = 'autocapitalize="off" autocomplete="off" autocorrect="off" spellcheck="false"';   // the keyboard must not correct the learner's English
-  const TYPED = ['fill', 'dictate', 'fix', 'order', 'place', 'match'];
+  const TYPED = ['fill', 'dictate', 'fix', 'order', 'place', 'match', 'upgrade'];
   // o: { label, src, again (wrong ones once more at the end), bare, endLabel, onItem(it, ok), onFlag(it), onEnd({ right, total }) }
   function Runner(host, items, o) {
     let queue = items.slice(), i = 0, round = 1, right = 0, st = null;
@@ -108,16 +108,46 @@
           return `<h2>Say it aloud</h2><div class="q">${esc(x.text)}</div>
             <div class="rowx"><button type="button" class="round line" data-a="hear" aria-label="Hear it">${ICON.play}</button>${A.canRecord ? `<button type="button" class="round${st.rec ? ' rec' : ''}" data-a="rec" aria-label="${st.rec ? 'Stop recording' : 'Record yourself'}">${st.rec ? ICON.stop : ICON.mic}</button>` : ''}<span class="small grow">${esc(st.msg || (st.rec ? 'Recording. Tap to stop.' : 'Listen, then record yourself and compare.'))}</span></div>
             ${st.take ? '<button type="button" class="btn ghost" data-a="playback">Play my recording</button>' : ''}${st.heard !== null ? `<p class="small">The machine heard: <b>${esc(st.heard || 'nothing clear')}</b></p>` : ''}${st.done ? '' : selfBtns()}`;
+        case 'build': {
+          // One block at a time. The box starts with the sentence so far; the learner works the new block in.
+          const line = (cls, add, main, sub) => `<div class="bl-line ${cls}">${add ? `<span class="bl-add">+ ${esc(add)}</span>` : '<span class="bl-add">Start</span>'}<b>${esc(main)}</b>${sub ? `<span class="small"><span class="strike">${esc(sub)}</span></span>` : ''}</div>`;
+          const rows = [line('start', '', x.start)].concat(st.parts.map((pt, j) => line(pt.ok ? 'ok' : 'no', x.steps[j].add, pt.ok ? pt.a : x.steps[j].answers[0], pt.ok ? '' : pt.a)));
+          const now = !st.done && st.k < x.steps.length ? `<div class="bl-line now"><span class="bl-add">+ ${esc(x.steps[st.k].add)}</span><input class="inp wide" id="ans" data-enter="bstep" aria-label="The whole new sentence" value="${esc(st.draft == null ? EN.stepBefore(x, st.k) : st.draft)}" ${NOFIX}></div><button type="button" class="btn" data-a="bstep">Check step ${st.k + 1} of ${x.steps.length}</button>` : '';
+          return `<h2>Grow the sentence</h2><p class="small kick">Each step adds one block. Work it into the sentence and type the whole new sentence.</p><div class="bl">${rows.join('')}${now}</div>`;
+        }
+        case 'upgrade':
+          return `<h2>Say it the professional way</h2><p class="small kick">${esc(x.ask)}</p><div class="wrongbox plain"><span class="kick">Plain</span>${esc(x.plain)}</div><textarea class="inp wide" id="ans" rows="3" data-enter="check" aria-label="Your version" placeholder="Your version: the same message, said well" ${NOFIX}${dis()}>${esc(st.a || '')}</textarea>`;
+        case 'role': {
+          // A short scene: the other person speaks (and is heard), the learner answers, the model line follows each answer.
+          const them = (t, i) => `<div><small>${esc(x.who)}</small><button type="button" data-a="rsay" data-i="${i}">${ICON.play.replace('width="20" height="20"', 'width="14" height="14"')} ${esc(t)}</button></div>`;
+          let out = '';
+          x.turns.forEach((tn, j) => {
+            if (j > st.k) return;
+            out += them(tn.they, j);
+            const pt = st.parts[j];
+            if (pt) out += `<div class="r ${pt.ok ? 'ok' : 'no'}"><small>You ${pt.ok ? '✓' : '✗'}</small><button type="button" data-a="sayT" data-t="${esc(pt.a)}">${esc(pt.a)}</button></div>${pt.exact ? '' : `<div class="r mdl"><small>${pt.ok ? 'Another good way' : 'A good way to say it'}</small><button type="button" data-a="sayT" data-t="${esc(tn.model)}">${esc(tn.model)}</button>${pt.ok || !pt.miss.length ? '' : `<span class="small kick">${esc(pt.miss.join('. '))}.</span>`}</div>`}`;
+          });
+          if (st.done && x.end) out += them(x.end, -1);
+          const now = !st.done && st.k < x.turns.length ? `<div class="rp-now"><p class="rp-ask"><b>Your turn.</b> ${esc(x.turns[st.k].ask)}</p><textarea class="inp wide" id="ans" rows="2" data-enter="rstep" aria-label="Your line" placeholder="Type or say your line" ${NOFIX}>${esc(st.draft || '')}</textarea>
+            <div class="rowx">${A.canRecord ? `<button type="button" class="round${st.rec ? ' rec' : ''}" data-a="rrec" aria-label="${st.rec ? 'Stop recording' : 'Say it instead'}">${st.rec ? ICON.stop : ICON.mic}</button>` : ''}<span class="small grow">${esc(st.msg || (A.canRecord ? 'Type it, or tap the microphone and say it.' : ''))}</span><button type="button" class="btn" data-a="rstep">Say it</button></div></div>` : '';
+          return `<h2>${esc(x.title)}</h2><p class="small kick">${esc(x.scene)}</p><div class="tk rp">${out}</div>${now}`;
+        }
         case 'recall':
           return `<h2>You said this in a talk. Say it the right way, aloud.</h2><div class="wrongbox">${esc(x.said)}</div>${st.shown ? `<div class="fb good"><span class="ans">${esc(x.better)}</span><span class="small">Kind of mistake: ${esc(x.kind)}</span></div>${st.done ? '' : selfBtns()}` : '<button type="button" class="btn ghost" data-a="reveal">Show the better way</button>'}`;
         default: return '';
       }
     }
+    // An upgrade says what was missing, and always shows good answers: there is more than one right way.
+    function upgradeFb(x) {
+      const r = EN.checkLine(x, st.a), miss = r.checks.filter(c => !c.ok);
+      const others = x.answers.filter(a => !EN.same(a, st.a)).slice(0, 2);
+      return `${miss.length ? `<ul class="pts small">${miss.map(c => `<li>${esc(c.text)}</li>`).join('')}</ul>` : ''}<span class="small kick">${st.ok ? 'Other good ways' : 'Good ways to say it'}</span>${others.map(a => `<span class="ans">${esc(a)}</span>`).join('')}`;
+    }
     function feedback() {
       const x = st.it, ok = st.ok, own = x.t === 'say' || x.t === 'recall', why = x.why || (ok ? x.yes : x.no) || '';
-      const showAns = !own && (!ok || ['fix', 'order', 'dictate', 'place'].includes(x.t));
+      const showAns = !own && !['build', 'upgrade', 'role'].includes(x.t) && (!ok || ['fix', 'order', 'dictate', 'place'].includes(x.t));
       const last = i + 1 >= queue.length && !(round === 1 && o.again && redo.length);
-      return `<div class="fb ${ok ? 'good' : 'bad'}" aria-live="polite"><b class="v">${ok ? 'Right' : own ? 'Not yet. It comes back tomorrow.' : 'Not quite'}</b>${showAns ? `<span class="ans">${esc(EN.answerText(x))}</span>` : ''}${why ? `<span class="small">${esc(why)}</span>` : ''}</div>
+      return `<div class="fb ${ok ? 'good' : 'bad'}" aria-live="polite"><b class="v">${ok ? 'Right' : own ? 'Not yet. It comes back tomorrow.' : x.t === 'build' || x.t === 'role' ? 'Not every line was right. Read the corrected lines above.' : 'Not quite'}</b>${showAns ? `<span class="ans">${esc(EN.answerText(x))}</span>` : ''}${x.t === 'upgrade' ? upgradeFb(x) : ''}${why ? `<span class="small">${esc(why)}</span>` : ''}</div>
         ${!ok && !own && o.onFlag && !st.flagged ? '<button type="button" class="link" data-a="flag">I think my answer is right</button>' : ''}${st.flagged ? '<p class="msg">Saved. This one will not count against you, and it will be looked at.</p>' : ''}
         <button type="button" class="btn" data-a="next" id="nextBtn">${esc(last ? o.endLabel || 'Continue' : 'Next')}</button>`;
     }
@@ -129,11 +159,12 @@
     const sayIt = slow => { const x = st.it; A.speak(x.t === 'stress' ? x.w : x.t === 'say' ? x.text : x.t === 'recall' ? x.better : x.say, { slow, model: x.t === 'hear' || x.t === 'stress' || x.src === 'sound' }); };
     function show() {
       const x = queue[i];
-      st = { it: x, done: false, ok: null, a: null, built: [], gap: null, word: null, pairs: [], order: null, shown: false, flagged: false, heard: null, take: null, rec: false, msg: '' };
+      st = { it: x, done: false, ok: null, a: null, built: [], gap: null, word: null, pairs: [], order: null, shown: false, flagged: false, heard: null, take: null, rec: false, msg: '', k: 0, parts: [], draft: null };
       if (x.t === 'order') st.order = EN.shuffle(x.tiles, x.id);
       if (x.t === 'match') { st.order = EN.shuffle(x.right, x.id); st.pairs = x.left.map(() => null); }
       draw();
       if (x.t === 'hear' || x.t === 'dictate') sayIt(false);
+      if (x.t === 'role') A.speak(x.turns[0].they);
       const a = $('ans'); if (a && !phone) { a.focus(); if (a.setSelectionRange) a.setSelectionRange(a.value.length, a.value.length); }
     }
     function verdict(ok, a) {
@@ -160,6 +191,34 @@
       unpair: t => { st.pairs[Number(t.dataset.i)] = null; draw(); },
       hear: () => sayIt(false), hearSlow: () => sayIt(true),
       reveal: () => { st.shown = true; draw(); A.speak(st.it.better); },
+      sayT: t => A.speak(t.dataset.t),
+      bstep() {
+        const x = st.it, v = $('ans').value.trim(); if (!v) return;
+        st.parts.push({ a: v, ok: EN.checkStep(x, st.k, v) }); st.k++; st.draft = null;
+        if (st.k >= x.steps.length) { verdict(st.parts.every(pt => pt.ok), st.parts.map(pt => pt.a)); return; }
+        draw(); const a = $('ans'); if (a && !phone) { a.focus(); a.setSelectionRange(a.value.length, a.value.length); }
+      },
+      rsay: t => { const i = Number(t.dataset.i); A.speak(i < 0 ? st.it.end : st.it.turns[i].they); },
+      rstep() {
+        const x = st.it, v = $('ans').value.trim(); if (!v || st.rec) return;
+        const r = EN.checkLine(x.turns[st.k], v);
+        st.parts.push({ a: v, ok: r.ok, exact: r.exact, miss: r.checks.filter(c => !c.ok).map(c => c.text) }); st.k++; st.draft = null; st.msg = '';
+        if (st.k >= x.turns.length) { if (x.end) A.speak(x.end); verdict(st.parts.every(pt => pt.ok), st.parts.map(pt => pt.a)); return; }
+        draw(); A.speak(x.turns[st.k].they);
+      },
+      async rrec() {
+        const box = $('ans'); if (box) st.draft = box.value;
+        if (st.rec) {
+          st.rec = false; st.msg = 'Listening to your recording...'; draw();
+          const take = await A.recStop(); if (mine !== alive || !take) return;
+          const tr = await A.transcribe(take, null); if (mine !== alive) return;
+          if (tr.text) { st.draft = tr.text; st.msg = 'This is what the machine heard. Correct it if it misheard, then tap "Say it".'; }
+          else st.msg = 'The machine could not turn it into text here. Type what you said.';
+          draw(); return;
+        }
+        try { await A.recStart(); st.rec = true; st.msg = 'Recording. Tap to stop.'; } catch (e) { st.msg = e.message; }
+        draw();
+      },
       self: t => verdict(t.dataset.ok === '1', t.dataset.ok === '1'),
       playback: () => { if (st.take) A.play(st.take.blob); },
       async rec() {
@@ -280,10 +339,10 @@
   /* ---------------- the daily session ---------------- */
   const CUR = 'english.cur';
   let S = null;
-  const SEG = { warm: 0, story: 1, pattern: 2, drills: 2, words: 3, sound: 4, read: 4, write: 5, speak: 5, done: 5, ctest: 2, cwrite: 5, dtest: 2, dread: 4 };
+  const SEG = { warm: 0, story: 1, pattern: 2, drills: 2, use: 2, words: 3, sound: 4, read: 4, write: 5, speak: 5, done: 5, ctest: 2, cwrite: 5, dtest: 2, dread: 4 };
   // Session kinds: full (a day), short, review (reviews and reading only), check (the day-7 checkpoint), diag (the first check).
   const KINDS = {
-    full: ['warm', 'story', 'pattern', 'drills', 'words', 'sound', 'read', 'write', 'speak', 'done'],
+    full: ['warm', 'story', 'pattern', 'drills', 'use', 'words', 'sound', 'read', 'write', 'speak', 'done'],
     short: ['warm', 'read', 'speak', 'done'], review: ['warm', 'read', 'done'],
     check: ['ctest', 'read', 'cwrite', 'done'], diag: ['dtest', 'dread', 'done'],
   };
@@ -297,7 +356,7 @@
   }
   function startSession(n, kind, week) {
     const warm = warmNow();
-    const screens = KINDS[kind].filter(s => (s !== 'warm' || warm.length) && (s !== 'write' || EN.day(n).write));
+    const screens = KINDS[kind].filter(s => (s !== 'warm' || warm.length) && (s !== 'write' || EN.day(n).write) && (s !== 'use' || (EN.day(n).use || []).length));
     S = { day: n, kind, week: week || null, screens, i: 0, at: Date.now(), spent: 0, date: today(), warm, right: 0, total: 0, missed: 0, ra: null, dg: {} };
     saveCur();
     if (location.hash === '#s') route(); else location.hash = '#s';
@@ -348,17 +407,41 @@
     const day = EN.day(S.day), p = day.pattern, pr = p.predict;
     let guess = null, fr = null;
     const pred = () => `<h2>Predict first: ${esc(pr.q)}</h2><div class="opts side">${pr.options.map((o, k) => `<button type="button" class="pick${guess === null ? '' : k === pr.answer ? ' right' : k === guess ? ' wrong' : ''}" data-a="guess" data-i="${k}"${guess === null ? '' : ' disabled'}>${esc(o)}</button>`).join('')}</div><p class="small" aria-live="polite">${esc(guess === null ? 'Choose, then watch the blocks.' : guess === pr.answer ? pr.yes : pr.no)}</p>`;
+    const known = knownNow().has(day.n), skipTo = S.screens.indexOf(S.screens.includes('use') ? 'use' : 'words');
     paint(`${sbar('Pattern')}
+      ${known ? `<section class="card known" id="known"><h2>You showed you know this</h2><p class="small">You got this pattern right in the first check. Skip the lesson and the drills, or practise them anyway. ${S.screens.includes('use') ? 'The "use it" tasks still come next.' : ''}</p><div class="two"><button type="button" class="btn ghost" data-a="practiseKnown">Practise it</button><button type="button" class="btn" data-a="skipKnown">Skip to ${S.screens.includes('use') ? '"use it"' : 'the words'}</button></div></section>` : ''}
       <div><p class="kick">From the story: ${esc(p.from)}</p><h1>${esc(p.name)}</h1></div>
       <section class="card fix2"><span class="tg" style="color:var(--bad)">Many say</span><span class="strike">${esc(p.wrong)}</span><span class="tg" style="color:var(--good)">Say</span><b>${esc(p.right)}</b></section>
       <section class="card" id="anim"></section>
       <section class="card ring" id="pred">${pred()}</section>
+      ${timeCard(p)}
       <section class="card"><h2>The pattern</h2><ol class="points">${p.points.map(x => `<li>${esc(x)}</li>`).join('')}</ol></section>
       <button type="button" class="btn" data-a="next">Practise it · ${p.drills.length} drills</button>`, {
       next,
+      skipKnown: () => { S.skipped = true; go(skipTo); },
+      practiseKnown: () => { const k = $('known'); if (k) k.remove(); },
       guess: t => { if (guess !== null) return; guess = Number(t.dataset.i); answered(pr, guess === pr.answer, 'predict'); $('pred').innerHTML = pred(); fr.show(pr.show); },
     }, 'session');
     fr = EN.anim.frames($('anim'), p.anim);
+    drawTime(p);
+  };
+  // The time line of a tense pattern (js/timelines.js), under the sentence blocks.
+  const timeOf = p => (EN.TIMELINES && EN.TIMELINES[p.id]) || null;
+  const timeCard = (p, bare) => (timeOf(p) ? `<section class="${bare ? '' : 'card '}tl-card"><div><p class="kick">When it happens</p><h2>On the time line</h2></div><div id="tline"></div><p class="small kick">Tap a tab to see each use; tap the picture to play it again.</p></section>` : '');
+  const drawTime = p => { const t = timeOf(p), el = $('tline'); if (t && el) EN.anim.time(el, t); };
+  // Patterns proved in the first check (note g.base): their days offer to skip the lesson and drills.
+  const knownNow = () => { const g = diagOf(); return g && EN.DIAG ? EN.knownDays(EN.DIAG.errors, g.miss) : new Map(); };
+
+  // Use it: the long tasks of the day (build, upgrade, role-play). A wrong build or upgrade joins the mistake bank.
+  SCREEN.use = () => {
+    const day = EN.day(S.day);
+    paint(`${sbar('Use it')}<div><p class="kick">Put the pattern to work in a real sentence</p><h1>Use it</h1></div><div id="run"></div>`, {}, 'session');
+    RUN = Runner($('run'), day.use, {
+      label: 'Task', src: 'use',
+      onItem: (it, ok) => { if (!ok && it.t !== 'role') { EN.bankAdd(P, it.id, today()); saveP(); } },
+      onFlag: it => { EN.bankDrop(P, it.id); saveP(); },
+      onEnd: next,
+    });
   };
 
   SCREEN.drills = () => {
@@ -579,7 +662,7 @@
     const day = EN.day(S.day), mins = Math.min(90, Math.max(1, Math.round((S.spent || 0) / 60000)));
     if (!S.closed) {
       if (S.kind === 'full') {
-        EN.finishDay(P, day, today(), Object.assign({ t: mins, k: [S.right, S.total] }, S.ra ? { ra: S.ra } : {})); saveP();
+        EN.finishDay(P, day, today(), Object.assign({ t: mins, k: [S.right, S.total] }, S.ra ? { ra: S.ra } : {}, S.skipped ? { sk: true } : {})); saveP();
         logIt({ slug: EN.dayKey(day.n), k: 'day', mins });
       } else if (S.kind === 'check') {
         P[EN.checkKey(S.week)] = { s: true, d: today(), r: true, v: 0, n: null, t: mins, k: [S.right, S.total] }; saveP();
@@ -719,6 +802,7 @@
       paint(`<div><p class="kick">Week ${day.week} · ${esc(PLAN.WEEKS[day.week - 1].patterns[Math.floor(((day.n - 1) % 6) / 2)] || '')}</p><h1>${esc(p.name)}</h1></div>
         <section class="card fix2"><span class="tg" style="color:var(--bad)">Many say</span><span class="strike">${esc(p.wrong)}</span><span class="tg" style="color:var(--good)">Say</span><b>${esc(p.right)}</b></section>
         <section class="card" id="anim"></section>
+        ${timeCard(p)}
         <section class="card"><h2>The pattern</h2><ol class="points">${p.points.map(x => `<li>${esc(x)}</li>`).join('')}</ol></section>
         <section class="card"><h2>In the story of day ${day.n}</h2><div class="withs">${p.inText.map(x => `<span>${esc(x)}</span>`).join('')}</div></section>
         <div id="run"><button type="button" class="btn" data-a="practise">Practise it · ${p.drills.length} drills</button></div>
@@ -733,12 +817,13 @@
         },
       });
       EN.anim.frames($('anim'), p.anim);
+      drawTime(p);
       return;
     }
-    const watch = diagWatch();
+    const watch = diagWatch(), knownD = knownNow();
     const row = (w, name, i) => {
       const days = [PLAN.dayOf(w.n, 2 * i + 1), PLAN.dayOf(w.n, 2 * i + 2)].map(EN.day).filter(Boolean), fx = w.fix[i];
-      return `<div class="gp"><div class="between"><b>${esc(name)}</b>${watch.has(`${w.n}-${i}`) ? '<span class="tag on">watch</span>' : ''}</div>
+      return `<div class="gp"><div class="between"><b>${esc(name)}</b>${watch.has(`${w.n}-${i}`) ? '<span class="tag on">watch</span>' : knownD.has(PLAN.dayOf(w.n, 2 * i + 1)) ? '<span class="tag ok">known</span>' : ''}</div>
         <span class="strike small">${esc(fx[0])}</span><span class="small">${esc(fx[1])}</span>
         ${days.length ? `<div class="glinks">${days.map(d => `<a href="#grammar/d/${d.n}">${esc(d.pattern.name)}</a>`).join('')}</div>` : ''}</div>`;
     };
@@ -781,6 +866,13 @@
   }
 
   /* ---------------- One day, everything on one page ---------------- */
+  // A build, upgrade or role-play item as a worked example: what is asked, and the model lines.
+  function useHtml(it, i) {
+    const n = `<span class="dn">${i + 1}</span>`, line = t => `<button type="button" class="link sayl" data-a="sayT" data-t="${esc(t)}">${esc(t)}</button>`;
+    if (it.t === 'build') return `<div class="qa">${n}<div class="grow"><span class="small">Grow the sentence: ${esc(it.start)}</span>${it.steps.map(st => `<span class="small kick">+ ${esc(st.add)}</span><b>${esc(st.answers[0])}</b>`).join('')}<span class="small kick">${esc(it.why)}</span></div></div>`;
+    if (it.t === 'upgrade') return `<div class="qa">${n}<div class="grow"><span class="small">${esc(it.ask)}</span><span class="strike">${esc(it.plain)}</span>${it.answers.slice(0, 3).map(a => `<b>${esc(a)}</b>`).join('')}<span class="small kick">${esc(it.why)}</span></div></div>`;
+    return `<div class="qa">${n}<div class="grow"><span class="small">Role-play: ${esc(it.title)}. ${esc(it.scene)}</span><div class="tk rp">${it.turns.map(tn => `<div><small>${esc(it.who)}</small><button type="button" data-a="sayT" data-t="${esc(tn.they)}">${esc(tn.they)}</button></div><div class="r"><small>You: ${esc(tn.ask)}</small><button type="button" data-a="sayT" data-t="${esc(tn.model)}">${esc(tn.model)}</button></div>`).join('')}${it.end ? `<div><small>${esc(it.who)}</small><button type="button" data-a="sayT" data-t="${esc(it.end)}">${esc(it.end)}</button></div>` : ''}</div><span class="small kick">${esc(it.why)}</span></div></div>`;
+  }
   function viewDay(arg) {
     const day = EN.day(Number(arg));
     if (!day) { viewPath(); return; }
@@ -791,7 +883,8 @@
     const frameText = line => line.map(x => typeof x === 'string' ? x : x.pick ? `[${x.options.join(' / ')}]` : `[${x.ph}]`).join('');
     const sec = (id, kick, title, body) => `<section class="card" id="${id}"><div><p class="kick">${kick}</p><h2>${esc(title)}</h2></div>${body}</section>`;
     paint(`<div><p class="kick">Week ${day.week} · day ${day.n} of ${EN.TOTAL_DAYS}${EN.isDayDone(P, day.n) ? ' · done' : ''}</p><h1>${esc(day.title)}</h1></div>
-      <nav class="glinks">${[['d-story', 'Story'], ['d-pattern', 'Pattern'], ['d-drills', 'Drills'], ['d-words', 'Words'], ['d-sound', 'Sound'], ['d-write', 'Write'], ['d-speak', 'Speak']].map(x => `<a href="#" data-a="jump" data-to="${x[0]}">${x[1]}</a>`).join('')}</nav>
+      ${knownNow().has(day.n) ? '<p class="msg good">You got this pattern right in the first check. In the session you may skip its lesson and drills, or practise them anyway.</p>' : ''}
+      <nav class="glinks">${[['d-story', 'Story'], ['d-pattern', 'Pattern'], ['d-drills', 'Drills']].concat(day.use ? [['d-use', 'Use it']] : [], [['d-words', 'Words'], ['d-sound', 'Sound'], ['d-write', 'Write'], ['d-speak', 'Speak']]).map(x => `<a href="#" data-a="jump" data-to="${x[0]}">${x[1]}</a>`).join('')}</nav>
       ${day.n === cur ? '<a class="btn" href="#today">This is today\'s lesson: start the session</a>' : ''}
       ${sec('d-story', '1 · Story and the paragraph to read aloud', s.title, `<p class="para tap" id="para">${text.words.map(w => `<span class="w" data-a="sent" data-s="${w.s}">${w.strong ? `<b>${esc(w.w)}</b>` : esc(w.w)} </span>`).join('')}</p>
         <p class="small kick">${A.canListen ? 'Tap a sentence to hear it. ' : ''}Bold words are said stronger.</p>
@@ -799,9 +892,11 @@
         <a class="btn ghost" href="#read/${day.n}">Read it aloud and record</a>`)}
       ${sec('d-pattern', '2 · Sentence pattern', p.name, `<div class="trap"><b class="small">Many say</b><span class="strike">${esc(p.wrong)}</span><b class="small">Say</b><b>${esc(p.right)}</b></div>
         <div id="anim"></div>
+        ${timeCard(p, true)}
         <ul class="pts">${p.points.map(x => `<li>${esc(x)}</li>`).join('')}</ul>
         <div><span class="kick">In the story</span><div class="withs">${p.inText.map(x => `<span>${esc(x)}</span>`).join('')}</div></div>`)}
       ${sec('d-drills', '3 · The ten drills, with answers', 'Drills', `<div class="qas">${p.drills.map(item).join('')}</div><a class="btn ghost" href="#grammar/d/${day.n}">Practise these drills</a>`)}
+      ${day.use ? sec('d-use', '3 · Use it', 'Put the pattern to work', `<div class="qas">${day.use.map((it, i) => useHtml(it, i)).join('')}</div><button type="button" class="btn ghost" data-a="useRun" id="useBtn">Do these tasks</button><div id="userun"></div>`) : ''}
       <div id="d-words"><p class="kick">4 · Five words from the story</p></div>
       ${day.words.map(wordHtml).join('')}
       ${sec('d-sound', `5 · Sound · part ${so.part} of 3`, def.lead || def.name, `${def.kind === 'line' ? `<p>${esc(def.how)}</p><p class="small">${esc(def.feel)}</p><div class="lst">${def.lines.map(x => `<div><span class="grow" data-tune="${esc(x.text)}" data-end="${esc(x.end || '')}"></span></div>`).join('')}</div>` : def.kind === 'stress' ? `<p>${esc(def.how)}</p><p class="small">${esc(def.feel)}</p>` : ['a', 'b'].map(k => `<div class="gp"><b>${esc(def[k].label)}</b><span class="small">${esc(def[k].how)}</span><span class="small kick">${esc(def[k].feel)}</span><div class="withs">${def[k].words.map(x => `<span>${esc(x)}</span>`).join('')}</div></div>`).join('')}
@@ -817,15 +912,18 @@
       <div class="two">${prev ? `<a class="btn ghost" href="#day/${prev.n}">Day ${prev.n}</a>` : '<span></span>'}${nxt ? `<a class="btn ghost" href="#day/${nxt.n}">Day ${nxt.n}</a>` : '<span></span>'}</div>
       <a class="btn ghost" href="#path">The day-by-day plan</a>`, Object.assign({
       sent: t => A.speak(text.sentences[Number(t.dataset.s)].plain),
+      sayT: t => A.speak(t.dataset.t),
+      useRun: () => { $('useBtn').remove(); RUN = Runner($('userun'), day.use, { label: 'Task', src: 'practice', onItem: (it, ok) => { if (!ok && it.t !== 'role') { EN.bankAdd(P, it.id, today()); saveP(); } }, onFlag: it => { EN.bankDrop(P, it.id); saveP(); }, onEnd: r => { RUN = null; $('userun').innerHTML = `<p class="msg good"><b>${r.right} of ${r.total}</b> right the first time.</p>`; } }); },
       jump: t => { const n = $(t.dataset.to); if (n) n.scrollIntoView({ behavior: 'smooth', block: 'start' }); },
     }, wordActs));
     EN.anim.frames($('anim'), p.anim);
+    drawTime(p);
     drawBeats();
     view.querySelectorAll('[data-tune]').forEach(n => EN.anim.line(n, n.dataset.tune, n.dataset.end));
   }
 
   function viewPath() {
-    const n = EN.currentDay(P) || EN.TOTAL_DAYS + 1;
+    const n = EN.currentDay(P) || EN.TOTAL_DAYS + 1, known = knownNow();
     paint(`<div><p class="kick">24 weeks, 6 days a week, 20 to 25 minutes a day</p><h1>The day-by-day plan</h1></div>
       <p class="small">All 144 days. Open a written day to see its whole lesson on one page.</p>
       ${PLAN.STAGES.map(st => `<section class="card" style="gap:0"><div style="padding-bottom:8px"><h2>Stage ${st.n}: ${esc(st.name)}</h2><p class="small kick">${esc(st.d)}</p></div>
@@ -834,7 +932,7 @@
           const tag = done === 6 ? '<span class="tag ok">done</span>' : days.includes(n) && w.ready ? `<span class="tag on">${done} of 6</span>` : w.ready >= 6 ? '<span class="tag">ready</span>' : w.ready ? `<span class="tag">preview: ${w.ready} days</span>` : '<span class="tag">coming</span>';
           const rows = days.map((d, i) => {
             const day = EN.day(d), pat = w.patterns[Math.min(Math.floor(i / 2), w.patterns.length - 1)], snd = w.sounds[Math.min(Math.floor(i / 3), w.sounds.length - 1)];
-            const mark = EN.isDayDone(P, d) ? '<span class="tag ok">done</span>' : d === n && day ? '<span class="tag on">today</span>' : '';
+            const mark = EN.isDayDone(P, d) ? '<span class="tag ok">done</span>' : d === n && day ? '<span class="tag on">today</span>' : known.has(d) ? '<span class="tag" title="You got this pattern right in the first check: you may skip its lesson">known</span>' : '';
             return day ? `<a href="#day/${d}"><span class="dn">${d}</span><div class="grow"><b>${esc(day.title)}</b><div class="small kick">${esc(day.pattern.name)} · ${esc(day.sound.def.name)} · ${esc(day.words.map(x => x.w).join(', '))}</div></div>${mark}</a>`
               : `<div><span class="dn">${d}</span><div class="grow small">${esc(pat)}<div class="kick">Sound: ${esc(snd)}</div></div></div>`;
           }).join('');

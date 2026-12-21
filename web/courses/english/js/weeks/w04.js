@@ -51,6 +51,49 @@
       {
         n: 19,
         title: 'Say what you did yesterday',
+        use: [
+          {
+            t: 'build',
+            start: 'I tested the fix.',
+            why: 'For a finished time, the action takes -ed: tested, deployed. "Yesterday" goes at the start or at the end.',
+            steps: [
+              {
+                add: 'yesterday',
+                answers: ['Yesterday I tested the fix.', 'I tested the fix yesterday.'],
+                bad: ['Yesterday I test the fix.', 'I have tested the fix yesterday.'],
+              },
+              {
+                add: 'deployed it',
+                answers: [
+                  'Yesterday I tested the fix and deployed it.',
+                  'I tested the fix yesterday and deployed it.',
+                  'I tested the fix and deployed it yesterday.',
+                  'Yesterday I tested the fix, and I deployed it.',
+                  'I tested the fix yesterday, and I deployed it.',
+                ],
+                bad: ['Yesterday I tested the fix and deploy it.', 'Yesterday I test the fix and deployed it.'],
+              },
+              {
+                add: 'test server',
+                answers: [
+                  'Yesterday I tested the fix and deployed it to the test server.',
+                  'Yesterday I tested the fix and deployed it on the test server.',
+                  'I tested the fix yesterday and deployed it to the test server.',
+                  'I tested the fix yesterday and deployed it on the test server.',
+                  'I tested the fix and deployed it to the test server yesterday.',
+                  'I tested the fix and deployed it on the test server yesterday.',
+                  'Yesterday I tested the fix, and I deployed it to the test server.',
+                  'Yesterday I tested the fix, and I deployed it on the test server.',
+                  'I tested the fix yesterday, and I deployed it to the test server.',
+                  'I tested the fix yesterday, and I deployed it on the test server.',
+                  'I tested the fix, and I deployed it to the test server yesterday.',
+                  'I tested the fix, and I deployed it on the test server yesterday.',
+                ],
+                bad: ['Yesterday I tested the fix and deploy it to the test server.', 'Yesterday I test the fix and deploy it to the test server.'],
+              },
+            ],
+          },
+        ],
         story: {
           title: 'Three bugs, three fixes',
           names: ['Kavita', 'Vikram', 'Tarun', 'Vidya'],
@@ -339,6 +382,28 @@
       {
         n: 20,
         title: 'Say how it was',
+        use: [
+          {
+            t: 'upgrade',
+            ask: 'At the Wednesday review, Varsha asks, "Was it a bug in our code?" It was not: the reason was a wrong value in a config file.',
+            plain: 'No no, config issue only.',
+            answers: [
+              'No, it wasn\'t. The reason was a wrong value in a config file.',
+              'No, it wasn\'t a bug in our code. It was only a wrong value in the config.',
+              'No. The reason was only a wrong value in a config file.',
+            ],
+            need: [
+              { label: 'Answer with "was" or "wasn\'t"', any: ['was not', 'it was', 'reason was', 'cause was', 'problem was'] },
+              { label: 'Name the reason: the config', any: ['config', 'configuration'] },
+            ],
+            avoid: [
+              { label: '"Issue only" is a habit: say "It was only..."', any: ['issue only', 'problem only', 'config only'] },
+              { label: '"It was", never "it were"', any: ['it were', 'reason were'] },
+            ],
+            bad: ['No, it is a config issue only.', 'No, it were a wrong value in the config.', 'No. Config.'],
+            why: '"Only" at the end is a habit outside India. Put it before what it limits, and answer a "was" question with "was".',
+          },
+        ],
         story: {
           title: 'The Wednesday review',
           names: ['Varsha', 'Vikram', 'Tarun', 'Kavita'],
@@ -548,6 +613,42 @@
       {
         n: 21,
         title: 'Tell the story of a problem',
+        use: [
+          {
+            t: 'build',
+            start: 'We found the cause.',
+            why: 'Some actions have their own past form: find becomes found. "Read" looks the same, but now it sounds like "red".',
+            steps: [
+              {
+                add: 'last Thursday',
+                answers: ['Last Thursday we found the cause.', 'We found the cause last Thursday.'],
+                bad: ['Last Thursday we finded the cause.', 'Last Thursday we find the cause.'],
+              },
+              {
+                add: 'read the config',
+                answers: [
+                  'Last Thursday we read the config and found the cause.',
+                  'We read the config last Thursday and found the cause.',
+                  'We read the config and found the cause last Thursday.',
+                ],
+                bad: ['Last Thursday we readed the config and found the cause.', 'Last Thursday we read the config and find the cause.'],
+              },
+              {
+                add: 'together',
+                answers: [
+                  'Last Thursday we read the config together and found the cause.',
+                  'We read the config together last Thursday and found the cause.',
+                  'We read the config together and found the cause last Thursday.',
+                  'Last Thursday we read the config and found the cause together.',
+                ],
+                bad: [
+                  'Last Thursday we read the config together and founded the cause.',
+                  'Last Thursday we readed the config together and found the cause.',
+                ],
+              },
+            ],
+          },
+        ],
         story: {
           title: 'Lunch with Waseem',
           names: ['Vikram', 'Waseem', "Tarun's", 'Tarun', 'Kavita'],
@@ -827,6 +928,35 @@
       {
         n: 22,
         title: 'Say what went wrong',
+        use: [
+          {
+            t: 'upgrade',
+            ask: 'After the demo, Kavita asks you on the team chat what exactly happened. Say what Sam did and what the page did.',
+            plain: 'Some issue came in the demo. Page got blank.',
+            answers: [
+              'Sam paid with a test card, and the page went blank. Then he tapped Back and lost the form.',
+              'Sam chose a hotel and paid with a test card. The page went blank, and he lost the form.',
+              'The page went blank after Sam paid with a test card. He tapped Back and lost the form.',
+            ],
+            need: [
+              { label: 'Say what Sam did: he chose, paid or tapped', any: ['paid', 'chose', 'tapped', 'pressed', 'clicked'] },
+              {
+                label: 'Say what the page did',
+                any: ['went blank', 'was blank', 'broke', 'became blank', 'turned blank', 'showed nothing', 'crashed'],
+              },
+            ],
+            avoid: [
+              { label: '"Some issue came" says nothing: name what happened', any: ['issue came', 'some issue'] },
+              { label: 'Use the past forms: paid, chose, broke, lost', any: ['payed', 'choosed', 'breaked', 'losted', 'loosed'] },
+            ],
+            bad: [
+              'Some issue came in the demo. The page went blank.',
+              'Sam payed with a test card, and the page went blank.',
+              'Sam paid with a card. There was a problem.',
+            ],
+            why: '"Some issue came" makes your lead ask again. Say who did what, in order: Sam paid, the page went blank.',
+          },
+        ],
         story: {
           title: 'A blank page',
           names: ['Sam', 'Menon', 'Vizag', 'Vivian', 'Vikram'],
@@ -1119,6 +1249,35 @@
       {
         n: 23,
         title: 'Say what you did not do',
+        use: [
+          {
+            t: 'upgrade',
+            ask: 'Friday afternoon, at Kavita\'s desk, before she asks. Say it was your mistake, and what you did not do.',
+            plain: 'Sorry for the inconvenience. Issue is from my side.',
+            answers: [
+              'I made a mistake, and it was my fault. I changed the Pay button, but I didn\'t run the full tests.',
+              'It was my fault. I changed the Pay button on Thursday evening, and I didn\'t run the full tests.',
+              'I\'m sorry: it was my mistake. I didn\'t run the full tests after I changed the Pay button.',
+            ],
+            need: [
+              {
+                label: 'Own it plainly: my mistake, my fault, sorry',
+                any: ['my mistake', 'my fault', 'i made a mistake', 'i apologise', 'i apologize', 'sorry'],
+              },
+              { label: 'Say what you did not do', any: ['did not run', 'did not test', 'did not check', 'did not tell', 'didnt run'] },
+            ],
+            avoid: [
+              { label: '"From my side" is a habit: say "my mistake"', any: ['is from my side', 'mistake from my side', 'issue from my side'] },
+              { label: 'After "didn\'t", the plain action: "didn\'t run"', any: ['did not ran', 'did not tested', 'did not checked', 'did not told'] },
+            ],
+            bad: [
+              'Sorry, the issue is from my side. I did not run the tests.',
+              'Sorry, it was my mistake. I didn\'t ran the full tests.',
+              'It was my fault.',
+            ],
+            why: 'Say "my mistake", then exactly what you did not do. A person who owns a mistake clearly earns more trust than a polite phrase.',
+          },
+        ],
         story: {
           title: 'Before anyone asks',
           names: ['Vikram', 'Kavita', "Kavita's"],
@@ -1416,6 +1575,54 @@
       {
         n: 24,
         title: 'Ask what happened',
+        use: [
+          {
+            t: 'role',
+            title: 'Five calm questions',
+            who: 'Kavita, your team lead',
+            scene: 'Friday, later that afternoon. Kavita wants the facts about the blank page, and she asks calmly.',
+            turns: [
+              {
+                they: 'What did you change, and when did you push it?',
+                ask: 'Say you changed the Pay button on Thursday evening.',
+                need: [
+                  { label: 'Say what you changed: "I changed..."', any: ['i changed', 'we changed'] },
+                  { label: 'Name the thing: the Pay button', any: ['button'] },
+                  { label: 'Say when: Thursday', any: ['thursday'] },
+                ],
+                avoid: [{ label: 'For a finished time, "changed", not "change"', any: ['i change the', 'i did change'] }],
+                model: 'I changed the Pay button, and I pushed it on Thursday evening.',
+                bad: ['I change the Pay button on Thursday.', 'Thursday evening.'],
+              },
+              {
+                they: 'Did anyone review it?',
+                ask: 'Say no, nobody reviewed it, and you did not run the full tests.',
+                need: [
+                  { label: 'Say no', any: ['no', 'nobody', 'no one'] },
+                  { label: 'Say you did not run the full tests', any: ['did not run', 'didnt run', 'did not test'] },
+                ],
+                avoid: [{ label: 'After "didn\'t", the plain action: "didn\'t run"', any: ['did not ran', 'did not tested'] }],
+                model: 'No, nobody reviewed it. And I didn\'t run the full tests.',
+                bad: ['No. I didn\'t ran the full tests.', 'No review.'],
+              },
+              {
+                they: 'And what did you learn?',
+                ask: 'Say you learned to run the full tests before every push.',
+                need: [
+                  { label: 'Say "I learned" or "I learnt"', any: ['i learned', 'i learnt'] },
+                  {
+                    label: 'Say when to test: before every push',
+                    any: ['before every', 'before each', 'before a push', 'before i push', 'before pushing', 'before any push'],
+                  },
+                ],
+                model: 'I learned to run the full tests before every push.',
+                bad: ['I learn to test.', 'Run tests before push.'],
+              },
+            ],
+            end: 'Good. Stuti comes back on Monday. Write her honest notes, and mention the button.',
+            why: 'Answer a "did" question with the past: "I changed", "nobody reviewed". Short, plain facts calm a hard talk.',
+          },
+        ],
         story: {
           title: 'Five calm questions',
           names: ['Kavita', 'Vikram', 'Sam', 'Stuti'],

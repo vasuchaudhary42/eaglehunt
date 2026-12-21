@@ -45,6 +45,36 @@
       {
         n: 13,
         title: 'Ask a first question',
+        use: [
+          {
+            t: 'build',
+            start: 'Where are the logs?',
+            why: 'After "where", put "are" or "can" before the person or thing: "Where can I find...?", not "Where I can find...?"',
+            steps: [
+              {
+                add: 'for the auth service',
+                answers: ['Where are the logs for the auth service?'],
+                bad: ['Where the logs are for the auth service?', 'Where are logs for auth service?'],
+              },
+              {
+                add: 'can I find',
+                answers: ['Where can I find the logs for the auth service?'],
+                bad: ['Where I can find the logs for the auth service?', 'Where can I find logs for auth service?'],
+              },
+              {
+                add: 'Tarun',
+                answers: [
+                  'Hi Tarun, where can I find the logs for the auth service?',
+                  'Tarun, where can I find the logs for the auth service?',
+                  'Hello Tarun, where can I find the logs for the auth service?',
+                  'Sorry, Tarun, where can I find the logs for the auth service?',
+                  'Where can I find the logs for the auth service, Tarun?',
+                ],
+                bad: ['Hi Tarun, where I can find the logs for the auth service?', 'Tarun, where the logs are for the auth service?'],
+              },
+            ],
+          },
+        ],
         story: {
           title: 'The man with the headphones',
           names: ['Vikram', 'Tarun', 'Kapoor', 'Vidya'],
@@ -304,6 +334,38 @@
       {
         n: 14,
         title: 'Ask why something is not working',
+        use: [
+          {
+            t: 'upgrade',
+            ask: 'At the desk of Tarun, a senior engineer you do not know well. You want to know why the login token is not valid on the payment page.',
+            plain: 'Why token is not valid on payment page?',
+            answers: [
+              'Sorry to disturb you. Why isn\'t the login token valid on the payment page?',
+              'Hi Tarun, are you free for a moment? Why isn\'t the token valid on the payment page?',
+              'Excuse me, Tarun. Why is the login token not valid on the payment page?',
+            ],
+            need: [
+              { label: 'Ask with "why isn\'t" or "why is the token not"', any: ['why is not', 'why is the', 'why does not', 'why does the'] },
+              { label: 'Name the thing: the token', any: ['token'] },
+              {
+                label: 'Open politely before the question',
+                any: ['sorry', 'excuse me', 'are you free', 'a moment', 'a minute', 'hi tarun', 'hello tarun'],
+              },
+            ],
+            avoid: [
+              {
+                label: 'After "why" comes "is" or "isn\'t": not "why the token is"',
+                begins: ['why token', 'why the token is', 'why the login token is', 'why is token'],
+              },
+            ],
+            bad: [
+              'Why token is not valid on the payment page?',
+              'Sorry to disturb you. Why the token is not valid on the payment page?',
+              'Why isn\'t the token valid?',
+            ],
+            why: 'With a busy senior, open with "Sorry to disturb you". Then keep the order: "why", then "isn\'t", then the thing.',
+          },
+        ],
         story: {
           title: "At Tarun's desk",
           names: ['Vikram', "Tarun's", 'Tarun'],
@@ -586,6 +648,31 @@
       {
         n: 15,
         title: 'Ask for help politely',
+        use: [
+          {
+            t: 'upgrade',
+            ask: 'On the team chat, to Tarun. He is busy today. You need the config file of the auth service.',
+            plain: 'Please do the needful and send config file.',
+            answers: [
+              'Could you send me the config file, please?',
+              'Could you do me a favour and send me the config file, please?',
+              'Can you send me the config file for the auth service, please?',
+            ],
+            need: [
+              { label: 'Ask with "could you" or "can you"', any: ['could you', 'can you', 'would you', 'could i', 'can i'] },
+              { label: 'Name the thing: the config file', any: ['config', 'configuration'] },
+            ],
+            avoid: [
+              { label: '"Do the needful" is an Indian habit: ask for the thing itself', any: ['do the needful', 'do needful'] },
+              {
+                label: 'After "could you", the plain action: no "to", no -s',
+                any: ['could you to', 'can you to', 'could you sends', 'can you sends'],
+              },
+            ],
+            bad: ['Kindly do the needful and send the config file.', 'Send me the config file.', 'Could you to send me the config file?'],
+            why: 'A request to a busy senior is a question with "could you" and "please". Name the file: "do the needful" says nothing outside India.',
+          },
+        ],
         story: {
           title: 'Not today, but tomorrow',
           names: ['Tarun', 'Vikram', 'Varsha'],
@@ -859,6 +946,64 @@
       {
         n: 16,
         title: 'Ask for exactly what you need',
+        use: [
+          {
+            t: 'build',
+            start: 'Could you explain this?',
+            why: '"Explain" takes "to me" after the thing: "explain this error to me". We never say "explain me".',
+            steps: [
+              { add: 'to me', answers: ['Could you explain this to me?'], bad: ['Could you explain me this?', 'Can you explain me this?'] },
+              { add: 'error', answers: ['Could you explain this error to me?'], bad: ['Could you explain me this error?'] },
+              {
+                add: 'after lunch',
+                answers: ['Could you explain this error to me after lunch?', 'After lunch, could you explain this error to me?'],
+                bad: ['Could you explain me this error after lunch?'],
+              },
+            ],
+          },
+          {
+            t: 'role',
+            title: 'At Tarun\'s desk',
+            who: 'Tarun Kapoor, the senior engineer who knows the auth service',
+            scene: 'Thursday, ten o\'clock. Tarun shows you the auth config on his screen. He speaks fast.',
+            turns: [
+              {
+                they: 'The path to the test server is slash opt slash auth slash config. Got it?',
+                ask: 'You did not catch it. Ask him to say it again, politely.',
+                need: [
+                  { label: 'Ask politely: "sorry", "could you" or "can you"', any: ['could you', 'can you', 'would you', 'sorry', 'pardon'] },
+                  { label: 'Ask for it again', any: ['repeat', 'again', 'one more time', 'once more'] },
+                ],
+                model: 'Sorry, could you repeat that, please?',
+                bad: ['Repeat.', 'What? Again.'],
+              },
+              {
+                they: 'Now type the password, please.',
+                ask: 'Say you are not able to, because you do not have it. Then ask him to type it.',
+                need: [
+                  {
+                    label: 'Say why: you do not have it',
+                    any: ['do not have it', 'do not have the password', 'dont have it', 'do not know it', 'do not know the password'],
+                  },
+                  { label: 'Ask him to type it', any: ['could you', 'can you', 'would you'] },
+                ],
+                avoid: [{ label: 'Say "I can\'t type it", not "I can\'t able to"', any: ['cannot able', 'can able'] }],
+                model: 'I can\'t type it: I don\'t have it. Could you type it, please?',
+                bad: ['I can\'t able to type it. You type it.', 'I don\'t have it.'],
+              },
+              {
+                they: 'There. Is it clear now?',
+                ask: 'Say not yet, and ask him to explain the last part to you.',
+                need: [{ label: 'Ask him to explain', any: ['explain'] }, { label: 'Say "explain it to me", with "to me"', any: ['to me'] }],
+                avoid: [{ label: 'Not "explain me": say "explain it to me"', any: ['explain me'] }],
+                model: 'Not yet. Could you explain the last part to me?',
+                bad: ['Not yet. Could you explain me the last part?', 'No.'],
+              },
+            ],
+            end: 'Sure. Look at this line. It sets the time for every token.',
+            why: 'Asking again is normal. "Could you repeat that?" and "explain it to me" keep a fast speaker on your side.',
+          },
+        ],
         story: {
           title: "Ten o'clock at Tarun's desk",
           names: ['Vikram', 'Tarun', 'Kapoor'],
@@ -1150,6 +1295,30 @@
       {
         n: 17,
         title: 'Ask what something means',
+        use: [
+          {
+            t: 'build',
+            start: 'How do I change it?',
+            why: '"How to change it?" is a common habit. A full question has "do I": "How do I change the value?"',
+            steps: [
+              { add: 'the value', answers: ['How do I change the value?'], bad: ['How to change the value?', 'How I change the value?'] },
+              {
+                add: 'TTL',
+                answers: ['How do I change the TTL value?', 'How do I change the value of the TTL?'],
+                bad: ['How to change the TTL value?', 'How I can change the TTL value?'],
+              },
+              {
+                add: 'on the test server',
+                answers: [
+                  'How do I change the TTL value on the test server?',
+                  'How do I change the value of the TTL on the test server?',
+                  'On the test server, how do I change the TTL value?',
+                ],
+                bad: ['How to change the TTL value on the test server?', 'How I change the TTL value on the test server?'],
+              },
+            ],
+          },
+        ],
         story: {
           title: 'Time to live',
           names: ['Tarun', 'Vikram'],
@@ -1454,6 +1623,31 @@
       {
         n: 18,
         title: 'Ask who does what',
+        use: [
+          {
+            t: 'upgrade',
+            ask: 'On the team chat, to Tarun. You want to know who owns the auth config, and who approves a change to it.',
+            plain: 'Whom to contact for config change approval?',
+            answers: [
+              'Who owns the auth config? Who approves a change to it?',
+              'Who owns the auth config, and who approves a change?',
+              'Tarun, who owns the auth config? And who approves a change to it?',
+            ],
+            need: [
+              { label: 'Ask who owns it: "Who owns...?"', any: ['who owns', 'who is the owner', 'who looks after'] },
+              {
+                label: 'Ask who approves a change',
+                any: ['who approves', 'who signs off', 'who decides', 'who gives the approval', 'who gives approval', 'who can approve'],
+              },
+            ],
+            avoid: [
+              { label: '"Whom to contact" is a habit: ask "Who owns it?"', any: ['whom to'] },
+              { label: 'When "who" does the action, no "does": "Who owns...?"', any: ['who does own', 'who does approve', 'who do approve'] },
+            ],
+            bad: ['Whom to contact for the config change?', 'Who does own the auth config? Who does approve a change?', 'Who owns the auth config?'],
+            why: 'When "who" is the one who acts, there is no "does": "Who owns it?" Two short questions get two clear answers.',
+          },
+        ],
         story: {
           title: 'Who owns it?',
           names: ['Vikram', "Tarun's", 'Kavita', 'Tarun'],

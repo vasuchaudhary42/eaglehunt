@@ -33,6 +33,39 @@
       {
         n: 85,
         title: 'Use the phrasal verbs of a release (set A)',
+        use: [
+          {
+            t: 'build',
+            start: 'Roll it back.',
+            why: 'With "it", the small word goes after it: "roll it back", "put it off". The two words stay two words.',
+            steps: [
+              {
+                add: 'if it looks wrong',
+                answers: ['If it looks wrong, roll it back.', 'Roll it back if it looks wrong.'],
+                bad: ['If it looks wrong, roll back it.', 'If it looks wrong, rollback it.'],
+              },
+              {
+                add: 'don\'t put it off',
+                answers: [
+                  'If it looks wrong, don\'t put it off: roll it back.',
+                  'If it looks wrong, roll it back and don\'t put it off.',
+                  'If it looks wrong, don\'t put it off. Roll it back.',
+                ],
+                bad: ['If it looks wrong, don\'t put off it: roll it back.', 'If it looks wrong, don\'t postpone it off: roll it back.'],
+              },
+              {
+                add: 'immediately',
+                answers: [
+                  'If it looks wrong, don\'t put it off: roll it back immediately.',
+                  'If it looks wrong, don\'t put it off: immediately roll it back.',
+                  'If it looks wrong, roll it back immediately and don\'t put it off.',
+                  'If it looks wrong, roll it back immediately, don\'t put it off.',
+                ],
+                bad: ['If it looks wrong, don\'t put it off: roll back it immediately.', 'If it looks wrong, don\'t put it off: rollback it immediately.'],
+              },
+            ],
+          },
+        ],
         story: {
           title: 'The plan on the whiteboard',
           names: ['Kavita', 'Tarun', 'Sam', 'Vidya', 'Neha', 'Vikram', 'Vivian'],
@@ -323,6 +356,44 @@
       {
         n: 86,
         title: 'Use the phrasal verbs of a bad night (set B)',
+        use: [
+          {
+            t: 'upgrade',
+            ask: 'To Zoya, the client\'s project manager, on chat, the morning after the rollback. You will send her the cause later.',
+            plain: 'Will revert back to you on the issue.',
+            answers: [
+              'I\'ll get back to you about the problem before ten.',
+              'We ran into a problem on old Android phones last night, so we rolled it back. I\'ll get back to you with the cause before ten.',
+              'We rolled the map back last night. I\'ll get back to you with the cause by ten.',
+            ],
+            need: [
+              {
+                label: 'Promise a reply: "I\'ll get back to you"',
+                any: [
+                  'get back to you',
+                  'come back to you',
+                  'reply',
+                  'update you',
+                  'send you an update',
+                  'write to you',
+                  'call you',
+                  'follow up with you',
+                  'let you know',
+                ],
+              },
+              { label: 'Give a time', any: ['ten', 'eleven', 'noon', 'today', 'this morning', 'this afternoon', 'by nine', 'by twelve'] },
+            ],
+            avoid: [
+              {
+                label: '"revert back" says back twice; to a developer "revert" means undo a change',
+                any: ['revert back', 'revert to you', 'revert you'],
+              },
+              { label: 'One word for the thing, two for the action: "follow up with you"', any: ['followup with', 'rollbacked'] },
+            ],
+            bad: ['Will revert back to you on the issue.', 'I will revert to you on the issue by ten.', 'Sure, will update.'],
+            why: 'To a client, "revert" sounds like undoing code. "I\'ll get back to you" and a real time are a promise she can plan around.',
+          },
+        ],
         story: {
           title: 'Four minutes',
           names: ['Vidya', 'Vikram', 'Kavita', 'Tarun', 'Sam', 'Zoya', 'Android'],
@@ -643,6 +714,41 @@
       {
         n: 87,
         title: 'Use verbs with the right small word',
+        use: [
+          {
+            t: 'build',
+            start: 'I contacted Zoya.',
+            why: '"contact" and "discuss" take the person or the thing straight after them, with no "to" and no "about".',
+            steps: [
+              {
+                add: 'this morning',
+                answers: ['I contacted Zoya this morning.', 'This morning I contacted Zoya.'],
+                bad: ['I contacted to Zoya this morning.', 'I contacted with Zoya this morning.'],
+              },
+              {
+                add: 'and discussed the rollback',
+                answers: [
+                  'I contacted Zoya this morning and discussed the rollback.',
+                  'This morning I contacted Zoya and discussed the rollback.',
+                  'I contacted Zoya and discussed the rollback this morning.',
+                ],
+                bad: ['I contacted Zoya this morning and discussed about the rollback.', 'I contacted Zoya this morning and discussed on the rollback.'],
+              },
+              {
+                add: 'with her',
+                answers: [
+                  'I contacted Zoya this morning and discussed the rollback with her.',
+                  'This morning I contacted Zoya and discussed the rollback with her.',
+                  'I contacted Zoya and discussed the rollback with her this morning.',
+                ],
+                bad: [
+                  'I contacted Zoya this morning and discussed about the rollback with her.',
+                  'I contacted to Zoya this morning and discussed the rollback with her.',
+                ],
+              },
+            ],
+          },
+        ],
         story: {
           title: 'The morning after',
           names: ['Tarun', 'Varsha', 'Kavita', 'Vikram', 'Zoya', 'Sam', 'Neha'],
@@ -948,6 +1054,46 @@
       {
         n: 88,
         title: 'Ask questions that end with a small word',
+        use: [
+          {
+            t: 'upgrade',
+            ask: 'To Tarun, on the team chat. You want to know what the Android fix depends on, and you need his answer before lunch.',
+            plain: 'What the fix depends? Please reply me fast.',
+            answers: [
+              'What does the fix depend on? Could you reply to me before lunch?',
+              'Hi Tarun, what does the Android fix depend on? Please reply to me before lunch.',
+              'What does the fix depend on, Tarun? I need to know before lunch.',
+            ],
+            need: [
+              {
+                label: 'Ask with "does", and keep "on" at the end: "What does it depend on?"',
+                any: [
+                  'does the fix depend on',
+                  'does it depend on',
+                  'does the android fix depend on',
+                  'does this fix depend on',
+                  'what the fix depends on',
+                  'what it depends on',
+                ],
+              },
+              { label: 'Give a time: before lunch', any: ['lunch', 'noon', 'twelve', 'by one', 'before one'] },
+            ],
+            avoid: [
+              {
+                label: 'A question takes "does": "What does it depend on?"',
+                begins: ['what it depends on', 'what the fix depends on', 'what the android fix depends on'],
+              },
+              { label: '"reply to me", never "reply me"', any: ['reply me'] },
+              { label: '"fast" pushes: a time says it better', any: ['reply fast', 'me fast', 'asap'] },
+            ],
+            bad: [
+              'What the fix depends? Please reply me fast.',
+              'What does the fix depend on? Reply me before lunch.',
+              'What it depends on? Tell me before lunch.',
+            ],
+            why: 'In a question the small word stays with its verb at the end, and "does" comes before the thing. A time asks more politely than "fast".',
+          },
+        ],
         story: {
           title: 'Three questions at once',
           names: ['Neha', 'Vikram', 'Vidya', 'Sam', 'Zoya', 'Tarun'],
@@ -1254,6 +1400,36 @@
       {
         n: 89,
         title: 'Make or do',
+        use: [
+          {
+            t: 'build',
+            start: 'Kavita made a plan.',
+            why: 'You make what you create or decide (a plan, a mistake) and do a task (the tests, a review).',
+            steps: [
+              {
+                add: 'and Vidya did the tests',
+                answers: ['Kavita made a plan, and Vidya did the tests.'],
+                bad: ['Kavita did a plan, and Vidya did the tests.', 'Kavita made a plan, and Vidya made the tests.'],
+              },
+              {
+                add: 'on six phones',
+                answers: ['Kavita made a plan, and Vidya did the tests on six phones.'],
+                bad: ['Kavita made a plan, and Vidya did the tests on six phone.', 'Kavita made a plan, and Vidya made the tests on six phones.'],
+              },
+              {
+                add: 'and nobody made a mistake',
+                answers: [
+                  'Kavita made a plan, Vidya did the tests on six phones, and nobody made a mistake.',
+                  'Kavita made a plan, and Vidya did the tests on six phones, and nobody made a mistake.',
+                ],
+                bad: [
+                  'Kavita made a plan, Vidya did the tests on six phones, and nobody did a mistake.',
+                  'Kavita made a plan, Vidya did the tests on six phones, and nobody did any mistake.',
+                ],
+              },
+            ],
+          },
+        ],
         story: {
           title: 'The second try',
           names: ['Vidya', 'Kavita', 'Vikram', 'Zoya', 'Tarun', 'Neha'],
@@ -1555,6 +1731,97 @@
       {
         n: 90,
         title: 'Say or tell, talk or speak',
+        use: [
+          {
+            t: 'role',
+            title: 'For Sam\'s boss',
+            who: 'Sam, the client\'s head of product',
+            scene: 'Friday evening. The map is live for everyone. Sam calls you: his boss wants the story of the week in a few plain lines.',
+            turns: [
+              {
+                they: 'Vikram, my boss asked me about Tuesday. Tell me again: what happened on Tuesday night?',
+                ask: 'Say you ran into a problem on old Android phones, and you rolled it back.',
+                need: [
+                  {
+                    label: 'Say you ran into a problem',
+                    any: ['ran into', 'problem', 'issue', 'bug', 'not working', 'did not work', 'broke', 'failed', 'grey'],
+                  },
+                  {
+                    label: 'Say you rolled it back',
+                    any: [
+                      'rolled it back',
+                      'rolled back',
+                      'rollback',
+                      'roll back',
+                      'roll it back',
+                      'rolled the map back',
+                      'turned it off',
+                      'turned off',
+                      'turned the feature off',
+                      'turned the toggle off',
+                    ],
+                  },
+                ],
+                avoid: [
+                  {
+                    label: '"rolled it back": the small word goes after "it", and "rollback" is the thing',
+                    any: ['rollbacked', 'rolled back it', 'roll backed'],
+                  },
+                ],
+                model: 'We ran into a problem on old Android phones, so we rolled it back in four minutes.',
+                bad: ['We rollbacked it.', 'Some issue came.'],
+              },
+              {
+                they: 'And what did you do differently on Thursday?',
+                ask: 'Say you made one change, old phones get the old list, and Vidya did the full tests.',
+                need: [
+                  {
+                    label: 'Say you made a change',
+                    any: ['made one change', 'made a change', 'made a small change', 'made one small change', 'changed'],
+                  },
+                  {
+                    label: 'Say the tests were done',
+                    any: ['did the tests', 'did the full tests', 'tested', 'did full tests', 'ran the tests', 'did tests', 'ran the full tests'],
+                  },
+                ],
+                avoid: [
+                  {
+                    label: 'You make a change and do the tests',
+                    any: ['did a change', 'did one change', 'made the tests', 'made tests', 'made full tests', 'made the full tests'],
+                  },
+                ],
+                model: 'We made one change: old phones get the old list. And Vidya did the full tests on six phones.',
+                bad: ['We did one change and made the tests.', 'Same thing only.'],
+              },
+              {
+                they: 'Good. Please say thank you to your team from me.',
+                ask: 'Say you will tell them, and thank him.',
+                need: [
+                  {
+                    label: 'Say you will tell the team',
+                    any: [
+                      'tell them',
+                      'tell the team',
+                      'tell everyone',
+                      'tell my team',
+                      'tell the whole team',
+                      'pass it on',
+                      'pass on',
+                      'say thanks to',
+                      'say thank you to',
+                    ],
+                  },
+                  { label: 'Thank him', any: ['thank you', 'thanks'] },
+                ],
+                avoid: [{ label: '"tell" takes the person: "tell them", never "say them"', any: ['say them', 'tell to them', 'tell to the team'] }],
+                model: 'I\'ll tell them, Sam. And thank you for waiting this week.',
+                bad: ['I will say them.', 'Ok.'],
+              },
+            ],
+            end: 'Good. See you on the next release.',
+            why: 'A short account for a busy client: what you ran into, what you made and did, and who you will tell.',
+          },
+        ],
         story: {
           title: 'The right call',
           names: ['Kavita', 'Sam', 'Vikram', 'Neha', 'Tarun', 'Vidya', 'Vivian'],

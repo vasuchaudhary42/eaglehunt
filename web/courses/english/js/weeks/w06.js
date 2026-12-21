@@ -65,6 +65,39 @@
       {
         n: 31,
         title: 'Say when something happens',
+        use: [
+          {
+            t: 'build',
+            start: 'The demo is at ten thirty.',
+            why: '"At" a clock time, "on" a day, "in" a part of the day or a month.',
+            steps: [
+              {
+                add: 'on Thursday',
+                answers: [
+                  'The demo is on Thursday at ten thirty.',
+                  'The demo is on Thursday at 10:30.',
+                  'The demo is at ten thirty on Thursday.',
+                  'The demo is at 10:30 on Thursday.',
+                  'On Thursday the demo is at ten thirty.',
+                  'On Thursday the demo is at 10:30.',
+                ],
+                bad: ['The demo is in Thursday at ten thirty.', 'The demo is at Thursday at ten thirty.'],
+              },
+              {
+                add: 'in the morning',
+                answers: [
+                  'The demo is on Thursday at ten thirty in the morning.',
+                  'The demo is on Thursday at 10:30 in the morning.',
+                  'The demo is at ten thirty in the morning on Thursday.',
+                  'The demo is at 10:30 in the morning on Thursday.',
+                  'On Thursday the demo is at ten thirty in the morning.',
+                  'On Thursday the demo is at 10:30 in the morning.',
+                ],
+                bad: ['The demo is on Thursday at ten thirty at the morning.', 'The demo is on Thursday at ten thirty in morning.'],
+              },
+            ],
+          },
+        ],
         story: {
           title: 'The schedule from Vizag',
           names: ['Zoya', 'Joshi', 'Vivian', 'Vizag', 'Kavita', "Vikram's"],
@@ -327,6 +360,85 @@
       {
         n: 32,
         title: 'Fix a day and a time',
+        use: [
+          {
+            t: 'upgrade',
+            ask: 'On the team chat, to Kavita. The slide review is today at six. You want it earlier: today at three.',
+            plain: 'Can we prepone today\'s slide review to 3 o\'clock?',
+            answers: [
+              'Can we move today\'s slide review to three?',
+              'Could we have the slide review earlier today, at three?',
+              'Can we bring today\'s slide review forward to three o\'clock?',
+            ],
+            need: [
+              { label: 'Ask with "can we" or "could we"', any: ['can we', 'could we', 'is it ok', 'can you', 'could you', 'would it be ok'] },
+              { label: 'Say earlier, or move it', any: ['earlier', 'move', 'forward', 'change', 'shift'] },
+              { label: 'Give the new time: three', any: ['three'] },
+            ],
+            avoid: [{ label: '"Prepone" is an Indian word: say "move it earlier" or "bring it forward"', any: ['prepone', 'preponed'] }],
+            bad: ['Can we prepone the slide review to three?', 'Can we move the slide review?', 'Prepone the review to three, please.'],
+            why: '"Prepone" is understood in India, but not outside it. Ask to "move it earlier" or "bring it forward", and give the new time.',
+          },
+          {
+            t: 'role',
+            title: 'Ten thirty sharp',
+            who: 'Zoya Joshi, at the client\'s office in Vizag',
+            scene: 'Tuesday. A short phone call with Zoya about the demo on Thursday. She speaks fast, so you check each point.',
+            turns: [
+              {
+                they: 'Hi Vikram, it is Zoya. A quick call about the demo. Any questions?',
+                ask: 'Ask what time the demo is on Thursday.',
+                need: [
+                  { label: 'Ask "What time is...?" or "When is...?"', any: ['what time is', 'when is', 'what time does'] },
+                  { label: 'Name it: the demo', any: ['demo'] },
+                ],
+                avoid: [
+                  {
+                    label: '"What time is the demo?", not "at what time the demo is"',
+                    begins: ['at what time the', 'what time the demo is', 'when the demo is', 'yes at what time the', 'hi zoya at what time the'],
+                  },
+                ],
+                model: 'Hi Zoya. What time is the demo on Thursday?',
+                bad: ['At what time the demo is on Thursday?', 'Demo timing?'],
+              },
+              {
+                they: 'Ten thirty sharp. Sam is in a session until ten fifteen.',
+                ask: 'Ask what time Sam joins.',
+                need: [
+                  {
+                    label: 'Ask "What time does Sam join?"',
+                    any: ['what time does sam', 'when does sam', 'does sam join', 'is sam joining', 'what time does he', 'when does he'],
+                  },
+                ],
+                avoid: [
+                  {
+                    label: '"What time does Sam join?", not "what time Sam joins"',
+                    begins: ['what time sam', 'when sam', 'at what time sam', 'ok what time sam', 'and what time sam'],
+                  },
+                ],
+                model: 'OK. And what time does Sam join?',
+                bad: ['What time Sam joins?', 'At what time Sam is joining?'],
+              },
+              {
+                they: 'At ten thirty. And please, no changes. Sam is not here next week.',
+                ask: 'Say sure, and check the plan back: the day, the time, and your slides by Wednesday.',
+                need: [
+                  { label: 'The day: Thursday', any: ['thursday'] },
+                  { label: 'The time: ten thirty', any: ['ten thirty', '10:30', 'half past ten'] },
+                  { label: 'The deadline with "by": by Wednesday', any: ['by wednesday'] },
+                ],
+                avoid: [
+                  { label: 'A deadline takes "by", not "till" or "until"', any: ['till wednesday', 'until wednesday'] },
+                  { label: '"This Thursday" takes no "on"', any: ['on this thursday', 'on next'] },
+                ],
+                model: 'Sure. So I confirm: Thursday at ten thirty, and the slides by Wednesday.',
+                bad: ['Sure. Thursday at ten thirty, and the slides till Wednesday.', 'OK, sure.'],
+              },
+            ],
+            end: 'Perfect. You check everything. Thank you.',
+            why: 'On a fast call, say the facts back: day, time, deadline. "By Wednesday" is a deadline; "until" says how long.',
+          },
+        ],
         story: {
           title: 'Ten thirty sharp',
           names: ['Vikram', 'Zoya', 'Sam'],
@@ -607,6 +719,33 @@
       {
         n: 33,
         title: 'Say where you are and where you are going',
+        use: [
+          {
+            t: 'build',
+            start: 'We reached the airport.',
+            why: '"Reach" takes no "to": reach the airport. "Arrive" takes "in" for a city.',
+            steps: [
+              {
+                add: 'at six',
+                answers: ['We reached the airport at six.', 'At six we reached the airport.'],
+                bad: ['We reached to the airport at six.', 'We reached at the airport at six.'],
+              },
+              {
+                add: 'arrived in Vizag before noon',
+                answers: [
+                  'We reached the airport at six and arrived in Vizag before noon.',
+                  'We reached the airport at six, and we arrived in Vizag before noon.',
+                  'At six we reached the airport and arrived in Vizag before noon.',
+                  'At six we reached the airport, and we arrived in Vizag before noon.',
+                ],
+                bad: [
+                  'We reached the airport at six and arrived to Vizag before noon.',
+                  'We reached to the airport at six and arrived at Vizag before noon.',
+                ],
+              },
+            ],
+          },
+        ],
         story: {
           title: 'To Vizag',
           names: ['Vikram', 'Vivian', 'Kavita', 'Vizag', 'Zoya', 'Joshi', 'Vidya'],
@@ -865,6 +1004,31 @@
       {
         n: 34,
         title: 'Find your way in an office',
+        use: [
+          {
+            t: 'build',
+            start: 'Sam is in a meeting.',
+            why: 'In a meeting, but on a call and on a floor: "on the fourth floor".',
+            steps: [
+              {
+                add: 'on the fourth floor',
+                answers: ['Sam is in a meeting on the fourth floor.'],
+                bad: ['Sam is in a meeting in the fourth floor.', 'Sam is in a meeting at the fourth floor.'],
+              },
+              {
+                add: 'Zoya is on a call',
+                answers: [
+                  'Sam is in a meeting on the fourth floor, and Zoya is on a call.',
+                  'Zoya is on a call, and Sam is in a meeting on the fourth floor.',
+                  'Sam is in a meeting on the fourth floor. Zoya is on a call.',
+                  'Zoya is on a call. Sam is in a meeting on the fourth floor.',
+                  'Sam is in a meeting on the fourth floor, but Zoya is on a call.',
+                ],
+                bad: ['Sam is in a meeting on the fourth floor, and Zoya is in a call.', 'Sam is in a meeting in the fourth floor, and Zoya is on a call.'],
+              },
+            ],
+          },
+        ],
         story: {
           title: 'Room one four',
           names: ['Vikram', 'Zoya', 'Sam', 'Kavita'],
@@ -1138,6 +1302,26 @@
       {
         n: 35,
         title: 'Say when it happened',
+        use: [
+          {
+            t: 'upgrade',
+            ask: 'Ten minutes before the demo, Zoya asks, "When did you join the team?" You joined two months ago, on the sixth of January.',
+            plain: 'I joined before two months only.',
+            answers: [
+              'I joined two months ago, on the sixth of January.',
+              'Two months ago, on the sixth of January.',
+              'I joined on the sixth of January, two months ago.',
+              'I joined the team two months ago.',
+            ],
+            need: [{ label: 'Say when: "two months ago", or the date', any: ['ago', 'january', 'months back'] }],
+            avoid: [
+              { label: '"Before two months" is a habit: say "two months ago"', any: ['before two months', 'before 2 months', 'before two month'] },
+              { label: '"Only" at the end adds nothing here', any: ['ago only', 'back only', 'months only', 'january only'] },
+            ],
+            bad: ['Before two months, in January.', 'I joined two months ago only.', 'I joined two months.'],
+            why: '"Before two months" is understood in India, but it confuses people outside. Count back from now with "ago": two months ago.',
+          },
+        ],
         story: {
           title: 'Ten minutes before the demo',
           names: ['Zoya', 'Vikram', 'Vadodara', 'Sam', 'Surat'],
@@ -1443,6 +1627,36 @@
       {
         n: 36,
         title: 'Tell your week: what, when and where',
+        use: [
+          {
+            t: 'build',
+            start: 'We tested it.',
+            why: 'Put the place first and the time at the end: "at the hotel this morning". "Today morning" is a habit: say "this morning".',
+            steps: [
+              {
+                add: 'this morning',
+                answers: ['We tested it this morning.', 'This morning we tested it.'],
+                bad: ['Today morning we tested it.', 'We tested it today morning.'],
+              },
+              {
+                add: 'at the hotel',
+                answers: ['We tested it at the hotel this morning.', 'This morning we tested it at the hotel.', 'We tested it this morning at the hotel.'],
+                bad: ['Today morning we tested it at the hotel.', 'We tested it at the hotel today morning.'],
+              },
+              {
+                add: 'again',
+                answers: [
+                  'We tested it again at the hotel this morning.',
+                  'This morning we tested it again at the hotel.',
+                  'We tested it at the hotel again this morning.',
+                  'We tested it again this morning at the hotel.',
+                  'This morning we tested it at the hotel again.',
+                ],
+                bad: ['Today morning we tested it again at the hotel.', 'We tested it again at the hotel today morning.'],
+              },
+            ],
+          },
+        ],
         story: {
           title: 'One point five',
           names: ['Vikram', 'Sam', 'Zoya'],

@@ -72,6 +72,7 @@ function checkWrite(w, where, unit) {
   plainWords.push([`${where} ask`, w.ask || '']);
 }
 let days = 0, items = 0;
+const LONG = ['build', 'upgrade', 'role'];
 for (const day of Object.values(EN.DAYS)) {
   days++;
   const D = `day ${day.n}`, s = day.story, p = day.pattern, parsed = EN.parseStory(s), [lo, hi] = LENGTH(day.week);
@@ -106,6 +107,20 @@ for (const day of Object.values(EN.DAYS)) {
   ok(p.drills.length === 10, `${D}: ${p.drills.length} drills, not 10`);
   ok(new Set(p.drills.map(k => k.t)).size >= 4, `${D}: the drills use fewer than 4 exercise types`);
   p.drills.forEach(k => { ok(/^k\d\d$/.test(k.k || ''), `${D}: drill key "${k.k}" must look like k01`); checkItem(k, `${D} drill`); });
+  // use it: the long types (build, upgrade, role)
+  if (day.use !== undefined) {
+    ok(Array.isArray(day.use) && day.use.length >= 1 && day.use.length <= 3, `${D}: use holds 1 to 3 items`);
+    (day.use || []).forEach(it => {
+      ok(LONG.includes(it.t), `${D} use (${it.id}): type must be ${LONG.join(', ')}`);
+      checkItem(it, `${D} use`);
+      if (it.t === 'build') ok(!it.steps.some((st, k) => k > 0 && EN.same(st.answers[0], it.steps[k - 1].answers[0])), `${D} use (${it.id}): two steps say the same`);
+      const text = JSON.stringify(it);
+      ok(!/—/.test(text), `${D} use (${it.id}): contains an em dash: use a colon or a full stop`);
+      ok(!/\b(first|second|third|last) (option|answer|choice)\b/i.test(text), `${D} use (${it.id}): names an option by its place`);
+      if (it.t === 'role') it.turns.forEach((tn, k) => { plainWords.push([`${D} use (${it.id}) turn ${k + 1} ask`, tn.ask]); ok(EN.norm(tn.they).split(' ').length <= 40, `${D} use (${it.id}) turn ${k + 1}: their line is longer than 40 words`); });
+      if (it.t === 'upgrade') plainWords.push([`${D} use (${it.id}) ask`, it.ask]);
+    });
+  }
   // words
   ok(day.words.length === 5, `${D}: ${day.words.length} words, not 5`);
   for (const w of day.words) {
@@ -189,12 +204,41 @@ for (const [n, W] of Object.entries(EN.WEEKS)) {
   ok(UNIT.test(EN.checkKey(Number(n))), `${X}: bad unit id`);
 }
 
+/* ---------- the long types across a week: build or upgrade on days 1 to 5, a role-play every week ---------- */
+for (const [n, W] of Object.entries(EN.WEEKS)) {
+  if (W.days.length < 6) continue;
+  W.days.slice(0, 5).forEach(d => ok((d.use || []).some(it => it.t === 'build' || it.t === 'upgrade'), `week ${n}, day ${d.n}: needs a build or an upgrade item (day.use)`));
+  ok(W.days.some(d => (d.use || []).some(it => it.t === 'role')), `week ${n}: needs a role-play (a role item in one day's use)`);
+}
+
+/* ---------- the time lines of the tense patterns (js/timelines.js) ---------- */
+{
+  const T = require('./js/timelines.js'), ids = new Set(Object.values(EN.DAYS).map(d => d.pattern.id));
+  const TENSES = ['he-works', 'now-or-always', 'past-ed', 'was-doing', 'have-or-did', 'been-doing', 'story-had', 'will-going', 'plan-ing'];
+  for (const [id, a] of Object.entries(T)) {
+    ok(ids.has(id), `time line ${id}: no day has a pattern with this id`);
+    ok(a.kind === 'time', `time line ${id}: kind must be time`);
+    EN.checkAnim(a).forEach(m => fail(`time line ${id}: ${m}`));
+    (a.frames || []).forEach((f, i) => plainWords.push([`time line ${id} note ${i + 1}`, f.note || '']));
+    ok(!/—/.test(JSON.stringify(a)), `time line ${id}: contains an em dash`);
+  }
+  TENSES.forEach(id => ok(T[id], `time line: the tense pattern ${id} has no time line`));
+  if (reg) ok(reg.files.includes('js/timelines.js'), 'registry does not list js/timelines.js');
+  console.log(`Time lines: ${Object.keys(T).length} tense patterns.`);
+}
+
 /* ---------- the first check (js/diag.js) ---------- */
 {
   const G = require('./js/diag.js');
   const all = EN.addItems('g0.e', G.errors, 'diag').concat(EN.addItems('g0.w', G.words, 'diag'), EN.addItems('g0.s', G.sounds, 'diag'), EN.addItems('g0.t', G.stress, 'diag'));
   all.forEach(it => checkItem(it, 'first check'));
   ok(G.errors.length >= 16 && G.errors.every(x => Array.isArray(x.p) && PLAN.WEEKS[x.p[0] - 1] && PLAN.WEEKS[x.p[0] - 1].patterns[x.p[1]]), 'first check: every error item must name a pattern of the plan as p: [week, index]');
+  G.errors.forEach(it => EN.patternDays(it.p[0], it.p[1]).forEach(d => { const day = EN.day(d); ok(!day || day.week === it.p[0], `first check ${it.id}: pattern [${it.p}] maps to day ${d}, which is not in week ${it.p[0]}`); }));
+  {
+    const known = EN.knownDays(G.errors, G.errors.filter(it => it.p[0] !== 1).map(it => it.id));
+    ok(known.has(1) && known.has(6) && !known.has(7) && !known.has(55), 'engine: knownDays marks the days of the patterns answered right, and only those');
+    ok(EN.knownDays(G.errors, G.errors.map(it => it.id)).size === 0 && EN.knownDays(G.errors, null).size >= 30, 'engine: knownDays with all missed, or none');
+  }
   ok(G.sounds.every(x => x.t === 'hear' && str(x.name)) && G.stress.every(x => x.t === 'stress'), 'first check: sounds are hear items with a name; stress items are stress items');
   const gp = EN.parseStory(G.story);
   ok(gp.words.length >= 60 && gp.words.length <= 110 && gp.marks >= gp.words.length / 9, `first check: the paragraph has ${gp.words.length} words and ${gp.marks} pause marks`);
@@ -271,6 +315,7 @@ eq(EN.norm("  She’s  NOT here, OK? "), 'she is not here ok', 'norm');
 eq(EN.same("I'm Neha, and I'm a tester.", 'I am Neha and I am a tester'), true, 'short forms compare equal');
 eq(EN.same("They aren't managers", 'They are not managers.'), true, "aren't = are not");
 eq(EN.same('There are 5 of us', 'there are five of us'), true, 'small numbers');
+eq([EN.same('I dont know, it didnt run', "I don't know, it didn't run"), EN.same('It went up by 12%', 'it went up by 12 percent')], [true, true], 'no apostrophe, and per cent sign');
 eq(EN.check({ t: 'fix', wrong: 'We are developer.', answers: ['We are developers.'] }, 'we are developer'), false, 'a fix item rejects the wrong sentence');
 eq(EN.check({ t: 'fix', wrong: 'We are developer.', answers: ['We are developers.'] }, "We're developers"), true, 'a fix item accepts the short form');
 eq(EN.check({ t: 'place', words: ['She', 'is', 'engineer'], gap: 2, word: 'an' }, { gap: 2, word: 'a' }), false, 'place needs the right word');
@@ -296,6 +341,19 @@ eq(EN.validate({ t: 'order', tiles: ['a', 'b', 'c'], answers: ['A b d.'], why: '
   const t2 = { min: 1, need: [], avoid: [{ label: 'h', begins: ['how to'] }] };
   eq(EN.checkWriting(t2, 'How to fix it?').ok, false, 'checkWriting: begins catches a sentence start');
   eq(EN.checkWriting(t2, 'I know how to fix it.').ok, true, 'checkWriting: begins ignores the middle');
+}
+{
+  const b = { t: 'build', start: 'I fixed it.', why: 'x', steps: [{ add: 'the bug', answers: ['I fixed the bug.'], bad: ['I fixed bug.'] }, { add: 'yesterday', answers: ['I fixed the bug yesterday.', 'Yesterday I fixed the bug.'], bad: ['I have fixed the bug yesterday.'] }] };
+  eq(EN.validate(b), [], 'build: a good item is valid');
+  eq([EN.check(b, ['I fixed the bug', 'yesterday, I fixed the bug']), EN.check(b, ['I fixed bug', 'I fixed the bug yesterday']), EN.checkStep(b, 0, 'I fixed it')], [true, false, false], 'build: steps are checked one by one, the sentence before is refused');
+  eq(EN.validate(Object.assign({}, b, { steps: [b.steps[0], { add: 'yesterday', answers: ['I fixed the bug.'], bad: ['x'] }] })).length > 0, true, 'build: a step that does not grow is refused');
+  const u = { t: 'upgrade', ask: 'To your lead, on chat', plain: 'Send me the file.', why: 'x', answers: ['Could you send me the file, please?', 'Could you please send me the file?'], need: [{ label: 'ask with could or can', any: ['could you', 'can you'] }, { label: 'name the file', any: ['file'] }], avoid: [{ label: 'no needful', any: ['do the needful'] }], bad: ['Kindly do the needful and send me the file.'] };
+  eq(EN.validate(u), [], 'upgrade: a good item is valid');
+  eq([EN.check(u, 'Can you share the file when you are free?'), EN.check(u, 'send me the file'), EN.check(u, 'could you'), EN.check(u, 'Could you do the needful and send the file?')], [true, false, false, false], 'upgrade: need, plain, length and avoid');
+  eq(EN.validate(Object.assign({}, u, { bad: ['Can you send me the file?'] })).length > 0, true, 'upgrade: a weak line that passes is caught');
+  const r = { t: 'role', title: 't', scene: 's', who: 'Priya', why: 'w', turns: [{ they: 'Is it ready?', ask: 'Say when', need: [{ label: 'when', any: ['today', 'tomorrow'] }], model: 'Not yet. It will be ready tomorrow.', bad: ['No.'] }, { they: 'OK.', ask: 'Thank her', answers: ['Thank you.', 'Thanks.'], model: 'Thank you.', bad: ['Ok bye.'] }] };
+  eq([EN.validate(r), EN.check(r, ['It will be ready tomorrow morning.', 'thanks']), EN.check(r, ['No.', 'thanks'])], [[], true, false], 'role: turns are checked one by one');
+  eq([EN.itemSecs(b), EN.itemSecs(r)], [52, 95], 'itemSecs');
 }
 eq(EN.pace(69, 27).wpm, 153, 'pace');
 eq([EN.pace(69, 27).key, EN.pace(60, 30).key, EN.pace(40, 30).key], ['fast', 'clear', 'slow'], 'pace labels');

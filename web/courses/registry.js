@@ -243,7 +243,7 @@ const COURSES = [
       "js/audio.js",
       "js/anim.js",
       "js/app.js",
-      "js/diag.js", "js/grammar.js", "js/bank.js", "js/lists.js", "js/passages.js", "js/books.js",
+      "js/diag.js", "js/grammar.js", "js/bank.js", "js/lists.js", "js/passages.js", "js/books.js", "js/timelines.js",
       "js/weeks/w01.js", "js/weeks/w02.js", "js/weeks/w03.js", "js/weeks/w04.js", "js/weeks/w05.js", "js/weeks/w06.js", "js/weeks/w07.js", "js/weeks/w08.js", "js/weeks/w09.js", "js/weeks/w10.js", "js/weeks/w11.js", "js/weeks/w12.js", "js/weeks/w13.js", "js/weeks/w14.js", "js/weeks/w15.js", "js/weeks/w16.js", "js/weeks/w17.js", "js/weeks/w18.js", "js/weeks/w19.js", "js/weeks/w20.js", "js/weeks/w21.js", "js/weeks/w22.js", "js/weeks/w23.js", "js/weeks/w24.js"
     ],
   },

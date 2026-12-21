@@ -39,6 +39,46 @@
       {
         n: 37,
         title: 'Decide and promise on the spot',
+        use: [
+          {
+            t: 'upgrade',
+            ask: 'To Sam, the client, on the chat after the demo. He has just asked for today\'s numbers.',
+            plain: 'I will try to send numbers today itself.',
+            answers: [
+              'I\'ll send you today\'s numbers this evening.',
+              'I\'ll send today\'s numbers this evening.',
+              'I\'ll send you the numbers tonight.',
+              'Sure, I\'ll send you today\'s numbers by seven this evening.',
+            ],
+            need: [
+              { label: 'Make a promise: "I\'ll send" (or "I\'m going to send")', any: ['i will', 'we will', 'i am going to', 'we are going to'] },
+              { label: 'Name the thing: the numbers', any: ['numbers', 'figures', 'report', 'data'] },
+              {
+                label: 'Say when: this evening, tonight or a time',
+                any: [
+                  'this evening',
+                  'tonight',
+                  'this afternoon',
+                  'by six',
+                  'by seven',
+                  'by eight',
+                  'by five',
+                  'by four',
+                  'before',
+                  'end of the day',
+                  'end of today',
+                  'today',
+                ],
+              },
+            ],
+            avoid: [
+              { label: '"today itself" is an Indian habit: just say "today" or "this evening"', any: ['itself'] },
+              { label: 'Make it a promise: drop "try"', any: ['try to', 'try and', 'will try'] },
+            ],
+            bad: ['I\'ll try to send the numbers this evening.', 'I will send numbers today itself.', 'I\'ll send them.'],
+            why: 'Sam asked just now, so you decide now: "I\'ll". Name the thing and the time. "Try" and "itself" make the promise sound weak.',
+          },
+        ],
         story: {
           title: 'Two requests',
           names: ['Sam', 'Vivian', 'Vikram', 'Kavita'],
@@ -363,6 +403,30 @@
       {
         n: 38,
         title: 'Say what you will not do',
+        use: [
+          {
+            t: 'build',
+            start: 'I won\'t finish.',
+            why: 'Grow a soft, honest no. "won\'t" and "I\'ll" take the plain verb, and "this week" needs no "in".',
+            steps: [
+              { add: 'the filters', answers: ['I won\'t finish the filters.'], bad: ['I won\'t to finish the filters.', 'I won\'t finish filters.'] },
+              {
+                add: 'I don\'t think',
+                answers: ['I don\'t think I\'ll finish the filters.'],
+                bad: ['I don\'t think I\'ll to finish the filters.', 'I don\'t think I will finishing the filters.'],
+              },
+              {
+                add: 'this week',
+                answers: [
+                  'I don\'t think I\'ll finish the filters this week.',
+                  'This week I don\'t think I\'ll finish the filters.',
+                  'I don\'t think I\'ll finish the filters by this week.',
+                ],
+                bad: ['I don\'t think I\'ll finish the filters in this week.', 'I don\'t think I\'ll finish the filters on this week.'],
+              },
+            ],
+          },
+        ],
         story: {
           title: 'The note on the plane',
           names: ['Kavita', 'Vikram', "Tarun's", 'Sam', 'Zoya'],
@@ -673,6 +737,43 @@
       {
         n: 39,
         title: 'Say what is fixed in your calendar',
+        use: [
+          {
+            t: 'build',
+            start: 'I\'m calling Zoya.',
+            why: 'A plan already in the calendar: "I\'m calling" with its time. You call a person, not "to" a person.',
+            steps: [
+              {
+                add: 'about the release',
+                answers: ['I\'m calling Zoya about the release.'],
+                bad: ['I\'m calling to Zoya about the release.', 'I calling Zoya about the release.'],
+              },
+              {
+                add: 'at eleven',
+                answers: [
+                  'I\'m calling Zoya about the release at eleven.',
+                  'At eleven I\'m calling Zoya about the release.',
+                  'I\'m calling Zoya at eleven about the release.',
+                ],
+                bad: ['I\'m calling Zoya about the release on eleven.', 'I\'m call Zoya about the release at eleven.'],
+              },
+              {
+                add: 'today',
+                answers: [
+                  'I\'m calling Zoya about the release at eleven today.',
+                  'Today I\'m calling Zoya about the release at eleven.',
+                  'Today at eleven I\'m calling Zoya about the release.',
+                  'At eleven today I\'m calling Zoya about the release.',
+                  'I\'m calling Zoya at eleven today about the release.',
+                  'I\'m calling Zoya today at eleven about the release.',
+                  'I\'m calling Zoya about the release today at eleven.',
+                  'Today I\'m calling Zoya at eleven about the release.',
+                ],
+                bad: ['Today I am going to calling Zoya about the release at eleven.', 'I\'m calling Zoya about the release at eleven today itself.'],
+              },
+            ],
+          },
+        ],
         story: {
           title: 'The week in the calendar',
           names: ['Vikram', 'Zoya', 'Sam', 'Tarun', 'Vidya', 'Kavita'],
@@ -1027,6 +1128,40 @@
       {
         n: 40,
         title: 'Ask about plans',
+        use: [
+          {
+            t: 'upgrade',
+            ask: 'To Vidya, the tester, on the team chat. You want half an hour with her on Thursday about the test plan.',
+            plain: 'What you are doing Thursday? I have one doubt in the test plan.',
+            answers: [
+              'What are you doing on Thursday? I have a question about the test plan.',
+              'Are you free on Thursday afternoon? I have a question about the test plan.',
+              'What are you doing on Thursday afternoon? Could we talk about the test plan?',
+              'Hi Vidya, are you free on Thursday? I have a question about the test plan.',
+            ],
+            need: [
+              {
+                label: 'Ask about her plan: "What are you doing...?" or "Are you free...?"',
+                any: ['what are you doing', 'are you free', 'are you busy', 'are you around', 'are you available', 'are you in', 'are you working'],
+              },
+              { label: 'Name the day: Thursday', any: ['thursday'] },
+              { label: 'Say what it is about: the test plan', any: ['test plan', 'tests', 'testing', 'test days'] },
+            ],
+            avoid: [
+              { label: '"I have a doubt" is an Indian habit: outside India say "I have a question"', any: ['doubt', 'doubts'] },
+              {
+                label: 'In a question, "are" comes before "you": "What are you doing?"',
+                begins: ['what you are', 'hi vidya what you are', 'vidya what you are', 'you are free', 'hi vidya you are free'],
+              },
+            ],
+            bad: [
+              'What you are doing on Thursday? I have a question about the test plan.',
+              'What are you doing on Thursday? I have one doubt in the test plan.',
+              'Are you free on Thursday?',
+            ],
+            why: 'A plan question puts "are" before "you". Then say why you ask. "A question", not "a doubt": outside India a doubt means you do not believe something.',
+          },
+        ],
         story: {
           title: 'Saturday in Valsad',
           names: ['Vidya', 'Valsad', 'Stuti'],
@@ -1279,6 +1414,77 @@
       {
         n: 41,
         title: 'Promise with a condition',
+        use: [
+          {
+            t: 'build',
+            start: 'I\'ll inform you.',
+            why: 'A promise with a condition. The "if" half stays in the present even about tomorrow: "if a test fails", never "will fail".',
+            steps: [
+              {
+                add: 'if a test fails',
+                answers: ['If a test fails, I\'ll inform you.', 'I\'ll inform you if a test fails.'],
+                bad: ['If a test will fail, I\'ll inform you.', 'If a test fail, I\'ll inform you.'],
+              },
+              {
+                add: 'the same day',
+                answers: [
+                  'If a test fails, I\'ll inform you the same day.',
+                  'I\'ll inform you the same day if a test fails.',
+                  'If a test fails, I\'ll inform you on the same day.',
+                  'I\'ll inform you on the same day if a test fails.',
+                ],
+                bad: ['If a test fails, I\'ll inform you on same day.', 'If a test will fail, I\'ll inform you the same day.'],
+              },
+              {
+                add: 'on Wednesday',
+                answers: [
+                  'If a test fails on Wednesday, I\'ll inform you the same day.',
+                  'I\'ll inform you the same day if a test fails on Wednesday.',
+                  'If a test fails on Wednesday, I\'ll inform you on the same day.',
+                  'I\'ll inform you on the same day if a test fails on Wednesday.',
+                  'On Wednesday, if a test fails, I\'ll inform you the same day.',
+                ],
+                bad: ['If a test will fail on Wednesday, I\'ll inform you the same day.', 'If a test fails in Wednesday, I\'ll inform you the same day.'],
+              },
+            ],
+          },
+          {
+            t: 'upgrade',
+            ask: 'To Zoya, the client\'s manager, in an email after the call. If her team finds a problem in the test build, you want to hear about it the same day.',
+            plain: 'Kindly inform me if any issue will come.',
+            answers: [
+              'If your team finds a problem, could you tell me the same day?',
+              'If your team sees a problem in the test build, could you let me know the same day?',
+              'Could you tell me the same day if your team finds a problem?',
+              'If you find a problem in the test build, please tell me the same day.',
+            ],
+            need: [
+              { label: 'Ask politely: "could you" or "please"', any: ['could you', 'can you', 'would you', 'please', 'will you'] },
+              { label: 'Give the condition with "if"', any: ['if'] },
+              {
+                label: 'Say when you want to hear: the same day',
+                any: ['same day', 'straight away', 'right away', 'at once', 'immediately', 'that day', 'as soon as'],
+              },
+            ],
+            avoid: [
+              { label: 'Not "kindly": ask with "could you"', any: ['kindly'] },
+              {
+                label: 'Not "if any issue comes": say "if you find a problem"',
+                any: ['issue comes', 'issues come', 'issue will come', 'problem comes', 'problem will come', 'will come'],
+              },
+              {
+                label: 'The "if" half stays in the present: "if your team finds"',
+                any: ['if your team will', 'if you will find', 'if you will see', 'if anyone will', 'if they will', 'if it will', 'if there will'],
+              },
+            ],
+            bad: [
+              'Kindly inform me the same day if any issue will come.',
+              'If your team will find a problem, could you tell me the same day?',
+              'Could you tell me if there is a problem?',
+            ],
+            why: 'Ask with "could you", not "kindly". The "if" half stays in the present: "if your team finds a problem", never "if any issue will come".',
+          },
+        ],
         story: {
           title: 'A call with Zoya',
           names: ['Vikram', 'Zoya', 'Sam', "Tarun's"],
@@ -1598,6 +1804,63 @@
       {
         n: 42,
         title: 'Give a plan with dates and conditions',
+        use: [
+          {
+            t: 'role',
+            title: 'Three lines for Vivian',
+            who: 'Vivian, the client\'s project manager',
+            scene: 'Friday. Vivian wants your plan for the filter fix: the release date is the twenty-eighth, and Vidya tests on Wednesday.',
+            turns: [
+              {
+                they: 'Vikram, what is your top priority this month?',
+                ask: 'Say your top priority is the filter fix, and that you are releasing it on the twenty-eighth.',
+                need: [
+                  { label: 'Name the priority: the filter fix', any: ['filter', 'filters'] },
+                  { label: 'Give the date: the twenty-eighth', any: ['twenty eighth', '28th', '28', 'twenty eight'] },
+                ],
+                model: 'My top priority is the filter fix. We\'re releasing it on the twenty-eighth.',
+                bad: ['The filter fix.', 'My top priority is the filter fix.'],
+              },
+              {
+                they: 'And what will you do if the fix isn\'t ready by Wednesday?',
+                ask: 'Say that if it is not ready, you will release the rest and commit to a new date.',
+                need: [
+                  {
+                    label: 'Start from the condition: if it is not ready',
+                    any: ['if it is not', 'if the fix is not', 'if it does not', 'if the fix does not', 'if it fails', 'if not'],
+                  },
+                  {
+                    label: 'Say you will release the rest',
+                    any: ['release the rest', 'release everything else', 'release the other', 'release the remaining', 'rest of'],
+                  },
+                  { label: 'Promise a new date', any: ['new date'] },
+                ],
+                avoid: [{ label: 'The "if" half stays in the present: "if it isn\'t ready"', any: ['if it will', 'if the fix will', 'if it would'] }],
+                model: 'If it isn\'t ready, we\'ll release the rest, and I\'ll commit to a new date.',
+                bad: ['If it won\'t be ready, we\'ll release the rest and I\'ll give a new date.', 'We will release the rest.'],
+              },
+              {
+                they: 'Will you remind Sam?',
+                ask: 'Say yes: as soon as Vidya finishes, you will write to him, by Thursday at the latest.',
+                need: [
+                  { label: 'Give the moment: as soon as or when she finishes', any: ['as soon as', 'when', 'once', 'after'] },
+                  { label: 'Give the last day: Thursday', any: ['thursday'] },
+                  { label: 'Promise with "I\'ll"', any: ['i will'] },
+                ],
+                avoid: [
+                  {
+                    label: 'After "as soon as" or "when", the verb stays in the present: "as soon as she finishes"',
+                    any: ['she will finish', 'vidya will finish', 'she will be done', 'vidya will be done', 'will have finished'],
+                  },
+                ],
+                model: 'Yes. As soon as Vidya finishes, I\'ll write to him, by Thursday at the latest.',
+                bad: ['Yes. As soon as Vidya will finish, I\'ll write to him by Thursday.', 'Yes, I will remind him.'],
+              },
+            ],
+            end: 'Good. Make this deadline your top priority. And next, your two-minute introduction.',
+            why: 'A plan a client can trust: the priority and its date, what happens if something is late, and when you will tell people.',
+          },
+        ],
         story: {
           title: 'Three lines for Vivian',
           names: ['Vikram', 'Vivian', 'Sam', 'Vidya'],

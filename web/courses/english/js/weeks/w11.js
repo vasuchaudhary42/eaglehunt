@@ -51,6 +51,29 @@
       {
         n: 61,
         title: "Say what you can and can't do",
+        use: [
+          {
+            t: 'build',
+            start: 'You can merge.',
+            why: 'For later, "can" becomes "will be able to". "will" and "can" never stand side by side.',
+            steps: [
+              { add: 'will be able to', answers: ['You\'ll be able to merge.'], bad: ['You will can merge.', 'You\'ll be able to merging.'] },
+              {
+                add: 'after your first month',
+                answers: ['You\'ll be able to merge after your first month.', 'After your first month, you\'ll be able to merge.'],
+                bad: ['You will can merge after your first month.', 'You\'ll be able to merge after your first months.'],
+              },
+              {
+                add: 'your own requests',
+                answers: [
+                  'You\'ll be able to merge your own requests after your first month.',
+                  'After your first month, you\'ll be able to merge your own requests.',
+                ],
+                bad: ['You will can merge your own requests after your first month.', 'You\'ll be able to merge your own request after your first month.'],
+              },
+            ],
+          },
+        ],
         story: {
           title: 'The rules arrive',
           names: ['Kavita', 'Neha', 'Vikram', 'Tarun'],
@@ -363,6 +386,40 @@
       {
         n: 62,
         title: "Say what you could and couldn't do",
+        use: [
+          {
+            t: 'upgrade',
+            ask: 'To Kavita, your team lead, on the team chat in the morning. Your merge request is late: yesterday you could not get into the VPN.',
+            plain: 'Yesterday I can\'t able to connect VPN, so request is pending.',
+            answers: [
+              'I couldn\'t connect to the VPN yesterday, so my merge request is late.',
+              'Yesterday I wasn\'t able to connect to the VPN, so I couldn\'t open my merge request.',
+              'Sorry, my merge request is late: I couldn\'t log in to the VPN yesterday. I\'ll open it today.',
+            ],
+            need: [
+              {
+                label: 'Say what you could not do yesterday: "couldn\'t" or "wasn\'t able to"',
+                any: ['could not', 'was not able to', 'was unable to', 'did not manage to', 'could not get', 'was not able'],
+              },
+              { label: 'Name the cause: the VPN', any: ['vpn'] },
+              { label: 'Say what is late: the merge request', any: ['request', 'merge'] },
+            ],
+            avoid: [
+              {
+                label: '"can" and "able" never go together: say "couldn\'t" or "wasn\'t able to"',
+                any: ['cannot able', 'can not able', 'could not able', 'can able'],
+              },
+              { label: 'For yesterday, "can\'t" becomes "couldn\'t"', any: ['yesterday i cannot', 'yesterday i can not', 'yesterday i can'] },
+              { label: 'You connect to something: "connect to the VPN"', any: ['connect vpn', 'connect with vpn'] },
+            ],
+            bad: [
+              'Yesterday I can\'t connect to the VPN, so my merge request is late.',
+              'I couldn\'t able to connect to the VPN, so my request is late.',
+              'My merge request is late.',
+            ],
+            why: 'For the past, "can\'t" becomes "couldn\'t", or "wasn\'t able to". Give the cause in the same message, so your lead does not have to ask.',
+          },
+        ],
         story: {
           title: 'A lost afternoon',
           names: ['Neha', 'Tarun', 'Vikram', 'Vidya'],
@@ -678,6 +735,29 @@
       {
         n: 63,
         title: 'Say what you must and should do',
+        use: [
+          {
+            t: 'build',
+            start: 'You test it.',
+            why: 'After "must" and "should", the plain verb comes with no "to". A rule takes "must"; advice takes "should".',
+            steps: [
+              { add: 'must', answers: ['You must test it.'], bad: ['You must to test it.', 'You must tested it.'] },
+              {
+                add: 'on a slow network',
+                answers: ['You must test it on a slow network.'],
+                bad: ['You must to test it on a slow network.', 'You must test it on slow network.'],
+              },
+              {
+                add: 'and you should use an old phone',
+                answers: ['You must test it on a slow network, and you should use an old phone.'],
+                bad: [
+                  'You must test it on a slow network, and you should to use an old phone.',
+                  'You must test it on a slow network, and you should using an old phone.',
+                ],
+              },
+            ],
+          },
+        ],
         story: {
           title: 'Rule four gets longer',
           names: ['Kavita', 'Waseem', 'Varsha', 'Vikram', 'Sam', 'Neha'],
@@ -977,6 +1057,48 @@
       {
         n: 64,
         title: 'Ask what you have to do',
+        use: [
+          {
+            t: 'upgrade',
+            ask: 'To Kavita, your team lead, on the team chat. You want to know the rule about tests for a one-line change.',
+            plain: 'Do we must write tests for small change also?',
+            answers: [
+              'Do I have to add tests for a one-line change?',
+              'Do we have to write tests for a small change too?',
+              'Should I add tests for a one-line change as well?',
+              'Do I need to add tests for a small change?',
+            ],
+            need: [
+              {
+                label: 'Ask about the rule: "Do I have to...?" or "Should I...?"',
+                any: [
+                  'do i have to',
+                  'do we have to',
+                  'should i',
+                  'should we',
+                  'do i need to',
+                  'do we need to',
+                  'is it compulsory',
+                  'must i',
+                  'must we',
+                  'is it necessary',
+                ],
+              },
+              { label: 'Say what: tests', any: ['test', 'tests'] },
+              {
+                label: 'Say for what: a small or one-line change',
+                any: ['small change', 'small changes', 'one line', 'tiny change', 'small fix', 'small fixes', 'minor change'],
+              },
+            ],
+            avoid: [
+              { label: '"must" never takes "do": ask "Do I have to...?"', any: ['do we must', 'do i must', 'does it must'] },
+              { label: '"also" at the end is an Indian habit: say "too" or "as well"', any: ['change also', 'changes also', 'fix also'] },
+              { label: 'One change takes "a": "a small change"', any: ['for small change', 'for one line change', 'for small fix'] },
+            ],
+            bad: ['Do we must write tests for a small change?', 'Do I have to write tests for small change also?', 'Do I have to write tests?'],
+            why: 'To ask about a rule, start with "Do I have to" or "Should I". "must" never takes "do". At the end, "too" or "as well", not "also".',
+          },
+        ],
         story: {
           title: 'A list of questions',
           names: ['Neha', 'Vikram', 'Tarun', 'Vidya', 'Kavita'],
@@ -1255,6 +1377,34 @@
       {
         n: 65,
         title: "Say what you don't have to do",
+        use: [
+          {
+            t: 'upgrade',
+            ask: 'To Neha, the new joiner, on the team chat. She asks if she has to add screenshots of her tests. They are optional.',
+            plain: 'No, you mustn\'t add screenshots. It\'s your wish.',
+            answers: [
+              'No, you don\'t have to add them. They\'re optional.',
+              'You don\'t need to add screenshots. They\'re optional, so it\'s your choice.',
+              'No need. You don\'t have to add screenshots: it\'s your choice.',
+            ],
+            need: [
+              {
+                label: 'Say there is no need: "don\'t have to" or "don\'t need to"',
+                any: ['do not have to', 'do not need to', 'need not', 'no need', 'not necessary', 'optional', 'your choice', 'up to you'],
+              },
+            ],
+            avoid: [
+              {
+                label: '"mustn\'t" means it is not allowed; here there is only no need',
+                any: ['must not', 'not allowed', 'are not allowed', 'should not'],
+              },
+              { label: '"It\'s your wish" is an Indian habit: say "it\'s your choice" or "it\'s up to you"', any: ['your wish', 'as you wish'] },
+              { label: '"no need" cannot follow "you": "You don\'t need to"', any: ['you no need'] },
+            ],
+            bad: ['No, you mustn\'t add them. They\'re optional.', 'You don\'t have to add them. It\'s your wish.', 'You no need to add screenshots.'],
+            why: '"mustn\'t" says no, against the rules. "don\'t have to" says there is no need: she may add them if she likes.',
+          },
+        ],
         story: {
           title: 'Half past four on a Friday',
           names: ['Tarun', 'Neha', 'Kavita', 'Vidya', 'Vikram'],
@@ -1584,6 +1734,64 @@
       {
         n: 66,
         title: 'Explain the rules to someone else',
+        use: [
+          {
+            t: 'role',
+            title: 'The rules, for Waseem',
+            who: 'Waseem, the designer',
+            scene: 'Five o\'clock. Waseem has pushed a colour change straight to the main branch. Kavita asks you to explain the rules to him.',
+            turns: [
+              {
+                they: 'It\'s only a colour change. Can\'t I push it straight to main?',
+                ask: 'Say no: nobody pushes straight to main. He has to open a merge request.',
+                need: [
+                  { label: 'Say no: nobody, mustn\'t or can\'t', any: ['nobody', 'no one', 'must not', 'cannot', 'can not', 'not allowed', 'no'] },
+                  { label: 'Say what he has to do: a merge request', any: ['merge request', 'request', 'pull request'] },
+                ],
+                avoid: [
+                  {
+                    label: 'One "not" only: "Nobody pushes", not "Nobody doesn\'t push"',
+                    any: ['nobody should not', 'nobody does not', 'nobody cannot', 'nobody can not', 'no one should not'],
+                  },
+                  { label: 'After "must", no "to"', any: ['must to', 'have to opening'] },
+                ],
+                model: 'No. Nobody pushes straight to main. You have to open a merge request.',
+                bad: ['No. Nobody doesn\'t push to main. You must to open a merge request.', 'Open a request.'],
+              },
+              {
+                they: 'Fine. Do I have to wait for Kavita, then?',
+                ask: 'Say there is no need: for a colour, one approval is enough.',
+                need: [
+                  {
+                    label: 'Say there is no need: "You don\'t have to"',
+                    any: ['do not have to', 'do not need to', 'no need to', 'there is no need', 'need not', 'no need'],
+                  },
+                  { label: 'Say what is enough: one approval', any: ['approval', 'approve', 'review'] },
+                ],
+                avoid: [
+                  { label: 'Not "you no need" or "no need of": say "You don\'t need to"', any: ['you no need', 'no need of'] },
+                  { label: '"mustn\'t" would mean it is not allowed', any: ['must not wait', 'not allowed to wait'] },
+                ],
+                model: 'You don\'t have to wait for Kavita. For a colour, one approval is enough.',
+                bad: ['You no need to wait. One approval is enough.', 'You mustn\'t wait for Kavita. One approval is enough.'],
+              },
+              {
+                they: 'And if I break the build?',
+                ask: 'Say he has to say so in the team chat, and that he should read rule eight.',
+                need: [
+                  { label: 'The rule: "you have to" or "you must"', any: ['have to', 'must', 'need to'] },
+                  { label: 'Say where: the chat', any: ['chat'] },
+                  { label: 'Give the advice: read rule eight', any: ['rule eight', 'rule'] },
+                ],
+                avoid: [{ label: 'After "should" and "must", no "to"', any: ['should to', 'must to', 'has to says'] }],
+                model: 'Then you have to say so in the chat. And you should read rule eight.',
+                bad: ['You must to say it in the chat, and you should to read rule eight.', 'Read rule eight.'],
+              },
+            ],
+            end: 'OK. So basically I can change colours all day. Thanks.',
+            why: 'A set of rules, each word with its own strength: "have to" is a rule, "don\'t have to" is no need, "should" is advice.',
+          },
+        ],
         story: {
           title: 'Only a small change',
           names: ['Waseem', 'Kavita', 'Neha', 'Vikram', 'Sam'],

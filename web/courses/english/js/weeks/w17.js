@@ -39,6 +39,44 @@
       {
         n: 97,
         title: 'Say what you think, politely',
+        use: [
+          {
+            t: 'upgrade',
+            ask: 'To Waseem, in the planning meeting, with Vivian listening. He wants to rewrite the whole app from zero.',
+            plain: 'I am not agree. Rewrite is not needed.',
+            answers: [
+              'I see your point about the results list, but I\'m not sure we need a full rewrite.',
+              'I partly agree with you, but I\'m not sure we need to rewrite the whole app.',
+              'I see your point, but in my opinion a full rewrite means four months with no new features.',
+            ],
+            need: [
+              {
+                label: 'Agree with one part first',
+                any: [
+                  'i see your point',
+                  'i partly agree',
+                  'i agree with',
+                  'i agree that',
+                  'i understand',
+                  'good point',
+                  'fair point',
+                  'i see what you mean',
+                  'you are right about',
+                  'i like',
+                  'i agree',
+                ],
+              },
+              { label: 'Then give your view softly', any: ['not sure', 'but', 'in my opinion', 'i think', 'concern', 'differently'] },
+            ],
+            avoid: [
+              { label: '"I don\'t agree", never "I am not agree"', any: ['i am not agree', 'i am agree', 'i am partly agree'] },
+              { label: '"As per me" is never said, and "according to me" sounds odd abroad: use "I think"', any: ['as per me', 'according to me'] },
+              { label: 'Talk about the plan, not the person', any: ['you are wrong'] },
+            ],
+            bad: ['I am not agree. Rewrite is not needed.', 'As per me, a rewrite is not needed, but I see your point.', 'You are wrong, Waseem.'],
+            why: 'Agree with one part first, then talk about the plan, not the person. "agree" works like "work": "I agree", "I don\'t agree".',
+          },
+        ],
         story: {
           title: "Waseem's idea",
           names: ['Vivian', 'Kavita', 'Varsha', 'Vidya', 'Neha', 'Waseem', "Waseem's", 'Vikram', 'Sam'],
@@ -350,6 +388,39 @@
       {
         n: 98,
         title: 'Agree with part, disagree with part',
+        use: [
+          {
+            t: 'build',
+            start: 'I agree with you.',
+            why: 'You agree with a person, and "agree" never takes "am". A soft no follows the yes: "but I\'m against a full rewrite".',
+            steps: [
+              {
+                add: 'on the results list',
+                answers: ['I agree with you on the results list.'],
+                bad: ['I agree to you on the results list.', 'I am agree with you on the results list.'],
+              },
+              {
+                add: 'but I\'m against a full rewrite',
+                answers: ['I agree with you on the results list, but I\'m against a full rewrite.'],
+                bad: [
+                  'I agree with you on the results list, but I am not agree with a full rewrite.',
+                  'I agree to you on the results list, but I\'m against a full rewrite.',
+                ],
+              },
+              {
+                add: 'completely',
+                answers: [
+                  'I completely agree with you on the results list, but I\'m against a full rewrite.',
+                  'I agree with you completely on the results list, but I\'m against a full rewrite.',
+                ],
+                bad: [
+                  'I am completely agree with you on the results list, but I\'m against a full rewrite.',
+                  'I completely agree to you on the results list, but I\'m against a full rewrite.',
+                ],
+              },
+            ],
+          },
+        ],
         story: {
           title: 'One screen first',
           names: ['Varsha', 'Waseem', "Waseem's", 'Vikram', 'Kavita', "Sam's", 'Neha'],
@@ -681,6 +752,35 @@
       {
         n: 99,
         title: 'Interrupt, and give someone a turn',
+        use: [
+          {
+            t: 'upgrade',
+            ask: 'In the planning meeting. Waseem has talked for four minutes, and you want to add one point about old phones.',
+            plain: 'Wait, wait, let me talk.',
+            answers: [
+              'Sorry to interrupt, Waseem. Could I add one thing?',
+              'Sorry to interrupt. Could I add one point about the old phones?',
+              'Excuse me, Waseem. May I add something about old phones?',
+            ],
+            need: [
+              {
+                label: 'Come in politely: "Sorry to interrupt" or "Excuse me"',
+                any: ['sorry to interrupt', 'sorry for interrupting', 'excuse me', 'sorry'],
+              },
+              {
+                label: 'Ask for the floor: "Could I add..."',
+                any: ['could i', 'can i', 'may i', 'do you mind if i', 'would you mind if i', 'i would like to add', 'i\'d like to add', 'i want to add'],
+              },
+            ],
+            avoid: [
+              { label: '"Sorry to interrupt" or "Sorry for interrupting", not "Sorry for interrupt"', any: ['sorry for interrupt'] },
+              { label: '"Let me" takes no "to"', any: ['let me to'] },
+              { label: '"Wait, let me talk" pushes: ask a short question instead', any: ['let me talk', 'wait wait'] },
+            ],
+            bad: ['Wait, wait, let me talk.', 'Sorry for interrupt, can I say one point?', 'Excuse, can I add something?'],
+            why: 'A short sorry and a question open the door; "let me talk" pushes it. After "for", use the -ing form: "Sorry for interrupting".',
+          },
+        ],
         story: {
           title: 'One at a time',
           names: ['Waseem', 'Neha', 'Vikram', 'Vivian'],
@@ -1007,6 +1107,82 @@
       {
         n: 100,
         title: 'Keep a call moving',
+        use: [
+          {
+            t: 'build',
+            start: 'I didn\'t catch that.',
+            why: 'When the words did not reach you, you did not "catch" them. "Could you say it again?" is enough; "repeat once again" says it twice.',
+            steps: [
+              { add: 'Sorry', answers: ['Sorry, I didn\'t catch that.'], bad: ['Sorry, I didn\'t listen that.', 'Sorry, I didn\'t listen.'] },
+              {
+                add: 'the last part',
+                answers: ['Sorry, I didn\'t catch the last part.'],
+                bad: ['Sorry, I didn\'t listen the last part.', 'Sorry, I didn\'t catch last part.'],
+              },
+              {
+                add: 'could you say',
+                answers: ['Sorry, I didn\'t catch the last part. Could you say it again?', 'Sorry, I didn\'t catch the last part. Could you say that again?'],
+                bad: [
+                  'Sorry, I didn\'t catch the last part. Could you repeat it once again?',
+                  'Sorry, I didn\'t catch the last part. Can you repeat once again?',
+                ],
+              },
+            ],
+          },
+          {
+            t: 'role',
+            title: 'A call that keeps breaking',
+            who: 'Sam and Zoya, at the client',
+            scene: 'Wednesday at four, a video call about saved searches. Sam\'s connection drops twice, and Zoya talks fast.',
+            turns: [
+              {
+                they: 'Vikram? Can you hear me now?',
+                ask: 'Say yes, but you missed the last part, and ask him to say it again.',
+                need: [
+                  {
+                    label: 'Say you did not catch it',
+                    any: ['did not catch', 'missed', 'could not hear', 'did not hear', 'lost the last part', 'cannot hear'],
+                  },
+                  { label: 'Ask him to say it again', any: ['say it again', 'say that again', 'repeat', 'once more', 'again'] },
+                ],
+                avoid: [
+                  { label: '"repeat" already means "say again"', any: ['repeat once again', 'repeat again'] },
+                  { label: '"I didn\'t listen" sounds as if you were not paying attention: say "I didn\'t catch"', any: ['did not listen'] },
+                ],
+                model: 'Yes, I can hear you now. But I didn\'t catch the last part. Could you say it again?',
+                bad: ['Yes. Can you repeat once again?', 'I didn\'t listen. Say again.'],
+              },
+              {
+                they: 'I said, when is the release? The thirteenth?',
+                ask: 'Say no: it is the thirtieth of June, not the thirteenth.',
+                need: [{ label: 'Say the thirtieth', any: ['thirtieth', '30th', '30'] }, { label: 'Say the month: June', any: ['june'] }],
+                model: 'No, the thirtieth of June, not the thirteenth.',
+                bad: ['Yes, the thirteenth.', 'Thirty June.'],
+              },
+              {
+                they: 'Sorry, we both started together. Go ahead, Vikram.',
+                ask: 'Thank Zoya, then offer to share your screen.',
+                need: [
+                  {
+                    label: 'Offer to share your screen',
+                    any: ['share my screen', 'share the screen', 'share screen', 'show my screen', 'show you my screen'],
+                  },
+                  { label: 'Make it an offer: "Shall I...?"', any: ['shall i', 'can i', 'could i', 'let me', 'may i', 'i will', 'should i'] },
+                ],
+                avoid: [
+                  {
+                    label: 'Say "Shall I share my screen?", not "I am sharing screen" as a statement',
+                    any: ['i am sharing screen', 'i share screen'],
+                  },
+                ],
+                model: 'Thanks, Zoya. Shall I share my screen?',
+                bad: ['Ok. I share screen.', 'Ok.'],
+              },
+            ],
+            end: 'Please. And there\'s a lot of noise on your side.',
+            why: 'A broken call keeps moving with three small lines: "I didn\'t catch that", the date said clearly, and an offer with "Shall I".',
+          },
+        ],
         story: {
           title: 'The thirtieth, not the thirteenth',
           names: ['Vikram', 'Sam', 'Zoya', 'Vidya'],
@@ -1321,6 +1497,33 @@
       {
         n: 101,
         title: 'Check that you understood',
+        use: [
+          {
+            t: 'upgrade',
+            ask: 'To Neha, before you send the meeting summary. Check the date the trial starts.',
+            plain: 'Trial is starting Monday, no?',
+            answers: [
+              'The trial starts on Monday the seventh, right?',
+              'Just to confirm: the trial starts on Monday the seventh of July.',
+              'So the trial starts on Monday, right?',
+            ],
+            need: [
+              {
+                label: 'Check it: ", right?" or "Just to confirm"',
+                any: ['right', 'just to confirm', 'to confirm', 'can you confirm', 'could you confirm', 'is that correct'],
+              },
+              { label: 'Say the day: Monday', any: ['monday'] },
+            ],
+            avoid: [
+              {
+                label: '"isn\'t it" fits only a line with "is": after "starts", say ", right?"',
+                any: ['starts on monday is not it', 'starts monday is not it', 'starts on monday the seventh is not it'],
+              },
+            ],
+            bad: ['Trial is starting Monday, no?', 'The trial starts on Monday, isn\'t it?', 'Monday.'],
+            why: 'Say what you understood as a plain sentence, then ", right?". ", no?" is understood in India, but abroad it can sound unsure.',
+          },
+        ],
         story: {
           title: 'One owner for every action',
           names: ['Vikram', 'Waseem', 'Kavita', 'Tarun', 'Neha', 'Vidya', 'Vivian'],
@@ -1646,6 +1849,26 @@
       {
         n: 102,
         title: 'Check with a tag',
+        use: [
+          {
+            t: 'build',
+            start: 'You\'re not angry.',
+            why: 'After a "not" line, the tag has no "not": "You\'re not angry, are you?" "isn\'t it" fits only a line about "it".',
+            steps: [
+              { add: 'with me', answers: ['You\'re not angry with me.'], bad: ['You\'re not angry on me.', 'You\'re not angry upon me.'] },
+              {
+                add: 'are you',
+                answers: ['You\'re not angry with me, are you?'],
+                bad: ['You\'re not angry with me, aren\'t you?', 'You\'re not angry with me, isn\'t it?'],
+              },
+              {
+                add: 'Waseem',
+                answers: ['Waseem, you\'re not angry with me, are you?', 'You\'re not angry with me, are you, Waseem?'],
+                bad: ['Waseem, you\'re not angry with me, aren\'t you?', 'Waseem, you\'re not angry on me, are you?'],
+              },
+            ],
+          },
+        ],
         story: {
           title: 'Tea on Friday',
           names: ['Vikram', 'Waseem', 'Vivian'],

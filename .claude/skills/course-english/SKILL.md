@@ -33,7 +33,7 @@ Started 2026-12-17. The plan the owner approved is in `~/.claude/plans/memoized-
 
 ## A day
 
-`full`: warm-up (if anything is due), story, pattern, drills, words, sound, read aloud, write, speak, done. `short`: warm-up, read aloud, speak. `review` (when the next day is not written yet): warm-up, read aloud. `check` (the day-7 checkpoint, offered on Today once days 1 to 6 of a week are done): a test built by `EN.checkItems` (drills k02, k05, k09 of every day and one review item for the first two words of every day), the week's first paragraph again, the longer written piece. `diag`: the first check.
+`full`: warm-up (if anything is due), story, pattern, drills, use it (if the day has `use`), words, sound, read aloud, write, speak, done. `short`: warm-up, read aloud, speak. `review` (when the next day is not written yet): warm-up, read aloud. `check` (the day-7 checkpoint, offered on Today once days 1 to 6 of a week are done): a test built by `EN.checkItems` (drills k02, k05, k09 of every day and one review item for the first two words of every day), the week's first paragraph again, the longer written piece. `diag`: the first check.
 
 **The owner's decision, 2026-12-18:** not everything has to fit in the daily session. Grammar and writing are also open at any time from their own tabs: `#grammar` (all 72 patterns with their "many say / say" pair from `plan.js` `FIX`, and a lesson page `#grammar/d/<day>` for every written day: animation, points, the 10 drills) and `#write` (every writing task up to the current day, and each finished week's longer piece). The Path is reached from Today and More.
 
@@ -47,7 +47,7 @@ Copy the shape of `w01.js` exactly. **Never change an id that is in use**: progr
 
 ```
 W = { n, sounds: { '<id>': { name, lead, a: { key, label, mouth, how, feel, words[4] }, b: { ... } } }, days: [ day x 6 ] }
-day = { n, title, story, pattern, words[5], sound, write, speak }
+day = { n, title, use?, story, pattern, words[5], sound, write, speak }   // use: 1 to 3 build / upgrade / role items
 write   = { title, ask, min, need[{ label, any | start (+ n) | re }], avoid[{ label, any }], model }
 W.check = { title, piece (a write task), mission }      // needed once a week has six days
 story   = { title, names[], text[], questions[2] }
@@ -80,10 +80,29 @@ speak   = { title, intro, frames | ask, secs, checklist[3], model }
 | `place` | `words[]`, `gap`, `word`, `options?` | gap and word |
 | `match` | `left[]`, `right[]` (pair i with i) | pairs |
 | `say`, `recall` | `text`; `said`, `better`, `kind` | the learner's own judgement |
+| `build` | `start`, `steps[2-4]` of `{ add, answers[], bad[] }`, `why` | each step typed whole: one of its answers, not the sentence before (`EN.checkStep`) |
+| `upgrade` | `ask`, `plain`, `answers[3+]`, `need?`, `avoid?`, `bad[2+]`, `why` | `EN.checkLine`: an answer, or every need, no avoid, not the plain sentence, 40 per cent of the first answer's words |
+| `role` | `title`, `scene`, `who`, `turns[2-4]` of `{ they, ask, answers? or need?, avoid?, model, bad[] }`, `end?`, `why` | `EN.checkLine` per turn; the app says `they` aloud; the learner types or records (transcribed into the box) |
 
 `choose`, `fill`, `fix`, `order` and `place` need a `why` (or `yes` and `no`). Text compare (`EN.norm`) ignores case and punctuation, opens short forms ("I'm" = "I am") and reads 0 to 20 as words, so list an answer once, not in both forms.
 
 Item ids are given by `addWeek`: `d001.q1` (story question), `d001.pr` (predict), `d001.k01` (drill), `d001.s01` (sound pair), `d001.y1` (say), `w.<word>.q`, `w.<word>.r1`. A talk report's mistake is `r.<talk>.m01`.
+
+## Use it: build, upgrade, role-play (added 2026-12-20)
+
+The plan's long exercise types, as the session step "Use it" after the drills (`SCREEN.use`; ids `d001.u1`... by position, so add at the end only). `validate` proves every answer and model passes its own checker and every `bad` line is refused; a build answer must hold its `add` block and grow the sentence. check.js also requires a build or upgrade on days 1 to 5 of every week and a role-play in every week. Time: `EN.itemSecs` (build 12 + 20 a step, upgrade 50, role 25 + 35 a turn), counted in `dayTime`. A wrong build or upgrade joins the mistake bank; a role-play does not (too long for the warm-up). `#day/<n>` shows them as worked examples with a "Do these tasks" runner.
+- Written to `author-brief-use.md` by four authors (six weeks each) into part files, joined by `build/adduse.js <part> [--write]`, which inserts `use: [...]` right after a day's `title:` line (an additive insertion, so branches editing other parts of a week merge cleanly). Without `--write` it runs the real check on a throwaway copy.
+- Free lines are checked by key words (`need`), never by exact wording: a spoken line arrives through a machine with no punctuation.
+- Counts on 2026-12-21: 77 builds (204 steps), 83 upgrades, 24 role-plays (71 turns); every week rated 9 by its author after a blind pass, then re-read by the editor (avoid lists that refused correct English were fixed on days 37, 139, 142). The longest session is now 29.6 minutes (days 110, 128, 138), so those days have no room left.
+- `EN.norm` also opens short forms typed without the apostrophe (dont, didnt, cant, ive...) and reads "12%" as "12 percent". Numbers above 20 stay digits, so "thirty" and "30" differ: keep big numbers out of a build's block, or list both.
+
+## Testing out of a pattern (added 2026-12-20)
+
+`EN.knownDays(DIAG.errors, miss)`: pattern i of week w is taught on days 2i+1 and 2i+2 of that week (`EN.patternDays`); when every first-check item naming it (`p: [w, i]`) was right, its two days are "known". The pattern step then shows "You showed you know this" with Practise it / Skip (to "use it", else the words); a skip is saved as `sk: true` on the day. Nothing is hidden: `#path` and the Grammar page mark the days "known", `#day/<n>` says so. A two-way choice can be guessed, which is why it is a choice and not an automatic skip.
+
+## Time lines (added 2026-12-20)
+
+`js/timelines.js` (`EN.TIMELINES`, keyed by a day's `pattern.id`) holds a time line for every tense pattern day (present simple and continuous, know/need, past, will/going to, I'm meeting, have done, ever/just, for/since, have been doing, was doing, had done, used to). The pattern step, `#day/<n>` and `#grammar/d/<n>` show it under the sentence blocks. `EN.anim.time` draws it in: a point drops onto the line, a span grows, a link is drawn as an arrow to its moment, a habit ticks in; tap the picture to replay; reduced motion shows the end state. check.js requires the tense ids listed in its `TENSES` and runs `EN.checkAnim`. The same renderer serves the handbook's `kind: 'time'` animations.
 
 ## The grammar handbook
 
@@ -167,7 +186,7 @@ Week 1 was written by hand. Week 2 (2026-12-19) was written by three authors in 
 
 ## Not built yet
 
-All 24 weeks are written (Stages 2 and 3 joined 2026-12-20). Still to build: the exercise types `build`, `upgrade` and `role-play`, testing out of a pattern from the first check, the time-line animation for tenses, the voice diary, the weekly mission, and the mock interview.
+All 24 weeks are written (Stages 2 and 3 joined 2026-12-20). Still to build: the voice diary, the weekly mission, and the mock interview.
 
 ## Added 2026-12-19: word bank, lists, passages, day plans, games, wide screens
 

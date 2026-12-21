@@ -37,6 +37,36 @@
       {
         n: 7,
         title: 'Ask with do and does',
+        use: [
+          {
+            t: 'build',
+            start: 'Does Kavita ask questions?',
+            why: '"Does" comes first, so "ask" loses its -s. In the second question too: "how long does it take", not "how long it takes".',
+            steps: [
+              {
+                add: 'stand-up',
+                answers: [
+                  'Does Kavita ask questions at the stand-up?',
+                  'Does Kavita ask questions in the stand-up?',
+                  'Does Kavita ask questions during the stand-up?',
+                ],
+                bad: ['Does Kavita asks questions at the stand-up?', 'Kavita asks questions at the stand-up?'],
+              },
+              {
+                add: 'how long does it take',
+                answers: [
+                  'Does Kavita ask questions at the stand-up, and how long does it take?',
+                  'Does Kavita ask questions in the stand-up, and how long does it take?',
+                  'Does Kavita ask questions during the stand-up, and how long does it take?',
+                ],
+                bad: [
+                  'Does Kavita ask questions at the stand-up, and how long it takes?',
+                  'Does Kavita ask questions at the stand-up, and how long does it takes?',
+                ],
+              },
+            ],
+          },
+        ],
         story: {
           title: 'Before the first stand-up',
           names: ['Vikram', 'Vidya', 'Kavita'],
@@ -287,6 +317,35 @@
       {
         n: 8,
         title: "Say what you don't know",
+        use: [
+          {
+            t: 'upgrade',
+            ask: 'On the team chat, to Kavita, your team lead. The deploy script stops with an error on your machine.',
+            plain: 'Script not working in my system. Please do the needful.',
+            answers: [
+              'Kavita, the deploy script doesn\'t work on my machine. I don\'t have access to the test environment.',
+              'The deploy script doesn\'t run on my machine, and I don\'t understand the error.',
+              'Hi Kavita, the deploy script doesn\'t work on my machine. I don\'t understand the error in the log.',
+            ],
+            need: [
+              {
+                label: 'Say what does not work: "the script doesn\'t work"',
+                any: ['does not work', 'does not run', 'is not working', 'is not running', 'fails', 'stops'],
+              },
+              { label: 'Say what you do not have or do not understand', any: ['do not have', 'do not understand', 'do not know'] },
+            ],
+            avoid: [
+              { label: '"Do the needful" is an Indian habit: say what you need', any: ['do the needful', 'do needful'] },
+              { label: 'After "doesn\'t", the action has no -s', any: ['does not works', 'does not runs', 'does not stops'] },
+            ],
+            bad: [
+              'The script not working on my machine. Please do the needful.',
+              'The deploy script doesn\'t work on my machine. Please do the needful.',
+              'The script doesn\'t works on my machine.',
+            ],
+            why: '"Do the needful" is understood in India, but not outside it. Say exactly what does not work, and what you do not have.',
+          },
+        ],
         story: {
           title: 'The deploy script',
           names: ['Vikram', 'Kavita', "Kavita's", "Vidya's", 'Varsha'],
@@ -549,6 +608,39 @@
       {
         n: 9,
         title: 'Say how often',
+        use: [
+          {
+            t: 'build',
+            start: 'Kavita starts the stand-up.',
+            why: '"Always" goes before the action: "always starts". After "is", it comes after: "is often late".',
+            steps: [
+              {
+                add: 'always',
+                answers: ['Kavita always starts the stand-up.'],
+                bad: ['Kavita starts always the stand-up.', 'Always Kavita starts the stand-up.'],
+              },
+              {
+                add: 'on time',
+                answers: ['Kavita always starts the stand-up on time.'],
+                bad: ['Kavita always starts on time the stand-up.', 'Kavita starts always the stand-up on time.'],
+              },
+              {
+                add: 'Waseem is often late',
+                answers: [
+                  'Waseem is often late, but Kavita always starts the stand-up on time.',
+                  'Kavita always starts the stand-up on time, but Waseem is often late.',
+                  'Kavita always starts the stand-up on time, and Waseem is often late.',
+                  'Waseem is often late. Kavita always starts the stand-up on time.',
+                  'Kavita always starts the stand-up on time. Waseem is often late.',
+                ],
+                bad: [
+                  'Waseem often is late, but Kavita always starts the stand-up on time.',
+                  'Waseem is late often, but Kavita starts always the stand-up on time.',
+                ],
+              },
+            ],
+          },
+        ],
         story: {
           title: 'The habits of the team',
           names: ['Vikram', 'Kavita', 'Vidya', 'Waseem'],
@@ -795,6 +887,33 @@
       {
         n: 10,
         title: 'Ask about habits',
+        use: [
+          {
+            t: 'build',
+            start: 'Do you test your code?',
+            why: '"Usually" goes after "you", just before the action: "Do you usually test...?" The "when" part goes at the end.',
+            steps: [
+              { add: 'usually', answers: ['Do you usually test your code?'], bad: ['Do usually you test your code?', 'You usually test your code?'] },
+              {
+                add: 'own',
+                answers: ['Do you usually test your own code?'],
+                bad: ['Do usually you test your own code?', 'Do you test usually your own code?'],
+              },
+              {
+                add: 'before',
+                answers: [
+                  'Do you usually test your own code before a push?',
+                  'Do you usually test your own code before every push?',
+                  'Do you usually test your own code before each push?',
+                  'Do you usually test your own code before you push it?',
+                  'Do you usually test your own code before you push?',
+                  'Do you usually test your own code before a merge?',
+                ],
+                bad: ['Do usually you test your own code before a push?', 'Do you usually before a push test your own code?'],
+              },
+            ],
+          },
+        ],
         story: {
           title: 'Three questions from Vidya',
           names: ['Vikram', 'Vidya'],
@@ -1067,6 +1186,33 @@
       {
         n: 11,
         title: 'Say what is different this week',
+        use: [
+          {
+            t: 'upgrade',
+            ask: 'Vidya asks on the team chat for help with a search bug today. Say no politely, and say what you are doing this week.',
+            plain: 'No, I am busy.',
+            answers: [
+              'Sorry, Vidya, not today. This week I am working on the payment page with Kavita.',
+              'Sorry, I\'m not on search this week. I\'m fixing the payment form with Kavita.',
+              'Not today, sorry. I usually work on search, but this week I am working on the payment page.',
+            ],
+            need: [
+              {
+                label: 'Say what you are doing this week: "I am working on..."',
+                any: ['i am working', 'i am fixing', 'i am helping', 'we are working', 'we are fixing', 'i am busy with', 'i am doing'],
+              },
+              { label: 'Name the work: the payment page or form', any: ['payment'] },
+            ],
+            avoid: [
+              {
+                label: 'For this week only, say "I am working", not "I work"',
+                any: ['this week i work', 'i work on the payment', 'i fix the payment', 'this week i fix'],
+              },
+            ],
+            bad: ['No. This week I work on the payment page.', 'Sorry, this week I work on the payment page with Kavita.', 'Sorry, I am busy this week.'],
+            why: 'A plain "no" sounds cold. Say sorry and give the reason: what you are doing now, with "I am working on".',
+          },
+        ],
         story: {
           title: 'A different week',
           names: ['Vikram', 'Kavita', 'Vidya'],
@@ -1366,6 +1512,65 @@
       {
         n: 12,
         title: 'Give your stand-up update',
+        use: [
+          {
+            t: 'role',
+            title: 'Thirty minutes with Varsha',
+            who: 'Varsha, the architect',
+            scene: 'Monday, after your stand-up. You need help from Varsha with the third bug, and you meet her near the coffee machine.',
+            turns: [
+              {
+                they: 'Hi Vikram. Kavita says you need some time with me. What do you need?',
+                ask: 'Say you need access to the auth service, and thirty minutes with her.',
+                need: [
+                  { label: 'Ask for access to the auth service', any: ['access'] },
+                  { label: 'Say how long: thirty minutes', any: ['thirty minutes', '30 minutes', 'half an hour', '30 mins'] },
+                ],
+                avoid: [{ label: 'Say "I need", never "I am needing"', any: ['am needing'] }],
+                model: 'I need access to the auth service, and I need thirty minutes with you.',
+                bad: ['I am needing access and thirty minutes.', 'Access, please.'],
+              },
+              {
+                they: 'Why the auth service?',
+                ask: 'Say you do not understand the third bug yet, and you think it comes from the auth service.',
+                need: [
+                  {
+                    label: 'Say what you do not understand yet',
+                    any: ['i do not understand', 'i dont understand', 'i am not sure', 'i do not know', 'i dont know'],
+                  },
+                  { label: 'Say where you think it comes from: the auth service', any: ['auth'] },
+                ],
+                avoid: [
+                  {
+                    label: 'Say "I don\'t understand" and "I think", not "I am not understanding" or "I am thinking"',
+                    any: ['not understanding', 'am thinking it', 'am thinking the'],
+                  },
+                ],
+                model: 'I don\'t understand the third bug yet. I think it comes from the auth service.',
+                bad: ['I am not understanding the third bug. I think it is the auth service.', 'I am thinking it comes from the auth service.'],
+              },
+              {
+                they: 'OK. And when do you want to finish?',
+                ask: 'Say you want to finish all three bugs by Thursday.',
+                need: [
+                  {
+                    label: 'Say what you want: "I want to finish"',
+                    any: ['want to finish', 'want to close', 'want to fix', 'plan to finish', 'hope to finish'],
+                  },
+                  { label: 'Give the day: Thursday', any: ['thursday'] },
+                ],
+                avoid: [
+                  { label: 'Say "I want", never "I am wanting"', any: ['am wanting'] },
+                  { label: 'A deadline takes "by": "by Thursday"', any: ['till thursday', 'until thursday'] },
+                ],
+                model: 'I want to finish all three bugs by Thursday.',
+                bad: ['I am wanting to finish them by Thursday.', 'I want to finish all three till Thursday.'],
+              },
+            ],
+            end: 'Fine. Talk to Tarun first: he knows that service. Then come to me for the access.',
+            why: 'Three clear lines: what you need, what you do not understand, and your day. "I need" and "I want" never take "am".',
+          },
+        ],
         story: {
           title: "Vikram's update",
           names: ['Vikram', 'Kavita', 'Varsha'],

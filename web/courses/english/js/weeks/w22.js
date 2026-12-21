@@ -38,6 +38,51 @@
       {
         n: 127,
         title: 'Say no, and offer something',
+        use: [
+          {
+            t: 'build',
+            start: 'I can finish it.',
+            why: 'Never stop at the no: put what you can do right after it. A deadline takes "by", never "in" or "till".',
+            steps: [
+              {
+                add: 'by Wednesday',
+                answers: ['I can finish it by Wednesday.'],
+                bad: ['I can finish it till Wednesday.', 'I can finish it in Wednesday.'],
+              },
+              {
+                add: 'I can\'t finish it by Friday, but',
+                answers: ['I can\'t finish it by Friday, but I can finish it by Wednesday.'],
+                bad: [
+                  'I cannot able to finish it by Friday, but I can finish it by Wednesday.',
+                  'I can\'t finish it in Friday, but I can finish it by Wednesday.',
+                ],
+              },
+            ],
+          },
+          {
+            t: 'upgrade',
+            ask: 'To Sam on a call, who wants price alerts by Friday. They need two weeks.',
+            plain: 'No, not possible. I cannot able to do it in Friday.',
+            answers: [
+              'I understand the campaign matters, but I can\'t finish price alerts by Friday. What I can do is a first version for Vizag hotels by Wednesday.',
+              'I can\'t finish price alerts by Friday, but I can give you a first version by Wednesday.',
+              'I\'m afraid Friday won\'t be possible, but I can promise a first version by Wednesday.',
+            ],
+            need: [
+              { label: 'Say the clear no', any: ['cannot', 'not able', 'not possible', 'afraid', 'will not be'] },
+              {
+                label: 'Offer what you can do, with a date',
+                any: ['what i can do', 'but i can', 'i can give', 'i can send', 'i can deliver', 'i can promise', 'wednesday', 'first version'],
+              },
+            ],
+            avoid: [
+              { label: '"cannot able" says the no twice: "I can\'t" or "I\'m not able to"', any: ['cannot able', 'not able to able'] },
+              { label: 'A deadline takes "by", a day takes "on": never "in Friday"', any: ['in friday', 'in wednesday'] },
+            ],
+            bad: ['No, not possible. I cannot able to do it by Friday.', 'I can\'t do it by Friday.', 'Not possible in Friday, sorry.'],
+            why: 'A bare "not possible" ends the talk. A clear no with an offer and a date keeps the client working with you.',
+          },
+        ],
         story: {
           title: 'Not by Friday',
           names: ['Vikram', 'Sam', 'Vizag'],
@@ -374,6 +419,80 @@
       {
         n: 128,
         title: 'Push back with a condition',
+        use: [
+          {
+            t: 'build',
+            start: 'We can add photos.',
+            why: 'A yes with its price: the "if" part stays in the present, with no "will", and you move a date "to" a day.',
+            steps: [
+              {
+                add: 'if we move the release',
+                answers: ['We can add photos if we move the release.', 'If we move the release, we can add photos.'],
+                bad: ['We can add photos if we will move the release.', 'We can add photos if we moving the release.'],
+              },
+              {
+                add: 'to Tuesday the twelfth',
+                answers: [
+                  'We can add photos if we move the release to Tuesday the twelfth.',
+                  'If we move the release to Tuesday the twelfth, we can add photos.',
+                ],
+                bad: [
+                  'We can add photos if we will move the release to Tuesday the twelfth.',
+                  'We can add photos if we move the release on Tuesday the twelfth.',
+                ],
+              },
+            ],
+          },
+          {
+            t: 'role',
+            title: 'The campaign is on Friday',
+            who: 'Sam, the client',
+            scene: 'Monday, two o\'clock. Sam calls about price alerts. They need an hourly check, e-mails and tests: two weeks of work.',
+            turns: [
+              {
+                they: 'We have a campaign on Friday, and I need price alerts by then.',
+                ask: 'Say clearly that you can\'t finish by Friday, and offer a first version by Wednesday.',
+                need: [
+                  { label: 'Say the clear no', any: ['cannot', 'not able', 'not possible', 'afraid', 'will not be'] },
+                  { label: 'Offer a first version by Wednesday', any: ['wednesday', 'first version', 'what i can do', 'but i can'] },
+                ],
+                avoid: [
+                  { label: '"cannot able" says the no twice', any: ['cannot able'] },
+                  { label: 'Never "in Friday": "by Friday"', any: ['in friday', 'in wednesday'] },
+                ],
+                model: 'I understand the campaign matters, but I can\'t finish price alerts by Friday. What I can do is a first version by Wednesday.',
+                bad: ['No, not possible.', 'Sorry Sam, I cannot able to do it in Friday.'],
+              },
+              {
+                they: 'Not even a small version by Friday?',
+                ask: 'Say no again, softly, and say what you can promise.',
+                need: [
+                  { label: 'A soft, clear no: "I\'m afraid"', any: ['afraid', 'sorry', 'not possible', 'cannot', 'will not be'] },
+                  { label: 'Say what you can promise', any: ['wednesday', 'i can promise', 'but i can', 'what i can'] },
+                ],
+                avoid: [{ label: '"cannot able" says the no twice', any: ['cannot able'] }],
+                model: 'I\'m afraid that won\'t be possible. I can\'t promise Friday, but I can promise Wednesday.',
+                bad: ['No, not possible.', 'Sorry, I cannot able to do it.'],
+              },
+              {
+                they: 'Fine. But I want quality. Could you add the hotel photos to the alerts too?',
+                ask: 'Say yes, but name the condition: the full release moves to Tuesday.',
+                need: [
+                  { label: 'Give the condition: "if", "unless" or "as long as"', any: ['if', 'as long as', 'unless', 'provided'] },
+                  { label: 'Say what moves: the release date', any: ['tuesday', 'release', 'date', 'phase two', 'later'] },
+                ],
+                avoid: [
+                  { label: 'No "will" in the "if" part', any: ['if we will', 'if you will'] },
+                  { label: '"unless" already means "if not": no "don\'t" after it', any: ['unless we do not', 'unless you do not'] },
+                ],
+                model: 'We can add photos if we move the full release to Tuesday the twelfth.',
+                bad: ['Yes, we will add them.', 'We can add photos if we will move the date.'],
+              },
+            ],
+            end: 'Put it in an e-mail. I\'ll think about it.',
+            why: 'Pushback that keeps the client: a clear no, an offer with a date, and a yes that names its price.',
+          },
+        ],
         story: {
           title: 'Phase two',
           names: ['Sam', 'Vikram', 'Zoya', 'Vivian'],
@@ -720,6 +839,48 @@
       {
         n: 129,
         title: 'Give feedback that helps',
+        use: [
+          {
+            t: 'build',
+            start: 'It might be easier to test.',
+            why: '"might" and "if" make a change a suggestion, not an order. Name the code, not the person: "this function".',
+            steps: [
+              {
+                add: 'if it\'s smaller',
+                answers: ['It might be easier to test if it\'s smaller.', 'If it\'s smaller, it might be easier to test.'],
+                bad: ['It might be easier to test if it will be smaller.', 'It might be more easier to test if it\'s smaller.'],
+              },
+              {
+                add: 'this function',
+                answers: ['This function might be easier to test if it\'s smaller.', 'If it\'s smaller, this function might be easier to test.'],
+                bad: ['This function might be more easier to test if it\'s smaller.', 'This function may be can be easier to test if it\'s smaller.'],
+              },
+            ],
+          },
+          {
+            t: 'upgrade',
+            ask: 'To Neha in code review: her price check job works, but it is one long function with no tests',
+            plain: 'Your code is bad. Do like this only.',
+            answers: [
+              'What worked well was the logic, and your logs are clear. One thing I\'d change is the size: could we split this function into three?',
+              'The logic works well. One thing I\'d change: this function is two hundred lines. Could we split it into three?',
+              'Your logs are clear. This function is hard to read, though. Could we split it into smaller ones?',
+            ],
+            need: [
+              { label: 'Say one thing that works', any: ['worked well', 'works well', 'clear', 'good', 'well done', 'nice', 'it works', 'the logic'] },
+              {
+                label: 'Ask for the change softly: "could we" or "one thing I\'d change"',
+                any: ['could we', 'could you', 'can we', 'might', 'one thing i\'d', 'one thing i would', 'how about', 'what about', 'why do not we'],
+              },
+            ],
+            avoid: [
+              { label: 'Talk about the code, and never call it "bad"', any: ['is bad', 'code is bad'] },
+              { label: '"Do like this only" is an order and a habit', any: ['like this only', 'do like this'] },
+            ],
+            bad: ['Your code is bad. Split it.', 'The code is bad, could we split it?', 'Do like this only: split it into three.'],
+            why: 'Praise first, then one change, asked as a question about the code. That keeps a junior listening instead of defending.',
+          },
+        ],
         story: {
           title: 'Two hundred lines',
           names: ['Neha', 'Vikram'],
@@ -1052,6 +1213,43 @@
       {
         n: 130,
         title: 'Take feedback well',
+        use: [
+          {
+            t: 'build',
+            start: 'I\'ll say what I\'m checking.',
+            why: '"Next time" needs no "from". After "what", keep the plain order: "what I\'m checking", not "what am I checking".',
+            steps: [
+              {
+                add: 'next time',
+                answers: ['Next time, I\'ll say what I\'m checking.', 'I\'ll say what I\'m checking next time.'],
+                bad: ['From next time, I\'ll say what I\'m checking.', 'Next time, I\'ll say what am I checking.'],
+              },
+              {
+                add: 'when I\'m unsure',
+                answers: ['Next time, I\'ll say what I\'m checking when I\'m unsure.', 'Next time, when I\'m unsure, I\'ll say what I\'m checking.'],
+                bad: ['Next time, I\'ll say what I\'m checking when I will be unsure.', 'From next time, I\'ll say what I\'m checking when I\'m unsure.'],
+              },
+            ],
+          },
+          {
+            t: 'upgrade',
+            ask: 'To Grace, by e-mail, after her report says you went quiet for a minute and did not test with an example',
+            plain: 'Thanks for the feedbacks. I will improve from next time.',
+            answers: [
+              'Thank you for the feedback. You\'re right about the minute: I stopped talking when I was unsure. Next time, I\'ll say what I\'m checking.',
+              'Thanks for the feedback. You\'re right: I didn\'t test my code with an example. Next time, I\'ll run one example by hand.',
+              'Thank you for the detail. You\'re right about the silence. Next time, I\'ll say what I\'m checking. Could you give me an example of a good way to test aloud?',
+            ],
+            need: [
+              { label: 'Thank her', any: ['thank you', 'thanks', 'i appreciate'] },
+              { label: 'Agree with what is true', any: ['you are right', 'fair point', 'that is fair', 'i agree', 'that is true'] },
+              { label: 'Say what you will do next time', any: ['next time', 'from now on', 'in future', 'in the future'] },
+            ],
+            avoid: [{ label: '"feedback" has no -s', any: ['feedbacks'] }, { label: 'Not "from next time": say "next time"', any: ['from next time'] }],
+            bad: ['Thanks for the feedbacks. I will improve from next time.', 'Thank you. I will improve.', 'Thanks, but I was thinking in that minute.'],
+            why: 'Thank, agree with what is true, and name one thing you will do. "I will improve" promises nothing the other person can see.',
+          },
+        ],
         story: {
           title: 'The report',
           names: ['Vivian', 'Grace', 'Vikram'],
@@ -1358,6 +1556,62 @@
       {
         n: 131,
         title: 'Look back without blame',
+        use: [
+          {
+            t: 'build',
+            start: 'We tested the worker.',
+            why: 'Looking back at the past: "should have" and the third form. "We", not a name, keeps the meeting free of blame.',
+            steps: [
+              {
+                add: 'should have',
+                answers: ['We should have tested the worker.'],
+                bad: ['We should tested the worker.', 'We should have test the worker.'],
+              },
+              {
+                add: 'with a slow provider',
+                answers: ['We should have tested the worker with a slow provider.'],
+                bad: ['We should have test the worker with a slow provider.', 'We should tested the worker with a slow provider.'],
+              },
+              {
+                add: 'before the release',
+                answers: [
+                  'We should have tested the worker with a slow provider before the release.',
+                  'Before the release, we should have tested the worker with a slow provider.',
+                ],
+                bad: [
+                  'We should have tested the worker with a slow provider before the release itself.',
+                  'We should had tested the worker with a slow provider before the release.',
+                ],
+              },
+            ],
+          },
+          {
+            t: 'upgrade',
+            ask: 'To the team in the retrospective, when Kavita asks what we should have done better',
+            plain: 'Not my fault, Tarun changed the retry count.',
+            answers: [
+              'We shouldn\'t have changed the retry count on the day of the release.',
+              'We should have tested the worker with a slow provider. I regret that.',
+              'I could have asked about the retry change when I first saw it.',
+            ],
+            need: [
+              { label: 'Look back with "should have", "shouldn\'t have" or "could have"', any: ['should have', 'should not have', 'could have'] },
+              { label: 'Say "we" or "I", not a name', any: ['we', 'i'] },
+            ],
+            avoid: [
+              {
+                label: 'No blame: not "my fault", and not a name',
+                any: ['not my fault', 'his fault', 'her fault', 'tarun changed', 'because of tarun', 'tarun should'],
+              },
+              {
+                label: 'After "should have", the third form: "should have tested"',
+                any: ['should have test', 'should have change', 'should have ask', 'could have ask'],
+              },
+            ],
+            bad: ['It is not my fault, Tarun changed the retry count.', 'We should tested the worker.', 'Tarun should have not changed it.'],
+            why: 'A retrospective looks at the work, not at people. "We should have" names the lesson; a name only starts a defence.',
+          },
+        ],
         story: {
           title: 'The retrospective',
           names: ['Kavita', 'Vikram', 'Tarun', 'Neha', 'Grace'],
@@ -1710,6 +1964,68 @@
       {
         n: 132,
         title: 'If things had gone differently',
+        use: [
+          {
+            t: 'build',
+            start: 'We would have launched a broken feature.',
+            why: 'A past that did not happen: "if" with "had" and the third form, then "would have". Never "would" in the "if" part.',
+            steps: [
+              {
+                add: 'if we had said yes',
+                answers: ['If we had said yes, we would have launched a broken feature.', 'We would have launched a broken feature if we had said yes.'],
+                bad: ['If we had say yes, we would have launched a broken feature.', 'If we have said yes, we would have launched a broken feature.'],
+              },
+              {
+                add: 'to Friday',
+                answers: [
+                  'If we had said yes to Friday, we would have launched a broken feature.',
+                  'We would have launched a broken feature if we had said yes to Friday.',
+                ],
+                bad: [
+                  'If we had said yes for Friday, we would have launched a broken feature.',
+                  'If we had say yes to Friday, we would have launched a broken feature.',
+                ],
+              },
+              {
+                add: 'in the middle of the campaign',
+                answers: [
+                  'If we had said yes to Friday, we would have launched a broken feature in the middle of the campaign.',
+                  'We would have launched a broken feature in the middle of the campaign if we had said yes to Friday.',
+                ],
+                bad: [
+                  'If we had said yes to Friday, we would launched a broken feature in the middle of the campaign.',
+                  'If we had said yes to Friday, we would have launch a broken feature in the middle of the campaign.',
+                ],
+              },
+            ],
+          },
+          {
+            t: 'upgrade',
+            ask: 'To Sam, who calls the pilot a success: be honest about what the pilot did for you',
+            plain: 'Pilot was there so bug got caught, otherwise big problem.',
+            answers: [
+              'If we hadn\'t had the pilot, we wouldn\'t have found the bug so early.',
+              'If we hadn\'t run the pilot, we would have found the bug in the full launch.',
+              'Without the pilot, we wouldn\'t have found the bug before the full launch.',
+            ],
+            need: [
+              {
+                label: 'Say the past that did not happen: "if we hadn\'t" or "without"',
+                any: ['if we had not', 'without the pilot', 'if there had not been'],
+              },
+              { label: 'Say what would have happened: "would have"', any: ['would have', 'would not have'] },
+            ],
+            avoid: [
+              { label: 'No "would" in the "if" part', any: ['if we would'] },
+              {
+                label: 'After "would have", the third form: "would have found"',
+                any: ['would have find', 'would not have find', 'would have launch the', 'would have ship'],
+              },
+            ],
+            bad: ['If we would have not done the pilot, we would not have found the bug.', 'The pilot was there, so the bug got caught.'],
+            why: '"If we hadn\'t ..., we wouldn\'t have ..." shows what a past choice saved. It sounds honest, and it gives the team the credit.',
+          },
+        ],
         story: {
           title: "That wasn't luck",
           names: ['Vizag', 'Sam', 'Vikram'],

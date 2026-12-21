@@ -39,6 +39,34 @@
       {
         n: 103,
         title: 'Ask for something in writing',
+        use: [
+          {
+            t: 'upgrade',
+            ask: 'To Tarun, on chat. You need him to look at the session change in his auth service today, by four.',
+            plain: 'Kindly do the needful urgently.',
+            answers: [
+              'Hi Tarun, could you please look at the session change today?',
+              'Hi Tarun, could you please look at the session change by four today? Thanks.',
+              'Would you be able to look at the session change by four? The logs are attached.',
+            ],
+            need: [
+              { label: 'Ask with "could you please" or "would you be able to"', any: ['could you', 'would you', 'can you', 'please'] },
+              { label: 'Name the action: the session change', any: ['session'] },
+              {
+                label: 'Give a time, not "urgent"',
+                any: ['today', 'four', 'noon', 'tonight', 'this afternoon', 'this morning', 'by three', 'by five', 'before lunch'],
+              },
+            ],
+            avoid: [
+              { label: '"Kindly do the needful" does not say what you need: name the action', any: ['do the needful'] },
+              { label: '"kindly" is understood in India, but abroad it sounds stiff: a clear question is polite enough', any: ['kindly'] },
+              { label: 'A time tells him how soon far better than "urgent"', any: ['urgent', 'urgently', 'asap'] },
+              { label: 'After "please", the plain verb: "please look"', any: ['please to', 'please looks', 'please checks'] },
+            ],
+            bad: ['Kindly do the needful urgently.', 'Kindly look at the session change urgently.', 'Please to check the session change today.'],
+            why: 'One request, one action, one time. "by four" says how soon far better than "urgent", and a clear question is polite enough.',
+          },
+        ],
         story: {
           title: 'Three requests',
           names: ['Vidya', 'Tarun', 'Neha', 'Vikram', 'Zoya'],
@@ -348,6 +376,33 @@
       {
         n: 104,
         title: 'Ask again without pushing',
+        use: [
+          {
+            t: 'build',
+            start: 'Could you let me know?',
+            why: 'Inside a request, the question part keeps the plain order: "when it will be ready", not "when will it be ready".',
+            steps: [
+              {
+                add: 'when it will be ready',
+                answers: ['Could you let me know when it will be ready?'],
+                bad: ['Could you let me know when will it be ready?', 'Could you let me know when it will ready?'],
+              },
+              {
+                add: 'the session change',
+                answers: ['Could you let me know when the session change will be ready?'],
+                bad: ['Could you let me know when will the session change be ready?', 'Could you let me know when the session change it will be ready?'],
+              },
+              {
+                add: 'Hi Tarun',
+                answers: ['Hi Tarun, could you let me know when the session change will be ready?'],
+                bad: [
+                  'Hi Tarun, could you let me know when will the session change be ready?',
+                  'Hi Tarun, kindly let me know when will the session change be ready?',
+                ],
+              },
+            ],
+          },
+        ],
         story: {
           title: 'Two follow-ups',
           names: ['Tarun', 'Zoya', 'Vikram', 'Sam', 'Neha', 'Kavita', 'Kapoor'],
@@ -709,6 +764,40 @@
       {
         n: 105,
         title: 'Choose formal, neutral or casual',
+        use: [
+          {
+            t: 'upgrade',
+            ask: 'In an email to Zoya, the client\'s project manager. The release moves from Monday the thirtieth of June to Thursday the third of July.',
+            plain: 'Respected Zoya ma\'am, Greetings of the day. This is to inform that the release is postponed.',
+            answers: [
+              'Dear Zoya, I\'m writing to let you know that the release will move to Thursday the third of July. Best regards, Vikram.',
+              'Dear Zoya, I\'m writing to let you know that the release will move from Monday the thirtieth of June to Thursday the third of July. I\'m sorry for the trouble this causes your team. Best regards, Vikram.',
+              'Dear Zoya, I am writing to inform you that the release will move from Monday the thirtieth of June to Thursday the third of July. Best regards, Vikram.',
+            ],
+            need: [
+              { label: 'Greet her as "Dear Zoya" or "Hi Zoya"', any: ['dear zoya', 'hi zoya', 'hello zoya'] },
+              { label: 'Give the new date: Thursday the third of July', any: ['thursday', 'third of july', 'three july', 'july three', 'july third'] },
+              {
+                label: 'Close in the same tone: "Best regards" or "Thanks"',
+                any: ['regards', 'thanks', 'thank you', 'best wishes', 'kind regards', 'best'],
+              },
+            ],
+            avoid: [
+              {
+                label: '"Respected", "ma\'am" with a first name and "Greetings of the day" are Indian letter habits',
+                any: ['respected', 'ma\'am', 'maam', 'madam', 'greetings of the day'],
+              },
+              { label: '"inform" needs a person: "inform you that"', any: ['inform that', 'to inform that'] },
+              { label: '"Thanks and regards" mixes two closings: pick one', any: ['thanks and regards', 'thanks regards'] },
+            ],
+            bad: [
+              'Respected Zoya ma\'am, Greetings of the day. This is to inform that the release is postponed to Thursday. Thanks and regards.',
+              'Dear Zoya, this is to inform that the release is moved to Thursday. Regards.',
+              'Hi Zoya, the release is late. Thanks.',
+            ],
+            why: 'A client gets a formal mail in one tone: "Dear", one line of news with the new date, one line of sorry, "Best regards".',
+          },
+        ],
         story: {
           title: 'Same news, two tones',
           names: ['Vikram', 'Neha', "Neha's", 'Zoya', 'Kavita', "Vikram's"],
@@ -1064,6 +1153,82 @@
       {
         n: 106,
         title: 'Say a release is late, on chat',
+        use: [
+          {
+            t: 'upgrade',
+            ask: 'To Sam, the client, on chat. You need him to check the new date with his team.',
+            plain: 'Pls chk with team and revert asap.',
+            answers: [
+              'Hi Sam, could you please check the new date with your team? I would like to confirm it by Friday.',
+              'Could you check Thursday the third with your team and let me know by Friday?',
+              'Hi Sam, could you please check the new date with your team when you have a minute?',
+            ],
+            need: [
+              { label: 'Ask with full words: "could you please check"', any: ['could you', 'would you', 'can you', 'please'] },
+              { label: 'Say what to check: the new date', any: ['date', 'thursday', 'third'] },
+            ],
+            avoid: [
+              { label: 'To a client, write the words out: no "pls", "chk" or "asap"', any: ['pls', 'plz', 'chk', 'asap'] },
+              { label: 'To a developer "revert" means undo: say "let me know"', any: ['revert'] },
+            ],
+            bad: ['Pls chk with team and revert asap.', 'Please check the date with your team and revert back.', 'Pls check the date.'],
+            why: 'Short is fine on chat, but a client reads every word: write them out, say what to check, and give a time instead of "asap".',
+          },
+          {
+            t: 'role',
+            title: 'Why am I hearing this only now?',
+            who: 'Sam, the client\'s head of product, on chat',
+            scene: 'Thursday. Sam has read Zoya\'s forward about the late release. He writes to you on chat, and he is not happy. Answer calm and short.',
+            turns: [
+              {
+                they: 'Why am I hearing this only now?',
+                ask: 'Stay calm. Say you found the bug on Tuesday, and you told Zoya the same day.',
+                need: [
+                  { label: 'Say when you found it: Tuesday', any: ['tuesday'] },
+                  {
+                    label: 'Say you told Zoya',
+                    any: ['told zoya', 'told her', 'informed zoya', 'let zoya know', 'wrote to zoya', 'emailed zoya', 'mailed zoya', 'called zoya', 'zoya'],
+                  },
+                ],
+                avoid: [
+                  { label: 'No blame: say what happened', any: ['not our fault', 'not my fault', 'zoya did not tell'] },
+                  { label: 'To a client, write the words out', any: ['pls', 'asap', 'u'] },
+                ],
+                model: 'Hi Sam, we found the bug on Tuesday and told Zoya the same day.',
+                bad: ['It is not our fault, we told Zoya.', 'We found bug.'],
+              },
+              {
+                they: 'OK. Where are you now with the fix?',
+                ask: 'Say the fix is in, and Vidya is testing it now.',
+                need: [
+                  {
+                    label: 'Say the fix is in',
+                    any: ['fix is in', 'fix is ready', 'fixed', 'fix is done', 'fix is merged', 'fix is complete', 'fix is finished'],
+                  },
+                  { label: 'Say Vidya is testing it now', any: ['testing', 'tests', 'checking', 'verifying', 'test'] },
+                ],
+                model: 'The fix is in, and Vidya is testing it now.',
+                bad: ['Fix done, testing going on.', 'Working on it.'],
+              },
+              {
+                they: 'And the new date?',
+                ask: 'Give the new date with its day, and say when you will confirm it.',
+                need: [
+                  { label: 'Give the day: Thursday the third', any: ['thursday'] },
+                  { label: 'Say when you will confirm it: a real time', any: ['friday', 'by five', 'tomorrow', 'today', 'four'] },
+                ],
+                avoid: [
+                  { label: 'Give a time, not "asap"', any: ['asap'] },
+                  { label: '"revert back" says back twice: "I\'ll get back to you"', any: ['revert back', 'revert to you'] },
+                ],
+                model: 'The new date is Thursday, the third of July. I\'ll confirm it by Friday at five.',
+                bad: ['Thursday. Will revert back asap.', 'Next week.'],
+              },
+            ],
+            end: 'OK. Thursday the third it is.',
+            why: 'An upset client calms down when every line is short, whole and exact: when you found it, what you are doing, the date, and your next message.',
+          },
+        ],
         story: {
           title: 'Why only now?',
           names: ['Sam', "Zoya's", 'Zoya', 'Vikram', "Vikram's", 'Vidya', 'Kavita', 'Tarun', 'Neha'],
@@ -1428,6 +1593,29 @@
       {
         n: 107,
         title: 'Fix the punctuation',
+        use: [
+          {
+            t: 'build',
+            start: 'It\'s ready.',
+            why: 'Say the long form: if "it is" makes sense, write "it\'s". "their" shows an owner; "there" is a place.',
+            steps: [
+              { add: 'for your team', answers: ['It\'s ready for your team.'], bad: ['Its ready for your team.', 'It\'s ready for you\'re team.'] },
+              {
+                add: 'from Monday at ten',
+                answers: ['It\'s ready for your team from Monday at ten.'],
+                bad: ['Its ready for your team from Monday at ten.', 'It\'s ready for your team from Monday on ten.'],
+              },
+              {
+                add: 'and their notes are in the ticket',
+                answers: ['It\'s ready for your team from Monday at ten, and their notes are in the ticket.'],
+                bad: [
+                  'It\'s ready for your team from Monday at ten, and there notes are in the ticket.',
+                  'It\'s ready for your team from Monday at ten, and they\'re notes are in the ticket.',
+                ],
+              },
+            ],
+          },
+        ],
         story: {
           title: 'The little marks',
           names: ['Neha', 'Vikram', "Zoya's", 'Zoya'],
@@ -1744,6 +1932,34 @@
       {
         n: 108,
         title: 'Check the spelling, and send',
+        use: [
+          {
+            t: 'upgrade',
+            ask: 'In the release mail to Zoya and Sam. Tell them their team needs nothing new, and iPhone users will keep their saved searches.',
+            plain: 'Your team need not setup anything. Users will not loose there saved searches.',
+            answers: [
+              'Your team does not need to set up anything new, and users will no longer lose their saved searches.',
+              'Your team doesn\'t need to set up anything new. iPhone users will not lose their saved searches.',
+              'There is nothing new to set up, and users on an iPhone will no longer lose their saved searches.',
+            ],
+            need: [
+              { label: 'The action is two words: "set up"', any: ['set up', 'nothing new', 'no setup', 'no new setup', 'any new setup'] },
+              { label: '"lose", with one o: users will not lose their searches', any: ['lose', 'lost', 'losing'] },
+              { label: '"their" for the owner of the searches', any: ['their', 'saved searches'] },
+            ],
+            avoid: [
+              { label: '"setup" is the thing; the action is "set up"', any: ['to setup', 'setup anything', 'not setup'] },
+              { label: '"loose" means not tight: the word here is "lose"', any: ['loose', 'loosing'] },
+              { label: '"there" is a place: the owner word is "their"', any: ['there saved', 'there searches'] },
+            ],
+            bad: [
+              'Your team need not setup anything. Users will not loose there saved searches.',
+              'Your team does not need to set up anything new, and users will not loose their saved searches.',
+              'Your team does not need to setup anything, and users will not lose there saved searches.',
+            ],
+            why: 'A client reads small slips as care missing. Two words for the action ("set up"), one o in "lose", and "their" for an owner.',
+          },
+        ],
         story: {
           title: 'Read twice, then send',
           names: ['Vikram', 'Neha', 'Zoya', 'Sam', 'Vivian', 'Rahul Iyer'],

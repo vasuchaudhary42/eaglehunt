@@ -93,9 +93,14 @@ body[data-mode="session"] .en{padding-bottom:calc(24px + env(safe-area-inset-bot
 .gp{display:flex;flex-direction:column;gap:2px;padding:9px 0 9px 10px;border-left:3px solid var(--line);margin-top:8px}
 .glinks{display:flex;flex-wrap:wrap;gap:6px;padding-top:5px}
 .tl-svg{width:100%;height:auto;display:block}
-.tl-axis{stroke:var(--muted);stroke-width:2}.tl-now{stroke:var(--bad);stroke-width:2;stroke-dasharray:4 3}
-.tl-cap{font-size:11px;fill:var(--muted)}.tl-lab{font-size:12px;font-weight:700;fill:var(--ink)}
-.tl-pt{fill:var(--p2)}.tl-span{fill:var(--t2);stroke:var(--p2);stroke-width:2}.tl-link{stroke:var(--p3);stroke-width:2.5;stroke-dasharray:5 4}
+.tl-svg{color:var(--muted);cursor:pointer;-webkit-tap-highlight-color:transparent}
+.tl-axis{stroke-width:2.5;stroke-linecap:round}.tl-tick{stroke:var(--muted);stroke-width:1.5;opacity:.6}.tl-now{stroke:var(--bad);stroke-width:2;stroke-dasharray:3 4;stroke-linecap:round}
+.tl-fut{fill:var(--p1);opacity:.05}.tl-pulse{fill:none;stroke:var(--bad);stroke-width:2;opacity:0;transform-box:fill-box;transform-origin:center}
+.tl-cap{font-size:11px;fill:var(--muted);letter-spacing:.04em}.tl-capnow{fill:var(--bad);font-weight:700}.tl-lab{font-size:12px;font-weight:700;fill:var(--ink);paint-order:stroke;stroke:var(--surface);stroke-width:4px;stroke-linejoin:round}
+.tl-pt{fill:var(--p2);transform-box:fill-box;transform-origin:center}.tl-halo{fill:var(--p2);opacity:.18;transform-box:fill-box;transform-origin:center}
+.tl-span{fill:var(--t2);stroke:var(--p2);stroke-width:2;transform-box:fill-box;transform-origin:left center}
+.tl-link{stroke:var(--p3);stroke-width:2.5;stroke-linecap:round}.tl-head{fill:var(--p3)}
+.tl-card h2{display:flex;align-items:center;gap:8px}.tl-card .kick{margin:0}
 .card.today{border:2px solid var(--p2);background:var(--t2)}
 .dn.wide{min-width:52px;width:auto;padding:0 6px}
 .ltab{display:flex;flex-direction:column;overflow-x:auto}
@@ -391,6 +396,19 @@ details.more>div{padding:0 0 12px}
   .fc{max-width:560px;margin:0 auto;width:100%}
   .bdg{grid-template-columns:repeat(6,minmax(0,1fr))}
 }
+.bl{display:flex;flex-direction:column;gap:8px}
+.bl-line{display:flex;flex-direction:column;gap:2px;padding:8px 12px;border-radius:12px;border:1.5px solid var(--line);background:var(--surface);animation:blin .35s cubic-bezier(.2,.8,.2,1)}
+.bl-line b{font-size:17px}.bl-line.start{background:var(--soft);border-color:var(--soft)}.bl-line.ok{border-color:var(--good);background:var(--tg)}.bl-line.no{border-color:var(--bad);background:var(--tb)}.bl-line.now{border:2px dashed var(--p1);background:var(--t1)}
+.bl-add{font-size:12.5px;font-weight:700;color:var(--p1);letter-spacing:.02em}.bl-line.ok .bl-add{color:var(--good)}.bl-line.no .bl-add{color:var(--bad)}
+@keyframes blin{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+.wrongbox.plain{background:var(--soft);display:flex;flex-direction:column;gap:2px}.wrongbox.plain .kick{font-size:12px;margin:0}
+.tk.rp{margin-top:4px}.tk.rp div{animation:blin .35s cubic-bezier(.2,.8,.2,1)}.tk.rp button svg{vertical-align:-2px}
+.tk div.r.ok button{box-shadow:inset 0 0 0 1.5px var(--good)}.tk div.r.no button{box-shadow:inset 0 0 0 1.5px var(--bad)}
+.tk div.r.mdl button{background:var(--tg)}.tk div.r.mdl .kick{padding:0 6px;text-align:right}
+.rp-now{display:flex;flex-direction:column;gap:8px;padding-top:4px}.rp-ask{margin:0;padding:8px 12px;border-left:3px solid var(--p1);background:var(--t1);border-radius:0 10px 10px 0}
+.card.known{border:2px solid var(--good);background:var(--tg)}.card.known p{margin:0}
+.qa .tk{font-size:14px}
+@media (prefers-reduced-motion:reduce){.bl-line,.tk.rp div{animation:none}}
 @media (prefers-reduced-motion:reduce){.en.in>*,.toast,.cf i,.donehero svg{animation:none}.fc-in,.bar2 i,.ring .pr{transition:none}}
 @media (max-width:699px){header.bar .chip[href="#today"]{display:none}}
 .today2>div{display:flex;flex-direction:column;gap:12px}.today2{display:flex;flex-direction:column;gap:12px}
@@ -413,6 +431,7 @@ details.more>div{padding:0 0 12px}
 <script src="js/engine.js"></script>
 <script src="js/plan.js"></script>
 <script src="js/diag.js"></script>
+<script src="js/timelines.js"></script>
 <script src="js/grammar.js"></script>
 <script src="js/bank.js"></script>
 <script src="js/lists.js"></script>

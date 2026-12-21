@@ -38,6 +38,43 @@
       {
         n: 73,
         title: 'Say what will happen if',
+        use: [
+          {
+            t: 'build',
+            start: 'The search will be faster.',
+            why: 'The "if" half takes the present, even about tomorrow; "will" stays in the other half.',
+            steps: [
+              {
+                add: 'if we add a cache',
+                answers: ['If we add a cache, the search will be faster.', 'The search will be faster if we add a cache.'],
+                bad: ['If we will add a cache, the search will be faster.', 'If suppose we add a cache, the search will be faster.'],
+              },
+              {
+                add: 'in the evening',
+                answers: [
+                  'If we add a cache, the search will be faster in the evening.',
+                  'The search will be faster in the evening if we add a cache.',
+                  'In the evening, the search will be faster if we add a cache.',
+                  'If we add a cache, in the evening the search will be faster.',
+                ],
+                bad: ['If we add a cache, the search will be faster in evening.', 'If we will add a cache, the search will be faster in the evening.'],
+              },
+              {
+                add: 'much',
+                answers: [
+                  'If we add a cache, the search will be much faster in the evening.',
+                  'The search will be much faster in the evening if we add a cache.',
+                  'In the evening, the search will be much faster if we add a cache.',
+                  'If we add a cache, in the evening the search will be much faster.',
+                ],
+                bad: [
+                  'If we add a cache, the search will be more faster in the evening.',
+                  'If we add a cache, the search will be very much fast in the evening.',
+                ],
+              },
+            ],
+          },
+        ],
         story: {
           title: 'Two options on one page',
           names: ['Vikram', 'Neha'],
@@ -367,6 +404,32 @@
       {
         n: 74,
         title: 'Weigh both sides',
+        use: [
+          {
+            t: 'upgrade',
+            ask: 'To Kavita, your team lead, in a review. She asks you for the downside of the cache.',
+            plain: 'No downside. Cache is best only.',
+            answers: [
+              'If a hotel changes, its old result might stay in the cache for five minutes. That is the downside.',
+              'The downside is that an old result might stay in the cache for five minutes.',
+              'If we add the cache, a changed hotel might show its old result for five minutes.',
+            ],
+            need: [
+              {
+                label: 'Name the downside: an old result',
+                any: ['old result', 'old results', 'stale', 'old hotel', 'old hotels', 'old data', 'out of date'],
+              },
+              { label: 'Say how long: five minutes', any: ['five minutes', 'five mins'] },
+            ],
+            avoid: [
+              { label: 'Not "no downside": every choice has one', any: ['no downside', 'no downsides'] },
+              { label: '"only" at the end is a habit; say it plainly', any: ['best only'] },
+              { label: 'After "if", use the present: "if a hotel changes"', any: ['if a hotel will', 'if the hotel will', 'if we will'] },
+            ],
+            bad: ['No downside, the cache is the best.', 'If a hotel will change, the old result will stay.', 'Old results.'],
+            why: 'A lead trusts a plan that names its own cost. Say what goes wrong and for how long, with "if" and the present.',
+          },
+        ],
         story: {
           title: "If we do, if we don't",
           names: ['Vikram', 'Kavita', 'Neha', 'Sam'],
@@ -721,6 +784,48 @@
       {
         n: 75,
         title: 'Say what you would do',
+        use: [
+          {
+            t: 'build',
+            start: 'I would rewrite the query.',
+            why: 'For something that is not real now, the "if" half takes the past form and the other half takes "would".',
+            steps: [
+              {
+                add: 'if we had two weeks',
+                answers: [
+                  'If we had two weeks, I\'d rewrite the query.',
+                  'If we had two weeks, I would rewrite the query.',
+                  'I\'d rewrite the query if we had two weeks.',
+                  'I would rewrite the query if we had two weeks.',
+                ],
+                bad: ['If we would have two weeks, I would rewrite the query.', 'If we have two weeks, I would rewrite the query.'],
+              },
+              {
+                add: 'and add an index',
+                answers: [
+                  'If we had two weeks, I\'d rewrite the query and add an index.',
+                  'If we had two weeks, I would rewrite the query and add an index.',
+                  'I\'d rewrite the query and add an index if we had two weeks.',
+                  'I would rewrite the query and add an index if we had two weeks.',
+                ],
+                bad: ['If we had two weeks, I would rewrite the query and add index.', 'If we had two weeks, I will rewrite the query and add an index.'],
+              },
+              {
+                add: 'more',
+                answers: [
+                  'If we had two more weeks, I\'d rewrite the query and add an index.',
+                  'If we had two more weeks, I would rewrite the query and add an index.',
+                  'I\'d rewrite the query and add an index if we had two more weeks.',
+                  'I would rewrite the query and add an index if we had two more weeks.',
+                ],
+                bad: [
+                  'If we had more two weeks, I would rewrite the query and add an index.',
+                  'If we had two weeks more time, I would rewrite the query and add an index.',
+                ],
+              },
+            ],
+          },
+        ],
         story: {
           title: 'Two days, not two weeks',
           names: ['Varsha', 'Vikram', 'May', 'June', 'Friday'],
@@ -1060,6 +1165,29 @@
       {
         n: 76,
         title: 'Ask what someone would do',
+        use: [
+          {
+            t: 'upgrade',
+            ask: 'To Sam, the client, on a call. He asks for a live price on every pin of the map, the case Tarun warned you about.',
+            plain: 'Not possible. It will be slow.',
+            answers: [
+              'That would be slower in the evening. Would you need a price on every pin, or only in the list?',
+              'We could do it, but it would be slower. I would rather show prices only in the list.',
+              'We could do it, but it would be slower. I\'d rather show prices only in the list.',
+              'That would make every search slower. Do you need a price on every pin?',
+            ],
+            need: [
+              { label: 'Soften it with "would": "That would be slower"', any: ['would', 'i\'d', 'we\'d', 'it\'d', 'that\'d'] },
+              { label: 'Say the cost: slower', any: ['slow', 'slower', 'longer', 'wait', 'speed'] },
+            ],
+            avoid: [
+              { label: 'Not "not possible": say what it would cost', any: ['not possible', 'impossible'] },
+              { label: '"would rather" takes the plain verb, with no "to"', any: ['rather to'] },
+            ],
+            bad: ['Not possible, it will be very slow.', 'It will be slow only.', 'I would rather to send them live, it is not possible.'],
+            why: 'A client hears "not possible" as a closed door. "That would be slower" gives him the price, and a question back gives him a choice.',
+          },
+        ],
         story: {
           title: "Tarun's one question",
           names: ['Tarun', 'Vikram', 'Sam', 'Neha'],
@@ -1406,6 +1534,42 @@
       {
         n: 77,
         title: 'Say what must be true first',
+        use: [
+          {
+            t: 'build',
+            start: 'We won\'t release it.',
+            why: '"unless" already means "if not", so the half after it has no second "not", and it takes the present.',
+            steps: [
+              {
+                add: 'unless Vidya tests it',
+                answers: ['We won\'t release it unless Vidya tests it.', 'Unless Vidya tests it, we won\'t release it.'],
+                bad: ['We won\'t release it unless Vidya doesn\'t test it.', 'We won\'t release it unless Vidya will test it.'],
+              },
+              {
+                add: 'on a slow network',
+                answers: ['We won\'t release it unless Vidya tests it on a slow network.', 'Unless Vidya tests it on a slow network, we won\'t release it.'],
+                bad: [
+                  'We won\'t release it unless Vidya doesn\'t test it on a slow network.',
+                  'We won\'t release it unless Vidya will test it on a slow network.',
+                ],
+              },
+              {
+                add: 'first',
+                answers: [
+                  'We won\'t release it unless Vidya tests it on a slow network first.',
+                  'Unless Vidya tests it on a slow network first, we won\'t release it.',
+                  'We won\'t release it unless Vidya first tests it on a slow network.',
+                  'Unless Vidya tests it first on a slow network, we won\'t release it.',
+                  'We won\'t release it unless Vidya tests it first on a slow network.',
+                ],
+                bad: [
+                  'We won\'t release it unless Vidya doesn\'t test it on a slow network first.',
+                  'We won\'t release it unless first Vidya will test it on a slow network.',
+                ],
+              },
+            ],
+          },
+        ],
         story: {
           title: 'Two conditions',
           names: ['Varsha', 'Vidya', 'Vikram', 'Neha', 'Sam'],
@@ -1730,6 +1894,78 @@
       {
         n: 78,
         title: 'Explain a choice and its conditions',
+        use: [
+          {
+            t: 'role',
+            title: 'The plan, in one call',
+            who: 'Sam, the client\'s head of product',
+            scene: 'Friday, a call with Sam. You explain the choice: a cache now, the query rewrite later. Sam counts every second, and he asks short questions.',
+            turns: [
+              {
+                they: 'Hi Vikram. So, what is the plan for the slow search?',
+                ask: 'Say you will add a cache, and give one condition with "unless" or "as long as".',
+                need: [
+                  { label: 'Say the plan: a cache', any: ['cache'] },
+                  { label: 'Give a condition with "unless" or "as long as"', any: ['unless', 'as long as'] },
+                ],
+                avoid: [
+                  {
+                    label: '"unless" already holds the "not"',
+                    any: ['unless vidya does not', 'unless she does not', 'unless it does not', 'unless we do not', 'unless the tests do not'],
+                  },
+                  {
+                    label: 'After "unless" and "as long as", use the present',
+                    any: ['unless vidya will', 'unless it will', 'as long as it will', 'as long as prices will', 'as long as the cache will'],
+                  },
+                ],
+                model: 'We\'ll add a cache. Unless Vidya finds a problem, it\'ll be on the test server next Thursday.',
+                bad: ['We will do cache.', 'Unless Vidya doesn\'t find a problem, we\'ll add a cache.'],
+              },
+              {
+                they: 'And what if it breaks during the release?',
+                ask: 'Say what you will do then, and that you will not lose any data.',
+                need: [
+                  {
+                    label: 'Say what you do: turn the cache off',
+                    any: [
+                      'disable',
+                      'turn off',
+                      'turn it off',
+                      'switch off',
+                      'switch it off',
+                      'turn the cache off',
+                      'switch the cache off',
+                      'database',
+                      'roll back',
+                      'roll it back',
+                    ],
+                  },
+                  { label: 'Say the data is safe', any: ['data', 'nothing is lost', 'lose nothing'] },
+                ],
+                model: 'Then we disable the cache. It takes a minute, and we won\'t lose any data.',
+                bad: ['Then we will see.', 'No problem will come.'],
+              },
+              {
+                they: 'Is the cache a workaround, or the real fix?',
+                ask: 'Say it is a short-term fix, and say what you would do if you had more time.',
+                need: [
+                  { label: 'Call it short-term', any: ['short term', 'for now', 'workaround', 'temporary'] },
+                  { label: 'Say what you would do with more time, with "would"', any: ['would', 'we\'d', 'i\'d'] },
+                ],
+                avoid: [
+                  {
+                    label: 'For what is not real now, say "if we had", not "if we would have"',
+                    any: ['if we would have', 'if i would have', 'if we will have'],
+                  },
+                ],
+                model: 'It\'s a short-term fix. If we had more time, we\'d rewrite the query. We\'ll revisit it in June.',
+                bad: ['It is workaround only.', 'If we would have more time, we would rewrite the query.'],
+              },
+            ],
+            end: 'Clear. That\'ll work. Do the cache.',
+            why: 'A client wants the plan, the risk and the long view in a few short lines. Each condition word takes the present; "would" is for what is not real.',
+          },
+        ],
         story: {
           title: 'One word from Vivian',
           names: ['Vikram', 'Sam', 'Vidya', 'Vivian'],
