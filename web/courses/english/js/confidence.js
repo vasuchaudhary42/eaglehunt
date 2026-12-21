@@ -6,17 +6,17 @@
   const DIARY = {
     ask: 'Tell me about yourself and your work.',
     secs: 60,
-    why: 'One talk, the same question, four times in 24 weeks. Heard side by side, the takes show what really changed: your pace, your long pauses, and how much a machine understood. Nobody else hears them.',
+    why: 'One talk, the same question, four times across the course. Heard side by side, the takes show what really changed: your pace, your long pauses, and how much a machine understood. Nobody else hears them.',
     cover: ['Who you are: your name and your job.', 'Where you work, and what you work on.', 'One thing you did that you are proud of.', 'What you want to do next.'],
     tip: 'Do not write it out first, and do not read. Look away from the screen and talk. If you lose a word, start the next sentence: a minute is short.',
     points: [
-      { id: 'v0', name: 'Day 0', week: 0, when: 'Your starting point. Record it before the lessons change how you speak.' },
-      { id: 'v8', name: 'Week 8', week: 8, when: 'Opens after the week 8 checkpoint, the end of Stage 1.' },
-      { id: 'v16', name: 'Week 16', week: 16, when: 'Opens after the week 16 checkpoint, the end of Stage 2.' },
-      { id: 'v24', name: 'Week 24', week: 24, when: 'Opens after the week 24 checkpoint, the end of the course.' },
+      { id: 'v0', name: 'The start', week: 0, when: 'Your starting point. Record it before the lessons change how you speak.' },
+      { id: 'v8', name: 'After lesson 48', week: 8, when: 'Opens after the unit 8 test, the end of Stage 1.' },
+      { id: 'v16', name: 'After lesson 96', week: 16, when: 'Opens after the unit 16 test, the end of Stage 2.' },
+      { id: 'v24', name: 'After lesson 144', week: 24, when: 'Opens after the unit 24 test, the end of the course.' },
     ],
   };
-  const MISSION_WHY = 'The app can train a sentence; only real people make it yours. Each week has one small task with real colleagues or friends, built on that week\'s patterns. Afterwards, write one line on how it went. That line is the proof you did it.';
+  const MISSION_WHY = 'The app can train a sentence; only real people make it yours. Each unit has one small task with real colleagues or friends, built on that unit\'s patterns. Afterwards, write one line on how it went. That line is the proof you did it.';
   const MISSIONS = [
     { week: 1,
       title: "Introduce yourself to one person",

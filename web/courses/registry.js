@@ -192,10 +192,10 @@ const COURSES = [
   {
     id: 'english',
     title: 'English for your career',
-    blurb: 'Speak clear, correct English at work and in interviews: 24 weeks, 20 minutes a day. One story a day gives the pattern, the words, the sound and a paragraph to read aloud.',
+    blurb: 'Speak clear, correct English at work and in interviews: 144 lessons of about 20 minutes, in 24 units. Each lesson is one story with its pattern, its words, a sound and a paragraph to read aloud.',
     path: 'courses/english/',
     colour: '#8a4f1d',
-    progress: { key: 'english.p', total: 144, done: v => Object.entries(v || {}).filter(([u, x]) => u.startsWith('d.') && x && x.s).length, label: 'days done' },
+    progress: { key: 'english.p', total: 144, done: v => Object.entries(v || {}).filter(([u, x]) => u.startsWith('d.') && x && x.s).length, label: 'lessons done' },
     // english.p holds three kinds of unit in the DSA record shape (s, d, r, v, n, l): d.001 a day,
     // w.<word> a word under review, x.<item> an item in the mistake bank (m = times missed), iv.<question> a mock interview run.
     // Recordings and voice settings stay on the device.
