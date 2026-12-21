@@ -425,6 +425,27 @@ if (reg) for (const k of ['english.p', 'english.notes', 'english.log', 'english.
   }
 }
 
+/* ---------- "Go deeper" on a lesson page: every link in PLAN.RELATED leads somewhere real ---------- */
+{
+  const R = PLAN.RELATED || {}, G = require('./js/grammar.js'), L = require('./js/lists.js'), B = fs.existsSync(path.join(ROOT, 'js/books.js')) ? require('./js/books.js') : [];
+  const topics = new Set(G.groups.flatMap(g => g.topics.map(t => t.id))), lists = new Set(L.map(l => l.id)), units = new Set(B.flatMap(b => b.parts.flatMap(p => p.units.map(u => u.id))));
+  const pats = new Set(Object.values(EN.DAYS).map(d => d.pattern.id)), sounds = new Set(Object.values(EN.DAYS).map(d => d.sound && d.sound.id).filter(Boolean));
+  const KIND = { t: topics, l: lists, u: units };
+  let n = 0;
+  for (const [what, map, known] of [['pattern', R.pattern || {}, pats], ['sound', R.sound || {}, sounds]]) {
+    for (const [k, v] of Object.entries(map)) {
+      ok(known.has(k), `PLAN.RELATED.${what}: "${k}" is not a ${what} of any lesson`);
+      for (const ref of String(v).split(' ').filter(Boolean)) {
+        n++; const m = /^([tlu]):(.+)$/.exec(ref);
+        if (what === 'sound' && !m) { ok(units.has(ref), `PLAN.RELATED.sound ${k}: "${ref}" is not a book unit`); continue; }
+        ok(Boolean(m) && KIND[m[1]].has(m[2]), `PLAN.RELATED.${what} ${k}: "${ref}" leads nowhere`);
+      }
+    }
+  }
+  for (const p of pats) ok(Boolean((R.pattern || {})[p]), `PLAN.RELATED.pattern has no links for the pattern "${p}"`);
+  console.log(`Go deeper: ${n} links from ${Object.keys(R.pattern || {}).length} patterns and ${Object.keys(R.sound || {}).length} sounds.`);
+}
+
 /* ---------- Confidence, trained: the voice diary, the weekly missions, the mock interview (js/confidence.js) ---------- */
 {
   const f = 'js/confidence.js', C = require('./' + f), raw = fs.readFileSync(path.join(ROOT, f), 'utf8');

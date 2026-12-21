@@ -72,7 +72,46 @@
     id: 'base', name: 'First talk', week: 0,
     topic: 'a first talk, so that we find my real mistakes. Ask me about: myself and my job; what I did last week; a problem I solved at work; my plans for next year; and one opinion (for example, working from the office or from home).',
     focus: [], opener: 'Tell me about yourself and your job.',
-  }].concat(WEEKS.map(w => ({ id: `w${String(w.n).padStart(2, '0')}`, name: `Week ${w.n}`, week: w.n, topic: `${w.situation.replace(/^Stage review: /, '')}.`, focus: w.patterns, opener: w.talk })));
-  const api = { STAGES, WEEKS, TALKS, dayOf, weekOf, DAYS_A_WEEK: 6 };
+  }].concat(WEEKS.map(w => ({ id: `w${String(w.n).padStart(2, '0')}`, name: `Unit ${w.n}`, week: w.n, topic: `${w.situation.replace(/^Stage review: /, '')}.`, focus: w.patterns, opener: w.talk })));
+  // Where to go deeper from a lesson: its pattern's grammar topic (t:), list (l:) or book unit (u:), and its sound's
+  // unit in the Sounds book. Shown at the end of a lesson page; check.js proves every id here is real.
+  const RELATED = {
+    pattern: {
+      'be-who': 't:be', 'be-ask': 't:be t:ask', 'a-the': 't:a-the', 'the-one': 't:a-the', 'he-works': 't:agree t:present', 'has-goes': 't:agree t:present',
+      'past-ed': 't:past l:endings-s-ed', 'was-were': 't:past t:be', 'past-forms-1': 't:verbs3 l:irregular-verbs', 'past-forms-2': 't:verbs3 l:irregular-verbs', 'did-not': 't:past t:not', 'did-ask': 't:past t:ask',
+      'do-ask': 't:ask t:present', 'do-not': 't:not t:present', 'always-order': 't:order', 'always-mix': 't:order t:ask', 'now-or-always': 't:doing t:present', 'know-not-ing': 't:doing l:state-verbs',
+      'ask-order': 't:ask l:question-frames', 'ask-order-mix': 't:ask t:not', 'can-could': 't:can', 'could-mix': 't:can', 'ask-what-how': 't:ask l:question-frames', 'ask-who-what': 't:ask',
+      'count-or-not': 't:much-many l:uncountable-nouns', 'count-mix': 't:much-many t:nouns', 'some-any': 't:much-many', 'much-many': 't:much-many', 'there-is-are': 't:there-is', 'there-mix': 't:there-is',
+      'better-best': 't:compare', 'compare-mix': 't:compare', 'my-mine': 't:pronouns', 'one-of': 't:all-each t:nouns', 'stage-ask': 't:ask t:past', 'stage-story': 't:tenses',
+      'time-in-on-at': 't:in-on-at l:prepositions-time-place', 'time-mix': 't:in-on-at', 'place-move': 't:place l:prepositions-time-place', 'place-mix': 't:place', 'ago-last': 't:past t:in-on-at', 'past-time-mix': 't:past',
+      'will-going': 't:future', 'will-mix': 't:future', 'plan-ing': 't:future', 'plan-mix': 't:future', 'if-when': 't:if', 'if-mix': 't:if',
+      'might-may': 't:can', 'might-mix': 't:can t:must', 'how-about': 't:ing-to', 'suggest-mix': 't:ing-to', 'enjoy-doing': 't:ing-to l:verbs-ing-or-to', 'doing-or-to': 't:ing-to l:verbs-ing-or-to',
+      'was-doing': 't:past-doing', 'was-doing-mix': 't:past-doing', 'because-so': 't:joining l:linking-words', 'because-mix': 't:joining l:linking-words', 'seems': 't:describing', 'seems-mix': 't:describing t:ask',
+      'have-or-did': 't:have-done', 'have-ask': 't:have-done', 'for-since': 't:have-done', 'for-since-mix': 't:have-done t:have-been-doing', 'been-doing': 't:have-been-doing', 'been-doing-mix': 't:have-been-doing',
+      'be-able': 't:can', 'be-able-mix': 't:can', 'must-should': 't:must', 'must-mix': 't:must', 'dont-have-to': 't:must', 'rules-mix': 't:must',
+      'is-done': 't:passive', 'is-done-mix': 't:passive', 'that-who': 't:who-which', 'that-who-mix': 't:who-which', 'first-then': 't:joining l:linking-words', 'steps-mix': 't:joining',
+      'what-if': 't:if', 'what-if-mix': 't:if', 'if-were': 't:if', 'would-mix': 't:if', 'unless-as-long': 't:if t:joining', 'unless-mix': 't:if',
+      'tell-me-where': 't:ask', 'know-if': 't:ask', 'said-that': 't:said-told', 'asked-me': 't:said-told', 'stage2-time': 't:tenses', 'stage2-join': 't:joining',
+      'phrasal-a': 't:phrasal l:phrasal-verbs', 'phrasal-b': 't:phrasal l:phrasal-verbs', 'verb-small-word': 't:verb-with l:verb-preposition', 'verb-word-mix': 't:verb-with l:verb-preposition', 'make-or-do': 't:make-do l:collocations', 'say-tell': 't:said-told',
+      'please-ask': 't:can u:wr-request', 'please-mix': 't:can u:wr-request', 'register': 'u:wr-tone', 'register-mix': 'u:wr-chat', 'punct-trap': 't:writing u:wr-punctuation', 'spell-trap': 't:writing l:spelling',
+      'agree-soft': 'u:sp-disagree', 'agree-mix': 't:verb-with u:sp-disagree', 'turn-take': 'u:sp-interrupt', 'turn-mix': 'u:sp-clarify', 'check-right': 't:tags', 'check-tag': 't:tags',
+      'story-had': 't:had-done', 'story-had-mix': 't:had-done', 'strength-claim': 'u:sp-strengths', 'weakness-honest': 't:have-been-doing u:sp-weakness', 'used-to': 't:past', 'used-to-mix': 't:past',
+      'say-no': 'u:sp-say-no', 'say-no-mix': 't:if u:sp-say-no', 'feedback-give': 'u:sp-give-feedback', 'feedback-take': 'u:sp-review-take', 'should-have': 't:must t:had-done', 'if-had': 't:if',
+      'think-aloud': 'u:sp-think-aloud', 'think-aloud-mix': 'u:sp-think-aloud', 'clarify-ask': 'u:sp-clarify', 'clarify-mix': 'u:sp-clarify', 'dont-know': 'u:sp-dont-know', 'dont-know-mix': 't:if u:sp-dont-know',
+      'contrast-whereas': 't:joining l:linking-words', 'contrast-mix': 't:joining', 'reason-result': 't:joining', 'reason-mix': 't:joining t:ing-to', 'hedge-likely': 't:future', 'hedge-mix': 't:future',
+      'salary-ask': 'u:sp-salary', 'salary-mix': 't:if u:sp-salary', 'ask-them': 'u:sp-your-questions', 'ask-them-mix': 'u:sp-your-questions', 'small-talk': 't:have-been-doing u:sp-small-talk', 'end-well': 'u:sp-open-close',
+      'signpost': 'u:sp-demo', 'signpost-mix': 'u:sp-demo', 'trend-numbers': 't:compare u:sn-numbers-letters', 'trend-mix': 'u:sn-numbers-letters', 'qa-handle': 'u:sp-dont-know', 'qa-mix': 'u:sp-dont-know',
+    },
+    sound: {
+      'v-w': 'sn-v-w', 'tl-v-w': 'sn-v-w', th: 'sn-th-t', 'tl-th': 'sn-th-t', 'p-t-k': 'sn-p-t-k', 't-drop': 'sn-t-d-tip', 's-z': 'sn-s-z', 'z-j': 'sn-z-j', 's-sh': 'sn-s-sh',
+      'ship-sheep': 'sn-ship-sheep', 'tl-ee-i': 'sn-ship-sheep', 'a-e': 'sn-bad-bed', 'er-ar': 'sn-cup-cap-car', 'er-or': 'sn-work-walk', 'long-o': 'sn-day-go',
+      stress: 'sn-word-stress', 's-stress': 'sn-word-stress', 'tl-stress': 'sn-word-stress', compound: 'sn-word-stress', 'tion-ity-ic': 'sn-stress-endings', 'noun-verb': 'sn-stress-noun-verb', 'tech-stress': 'sn-tech-words', 'code-aloud': 'sn-tech-words',
+      ed: 'sn-ending-ed', 'end-clusters': 'sn-clusters', 's-start': 'sn-clusters', 'contrast-stress': 'sn-sentence-stress', 'emph-demo': 'sn-sentence-stress', 'emph-meet': 'sn-sentence-stress', 'particle-stress': 'sn-sentence-stress', 'result-stress': 'sn-sentence-stress',
+      weak: 'sn-weak-forms', 'weak-words': 'sn-weak-forms', 'can-cant': 'sn-weak-forms', linking: 'sn-linking', shadowing: 'sn-linking', 'tl-run': 'sn-linking', 'short-forms': 'sn-short-forms', 'would-short': 'sn-short-forms',
+      'sound-sure': 'sn-tone-fall', 'story-tone': 'sn-tone-fall', 'tone-firm': 'sn-tone-fall', 'tl-tune': 'sn-tone-fall', 'q-tone': 'sn-tone-rise', 'suggest-tone': 'sn-tone-rise', 'tone-meet': 'sn-tone-rise',
+      'long-line': 'sn-pause-pace', 'pace-demo': 'sn-pause-pace', pause: 'sn-pause-pace', 'steady-pace': 'sn-pause-pace', 'speed-clear': 'sn-pause-pace', numbers: 'sn-numbers-letters', 'num-mail': 'sn-numbers-letters', 'spell-out': 'sn-numbers-letters',
+    },
+  };
+  const api = { STAGES, WEEKS, TALKS, RELATED, dayOf, weekOf, DAYS_A_WEEK: 6 };
   if (typeof module !== 'undefined') module.exports = api; else root.EN = Object.assign(root.EN || {}, { plan: api });
 })(typeof self !== 'undefined' ? self : globalThis);
