@@ -2,6 +2,7 @@
 //   frames  a sentence as coloured blocks; blocks slide to their new place when the sentence changes
 //   mouth   a front view of the mouth for one sound (lips, teeth, tongue)
 //   beats   the parts of a word as beats, the strong one bigger
+//   time    a time line for a tense: a point, a span, a habit or a link to now, drawn in
 (function (root) {
   'use strict';
   const EN = root.EN, esc = EN.esc;
@@ -126,38 +127,66 @@
 
   // A time line for a tense. spec: { kind: 'time', frames: [{ tab, say, note, marks: [mark] }] }
   // mark: { k: 'point', at, label } an action at one moment · { k: 'span', from, to, label } an action going on ·
-  //       { k: 'link', from, to } a bridge from an earlier moment to a later one · { k: 'many', from, to, label } a habit.
-  // Positions run from -4 (far past) through 0 (now) to 4 (far future).
+  //       { k: 'link', from, to } a bridge from an earlier moment to a later one (to now, it says the result matters now) ·
+  //       { k: 'many', from, to, label } a habit. Positions run from -4 (far past) through 0 (now) to 4 (far future).
+  // Each frame draws itself in: a point drops onto the line, a span grows from where it starts, a link is drawn as an
+  // arrow, a habit ticks in dot by dot. Tap the picture to play it again. Under reduced motion the end state is shown.
+  let tlN = 0;
   function time(el, spec) {
     let cur = -1;
-    const X = v => 160 + v * 34, Y = 64;
+    const X = v => 170 + v * 37, Y = 78, id = `tl${++tlN}`;
     el.innerHTML = `<div class="fr-tabs" role="group" aria-label="Versions of the sentence">${spec.frames.map((f, i) => `<button type="button" class="pick" data-fr="${i}" aria-pressed="false">${esc(f.tab)}</button>`).join('')}</div>
-      <svg class="tl-svg" viewBox="0 0 320 104" role="img" aria-label="Time line"><line x1="10" y1="${Y}" x2="310" y2="${Y}" class="tl-axis"/><path d="M304 ${Y - 5}l8 5-8 5" class="tl-axis" fill="none"/>
-        <line x1="${X(0)}" y1="${Y - 26}" x2="${X(0)}" y2="${Y + 10}" class="tl-now"/><text x="${X(0)}" y="${Y + 26}" class="tl-cap" text-anchor="middle">now</text>
-        <text x="16" y="${Y + 26}" class="tl-cap">past</text><text x="304" y="${Y + 26}" class="tl-cap" text-anchor="end">future</text><g class="tl-marks"></g></svg>
+      <svg class="tl-svg" viewBox="0 0 340 118" role="img" aria-label="Time line" data-tl-replay>
+        <defs><linearGradient id="${id}g" x1="0" x2="1"><stop offset="0" stop-color="currentColor" stop-opacity=".15"/><stop offset=".5" stop-color="currentColor" stop-opacity=".55"/><stop offset="1" stop-color="currentColor" stop-opacity=".15"/></linearGradient>
+          <marker id="${id}m" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M1 1l8 4-8 4z" class="tl-head"/></marker></defs>
+        <rect x="${X(0)}" y="18" width="${X(4) - X(0) + 14}" height="${Y - 4}" class="tl-fut" rx="10"/>
+        <line x1="12" y1="${Y}" x2="328" y2="${Y}" class="tl-axis" stroke="url(#${id}g)"/>
+        ${[-4, -3, -2, -1, 1, 2, 3, 4].map(v => `<line x1="${X(v)}" y1="${Y - 3}" x2="${X(v)}" y2="${Y + 3}" class="tl-tick"/>`).join('')}
+        <circle cx="${X(0)}" cy="${Y}" r="11" class="tl-pulse"/><line x1="${X(0)}" y1="22" x2="${X(0)}" y2="${Y + 12}" class="tl-now"/>
+        <text x="${X(0)}" y="${Y + 30}" class="tl-cap tl-capnow" text-anchor="middle">now</text>
+        <text x="16" y="${Y + 30}" class="tl-cap">past</text><text x="324" y="${Y + 30}" class="tl-cap" text-anchor="end">future</text><g class="tl-marks"></g></svg>
       <div class="fr-say"><button type="button" class="round" data-fr-say aria-label="Hear the sentence">${PLAY}</button><div><div class="mono fr-text"></div><div class="fr-note"></div></div></div>`;
-    const g = el.querySelector('.tl-marks');
-    const mark = m => {
-      const lab = (x, t) => (t ? `<text x="${Math.max(30, Math.min(290, x))}" y="${Y - 34}" class="tl-lab" text-anchor="middle">${esc(t)}</text>` : '');
-      if (m.k === 'point') return `<circle cx="${X(m.at)}" cy="${Y}" r="7" class="tl-pt"/>${lab(X(m.at), m.label)}`;
-      if (m.k === 'span') return `<rect x="${X(m.from)}" y="${Y - 7}" width="${X(m.to) - X(m.from)}" height="14" rx="7" class="tl-span"/>${lab((X(m.from) + X(m.to)) / 2, m.label)}`;
-      if (m.k === 'many') { let o = ''; for (let v = m.from; v <= m.to; v++) o += `<circle cx="${X(v)}" cy="${Y}" r="4.5" class="tl-pt"/>`; return o + lab((X(m.from) + X(m.to)) / 2, m.label); }
-      if (m.k === 'link') { const a = X(m.from), b = X(m.to); return `<path d="M${a} ${Y - 9} Q${(a + b) / 2} ${Y - 44} ${b} ${Y - 9}" class="tl-link" fill="none"/>`; }
+    const g = el.querySelector('.tl-marks'), svg = el.querySelector('svg');
+    const lab = (x, t, y) => (t ? `<text x="${Math.max(36, Math.min(304, x))}" y="${y || Y - 30}" class="tl-lab" text-anchor="middle">${esc(t)}</text>` : '');
+    // Each mark is one <g> so it can be animated as a whole; `data-a` names how it comes in.
+    const mark = (m, k, all) => {
+      const high = all.filter(o => o.label && o.k !== 'link').length > 1 && k % 2 === 1;     // two labels: the second sits higher
+      const ly = high ? Y - 46 : Y - 26;
+      if (m.k === 'point') return `<g data-a="drop"><circle cx="${X(m.at)}" cy="${Y}" r="12" class="tl-halo"/><circle cx="${X(m.at)}" cy="${Y}" r="7" class="tl-pt"/>${lab(X(m.at), m.label, ly)}</g>`;
+      if (m.k === 'span') return `<g data-a="grow"><rect x="${X(m.from)}" y="${Y - 8}" width="${X(m.to) - X(m.from)}" height="16" rx="8" class="tl-span"/>${lab((X(m.from) + X(m.to)) / 2, m.label, ly - 2)}</g>`;
+      if (m.k === 'many') { let o = ''; for (let v = m.from; v <= m.to; v++) o += `<circle cx="${X(v)}" cy="${Y}" r="5" class="tl-pt tl-dot"/>`; return `<g data-a="tick">${o}${lab((X(m.from) + X(m.to)) / 2, m.label, ly)}</g>`; }
+      if (m.k === 'link') { const a = X(m.from), b = X(m.to), h = Math.min(54, 22 + Math.abs(b - a) / 4); return `<g data-a="draw"><path d="M${a} ${Y - 10} Q${(a + b) / 2} ${Y - 10 - h} ${b - 2} ${Y - 11}" pathLength="1" class="tl-link" fill="none" marker-end="url(#${id}m)"/>${lab((a + b) / 2, m.label, Y - 14 - h / 2 - 8)}</g>`; }
       return '';
     };
+    function play() {
+      const kids = [...g.children];
+      if (still()) return;
+      kids.forEach((n, k) => {
+        const delay = 120 + k * 360, how = n.dataset.a, ease = 'cubic-bezier(.2,.8,.2,1)';
+        const text = n.querySelector('text'); if (text) text.animate([{ opacity: 0, transform: 'translateY(4px)' }, { opacity: 1, transform: 'none' }], { duration: 300, delay: delay + 260, fill: 'backwards', easing: 'ease-out' });
+        if (how === 'drop') { n.querySelectorAll('circle').forEach(c => c.animate([{ opacity: 0, transform: 'translateY(-26px) scale(.4)' }, { opacity: 1, transform: 'translateY(2px) scale(1.12)', offset: 0.7 }, { opacity: 1, transform: 'none' }], { duration: 520, delay, fill: 'backwards', easing: ease })); }
+        if (how === 'grow') n.querySelector('rect').animate([{ transform: 'scaleX(0)', opacity: 0.4 }, { transform: 'scaleX(1)', opacity: 1 }], { duration: 700, delay, fill: 'backwards', easing: ease });
+        if (how === 'tick') n.querySelectorAll('.tl-dot').forEach((c, j) => c.animate([{ opacity: 0, transform: 'scale(0)' }, { opacity: 1, transform: 'scale(1.3)', offset: 0.6 }, { opacity: 1, transform: 'none' }], { duration: 300, delay: delay + j * 70, fill: 'backwards', easing: 'ease-out' }));
+        if (how === 'draw') { const pth = n.querySelector('path'); pth.style.strokeDasharray = '1'; pth.animate([{ strokeDashoffset: 1, opacity: 0.2 }, { strokeDashoffset: 0, opacity: 1 }], { duration: 650, delay, fill: 'backwards', easing: 'ease-in-out' }).onfinish = () => { pth.style.strokeDasharray = ''; }; }
+      });
+      const now = el.querySelector('.tl-pulse');
+      if (now && spec.frames[cur].marks.some(m => (m.k === 'link' && m.to === 0) || (m.k === 'span' && m.to >= 0 && m.from < 0) || (m.k === 'point' && m.at === 0))) now.animate([{ opacity: 0.7, transform: 'scale(.6)' }, { opacity: 0, transform: 'scale(2.1)' }], { duration: 900, delay: 160 + kids.length * 360, easing: 'ease-out' });
+    }
     function show(i) {
       const f = spec.frames[i]; if (!f || i === cur) return;
       cur = i; g.innerHTML = f.marks.map(mark).join('');
-      if (!still()) [...g.children].forEach((n, k) => n.animate([{ opacity: 0, transform: 'translateY(-8px)' }, { opacity: 1, transform: 'none' }], { duration: 380, delay: k * 140, fill: 'backwards', easing: 'ease-out' }));
+      svg.setAttribute('aria-label', `Time line: ${f.note}`);
+      play();
       el.querySelectorAll('[data-fr]').forEach(b => b.setAttribute('aria-pressed', String(Number(b.dataset.fr) === i)));
       el.querySelector('.fr-text').textContent = f.say; el.querySelector('.fr-note').textContent = f.note;
     }
     el.addEventListener('click', e => {
       const t = e.target.closest('[data-fr]'); if (t) { show(Number(t.dataset.fr)); return; }
+      if (e.target.closest('[data-tl-replay]')) { play(); return; }
       if (e.target.closest('[data-fr-say]') && EN.audio) EN.audio.speak(spec.frames[cur].say);
     });
     show(0);
-    return { show };
+    return { show, play };
   }
   const draw = (el, spec) => (spec.kind === 'time' ? time(el, spec) : frames(el, spec));
   EN.anim = { frames, time, draw, mouth, beats, line, MOUTHS };

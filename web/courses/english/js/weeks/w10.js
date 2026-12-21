@@ -46,6 +46,44 @@
       {
         n: 55,
         title: 'Say what was happening',
+        use: [
+          {
+            t: 'build',
+            start: 'The list changed.',
+            why: 'The longer thing takes "was moving"; the short thing that broke into it stays in the plain past: "the list changed", never "was changed".',
+            steps: [
+              {
+                add: 'when I was moving the map',
+                answers: ['The list changed when I was moving the map.', 'When I was moving the map, the list changed.'],
+                bad: ['The list was changed when I was moving the map.', 'The list changed when I was move the map.'],
+              },
+              {
+                add: 'from Mumbai to Pune',
+                answers: [
+                  'The list changed when I was moving the map from Mumbai to Pune.',
+                  'When I was moving the map from Mumbai to Pune, the list changed.',
+                ],
+                bad: [
+                  'The list changed when I am moving the map from Mumbai to Pune.',
+                  'The list was changed when I was moving the map from Mumbai to Pune.',
+                ],
+              },
+              {
+                add: 'suddenly',
+                answers: [
+                  'The list suddenly changed when I was moving the map from Mumbai to Pune.',
+                  'Suddenly the list changed when I was moving the map from Mumbai to Pune.',
+                  'When I was moving the map from Mumbai to Pune, the list suddenly changed.',
+                  'When I was moving the map from Mumbai to Pune, suddenly the list changed.',
+                ],
+                bad: [
+                  'The list was suddenly changed when I was moving the map from Mumbai to Pune.',
+                  'When I was moving the map from Mumbai to Pune, the list suddenly change.',
+                ],
+              },
+            ],
+          },
+        ],
         story: {
           title: 'The wrong city',
           names: ['Vidya', 'Vikram', 'Mumbai', 'Pune', 'Zoya'],
@@ -389,6 +427,38 @@
       {
         n: 56,
         title: 'Ask what was happening',
+        use: [
+          {
+            t: 'upgrade',
+            ask: 'To Vidya, the tester, as a comment on the wrong-city ticket. You want to know what she was doing, and on which network.',
+            plain: 'What you were doing when it happened? You was on wifi?',
+            answers: [
+              'What were you doing when the list changed? Were you on wifi or on mobile data?',
+              'What were you doing when it happened? Were you on wifi?',
+              'Were you on wifi or mobile data? And what were you doing when the list changed?',
+            ],
+            need: [
+              {
+                label: 'Ask what she was doing: "What were you doing...?"',
+                any: ['what were you doing', 'what were you testing', 'what were you trying'],
+              },
+              { label: 'Ask about the network: wifi or mobile data', any: ['wifi', 'wi fi', 'mobile data', 'network'] },
+            ],
+            avoid: [
+              {
+                label: '"were" comes before "you" in a question: "What were you doing?"',
+                begins: ['what you were', 'hi vidya what you were', 'vidya what you were', 'you were on', 'you was'],
+              },
+              { label: '"you" always takes "were": "Were you on wifi?"', any: ['was you', 'you was'] },
+            ],
+            bad: [
+              'What you were doing when it happened? Were you on wifi?',
+              'What were you doing when it happened? Was you on wifi?',
+              'What were you doing when it happened?',
+            ],
+            why: 'To ask about the past, "were" goes before "you", and "you" always takes "were". A tester can answer two short questions in one reply.',
+          },
+        ],
         story: {
           title: 'Questions before the review',
           names: ['Vikram', 'Vidya', 'Mumbai'],
@@ -695,6 +765,41 @@
       {
         n: 57,
         title: 'Say why it happened',
+        use: [
+          {
+            t: 'build',
+            start: 'The build failed.',
+            why: '"although" already holds the "but", so the other half has no "but".',
+            steps: [
+              {
+                add: 'although the tests passed',
+                answers: [
+                  'The build failed although the tests passed.',
+                  'Although the tests passed, the build failed.',
+                  'The build failed, although the tests passed.',
+                ],
+                bad: ['Although the tests passed, but the build failed.', 'Although the tests passed, the build was failed.'],
+              },
+              {
+                add: 'on my laptop',
+                answers: ['The build failed although the tests passed on my laptop.', 'Although the tests passed on my laptop, the build failed.'],
+                bad: ['Although the tests passed on my laptop, but the build failed.', 'The build failed although the tests passed in my laptop.'],
+              },
+              {
+                add: 'on the test server',
+                answers: [
+                  'The build failed on the test server although the tests passed on my laptop.',
+                  'Although the tests passed on my laptop, the build failed on the test server.',
+                  'The build failed on the test server, although the tests passed on my laptop.',
+                ],
+                bad: [
+                  'Although the tests passed on my laptop, but the build failed on the test server.',
+                  'The build failed in the test server although the tests passed on my laptop.',
+                ],
+              },
+            ],
+          },
+        ],
         story: {
           title: 'The Wednesday review',
           names: ['Varsha', 'Mumbai', 'Vikram', 'Pune', 'Kavita'],
@@ -1011,6 +1116,44 @@
       {
         n: 58,
         title: 'Give the full reason',
+        use: [
+          {
+            t: 'upgrade',
+            ask: 'To Zoya, the client\'s manager, in an email. Give the cause of the wrong-city bug, and say that your tests did not catch it.',
+            plain: 'Issue came because of Mumbai answer was slow. Despite of testing, nobody saw it.',
+            answers: [
+              'The bug happened because of the slow Mumbai answer. Despite our tests, nobody saw it at first.',
+              'The bug happened because the Mumbai answer was slow. Despite the tests on my laptop, nobody saw it.',
+              'Because of the slow Mumbai answer, the list showed the wrong city. Although we tested it, nobody saw it at first.',
+            ],
+            need: [
+              { label: 'Give the cause with "because" or "because of"', any: ['because', 'due to', 'the cause', 'caused'] },
+              { label: 'Name it: the slow answer', any: ['slow', 'slower', 'late', 'last'] },
+              { label: 'Give the surprise with "despite" or "although"', any: ['despite', 'in spite of', 'although', 'even though', 'though'] },
+            ],
+            avoid: [
+              { label: '"despite" takes no "of": "despite our tests"', any: ['despite of', 'inspite'] },
+              {
+                label: '"because of" takes a thing, not a sentence: "because the answer was slow"',
+                any: [
+                  'because of the mumbai answer was',
+                  'because of mumbai answer was',
+                  'because of the answer was',
+                  'because of the request was',
+                  'due to mumbai answer was',
+                  'due to the mumbai answer was',
+                ],
+              },
+              { label: '"Issue came" is an Indian habit: say "the bug happened"', any: ['issue came', 'issue come', 'issue has come'] },
+            ],
+            bad: [
+              'The bug happened because of the Mumbai answer was slow. Despite our tests, nobody saw it.',
+              'The bug happened because of the slow answer. Despite of our tests, nobody saw it.',
+              'The bug happened because of the slow Mumbai answer.',
+            ],
+            why: 'A whole sentence takes "because": "because the answer was slow". A thing alone takes "because of" or "despite": "despite our tests", never "despite of".',
+          },
+        ],
         story: {
           title: 'Nobody is racing',
           names: ['Neha', "Vikram's", 'Mumbai', 'Pune', 'Kavita'],
@@ -1323,6 +1466,37 @@
       {
         n: 59,
         title: 'Say what it seems like',
+        use: [
+          {
+            t: 'upgrade',
+            ask: 'To Kavita, on the team chat, after one test of the fix on the slow guest wifi. You are not sure yet.',
+            plain: 'It is 100% fixed. No issue will come now.',
+            answers: [
+              'It seems to work now. The list looks right on both phones.',
+              'It looks fine on the slow wifi, but I want to test it once more.',
+              'It seems to work on the slow wifi. It looks like the app ignores the old answers now.',
+            ],
+            need: [
+              { label: 'Say what you see, not what you are sure of: "seems" or "looks"', any: ['seems', 'looks', 'appears', 'seem to', 'look'] },
+              {
+                label: 'Say where you saw it: the phones, the wifi or the logs',
+                any: ['phone', 'phones', 'wifi', 'wi fi', 'logs', 'network', 'test', 'tests', 'tested', 'testing'],
+              },
+            ],
+            avoid: [
+              {
+                label: 'After one test, do not promise: no "100%" or "no issue"',
+                any: ['100', 'hundred percent', 'no issue', 'never', 'fully fixed', 'completely fixed', 'it is fixed', 'is fixed now'],
+              },
+              {
+                label: 'A describing word needs no "like": "It looks fine", not "looks like fine"',
+                any: ['looks like fine', 'seems like fine', 'looks like stable', 'seems like stable', 'looks like good', 'seems like good', 'is seeming'],
+              },
+            ],
+            bad: ['It is fully fixed now.', 'It looks like fine on the slow wifi.', 'It seems to work.'],
+            why: 'After one test you are not sure yet. "It seems to work" and "it looks fine" keep the report honest; "100% fixed" is a promise.',
+          },
+        ],
         story: {
           title: 'The fix on the slow wifi',
           names: ['Vikram', "Vikram's", 'Tarun', 'Vidya', 'Mumbai', 'Pune', "Sam's"],
@@ -1615,6 +1789,73 @@
       {
         n: 60,
         title: 'Tell the whole story of an incident',
+        use: [
+          {
+            t: 'role',
+            title: 'Close the incident',
+            who: 'Sam, the client',
+            scene: 'Friday, a call with Sam and Zoya about the wrong-city bug. On Tuesday Vidya was moving the map fast. The fix is in, and you have tested it on three phones.',
+            turns: [
+              {
+                they: 'So, Vikram, what happened on Tuesday?',
+                ask: 'Say Vidya was moving the map fast when the list showed the wrong city.',
+                need: [
+                  { label: 'The longer thing: "was moving"', any: ['was moving', 'was dragging', 'was testing', 'was scrolling', 'were moving'] },
+                  { label: 'Join the short thing with "when" or "while"', any: ['when', 'while'] },
+                ],
+                avoid: [
+                  {
+                    label: 'The short thing stays in the plain past: "the list showed"',
+                    any: ['was showed', 'was changed', 'list was show', 'is moving', 'was move'],
+                  },
+                ],
+                model: 'On Tuesday Vidya was moving the map fast when the list showed the wrong city.',
+                bad: ['Vidya moved the map and the list was changed.', 'The wrong city.'],
+              },
+              {
+                they: 'Why did it happen?',
+                ask: 'Say a slow answer came after a fast one, so the root cause was your code, not the server.',
+                need: [
+                  { label: 'Give the reason with "because" or "so"', any: ['because', 'so', 'due to'] },
+                  { label: 'Name the slow answer', any: ['slow', 'late', 'last'] },
+                  { label: 'Own it: my code', any: ['code'] },
+                ],
+                avoid: [
+                  {
+                    label: '"because of" takes a thing, not a sentence',
+                    any: [
+                      'because of a slow answer came',
+                      'because of the slow answer came',
+                      'because of slow answer came',
+                      'because of a slow answer was',
+                    ],
+                  },
+                ],
+                model: 'It happened because a slow answer came after a fast one. So the root cause was my code, not the server.',
+                bad: ['Because of a slow answer came after a fast one.', 'The server was slow.'],
+              },
+              {
+                they: 'And what does it look like now?',
+                ask: 'Say it looks normal now, and that you have tested it on three phones.',
+                need: [
+                  { label: 'Say how it looks: "It looks" or "It seems"', any: ['looks', 'seems'] },
+                  { label: 'Say what you have done: "We\'ve tested it"', any: ['have tested', 'tested'] },
+                  { label: 'Give the number: three phones', any: ['three'] },
+                ],
+                avoid: [
+                  {
+                    label: 'No "like" before a describing word: "It looks normal"',
+                    any: ['looks like normal', 'seems like normal', 'looks like fine', 'is seeming'],
+                  },
+                ],
+                model: 'It looks normal now. We\'ve tested it on three phones.',
+                bad: ['It looks like normal now. We tested on three phones.', 'It is fine.'],
+              },
+            ],
+            end: 'Thank you. You told us the cause, not only the fix.',
+            why: 'An incident in parts: what was going on, why it happened, and how it looks now. The client hears the cause, not only the fix.',
+          },
+        ],
         story: {
           title: 'The cause, not only the fix',
           names: ['Vikram', 'Sam', 'Zoya', 'Vidya', 'Kavita'],

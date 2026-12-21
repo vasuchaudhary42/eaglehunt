@@ -37,6 +37,29 @@
       {
         n: 91,
         title: 'Ask politely for information',
+        use: [
+          {
+            t: 'upgrade',
+            ask: 'To Vivian, your manager, in her room. You want to know when the interview panel is.',
+            plain: 'When is the panel? Tell me.',
+            answers: ['Could you tell me when the panel is?', 'Do you know when the interview panel is?', 'Could you tell me when the panel is, please?'],
+            need: [
+              {
+                label: 'Ask softly: "Could you tell me" or "Do you know"',
+                any: ['could you tell me', 'can you tell me', 'do you know', 'would you know', 'could you let me know', 'may i know'],
+              },
+              { label: 'Ask about the panel', any: ['panel', 'interview', 'interviews'] },
+            ],
+            avoid: [
+              {
+                label: 'Inside the question the thing comes first: "when the panel is"',
+                any: ['when is the panel', 'when is the interview', 'when are the interviews'],
+              },
+            ],
+            bad: ['Can you tell me when is the panel?', 'When is the panel? Tell me.', 'Do you know when is the interview?'],
+            why: 'With a manager, "Could you tell me" is softer than a bare question. After it, the thing comes before "is": "when the panel is".',
+          },
+        ],
         story: {
           title: 'Me? Senior?',
           names: ['Vivian', 'Vikram', 'Varsha', 'Vidya'],
@@ -386,6 +409,37 @@
       {
         n: 92,
         title: 'Ask if something is true',
+        use: [
+          {
+            t: 'build',
+            start: 'Do you know?',
+            why: 'A yes-or-no question inside a sentence takes "if" or "whether", and the thing comes before "will".',
+            steps: [
+              {
+                add: 'it will use our search service',
+                answers: ['Do you know if it will use our search service?', 'Do you know whether it will use our search service?'],
+                bad: ['Do you know will it use our search service?', 'Do you know that will it use our search service?'],
+              },
+              {
+                add: 'the new team',
+                answers: ['Do you know if the new team will use our search service?', 'Do you know whether the new team will use our search service?'],
+                bad: ['Do you know will the new team use our search service?', 'Do you know if the new team it will use our search service?'],
+              },
+              {
+                add: 'Kavita',
+                answers: [
+                  'Kavita, do you know if the new team will use our search service?',
+                  'Kavita, do you know whether the new team will use our search service?',
+                  'Do you know if the new team will use our search service, Kavita?',
+                  'Do you know whether the new team will use our search service, Kavita?',
+                  'Do you know, Kavita, if the new team will use our search service?',
+                  'Do you know, Kavita, whether the new team will use our search service?',
+                ],
+                bad: ['Kavita, do you know will the new team use our search service?', 'Kavita, do you know does the new team use our search service?'],
+              },
+            ],
+          },
+        ],
         story: {
           title: 'No slides',
           names: ['Vikram', 'Kavita', 'Varsha', 'Vivian'],
@@ -747,6 +801,33 @@
       {
         n: 93,
         title: 'Tell someone what was said',
+        use: [
+          {
+            t: 'upgrade',
+            ask: 'To Neha, at your desk. She asks what Vivian told you on Monday. Report two things: the new team, and her advice to apply.',
+            plain: 'Vivian told that there is new team and she said me to apply.',
+            answers: [
+              'Vivian told me that there was a new team, and she said I should apply.',
+              'Vivian said there was a new team. She told me that I should apply.',
+              'She told me that there was a new team, and she said that I should apply.',
+            ],
+            need: [
+              { label: 'Report with "said" or "told me"', any: ['said', 'told me', 'told us'] },
+              { label: 'Give the news: a new team', any: ['new team', 'new role', 'senior'] },
+              { label: 'Give her advice: apply', any: ['apply'] },
+            ],
+            avoid: [
+              { label: '"told" needs a person: "told me that"', any: ['vivian told that', 'she told that', 'vivian told there', 'she told there'] },
+              { label: '"said" takes no person straight after it', any: ['said me', 'said us'] },
+            ],
+            bad: [
+              'Vivian told that there is a new team, and she said me to apply.',
+              'She said me there was a new team and I should apply.',
+              'New team is there, apply.',
+            ],
+            why: '"said" takes the words straight after it; "told" takes a person first. Then the time moves back one step: "there was".',
+          },
+        ],
         story: {
           title: 'What Vivian said',
           names: ['Neha', 'Vikram', 'Vivian', "Vivian's", 'Varsha', 'Kavita', 'Vidya'],
@@ -1161,6 +1242,31 @@
       {
         n: 94,
         title: 'Report questions and requests',
+        use: [
+          {
+            t: 'build',
+            start: 'Varsha asked me.',
+            why: 'A request reported: "asked me to" and the plain verb. A "don\'t" becomes "not to": "told me not to read".',
+            steps: [
+              {
+                add: 'to bring one real number',
+                answers: ['Varsha asked me to bring one real number.'],
+                bad: ['Varsha asked me bring one real number.', 'Varsha asked me that bring one real number.'],
+              },
+              {
+                add: 'told me not to read from a screen',
+                answers: [
+                  'Varsha asked me to bring one real number and told me not to read from a screen.',
+                  'Varsha asked me to bring one real number, and she told me not to read from a screen.',
+                ],
+                bad: [
+                  'Varsha asked me to bring one real number and told me to don\'t read from a screen.',
+                  'Varsha asked me to bring one real number and told me don\'t read from a screen.',
+                ],
+              },
+            ],
+          },
+        ],
         story: {
           title: 'One warning',
           names: ['Varsha', 'Vikram', 'Vidya', 'Tarun', 'Neha'],
@@ -1533,6 +1639,36 @@
       {
         n: 95,
         title: 'Choose the time in a long answer',
+        use: [
+          {
+            t: 'upgrade',
+            ask: 'In a practice walk-through with Vidya. She asks how long you have been on the map view, and when the cache came in.',
+            plain: 'I am working on the map view since April and cache is added in last month.',
+            answers: [
+              'I\'ve been working on the map view since April, and the cache was added in May.',
+              'I have been building the map view since April. The cache was added in May.',
+              'I\'ve worked on the map view since April, and we added the cache in May.',
+            ],
+            need: [
+              { label: 'Up to now takes "have": "I\'ve been working since April"', any: ['i have been', 'i have worked', 'i have built'] },
+              { label: 'Say since when: April', any: ['april'] },
+              { label: 'Say when the cache came: May', any: ['may'] },
+            ],
+            avoid: [
+              {
+                label: 'Not "I am working since": up to now takes "have"',
+                any: ['am working on the map view since', 'am building the map view since', 'am working on it since'],
+              },
+              { label: 'A finished time takes the past: "was added in May"', any: ['cache is added', 'in last month'] },
+            ],
+            bad: [
+              'I am working on the map view since April and cache is added in last month.',
+              'I have been working on the map view since April and the cache is added in May.',
+              'Since April.',
+            ],
+            why: 'Find the time word first: "since April" asks for "I\'ve been working"; "in May" is finished, so the cache "was added".',
+          },
+        ],
         story: {
           title: 'Four sentences, four right times',
           names: ['Vikram', 'Vidya'],
@@ -1904,6 +2040,65 @@
       {
         n: 96,
         title: 'Walk me through your project',
+        use: [
+          {
+            t: 'role',
+            title: 'The questions after the walk-through',
+            who: 'Varsha, the architect',
+            scene: 'Wednesday at three, Vivian\'s room. You walk Varsha and Vivian through the map view at the whiteboard. Varsha asks short, hard questions.',
+            turns: [
+              {
+                they: 'Let us start with some context. What is your part, and since when?',
+                ask: 'Say you have been building the map view since April.',
+                need: [
+                  {
+                    label: 'Up to now takes "have": "I\'ve been building"',
+                    any: ['i have been building', 'i have been working', 'i have built', 'i have worked', 'i have been developing'],
+                  },
+                  { label: 'Say since when: April', any: ['april'] },
+                ],
+                avoid: [
+                  {
+                    label: 'Not "I am building it since": up to now takes "have"',
+                    any: ['i am building the map view since', 'i am working on the map view since', 'i am building it since'],
+                  },
+                ],
+                model: 'I\'ve been building the map view since April.',
+                bad: ['I am building the map view since April.', 'Map view.'],
+              },
+              {
+                they: 'What was the biggest difficulty?',
+                ask: 'Say an old answer replaced a new one while a user was moving the map fast.',
+                need: [
+                  {
+                    label: 'Give the background: "while a user was moving the map"',
+                    any: ['was moving', 'were moving', 'was dragging', 'was scrolling', 'were dragging'],
+                  },
+                  {
+                    label: 'Say what happened: an old answer replaced a new one',
+                    any: ['old answer', 'old result', 'old response', 'older answer', 'old results', 'older result', 'old data'],
+                  },
+                ],
+                avoid: [{ label: '"replaced", not "was replace"', any: ['was replace', 'is replace'] }],
+                model: 'While a user was moving the map fast, an old answer replaced a new one.',
+                bad: ['When user moved the map, old answer was replace.', 'There was one bug.'],
+              },
+              {
+                they: 'Why didn\'t you rewrite the query?',
+                ask: 'Say you chose a cache, and give one reason with one joining word.',
+                need: [
+                  { label: 'Give the choice: a cache', any: ['cache'] },
+                  { label: 'Give the reason: "because", "so" or "as long as"', any: ['because', 'as long as', 'since', 'so', 'that is why'] },
+                  { label: 'One joining word: "because" or "so", not both', re: '^(?!.*\\bbecause\\b.*\\bso\\b)' },
+                ],
+                model: 'We chose a cache because it took two days, not two weeks, and prices stayed live.',
+                bad: ['Because the rewrite was expensive, so we did the cache.', 'Cache was there.'],
+              },
+            ],
+            end: 'Clear. That is the answer I wanted.',
+            why: 'A walk-through answer picks its time by its time word, tells the story with "while", and gives one reason with one joining word.',
+          },
+        ],
         story: {
           title: "Wednesday, three o'clock",
           names: ['Vikram', 'Varsha', 'Vivian'],

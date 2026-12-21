@@ -65,6 +65,59 @@
       {
         n: 49,
         title: 'Say what you have done',
+        use: [
+          {
+            t: 'upgrade',
+            ask: 'On a call with Zoya and two people from Sam\'s team. Zoya asks: "What have you built here, Vikram?"',
+            plain: 'I have worked on the search page only. Nothing big.',
+            answers: [
+              'I\'ve built the search page, and I\'ve written the tests for it.',
+              'I\'ve built the search page, written its tests and fixed the filters.',
+              'I\'ve built the search page and fixed the filters. I\'ve also contributed to the payment page.',
+              'So far I\'ve built the search page and its tests.',
+            ],
+            need: [
+              {
+                label: 'Say what you have done: "I\'ve built", "I\'ve written", "I\'ve fixed"',
+                any: [
+                  'i have built',
+                  'i have written',
+                  'i have fixed',
+                  'i have made',
+                  'i have created',
+                  'i have designed',
+                  'i have developed',
+                  'i have contributed',
+                  'i have also built',
+                ],
+              },
+              { label: 'Name the work: the search page', any: ['search'] },
+            ],
+            avoid: [
+              { label: '"Only" and "nothing big" make real work sound small', any: ['only', 'nothing big', 'just a', 'small work'] },
+              {
+                label: 'No finished time with "have": "I built it in January", "I\'ve built it"',
+                any: [
+                  'have built it in',
+                  'have built it last',
+                  'have built it two',
+                  'have fixed it yesterday',
+                  'have fixed them yesterday',
+                  'page in january',
+                  'page in my first',
+                  'page last',
+                  'page yesterday',
+                  'page two months ago',
+                  'filters yesterday',
+                  'filters last',
+                ],
+              },
+              { label: '"have" takes the third form: "have written", not "have wrote"', any: ['have wrote', 'have builded', 'have did', 'have gave'] },
+            ],
+            bad: ['I\'ve built the search page only.', 'I have wrote the tests and built the search page.', 'I worked on the search page.'],
+            why: 'Your work up to now, with no time, takes "I\'ve" and the third form. Say it plainly: "only" makes your own work sound smaller than it is.',
+          },
+        ],
         story: {
           title: 'Only the search page',
           names: ['Zoya', 'Joshi', 'Vikram', 'Sam', 'Vizag', 'Vidya'],
@@ -418,6 +471,36 @@
       {
         n: 50,
         title: 'Ask about experience',
+        use: [
+          {
+            t: 'build',
+            start: 'I\'ve used a map library.',
+            why: '"never" and "already" sit between "have" and the third form. "at work" is where you do your job.',
+            steps: [
+              {
+                add: 'never',
+                answers: ['I\'ve never used a map library.'],
+                bad: ['I\'ve never use a map library.', 'I\'ve not never used a map library.'],
+              },
+              {
+                add: 'at work',
+                answers: ['I\'ve never used a map library at work.', 'At work, I\'ve never used a map library.'],
+                bad: ['I\'ve never used a map library in work.', 'I\'ve never used a map library on work.'],
+              },
+              {
+                add: 'but I\'ve already read its guide',
+                answers: [
+                  'I\'ve never used a map library at work, but I\'ve already read its guide.',
+                  'At work, I\'ve never used a map library, but I\'ve already read its guide.',
+                ],
+                bad: [
+                  'I\'ve never used a map library at work, but already I\'ve read its guide.',
+                  'I\'ve never used a map library at work, but I\'ve already readed its guide.',
+                ],
+              },
+            ],
+          },
+        ],
         story: {
           title: 'Have you ever?',
           names: ['Sam', 'Vikram', 'Varsha', 'Vidya'],
@@ -729,6 +812,37 @@
       {
         n: 51,
         title: 'Say how long',
+        use: [
+          {
+            t: 'upgrade',
+            ask: 'On a call with Sam, the client. He asks: "How long have you worked in software, Vikram?"',
+            plain: 'I am working in software since four years.',
+            answers: [
+              'I\'ve worked in software for four years.',
+              'I\'ve been in software for four years, and I\'ve been here since January.',
+              'For four years. I\'ve been on this team since January.',
+              'I\'ve worked in software for four years now.',
+            ],
+            need: [
+              {
+                label: 'Give the length with "for": "for four years"',
+                any: ['for four years', 'for 4 years', 'for about four years', 'for nearly four years', 'for almost four years', 'for over four years'],
+              },
+            ],
+            avoid: [
+              {
+                label: '"since" takes a start, like "since January"; a length takes "for"',
+                any: ['since four years', 'since 4 years', 'from four years', 'from 4 years', 'since last four years'],
+              },
+              {
+                label: 'Still true now: "I\'ve worked", not "I am working ... since"',
+                any: ['am working in software', 'am in software since', 'am working here since', 'am working since'],
+              },
+            ],
+            bad: ['I am working in software for four years.', 'I\'ve worked in software since four years.', 'I am in software from four years.'],
+            why: 'Started in the past and still true: "I\'ve worked". "for" takes a length, four years; "since" takes the start, January.',
+          },
+        ],
         story: {
           title: 'Four years',
           names: ['Sam', 'Zoya', 'Vikram', 'Surat', 'Kavita', 'Vivian'],
@@ -1043,6 +1157,30 @@
       {
         n: 52,
         title: 'Ask how long, and say it three ways',
+        use: [
+          {
+            t: 'build',
+            start: 'I haven\'t used React.',
+            why: '"since" takes the start, and a short sentence after it stays in the plain past: "since my internship ended".',
+            steps: [
+              {
+                add: 'since my internship',
+                answers: ['I haven\'t used React since my internship.'],
+                bad: ['I haven\'t used React from my internship.', 'I am not using React since my internship.'],
+              },
+              {
+                add: 'ended',
+                answers: ['I haven\'t used React since my internship ended.'],
+                bad: ['I haven\'t used React since my internship was ended.', 'I haven\'t used React since my internship end.'],
+              },
+              {
+                add: 'in March',
+                answers: ['I haven\'t used React since my internship ended in March.'],
+                bad: ['I haven\'t used React since my internship ended on March.', 'I haven\'t used React since my internship ended at March.'],
+              },
+            ],
+          },
+        ],
         story: {
           title: 'Three ways',
           names: ['Kavita', 'Neha', 'Rao', 'Vikram', 'Tarun', 'React'],
@@ -1375,6 +1513,40 @@
       {
         n: 53,
         title: 'Say what you have been doing',
+        use: [
+          {
+            t: 'upgrade',
+            ask: 'To Varsha, on the team chat at eleven. Your new joiner Neha has had no access since nine.',
+            plain: 'Neha is waiting for access since morning. Kindly do the needful.',
+            answers: [
+              'Hi Varsha, Neha has been waiting for access since nine. Could you give it to her, please?',
+              'Neha has been waiting for access since this morning. Could you give it to her today?',
+              'Hi Varsha, could you give Neha access, please? She\'s been waiting since nine.',
+            ],
+            need: [
+              { label: 'Say how long with "has been waiting"', any: ['has been waiting', 'have been waiting', 'she has been waiting'] },
+              {
+                label: 'Say since when: since nine or since this morning',
+                any: ['since nine', 'since 9', 'since this morning', 'for two hours', 'since 9 am', 'since nine am', 'all morning'],
+              },
+              { label: 'Ask for the access: "could you" or "please"', any: ['could you', 'can you', 'would you', 'please'] },
+            ],
+            avoid: [
+              { label: 'Not "kindly do the needful": say what you need', any: ['kindly', 'do the needful'] },
+              {
+                label: 'Still going on: "has been waiting since", not "is waiting since"',
+                any: ['is waiting since', 'is waiting from', 'waiting from morning', 'waiting from nine'],
+              },
+              { label: '"since morning" is an Indian habit: say "since this morning"', any: ['since morning'] },
+            ],
+            bad: [
+              'Neha is waiting for access since this morning. Could you give it to her?',
+              'Neha has been waiting since morning. Kindly do the needful.',
+              'Could you give Neha access, please?',
+            ],
+            why: 'A wait that started at nine and is still going on: "has been waiting since nine". Then ask for the one thing she needs.',
+          },
+        ],
         story: {
           title: 'Since nine',
           names: ['Kavita', "Neha's", 'Neha', 'Vikram', 'Tarun', 'Git', 'Varsha'],
@@ -1686,6 +1858,69 @@
       {
         n: 54,
         title: 'Say what you have done and what you have been doing',
+        use: [
+          {
+            t: 'role',
+            title: 'The end of Neha\'s first week',
+            who: 'Kavita, your team lead',
+            scene: 'Friday afternoon. Kavita asks what you have done this week. Zoya also wants to know if the first test build is ready for Monday: it has been ready since Wednesday.',
+            turns: [
+              {
+                they: 'Vikram, what have you done this week?',
+                ask: 'Say you have written the first part of the map view.',
+                need: [
+                  {
+                    label: 'A result: "I\'ve written" or "I\'ve finished"',
+                    any: ['have written', 'have built', 'have finished', 'have done', 'have made', 'have completed', 'have coded'],
+                  },
+                  { label: 'Name it: the map view', any: ['map'] },
+                ],
+                avoid: [
+                  {
+                    label: 'A result takes "have" and the third form, with no "been"',
+                    any: ['have been written', 'have been finished', 'have been completed', 'have wrote', 'have been built'],
+                  },
+                ],
+                model: 'I\'ve written the first part of the map view.',
+                bad: ['I have been written the first part of the map view.', 'The map view.'],
+              },
+              {
+                they: 'And what have you been doing this afternoon?',
+                ask: 'Say you have been writing tests for it all afternoon.',
+                need: [
+                  { label: 'How long: "I\'ve been writing"', any: ['have been writing', 'been writing', 'have been testing', 'been adding'] },
+                  { label: 'Say what: tests', any: ['test', 'tests'] },
+                ],
+                avoid: [
+                  {
+                    label: 'Still going on: "I\'ve been writing", not "I am writing ... since"',
+                    any: ['am writing tests since', 'am writing tests from', 'have been wrote', 'have been write'],
+                  },
+                ],
+                model: 'I\'ve been writing tests for it all afternoon.',
+                bad: ['I am writing tests from afternoon.', 'Tests.'],
+              },
+              {
+                they: 'Good. Zoya asks if the first test build is ready for Monday.',
+                ask: 'Say yes: it has been ready since Wednesday.',
+                need: [
+                  { label: 'Give the start: since Wednesday', any: ['since wednesday'] },
+                  { label: 'Say "it has been ready"', any: ['has been ready', 'it has been', 'been ready'] },
+                ],
+                avoid: [
+                  {
+                    label: 'Still true now: "it has been ready since", not "it is ready since"',
+                    any: ['is ready since', 'was ready since', 'is ready from'],
+                  },
+                ],
+                model: 'Yes, it has been ready since Wednesday.',
+                bad: ['Yes, it is ready since Wednesday.', 'Yes, it is ready.'],
+              },
+            ],
+            end: 'Good. Three answers, three different times. Tell Zoya the same.',
+            why: '"I\'ve written" gives a result, "I\'ve been writing" gives how long, and "has been ready since" gives a start that is still true.',
+          },
+        ],
         story: {
           title: 'Four of them',
           names: ["Neha's", 'Neha', 'Vikram', 'Zoya', "Sam's"],

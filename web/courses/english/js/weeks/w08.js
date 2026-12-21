@@ -38,6 +38,36 @@
       {
         n: 43,
         title: 'Compare two things',
+        use: [
+          {
+            t: 'build',
+            start: 'My draft is short.',
+            why: 'A short word takes -er and "than". A word ending in -y turns into -ier, and never takes "more" as well.',
+            steps: [
+              {
+                add: 'than the first one',
+                answers: ['My draft is shorter than the first one.'],
+                bad: ['My draft is short than the first one.', 'My draft is more shorter than the first one.'],
+              },
+              {
+                add: 'and clearer',
+                answers: ['My draft is shorter and clearer than the first one.', 'My draft is shorter than the first one, and clearer.'],
+                bad: ['My draft is shorter and more clearer than the first one.', 'My draft is shorter and clearer then the first one.'],
+              },
+              {
+                add: 'easier to follow',
+                answers: [
+                  'My draft is shorter, clearer and easier to follow than the first one.',
+                  'My draft is shorter than the first one, clearer and easier to follow.',
+                ],
+                bad: [
+                  'My draft is shorter, clearer and more easy to follow than the first one.',
+                  'My draft is shorter, clearer and more easier to follow than the first one.',
+                ],
+              },
+            ],
+          },
+        ],
         story: {
           title: 'The first draft',
           names: ['Vikram', 'Vidya'],
@@ -305,6 +335,86 @@
       {
         n: 44,
         title: 'Say what is best',
+        use: [
+          {
+            t: 'upgrade',
+            ask: 'In an interview. The panel asks: "What is your strongest skill?"',
+            plain: 'I am good in all technologies. Java, React, SQL, everything.',
+            answers: [
+              'My strongest skill is React. I\'m best at building fast pages.',
+              'My strongest skill is SQL. I\'m good at finding slow queries.',
+              'I\'m best at front-end work, and my strongest skill is React.',
+              'My best skill is asking clear questions.',
+            ],
+            need: [
+              { label: 'Pick one with "strongest", "best" or "most"', any: ['strongest', 'best', 'most'] },
+              {
+                label: 'Name the skill',
+                any: [
+                  'react',
+                  'java',
+                  'sql',
+                  'python',
+                  'node',
+                  'testing',
+                  'backend',
+                  'front end',
+                  'frontend',
+                  'debugging',
+                  'questions',
+                  'design',
+                  'pages',
+                  'queries',
+                  'api',
+                  'apis',
+                  'code',
+                  'database',
+                  'databases',
+                  'kotlin',
+                  'golang',
+                  'aws',
+                  'docker',
+                  'javascript',
+                  'typescript',
+                  'angular',
+                  'android',
+                  'ios',
+                  'css',
+                  'spring',
+                  'django',
+                  'communication',
+                  'problem solving',
+                  'explaining',
+                  'performance',
+                  'cloud',
+                  'devops',
+                  'security',
+                  'mobile',
+                  'ui',
+                ],
+              },
+            ],
+            avoid: [
+              { label: 'Pick one skill, not "everything" or "all"', any: ['everything', 'all technologies', 'all skills', 'all of them'] },
+              {
+                label: 'A skill takes "at": "good at React", not "good in React"',
+                any: [
+                  'good in',
+                  'better in',
+                  'best in react',
+                  'best in java',
+                  'best in sql',
+                  'best in python',
+                  'best in testing',
+                  'best in coding',
+                  'expert in everything',
+                ],
+              },
+            ],
+            bad: ['I am good in all technologies.', 'My strongest skill is everything: Java, React and SQL.', 'I\'m best in React.'],
+            why: 'A panel believes one strong skill with a fact more than a list of everything. A skill takes "at": "best at", "good at".',
+          },
+        ],
         story: {
           title: 'The best part',
           names: ['Vikram', 'Kavita'],
@@ -566,6 +676,40 @@
       {
         n: 45,
         title: 'Talk about yourself: I, me, my, mine',
+        use: [
+          {
+            t: 'upgrade',
+            ask: 'On the kickoff call, to the client\'s new team. You give your name and one thing you did with Kavita.',
+            plain: 'Myself Vikram. Me and Kavita fixed the filters.',
+            answers: [
+              'I\'m Vikram. Kavita and I fixed the filters.',
+              'Hi, I\'m Vikram. Kavita and I fixed the filters.',
+              'My name is Vikram, and Kavita and I fixed the filters.',
+              'Hello everyone, I\'m Vikram. Kavita and I fixed the search filters.',
+            ],
+            need: [
+              {
+                label: 'Give your name with "I\'m" or "My name is"',
+                any: ['i am vikram', 'my name is vikram', 'this is vikram', 'vikram here', 'i am vikram verma'],
+              },
+              { label: 'Put yourself second: "Kavita and I"', any: ['kavita and i'] },
+              { label: 'Say what you did: the filters', any: ['filter', 'filters'] },
+            ],
+            avoid: [
+              { label: '"Myself Vikram" is an Indian habit: say "I\'m Vikram"', any: ['myself vikram', 'myself is vikram'] },
+              {
+                label: 'Not "Me and Kavita" or "Myself and Kavita": say "Kavita and I"',
+                any: ['me and kavita', 'myself and kavita', 'kavita and me fixed', 'kavita and myself'],
+              },
+            ],
+            bad: [
+              'Myself Vikram. Kavita and I fixed the filters.',
+              'I\'m Vikram. Me and Kavita fixed the filters.',
+              'I\'m Vikram. Kavita and myself fixed the filters.',
+            ],
+            why: 'Say "I\'m Vikram". With two people, take the other away and listen: "I fixed it", so "Kavita and I fixed it". You go second.',
+          },
+        ],
         story: {
           title: 'The pencil',
           names: ['Vivian', 'Kavita', 'Valsad', 'Surat'],
@@ -823,6 +967,38 @@
       {
         n: 46,
         title: 'Say "one of my..."',
+        use: [
+          {
+            t: 'build',
+            start: 'She tests everything twice.',
+            why: 'After "one of my" the word takes -s, but the sentence is about one person, so the verb keeps its -s too.',
+            steps: [
+              {
+                add: 'One of my colleagues',
+                answers: ['One of my colleagues tests everything twice.'],
+                bad: ['One of my colleague tests everything twice.', 'One of my colleagues test everything twice.'],
+              },
+              {
+                add: 'Vidya',
+                answers: ['One of my colleagues, Vidya, tests everything twice.', 'Vidya, one of my colleagues, tests everything twice.'],
+                bad: ['One of my colleagues, Vidya, test everything twice.', 'One of my colleague, Vidya, tests everything twice.'],
+              },
+              {
+                add: 'before every release',
+                answers: [
+                  'One of my colleagues, Vidya, tests everything twice before every release.',
+                  'Before every release, one of my colleagues, Vidya, tests everything twice.',
+                  'Vidya, one of my colleagues, tests everything twice before every release.',
+                  'Before every release, Vidya, one of my colleagues, tests everything twice.',
+                ],
+                bad: [
+                  'One of my colleagues, Vidya, tests everything twice before every releases.',
+                  'One of my colleagues, Vidya, test everything twice before every release.',
+                ],
+              },
+            ],
+          },
+        ],
         story: {
           title: 'One of my colleagues',
           names: ['Vikram', 'Vidya', 'Surat'],
@@ -1119,6 +1295,44 @@
       {
         n: 47,
         title: 'Answer questions about yourself',
+        use: [
+          {
+            t: 'upgrade',
+            ask: 'To an engineer from the client\'s team, on a call. You want to know which phones their users have.',
+            plain: 'Which phones your users are using?',
+            answers: [
+              'Which phones do your users have?',
+              'Which phones do your users use?',
+              'Which phones are your users using?',
+              'What phones do your users have?',
+            ],
+            need: [
+              { label: 'Ask about the phones', any: ['phone', 'phones', 'devices', 'mobiles'] },
+              {
+                label: 'Put the helper before "your users": "do your users" or "are your users"',
+                any: [
+                  'do your users',
+                  'are your users',
+                  'do most of your users',
+                  'do they',
+                  'are they',
+                  'do most users',
+                  'do people',
+                  'could you tell me',
+                  'can you tell me',
+                ],
+              },
+            ],
+            avoid: [
+              {
+                label: 'In a question the helper comes before the person: "Which phones do your users have?"',
+                begins: ['which phones your users', 'what phones your users', 'which phone your users', 'which devices your users', 'what devices your users'],
+              },
+            ],
+            bad: ['Which phones your users are using?', 'Which phones your users use?', 'Which phones does your users have?'],
+            why: 'A question word goes first, then the helper (do, are), then the person: "Which phones do your users have?"',
+          },
+        ],
         story: {
           title: 'Kavita plays the client',
           names: ['Kavita', 'Vikram', 'Tarun'],
@@ -1470,6 +1684,56 @@
       {
         n: 48,
         title: 'Tell me about yourself',
+        use: [
+          {
+            t: 'role',
+            title: 'Your two minutes on the kickoff call',
+            who: 'Zoya, the client\'s manager',
+            scene: 'Monday the thirty-first, the kickoff call with the client\'s new team. Zoya asks each person to introduce themselves. It is your turn.',
+            turns: [
+              {
+                they: 'Thanks, everyone. Vikram, could you tell us a little about yourself?',
+                ask: 'Give your name and your job, and say where you work.',
+                need: [
+                  { label: 'Give your name', any: ['i am', 'my name is', 'this is'] },
+                  { label: 'Give your job: a web developer', any: ['developer', 'engineer'] },
+                ],
+                avoid: [
+                  { label: '"Myself Vikram" is an Indian habit: say "I\'m Vikram"', any: ['myself vikram', 'myself is'] },
+                  { label: 'A job takes "a": "a web developer"', any: ['i am web developer', 'i am developer', 'am web developer'] },
+                ],
+                model: 'I\'m Vikram Verma, a web developer in Vadodara.',
+                bad: ['Myself Vikram, web developer.', 'I am web developer in Vadodara.'],
+              },
+              {
+                they: 'When did you join the team, and what are you working on now?',
+                ask: 'Say you joined two months ago, and that right now you are checking the new filters.',
+                need: [
+                  { label: 'Say when you joined, with "ago"', any: ['ago'] },
+                  { label: 'Say what you are doing right now', any: ['i am checking', 'i am working', 'i am testing', 'right now'] },
+                ],
+                avoid: [
+                  {
+                    label: 'A finished time takes the plain past: "I joined two months ago"',
+                    any: ['have joined', 'before two months', 'am working here from', 'am working here since'],
+                  },
+                ],
+                model: 'I joined two months ago. Right now I\'m checking the new filters on the search page.',
+                bad: ['I have joined two months ago. Now I check the filters.', 'I joined before two months and I am checking the filters.'],
+              },
+              {
+                they: 'And what is next for you?',
+                ask: 'Say that next month you are going to build the map view.',
+                need: [{ label: 'Give the plan with "going to"', any: ['going to'] }, { label: 'Name it: the map view', any: ['map'] }],
+                avoid: [{ label: 'Use "going to" alone, not "will going to"', any: ['will going', 'going to building', 'going to built'] }],
+                model: 'Next month I\'m going to build the map view.',
+                bad: ['Next month I will going to build the map view.', 'The map view.'],
+              },
+            ],
+            end: 'Thank you, Vikram. Short and clear: that is all we need.',
+            why: 'An introduction in three times: who you are, what you do now, what comes next. Each answer is one or two short sentences.',
+          },
+        ],
         story: {
           title: 'Two minutes on the kickoff call',
           names: ['Vikram', 'Verma', 'Vadodara', 'Valsad', 'Surat', 'Vivian'],

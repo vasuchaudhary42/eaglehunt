@@ -38,6 +38,56 @@
       {
         n: 121,
         title: 'Think aloud from the first line',
+        use: [
+          {
+            t: 'build',
+            start: 'I loop over the list.',
+            why: 'Say the plan before your hands move. After "I\'m going to" comes the plain verb, and you keep numbers "in a hash map".',
+            steps: [
+              {
+                add: 'I\'m going to',
+                answers: ['I\'m going to loop over the list.'],
+                bad: ['I\'m going to looping over the list.', 'I\'m going to loops over the list.'],
+              },
+              {
+                add: 'once',
+                answers: ['I\'m going to loop over the list once.'],
+                bad: ['I\'m going to loop over the list for once.', 'I\'m going to looping over the list once.'],
+              },
+              {
+                add: 'and keep the numbers in a hash map',
+                answers: ['I\'m going to loop over the list once and keep the numbers in a hash map.'],
+                bad: [
+                  'I\'m going to loop over the list once and keeping the numbers in a hash map.',
+                  'I\'m going to loop over the list once and take one hash map.',
+                ],
+              },
+            ],
+          },
+          {
+            t: 'upgrade',
+            ask: 'To Tarun, playing the interviewer, who says: "I can\'t hear you thinking."',
+            plain: 'Wait, I am writing the code, I will tell after.',
+            answers: [
+              'Let me start with the brute force: two loops, so O of n squared. Then I\'ll improve it.',
+              'Let me start with the brute force. For each number, I loop over the rest and check the sum.',
+              'I\'m going to start with the brute force, and then I\'ll improve it with a hash map.',
+            ],
+            need: [
+              { label: 'Say the plan: "let me" or "I\'m going to"', any: ['let me', 'let us', 'i am going to', 'first i will', 'i will start'] },
+              {
+                label: 'Name the first step: the brute force or a loop',
+                any: ['brute force', 'loop', 'loops', 'every pair', 'hash map', 'each number'],
+              },
+            ],
+            avoid: [
+              { label: '"let me" takes the plain verb, with no "to"', any: ['let me to'] },
+              { label: 'Not "I will tell after": say it now', any: ['tell after', 'tell you after', 'tell you later'] },
+            ],
+            bad: ['Wait, I am writing the code, I will tell you after.', 'Let me to start with the brute force.'],
+            why: 'In a coding round the interviewer marks only what she hears. Say the first step aloud before you type it.',
+          },
+        ],
         story: {
           title: "I can't hear you thinking",
           names: ['Tarun', 'Vikram'],
@@ -356,6 +406,49 @@
       {
         n: 122,
         title: 'Change your mind out loud',
+        use: [
+          {
+            t: 'build',
+            start: 'I\'ll return null.',
+            why: 'A case you plan for keeps the "if" part in the present, even about later: "if the list is empty", never "will be".',
+            steps: [
+              {
+                add: 'if the list is empty',
+                answers: ['If the list is empty, I\'ll return null.', 'I\'ll return null if the list is empty.'],
+                bad: ['If the list will be empty, I\'ll return null.', 'If list is empty, I\'ll return null.'],
+              },
+              {
+                add: 'or has one id',
+                answers: ['If the list is empty or has one id, I\'ll return null.', 'I\'ll return null if the list is empty or has one id.'],
+                bad: ['If the list will be empty or has one id, I\'ll return null.', 'If the list is empty or will have one id, I\'ll return null.'],
+              },
+            ],
+          },
+          {
+            t: 'upgrade',
+            ask: 'To Neha, playing the interviewer: drop your sorting idea out loud, and give the new plan',
+            plain: 'I am thinking to sort it. No no, not sorting.',
+            answers: [
+              'Actually, let me not sort it, because it changes the input. Instead, I\'ll keep a set of the ids I\'ve seen.',
+              'I was thinking of sorting it, but I\'m not going to, because sorting changes the input. Instead, I\'ll use a set.',
+              'Actually, I\'m not going to sort it. It\'s n log n, and it changes the input. I\'ll keep a set instead.',
+            ],
+            need: [
+              {
+                label: 'Drop the idea clearly: "actually", "let me not" or "I\'m not going to"',
+                any: ['actually', 'let me not', 'not going to', 'instead'],
+              },
+              { label: 'Give the new plan: a set', any: ['set', 'hash map'] },
+            ],
+            avoid: [
+              { label: '"thinking of" takes -ing: "thinking of using"', any: ['thinking to'] },
+              { label: 'After "let me" comes "not", never "don\'t"', any: ['let me do not'] },
+              { label: 'Not "no no": say "Actually"', any: ['no no'] },
+            ],
+            bad: ['I am thinking to sort it. No no, I will use a set.', 'Let me don\'t sort it, I\'ll use a set.'],
+            why: 'Changing your mind is fine in an interview, if you say it: drop the old idea with "Actually", then give the new plan and the reason.',
+          },
+        ],
         story: {
           title: 'Twice in one answer',
           names: ['Neha', 'Vikram'],
@@ -660,6 +753,35 @@
       {
         n: 123,
         title: 'Ask before you type',
+        use: [
+          {
+            t: 'upgrade',
+            ask: 'To Grace on video, after she gives the sorted prices problem, before you type a line',
+            plain: 'I did not understand. What I should return?',
+            answers: [
+              'Before I start, could I clarify a few things? Can the input be empty? Should I return the positions or the prices?',
+              'Could I clarify one thing? What should I return: the positions or the prices?',
+              'Can the input be empty? And should I return the positions or the prices?',
+            ],
+            need: [
+              {
+                label: 'Ask about one exact point: the input or what to return',
+                any: ['input', 'empty', 'return', 'positions', 'prices', 'sorted', 'assume'],
+              },
+              {
+                label: 'Ask with the helper first: can, could, should, do',
+                begins: ['can', 'could', 'should', 'do', 'does', 'is', 'are', 'what should', 'before i start', 'and should', 'and can'],
+              },
+            ],
+            avoid: [
+              { label: '"What should I return?": the helper comes before the person', begins: ['what i should', 'how i should', 'where i should'] },
+              { label: 'Not "I did not understand": ask about the exact point', any: ['i did not understand'] },
+              { label: 'One helper is enough: "Can the input be empty?"', any: ['does the input can', 'does it can'] },
+            ],
+            bad: ['I did not understand. What I should return?', 'Does the input can be empty? What I should return?'],
+            why: '"I did not understand" stops the interview. A clear question about one point shows that you plan before you type.',
+          },
+        ],
         story: {
           title: 'Hands off the keyboard',
           names: ['Grace', 'Thomas', 'Vikram'],
@@ -1019,6 +1141,58 @@
       {
         n: 124,
         title: 'Check the problem with your own words',
+        use: [
+          {
+            t: 'build',
+            start: 'The prices are sorted.',
+            why: 'Say the problem back before you type. It is "correctly", with -ly, because it says how you understand.',
+            steps: [
+              {
+                add: 'if I understand correctly',
+                answers: [
+                  'If I understand correctly, the prices are sorted.',
+                  'So, if I understand correctly, the prices are sorted.',
+                  'The prices are sorted, if I understand correctly.',
+                ],
+                bad: ['If I understood correct, the prices are sorted.', 'If I understand correct, the prices are sorted.'],
+              },
+              {
+                add: 'from low to high',
+                answers: ['If I understand correctly, the prices are sorted from low to high.'],
+                bad: [
+                  'If I understand correctly, the prices are sorted from low till high.',
+                  'If I understand correct, the prices are sorted from low to high.',
+                ],
+              },
+            ],
+          },
+          {
+            t: 'upgrade',
+            ask: 'To Grace: ask whether two hotels can have the same price',
+            plain: 'Can you tell me are two hotels having same price?',
+            answers: [
+              'Could you tell me whether two hotels can have the same price?',
+              'Could you tell me if two hotels can have the same price?',
+              'Can two hotels have the same price?',
+            ],
+            need: [
+              { label: 'Ask about the same price', any: ['same price'] },
+              {
+                label: 'Make it a question to Grace',
+                any: ['could you tell me', 'can you tell me', 'can two', 'could two', 'is it possible', 'do you know', 'may two'],
+              },
+            ],
+            avoid: [
+              {
+                label: 'After "could you tell me", keep the plain order: "whether two hotels can"',
+                any: ['tell me can', 'tell me are', 'tell me is', 'tell me do', 'tell me will'],
+              },
+              { label: 'Not "having": say "have"', any: ['having same', 'having the same'] },
+            ],
+            bad: ['Can you tell me, are two hotels having the same price?', 'Could you tell me can two hotels have the same price?'],
+            why: 'After "Could you tell me", the question turns back into a plain line: "whether two hotels can have". A short direct question works too.',
+          },
+        ],
         story: {
           title: 'Said back, then typed',
           names: ['Vikram', 'Grace'],
@@ -1365,6 +1539,45 @@
       {
         n: 125,
         title: "Say \"I don't know\" with a plan",
+        use: [
+          {
+            t: 'build',
+            start: 'I haven\'t used Kafka.',
+            why: 'A bare "no" ends the answer. Add "but" and what you have done, and the no becomes a strength.',
+            steps: [
+              {
+                add: 'but I\'ve built a simple queue',
+                answers: ['I haven\'t used Kafka, but I\'ve built a simple queue.'],
+                bad: ['I didn\'t use Kafka ever, but I\'ve built a simple queue.', 'I haven\'t used Kafka, but I have build a simple queue.'],
+              },
+              {
+                add: 'for our booking e-mails',
+                answers: ['I haven\'t used Kafka, but I\'ve built a simple queue for our booking e-mails.'],
+                bad: [
+                  'I haven\'t used Kafka, but I have build a simple queue for our booking e-mails.',
+                  'I didn\'t use Kafka ever, but I\'ve built a simple queue for our booking e-mails.',
+                ],
+              },
+            ],
+          },
+          {
+            t: 'upgrade',
+            ask: 'To Grace, who asks what happens in your queue to a message that fails three times. You are not sure.',
+            plain: 'I am not having any idea about it.',
+            answers: [
+              'Honestly, I\'m not sure. I\'d have to check.',
+              'I\'m not sure, and I don\'t want to guess. Here\'s how I\'d find out: I\'d fail one message on purpose and watch where it goes.',
+              'Honestly, I\'m not sure. I think it goes to a separate list, but I\'d have to check.',
+            ],
+            need: [
+              { label: 'Say honestly that you are not sure', any: ['not sure', 'do not know', 'not certain', 'cannot say'] },
+              { label: 'Give a way forward: check, find out or test it', any: ['check', 'find out', 'test', 'look it up', 'try it', 'on purpose'] },
+            ],
+            avoid: [{ label: '"I am not having any idea" is not English: say "I\'m not sure"', any: ['not having any idea', 'not having idea'] }],
+            bad: ['I am not having any idea about it.', 'I don\'t know.', 'I think it goes to some list only.'],
+            why: 'Never guess to fill a silence. "I\'m not sure" with a way to find out is an honest, strong answer, and interviewers notice it.',
+          },
+        ],
         story: {
           title: 'Minute forty',
           names: ['Grace', 'Vikram', 'Kafka'],
@@ -1715,6 +1928,65 @@
       {
         n: 126,
         title: 'What you would do next',
+        use: [
+          {
+            t: 'role',
+            title: 'The last five minutes',
+            who: 'Grace Thomas, the interviewer',
+            scene: 'Thursday, the end of your technical round with Grace on video. The code works. Now she asks about a tool you have never used.',
+            turns: [
+              {
+                they: 'Have you had any exposure to Kafka?',
+                ask: 'Say no honestly, then say what you have done that is close to it.',
+                need: [
+                  {
+                    label: 'Say honestly that you have not used it',
+                    any: ['have not used', 'have never used', 'have not worked', 'have never worked', 'no i have not', 'not used'],
+                  },
+                  { label: 'Add what you have done: a simple queue', any: ['queue', 'similar', 'the idea'] },
+                ],
+                avoid: [
+                  {
+                    label: 'Say "I haven\'t used it", not "I didn\'t use it ever"',
+                    any: ['did not use it ever', 'did not use kafka ever', 'not having'],
+                  },
+                ],
+                model: 'No, I haven\'t used it. But I\'ve built a simple queue for our booking e-mails, so I know the idea.',
+                bad: ['No, I didn\'t use it ever.', 'I don\'t know Kafka.'],
+              },
+              {
+                they: 'If you joined the new team and needed Kafka next month, what would you do?',
+                ask: 'Give your first two steps, in order.',
+                need: [
+                  { label: 'Say what you would do: "I\'d" or "I would"', any: ['i\'d', 'i would', 'id'] },
+                  { label: 'Put the steps in order: first, then', any: ['first', 'then', 'after that', 'start with'] },
+                ],
+                avoid: [
+                  {
+                    label: 'After "would", the plain verb: "I\'d learn", never "would learned"',
+                    any: ['would learned', 'would asked', 'would went', 'would built'],
+                  },
+                  { label: 'Keep "will" out of the "if" part', any: ['if i will need'] },
+                ],
+                model: 'First, I\'d go through the official tutorial, like a beginner. Then I\'d build a small test project.',
+                bad: ['I will learn it.', 'First I would learned the basics, then I would asked Tarun.'],
+              },
+              {
+                they: 'And if you got stuck?',
+                ask: 'Say who you would go to, and why that person.',
+                need: [
+                  { label: 'Say what you would do: "I\'d" or "I would"', any: ['i\'d', 'i would', 'id'] },
+                  { label: 'Say who you would go to', any: ['tarun', 'someone', 'a colleague', 'the team', 'pair', 'ask'] },
+                ],
+                avoid: [{ label: 'After "would", the plain verb', any: ['would asked', 'would paired', 'would went'] }],
+                model: 'If I got stuck, I\'d pair with someone who has used it. I\'d probably ask Tarun first, because he runs our e-mail service.',
+                bad: ['I will manage.', 'I would asked my senior.'],
+              },
+            ],
+            end: 'You sound keen. Good. Any questions for me?',
+            why: 'An honest "no", then a real plan with "I\'d": that is how you answer about a tool you have not used, without guessing.',
+          },
+        ],
         story: {
           title: 'The last five minutes',
           names: ['Grace', 'Vikram', 'Kafka', 'Tarun', 'Neha', 'Rahul'],

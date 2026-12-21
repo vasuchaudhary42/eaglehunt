@@ -37,6 +37,59 @@
       {
         n: 115,
         title: 'Tell a story in the right order',
+        use: [
+          {
+            t: 'build',
+            start: 'She had written a bug report.',
+            why: 'The main line of the story is "I looked". What came before it steps back with "had", and the third form follows: "had written".',
+            steps: [
+              {
+                add: 'already',
+                answers: ['She had already written a bug report.'],
+                bad: ['She had already wrote a bug report.', 'She was already written a bug report.'],
+              },
+              {
+                add: 'by the time I looked',
+                answers: ['By the time I looked, she had already written a bug report.', 'She had already written a bug report by the time I looked.'],
+                bad: ['By the time I looked, she already wrote a bug report.', 'By the time I looked, she had already wrote a bug report.'],
+              },
+              {
+                add: 'with the steps',
+                answers: [
+                  'By the time I looked, she had already written a bug report with the steps.',
+                  'She had already written a bug report with the steps by the time I looked.',
+                ],
+                bad: [
+                  'By the time I looked, she had already writing a bug report with the steps.',
+                  'By the time I looked, she already wrote a bug report with the steps.',
+                ],
+              },
+            ],
+          },
+          {
+            t: 'upgrade',
+            ask: 'To the panel: open your April bug story with the situation, in one sentence',
+            plain: 'Myself Vikram, and one bug was there in April in map.',
+            answers: [
+              'In April, our map showed users hotels from the wrong city.',
+              'In April, users who moved the map from Mumbai to Pune still saw Mumbai hotels.',
+              'In April, we had a bug: the list showed hotels from the wrong city.',
+            ],
+            need: [
+              { label: 'Say when: April', any: ['april'] },
+              { label: 'Say what went wrong', any: ['wrong city', 'mumbai', 'wrong hotels', 'showed', 'wrong results'] },
+            ],
+            avoid: [
+              {
+                label: '"A bug was there" is a habit: say what happened',
+                any: ['one bug was there', 'a bug was there', 'an issue was there', 'one issue was there'],
+              },
+              { label: 'Not "myself": the panel knows your name', begins: ['myself'] },
+            ],
+            bad: ['Myself Vikram, and in April one bug was there.', 'One bug was there in April in the map.'],
+            why: 'A panel remembers a story that starts with a time and a clear problem. "A bug was there" makes them ask "what bug?"',
+          },
+        ],
         story: {
           title: 'The bug in April',
           names: ['Vivian', 'Rahul', 'Grace', 'Vikram', 'Vidya', 'Mumbai', 'Pune'],
@@ -393,6 +446,49 @@
       {
         n: 116,
         title: 'Tell the story with no gaps',
+        use: [
+          {
+            t: 'build',
+            start: 'We tested it.',
+            why: 'For "not" in a story\'s step back, add n\'t to "had" and keep the third form: "hadn\'t tested". Never "didn\'t had".',
+            steps: [
+              { add: 'hadn\'t', answers: ['We hadn\'t tested it.'], bad: ['We didn\'t had tested it.', 'We hadn\'t test it.'] },
+              {
+                add: 'on old phone browsers',
+                answers: ['We hadn\'t tested it on old phone browsers.'],
+                bad: ['We hadn\'t tested it on old phone browser.', 'We hadn\'t test it on old phone browsers.'],
+              },
+              {
+                add: 'before the release',
+                answers: ['We hadn\'t tested it on old phone browsers before the release.', 'Before the release, we hadn\'t tested it on old phone browsers.'],
+                bad: [
+                  'We didn\'t tested it on old phone browsers before the release.',
+                  'We hadn\'t tested it on old phone browsers before the release only.',
+                ],
+              },
+            ],
+          },
+          {
+            t: 'upgrade',
+            ask: 'To Kavita, who asks: "You said we six times. What did you do on the release night?"',
+            plain: 'We handled it, we found it, we fixed it.',
+            answers: [
+              'I stayed calm and handled the roll-back: the feature was off in four minutes.',
+              'By the time Vidya called me, I had already opened the logs. Then I handled the roll-back.',
+              'I handled the roll-back myself, and the feature was off in four minutes.',
+            ],
+            need: [
+              { label: 'Say "I" for your own part', any: ['i'] },
+              {
+                label: 'Say one thing you did: the roll-back or the logs',
+                any: ['roll back', 'rollback', 'rolled back', 'logs', 'turned', 'switched', 'feature off', 'was off'],
+              },
+            ],
+            avoid: [{ label: 'Not "myself" in place of "I"', any: ['myself handled', 'myself did', 'myself opened'] }],
+            bad: ['We handled it and we fixed it.', 'Myself handled the roll-back that night.'],
+            why: 'A panel hires you, not the team. Say "we" for the team\'s work, and "I" for the part you did, with one fact.',
+          },
+        ],
         story: {
           title: 'And then?',
           names: ['Kavita', 'Vikram', 'Vidya', 'Android'],
@@ -760,6 +856,55 @@
       {
         n: 117,
         title: 'Say what you are good at',
+        use: [
+          {
+            t: 'build',
+            start: 'I read the logs.',
+            why: '"tend to" with the plain verb says what you usually do. It sounds honest, and it shows a strength without boasting.',
+            steps: [
+              { add: 'tend to', answers: ['I tend to read the logs.'], bad: ['I tend to reading the logs.', 'I am tending to read the logs.'] },
+              {
+                add: 'line by line',
+                answers: ['I tend to read the logs line by line.'],
+                bad: ['I tend to read the logs line to line.', 'I tend to reading the logs line by line.'],
+              },
+              {
+                add: 'before I change any code',
+                answers: ['I tend to read the logs line by line before I change any code.', 'Before I change any code, I tend to read the logs line by line.'],
+                bad: [
+                  'I tend to read the logs line by line before I will change any code.',
+                  'I tend to read the logs line by line before I changed any code.',
+                ],
+              },
+            ],
+          },
+          {
+            t: 'upgrade',
+            ask: 'To the panel, who asks: "What are your strengths?"',
+            plain: 'I am hard-working, quick learner and team player.',
+            answers: [
+              'I\'m good at finding the cause of a problem. For example, in April I found the cause of the wrong-city bug in one hour.',
+              'One of my strengths is that I\'m thorough: I tend to read the logs line by line before I change any code.',
+              'I\'m good at finding the cause of a bug. I tend to read the logs before I change any code.',
+            ],
+            need: [
+              {
+                label: 'Name one strength: "I\'m good at" or "one of my strengths"',
+                any: ['good at', 'one of my strengths', 'my strength is', 'i am thorough', 'i am strong at'],
+              },
+              {
+                label: 'Prove it: an example or what you do',
+                any: ['for example', 'for instance', 'in april', 'last month', 'i found', 'i tend to', 'line by line'],
+              },
+            ],
+            avoid: [
+              { label: 'Not the list everyone says', any: ['hard working', 'quick learner', 'team player'] },
+              { label: '"good at" takes an -ing word', any: ['good in', 'good at find', 'good at solve', 'good at debug'] },
+            ],
+            bad: ['I am hard-working, a quick learner and a team player.', 'I am good in finding bugs, for example in April.'],
+            why: 'Everyone says "hard-working". One strength with one real example is the answer a panel remembers.',
+          },
+        ],
         story: {
           title: 'Prove it',
           names: ['Vivian', 'Rahul', 'Vikram'],
@@ -1105,6 +1250,82 @@
       {
         n: 118,
         title: 'Talk about a weakness honestly',
+        use: [
+          {
+            t: 'build',
+            start: 'I\'ve been planning my workload.',
+            why: 'A change that started in the past and still goes on takes "since" and "I\'ve been". "From June" is a habit; say "since June".',
+            steps: [
+              {
+                add: 'since June',
+                answers: ['Since June, I\'ve been planning my workload.', 'I\'ve been planning my workload since June.'],
+                bad: ['I am planning my workload since June.', 'I\'ve been planning my workload from June.'],
+              },
+              {
+                add: 'on Monday mornings',
+                answers: ['Since June, I\'ve been planning my workload on Monday mornings.', 'I\'ve been planning my workload on Monday mornings since June.'],
+                bad: ['Since June, I\'ve been planning my workload in Monday mornings.', 'Since June, I am planning my workload on Monday mornings.'],
+              },
+            ],
+          },
+          {
+            t: 'role',
+            title: 'Strengths, then the hard one',
+            who: 'Vivian, playing Rahul from the panel',
+            scene: 'Thursday, a meeting room. Vivian plays Rahul and asks the two questions every panel asks. You have one real example for each.',
+            turns: [
+              {
+                they: 'So, Vikram. What are your strengths?',
+                ask: 'Give one strength, not a list.',
+                need: [
+                  {
+                    label: 'Name one strength: "I\'m good at" or "one of my strengths"',
+                    any: ['good at', 'one of my strengths', 'my strength is', 'i am thorough', 'i am strong at'],
+                  },
+                ],
+                avoid: [
+                  { label: 'Not the list everyone says', any: ['hard working', 'quick learner', 'team player'] },
+                  { label: '"good at" takes an -ing word', any: ['good in', 'good at find', 'good at solve', 'good at debug'] },
+                ],
+                model: 'I\'m good at finding the cause of a problem.',
+                bad: ['I\'m hard-working, a quick learner and a team player.', 'I am good in finding bugs.'],
+              },
+              {
+                they: 'Everyone says that. Prove it.',
+                ask: 'Give one real example with a number, and say what came of it.',
+                need: [
+                  {
+                    label: 'Start the proof: "for example", or when it happened',
+                    any: ['for example', 'for instance', 'in april', 'last month', 'once', 'in march', 'in may'],
+                  },
+                  { label: 'Give a number', any: ['one', 'two', 'three', 'four', 'five', 'an hour', 'a day', 'percent'] },
+                ],
+                model: 'For example, in April I found the cause of the wrong-city bug in one hour.',
+                bad: ['I always find bugs fast.', 'For example, I am good at it.'],
+              },
+              {
+                they: 'Good. And your weaknesses?',
+                ask: 'Give one honest weakness, and say what you have been doing about it since June.',
+                need: [
+                  { label: 'Name one weakness', any: ['weaknesses', 'weakness', 'i take on too much', 'i find it hard'] },
+                  {
+                    label: 'Say what you have been doing since then',
+                    any: ['i have been', 'since june', 'since then', 'i am working on', 'i have started'],
+                  },
+                ],
+                avoid: [
+                  { label: '"I work too hard" is the answer nobody believes', any: ['work too hard'] },
+                  { label: 'After "one of my", say "weaknesses"', any: ['one of my weakness is', 'one of my weakness i'] },
+                  { label: 'After "working on", use -ing, with no "to"', any: ['working on to'] },
+                ],
+                model: 'One of my weaknesses is that I take on too much. Since June, I\'ve been planning my workload on Monday mornings.',
+                bad: ['My weakness is that I work too hard.', 'One of my weakness is I take on too much, and I am working on to improve it.'],
+              },
+            ],
+            end: 'That\'s real. It has an example, a change and an end. Keep it.',
+            why: 'One strength with proof, and one real weakness with what you do about it: both answers need a fact, not a list of adjectives.',
+          },
+        ],
         story: {
           title: 'The honest one',
           names: ['Vivian', 'Vikram'],
@@ -1420,6 +1641,43 @@
       {
         n: 119,
         title: 'Say how things used to be',
+        use: [
+          {
+            t: 'build',
+            start: 'I wrote tests.',
+            why: 'An old habit that has changed: "used to". With "didn\'t", drop the d: "didn\'t use to write".',
+            steps: [
+              {
+                add: 'didn\'t use to',
+                answers: ['I didn\'t use to write tests.'],
+                bad: ['I didn\'t used to write tests.', 'I didn\'t use to wrote tests.'],
+              },
+              {
+                add: 'at the agency',
+                answers: ['At the agency, I didn\'t use to write tests.', 'I didn\'t use to write tests at the agency.'],
+                bad: ['At the agency, I didn\'t used to write tests.', 'At the agency, I am not used to write tests.'],
+              },
+            ],
+          },
+          {
+            t: 'upgrade',
+            ask: 'To Rahul in the interview, who asks: "How has your work changed since the agency in Surat?"',
+            plain: 'Before I was building small sites alone, now team is there.',
+            answers: [
+              'At the agency I used to build small sites alone. Now I work on one big product with a team.',
+              'I used to work alone at the agency, and nobody used to review my code. Now my code is reviewed every day.',
+              'I used to build small sites alone. Now I work with a team, and every change is reviewed.',
+            ],
+            need: [{ label: 'Say the old way with "used to"', any: ['used to'] }, { label: 'Say how it is now', any: ['now', 'today', 'these days'] }],
+            avoid: [
+              { label: '"used to" has a d in a plain sentence', any: ['i use to'] },
+              { label: 'Not "team is there": say what you do now', any: ['team is there'] },
+              { label: 'For an old habit, say "I used to", not "I am used to"', any: ['i am used to build', 'i am used to work', 'i was used to'] },
+            ],
+            bad: ['Before I was building small sites alone, now the team is there.', 'I use to work alone, now I work in a team.'],
+            why: 'Then and now, side by side: "I used to" for the old way, "Now I" for today. The change is what the panel wants to hear.',
+          },
+        ],
         story: {
           title: 'Round one: then and now',
           names: ['Vikram', 'Rahul', 'Iyer', 'Grace', 'Thomas', 'Surat', 'Sam'],
@@ -1735,6 +1993,25 @@
       {
         n: 120,
         title: 'Then and now, in one story',
+        use: [
+          {
+            t: 'upgrade',
+            ask: 'To Grace, who asks: "Tell me about a time you helped someone grow."',
+            plain: 'I helped Neha a lot, she is good now.',
+            answers: [
+              'I was her mentor. I set up two pairing hours a week, and she became more independent.',
+              'When Neha joined, she had never worked on a product this big. I set up two pairing hours a week, and by the end of June she sent her first client mail on her own.',
+              'She had never worked on a product this big, so I set up two pairing hours a week. Now she sends client mails on her own.',
+            ],
+            need: [
+              { label: 'Say what you did', any: ['pairing', 'i set up', 'mentor', 'mentored', 'guidance', 'i showed', 'i taught'] },
+              { label: 'Say the result', any: ['on her own', 'independent', 'first client mail', 'confidence', 'by herself', 'by the end of june'] },
+            ],
+            avoid: [{ label: 'Not "a lot": say what you did', any: ['helped neha a lot', 'helped her a lot'] }],
+            bad: ['I helped her a lot. Now she is good.', 'I helped Neha a lot and she is independent.'],
+            why: 'A "helped someone grow" answer needs the start, what you did and the result. "A lot" gives the panel nothing to check.',
+          },
+        ],
         story: {
           title: 'The story through the glass',
           names: ['Grace', 'Neha', 'Rahul', 'Vikram'],

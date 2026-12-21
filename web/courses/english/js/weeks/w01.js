@@ -33,6 +33,52 @@
       {
         n: 1,
         title: 'Say who you are',
+        use: [
+          {
+            t: 'upgrade',
+            ask: 'Your first team meeting. Vivian, your manager, asks you to say who you are.',
+            plain: 'Myself Vikram, web developer.',
+            answers: [
+              'I\'m Vikram Verma. I\'m a web developer.',
+              'My name is Vikram Verma, and I am a web developer.',
+              'Hello, everyone. I am Vikram, and I am a web developer.',
+            ],
+            need: [
+              { label: 'Say your name with "I am" or "My name is"', any: ['i am vikram', 'my name is vikram', 'this is vikram'] },
+              {
+                label: 'Say your job with "a": a web developer',
+                any: ['a web developer', 'a developer', 'a new developer', 'the new developer', 'the new web developer', 'a frontend developer'],
+              },
+            ],
+            avoid: [{ label: '"Myself Vikram" is an Indian habit: say "I am Vikram"', any: ['myself vikram', 'myself is'] }],
+            bad: ['Myself Vikram. I am web developer.', 'I am Vikram. I am web developer.', 'Myself Vikram Verma, a web developer.'],
+            why: '"Myself Vikram" is understood in India, but it confuses people outside. "I am Vikram" is short and right, and a job needs "a".',
+          },
+          {
+            t: 'build',
+            start: 'I work at a company.',
+            why: 'Add one fact at a time. A job and a company each need "a" before them.',
+            steps: [
+              { add: 'software', answers: ['I work at a software company.'], bad: ['I work at software company.', 'I work in software company.'] },
+              {
+                add: 'in Vadodara',
+                answers: ['I work at a software company in Vadodara.'],
+                bad: ['I work at a software company at Vadodara.', 'I work at software company in Vadodara.'],
+              },
+              {
+                add: 'I am a web developer',
+                answers: [
+                  'I am a web developer, and I work at a software company in Vadodara.',
+                  'I am a web developer at a software company in Vadodara.',
+                  'I am a web developer in a software company in Vadodara.',
+                  'I work at a software company in Vadodara, and I am a web developer.',
+                  'I am a web developer. I work at a software company in Vadodara.',
+                ],
+                bad: ['I am web developer, and I work at a software company in Vadodara.', 'Myself web developer at a software company in Vadodara.'],
+              },
+            ],
+          },
+        ],
         story: {
           title: 'Vikram meets his team',
           names: ['Vikram', 'Verma', 'Vadodara', 'Vivian'],
@@ -197,6 +243,58 @@
       {
         n: 2,
         title: 'Ask, and say no',
+        use: [
+          {
+            t: 'upgrade',
+            ask: 'On the team chat, to a woman you have not met. You think she is a tester on your team.',
+            plain: 'You are tester in this team?',
+            answers: ['Are you a tester on this team?', 'Hi! Are you a tester on our team?', 'Hello, are you a tester in our team?'],
+            need: [
+              { label: 'Start the question with "Are you"', begins: ['are you', 'hi are you', 'hello are you', 'sorry are you', 'excuse me are you'] },
+              { label: 'Say what you think she is: a tester', any: ['a tester', 'the tester', 'a qa', 'the new tester'] },
+            ],
+            avoid: [{ label: 'In a written question, "are" comes before "you"', begins: ['you are', 'hi you are', 'hello you are'] }],
+            bad: ['You are a tester on this team?', 'Are you tester in this team?', 'Hi, you are a tester here?'],
+            why: 'On chat nobody hears your voice go up. Put "are" first, and the words alone show it is a question.',
+          },
+          {
+            t: 'role',
+            title: 'A new colleague',
+            who: 'Vidya, a tester on your team',
+            scene: 'Your first week. A woman walks over to your desk and smiles.',
+            turns: [
+              {
+                they: 'Hi! Are you the new web developer?',
+                ask: 'Say yes, and say your name.',
+                need: [{ label: 'Say yes', any: ['yes', 'yeah'] }, { label: 'Say your name', any: ['vikram'] }],
+                avoid: [{ label: 'Say "I am Vikram", not "myself Vikram"', any: ['myself vikram'] }],
+                model: 'Yes, I am. I\'m Vikram.',
+                bad: ['Yes. Myself Vikram.', 'Yes.'],
+              },
+              {
+                they: 'Welcome! I\'m Vidya. I\'m a tester, so we are colleagues now. Is this your first job?',
+                ask: 'Say no, it is not. It is your second job.',
+                need: [{ label: 'Say no', any: ['no'] }, { label: 'Say it is your second job', any: ['second'] }],
+                avoid: [{ label: 'Say "it isn\'t" or "it is not", never "it not"', any: ['it not', 'this not'] }],
+                model: 'No, it isn\'t. It\'s my second job.',
+                bad: ['No, it not. Second job.', 'No.'],
+              },
+              {
+                they: 'Good. Any questions for me?',
+                ask: 'Ask if Vivian, your manager, is available today.',
+                need: [
+                  { label: 'Start the question with "Is Vivian"', begins: ['is vivian', 'yes is vivian', 'one question is vivian'] },
+                  { label: 'Say what you want to know: is she available', any: ['available', 'free', 'here', 'in the office', 'in office'] },
+                ],
+                avoid: [{ label: '"Is Vivian...?", not "Vivian is...?"', begins: ['vivian is', 'yes vivian is'] }],
+                model: 'Yes. Is Vivian available today?',
+                bad: ['Vivian is available today?', 'Yes, Vivian is here today?'],
+              },
+            ],
+            end: 'No, she isn\'t. She\'s with a client in Vizag. Why? Are you worried?',
+            why: 'Short, full answers sound friendly: "Yes, I am." and "No, it isn\'t." A question starts with "is" or "are".',
+          },
+        ],
         story: {
           title: 'A new colleague',
           names: ['Vikram', "Vikram's", 'Vidya', 'Vivian', 'Vizag'],
@@ -363,6 +461,30 @@
       {
         n: 3,
         title: 'Say who is on the team',
+        use: [
+          {
+            t: 'build',
+            start: 'We have a designer.',
+            why: 'Every person you name for the first time needs "a" or "an". "An" goes before a vowel sound: an architect.',
+            steps: [
+              {
+                add: 'an architect',
+                answers: ['We have a designer and an architect.'],
+                bad: ['We have a designer and a architect.', 'We have designer and architect.'],
+              },
+              {
+                add: 'a vendor',
+                answers: ['We have a designer, an architect and a vendor.'],
+                bad: ['We have a designer, an architect and vendor.', 'We have a designer, a architect and a vendor.'],
+              },
+              {
+                add: 'in Vienna',
+                answers: ['We have a designer, an architect and a vendor in Vienna.'],
+                bad: ['We have a designer, an architect and vendor in Vienna.', 'We have designer, architect and vendor in Vienna.'],
+              },
+            ],
+          },
+        ],
         story: {
           title: 'The project chart',
           names: ['Vidya', 'Vikram', 'Vienna', 'Waseem', 'Varsha'],
@@ -525,6 +647,58 @@
       {
         n: 4,
         title: 'Ask the right person',
+        use: [
+          {
+            t: 'upgrade',
+            ask: 'A first message to Kavita, the lead of the backend team. You have not met her yet.',
+            plain: 'Hi, I have one doubt in payment page.',
+            answers: [
+              'Hello Kavita. I am the new developer on the search page. I have a question about the payment page.',
+              'Hi Kavita, I am Vikram, the new developer on the search page. I have a question about the payment page.',
+              'Hello Kavita, I am Vikram. I have a question about the payment page.',
+            ],
+            need: [
+              { label: 'Say who you are', any: ['i am vikram', 'i am the new', 'my name is', 'this is vikram'] },
+              { label: 'Say you have a question', any: ['question', 'questions'] },
+              { label: 'Name the page with "the": the payment page', any: ['the payment page', 'the payment screen'] },
+            ],
+            avoid: [
+              {
+                label: '"I have a doubt" is an Indian habit: say "I have a question"',
+                any: ['a doubt', 'one doubt', 'small doubt', 'doubt in', 'doubt on', 'doubt about'],
+              },
+            ],
+            bad: [
+              'Hi, I have one doubt in the payment page.',
+              'Hello Kavita, I am Vikram. I have a doubt about the payment page.',
+              'Hello Kavita, I am Vikram. I have a question about payment page.',
+            ],
+            why: 'Outside India, "a doubt" means you think something is wrong. Say "a question", say who you are, and use "the" for the one payment page.',
+          },
+          {
+            t: 'build',
+            start: 'Kavita is the lead.',
+            why: 'There is only one backend team, so it is "the backend team". An engineer is one of many, so "an".',
+            steps: [
+              {
+                add: 'of the backend team',
+                answers: ['Kavita is the lead of the backend team.'],
+                bad: ['Kavita is the lead of backend team.', 'Kavita is lead of backend team.'],
+              },
+              {
+                add: 'an excellent engineer',
+                answers: [
+                  'Kavita is the lead of the backend team and an excellent engineer.',
+                  'Kavita is the lead of the backend team, and she is an excellent engineer.',
+                ],
+                bad: [
+                  'Kavita is the lead of the backend team and excellent engineer.',
+                  'Kavita is the lead of the backend team, and she is excellent engineer.',
+                ],
+              },
+            ],
+          },
+        ],
         story: {
           title: 'A question for the team lead',
           names: ['Vikram', 'Kavita', 'Vidya'],
@@ -690,6 +864,31 @@
       {
         n: 5,
         title: 'Say what people do',
+        use: [
+          {
+            t: 'build',
+            start: 'Vidya tests the app.',
+            why: 'After one name or "she", the action takes -s: Vidya tests, she reports. "Every day" goes at the start or the end, never between "Vidya" and "tests".',
+            steps: [
+              {
+                add: 'reports every bug',
+                answers: ['Vidya tests the app and reports every bug.', 'Vidya tests the app, and she reports every bug.'],
+                bad: ['Vidya tests the app and report every bug.', 'Vidya test the app and reports every bug.'],
+              },
+              {
+                add: 'every day',
+                answers: [
+                  'Vidya tests the app every day and reports every bug.',
+                  'Every day Vidya tests the app and reports every bug.',
+                  'Vidya tests the app every day, and she reports every bug.',
+                  'Every day Vidya tests the app, and she reports every bug.',
+                  'Vidya tests the app and reports every bug every day.',
+                ],
+                bad: ['Every day Vidya test the app and report every bug.', 'Vidya every day tests the app and reports every bug.'],
+              },
+            ],
+          },
+        ],
         story: {
           title: 'What everyone does',
           names: ['Vikram', 'Waseem', 'Varsha', 'Vidya', 'Kavita'],
@@ -858,6 +1057,28 @@
       {
         n: 6,
         title: 'Describe a normal week',
+        use: [
+          {
+            t: 'upgrade',
+            ask: 'In the Monday meeting, Kavita says a good tester saves the team. You think the same. Say so, and name Vidya.',
+            plain: 'Yes yes, I am agree.',
+            answers: [
+              'I agree. Vidya checks every feature very carefully.',
+              'I agree with Kavita. Vidya tests every feature very carefully.',
+              'Yes, I agree. Vidya tries every new feature, and she does it carefully.',
+            ],
+            need: [
+              {
+                label: 'Say "I agree", with no "am"',
+                any: ['i agree', 'i fully agree', 'i completely agree', 'i totally agree', 'i really agree', 'i also agree', 'i agree too'],
+              },
+              { label: 'Say something about Vidya', any: ['vidya'] },
+            ],
+            avoid: [{ label: 'Never "I am agree": "agree" is an action, like "work"', any: ['am agree', 'is agree', 'are agree', 'am agreeing'] }],
+            bad: ['I am agree. Vidya checks every feature carefully.', 'Yes. Vidya is very careful.', 'I am agree with Kavita.'],
+            why: '"Agree" is an action, like "work". We say "I agree" the same way we say "I work", with no "am" before it.',
+          },
+        ],
         story: {
           title: 'A normal week',
           names: ['Vikram', 'Kavita', 'Vivian', 'Vidya'],

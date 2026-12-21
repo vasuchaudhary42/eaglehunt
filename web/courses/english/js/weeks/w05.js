@@ -45,6 +45,32 @@
       {
         n: 25,
         title: 'Talk about information, code and feedback',
+        use: [
+          {
+            t: 'upgrade',
+            ask: 'In a hand-over email to Stuti, who takes the payment page back. Tell her what you have for her.',
+            plain: 'PFA all informations and feedbacks of client.',
+            answers: [
+              'Here is some information about the payment page, and some feedback from Sam Menon.',
+              'I have some information about the payment page and feedback from Sam Menon on the Pay button.',
+              'Here is some information about the payment page. I also have feedback from Sam on the Pay button.',
+            ],
+            need: [{ label: 'Say "information", with no -s', any: ['information'] }, { label: 'Say "feedback", with no -s', any: ['feedback'] }],
+            avoid: [
+              {
+                label: '"Information" and "feedback" never take -s or "a"',
+                any: ['informations', 'feedbacks', 'a feedback from', 'a feedback on', 'a feedback about', 'an information'],
+              },
+              { label: '"PFA" is a habit: write the words out', any: ['pfa'] },
+            ],
+            bad: [
+              'PFA all informations and feedbacks from the client.',
+              'Here are some informations and feedbacks about the payment page.',
+              'Here is a feedback from Sam and an information about the page.',
+            ],
+            why: 'Information and feedback are like water: no -s and no "a". Use "some". Write words out: not everyone knows "PFA".',
+          },
+        ],
         story: {
           title: "The notes on Stuti's desk",
           names: ['Stuti', 'Vikram', 'Sam Menon', 'Vidya'],
@@ -308,6 +334,39 @@
       {
         n: 26,
         title: 'Count what you can count',
+        use: [
+          {
+            t: 'build',
+            start: 'The documentation is new.',
+            why: '"Documentation" is one whole, so it takes "is". "Documents" you can count, so "two documents are".',
+            steps: [
+              {
+                add: 'for the payment form',
+                answers: ['The documentation for the payment form is new.'],
+                bad: ['The documentations for the payment form are new.', 'The documentation for the payment form are new.'],
+              },
+              {
+                add: 'two documents are old',
+                answers: ['The documentation for the payment form is new, but two documents are old.'],
+                bad: [
+                  'The documentation for the payment form is new, but two documentations are old.',
+                  'The documentation for the payment form is new, but two document are old.',
+                ],
+              },
+              {
+                add: 'up to date',
+                answers: [
+                  'The documentation for the payment form is up to date, but two documents are old.',
+                  'The documentation for the payment form is new and up to date, but two documents are old.',
+                ],
+                bad: [
+                  'The documentations for the payment form are up to date, but two documents are old.',
+                  'The documentation for the payment form is up to date, but two documentations are old.',
+                ],
+              },
+            ],
+          },
+        ],
         story: {
           title: 'Questions after lunch',
           names: ['Stuti', 'Vikram', 'Vidya', 'Sam'],
@@ -599,6 +658,35 @@
       {
         n: 27,
         title: 'Say what you have and what you lack',
+        use: [
+          {
+            t: 'build',
+            start: 'I have some test cases.',
+            why: 'Use "some" in a plain sentence, and "any" after "don\'t". "No" stands alone: never "no any".',
+            steps: [
+              {
+                add: 'for the card form',
+                answers: ['I have some test cases for the card form.'],
+                bad: ['I have any test cases for the card form.', 'I have some test case for the card form.'],
+              },
+              {
+                add: 'for refunds',
+                answers: [
+                  'I have some test cases for the card form, but I don\'t have any for refunds.',
+                  'I have some test cases for the card form, but I don\'t have any test cases for refunds.',
+                  'I have some test cases for the card form, but none for refunds.',
+                  'I have some test cases for the card form, but I have none for refunds.',
+                  'I have some test cases for the card form, but I have no test cases for refunds.',
+                  'I have some test cases for the card form, but no test cases for refunds.',
+                ],
+                bad: [
+                  'I have some test cases for the card form, but I don\'t have some for refunds.',
+                  'I have some test cases for the card form, but I have no any for refunds.',
+                ],
+              },
+            ],
+          },
+        ],
         story: {
           title: 'The test list',
           names: ['Vidya', 'Vikram', 'Stuti'],
@@ -864,6 +952,34 @@
       {
         n: 28,
         title: 'Ask how much and how many',
+        use: [
+          {
+            t: 'upgrade',
+            ask: 'At the Wednesday review, Vivian asks how much work is left on the payment page. Give her numbers.',
+            plain: 'Very less work is pending. Some days more.',
+            answers: [
+              'Not much work is left: one screen with a few small tasks. I need about three days.',
+              'We don\'t have much work left: one screen and a few small tasks. We need three days.',
+              'Only one screen is left, with a few small tasks. Stuti and I need three days.',
+            ],
+            need: [
+              { label: 'Say how much is left: "not much", "a few" or "one screen"', any: ['not much', 'a few', 'a little', 'one screen', 'only one'] },
+              {
+                label: 'Give the time as a number of days',
+                any: ['a day', 'one day', 'two days', 'three days', 'four days', 'two more days', 'three more days'],
+              },
+            ],
+            avoid: [
+              { label: '"Very less" is a habit: say "not much" or "a little"', any: ['very less'] },
+              {
+                label: '"Much" for time and work, "many" for things you count',
+                any: ['many time', 'many work', 'much tasks', 'much screens', 'much bugs'],
+              },
+            ],
+            bad: ['Very less work is pending. I need three days.', 'Not much work is left. Some days more.', 'Many work is left, and I need many time.'],
+            why: 'Your lead wants numbers. "Very less" is a habit outside India: say "not much" or "a few", and give the days.',
+          },
+        ],
         story: {
           title: 'Numbers for Vivian',
           names: ['Vivian', 'Stuti', 'Vikram'],
@@ -1140,6 +1256,44 @@
       {
         n: 29,
         title: 'Say what is in your project',
+        use: [
+          {
+            t: 'build',
+            start: 'There is no space.',
+            why: 'Start with "there is" or "there are" for something new. "No space is there" sounds upside down.',
+            steps: [
+              {
+                add: 'for the map',
+                answers: ['There is no space for the map.'],
+                bad: ['No space is there for the map.', 'There is no any space for the map.'],
+              },
+              {
+                add: 'on the results screen',
+                answers: [
+                  'There is no space for the map on the results screen.',
+                  'There is no space on the results screen for the map.',
+                  'On the results screen there is no space for the map.',
+                ],
+                bad: ['On the results screen no space is there for the map.', 'No space is there for the map on the results screen.'],
+              },
+              {
+                add: 'two bugs',
+                answers: [
+                  'There are two bugs, and there is no space for the map on the results screen.',
+                  'There are two bugs. There is no space for the map on the results screen.',
+                  'There are two bugs, and there is no space on the results screen for the map.',
+                  'There are two bugs. There is no space on the results screen for the map.',
+                  'There are two bugs, and on the results screen there is no space for the map.',
+                  'There are two bugs. On the results screen there is no space for the map.',
+                ],
+                bad: [
+                  'Two bugs are there, and there is no space for the map on the results screen.',
+                  'There are two bugs, and no space is there for the map on the results screen.',
+                ],
+              },
+            ],
+          },
+        ],
         story: {
           title: 'Back on the search page',
           names: ['Vikram', 'Stuti'],
@@ -1408,6 +1562,54 @@
       {
         n: 30,
         title: 'Say how much work is left',
+        use: [
+          {
+            t: 'role',
+            title: 'The Friday status',
+            who: 'Vivian, your manager',
+            scene: 'Friday. Vivian stops at your desk and asks about the new search.',
+            turns: [
+              {
+                they: 'How many screens are there?',
+                ask: 'Say how many there are (four), and how many are complete (three).',
+                need: [
+                  { label: 'Say the number: "There are four"', any: ['there are four', 'four screens', 'we have four', 'four of them'] },
+                  { label: 'Say how many are complete', any: ['three are', 'three of them', 'three screens are'] },
+                ],
+                avoid: [{ label: '"There are four", not "four are there"', any: ['screens are there', 'four are there', 'four is there'] }],
+                model: 'There are four, and three are complete. The fourth is almost complete.',
+                bad: ['Four screens are there, three are complete.', 'Four.'],
+              },
+              {
+                they: 'Is there any risk?',
+                ask: 'Say there is one risk: the speed on slow phones.',
+                need: [
+                  { label: 'Name one risk', any: ['one risk', 'the risk is', 'the only risk', 'a risk', 'one small risk'] },
+                  { label: 'Say what it is: the speed on slow phones', any: ['speed', 'slow'] },
+                ],
+                avoid: [{ label: '"There is one risk", not "there have" or "it has"', any: ['there have one', 'there has one', 'it has one risk'] }],
+                model: 'There is one risk: the speed on slow phones.',
+                bad: ['There have one risk: speed.', 'Yes, little bit.'],
+              },
+              {
+                they: 'And the bugs? Last week there were a lot.',
+                ask: 'Say how many bugs there were last week (five), and that now there are none.',
+                need: [
+                  {
+                    label: 'Say last week: "there were five"',
+                    any: ['there were five', 'five last week', 'five bugs last week', 'we had five', 'there were five bugs'],
+                  },
+                  { label: 'Say there are none now', any: ['are not any', 'no bugs', 'none', 'zero', 'are no', 'is not any', 'not a single'] },
+                ],
+                avoid: [{ label: '"There were five", and "there aren\'t any" or "there are none", never "no any"', any: ['there was five', 'no any'] }],
+                model: 'Last week there were five bugs. Now there aren\'t any.',
+                bad: ['Last week there was five bugs. Now there is no any.', 'No bugs.'],
+              },
+            ],
+            end: 'Good. The client wants to see it in Vizag next week, and your name is on the schedule.',
+            why: 'A status answer starts with the number: "There are four." Then the risk, said plainly, and what changed since last week.',
+          },
+        ],
         story: {
           title: 'The Friday status',
           names: ['Vikram', "Vikram's", 'Vivian', 'Vizag', 'Zoya', 'Joshi'],

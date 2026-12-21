@@ -45,6 +45,39 @@
       {
         n: 67,
         title: 'Say what might be wrong',
+        use: [
+          {
+            t: 'upgrade',
+            ask: 'At the Monday stand-up. Sam\'s map takes six seconds. You have a guess about the cause, but you have not measured anything yet.',
+            plain: 'It is surely the pins. No doubt.',
+            answers: [
+              'It might be the pins. We load all two thousand hotels at once.',
+              'Maybe it\'s the pins, but I need to measure it first.',
+              'It could be the pins. I\'ll measure it today.',
+              'I suspect it\'s the pins, but it might be the images too.',
+            ],
+            need: [
+              {
+                label: 'Make it a guess: might, may, could or maybe',
+                any: ['might', 'may', 'could', 'maybe', 'i suspect', 'perhaps', 'probably', 'i think'],
+              },
+              { label: 'Name your guess: the pins', any: ['pins', 'pin'] },
+            ],
+            avoid: [
+              { label: 'Before you measure, do not sound sure', any: ['surely', 'no doubt', 'definitely', '100', 'for sure', 'sure it is'] },
+              {
+                label: '"Maybe" is one word at the start: "Maybe it\'s the pins"',
+                begins: ['may be it is', 'may be its', 'may be the pins', 'may be pins'],
+              },
+              {
+                label: 'No "can" after might or may: "It might be the pins"',
+                any: ['may be can', 'might be can', 'could be can', 'might can', 'may can'],
+              },
+            ],
+            bad: ['It is definitely the pins.', 'May be it\'s the pins.', 'It might be.'],
+            why: 'Before you measure, share a guess as a guess: "It might be the pins." It leaves room for other ideas at the stand-up.',
+          },
+        ],
         story: {
           title: 'Six seconds',
           names: ["Sam's", 'Kavita', 'Vikram', 'Neha', 'Tarun', 'Vidya'],
@@ -386,6 +419,26 @@
       {
         n: 68,
         title: 'Say what it might not be',
+        use: [
+          {
+            t: 'build',
+            start: 'It is the server.',
+            why: '"It can\'t be" means you are sure it is not, so give your proof with it.',
+            steps: [
+              { add: 'can\'t', answers: ['It can\'t be the server.'], bad: ['It can\'t the server.', 'It can\'t is the server.'] },
+              {
+                add: 'it answers in half a second',
+                answers: [
+                  'It can\'t be the server: it answers in half a second.',
+                  'It can\'t be the server, because it answers in half a second.',
+                  'It can\'t be the server, as it answers in half a second.',
+                  'It can\'t be the server, since it answers in half a second.',
+                ],
+                bad: ['It can\'t be the server: it answer in half a second.', 'It can\'t be the server, because of it answers in half a second.'],
+              },
+            ],
+          },
+        ],
         story: {
           title: 'The test phone',
           names: ['Vikram', 'Neha', "Vidya's", 'Vidya', "Sam's"],
@@ -725,6 +778,45 @@
       {
         n: 69,
         title: 'Suggest a fix',
+        use: [
+          {
+            t: 'upgrade',
+            ask: 'Code review comments on Neha\'s pin code. Your first draft sounds like orders. Make them two suggestions.',
+            plain: 'Remove this loop. Change the image size.',
+            answers: [
+              'How about removing this loop? Why don\'t we use smaller images?',
+              'Why don\'t we remove this loop? How about using smaller images?',
+              'How about removing this loop? Let\'s try smaller images first.',
+              'Shall we remove this loop and use smaller images?',
+            ],
+            need: [
+              {
+                label: 'Suggest: how about, why don\'t we, let\'s or shall we',
+                any: ['how about', 'why do not we', 'why not', 'let us', 'shall we', 'could we', 'what about', 'we could', 'i suggest', 'would it help'],
+              },
+              { label: 'Name the loop', any: ['loop'] },
+              { label: 'Name the images', any: ['image', 'images', 'photo', 'photos'] },
+            ],
+            avoid: [
+              {
+                label: '"How about" takes -ing: "How about removing"',
+                any: ['how about to', 'how about remove', 'how about change', 'how about use', 'how about reduce'],
+              },
+              { label: 'Say "Why don\'t we" or "Why not", never "Why not we"', any: ['why not we'] },
+              { label: '"Let\'s" already holds "us": "Let\'s try"', any: ['let us we', 'shall we to'] },
+              {
+                label: 'Not an order: start each comment as a suggestion',
+                begins: ['remove', 'change', 'please remove', 'please change', 'use smaller', 'delete'],
+              },
+            ],
+            bad: [
+              'How about to remove this loop? Why not we use smaller images?',
+              'Please remove this loop and change the image size.',
+              'How about removing this loop?',
+            ],
+            why: 'An order tells; a suggestion asks and leaves the writer a choice. Neha then answers with questions of her own, not just "OK".',
+          },
+        ],
         story: {
           title: 'Comments, not orders',
           names: ['Vikram', 'Neha', 'Vidya'],
@@ -1049,6 +1141,29 @@
       {
         n: 70,
         title: 'Answer a suggestion with a better one',
+        use: [
+          {
+            t: 'build',
+            start: 'Let\'s add photos.',
+            why: 'The "no" of "let\'s" is "let\'s not". A better idea follows with "How about" and the -ing form.',
+            steps: [
+              { add: 'not', answers: ['Let\'s not add photos.'], bad: ['Let us not to add photos.', 'Let\'s not adding photos.'] },
+              {
+                add: 'to the pins',
+                answers: ['Let\'s not add photos to the pins.'],
+                bad: ['Let us not to add photos to the pins.', 'Let\'s not adding photos to the pins.'],
+              },
+              {
+                add: 'How about using a colour',
+                answers: [
+                  'Let\'s not add photos to the pins. How about using a colour?',
+                  'Let\'s not add photos to the pins. How about using a colour instead?',
+                ],
+                bad: ['Let\'s not add photos to the pins. How about to use a colour?', 'Let\'s not add photos to the pins. How about use a colour?'],
+              },
+            ],
+          },
+        ],
         story: {
           title: 'One small change',
           names: ['Waseem', 'Vikram', 'Sam'],
@@ -1338,6 +1453,22 @@
       {
         n: 71,
         title: 'Say what you enjoy and what you want',
+        use: [
+          {
+            t: 'build',
+            start: 'I enjoyed this.',
+            why: '"enjoy" and "keep" take the -ing form. "a lot" goes after the thing you enjoyed, not before it.',
+            steps: [
+              { add: 'reading', answers: ['I enjoyed reading this.'], bad: ['I enjoyed to read this.', 'I enjoyed read this.'] },
+              { add: 'a lot', answers: ['I enjoyed reading this a lot.'], bad: ['I enjoyed a lot reading this.', 'I enjoyed to read this a lot.'] },
+              {
+                add: 'Keep asking questions',
+                answers: ['I enjoyed reading this a lot. Keep asking questions.'],
+                bad: ['I enjoyed reading this a lot. Keep to ask questions.', 'I enjoyed reading this a lot. Keep ask questions.'],
+              },
+            ],
+          },
+        ],
         story: {
           title: 'The second version',
           names: ['Neha', 'Vikram'],
@@ -1640,6 +1771,82 @@
       {
         n: 72,
         title: 'Ask politely, and remember what you said',
+        use: [
+          {
+            t: 'upgrade',
+            ask: 'To Waseem, the designer, on the chat. You promised him the pin colours for today, but they will be ready on Monday.',
+            plain: 'Colours I will give on Monday. Please adjust.',
+            answers: [
+              'Would you mind waiting until Monday for the colours? I remember promising them for today. Sorry.',
+              'Sorry, Waseem. Would you mind waiting until Monday for the colours?',
+              'Would you mind waiting for the colours until Monday? I know I promised them for today.',
+            ],
+            need: [
+              {
+                label: 'Ask politely: "Would you mind waiting...?"',
+                any: ['would you mind waiting', 'would you mind if', 'could you wait', 'is it ok if', 'is that ok'],
+              },
+              { label: 'Give the new day: Monday', any: ['monday'] },
+            ],
+            avoid: [
+              { label: '"Would you mind" takes -ing: "mind waiting"', any: ['mind to wait', 'mind wait '] },
+              { label: '"Please adjust" is an Indian habit: ask, and say sorry for the change', any: ['adjust', 'kindly'] },
+            ],
+            bad: ['Would you mind to wait until Monday for the colours?', 'Please adjust: the colours will come on Monday.', 'Would you mind waiting?'],
+            why: 'You are changing your own promise, so ask: "Would you mind waiting?" with the -ing form. A short sorry helps.',
+          },
+          {
+            t: 'role',
+            title: 'The next bottleneck',
+            who: 'Varsha, the architect',
+            scene: 'Friday afternoon. The map opens in two seconds on the old phone. Varsha reads the numbers: the hotel query takes one point eight seconds at peak hours.',
+            turns: [
+              {
+                they: 'The map is fast now. The bottleneck is the hotel query. What will you work on next?',
+                ask: 'Say you will stop working on the pins and start on the query.',
+                need: [
+                  { label: 'Say what ends: stop working on the pins', any: ['stop working', 'stop work on', 'finish working', 'stop'] },
+                  { label: 'Say what starts: the query', any: ['query'] },
+                ],
+                avoid: [{ label: 'To end an action, "stop" takes -ing: "stop working"', any: ['stop to work', 'stopped to work', 'stop to working'] }],
+                model: 'I\'ll stop working on the pins and start on the hotel query.',
+                bad: ['I will stop to work on the pins and start on the query.', 'The query.'],
+              },
+              {
+                they: 'Good. And remember to bring options to the review on Wednesday.',
+                ask: 'Say you will, and suggest looking at a cache first.',
+                need: [
+                  {
+                    label: 'Suggest: how about, why don\'t we, let\'s or I suggest',
+                    any: ['how about', 'why do not we', 'why not', 'let us', 'shall we', 'i suggest', 'could we', 'we could', 'what about', 'maybe we'],
+                  },
+                  { label: 'Name the idea: a cache', any: ['cache', 'caching'] },
+                ],
+                avoid: [
+                  {
+                    label: '"How about" and "suggest" take -ing: "How about looking"',
+                    any: ['how about to', 'suggest to', 'suggest you to', 'why not we', 'how about look '],
+                  },
+                ],
+                model: 'I will. How about looking at a cache first?',
+                bad: ['Yes. How about to look at a cache?', 'I will bring options.'],
+              },
+              {
+                they: 'Maybe. Would you mind sending me the numbers before the review?',
+                ask: 'Say you do not mind at all, and promise to send them on Tuesday.',
+                need: [
+                  { label: 'Agree: "Not at all" or "Of course"', any: ['not at all', 'of course', 'sure', 'no problem', 'happy to', 'yes'] },
+                  { label: 'Give the day: Tuesday', any: ['tuesday'] },
+                ],
+                avoid: [{ label: '"Yes, I mind" would mean no', any: ['i mind', 'i would mind'] }],
+                model: 'Not at all. I\'ll send them on Tuesday.',
+                bad: ['Yes, I mind. I send on Tuesday.', 'Not at all.'],
+              },
+            ],
+            end: 'Thanks. Remember: options, not one answer.',
+            why: 'A short plan with the boss: what you stop, what you start, one suggestion, and a polite yes to "Would you mind".',
+          },
+        ],
         story: {
           title: 'Two seconds',
           names: ['Vikram', 'Waseem', 'Sam', 'Varsha', 'Neha', 'Kavita'],

@@ -32,6 +32,35 @@
       {
         n: 79,
         title: 'Say what is done to things',
+        use: [
+          {
+            t: 'build',
+            start: 'The token is checked.',
+            why: 'A token does nothing by itself: something checks it. So it is "is checked", with the third form, never "checks" or "is check".',
+            steps: [
+              {
+                add: 'in the API layer',
+                answers: ['The token is checked in the API layer.'],
+                bad: ['The token checks in the API layer.', 'The token is check in the API layer.'],
+              },
+              {
+                add: 'login',
+                answers: ['The login token is checked in the API layer.'],
+                bad: ['The token of login is checked in the API layer.', 'The login token checks in the API layer.'],
+              },
+              {
+                add: 'for every request',
+                answers: [
+                  'The login token is checked in the API layer for every request.',
+                  'For every request, the login token is checked in the API layer.',
+                  'The login token is checked for every request in the API layer.',
+                  'In the API layer, the login token is checked for every request.',
+                ],
+                bad: ['The login token is checked in the API layer for every requests.', 'The login token is check in the API layer for every request.'],
+              },
+            ],
+          },
+        ],
         story: {
           title: 'Box by box',
           names: ['Neha', 'Vikram'],
@@ -361,6 +390,31 @@
       {
         n: 80,
         title: 'Ask how and when it was done',
+        use: [
+          {
+            t: 'upgrade',
+            ask: 'To Kavita, your team lead, on the team chat. She asks when the cache went to the test server. Say what was done to it, and when.',
+            plain: 'Cache deployed test server Thursday.',
+            answers: [
+              'The cache was put on the test server on Thursday.',
+              'The cache was deployed to the test server on Thursday, after Vidya tested it on Wednesday.',
+              'It was deployed on Thursday. It was tested on Wednesday first.',
+            ],
+            need: [
+              {
+                label: 'Say it with "was" and the third form: "was deployed"',
+                any: ['was deployed', 'was put', 'was added', 'was released', 'was moved', 'was pushed', 'was installed', 'got deployed'],
+              },
+              { label: 'Give the day: Thursday', any: ['thursday'] },
+            ],
+            avoid: [
+              { label: 'The cache did not deploy itself: "the cache was deployed"', any: ['cache deployed', 'it deployed'] },
+              { label: 'After "was", the third form: "was deployed", "was put"', any: ['was deploy', 'was test', 'was add'] },
+            ],
+            bad: ['Cache deployed to test server on Thursday.', 'The cache was deploy on Thursday.', 'It was deployed.'],
+            why: 'A thing that something was done to takes "was" and the third form. A day makes the answer useful without a second question.',
+          },
+        ],
         story: {
           title: 'The history of every box',
           names: ['Neha', "Tarun's", 'Vikram'],
@@ -650,6 +704,42 @@
       {
         n: 81,
         title: 'Say which part does what',
+        use: [
+          {
+            t: 'build',
+            start: 'Tarun is the developer.',
+            why: '"who" points at a person and "which" or "that" at a thing, straight after the word, with no second "it".',
+            steps: [
+              {
+                add: 'owns the auth service',
+                answers: ['Tarun is the developer who owns the auth service.', 'Tarun is the developer that owns the auth service.'],
+                bad: ['Tarun is the developer which owns the auth service.', 'Tarun is the developer who own the auth service.'],
+              },
+              {
+                add: 'which checks every login',
+                answers: [
+                  'Tarun is the developer who owns the auth service, which checks every login.',
+                  'Tarun is the developer that owns the auth service, which checks every login.',
+                ],
+                bad: [
+                  'Tarun is the developer who owns the auth service, which it checks every login.',
+                  'Tarun is the developer who owns the auth service, who checks every login.',
+                ],
+              },
+              {
+                add: 'senior',
+                answers: [
+                  'Tarun is the senior developer who owns the auth service, which checks every login.',
+                  'Tarun is the senior developer that owns the auth service, which checks every login.',
+                ],
+                bad: [
+                  'Tarun is senior developer who owns the auth service, which checks every login.',
+                  'Tarun is the senior developer which owns the auth service, which checks every login.',
+                ],
+              },
+            ],
+          },
+        ],
         story: {
           title: 'One line for each part',
           names: ['Vikram', "Sam's", 'Varsha', 'Tarun', 'Neha'],
@@ -999,6 +1089,38 @@
       {
         n: 82,
         title: 'Describe the parts in more detail',
+        use: [
+          {
+            t: 'upgrade',
+            ask: 'To Sam\'s new engineer, on a call with no whiteboard. He asks where the hotels are kept.',
+            plain: 'Hotels are there in one table, in that table each row is one hotel.',
+            answers: [
+              'The table where we keep the hotels has one row for each hotel.',
+              'We keep the hotels in one table, where each row is one hotel.',
+              'The hotels are kept in one table. Each row is one hotel, and every record has a unique ID.',
+            ],
+            need: [
+              { label: 'Say where: one table', any: ['table'] },
+              { label: 'Say what a row holds: one hotel', any: ['row', 'rows', 'record', 'records'] },
+            ],
+            avoid: [
+              {
+                label: '"where" already means "in it": nothing goes at the end',
+                any: ['where we keep the hotels in it', 'where we keep them in it', 'where the hotels are kept in it', 'where we store the hotels in it'],
+              },
+              {
+                label: '"are there in" is a habit: say "are kept in" or "we keep them in"',
+                begins: ['hotels are there in', 'the hotels are there in', 'all hotels are there in'],
+              },
+            ],
+            bad: [
+              'Hotels are there in one table, in that table each row is one hotel.',
+              'This is the table where we keep the hotels in it, one row one hotel.',
+              'In a table.',
+            ],
+            why: 'One sentence with "where" says the place and what is in it. "where" already means "in it", so nothing is said twice.',
+          },
+        ],
         story: {
           title: 'Only words',
           names: ['Vikram', "Sam's", "Vikram's"],
@@ -1330,6 +1452,33 @@
       {
         n: 83,
         title: 'Take someone through it step by step',
+        use: [
+          {
+            t: 'build',
+            start: 'We build it.',
+            why: 'Each step gets one order word and its own full action: "First", then "then", then "finally". "then after" and "at last" do not fit a list.',
+            steps: [
+              { add: 'First', answers: ['First, we build it.', 'First we build it.'], bad: ['At first, we build it.', 'Firstly first, we build it.'] },
+              {
+                add: 'then we test it',
+                answers: ['First, we build it, then we test it.', 'First, we build it, and then we test it.'],
+                bad: ['First, we build it, then after we test it.', 'First, we build it, then after test.'],
+              },
+              {
+                add: 'finally we deploy it',
+                answers: [
+                  'First, we build it, then we test it, and finally we deploy it.',
+                  'First, we build it, then we test it, finally we deploy it.',
+                  'First, we build it, and then we test it, and finally we deploy it.',
+                ],
+                bad: [
+                  'First, we build it, then we test it, at last we deploy it.',
+                  'First, we build it, then we test it, then after finally we deploy it.',
+                ],
+              },
+            ],
+          },
+        ],
         story: {
           title: 'One search, step by step',
           names: ['Vikram', 'Neha'],
@@ -1686,6 +1835,108 @@
       {
         n: 84,
         title: 'Explain what happens before and after',
+        use: [
+          {
+            t: 'upgrade',
+            ask: 'To Sam\'s new engineer, in an email. He asks when a hotel\'s old results leave the cache.',
+            plain: 'After hotel will change, then results will clear from cache.',
+            answers: [
+              'As soon as a hotel changes, its results are cleared from the cache.',
+              'Once a hotel changes, its results are cleared from the cache.',
+              'When a hotel is updated, its old results are removed from the cache at once.',
+            ],
+            need: [
+              { label: 'Join the two moments: "as soon as", "once", "when" or "after"', any: ['as soon as', 'once', 'when', 'after'] },
+              {
+                label: 'Say the results are cleared',
+                any: ['cleared', 'removed', 'deleted', 'invalidated', 'clear', 'clears', 'remove', 'removes', 'invalidate'],
+              },
+            ],
+            avoid: [
+              {
+                label: 'No "will" after "as soon as", "once", "when" or "after"',
+                any: [
+                  'as soon as a hotel will',
+                  'once a hotel will',
+                  'after a hotel will',
+                  'when a hotel will',
+                  'after hotel will',
+                  'once the hotel will',
+                  'when the hotel will',
+                  'as soon as the hotel will',
+                  'after the hotel will',
+                ],
+              },
+              { label: 'Results are cleared by something: "are cleared", not "will clear"', any: ['results will clear', 'results clear from'] },
+            ],
+            bad: [
+              'After hotel will change, then results will clear from cache.',
+              'As soon as a hotel will change, its results are cleared.',
+              'Results are cleared.',
+            ],
+            why: 'The moment word takes the present, even for tomorrow, and the half after it needs no "then". The results are cleared by the system.',
+          },
+          {
+            t: 'role',
+            title: 'Questions with no whiteboard',
+            who: 'Sam\'s new engineer',
+            scene: 'Friday, a call with Sam\'s new engineer. He has a few more questions about how a search moves through your system. No whiteboard: only words.',
+            turns: [
+              {
+                they: 'Where do the prices come from? Are they cached too?',
+                ask: 'Say prices are never cached, and say where they come from.',
+                need: [
+                  {
+                    label: 'Say prices are not cached',
+                    any: ['never cached', 'not cached', 'never kept', 'not kept', 'not stored', 'never stored', 'do not cache', 'never cache'],
+                  },
+                  { label: 'Say where they come from: the price service', any: ['price service', 'prices service', 'pricing service'] },
+                ],
+                avoid: [{ label: '"are not cached", with the third form', any: ['are not cache', 'are never cache', 'is not cache'] }],
+                model: 'No, prices are never cached. They come live from the price service every time.',
+                bad: ['Prices are not cache.', 'No.'],
+              },
+              {
+                they: 'OK. And what happens once a search reaches the API?',
+                ask: 'Say the token is checked first, and then the request goes to the search service.',
+                need: [
+                  {
+                    label: 'Say the token is checked',
+                    any: [
+                      'token is checked',
+                      'token gets checked',
+                      'checks the token',
+                      'token is verified',
+                      'verifies the token',
+                      'token is validated',
+                      'validates the token',
+                    ],
+                  },
+                  { label: 'Say where it goes next: the search service', any: ['search service'] },
+                ],
+                avoid: [{ label: '"is checked", not "is check"; a token does not check itself', any: ['is check', 'token checks', 'token check'] }],
+                model: 'Once it reaches the API, the token is checked. Then the request is passed to the search service.',
+                bad: ['Token is check, then search.', 'The token checks in the API and the search service gets it.'],
+              },
+              {
+                they: 'And just before the result is sent back to the app?',
+                ask: 'Say the hotels are combined with the live prices before they go back.',
+                need: [
+                  {
+                    label: 'Say they are put together',
+                    any: ['combined', 'put together', 'joined', 'merged', 'added', 'add', 'adds', 'combine', 'combines'],
+                  },
+                  { label: 'Name the live prices', any: ['price', 'prices'] },
+                ],
+                avoid: [{ label: '"before we send it" or "before sending it", never "before to send"', any: ['before to'] }],
+                model: 'Before the result is sent back, the hotels are combined with the live prices.',
+                bad: ['Before to send, we add prices.', 'The hotels go back to the app.'],
+              },
+            ],
+            end: 'That\'s the clearest explanation of a system I\'ve had.',
+            why: 'With no drawing, each answer names the thing, then what is done to it, then the next step. "is checked" and "once" carry the order.',
+          },
+        ],
         story: {
           title: 'The clearest explanation',
           names: ['Vikram', 'Neha', 'Kavita'],

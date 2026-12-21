@@ -112,6 +112,62 @@
       {
         n: 139,
         title: 'Talk about pay',
+        use: [
+          {
+            t: 'build',
+            start: 'I\'m looking for fifteen lakhs.',
+            why: 'A number with a reason sounds fair, not greedy. "Around" makes it a start for talk, and "experience" here has no -s.',
+            steps: [
+              {
+                add: 'around',
+                answers: ['I\'m looking for around fifteen lakhs.'],
+                bad: ['I\'m looking for minimum fifteen lakhs.', 'I\'m looking around for fifteen lakhs.'],
+              },
+              {
+                add: 'based on the role',
+                answers: ['Based on the role, I\'m looking for around fifteen lakhs.', 'I\'m looking for around fifteen lakhs, based on the role.'],
+                bad: ['Basing on the role, I\'m looking for around fifteen lakhs.', 'Based on the role, I want minimum fifteen lakhs.'],
+              },
+              {
+                add: 'and my experience',
+                answers: [
+                  'Based on the role and my experience, I\'m looking for around fifteen lakhs.',
+                  'I\'m looking for around fifteen lakhs, based on the role and my experience.',
+                ],
+                bad: [
+                  'Based on the role and my experiences, I\'m looking for around fifteen lakhs.',
+                  'Basing on the role and my experience, I\'m looking for around fifteen lakhs.',
+                ],
+              },
+            ],
+          },
+          {
+            t: 'upgrade',
+            ask: 'To Fatima in HR, who has just offered thirteen lakhs per annum. You were hoping for fifteen.',
+            plain: 'Thirteen is too less. Give me fifteen.',
+            answers: [
+              'Thank you, Fatima. I\'m very happy to get this offer. Based on the scope of the role, I was hoping for something closer to fifteen lakhs.',
+              'Thank you for the offer. Based on the role and my experience, I\'m looking for around fifteen lakhs.',
+              'Thank you, I\'m happy to get the offer. I\'ll be leading three developers, so I was hoping for something closer to fifteen.',
+            ],
+            need: [
+              { label: 'Thank her first', any: ['thank', 'thanks'] },
+              {
+                label: 'Give a reason: the role or your experience',
+                any: ['based on', 'the role', 'scope', 'experience', 'three developers', 'on call', 'responsibilities'],
+              },
+              { label: 'Give your number softly: "around" or "closer to"', any: ['around', 'about', 'closer to', 'close to', 'roughly', 'nearer'] },
+              { label: 'Name your number: fifteen', any: ['fifteen'] },
+            ],
+            avoid: [
+              { label: 'Not "minimum" or "too less": ask, do not demand', any: ['minimum', 'too less'] },
+              { label: 'Do not start with "Give me": ask, do not demand', begins: ['give me'] },
+              { label: '"My expected" needs a word: "my expected salary"', any: ['my expected is'] },
+            ],
+            bad: ['Thirteen is too less. Please give me fifteen.', 'Thank you. I want minimum fifteen lakhs.', 'Thank you. My expected is around fifteen.'],
+            why: 'Thanks first, then the reason, then a soft number. Asking is not rude; a demand with no reason is.',
+          },
+        ],
         story: {
           title: 'The number with a reason',
           names: ['Vikram', 'Fatima', 'Shaikh', 'Vivian', 'Rahul'],
@@ -474,6 +530,67 @@
       {
         n: 140,
         title: 'Negotiate, politely and firmly',
+        use: [
+          {
+            t: 'upgrade',
+            ask: 'To Fatima, after she says you start on Monday the twenty-second of September',
+            plain: 'I want to meet new team before joining, please arrange.',
+            answers: [
+              'Would it be possible to meet the new team before then?',
+              'Could I meet the new team before I start?',
+              'Would it be possible to meet the team before the twenty-second?',
+            ],
+            need: [
+              {
+                label: 'Ask politely: "would it be possible" or "could I"',
+                any: ['would it be possible', 'is it possible', 'could i', 'can i', 'could we', 'would you mind', 'would i be able'],
+              },
+              { label: 'Say who: the new team', any: ['team'] },
+            ],
+            avoid: [{ label: 'Not "please arrange": ask, and let her arrange it', any: ['please arrange', 'i want to meet'] }],
+            bad: ['I want to meet the new team before joining, please arrange.', 'Arrange a meeting with the team.'],
+            why: 'A request in an offer call is a question. "Would it be possible" leaves room for a yes, and it still gets you the meeting.',
+          },
+          {
+            t: 'role',
+            title: 'Fourteen, not fifteen',
+            who: 'Fatima Shaikh, HR',
+            scene: 'Tuesday. Fatima calls back after talking to Rahul. You can accept fourteen if your pay is looked at again soon, and you want that in writing.',
+            turns: [
+              {
+                they: 'Rahul can go to fourteen: twelve and a half fixed, one and a half variable. Fifteen isn\'t possible this year.',
+                ask: 'Thank her, then accept fourteen on one condition: a pay review after six months.',
+                need: [
+                  { label: 'Thank her', any: ['thank', 'thanks'] },
+                  {
+                    label: 'Give the condition: "if you could"',
+                    any: ['if you could', 'if you can', 'if we could', 'if we can', 'as long as', 'if there is', 'provided'],
+                  },
+                  { label: 'Name the condition: a pay review after six months', any: ['review', 'six months', '6 months'] },
+                ],
+                avoid: [{ label: 'No "will" in the "if" part', any: ['if you will'] }],
+                model: 'Thank you for checking. If you could add a pay review after six months, I\'d be happy to accept fourteen.',
+                bad: ['If you will give fifteen, I will join.', 'OK, fourteen is fine.'],
+              },
+              {
+                they: 'Fine. A review after six months works for Rahul.',
+                ask: 'Thank her, and ask her to put the review in the offer letter.',
+                need: [
+                  {
+                    label: 'Ask politely: "could we" or "could you"',
+                    any: ['could you', 'could we', 'can you', 'can we', 'would it be possible', 'is it possible', 'would you'],
+                  },
+                  { label: 'Ask for it in writing: the offer letter', any: ['in writing', 'offer letter', 'in the letter', 'written'] },
+                ],
+                avoid: [{ label: '"in writing", not "in written"', any: ['in written'] }],
+                model: 'Thank you. Could we put it in the offer letter? I\'d like that in writing.',
+                bad: ['Please give it in written.', 'Put it in the letter.'],
+              },
+            ],
+            end: 'That\'s reasonable. I\'ll add it to the letter today.',
+            why: 'A counter-offer with a condition, asked as a question, gets a yes more often than a bigger number. Then get it in writing.',
+          },
+        ],
         story: {
           title: 'Fourteen and a review',
           names: ['Fatima', 'Rahul', 'Vikram'],
@@ -809,6 +926,51 @@
       {
         n: 141,
         title: 'Ask your own questions',
+        use: [
+          {
+            t: 'build',
+            start: 'What does a first month look like?',
+            why: 'With "does", the verb stays plain: "look like", never "looks like". "What", not "how", goes with "look like".',
+            steps: [
+              {
+                add: 'good',
+                answers: ['What does a good first month look like?'],
+                bad: ['What does a good first month looks like?', 'How does a good first month look like?'],
+              },
+              {
+                add: 'in this role',
+                answers: ['What does a good first month look like in this role?', 'In this role, what does a good first month look like?'],
+                bad: ['How does a good first month look like in this role?', 'What does a good first month looks like in this role?'],
+              },
+            ],
+          },
+          {
+            t: 'upgrade',
+            ask: 'To Fatima in HR, after the offer: ask about leave',
+            plain: 'How many leaves I will get?',
+            answers: [
+              'How many days of leave will I get?',
+              'Could you tell me how many days of leave I\'ll get?',
+              'How many days of leave do people get in a year?',
+            ],
+            need: [
+              { label: 'Ask about leave', any: ['leave', 'holidays', 'days off'] },
+              {
+                label: 'Put "will", "do" or "could you" before the person',
+                any: ['will i', 'do i', 'do people', 'do we', 'could you tell me', 'can you tell me', 'is the leave', 'does the team', 'would i'],
+              },
+            ],
+            avoid: [
+              { label: '"leave" has no -s here: "days of leave"', any: ['leaves'] },
+              {
+                label: 'In a question, "will" comes before "I": "will I get"',
+                begins: ['how many leaves i will', 'how many days of leave i will', 'how many leave i will', 'how many holidays i will'],
+              },
+            ],
+            bad: ['How many leaves I will get?', 'How many days of leave I will get?', 'Leave policy?'],
+            why: 'Leave is a fair question. Ask it in question order, "will I get", and say "days of leave": "leaves" is a habit.',
+          },
+        ],
         story: {
           title: 'Any questions for me?',
           names: ['Rahul', 'Iyer', 'Vikram', 'Grace'],
@@ -1153,6 +1315,41 @@
       {
         n: 142,
         title: 'Answer the questions behind the questions',
+        use: [
+          {
+            t: 'build',
+            start: 'Who will I work with?',
+            why: 'The small word "with" waits at the end: "Who will I work with?" "With whom I will" is how Indian English often starts it, in the wrong order.',
+            steps: [
+              {
+                add: 'most closely',
+                answers: ['Who will I work with most closely?'],
+                bad: ['With whom I will work most closely?', 'Who I will work with most closely?'],
+              },
+              {
+                add: 'in the first quarter',
+                answers: ['Who will I work with most closely in the first quarter?', 'In the first quarter, who will I work with most closely?'],
+                bad: ['Who will I work with most closely in first quarter?', 'Who I will work with most closely in the first quarter?'],
+              },
+            ],
+          },
+          {
+            t: 'upgrade',
+            ask: 'To Rahul on the call: ask politely who you will report to',
+            plain: 'Can you tell me who will I report to?',
+            answers: ['Could you tell me who I\'ll report to?', 'Who will I report to?', 'Could you tell me who I would report to?'],
+            need: [
+              { label: 'Ask who', any: ['who', 'whom'] },
+              { label: 'Say "report to"', any: ['report to', 'reporting to', 'whom i will report', 'whom i would report', 'whom i report'] },
+            ],
+            avoid: [
+              { label: 'After "could you tell me", the plain order: "who I\'ll report to"', any: ['tell me who will i', 'tell me who would i'] },
+              { label: 'Not "to whom I will": say "Who will I report to?"', begins: ['to whom i', 'with whom i'] },
+            ],
+            bad: ['Could you tell me who will I report to?', 'To whom I will report?'],
+            why: 'A direct question is "Who will I report to?" After "Could you tell me", it turns into a plain line: "who I\'ll report to".',
+          },
+        ],
         story: {
           title: 'Rahul asks back',
           names: ['Rahul', "Sam's", 'Vikram'],
@@ -1473,6 +1670,56 @@
       {
         n: 143,
         title: 'Small talk',
+        use: [
+          {
+            t: 'build',
+            start: 'I\'ve been in Vadodara.',
+            why: 'Small talk: a short answer, one detail, and the question given back. "Since" with "I\'ve been", and "I\'m from", not "my native".',
+            steps: [
+              {
+                add: 'since January',
+                answers: ['I\'ve been in Vadodara since January.'],
+                bad: ['I am in Vadodara since January.', 'I\'ve been in Vadodara from January.'],
+              },
+              {
+                add: 'and I\'m from Valsad',
+                answers: ['I\'ve been in Vadodara since January, and I\'m from Valsad.'],
+                bad: ['I\'ve been in Vadodara since January, and my native is Valsad.', 'I am in Vadodara since January, and I\'m from Valsad.'],
+              },
+              {
+                add: 'and you',
+                answers: ['I\'ve been in Vadodara since January, and I\'m from Valsad. And you?'],
+                bad: [
+                  'I\'ve been in Vadodara since January, and I\'m from Valsad. And yours?',
+                  'I\'ve been in Vadodara since January, and my native is Valsad. And you?',
+                ],
+              },
+            ],
+          },
+          {
+            t: 'upgrade',
+            ask: 'To Grace at the coffee machine: ask where she is from',
+            plain: 'What is your native?',
+            answers: ['Where are you from?', 'Where are you from originally?', 'Where is home for you?'],
+            need: [
+              {
+                label: 'Ask where she is from',
+                any: [
+                  'where are you from',
+                  'where is home',
+                  'where did you grow up',
+                  'where do you come from',
+                  'which city are you from',
+                  'where is your family from',
+                  'where are you originally from',
+                ],
+              },
+            ],
+            avoid: [{ label: '"Your native" is a habit: ask "Where are you from?"', any: ['your native', 'native place'] }],
+            bad: ['What is your native?', 'What is your native place?', 'Which is your native place?'],
+            why: '"What is your native?" is understood in India but confuses people outside it. "Where are you from?" is the easy, friendly question.',
+          },
+        ],
         story: {
           title: 'Coffee before the planning day',
           names: ['Grace', 'Thomas', 'Vadodara', 'Vikram', 'Kerala', 'Valsad', 'Neha', 'Sam', 'Vizag'],
@@ -1740,6 +1987,35 @@
       {
         n: 144,
         title: 'Your full run',
+        use: [
+          {
+            t: 'upgrade',
+            ask: 'Ending the welcome call with Rahul and the new team',
+            plain: 'Ok bye. Please revert back.',
+            answers: [
+              'Thank you for your time. I\'m looking forward to working with you.',
+              'Thank you, everyone. I\'m looking forward to working with you all.',
+              'Thanks for your time. It was a pleasure to talk to you, and I\'m looking forward to working with you.',
+            ],
+            need: [
+              { label: 'Thank them', any: ['thank', 'thanks'] },
+              {
+                label: 'Say what you look forward to, with -ing',
+                any: ['forward to working', 'forward to meeting', 'forward to seeing', 'forward to it', 'forward to talking'],
+              },
+            ],
+            avoid: [
+              {
+                label: '"looking forward to" takes -ing: "to working"',
+                any: ['forward to work', 'forward to hear', 'forward to meet', 'forward to see'],
+              },
+              { label: '"Revert back" is a habit: say "reply" or "get back to me"', any: ['revert'] },
+              { label: 'Not "ok bye": end warmly', any: ['ok bye'] },
+            ],
+            bad: ['Ok bye. Please revert back.', 'Thank you. Looking forward to work with you.', 'Thanks, bye.'],
+            why: 'The last line is the one people remember. Thank them, say what you look forward to with -ing, and end there.',
+          },
+        ],
         story: {
           title: 'Three minutes, and the last line',
           names: ['Vikram', 'Verma', 'Vadodara', 'Valsad', 'Vizag', 'Rahul', 'Neha'],

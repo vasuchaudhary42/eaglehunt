@@ -38,6 +38,49 @@
       {
         n: 109,
         title: 'Compare two options',
+        use: [
+          {
+            t: 'build',
+            start: 'A queue is the safer approach.',
+            why: 'Two sides of one choice: "On the one hand" opens the first, "On the other hand" opens the second, both with "the".',
+            steps: [
+              {
+                add: 'on the one hand',
+                answers: ['On the one hand, a queue is the safer approach.'],
+                bad: ['On one side, a queue is the safer approach.', 'In one hand, a queue is the safer approach.'],
+              },
+              {
+                add: 'on the other hand it adds a component',
+                answers: ['On the one hand, a queue is the safer approach. On the other hand, it adds a component.'],
+                bad: [
+                  'On the one hand, a queue is the safer approach. On other hand, it adds a component.',
+                  'On the one hand, a queue is the safer approach. On the other side, it adds a component.',
+                ],
+              },
+            ],
+          },
+          {
+            t: 'upgrade',
+            ask: 'To Neha, at the whiteboard: compare the two options in one breath',
+            plain: 'Direct call is simple and queue is fast, both are there.',
+            answers: [
+              'The direct call is simple, whereas the queue keeps the page fast.',
+              'The direct call is simple, while the queue keeps the page fast.',
+              'On the one hand, the direct call is simple. On the other hand, the queue keeps the page fast.',
+            ],
+            need: [
+              { label: 'Put the two sides together with "whereas", "while" or "on the other hand"', any: ['whereas', 'while', 'on the other hand'] },
+              { label: 'Name both options: the direct call and the queue', any: ['queue'] },
+              { label: 'Name the direct call', any: ['direct call', 'call'] },
+            ],
+            avoid: [
+              { label: 'Not "both are there": say what each option gives', any: ['both are there'] },
+              { label: '"On the other hand" always has "the"', any: ['on other hand'] },
+            ],
+            bad: ['The direct call is simple and the queue is fast, both are there.', 'The direct call is simple. On other hand, the queue is fast.'],
+            why: '"Both are there" leaves the listener to compare. "Whereas" or "while" puts the two sides in one sentence and says what each one gives.',
+          },
+        ],
         story: {
           title: 'Two boxes on the whiteboard',
           names: ['Vikram', 'Neha', 'Varsha'],
@@ -343,6 +386,86 @@
       {
         n: 110,
         title: 'Weigh both sides',
+        use: [
+          {
+            t: 'upgrade',
+            ask: 'To Kavita, playing the reviewer: admit the cost of the queue, then say why it is still worth it',
+            plain: 'Queue is costly only, but no issue.',
+            answers: [
+              'Although the queue costs a little more, it keeps the page fast.',
+              'The queue costs a little more. However, it keeps the page fast.',
+              'Despite the extra cost, the queue keeps the page fast.',
+            ],
+            need: [
+              {
+                label: 'Admit the cost with "although", "despite" or "however"',
+                any: ['although', 'despite', 'however', 'in spite of', 'even though'],
+              },
+              { label: 'Say what it gives: a fast page', any: ['fast', 'faster', 'under a second', 'does not wait', 'never waits', 'quick'] },
+              { label: '"although" needs no "but" after it', re: '^(?!.*\\balthough\\b.*\\bbut\\b)' },
+            ],
+            avoid: [
+              { label: 'Not "only" for stress, and not "no issue": say what it gives', any: ['costly only', 'no issue'] },
+              { label: '"despite" takes no "of"', any: ['despite of'] },
+            ],
+            bad: [
+              'Although the queue costs more, but it keeps the page fast.',
+              'The queue is costly only, but there is no issue.',
+              'Despite of the cost, the queue keeps the page fast.',
+            ],
+            why: 'Admit the cost first, then give the gain. "Although" and "despite" carry the cost; the page staying fast is the reason it is worth it.',
+          },
+          {
+            t: 'role',
+            title: 'The reviewers push',
+            who: 'Kavita, playing the reviewer',
+            scene: 'Tuesday dry run. Kavita and Neha play the reviewers, and you stand at the screen with the queue option.',
+            turns: [
+              {
+                they: 'Isn\'t a queue more work to run?',
+                ask: 'Agree that it costs a little more, and say it keeps the page fast. Use one joining word, not two.',
+                need: [
+                  { label: 'Admit it costs more', any: ['costs', 'cost', 'more work', 'more to run', 'expensive'] },
+                  { label: 'Say it keeps the page fast', any: ['fast', 'faster', 'quick', 'under a second'] },
+                  { label: '"although" needs no "but" after it', re: '^(?!.*\\balthough\\b.*\\bbut\\b)' },
+                ],
+                model: 'It is. Although it costs a little more, it keeps the page fast.',
+                bad: ['Although it costs more, but it keeps the page fast.', 'Yes, it is more work.'],
+              },
+              {
+                they: 'And someone has to look after the extra component.',
+                ask: 'Admit it, and say the booking code still gets smaller. Start with "despite".',
+                need: [
+                  { label: 'Start with "despite" or "in spite of"', any: ['despite', 'in spite of'] },
+                  { label: 'Say the booking code gets smaller', any: ['smaller', 'less code', 'simpler', 'shorter'] },
+                ],
+                avoid: [
+                  { label: '"despite" takes no "of"', any: ['despite of'] },
+                  {
+                    label: '"despite" takes a thing, not a whole sentence',
+                    any: ['despite it adds', 'despite it is', 'despite we add', 'despite it needs', 'despite there is'],
+                  },
+                ],
+                model: 'Despite the extra component, the booking code gets smaller.',
+                bad: ['Despite of the extra component, the code gets smaller.', 'Despite it adds a component, the code gets smaller.'],
+              },
+              {
+                they: 'And the direct call? What does that need?',
+                ask: 'Say the worker needs monitoring, and the direct call needs nothing new, in one sentence.',
+                need: [
+                  { label: 'Put both sides in one sentence with "while" or "whereas"', any: ['while', 'whereas', 'on the other hand', 'however'] },
+                  { label: 'Say the worker needs watching', any: ['monitoring', 'monitor', 'watch', 'watching', 'look after', 'looking after'] },
+                  { label: 'Say the direct call needs nothing new', any: ['nothing new', 'nothing', 'no new'] },
+                ],
+                avoid: [{ label: '"On the other hand" always has "the"', any: ['on other hand'] }],
+                model: 'The worker needs monitoring, while the direct call needs nothing new.',
+                bad: ['Worker needs monitoring, direct call no.', 'The worker needs monitoring. On other hand, the call needs nothing.'],
+              },
+            ],
+            end: 'Good. The benefits outweigh the cost. Now say it again without the slide.',
+            why: 'A reviewer\'s push is not an attack. Admit the cost in one short part, then give the gain: that is how a decision sounds sure.',
+          },
+        ],
         story: {
           title: 'Kavita watches the clock',
           names: ['Kavita', 'Neha', 'Vikram'],
@@ -673,6 +796,54 @@
       {
         n: 111,
         title: 'Give the reason and the result',
+        use: [
+          {
+            t: 'build',
+            start: 'We put each e-mail on a queue.',
+            why: 'One link, one joining word: "so that" says what you want to happen, and "due to" takes a thing, never a whole sentence.',
+            steps: [
+              {
+                add: 'so that the page does not wait',
+                answers: ['We put each e-mail on a queue so that the page does not wait.'],
+                bad: ['We put each e-mail on a queue so that the page do not wait.', 'We put each e-mail on a queue for that the page does not wait.'],
+              },
+              {
+                add: 'due to the slow provider',
+                answers: [
+                  'Due to the slow provider, we put each e-mail on a queue so that the page does not wait.',
+                  'We put each e-mail on a queue due to the slow provider, so that the page does not wait.',
+                ],
+                bad: [
+                  'Due to the provider is slow, we put each e-mail on a queue so that the page does not wait.',
+                  'Because of the slow provider so we put each e-mail on a queue so that the page does not wait.',
+                ],
+              },
+            ],
+          },
+          {
+            t: 'upgrade',
+            ask: 'To Varsha, in the Wednesday meeting: say why bookings are slow',
+            plain: 'Issue is from provider side only, not our side.',
+            answers: [
+              'Bookings are slow due to the e-mail provider, not our code.',
+              'Bookings are slow because the e-mail provider takes up to eight seconds.',
+              'The delay is due to the e-mail call: the provider takes up to eight seconds at peak.',
+            ],
+            need: [
+              { label: 'Give the reason with "due to" or "because"', any: ['due to', 'because', 'caused by'] },
+              { label: 'Name the cause: the provider or the e-mail call', any: ['provider', 'e mail', 'email'] },
+            ],
+            avoid: [
+              { label: 'Not "side only": say what is slow', any: ['side only', 'provider only'] },
+              {
+                label: '"due to" takes a thing: "due to a slow provider"',
+                begins: ['due to the provider is', 'due to provider is', 'due to the e mail call is'],
+              },
+            ],
+            bad: ['The issue is from the provider side only.', 'Due to the provider is slow, bookings wait.'],
+            why: 'Name the cause, not a side. "Due to" with a thing, or "because" with a whole sentence, and a number makes it a fact.',
+          },
+        ],
         story: {
           title: 'The Wednesday review',
           names: ['Vikram', 'Varsha', 'Tarun', 'Kavita', 'Vivian', "Sam's"],
@@ -1013,6 +1184,54 @@
       {
         n: 112,
         title: 'Answer "why not...?"',
+        use: [
+          {
+            t: 'build',
+            start: 'We added a queue.',
+            why: 'A purpose takes "to" and the plain verb, never "for to". Saying what it is not for makes the purpose clearer.',
+            steps: [
+              {
+                add: 'to keep the page fast',
+                answers: ['We added a queue to keep the page fast.'],
+                bad: ['We added a queue for to keep the page fast.', 'We added a queue to keeping the page fast.'],
+              },
+              {
+                add: 'not to store more data',
+                answers: ['We added a queue to keep the page fast, not to store more data.'],
+                bad: [
+                  'We added a queue to keep the page fast, not for to store more data.',
+                  'We added a queue to keep the page fast, not to storing more data.',
+                ],
+              },
+            ],
+          },
+          {
+            t: 'upgrade',
+            ask: 'To Tarun, who asks "Why not a new database?": say no, and give the cost',
+            plain: 'No need of new database, it is not required.',
+            answers: [
+              'We thought about it. A new database is one more thing to maintain, so one table in our database is enough.',
+              'A new database means new backups and new monitoring. That\'s why I\'d keep one table in the database we already run.',
+              'We added the queue to keep the page fast, not to store data, so one table in the current database is enough.',
+            ],
+            need: [
+              {
+                label: 'Give the cost of a new database',
+                any: ['maintain', 'backups', 'backup', 'monitoring', 'on call', 'one more thing', 'cost', 'extra work', 'to store data', 'store more data'],
+              },
+              {
+                label: 'Say what you would do instead: one table',
+                any: ['one table', 'a table', 'existing database', 'database we already', 'current database', 'same database'],
+              },
+            ],
+            avoid: [
+              { label: '"No need of" is a habit: give the cost instead', any: ['no need of'] },
+              { label: '"That\'s why" needs no "because" after it', any: ['that is why because'] },
+            ],
+            bad: ['No need of a new database, it is not required.', 'It is not required.', 'That\'s why because a table is enough.'],
+            why: 'A "why not" question wants the cost of the other way. Give it, then say what you chose, and the question is answered.',
+          },
+        ],
         story: {
           title: 'One table',
           names: ['Vikram', 'Tarun', "Tarun's"],
@@ -1363,6 +1582,31 @@
       {
         n: 113,
         title: 'Say how sure you are',
+        use: [
+          {
+            t: 'upgrade',
+            ask: 'To Varsha on the phone, who asks: "Will the queue stop double bookings?"',
+            plain: 'It will sure stop it, no doubt.',
+            answers: [
+              'It will probably stop almost all of them.',
+              'It will probably stop almost all double bookings. I\'d say one or two a month, not twelve.',
+              'It is likely to stop most of them, but I can\'t promise a hundred percent.',
+            ],
+            need: [
+              {
+                label: 'Say how sure you are: probably, likely, definitely or "I\'d say"',
+                any: ['probably', 'likely', 'definitely', 'i\'d say', 'i would say', 'fairly sure', 'id say'],
+              },
+              {
+                label: 'Say what it stops',
+                any: ['double booking', 'double bookings', 'most of them', 'almost all', 'all of them', 'stop them', 'stop it'],
+              },
+            ],
+            avoid: [{ label: 'Not "will sure": say "will probably" or "will definitely"', any: ['will sure', 'sure shot', 'no doubt'] }],
+            bad: ['It will sure stop double bookings.', 'Yes, it will stop all of them, no doubt.'],
+            why: 'A manager trusts a careful "probably" more than a promise. Say how sure you are, then give the likely number.',
+          },
+        ],
         story: {
           title: 'Not a hundred percent',
           names: ['Vikram', 'Varsha', 'Zoya', "Tarun's"],
@@ -1756,6 +2000,30 @@
       {
         n: 114,
         title: 'Write the decision down',
+        use: [
+          {
+            t: 'build',
+            start: 'It won\'t be needed.',
+            why: 'With "won\'t", "probably" comes before it. Add the thing and the time, and the decision record says exactly what you expect.',
+            steps: [
+              {
+                add: 'probably',
+                answers: ['It probably won\'t be needed.'],
+                bad: ['It will not probably be needed.', 'It won\'t probably be needed.'],
+              },
+              {
+                add: 'a new database',
+                answers: ['A new database probably won\'t be needed.'],
+                bad: ['New database probably won\'t be needed.', 'A new database won\'t probably be needed.'],
+              },
+              {
+                add: 'this year',
+                answers: ['A new database probably won\'t be needed this year.', 'This year, a new database probably won\'t be needed.'],
+                bad: ['A new database probably won\'t be needed in this year.', 'A new database will not probably be needed this year.'],
+              },
+            ],
+          },
+        ],
         story: {
           title: 'One table, one owner',
           names: ['Vikram', 'Tarun', 'Vivian', 'Rahul', 'Iyer', 'Grace', 'Thomas'],

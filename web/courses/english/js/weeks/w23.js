@@ -38,6 +38,56 @@
       {
         n: 133,
         title: 'Open with a plan',
+        use: [
+          {
+            t: 'build',
+            start: 'I\'ll cover three things.',
+            why: 'Say the map of the talk once, then follow it. "In the next ten minutes" needs "the", and "First," opens the first part.',
+            steps: [
+              {
+                add: 'in the next ten minutes',
+                answers: ['In the next ten minutes, I\'ll cover three things.', 'I\'ll cover three things in the next ten minutes.'],
+                bad: ['In next ten minutes, I\'ll cover three things.', 'In the next ten minutes, I\'ll cover three thing.'],
+              },
+              {
+                add: 'first the problem we started with',
+                answers: [
+                  'In the next ten minutes, I\'ll cover three things. First, the problem we started with.',
+                  'I\'ll cover three things in the next ten minutes. First, the problem we started with.',
+                ],
+                bad: [
+                  'In the next ten minutes, I\'ll cover three things. First, I\'ll discuss about the problem we started with.',
+                  'In next ten minutes, I\'ll cover three things. First, the problem we started with.',
+                ],
+              },
+            ],
+          },
+          {
+            t: 'upgrade',
+            ask: 'Opening your demo to the panel: give the plan of your ten minutes',
+            plain: 'Today I will tell about our project. So, yeah.',
+            answers: [
+              'In the next ten minutes, I\'d like to give you an overview of the search project. I\'ll cover three things: the problem, what we built, and the results.',
+              'Today I\'ll talk about our search project. I\'ll cover three things. First, the problem we started with.',
+              'Good morning, everyone. I\'ll cover three things: the problem, a short demo of the map, and the results.',
+            ],
+            need: [
+              { label: 'Say how many parts: "I\'ll cover three things"', any: ['three things', 'three parts', 'three points', 'three'] },
+              { label: 'Name the topic or the first part', any: ['problem', 'project', 'overview', 'first', 'search'] },
+            ],
+            avoid: [
+              { label: '"tell" needs a person: say "talk about" or "tell you about"', any: ['will tell about', 'i tell about'] },
+              { label: '"discuss" takes no "about"', any: ['discuss about'] },
+              { label: 'Not "so, yeah": say what comes next', any: ['so yeah'] },
+            ],
+            bad: [
+              'Today I will tell about our project. So, yeah.',
+              'Today I will discuss about our project in three parts.',
+              'Hi, so yeah, this is our project.',
+            ],
+            why: 'An audience relaxes when it knows the plan. Say how many parts there are and start the first one.',
+          },
+        ],
         story: {
           title: 'Five minutes flat',
           names: ['Vikram', 'Kavita', 'Neha'],
@@ -399,6 +449,54 @@
       {
         n: 134,
         title: 'Move from part to part',
+        use: [
+          {
+            t: 'build',
+            start: 'The map opens with the hotels pinned.',
+            why: 'A slide is a surface: you see things "on this slide", not "in" it. "Already" sits just before the word it is about.',
+            steps: [
+              {
+                add: 'as you can see on this slide',
+                answers: ['As you can see on this slide, the map opens with the hotels pinned.'],
+                bad: [
+                  'As you can see in this slide, the map opens with the hotels pinned.',
+                  'As you can see on this slide, the map is opening with the hotels pinned.',
+                ],
+              },
+              {
+                add: 'already',
+                answers: ['As you can see on this slide, the map opens with the hotels already pinned.'],
+                bad: [
+                  'As you can see on this slide, the map opens with already the hotels pinned.',
+                  'As you can see in this slide, the map opens with the hotels already pinned.',
+                ],
+              },
+            ],
+          },
+          {
+            t: 'upgrade',
+            ask: 'To the panel: close the problem part, open what you built, and skip the clustering details',
+            plain: 'So, yeah, next slide. Clustering is complex, I will not go in details.',
+            answers: [
+              'That was the problem. Now let\'s look at what we built. I won\'t go into the details of the clustering, but I\'m happy to talk about it later.',
+              'Now let\'s look at what we built. I won\'t go into the details of the clustering; I\'m happy to talk about it later.',
+              'That was the problem. Now let\'s look at what we built. I\'ll skip the clustering details, but I\'m happy to talk about them later.',
+            ],
+            need: [
+              {
+                label: 'Open the next part: "Now let\'s look at"',
+                any: ['let us look', 'let us move', 'now let us', 'moving on', 'let us turn', 'let us see'],
+              },
+              { label: 'Skip the details politely', any: ['go into the details', 'go into detail', 'skip', 'happy to talk', 'later'] },
+            ],
+            avoid: [
+              { label: '"go into the details", not "go in details"', any: ['go in details', 'go in detail'] },
+              { label: 'Not "so, yeah": say what the next part is', any: ['so yeah'] },
+            ],
+            bad: ['So, yeah, next slide. I will not go in details.', 'Next slide. Clustering is complex, I won\'t go in details.'],
+            why: 'Close one part and open the next in words, so the audience never wonders where they are. Offer the details for later.',
+          },
+        ],
         story: {
           title: 'Seven minutes',
           names: ['Vikram', 'Kavita', 'Neha'],
@@ -746,6 +844,56 @@
       {
         n: 135,
         title: 'Describe a trend',
+        use: [
+          {
+            t: 'build',
+            start: 'Bookings increased.',
+            why: 'A trend has its size with "by" and its time with "from ... to". Never "increased twelve percent up".',
+            steps: [
+              {
+                add: 'by twelve percent',
+                answers: ['Bookings increased by twelve percent.'],
+                bad: ['Bookings increased twelve percent up.', 'Bookings were increased by twelve percent.'],
+              },
+              {
+                add: 'from March to July',
+                answers: ['From March to July, bookings increased by twelve percent.', 'Bookings increased by twelve percent from March to July.'],
+                bad: ['From March to July, bookings were increased by twelve percent.', 'From March to July, bookings increased twelve percent up.'],
+              },
+              {
+                add: 'from the search page',
+                answers: [
+                  'From March to July, bookings from the search page increased by twelve percent.',
+                  'Bookings from the search page increased by twelve percent from March to July.',
+                ],
+                bad: [
+                  'From March to July, bookings from search page increased by twelve percent.',
+                  'From March to July, bookings from the search page were increased by twelve percent.',
+                ],
+              },
+            ],
+          },
+          {
+            t: 'upgrade',
+            ask: 'Recording the results slide: give the speed result at the busy hours as a change and a number',
+            plain: 'Search time decreased from 1.8 till 0.9 seconds, so performance is very much improved.',
+            answers: [
+              'At the busy hours, search time went down by half, from one point eight to zero point nine seconds.',
+              'Search time fell from one point eight seconds to zero point nine: it went down by half.',
+              'At the busy hours, search time decreased by half: from 1.8 seconds to 0.9.',
+            ],
+            need: [
+              { label: 'Say the change: went down, fell or decreased', any: ['fell', 'went down', 'decreased', 'dropped', 'halved', 'came down'] },
+              { label: 'Give the size or the new number: "by half", or "to" and the number', any: ['by half', 'by fifty', 'to zero', 'half'] },
+            ],
+            avoid: [
+              { label: '"from ... to" with numbers, never "till"', any: ['till zero', 'till half'] },
+              { label: 'Not "very much improved": give the number', any: ['very much'] },
+            ],
+            bad: ['Search time decreased from 1.8 till 0.9 seconds.', 'Search performance is very much improved now.'],
+            why: 'One change, one size, one pair of numbers. "Very much improved" is an opinion; "down by half, from 1.8 to 0.9" is a result.',
+          },
+        ],
         story: {
           title: 'Alone with the numbers',
           names: ['Vikram', "Sam's", 'Kavita'],
@@ -1127,6 +1275,45 @@
       {
         n: 136,
         title: 'Explain a chart',
+        use: [
+          {
+            t: 'build',
+            start: 'Phone searches open the map.',
+            why: '"Half of all" phone searches is many searches, so the verb has no -s: "open". Time words like "now" fit at the start or before the verb.',
+            steps: [
+              {
+                add: 'half of all',
+                answers: ['Half of all phone searches open the map.'],
+                bad: ['Half of all phone searches opens the map.', 'Half all phone searches open the map.'],
+              },
+              {
+                add: 'now',
+                answers: ['Now half of all phone searches open the map.', 'Half of all phone searches now open the map.'],
+                bad: ['Now half of all phone searches opens the map.', 'Now half all phone searches open the map.'],
+              },
+            ],
+          },
+          {
+            t: 'upgrade',
+            ask: 'On the chart slide, with Sam on video: compare search speed now with May',
+            plain: 'Search is twice faster than May.',
+            answers: [
+              'At the busy hours, search is twice as fast as in May.',
+              'Search is twice as fast as it was in May.',
+              'Search is now twice as fast as in May: zero point nine seconds instead of one point eight.',
+            ],
+            need: [
+              {
+                label: 'Compare with "twice as fast as"',
+                any: ['twice as fast', 'two times as fast', 'two times faster', 'twice as quick', 'half the time'],
+              },
+              { label: 'Say what you compare with: May', any: ['may', 'before', 'last month'] },
+            ],
+            avoid: [{ label: '"twice as fast as", not "twice faster than"', any: ['twice faster'] }],
+            bad: ['Search is twice faster than in May.', 'Search is very fast now compared to May.'],
+            why: '"Twice as fast as" is the shape for a comparison: "as" on both sides. Then give the exact numbers, so nobody has to round.',
+          },
+        ],
         story: {
           title: 'Exactly twice',
           names: ['Vikram', 'Rahul', 'Vivian', 'Grace', 'Sam', 'Zoya'],
@@ -1457,6 +1644,48 @@
       {
         n: 137,
         title: 'Take a question you can answer',
+        use: [
+          {
+            t: 'build',
+            start: 'You\'re asking why it went up.',
+            why: 'Say the question back before you answer it. After "asking why", keep the plain order: "why it went up", not "why did it go up".',
+            steps: [
+              {
+                add: 'if I understand you correctly',
+                answers: ['If I understand you correctly, you\'re asking why it went up.'],
+                bad: ['If I understand you correct, you\'re asking why it went up.', 'If I understand you correctly, you\'re asking why did it go up.'],
+              },
+              {
+                add: 'good question',
+                answers: ['Good question. If I understand you correctly, you\'re asking why it went up.'],
+                bad: [
+                  'Good question. If I understand you correctly, you\'re asking that why it went up.',
+                  'Good question. If I understand you correct, you\'re asking why it went up.',
+                ],
+              },
+            ],
+          },
+          {
+            t: 'upgrade',
+            ask: 'To Grace, who asks: "So basically, you\'re saying the cache did it?" Correct her without saying she is wrong.',
+            plain: 'No no, you understood wrong. Not only cache.',
+            answers: [
+              'If I can rephrase: the speed did most of it, and the cache is one part of the speed. The query rewrite in June was the other.',
+              'Not quite. The speed did most of it: the cache was one part, and the query rewrite in June was the other.',
+              'Partly. The cache is one part of the speed, and the query rewrite in June is the other. Does that answer your question?',
+            ],
+            need: [
+              {
+                label: 'Correct it gently: "partly", "not quite" or "if I can rephrase"',
+                any: ['partly', 'not quite', 'rephrase', 'in part', 'not only', 'not just', 'mostly', 'one part'],
+              },
+              { label: 'Name the other cause: the query rewrite', any: ['query', 'rewrite'] },
+            ],
+            avoid: [{ label: 'Never "you understood wrong": correct the idea, not the person', any: ['understood wrong', 'you are wrong', 'no no'] }],
+            bad: ['No no, you understood wrong. Not only the cache.', 'Yes, the cache did it.'],
+            why: 'In a demo, a wrong summary is corrected by rephrasing it, not by telling the person they are wrong. Then add the missing part.',
+          },
+        ],
         story: {
           title: 'Minute nine',
           names: ['Rahul', 'Vikram', 'Grace', 'Sam', 'Zoya'],
@@ -1812,6 +2041,95 @@
       {
         n: 138,
         title: "Take a question you can't answer",
+        use: [
+          {
+            t: 'upgrade',
+            ask: 'To Zoya, who asks what the queue costs a month in rupees. You know it roughly, not exactly.',
+            plain: 'I will revert you on this.',
+            answers: [
+              'I don\'t have the exact figure with me, and I\'d like it to be accurate. Let me check and get back to you by noon tomorrow.',
+              'I\'m not sure of the exact figure. Let me check and get back to you by noon tomorrow.',
+              'Rather than guess, let me check the bill and get back to you tomorrow morning.',
+            ],
+            need: [
+              { label: 'Say you will check', any: ['check', 'find out', 'look it up', 'confirm'] },
+              {
+                label: 'Say when you will come back to her',
+                any: [
+                  'get back to you',
+                  'come back to you',
+                  'by noon',
+                  'tomorrow',
+                  'today',
+                  'by the end of',
+                  'this afternoon',
+                  'e mail you',
+                  'email you',
+                  'send you',
+                ],
+              },
+            ],
+            avoid: [
+              { label: '"Revert" means "go back to an old version": say "get back to you"', any: ['revert'] },
+              { label: '"get back to you on this", not "get back on this to you"', any: ['get back on this to you'] },
+            ],
+            bad: ['I will revert you on this.', 'I will get back on this to you.', 'It is around one lakh only.'],
+            why: 'A guess in a demo becomes a promise. Say what you do not have, check it, and give a time: then keep that time.',
+          },
+          {
+            t: 'role',
+            title: 'Questions from the panel',
+            who: 'The panel: Rahul, Sam and Zoya',
+            scene: 'Thursday, minute nine of your final-round demo. Rahul and Vivian are in the room; Sam and Zoya are on video. Now the questions start.',
+            turns: [
+              {
+                they: 'Was the twelve percent really the map, or something else?',
+                ask: 'Take the question, then say it was partly the map but mostly the speed, and give the evidence: the rise began in mid-May.',
+                need: [
+                  { label: 'Say it was mostly the speed', any: ['speed', 'faster', 'cache'] },
+                  { label: 'Give the evidence: mid-May, before the map', any: ['may', 'before the map', 'before'] },
+                ],
+                avoid: [{ label: 'Not "I will answer to": answer the question directly', any: ['answer to your question', 'answer to this'] }],
+                model: 'Good question. Partly the map, but mostly the speed: the increase started in mid-May, before the map was out.',
+                bad: ['Yes, it was the map.', 'I will answer to your question. It was the map only.'],
+              },
+              {
+                they: 'Is the map relevant for laptops?',
+                ask: 'Check that he means laptop users, then answer: less, only one search in five opens the map there.',
+                need: [
+                  {
+                    label: 'Check the question: "If I understand you correctly"',
+                    any: ['if i understand', 'you are asking', 'you mean', 'if i understood'],
+                  },
+                  {
+                    label: 'Give the laptop number: one search in five',
+                    any: ['one in five', 'one search in five', 'twenty percent', '20 percent', 'less', 'fewer'],
+                  },
+                ],
+                avoid: [{ label: 'After "you\'re asking", keep the plain order', any: ['asking that', 'asking is the map'] }],
+                model: 'If I understand you correctly, you\'re asking about laptop users. Less: on laptops, only one search in five opens the map.',
+                bad: ['Yes.', 'Your question is that is the map relevant? Not much.'],
+              },
+              {
+                they: 'Anything else from anyone? No? Then over to you, Vikram.',
+                ask: 'Close the demo: sum up the three results in one line, and thank them.',
+                need: [
+                  {
+                    label: 'Sum up: "to sum up" or "let me sum up"',
+                    any: ['sum up', 'to summarise', 'to summarize', 'in short', 'to conclude', 'in summary'],
+                  },
+                  { label: 'Name a result', any: ['faster', 'bookings', 'double', 'speed'] },
+                  { label: 'Thank them', any: ['thank', 'thanks'] },
+                ],
+                avoid: [{ label: 'Not "so, yeah": end on the results', any: ['so yeah'] }],
+                model: 'Then let me sum up: faster search, more bookings, and no double bookings. Thank you.',
+                bad: ['So, yeah, that\'s it.', 'Thank you.'],
+              },
+            ],
+            end: 'Thank you, Vikram. That was clear. We will be in touch.',
+            why: 'Answer, give the evidence, stop. Check a question you are unsure of, and end the demo on your three results.',
+          },
+        ],
         story: {
           title: 'By noon',
           names: ['Zoya', 'Vikram', 'Rahul', 'Vivian', 'Sam'],

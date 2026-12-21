@@ -1,6 +1,6 @@
 // English course engine: everything that needs no page. index.html (through app.js) and check.js use the same code.
 //   text      norm, same, parseStory
-//   items     check, answerText, validate, SECONDS, shuffle
+//   items     check, answerText, validate, SECONDS, itemSecs, shuffle; the long types build, upgrade, role (checkLine, checkStep)
 //   content   addWeek, day, item, word (week files call addWeek through js/weeks/wNN.js), addItems, checkItems
 //   writing   checkWriting
 //   reading   scoreReading, pace, voiced, pausesAtMarks
@@ -27,12 +27,17 @@
     "haven't": 'have not', "hasn't": 'has not', "hadn't": 'had not',
     "i'll": 'i will', "you'll": 'you will', "we'll": 'we will', "they'll": 'they will', "he'll": 'he will', "she'll": 'she will', "it'll": 'it will',
     "i've": 'i have', "you've": 'you have', "we've": 'we have', "they've": 'they have', "let's": 'let us',
+    // the same, typed on a phone without the apostrophe (only where the bare word cannot be another word)
+    dont: 'do not', doesnt: 'does not', didnt: 'did not', isnt: 'is not', arent: 'are not', wasnt: 'was not', werent: 'were not',
+    cant: 'cannot', couldnt: 'could not', wouldnt: 'would not', shouldnt: 'should not', havent: 'have not', hasnt: 'has not', hadnt: 'had not',
+    youre: 'you are', theyre: 'they are', ive: 'i have', youve: 'you have', weve: 'we have', theyve: 'they have', thats: 'that is', whats: 'what is',
   };
   const NUM = ['zero', 'one', 'two', 'three', 'four', 'five', 'six', 'seven', 'eight', 'nine', 'ten', 'eleven', 'twelve', 'thirteen', 'fourteen', 'fifteen', 'sixteen', 'seventeen', 'eighteen', 'nineteen', 'twenty'];
   // One spelling for comparing: lower case, no punctuation, short forms opened, small numbers as words.
   function norm(s) {
     return String(s == null ? '' : s).toLowerCase().replace(/[‘’ʼ`]/g, "'")
       .replace(/\b(he|she|it|that|there|who|what|where|how|everyone|nobody)'s (been|got|had)\b/g, '$1 has $2')   // "'s" is "has" before been, got, had
+      .replace(/(\d)\s*%/g, '$1 percent')                                                                    // 12% = 12 percent
       .replace(/[^a-z0-9' ]+/g, ' ').split(/\s+/)
       .map(w => w.replace(/^'+|'+$/g, '')).filter(Boolean)
       .map(w => SHORT[w] || (/^\d+$/.test(w) && NUM[Number(w)]) || w).join(' ')
@@ -63,7 +68,9 @@
 
   /* ---------------- exercise items ---------------- */
   // Rough seconds one item takes; check.js adds them up so no session runs past 30 minutes.
-  const SECONDS = { choose: 14, hear: 9, stress: 10, fill: 20, dictate: 30, fix: 32, order: 24, place: 18, match: 30, say: 14, recall: 22 };
+  const SECONDS = { choose: 14, hear: 9, stress: 10, fill: 20, dictate: 30, fix: 32, order: 24, place: 18, match: 30, say: 14, recall: 22, build: 20, upgrade: 50, role: 35 };
+  // build is 20 a step, role 35 a turn (hear the line, think, type or say, read the model), each with a little to start.
+  const itemSecs = it => it.t === 'build' ? 12 + SECONDS.build * (it.steps || []).length : it.t === 'role' ? 25 + SECONDS.role * (it.turns || []).length : SECONDS[it.t] || 20;
   const placeText = it => { const w = it.words.slice(); w.splice(it.gap, 0, it.word); return w.join(' '); };
   const accepted = it => it.t === 'dictate' ? [it.say].concat(it.answers || []) : it.t === 'place' ? [placeText(it)] : (it.answers || []);
   // order items: the tiles are lower case (except "I" and names); the built sentence gets its capital and end mark here.
@@ -78,8 +85,39 @@
       case 'place': return Boolean(a) && a.gap === it.gap && a.word === it.word;
       case 'match': return Array.isArray(a) && a.length === it.left.length && a.every((r, i) => r === i);
       case 'say': case 'recall': return a === true;
+      case 'build': return Array.isArray(a) && a.length === it.steps.length && it.steps.every((_, k) => checkStep(it, k, a[k]));
+      case 'upgrade': return checkLine(it, a).ok;
+      case 'role': return Array.isArray(a) && a.length === it.turns.length && it.turns.every((tn, k) => checkLine(tn, a[k]).ok);
       default: return false;
     }
+  }
+  /* The long types. A machine cannot judge free English, so each line is checked the way writing is:
+       build    { start, steps: [{ add, answers[], bad[] }], why }   grow a sentence one block at a time; every step is typed whole
+       upgrade  { ask, plain, answers[], need?, avoid?, bad[], why }   say a plain, rude or habit sentence the professional way
+       role     { title, scene, who, turns: [{ they, ask, answers? | need?, avoid?, model, bad[] }], end?, why }   your side of a scene
+     A line is right when it is one of the answers, or (when there is a `need` list) when it holds every need, hits no avoid,
+     is not the sentence it started from and is long enough to be a sentence. `need` and `avoid` read like a writing task's. */
+  const stepBefore = (it, k) => (k === 0 ? it.start : it.steps[k - 1].answers[0]);
+  const checkStep = (it, k, a) => { const st = it.steps[k]; return Boolean(st) && typeof a === 'string' && !same(a, stepBefore(it, k)) && st.answers.some(x => same(x, a)); };
+  const wordsIn = t => norm(t).split(' ').filter(Boolean).length;
+  function ruleChecks(text, need, avoid) {
+    const n = ' ' + norm(text) + ' ', sents = sentencesOf(text);
+    const hasAny = list => list.some(p => n.includes(' ' + norm(p) + ' '));
+    const begins = list => sents.some(s => list.some(p => (norm(s) + ' ').startsWith(norm(p) + ' ')));
+    return (need || []).map(c => ({ ok: c.re ? new RegExp(c.re).test(n.trim()) : c.begins ? begins(c.begins) : hasAny(c.any || []), text: c.label }))
+      .concat((avoid || []).map(c => ({ ok: !(c.begins ? begins(c.begins) : hasAny(c.any || [])), text: c.label, avoid: true })));
+  }
+  // spec: an upgrade item or a role turn. Returns { ok, exact, checks: [{ ok, text }] } so the page can say what is missing.
+  function checkLine(spec, a) {
+    const text = typeof a === 'string' ? a.trim() : '';
+    if (!text) return { ok: false, exact: false, checks: [{ ok: false, text: 'Write a sentence' }] };
+    const from = spec.plain ? [{ ok: !same(text, spec.plain), text: 'Say it in a new way, not the sentence you started from' }] : [];
+    const avoid = ruleChecks(text, [], spec.avoid);
+    if ((spec.answers || []).some(x => same(x, text))) { const checks = from.concat(avoid); return { ok: checks.every(c => c.ok), exact: true, checks }; }
+    if (!(spec.need || []).length) return { ok: false, exact: false, checks: from.concat([{ ok: false, text: 'Not one of the answers this item knows' }]) };
+    const model = spec.model || (spec.answers || [])[0] || '', min = Math.max(3, Math.floor(wordsIn(model) * 0.4));
+    const checks = from.concat([{ ok: wordsIn(text) >= min, text: `A full sentence: ${min} words or more` }], ruleChecks(text, spec.need, spec.avoid));
+    return { ok: checks.every(c => c.ok), exact: false, checks };
   }
   function answerText(it) {
     switch (it.t) {
@@ -93,10 +131,23 @@
       case 'match': return it.left.map((l, i) => `${l} ${it.right[i]}`).join(', ');
       case 'say': return it.text;
       case 'recall': return it.better;
+      case 'build': return it.steps[it.steps.length - 1].answers[0];
+      case 'upgrade': return it.answers[0];
+      case 'role': return it.turns.map(tn => tn.model).join(' / ');
       default: return '';
     }
   }
   const sortedWords = s => norm(s).split(' ').filter(Boolean).sort().join(' ');
+  // An upgrade or a role turn: every good line passes its own checker, every weak line is refused, need and avoid are well formed.
+  function lineProblems(spec, what) {
+    const p = [], str = v => typeof v === 'string' && v.trim().length > 0;
+    (spec.need || []).concat(spec.avoid || []).forEach(c => { if (!str(c.label) || !(Array.isArray(c.any) || Array.isArray(c.begins) || str(c.re))) p.push('a need or avoid check needs a label and any, begins or re'); });
+    const good = (spec.answers || []).concat(str(spec.model) ? [spec.model] : []);
+    good.forEach(a => { const r = checkLine(spec, a); if (!r.ok) p.push(`the ${what} "${a}" fails its own check: ${r.checks.filter(c => !c.ok).map(c => c.text).join('; ')}`); });
+    (spec.bad || []).forEach(b => { if (checkLine(spec, b).ok) p.push(`the weak line "${b}" is accepted`); });
+    if (spec.plain && checkLine(spec, spec.plain).ok) p.push('the plain sentence is accepted');
+    return p;
+  }
   // Everything a machine can say about whether an item is well made. Returns a list of problems.
   function validate(it) {
     const p = [], str = v => typeof v === 'string' && v.trim().length > 0, list = v => Array.isArray(v) && v.length > 0 && v.every(str);
@@ -144,11 +195,51 @@
       if (!list(it.left) || !list(it.right) || it.left.length !== it.right.length || it.left.length < 3) p.push('needs 3 or more pairs');
       else if (new Set(it.right.map(norm)).size !== it.right.length) p.push('two right-hand entries are the same');
     }
+    if (it.t === 'build') {
+      if (!str(it.why)) p.push('no "why" explanation');
+      if (!str(it.start)) p.push('no start sentence');
+      if (!Array.isArray(it.steps) || it.steps.length < 2 || it.steps.length > 4) p.push('needs 2 to 4 steps');
+      else it.steps.forEach((st, k) => {
+        const at = `step ${k + 1}:`, before = stepBefore(it, k);
+        if (!str(st.add)) p.push(`${at} no block to add`);
+        if (!list(st.answers)) { p.push(`${at} no answers`); return; }
+        if (!list(st.bad)) p.push(`${at} needs one or more wrong forms (bad) that must be refused`);
+        st.answers.forEach(a => {
+          if (str(st.add) && !(' ' + norm(a) + ' ').includes(' ' + norm(st.add) + ' ')) p.push(`${at} "${a}" does not hold the block "${st.add}"`);
+          if (str(before) && same(a, before)) p.push(`${at} accepts the sentence before it`);
+          if (str(before) && wordsIn(a) <= wordsIn(before)) p.push(`${at} "${a}" does not grow the sentence`);
+          if (!/^[A-Z]/.test(a) || !/[.?!]$/.test(a)) p.push(`${at} "${a}" must be a full sentence with a capital and an end mark`);
+        });
+        (st.bad || []).forEach(b => { if (st.answers.some(a => same(a, b))) p.push(`${at} the wrong form "${b}" is accepted`); });
+      });
+    }
+    if (it.t === 'upgrade') {
+      if (!str(it.why)) p.push('no "why" explanation');
+      if (!str(it.ask) || !str(it.plain)) p.push('needs ask (who and where) and plain (the sentence to change)');
+      if (!list(it.answers) || it.answers.length < 2) p.push('needs 2 or more good answers');
+      if (!list(it.bad)) p.push('needs one or more weak answers (bad) that must be refused');
+      lineProblems(it, 'answer').forEach(m => p.push(m));
+    }
+    if (it.t === 'role') {
+      if (!str(it.why)) p.push('no "why" explanation');
+      if (!str(it.title) || !str(it.scene) || !str(it.who)) p.push('needs title, scene and who (the other person)');
+      if (!Array.isArray(it.turns) || it.turns.length < 2 || it.turns.length > 4) p.push('needs 2 to 4 turns');
+      else it.turns.forEach((tn, k) => {
+        const at = `turn ${k + 1}:`;
+        if (!str(tn.they) || !str(tn.ask) || !str(tn.model)) p.push(`${at} needs they (their line), ask (what you must say) and model`);
+        if (!list(tn.answers) && !(Array.isArray(tn.need) && tn.need.length)) p.push(`${at} needs answers or a need list`);
+        if (!list(tn.bad)) p.push(`${at} needs one or more weak lines (bad) that must be refused`);
+        lineProblems(tn, 'model').forEach(m => p.push(`${at} ${m}`));
+      });
+      if (it.end !== undefined && !str(it.end)) p.push('end: their last line, or leave it out');
+    }
     if (it.t === 'say' && !str(it.text)) p.push('nothing to say');
     if (it.t === 'recall' && (!str(it.said) || !str(it.better))) p.push('needs said and better');
     const right = it.t === 'choose' || it.t === 'hear' || it.t === 'stress' ? it.answer
       : it.t === 'place' ? { gap: it.gap, word: it.word } : it.t === 'match' ? (it.left || []).map((_, i) => i)
-      : it.t === 'say' || it.t === 'recall' ? true : accepted(it)[0];
+      : it.t === 'say' || it.t === 'recall' ? true
+      : it.t === 'build' ? (it.steps || []).map(st => (st.answers || [])[0]) : it.t === 'upgrade' ? (it.answers || [])[0]
+      : it.t === 'role' ? (it.turns || []).map(tn => tn.model) : accepted(it)[0];
     if (!p.length && !check(it, right)) p.push('its own answer is not accepted');
     return p;
   }
@@ -176,6 +267,7 @@
       day.story.questions.forEach((q, i) => put(q, `${D}.q${i + 1}`, 'story', day.n));
       put(day.pattern.predict, `${D}.pr`, 'predict', day.n);
       day.pattern.drills.forEach(k => put(k, `${D}.${k.k}`, 'drill', day.n));
+      (day.use || []).forEach((x, i) => put(x, `${D}.u${i + 1}`, 'use', day.n));
       day.words.forEach(w => {
         WORDS[w.id] = w; w.day = day.n;
         put(w.quiz, `w.${w.id}.q`, 'word', day.n);
@@ -234,6 +326,17 @@
     return p;
   }
   const checkKey = week => `c.w${String(week).padStart(2, '0')}`;
+  // Testing out. Each of a week's patterns runs two days: pattern i of week w is taught on days 2i+1 and 2i+2 of that week.
+  // A pattern is known when every first-check item that names it (p: [week, index]) was answered right. Its days then
+  // offer to skip the lesson and drills; nothing is hidden. errors: the first check's error items; miss: the ids missed.
+  const patternDays = (week, i) => [(week - 1) * 6 + 2 * i + 1, (week - 1) * 6 + 2 * i + 2];
+  function knownDays(errors, miss) {
+    const missed = new Set(miss || []), right = {};
+    for (const it of errors || []) { if (!it.p || !it.id) continue; const k = it.p.join('-'); right[k] = right[k] !== false && !missed.has(it.id); }
+    const out = new Map();
+    for (const [k, ok] of Object.entries(right)) if (ok) { const [w, i] = k.split('-').map(Number); patternDays(w, i).forEach(d => out.set(d, [w, i])); }
+    return out;
+  }
 
   /* ---------------- writing ----------------
      A machine cannot mark free writing. It can check the shape: enough sentences, capitals, end marks, and that
@@ -264,13 +367,14 @@
       warm: (warm || 0) * 18,
       story: listen + 20 + sum(day.story.questions, q => SECONDS[q.t]),
       pattern: 75 + SECONDS.choose + sum(day.pattern.drills, k => SECONDS[k.t]),
+      use: sum(day.use || [], itemSecs),
       words: sum(day.words, w => 22 + SECONDS[w.quiz.t]),
       sound: 60 + sum(day.sound.pairs, x => SECONDS[x.t]) + sum(day.sound.say || [], x => SECONDS[x.t]),
       read: listen * 3 + 60,                                                       // hear or shadow once, record, look at the feedback
       write: day.write ? 120 : 0,
       speak: 150,
     };
-    t.total = t.warm + t.story + t.pattern + t.words + t.sound + t.read + t.write + t.speak;
+    t.total = t.warm + t.story + t.pattern + t.use + t.words + t.sound + t.read + t.write + t.speak;
     return t;
   }
 
@@ -704,7 +808,7 @@
   return {
     TOTAL_DAYS, SECONDS, TYPES, BANK_GAPS, review: R,
     norm, same, esc, cap, parseStory,
-    check, answerText, orderText, placeText, accepted, validate, shuffle,
+    check, answerText, orderText, placeText, accepted, validate, shuffle, itemSecs, checkLine, checkStep, stepBefore, patternDays, knownDays,
     WEEKS, DAYS, WORDS, INDEX, dayId, addWeek, addItems, addBank, BANK, BANK_LISTS, bankSlug, checkBankSet, bankItems, checkAnim, checkList, listRows, listItem, checkPassage, BOOK_IDS, BLOCK_KINDS, MOUTH_IDS, checkUnit, unitItems, checkItems, checkKey, topicKey, checkTopic, checkWriting, dayTime, day: n => DAYS[n] || null, item: id => INDEX[id] || null, word: id => WORDS[id] || null,
     align, scoreReading, pace, voiced, pausesAtMarks,
     dayKey, isDayDone, currentDay, finishDay, bankAdd, bankResult, bankDrop, wordResult, warmup, counts, streak,
