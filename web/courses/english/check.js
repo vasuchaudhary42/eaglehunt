@@ -367,6 +367,60 @@ if (reg) for (const k of ['english.p', 'english.notes', 'english.log', 'english.
   }
 }
 
+/* ---------- Confidence, trained: the voice diary, the weekly missions, the mock interview (js/confidence.js) ---------- */
+{
+  const f = 'js/confidence.js', C = require('./' + f), raw = fs.readFileSync(path.join(ROOT, f), 'utf8');
+  if (reg) ok(reg.files.includes(f) && reg.files.includes('css/confidence.css'), `registry does not list ${f} and css/confidence.css`);
+  ok(!/[ऀ-ॿ]/.test(raw), `${f}: contains Devanagari text`);
+  ok(!/[—–]/.test(raw), `${f}: contains an em or en dash: use a colon, a comma or a full stop`);
+  // British spelling, where a word gives it away; and the Indian English habits the course itself corrects.
+  const AMERICAN = /\b(colors?|colored|favorite\w*|behavior\w*|center(s|ed)?|(organ|real|recogn|priorit|optim|apolog|summar|minim|maxim|emphas|standard|custom|final|util|critic|categor|memor|author|normal|initial|synchron|character|special|visual|stabil)iz\w*|analyz\w*|labeled|labeling|traveled|traveling|traveler|canceled|canceling|modeled|modeling|fulfill|fulfills|enroll|enrolls|catalog|dialog|defense|offense|toward|vacation|math|gray|mom)\b/i;
+  const HABITS = /\b(do the needful|revert back|prepone|discuss about|good name|passed out|having \w+ years|kindly|myself [A-Z]\w+\.|cope up|out of station)/i;
+  const wc = s => String(s || '').trim().split(/\s+/).filter(Boolean).length;
+  const SLOTS = new Set(['name', 'job', 'company', 'city']);
+  Object.values(EN.DAYS).forEach(d => (d.speak.frames || []).forEach(line => line.forEach(x => { if (typeof x === 'object') SLOTS.add(x.slot || x.pick); })));
+  const txt = (where, s, max, min) => {
+    if (!str(s)) { fail(`${where}: missing`); return; }
+    if (max && wc(s) > max) fail(`${where}: ${wc(s)} words, at most ${max}`);
+    if (min && wc(s) < min) fail(`${where}: ${wc(s)} words, at least ${min}`);
+    const am = AMERICAN.exec(s); if (am) fail(`${where}: American spelling or word "${am[0]}"`);
+    const hb = HABITS.exec(s); if (hb) fail(`${where}: an Indian English habit the course corrects: "${hb[0]}"`);
+    for (const sent of String(s).split(/(?<=[.!?])\s+/)) if (wc(sent) > 28) fail(`${where}: a sentence is longer than 28 words`);
+  };
+  const D = C.DIARY;
+  txt('diary ask', D.ask, 12); txt('diary why', D.why, 50); txt('diary tip', D.tip, 45);
+  ok(Number.isInteger(D.secs) && D.secs >= 45 && D.secs <= 90, 'diary: secs 45 to 90');
+  ok(Array.isArray(D.cover) && D.cover.length >= 3 && D.cover.length <= 5, 'diary: cover 3 to 5 points'); (D.cover || []).forEach((x, i) => txt(`diary cover ${i + 1}`, x, 15));
+  ok(JSON.stringify(D.points.map(x => [x.id, x.week])) === JSON.stringify([['v0', 0], ['v8', 8], ['v16', 16], ['v24', 24]]), 'diary: the points are v0, v8, v16, v24 at weeks 0, 8, 16, 24');
+  D.points.forEach(x => { ok(UNIT.test('v.' + x.id) && str(x.name), `diary point ${x.id}: id and name`); txt(`diary point ${x.id} when`, x.when, 20); });
+  txt('missions why', C.MISSION_WHY, 60);
+  ok(C.MISSIONS.length === 24 && C.MISSIONS.every((m, i) => m.week === i + 1), 'missions: 24, one per week, in week order');
+  for (const m of C.MISSIONS) {
+    const at = `mission week ${m.week}`;
+    txt(`${at} title`, m.title, 8); txt(`${at} task`, m.task, 60, 15); txt(`${at} why`, m.why, 40); txt(`${at} easier`, m.easier, 35); txt(`${at} ph`, m.ph, 10);
+    if (!Array.isArray(m.lines) || m.lines.length < 2 || m.lines.length > 3) fail(`${at}: 2 or 3 lines`); else m.lines.forEach((l, i) => txt(`${at} line ${i + 1}`, l, 25));
+  }
+  const I = C.INTERVIEW, gids = I.groups.map(g => g.id), qids = new Set();
+  txt('interview why', I.why, 50);
+  I.groups.forEach(g => { ok(str(g.id) && str(g.name), 'interview: a group needs id and name'); txt(`interview group ${g.id} about`, g.about, 30); });
+  ok(I.questions.length >= 40, `interview: ${I.questions.length} questions, at least 40`);
+  for (const q of I.questions) {
+    const at = `interview ${q.id}`;
+    ok(/^[a-z0-9-]{3,30}$/.test(q.id || '') && UNIT.test('iv.' + q.id), `${at}: id must be 3 to 30 of a-z, 0-9 and -`);
+    ok(!qids.has(q.id), `${at}: id used twice`); qids.add(q.id);
+    ok(gids.includes(q.g), `${at}: unknown group ${q.g}`);
+    txt(`${at} q`, q.q, 30); txt(`${at} aim`, q.aim, 40); txt(`${at} model`, q.model, 170, 70);
+    ok([60, 90, 120].includes(q.secs), `${at}: secs 60, 90 or 120`);
+    if (!Array.isArray(q.follow) || q.follow.length < 1 || q.follow.length > 2) fail(`${at}: 1 or 2 follow-ups`); else q.follow.forEach((x, i) => { txt(`${at} follow ${i + 1}`, x.q, 30); txt(`${at} follow ${i + 1} model`, x.model, 75, 20); });
+    if (!Array.isArray(q.frame) || q.frame.length < 2 || q.frame.length > 4) fail(`${at}: 2 to 4 frames`); else q.frame.forEach((x, i) => { txt(`${at} frame ${i + 1}`, x, 25); ok(/_{3}/.test(x), `${at} frame ${i + 1}: needs a ___ gap`); });
+    if (!Array.isArray(q.check) || q.check.length < 3 || q.check.length > 4) fail(`${at}: 3 or 4 checks`); else q.check.forEach((x, i) => txt(`${at} check ${i + 1}`, x, 16));
+    if (!Array.isArray(q.pat) || q.pat.length < 1 || q.pat.length > 2) fail(`${at}: 1 or 2 patterns`); else q.pat.forEach(x => { const w = PLAN.WEEKS[(x || [])[0] - 1]; ok(Boolean(w && Number.isInteger(x[1]) && w.patterns[x[1]]), `${at}: pattern ${JSON.stringify(x)} is not in the plan`); });
+    (q.lines || []).forEach(s => ok(SLOTS.has(s), `${at}: "${s}" is not a My lines slot of any lesson`));
+  }
+  gids.forEach(g => ok(I.questions.filter(q => q.g === g).length >= 6, `interview: group ${g} needs 6 or more questions`));
+  console.log(`Confidence: ${D.points.length} diary points, ${C.MISSIONS.length} missions, ${I.questions.length} interview questions (${gids.map(g => `${g} ${I.questions.filter(q => q.g === g).length}`).join(', ')}).`);
+}
+
 const mins = Object.values(EN.DAYS).map(d => Math.round(EN.dayTime(d, 12).total / 60));
 console.log(`${days} day${days === 1 ? '' : 's'} written of ${EN.TOTAL_DAYS}, ${itemIds.size} exercise items, ${wordIds.size} words. Longest session: about ${Math.max(0, ...mins)} minutes.`);
 console.log(bad ? `english: ${bad} problem${bad === 1 ? '' : 's'}.` : 'english: all good.');

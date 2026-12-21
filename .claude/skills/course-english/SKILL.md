@@ -168,7 +168,7 @@ Week 1 was written by hand. Week 2 (2026-12-19) was written by three authors in 
 
 ## Not built yet
 
-All 24 weeks are written (Stages 2 and 3 joined 2026-12-20). Still to build: the exercise types `build`, `upgrade` and `role-play`, testing out of a pattern from the first check, the time-line animation for tenses, the voice diary, the weekly mission, and the mock interview.
+All 24 weeks are written (Stages 2 and 3 joined 2026-12-20). Still to build: the exercise types `build`, `upgrade` and `role-play`, testing out of a pattern from the first check, the time-line animation for tenses. (The voice diary, the weekly mission and the mock interview were built 2026-12-20: see "Confidence, trained" below.)
 
 ## Added 2026-12-19: word bank, lists, passages, day plans, games, wide screens
 
@@ -220,3 +220,21 @@ What the reviews kept finding, so check it first next time:
 - Class names: a new style must not reuse an old class (`.wk` is a word card; the tune's weak word is `.wq`).
 
 **Today keeps the promise of 20 to 30 minutes.** On a lesson day the lesson alone is the core (it has its own words, sound and read-aloud); the book of the day, new words and a passage go under "If you have more time". With no lesson, words, the book of the day and a passage are the core.
+
+## Added 2026-12-20: Confidence, trained (voice diary, weekly missions, mock interview, shadow and record)
+
+The plan's "Confidence, trained" section, built on branch `feat/english-confidence`. Content in `js/confidence.js` (`EN.CONFIDENCE = { DIARY, MISSION_WHY, MISSIONS, INTERVIEW }`), styles in `css/confidence.css` (both in the registry), views in their own section of `app.js` ("Confidence, trained", just above routing). The only hook-ins elsewhere: `readTool` (the `rEcho` button and `echo` mode), Today (`confSteps`: the week's mission card after the talk card, the diary and a Stage 3 interview step under "more time"), Practice ("Speaking under pressure"), Progress (`confProgress`), the checkpoint and first-check done screens, `myResults` (`confResults`), `XP_FOR` (mission 40, diary 60, interview 50) and the route maps.
+
+| Part | Route | Saved |
+|---|---|---|
+| Voice diary | `#diary`, `#diary/<v0\|v8\|v16\|v24>` | audio in IndexedDB `diary.<id>` (meta: a 36-bar `wave`); numbers only in the note `v.<id>` as JSON `{ d, secs, speak, long, p, wpm, u, w }`; log `k: 'diary'` |
+| Weekly mission | `#mission`, `#mission/<week>` | the note `m.wNN` (the learner's line, or "Done."); log `k: 'mission'` |
+| Mock interview | `#interview`, `#interview/<id>` | `P['iv.<id>']` (`k: [ticked, of]`, `c`: runs); takes `iv.<id>.a` / `.f` on the device; log `k: 'interview'` |
+
+- **Diary.** The same one-minute talk ("Tell me about yourself and your work"), 60 s ring, auto stop at 90 s. A point opens when its week's checkpoint is done or its last day is done; `v0` is always open. Pace needs words: from the machine's transcript, or from text the learner types. "Understood" is honest only one way: the learner corrects the transcript into what he said, and `EN.scoreReading` compares; until then it shows "-". Long pauses are pauses of a second or more (`EN.voiced`). Another device shows the numbers without the sound.
+- **Missions.** 24, one per week, tied to the week's situation and patterns: `{ week, title, task, lines[2-3], why, easier, ph }`. They replace the old one-line `W.check.mission` on the checkpoint screen (the week files keep theirs as a fallback).
+- **Mock interview.** 44 questions in 4 groups (`hr` 12, `star` 12, `tech` 11, `offer` 9): `{ id, g, q, aim, follow[1-2 of { q, model }], frame[2-4 with ___], pat[[week, index]], lines?[My lines slots], model, check[3-4], secs }`. One follow-up is picked at random. Every model answer is spoken by one persona, Neha Kulkarni (backend developer, Pune fintech since 2023, services company 2021 to 2023, CTC fourteen lakhs, sixty days' notice, seven stories): keep her facts consistent when adding questions. `pat` links to the first lesson of that pattern (`#day/<n>`). `lines` shows the learner's own saved My lines as hints.
+- **Shadow and record** (read-aloud step and every `#read` page): records while the device voice says one line, keeps recording a moment after, then plays the voice's line and the learner's take one after the other. Earphones keep the voice out of the take.
+- **check.js** checks the file: the four diary points, 24 missions in week order, 40 or more questions with 6 or more a group, word limits, unique ids, real plan patterns, known My lines slots (read from the week files), no Devanagari, no em or en dash, a list of American spellings, and the Indian English habits the course corrects.
+- Written by five authors from one brief (missions; hr; star; tech; offer), each rated 9 or above by its author, then an independent reviewer rated and raised every item. The brief and part files lived in a session scratch folder; the served `confidence.js` is now the source.
+- Gotcha found while building: a view that keeps `mine = alive` for later async checks must take it as `alive + 1` when it is set before `paint()` (paint bumps `alive`), or the first draw is skipped.

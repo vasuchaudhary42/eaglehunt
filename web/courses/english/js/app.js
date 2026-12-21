@@ -216,10 +216,12 @@
       const secs = Math.max(10, Math.round(text.words.length / 2.2 / 5) * 5);
       host.innerHTML = `<section class="card"><p class="para" id="rpara">${para()}</p></section>` + (
         mode === 'ready' ? `<div class="two"><button type="button" class="btn ghost" data-a="rHear">${busy === 'hear' ? 'Stop' : 'Hear it first'}</button><button type="button" class="btn ghost" data-a="rShadow">${busy === 'shadow' ? 'Stop' : 'Shadow line by line'}</button></div>
+          <button type="button" class="btn ghost" data-a="rEcho">${ICON.mic} Shadow and record: the line, then you</button>
           <button type="button" class="btn" data-a="rRec"${A.canRecord ? '' : ' disabled'}>${ICON.mic} Record · about ${secs} seconds</button>
           <p class="small kick">${A.canRecord ? 'Aim for 120 to 150 words a minute. That is slower than it feels.' : 'This browser cannot record. Read it aloud anyway, twice.'}</p>`
         : mode === 'rec' ? `<button type="button" class="btn rec" data-a="rStop">${ICON.stop} Stop · <span id="rt">0:00</span></button><p class="small kick">Read to the end, then tap Stop.</p>`
         : mode === 'busy' ? '<p class="msg">Measuring your reading...</p>'
+        : mode === 'echo' ? '<div id="echo"></div>'
         : `${result()}<div class="two"><button type="button" class="btn ghost" data-a="rPlay">Play my recording</button><button type="button" class="btn ghost" data-a="rAgain">Try again</button></div>`
       ) + (msg ? `<p class="msg bad" id="rmsg">${esc(msg)}</p>` : '<p class="msg" id="rmsg" aria-live="polite"></p>');
     }
@@ -236,6 +238,7 @@
     }
     Object.assign(ACT, {
       rHear: () => listen('hear'), rShadow: () => listen('shadow'),
+      rEcho: () => { A.stop(); busy = ''; mode = 'echo'; msg = ''; draw(); echoTool($('echo'), sents, light, live, () => { mode = 'ready'; draw(); }); },
       rWord: t => A.speak(t.dataset.w, { model: true }),
       rPlay: () => { if (take) A.play(take.blob); },
       rAgain: () => { A.stopPlay(); mode = 'ready'; res = null; msg = ''; draw(); },
@@ -603,9 +606,9 @@
         ${full ? `<div class="tl"><b>${day.words.length}</b><span>new words; they come back tomorrow</span></div>` : ''}<div class="tl"><b>${mins} min</b><span>today</span></div>
       </div>
       ${full ? `<section class="card"><h2>Before tomorrow</h2><p>${esc(day.n === 1 ? 'Say your introduction once to a mirror tonight, without reading.' : 'Say today\'s paragraph once more tonight, from memory if you can.')}</p><p class="small kick">${nextDay ? `Day ${day.n + 1} opens whenever you are ready. One new day a day is best: sleep is when it sticks.` : `Day ${day.n + 1} is being written. Until then: reviews, reading aloud and the talk partner.`}</p></section>` : ''}
-      ${isCheck ? `<section class="card"><h2>This week's mission</h2><p>${esc(EN.WEEKS[S.week].check.mission)}</p></section>
+      ${isCheck ? `${missionCard(S.week, true) || `<section class="card"><h2>This week's mission</h2><p>${esc(EN.WEEKS[S.week].check.mission)}</p></section>`}${CF() && [8, 16, 24].includes(S.week) ? `<a class="step" data-c="diary" href="#diary/v${S.week}"><span class="ic">${CI.diary}</span><span class="grow"><b>Voice diary: week ${S.week}</b><span>The same one-minute talk as on day 0. Then hear them side by side.</span></span><span class="chev">${UI.chev}</span></a>` : ''}
         <section class="card"><h2>The week's talk</h2><p class="small">Ten minutes with ChatGPT or Claude on this week's situation. The report it writes feeds your mistake bank.</p><a class="btn ghost" href="#talk/w${String(S.week).padStart(2, '0')}">Open the week ${S.week} talk</a></section>` : ''}
-      ${isDiag ? '<p class="small kick">You can see this again any time: More, "The first check".</p>' : ''}
+      ${isDiag && CF() && !diaryOf('v0') ? `<a class="step" data-c="diary" href="#diary/v0"><span class="ic">${CI.diary}</span><span class="grow"><b>One more minute: your voice diary</b><span>Say "Tell me about yourself and your work" once, now. In weeks 8, 16 and 24 you will hear it side by side.</span></span><span class="chev">${UI.chev}</span></a>` : ''}${isDiag ? '<p class="small kick">You can see this again any time: More, "The first check".</p>' : ''}
       <a class="btn" href="#today">Back to Today</a>`, {}, 'session');
     try { localStorage.removeItem(CUR); } catch (e) { /* nothing to remove */ }
   };
@@ -997,6 +1000,7 @@
     const g = diagOf();
     if (g) lines.push('', `First check (${g.d}): patterns ${g.e.join('/')}, words ${g.w.join('/')}, sounds ${g.s.join('/')}, stress ${g.t.join('/')}. Missed: ${(g.miss || []).join(' ') || '-'}`);
     PLAN.TALKS.filter(t => talkDone(t.id)).forEach(t => lines.push('', `Talk report ${t.id}:`, noteOf('r.' + t.id)));
+    lines.push(...confResults());
     return lines.join('\n');
   }
   function viewProgress() {
@@ -1008,6 +1012,7 @@
     const talks = PLAN.TALKS.filter(t => talkDone(t.id)).map(t => ({ t, r: reportOf(t.id) }));
     paint(`<div><p class="kick">Measured from your own recordings and answers</p><h1>Your numbers</h1></div>
       ${progressHead()}
+      ${confProgress()}
       <section class="card"><h2>Reading aloud: words a machine understood</h2>
         ${bars.length ? `<div class="bars" role="img" aria-label="Understood by day: ${bars.map(e => e.u + ' percent').join(', ')}">${bars.map(e => `<div style="height:${Math.max(18, Math.round((e.u - 40) * 1.7))}px">${e.u}</div>`).join('')}</div><p class="small kick">The first take of each day, oldest on the left.${lastRead && lastRead.wpm > 60 && lastRead.wpm < 240 ? ` Latest pace: ${lastRead.wpm} words a minute.` : ''}</p>` : '<p class="small kick">Your first reading puts the first bar here. The number is the share of words a machine understood: a fair stand-in for a listener who does not know your accent.</p>'}
       </section>
@@ -1198,7 +1203,7 @@
 
   /* ---------------- v2: points, the daily goal, celebration ---------------- */
   // Points are counted on this device (english.xp) and rebuilt from the synced log and answers on a new one.
-  const XPK = 'english.xp', XP_FOR = { day: 100, check: 120, diag: 60, read: 40, speak: 20, words: 30, list: 20, game: 15, grammar: 30, unit: 60, write: 30, talk: 80, short: 30, review: 30 };
+  const XPK = 'english.xp', XP_FOR = { day: 100, check: 120, diag: 60, read: 40, speak: 20, words: 30, list: 20, game: 15, grammar: 30, unit: 60, write: 30, talk: 80, short: 30, review: 30, mission: 40, diary: 60, interview: 50 };
   const LEVEL = 600;
   let XP = null, toastSum = 0, toastTimer = 0;
   function xpLoad() {
@@ -1384,6 +1389,7 @@
     const stepHtml = s => { const inner = `<span class="ic">${s.done ? UI.check : UI[s.c]}</span><span class="grow"><b>${esc(s.t)}</b><span>${esc(s.s)}</span></span><span class="mn">${s.done ? 'done' : s.m + ' min'}</span><span class="chev">${UI.chev}</span>`; return s.act ? `<button type="button" class="step${s.done ? ' done' : ''}" data-c="${s.c}" data-a="${s.act}">${inner}</button>` : `<a class="step${s.done ? ' done' : ''}" data-c="${s.c}" href="${s.href}">${inner}</a>`; };
     const cta = nextStep ? (nextStep.act ? `<button type="button" class="btn" data-a="${nextStep.act}">${esc(nextStep.cta || 'Start: ' + nextStep.t)}</button>` : `<a class="btn" href="${nextStep.href}">${esc('Next: ' + nextStep.t)}</a>`) : '<a class="btn" href="#practice">All done. Play or practise more</a>';
     const first = !diagOf() && (n || 99) <= 6 ? `<section class="card"><div class="between"><h2>The first check</h2><span class="kick">12 min, once</span></div><p class="small">Forty-two quick questions and one paragraph read aloud. It shows which patterns and sounds to watch, and it is your "before" recording.</p><a class="btn ghost" href="#first">Open the first check</a></section>` : '';
+    const cf = confSteps(sw); pl.extra.unshift(...cf.extra);
     const talkWeek = PLAN.TALKS.find(t => t.week === wk), talkCard = talkWeek && !talkDone(talkWeek.id) ? `<a class="step" data-c="talk" href="#talk/${talkDone('base') ? talkWeek.id : 'base'}"><span class="ic">${UI.talk}</span><span class="grow"><b>This week's talk: ${esc(talkDone('base') ? talkWeek.topic.replace(/\.$/, '') : 'find your real mistakes')}</b><span>Ten minutes of real conversation with ChatGPT or Claude, once a week</span></span><span class="chev">${UI.chev}</span></a>` : '';
     paint(`<div><p class="kick">${new Date().toLocaleDateString(undefined, { weekday: 'long', day: 'numeric', month: 'long' })}</p><h1>${hour < 12 ? 'Good morning' : hour < 17 ? 'Good afternoon' : 'Good evening'}${name ? ', ' + esc(name) : ''}</h1></div>
       <div class="today2"><div class="ta">
@@ -1392,7 +1398,7 @@
       ${first}
       </div><div class="tb">
       <div class="sec"><h2>Today's plan</h2><a href="#path">Whole course</a></div>
-      <div class="stepz">${pl.core.map(stepHtml).join('')}${talkCard}</div>
+      <div class="stepz">${pl.core.map(stepHtml).join('')}${talkCard}${cf.core}</div>
       ${pl.day ? `<button type="button" class="btn ghost" data-a="short">Short day: reviews, read aloud, speak · 10 min</button>` : ''}
       </div><div class="tc">
       <div class="sec"><h2>If you have more time</h2></div>
@@ -1436,6 +1442,12 @@
       <div class="stepz">
         ${row('grammar', UI.grammar, 'Grammar: 15 mixed questions', 'No hint of which rule is being tested, as in real speech', '6 min', '#grammar/mix')}
         ${row('words', UI.cards, 'Flashcards', 'Flip through any word set: the word, then its meaning', '', '#words')}
+      </div>
+      <div class="sec"><h2>Speaking under pressure</h2></div>
+      <div class="stepz">
+        ${CF() ? row('interview', CI.interview, 'Mock interview', `A question spoken aloud, a timer, a surprise follow-up · ${IVG().questions.length} questions`, '5 min', '#interview') : ''}
+        ${CF() ? row('diary', CI.diary, 'Voice diary', 'The same one-minute talk at day 0 and weeks 8, 16 and 24, side by side', '', '#diary') : ''}
+        ${CF() ? row('mission', CI.mission, 'Weekly missions', 'One small real task a week, with a note after', '', '#mission') : ''}
       </div>
       <div class="sec"><h2>Games</h2></div>
       <div class="cats">${GAMES.map(g => `<a class="cat" data-c="play" href="#play/${g.id}"><span class="ic">${UI.play}</span><b>${esc(g.name)}</b><span class="sub">${esc(g.why)}</span><span class="num">${gBest(g.id) ? 'Best: ' + gBest(g.id) : 'Not played yet'}</span></a>`).join('')}</div>`, {
@@ -1484,6 +1496,343 @@
       <section class="card"><h2>Badges</h2><div class="bdg">${B.map(b => `<div class="${b[3] ? '' : 'off'}" data-c="${UI[b[0]] && b[0] !== 'flame' && b[0] !== 'star' ? b[0] : 'sounds'}"><span class="ic">${UI[b[0]]}</span><b>${esc(b[1])}</b>${esc(b[2])}</div>`).join('')}</div></section>`;
   }
 
+  /* ---------------- Confidence, trained (js/confidence.js): the voice diary, the weekly mission, the mock interview ---------------- */
+  //   voice diary   #diary, #diary/<v0|v8|v16|v24>. The take stays on this device (IndexedDB diary.<id>, with a small wave
+  //                 for the picture); only its numbers are synced, as the note v.<id> (JSON: d, secs, wpm, long, p, u, w).
+  //   missions      #mission, #mission/<week>. Done = the note m.wNN (the one-line note, or "Done.").
+  //   interview     #interview, #interview/<id>. A run is P['iv.<id>'] (k: [ticked, of], c: runs); takes iv.<id>.a / .f on this device.
+  const CF = () => EN.CONFIDENCE || null;
+  const CI = {
+    diary: svg('<path d="M3 12h2M7 8v8M11 5v14M15 9v6M19 7v10M21 12h0"/>'),
+    mission: svg('<path d="M5 21V4M5 4h11l-2 4 2 4H5"/>'),
+    interview: svg('<circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 3.6-7 8-7s8 3 8 7"/>'),
+    lock: svg('<rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/>'),
+  };
+  const pad2 = n => String(n).padStart(2, '0');
+  const reduced = () => matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const json = s => { try { return JSON.parse(s); } catch (e) { return null; } };
+  const playP = blob => new Promise(res => { A.play(blob, () => res(true)).then(ok => { if (!ok) res(false); }); });
+  const sleep = ms => new Promise(r => setTimeout(r, ms));
+  // The timer ring: f is the share used (0 to 1).
+  const tring = (f, big, label, cls) => { const C = 2 * Math.PI * 52; return `<div class="tring ${cls || ''}"><svg viewBox="0 0 120 120"><circle class="tr" cx="60" cy="60" r="52"/><circle class="pr" cx="60" cy="60" r="52" stroke-dasharray="${C.toFixed(1)}" stroke-dashoffset="${(C * f).toFixed(1)}"/></svg><div><b id="tbig">${esc(big)}</b><span>${esc(label)}</span></div></div>`; };
+  const tringSet = (f, big, warn) => { const c = view.querySelector('.tring .pr'), b = $('tbig'); if (c) c.style.strokeDashoffset = (2 * Math.PI * 52 * f).toFixed(1); if (b) b.textContent = big; const r = view.querySelector('.tring'); if (r) r.classList.toggle('warn', Boolean(warn)); };
+  // Loudness of a recording in n bars (0 to 100), for the picture of a take.
+  const waveOf = (buf, n) => { if (!buf) return []; const d = buf.getChannelData(0), step = Math.max(1, Math.floor(d.length / n)), out = []; for (let i = 0; i < n; i++) { let s = 0; for (let j = i * step, e = Math.min(d.length, j + step); j < e; j += 4) s = Math.max(s, Math.abs(d[j])); out.push(s); } const top = Math.max(0.01, ...out); return out.map(v => Math.round(v / top * 100)); };
+  const waveHtml = w => `<div class="wv" aria-hidden="true">${(w && w.length ? w : Array(36).fill(8)).map((v, i) => `<i style="--h:${Math.max(6, v)}%;--i:${i}"></i>`).join('')}</div>`;
+
+  /* ----- the voice diary ----- */
+  const diaryPts = () => (CF() ? CF().DIARY.points : []);
+  const diaryOf = id => json(noteOf('v.' + id));
+  const diaryOpen = pt => !pt.week || Boolean(P[EN.checkKey(pt.week)] && P[EN.checkKey(pt.week)].s) || EN.isDayDone(P, pt.week * 6);
+  const diaryDue = () => diaryPts().find(pt => diaryOpen(pt) && !diaryOf(pt.id)) || null;
+  const numsHtml = v => `<div class="vnum"><span><b>${v && v.wpm ? v.wpm : '-'}</b>words a minute</span><span><b>${v && v.long !== undefined ? v.long : '-'}</b>long pauses</span><span><b>${v && v.u !== null && v.u !== undefined ? v.u + '%' : '-'}</b>understood</span></div>`;
+  function viewDiary(id) {
+    const D = CF() && CF().DIARY; if (!D) return false;
+    const pt = D.points.find(x => x.id === id);
+    if (pt && diaryOpen(pt)) { diaryRecord(D, pt); return true; }
+    const got = D.points.map(x => ({ pt: x, v: diaryOf(x.id), open: diaryOpen(x) })), done = got.filter(x => x.v), first = done[0], last = done[done.length - 1];
+    const delta = (a, b, unit, better) => { if (a === null || a === undefined || b === null || b === undefined) return ''; const d = b - a; if (!d) return `<span class="dl">same ${unit}</span>`; const good = better === 'up' ? d > 0 : better === 'down' ? d < 0 : null; return `<span class="dl${good === null ? '' : good ? ' up' : ' dn'}">${d > 0 ? '+' : ''}${d} ${unit}</span>`; };
+    paint(`<div data-c="diary" class="rowx"><div class="grow"><p class="kick">The same one-minute talk, four times in 24 weeks</p><h1>Voice diary</h1></div>${ring(done.length, D.points.length, `${done.length} of ${D.points.length}`, 'dark')}</div>
+      <div class="why" data-c="diary"><b>Why a diary</b>${esc(D.why)}</div>
+      <section class="card vq" data-c="diary"><span class="kick">The talk, every time</span><q>${esc(D.ask)}</q></section>
+      <div class="vgrid" data-c="diary">${got.map(({ pt: x, v, open }) => `<section class="card vcol${v ? '' : open ? ' open' : ' locked'}"><div class="between"><b>${esc(x.name)}</b><span class="kick">${v ? fmtDay(v.d) : open ? 'open' : ''}</span></div>
+        ${v ? `<button type="button" class="vplay" data-a="dPlay" data-id="${x.id}" aria-label="Play the ${esc(x.name)} take"><span class="round">${ICON.play}</span><span data-wave="${x.id}">${waveHtml(null)}</span></button>${numsHtml(v)}<p class="small kick">${v.secs ? `${v.secs} seconds` : ''}</p>`
+          : open ? `<p class="small">${esc(x.when)}</p><a class="btn" href="#diary/${x.id}">${ICON.mic} Record it</a>`
+          : `<div class="vlock">${CI.lock}<span class="small kick">${esc(x.when)}</span></div>`}</section>`).join('')}</div>
+      ${done.length >= 2 ? `<section class="card" data-c="diary"><h2>Then and now</h2><p class="small kick">${esc(first.pt.name)} against ${esc(last.pt.name)}.</p><div class="dls">${delta(first.v.wpm, last.v.wpm, 'words a minute')}${delta(first.v.long, last.v.long, 'long pauses', 'down')}${delta(first.v.u, last.v.u, 'points understood', 'up')}</div><button type="button" class="btn ghost" data-a="dAll">${ICON.play} Play every take, oldest first</button><p class="small kick">Pace is best between 120 and 150 words a minute. Fewer long pauses means fewer searches for a word.</p></section>` : ''}
+      <p class="small kick">Recordings stay on this device. Only the numbers are saved to your account, so another device shows the numbers without the sound.</p>`, {
+      dPlay: async t => { const k = await A.loadTake('diary.' + t.dataset.id); if (!k) { toast('This take was recorded on another device'); return; } view.querySelectorAll('.vplay').forEach(b => b.classList.remove('on')); t.classList.add('on'); await playP(k.blob); t.classList.remove('on'); },
+      dAll: async () => { const mine = alive; for (const x of done) { if (mine !== alive) return; const k = await A.loadTake('diary.' + x.pt.id); const b = view.querySelector(`.vplay[data-id="${x.pt.id}"]`); if (!k || !b) continue; b.classList.add('on'); b.scrollIntoView({ block: 'nearest', behavior: reduced() ? 'auto' : 'smooth' }); await playP(k.blob); b.classList.remove('on'); await sleep(500); } },
+    });
+    done.forEach(x => A.loadTake('diary.' + x.pt.id).then(k => { const el = view.querySelector(`[data-wave="${x.pt.id}"]`); if (el && k && k.meta && k.meta.wave) el.innerHTML = waveHtml(k.meta.wave); else if (el && !k) el.innerHTML = '<span class="small kick">on another device</span>'; }));
+    return true;
+  }
+  function diaryRecord(D, pt) {
+    const mine = alive + 1, old = diaryOf(pt.id), max = D.secs + 30;   // + 1: paint() below starts a new view
+    let mode = 'ready', t0 = 0, tick = null, take = null, an = null, heard = null, why = '', v = null, msg = '', asked = false;
+    const live = () => mine === alive;
+    const body = () => {
+      if (mode === 'ready' || mode === 'rec') return `<div class="vrec">${tring(mode === 'rec' ? 0 : 0, mode === 'rec' ? '0:00' : '1:00', mode === 'rec' ? 'talk to the end of a sentence' : 'one minute', mode === 'rec' ? 'on' : '')}
+          <button type="button" class="btn${mode === 'rec' ? ' rec' : ''}" data-a="${mode === 'rec' ? 'dStop' : 'dRec'}"${A.canRecord ? '' : ' disabled'}>${mode === 'rec' ? `${ICON.stop} Stop` : `${ICON.mic} ${old ? 'Record it again' : 'Start talking'}`}</button></div>
+        ${A.canRecord ? '' : '<p class="msg bad">This browser cannot record. Chrome, Edge, Firefox and Safari can.</p>'}${msg ? `<p class="msg bad">${esc(msg)}</p>` : ''}`;
+      if (mode === 'busy') return '<p class="msg">Measuring your talk...</p>';
+      const tiles = `<div class="tiles"><div class="tl"><b>${v.wpm || '-'}</b><span>words a minute${v.wpm ? '' : ': needs the words'}</span></div><div class="tl"><b>${v.long}</b><span>pauses of a second or more</span></div><div class="tl"><b>${v.u === null ? '-' : v.u + '%'}</b><span>understood${v.u === null ? ': confirm the words below' : ''}</span></div></div>`;
+      const words = heard !== null ? `<section class="card"><b>What a machine heard</b><p class="small kick">Change any word it got wrong into what you really said, then tap the button. The share it got right is "understood".</p><textarea class="inp wide" id="dtext" rows="5" ${NOFIX}>${esc(heard)}</textarea><button type="button" class="btn ghost" data-a="dWords">This is what I said</button></section>`
+        : `<section class="card"><b>No word check this time</b><p class="small kick">${esc(why || 'A machine could not listen.')} To get your pace anyway, type roughly what you said.</p><textarea class="inp wide" id="dtext" rows="4" placeholder="What you said, roughly" ${NOFIX}></textarea><button type="button" class="btn ghost" data-a="dWords">Count my words</button></section>`;
+      return `<div class="donehero sm" data-c="diary">${UI.check}<h2>Saved: ${esc(pt.name)}</h2><p>${v.secs} seconds. ${v.long ? `${plural(v.long, 'long pause')}.` : 'No long pause.'}</p></div>${tiles}
+        <div class="two"><button type="button" class="btn ghost" data-a="dMine">${ICON.play} Play my take</button>${diaryOf('v0') && pt.id !== 'v0' ? `<button type="button" class="btn ghost" data-a="dBoth">Day 0, then now</button>` : `<button type="button" class="btn ghost" data-a="dAgain">Record again</button>`}</div>
+        ${words}<a class="btn" href="#diary">See every take side by side</a>`;
+    };
+    const draw = () => { if (live()) $('dbody').innerHTML = body(); };
+    const save = () => { setNote('v.' + pt.id, JSON.stringify(v)); };
+    paint(`<div data-c="diary"><p class="kick">Voice diary · ${esc(pt.name)}</p><h1>Your one-minute talk</h1></div>
+      <section class="card vq" data-c="diary"><span class="kick">Say it to the room, without reading</span><q>${esc(D.ask)}</q><button type="button" class="link" data-a="dHear">Hear the question</button></section>
+      <section class="card" data-c="diary"><h2>Cover four things</h2><ol class="stp">${D.cover.map(x => `<li><span>${esc(x)}</span></li>`).join('')}</ol><p class="small kick">${esc(D.tip)}</p></section>
+      <div id="dbody" data-c="diary"></div>`, {
+      dHear: () => A.speak(D.ask),
+      async dRec() {
+        if (old && !asked && !confirm(`Replace your ${pt.name} take from ${fmtDay(old.d)}?`)) return;
+        asked = true;
+        msg = '';
+        try { await A.recStart(); } catch (e) { msg = e.message; draw(); return; }
+        if (!live()) { A.recCancel(); return; }
+        mode = 'rec'; t0 = Date.now(); draw();
+        clearInterval(tick); tick = setInterval(() => {
+          if (!live() || mode !== 'rec') { clearInterval(tick); return; }
+          const s = (Date.now() - t0) / 1000;
+          tringSet(Math.min(1, s / D.secs), clock(s), s >= D.secs);
+          if (s >= max) ACT.dStop();
+        }, 250);
+      },
+      async dStop() {
+        if (mode !== 'rec') return;
+        clearInterval(tick); mode = 'busy'; draw();
+        take = await A.recStop(); if (!live()) return;
+        if (!take) { mode = 'ready'; msg = 'Nothing was recorded. Try again.'; draw(); return; }
+        an = await A.analyse(take.blob); if (!live()) return;
+        if (an && an.silent) { mode = 'ready'; msg = 'No voice was heard. Check the microphone and try again.'; draw(); return; }
+        const span = an ? an.end - an.start : take.secs;
+        v = { d: today(), secs: Math.round(take.secs), speak: Math.round(span), long: an ? an.pauses.filter(p => p.len >= 1).length : 0, p: an ? an.pauses.length : 0, wpm: null, u: null, w: null };
+        A.saveTake('diary.' + pt.id, take.blob, { wave: waveOf(an && an.buffer, 36), secs: v.secs });
+        save(); logIt({ slug: 'v.' + pt.id, k: 'diary', secs: v.secs }); mode = 'done'; draw(); celebrate();
+        const tr = await A.transcribe(take, an); if (!live()) return;
+        if (tr.text) { heard = tr.text; const n = EN.norm(tr.text).split(' ').filter(Boolean).length, pc = EN.pace(n, span); v.w = n; v.wpm = pc ? pc.wpm : null; save(); }
+        else why = tr.why || '';
+        draw();
+      },
+      dWords() {
+        const said = $('dtext').value.trim(); if (!said) return;
+        const n = EN.norm(said).split(' ').filter(Boolean).length, pc = EN.pace(n, v.speak || v.secs);
+        v.w = n; v.wpm = pc ? pc.wpm : null;
+        if (heard !== null) v.u = EN.scoreReading(EN.parseStory({ names: [], text: [said] }), heard).pct;
+        save(); draw(); toast('Numbers saved');
+      },
+      dMine: () => { if (take) A.play(take.blob); },
+      dBoth: async () => { const k = await A.loadTake('diary.v0'); if (k) await playP(k.blob); else toast('Day 0 was recorded on another device'); await sleep(500); if (take && live()) A.play(take.blob); },
+      dAgain: () => { if (!confirm('Record it again? This take will be replaced.')) return; asked = true; A.stopPlay(); mode = 'ready'; heard = null; v = null; why = ''; ACT.dRec(); },
+    });
+    draw();
+  }
+
+  /* ----- the weekly mission ----- */
+  const missionOf = w => (CF() ? CF().MISSIONS.find(m => m.week === w) || null : null);
+  const missionNote = w => noteOf('m.w' + pad2(w));
+  // The card shown on Today during a week, and on the checkpoint's last screen.
+  function missionCard(w, big) {
+    const m = missionOf(w); if (!m) return '';
+    const note = missionNote(w);
+    return `<a class="msn${note ? ' done' : ''}${big ? ' big' : ''}" data-c="mission" href="#mission/${w}"><span class="ic">${note ? UI.check : CI.mission}</span><span class="grow"><span class="mk2">Week ${w} mission${note ? ' · done' : ''}</span><b>${esc(m.title)}</b><span>${esc(note ? `"${note}"` : big ? m.task : 'One small real task this week. Tap to see it.')}</span></span><span class="chev">${UI.chev}</span></a>`;
+  }
+  function viewMission(arg) {
+    const C = CF(); if (!C) return false;
+    const cur = PLAN.weekOf(EN.currentDay(P) || EN.TOTAL_DAYS), w = Number(arg);
+    if (!w) {
+      const n = C.MISSIONS.filter(m => missionNote(m.week)).length;
+      paint(`<div data-c="mission" class="rowx"><div class="grow"><p class="kick">One real task a week, outside the app</p><h1>Weekly missions</h1></div>${ring(n, C.MISSIONS.length, `${n} of ${C.MISSIONS.length}`, 'dark')}</div>
+        <div class="why" data-c="mission"><b>Why missions</b>${esc(C.MISSION_WHY)}</div>
+        ${PLAN.STAGES.map(st => `<section class="card" style="gap:0" data-c="mission"><h2 style="padding-bottom:6px">Stage ${st.n}: ${esc(st.name)}</h2><div class="lst">${C.MISSIONS.filter(m => m.week >= st.weeks[0] && m.week <= st.weeks[1]).map(m => { const note = missionNote(m.week); return `<a href="#mission/${m.week}"><span class="dn${note ? ' ok' : m.week === cur ? ' on' : ''}">${m.week}</span><div class="grow"><b>${esc(m.title)}</b><div class="small kick">${esc(note ? `"${note}"` : PLAN.WEEKS[m.week - 1].situation)}</div></div>${note ? '<span class="tag ok">done</span>' : m.week === cur ? '<span class="tag on">this week</span>' : m.week > cur ? '<span class="tag">later</span>' : ''}</a>`; }).join('')}</div></section>`).join('')}`, {});
+      return true;
+    }
+    const m = missionOf(w); if (!m) return false;
+    const draw = () => {
+      const note = missionNote(w);
+      $('mnote').innerHTML = note ? `<div class="donehero sm" data-c="mission">${UI.check}<h2>Mission done</h2><p>"${esc(note)}"</p></div><button type="button" class="link" data-a="mEdit">Change my note</button>`
+        : `<label class="small" for="mtext"><b>Done it? One line on how it went</b></label><input class="inp wide" id="mtext" maxlength="160" placeholder="${esc(m.ph)}" data-enter="mDone" ${NOFIX}><button type="button" class="btn good" data-a="mDone">${UI.check} I did it</button>`;
+    };
+    paint(`<div data-c="mission"><p class="kick">Week ${w} · ${esc(PLAN.WEEKS[w - 1].situation)}</p><h1>${esc(m.title)}</h1></div>
+      <section class="mhero" data-c="mission"><span class="mk2">Your mission this week</span><p>${esc(m.task)}</p></section>
+      <section class="card ub" data-c="mission"><h3>Say it like this</h3>${m.lines.map(x => `<button type="button" class="sayl" data-a="sayT" data-t="${esc(x)}">${ICON.play}<span>${esc(x)}</span></button>`).join('')}</section>
+      <div class="why" data-c="mission"><b>Why this one</b>${esc(m.why)}</div>
+      <details class="more"><summary>No chance to do it this week?</summary><div><p>${esc(m.easier)}</p></div></details>
+      <section class="card" id="mnote" data-c="mission"></section>
+      <div class="two">${missionOf(w - 1) ? `<a class="btn ghost" href="#mission/${w - 1}">Week ${w - 1}</a>` : '<span></span>'}${missionOf(w + 1) ? `<a class="btn ghost" href="#mission/${w + 1}">Week ${w + 1}</a>` : '<span></span>'}</div>`, Object.assign({
+      mDone: () => { const v = ($('mtext') ? $('mtext').value : '').trim().replace(/\s+/g, ' ').slice(0, 160); const first = !missionNote(w); setNote('m.w' + pad2(w), v || 'Done.'); if (first) logIt({ slug: 'm.w' + pad2(w), k: 'mission' }); draw(); if (first) celebrate(); },
+      mEdit: () => { const old = missionNote(w); $('mnote').innerHTML = `<label class="small" for="mtext"><b>Your note</b></label><input class="inp wide" id="mtext" maxlength="160" value="${esc(old === 'Done.' ? '' : old)}" data-enter="mDone" ${NOFIX}><button type="button" class="btn" data-a="mDone">Save</button>`; },
+    }, sayActs));
+    draw();
+    return true;
+  }
+
+  /* ----- the mock interview ----- */
+  const IVG = () => (CF() ? CF().INTERVIEW : { groups: [], questions: [] });
+  const ivDone = id => P['iv.' + id] || null;
+  const ivPick = (except) => { const qs = IVG().questions.filter(q => q.id !== except), fresh = qs.filter(q => !ivDone(q.id)); const pool = fresh.length ? fresh : qs; return pool[Math.floor(Math.random() * pool.length)]; };
+  function viewInterview(id) {
+    const I = IVG(); if (!I.questions.length) return false;
+    const q = I.questions.find(x => x.id === id);
+    if (q) { ivRun(q); return true; }
+    const n = I.questions.filter(x => ivDone(x.id)).length;
+    paint(`<div data-c="interview" class="rowx"><div class="grow"><p class="kick">A question out loud, a timer, then a follow-up you have not seen</p><h1>Mock interview</h1></div>${ring(n, I.questions.length, `${n} of ${I.questions.length}`, 'dark')}</div>
+      <section class="ivhero" data-c="interview"><div class="ivx" aria-hidden="true">${CI.interview}</div><div class="grow"><b>Surprise me</b><span>One question you have not practised, picked at random. About four minutes.</span></div><button type="button" class="btn" data-a="ivGo">Start</button></section>
+      <div class="why" data-c="interview"><b>Why it works</b>${esc(I.why)}</div>
+      ${I.groups.map(g => { const qs = I.questions.filter(x => x.g === g.id), d = qs.filter(x => ivDone(x.id)).length; return `<section class="card" style="gap:0" data-c="interview"><div class="between" style="padding-bottom:4px"><h2>${esc(g.name)}</h2><span class="kick">${d} of ${qs.length}</span></div><p class="small kick" style="padding-bottom:6px">${esc(g.about)}</p><div class="lst">${qs.map(x => { const st = ivDone(x.id); return `<a href="#interview/${x.id}"><div class="grow"><b>${esc(x.q)}</b><div class="small kick">${x.secs} seconds · ${plural(x.follow.length, 'follow-up')}</div></div>${st ? `<span class="tag ok">${st.k ? `${st.k[0]}/${st.k[1]}` : 'done'}</span>` : ''}</a>`; }).join('')}</div></section>`; }).join('')}`, {
+      ivGo: () => { location.hash = '#interview/' + ivPick().id; },
+    });
+    return true;
+  }
+  function ivRun(q) {
+    const mine = alive + 1, g = IVG().groups.find(x => x.id === q.g) || { name: '' };   // + 1: paint() below starts a new view
+    const fu = q.follow[Math.floor(Math.random() * q.follow.length)], fsecs = 60;
+    let phase = 'intro', showText = false, takes = { a: null, f: null }, tick = null, t0 = 0, msg = '', speaking = false;
+    const live = () => mine === alive;
+    const myLines = (q.lines || []).map(s => noteOf('l.' + s)).filter(Boolean);
+    const lessonOf = ([w, i]) => PLAN.dayOf(w, i * 2 + 1);
+    const pats = q.pat.map(p => `<a href="#day/${lessonOf(p)}" class="ivpat"><b>Week ${p[0]}</b>${esc(PLAN.WEEKS[p[0] - 1].patterns[p[1]])}</a>`).join('');
+    const helps = () => `<details class="more"><summary>Need a start? Lines to build on</summary><div><div class="frl">${q.frame.map(x => `<span>${esc(x).replace(/_{3,}/g, '<u>&nbsp;</u>')}</span>`).join('')}</div>${myLines.length ? `<p class="small kick" style="margin-top:8px">From your own My lines:</p><div class="withs">${myLines.map(x => `<span>${esc(x)}</span>`).join('')}</div>` : ''}</div></details>`;
+    const asker = (on, text) => `<div class="ivask"><div class="ivx${on ? ' talk' : ''}" aria-hidden="true">${CI.interview}</div><div class="bub${text ? '' : ' hid'}">${text ? `<q>${esc(text)}</q>` : '<span>The question is spoken, not shown, as in a real interview.</span>'}</div></div>`;
+    const recBlock = (secs, key) => `<div class="vrec">${tring(0, clock(secs), 'left to answer')}
+      <button type="button" class="btn rec" data-a="ivStop">${ICON.stop} I'm done</button></div><p class="small kick" style="text-align:center">${A.canRecord ? 'Recording. Look away from the screen and talk.' : 'This browser cannot record: answer aloud anyway, with the timer.'}</p>`;
+    function body() {
+      if (phase === 'intro') return `<section class="card" data-c="interview"><ol class="stp"><li><span>The interviewer asks a question out loud.</span></li><li><span>You answer within ${q.secs} seconds. You are recorded.</span></li><li><span>Then a follow-up you have not seen. ${fsecs} seconds.</span></li><li><span>Then a model answer and a checklist.</span></li></ol>
+          <label class="ck"><input type="checkbox" id="ivtext"${showText ? ' checked' : ''}><span>Show the question as text too (easier)</span></label></section>${helps()}
+        ${A.canListen ? '' : '<p class="msg bad">This browser has no voice, so the questions will be shown as text.</p>'}
+        <button type="button" class="btn" data-a="ivAsk">I'm ready: ask me</button><p class="small kick">Earphones help: your recording then holds only your voice.</p>`;
+      if (phase === 'ask' || phase === 'fask') { const fq = phase === 'fask'; const t = fq ? fu.q : q.q; return `${fq ? '<p class="kick" style="text-align:center">And a follow-up...</p>' : ''}${asker(speaking, showText || !A.canListen ? t : '')}
+        <div class="two"><button type="button" class="btn ghost" data-a="ivRepeat">Say it again</button><button type="button" class="btn ghost" data-a="ivShow">${showText ? 'Text shown' : 'Show the text'}</button></div>
+        <button type="button" class="btn" data-a="ivAnswer">${ICON.mic} Start my answer</button>${fq ? '' : helps()}`; }
+      if (phase === 'ans' || phase === 'fans') return `${asker(false, showText || !A.canListen ? (phase === 'fans' ? fu.q : q.q) : '')}${recBlock(phase === 'fans' ? fsecs : q.secs)}${msg ? `<p class="msg bad">${esc(msg)}</p>` : ''}`;
+      if (phase === 'busy') return '<p class="msg">Saving your answer...</p>';
+      // review
+      const st = ivDone(q.id);
+      return `<div class="donehero sm" data-c="interview">${UI.check}<h2>Interview done</h2><p>Now listen to yourself, then to the model.</p></div>
+        <section class="card" data-c="interview"><h2>Your answers</h2>
+          <div class="ivtk"><div><span class="kick">The question</span><b>${esc(q.q)}</b></div>${takes.a ? `<button type="button" class="round line" data-a="ivPlay" data-k="a" aria-label="Play my answer">${ICON.play}</button><span class="small kick">${Math.round(takes.a.secs)} s</span>` : '<span class="small kick">not recorded</span>'}</div>
+          <div class="ivtk"><div><span class="kick">The follow-up</span><b>${esc(fu.q)}</b></div>${takes.f ? `<button type="button" class="round line" data-a="ivPlay" data-k="f" aria-label="Play my follow-up answer">${ICON.play}</button><span class="small kick">${Math.round(takes.f.secs)} s</span>` : '<span class="small kick">not recorded</span>'}</div>
+          ${takes.a && takes.f ? `<button type="button" class="btn ghost" data-a="ivBoth">${ICON.play} Play both, one after the other</button>` : ''}</section>
+        <section class="card" data-c="interview"><div class="between"><h2>Tick what you did</h2><span class="kick">be honest</span></div>${q.check.map((c, i) => `<label class="ck"><input type="checkbox" data-ivck="${i}"><span>${esc(c)}</span></label>`).join('')}</section>
+        <div class="why" data-c="interview"><b>What they want to hear</b>${esc(q.aim)}</div>
+        <section class="card ub" data-c="interview"><h3>A model answer</h3><button type="button" class="sayl" data-a="sayT" data-t="${esc(q.model)}">${ICON.play}<span>${esc(q.model)}</span></button>
+          <h3 style="margin-top:6px">The follow-up</h3><p class="small"><b>${esc(fu.q)}</b></p><button type="button" class="sayl" data-a="sayT" data-t="${esc(fu.model)}">${ICON.play}<span>${esc(fu.model)}</span></button>
+          <p class="small kick">The model is one person's story. Keep its shape and put in your own facts.</p></section>
+        <section class="card" data-c="interview"><h2>Build your own</h2><div class="frl">${q.frame.map(x => `<span>${esc(x).replace(/_{3,}/g, '<u>&nbsp;</u>')}</span>`).join('')}</div><p class="small kick">The pattern behind it, if it still trips you:</p><div class="ivpats">${pats}</div></section>
+        <button type="button" class="btn good" data-a="ivSave">${st ? 'Save again' : 'Save'} and see the next question</button>
+        <div class="two"><a class="btn ghost" href="#interview">All questions</a><button type="button" class="btn ghost" data-a="ivRetry">Try this one again</button></div>`;
+    }
+    const draw = () => { if (live()) { $('ivb').innerHTML = body(); } };
+    async function ask() {
+      speaking = true; draw();
+      const t = phase === 'fask' ? fu.q : q.q;
+      await A.speak(t);
+      if (!live()) return; speaking = false; draw();
+    }
+    async function startAnswer() {
+      const f = phase === 'fask', secs = f ? fsecs : q.secs;
+      A.stop(); msg = '';
+      let recording = false;
+      if (A.canRecord) { try { await A.recStart(); recording = true; } catch (e) { msg = e.message; } }
+      if (!live()) { if (recording) A.recCancel(); return; }
+      phase = f ? 'fans' : 'ans'; t0 = Date.now(); draw();
+      clearInterval(tick); tick = setInterval(() => {
+        if (!live() || (phase !== 'ans' && phase !== 'fans')) { clearInterval(tick); return; }
+        const s = (Date.now() - t0) / 1000, left = Math.max(0, secs - s);
+        tringSet(Math.min(1, s / secs), clock(Math.ceil(left)), left <= 10);
+        if (left <= 0) ACT.ivStop();
+      }, 250);
+    }
+    paint(`<div data-c="interview"><p class="kick">Mock interview · ${esc(g.name)}</p><h1>${phase === 'intro' ? 'Ready when you are' : ''}</h1></div><div id="ivb" class="ivb"></div>`, Object.assign({
+      ivAsk: () => { const c = $('ivtext'); showText = Boolean(c && c.checked); phase = 'ask'; view.querySelector('h1').textContent = g.name; ask(); },
+      ivRepeat: () => ask(),
+      ivShow: () => { showText = true; draw(); },
+      ivAnswer: () => startAnswer(),
+      async ivStop() {
+        if (phase !== 'ans' && phase !== 'fans') return;
+        clearInterval(tick); const f = phase === 'fans'; phase = 'busy'; draw();
+        const tk = A.recording() ? await A.recStop() : null; if (!live()) return;
+        if (tk) { takes[f ? 'f' : 'a'] = tk; A.saveTake(`iv.${q.id}.${f ? 'f' : 'a'}`, tk.blob, { secs: Math.round(tk.secs), q: f ? fu.q : q.q }); }
+        if (f) { phase = 'review'; draw(); window.scrollTo(0, 0); celebrate(); return; }
+        phase = 'fask'; draw(); await sleep(reduced() ? 200 : 900); if (live() && phase === 'fask') ask();
+      },
+      ivPlay: t => { const k = takes[t.dataset.k]; if (k) A.play(k.blob); },
+      ivBoth: async () => { if (await playP(takes.a.blob) && live()) { await sleep(400); if (live()) A.play(takes.f.blob); } },
+      ivRetry: () => { A.stopPlay(); takes = { a: null, f: null }; phase = 'ask'; ask(); window.scrollTo(0, 0); },
+      ivSave: () => {
+        const ticks = view.querySelectorAll('[data-ivck]:checked').length, old = P['iv.' + q.id];
+        P['iv.' + q.id] = { s: true, d: (old && old.d) || today(), r: true, v: 0, n: null, t: 4, k: [ticks, q.check.length], c: ((old && old.c) || 0) + 1 };
+        saveP(); logIt({ slug: 'iv.' + q.id, k: 'interview', mins: 4, right: ticks, total: q.check.length });
+        location.hash = '#interview/' + ivPick(q.id).id;
+      },
+    }, sayActs));
+    draw();
+  }
+
+  /* ----- shadowing with a recording: the line plays while you record, then the line and your take play back to back ----- */
+  function echoTool(host, sents, light, live, back) {
+    let i = 0, state = 'idle', take = null, msg = '';
+    const draw = () => {
+      if (!live()) return;
+      const s = sents[i];
+      host.innerHTML = `<section class="card echo${state === 'rec' ? ' on' : ''}" data-c="read"><div class="between"><b>Shadow and record</b><span class="kick">line ${i + 1} of ${sents.length}</span></div>
+          <p class="eline">${esc(s)}</p>
+          <div class="eflow"><span class="${state === 'rec' ? 'now' : ''}">${ICON.mic} You speak with the voice</span><span class="${state === 'model' ? 'now' : ''}">${ICON.play} The voice</span><span class="${state === 'mine' ? 'now' : ''}">${ICON.play} You</span></div>
+          ${state === 'idle' ? `<button type="button" class="btn" data-a="eGo"${A.canRecord && A.canListen ? '' : ' disabled'}>${ICON.mic} ${take ? 'Again' : 'Play and record'}</button>` : `<button type="button" class="btn ghost" data-a="eStop">${ICON.stop} Stop</button>`}
+          ${state === 'idle' && take ? `<div class="two"><button type="button" class="btn ghost" data-a="eBoth">Hear both again</button><button type="button" class="btn ghost" data-a="eNext"${i + 1 < sents.length ? '' : ' disabled'}>Next line</button></div>` : ''}
+          <p class="small kick">${esc(msg || (A.canRecord && A.canListen ? 'Speak at the same time as the voice, a word behind it. Earphones help: then only your voice is recorded.' : 'This browser cannot play and record at the same time.'))}</p>
+          <div class="two">${i ? '<button type="button" class="btn ghost" data-a="ePrev">Back a line</button>' : '<span></span>'}<button type="button" class="btn ghost" data-a="eDone">Back to the whole text</button></div></section>`;
+      light(i);
+    };
+    const both = async () => {
+      state = 'model'; draw(); await A.speak(sents[i]); if (!live() || state !== 'model') return;
+      await sleep(350); if (!live() || state !== 'model') return;
+      state = 'mine'; draw(); await playP(take.blob); if (!live() || state !== 'mine') return;
+      state = 'idle'; draw();
+    };
+    Object.assign(ACT, {
+      async eGo() {
+        msg = ''; take = null;
+        try { await A.recStart(); } catch (e) { msg = e.message; draw(); return; }
+        if (!live()) { A.recCancel(); return; }
+        state = 'rec'; draw();
+        await A.speak(sents[i]);
+        if (!live() || state !== 'rec') return;
+        await sleep(900 + sents[i].split(' ').length * 60);            // you are a word or two behind the voice
+        if (!live() || state !== 'rec') return;
+        take = await A.recStop(); if (!live()) return;
+        if (!take) { state = 'idle'; msg = 'Nothing was recorded. Try again.'; draw(); return; }
+        await sleep(300); if (live()) both();
+      },
+      eStop: () => { A.stop(); A.stopPlay(); if (A.recording()) A.recCancel(); state = 'idle'; draw(); },
+      eBoth: () => { if (take) both(); },
+      eNext: () => { if (i + 1 < sents.length) { i++; take = null; state = 'idle'; draw(); } },
+      ePrev: () => { if (i) { i--; take = null; state = 'idle'; draw(); } },
+      eDone: () => { A.stop(); A.stopPlay(); if (A.recording()) A.recCancel(); light(-1); back(); },
+    });
+    draw();
+  }
+
+  /* ----- the cards other views show ----- */
+  // Today: the week's mission; the voice diary when a take is due; a mock interview question from Stage 3.
+  function confSteps(week, stepHtml) {
+    if (!CF()) return { core: '', extra: [] };
+    Object.assign(UI, { diary: CI.diary, interview: CI.interview, mission: CI.mission });
+    const due = diaryDue(), extra = [];
+    if (due) extra.push({ c: 'diary', t: `Voice diary: ${due.name}`, s: 'One minute, "Tell me about yourself and your work"', m: 3, href: '#diary/' + due.id, done: false });
+    if (week >= 17) extra.push({ c: 'interview', t: 'Mock interview: one question', s: 'Spoken aloud, a timer, then a surprise follow-up', m: 5, href: '#interview', done: didToday('interview') });
+    return { core: missionCard(week), extra };
+  }
+  // Progress: the diary, side by side, and the counts of missions and interview questions.
+  function confProgress() {
+    const C = CF(); if (!C) return '';
+    const pts = C.DIARY.points.map(x => ({ x, v: diaryOf(x.id) })), m = C.MISSIONS.filter(x => missionNote(x.week)).length, iv = IVG().questions.filter(x => ivDone(x.id)).length;
+    return `<section class="card" data-c="diary"><div class="between"><h2>Voice diary</h2><a class="kick" href="#diary">Open</a></div>
+        <div class="vmini">${pts.map(({ x, v }) => `<a href="#diary${v || !diaryOpen(x) ? '' : '/' + x.id}" class="${v ? 'on' : ''}"><b>${esc(x.name)}</b><span>${v ? `${v.wpm || '-'} wpm · ${v.long} long pauses${v.u !== null && v.u !== undefined ? ` · ${v.u}%` : ''}` : diaryOpen(x) ? 'record it' : 'later'}</span></a>`).join('')}</div></section>
+      <div class="stepz">
+        <a class="step" data-c="mission" href="#mission"><span class="ic">${CI.mission}</span><span class="grow"><b>Weekly missions</b><span>${m} of ${C.MISSIONS.length} done in real life</span></span><span class="chev">${UI.chev}</span></a>
+        <a class="step" data-c="interview" href="#interview"><span class="ic">${CI.interview}</span><span class="grow"><b>Mock interview</b><span>${iv} of ${IVG().questions.length} questions practised</span></span><span class="chev">${UI.chev}</span></a>
+      </div>`;
+  }
+  // The lines that go into "Send your results to Claude".
+  function confResults() {
+    const C = CF(); if (!C) return [];
+    const out = [];
+    const d = C.DIARY.points.map(x => [x, diaryOf(x.id)]).filter(([, v]) => v);
+    if (d.length) { out.push('', 'Voice diary (one minute, "Tell me about yourself and your work"):'); d.forEach(([x, v]) => out.push(`- ${x.name} (${v.d}): ${v.secs} s, ${v.wpm || '-'} wpm, ${v.long} pauses of a second or more, understood ${v.u === null || v.u === undefined ? '-' : v.u + '%'}`)); }
+    const ms = C.MISSIONS.filter(x => missionNote(x.week));
+    if (ms.length) { out.push('', 'Weekly missions done (week, note):'); ms.forEach(x => out.push(`- ${x.week}: ${missionNote(x.week)}`)); }
+    const iv = IVG().questions.filter(x => ivDone(x.id));
+    if (iv.length) { out.push('', 'Mock interview (question, checklist ticked, runs):'); iv.forEach(x => { const st = ivDone(x.id); out.push(`- ${x.id}: ${st.k ? st.k.join('/') : '-'}, ${st.c || 1}x`); }); }
+    return out;
+  }
+
   /* ---------------- routing ---------------- */
   function route() {
     const p = (location.hash || '#today').slice(1).split('/');
@@ -1493,14 +1842,14 @@
       if (!S) { location.replace('#today'); return; }
       tabs(''); SCREEN[S.screens[S.i]](); window.scrollTo(0, 0); return;
     }
-    const V = { today: viewToday, path: viewPath, day: () => viewDay(p[1]), read: () => viewRead(p[1], p[2]), words: () => viewWords(p[1], p[2]), progress: viewProgress, talk: () => viewTalk(p[1]), more: viewMore, play: () => viewPlay(p[1]), grammar: () => viewGrammar(p[1], p[2]), write: () => viewWrite(p[1]), first: viewFirst, library: viewLibrary, lists: viewLists, practice: viewPractice, book: () => viewBook(p[1]) || viewLibrary(), unit: () => viewUnit(p[1]) || viewLibrary(), flash: () => viewFlash(p[1]) || viewWords(), find: () => viewFind(p[1]) };
-    const TAB = { today: 'today', first: 'today', progress: 'progress', practice: 'practice', play: 'practice', more: '' };
+    const V = { today: viewToday, path: viewPath, day: () => viewDay(p[1]), read: () => viewRead(p[1], p[2]), words: () => viewWords(p[1], p[2]), progress: viewProgress, talk: () => viewTalk(p[1]), more: viewMore, play: () => viewPlay(p[1]), grammar: () => viewGrammar(p[1], p[2]), write: () => viewWrite(p[1]), first: viewFirst, library: viewLibrary, lists: viewLists, practice: viewPractice, book: () => viewBook(p[1]) || viewLibrary(), unit: () => viewUnit(p[1]) || viewLibrary(), flash: () => viewFlash(p[1]) || viewWords(), find: () => viewFind(p[1]), diary: () => viewDiary(p[1]) || viewProgress(), mission: () => viewMission(p[1]) || viewToday(), interview: () => viewInterview(p[1]) || viewPractice() };
+    const TAB = { today: 'today', first: 'today', progress: 'progress', practice: 'practice', play: 'practice', more: '', diary: 'progress', mission: 'today', interview: 'practice' };
     tabs(V[p[0]] ? (p[0] in TAB ? TAB[p[0]] : 'library') : 'today');
     (V[p[0]] || viewToday)();
     { const sub = Boolean(p[1]), LIB = ['#library', 'Library'], bk = p[0] === 'unit' && bookOf(p[1]);
-      const BACK = { path: LIB, lists: LIB, write: LIB, book: LIB, find: LIB, grammar: sub ? (p[1] === 'l' ? ['#lists', 'Lists by heart'] : ['#grammar', 'Grammar']) : LIB, words: sub ? ['#words', 'Word bank'] : LIB, read: sub ? ['#read', 'Read aloud'] : LIB, talk: sub ? ['#talk', 'Talk partner'] : LIB, unit: bk ? ['#book/' + bk.id, bk.name] : LIB, day: ['#path', 'Daily lessons'], play: sub ? ['#play', 'Games'] : ['#practice', 'Practice'], flash: ['#words', 'Word bank'], more: ['#today', 'Today'], first: ['#today', 'Today'] }[p[0]];
+      const BACK = { path: LIB, lists: LIB, write: LIB, book: LIB, find: LIB, grammar: sub ? (p[1] === 'l' ? ['#lists', 'Lists by heart'] : ['#grammar', 'Grammar']) : LIB, words: sub ? ['#words', 'Word bank'] : LIB, read: sub ? ['#read', 'Read aloud'] : LIB, talk: sub ? ['#talk', 'Talk partner'] : LIB, unit: bk ? ['#book/' + bk.id, bk.name] : LIB, day: ['#path', 'Daily lessons'], play: sub ? ['#play', 'Games'] : ['#practice', 'Practice'], flash: ['#words', 'Word bank'], more: ['#today', 'Today'], first: ['#today', 'Today'], diary: sub ? ['#diary', 'Voice diary'] : ['#progress', 'Progress'], mission: sub ? ['#mission', 'Weekly missions'] : ['#today', 'Today'], interview: sub ? ['#interview', 'Mock interview'] : ['#practice', 'Practice'] }[p[0]];
       if (BACK && !document.body.dataset.mode) view.insertAdjacentHTML('afterbegin', `<a class="back" href="${BACK[0]}">${UI.chev}${esc(BACK[1])}</a>`); }
-    document.title = `${({ path: 'Plan · ', day: 'Day plan · ', grammar: 'Grammar · ', write: 'Write · ', first: 'First check · ', read: 'Read aloud · ', words: 'Words · ', progress: 'Progress · ', library: 'Library · ', practice: 'Practice · ', lists: 'Lists · ', book: 'Book · ', unit: 'Unit · ', find: 'Search · ', flash: 'Flashcards · ', talk: 'Talk partner · ', more: 'More · ', play: 'Games · ' })[p[0]] || ''}English · EagleHunt`;
+    document.title = `${({ path: 'Plan · ', day: 'Day plan · ', grammar: 'Grammar · ', write: 'Write · ', first: 'First check · ', read: 'Read aloud · ', words: 'Words · ', progress: 'Progress · ', library: 'Library · ', practice: 'Practice · ', lists: 'Lists · ', book: 'Book · ', unit: 'Unit · ', find: 'Search · ', flash: 'Flashcards · ', talk: 'Talk partner · ', more: 'More · ', play: 'Games · ', diary: 'Voice diary · ', mission: 'Missions · ', interview: 'Mock interview · ' })[p[0]] || ''}English · EagleHunt`;
     window.scrollTo(0, 0);
   }
   addEventListener('hashchange', route);
