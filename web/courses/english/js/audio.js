@@ -16,7 +16,9 @@
   /* ---------------- listening ---------------- */
   const ACCENT = { uk: 'en-GB', us: 'en-US', in: 'en-IN' };
   let voiceList = [];
-  const loadVoices = () => { voiceList = synth ? synth.getVoices().filter(v => /^en[-_]/i.test(v.lang)) : []; };
+  // Novelty and robot voices (macOS ships many) are no model for speech: never offered, never picked.
+  const NOVELTY = /^(albert|bad news|bahh|bells|boing|bubbles|cellos|deranged|eddy|flo|fred|good news|grandma|grandpa|hysterical|jester|junior|kathy|organ|pipe organ|princess|ralph|reed|rocko|sandy|shelley|superstar|trinoids|whisper|wobble|zarvox)\b/i;
+  const loadVoices = () => { voiceList = synth ? synth.getVoices().filter(v => /^en[-_]/i.test(v.lang) && !NOVELTY.test(v.name)) : []; };
   if (synth) { loadVoices(); if (synth.addEventListener) synth.addEventListener('voiceschanged', loadVoices); }
   const langOf = v => v.lang.replace('_', '-').toLowerCase();
   const best = lang => { const l = voiceList.filter(v => langOf(v) === lang.toLowerCase()); return l.find(v => /google|natural|enhanced|premium|siri/i.test(v.name)) || l[0] || null; };
