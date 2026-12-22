@@ -136,7 +136,7 @@
           points: [
             'For the longer thing that was going on, use was or were with the -ing form: "I was moving the map."',
             'For the short thing that broke into it, use the plain past: "when the list changed", not "when the list was changing".',
-            '"when" goes before the short thing, "while" before the longer one: "The app crashed while I was scrolling."',
+            '"while" goes before the longer thing: "while I was scrolling". "when" can go before either one: "when the list changed", "when I was moving the map".',
             'After "was" the verb always takes -ing here: "I was testing", never "I was test".',
             'Something that simply happened takes no "was": "the app crashed", "the list changed". "The app was crashed" is wrong.',
           ],
@@ -889,7 +889,7 @@
             options: ['Yes: the link needs both words', 'No: one joining word is enough'],
             answer: 1,
             show: 1,
-            yes: 'Yes. "because" and "so" mark the same link, so drop one of them.',
+            yes: 'Right, it is wrong: "because" and "so" mark the same link, so drop one of them.',
             no: '"because" and "so" mark the same link. Say it once: drop "so", or drop "because".',
           },
           drills: [
@@ -1357,9 +1357,9 @@
             trap: {
               wrong: 'The issue is coming intermittently.',
               right: 'The bug is intermittent.',
-              note: 'A problem does not "come" in English; it happens. Say "it is intermittent", "it happens now and then" or "it comes and goes". The third part is strong: in-ter-MIT-tent.',
+              note: '"The issue is coming" is an Indian habit: in English a bug happens. Say "it is intermittent", "it happens now and then" or "it comes and goes". The third part is strong: in-ter-MIT-tent.',
             },
-            quiz: { t: 'choose', q: 'Which one sounds natural?', options: ['The crash is coming intermittently.', 'The crash happens now and then.'], answer: 1, why: 'A problem happens. It does not "come".' },
+            quiz: { t: 'choose', q: 'Which one sounds natural?', options: ['The crash is coming intermittently.', 'The crash happens now and then.'], answer: 1, why: 'In English a bug happens. "The crash is coming" is an Indian habit.' },
             review: [
               { t: 'stress', w: 'intermittent', syl: ['in', 'ter', 'mit', 'tent'], answer: 2 },
               { t: 'choose', q: 'A test fails in one run out of ten. The failure is ___.', options: ['intermittent', 'constant'], answer: 0, why: 'It happens now and then, with gaps: intermittent.' },
@@ -1377,7 +1377,7 @@
             trap: {
               wrong: 'What are your office timings?',
               right: 'What are your office hours?',
-              note: 'For the hours you work, say "office hours" or "working hours". "timing" is about when one thing happens next to another: "a timing problem". The first part is strong: TIM-ing.',
+              note: '"office timings" is an Indian habit. For the hours you work, say "office hours" or "working hours". "timing" is about when one thing happens next to another: "a timing problem". The first part is strong: TIM-ing.',
             },
             quiz: { t: 'choose', q: 'Our ___ are ten to six.', options: ['office timings', 'office hours'], answer: 1, why: 'The hours you work are "office hours" or "working hours".' },
             review: [
@@ -1486,7 +1486,7 @@
             avoid: [
               {
                 label: 'After one test, do not promise: no "100%" or "no issue"',
-                any: ['100', 'hundred percent', 'no issue', 'never', 'fully fixed', 'completely fixed', 'it is fixed', 'is fixed now'],
+                any: ['100', 'hundred percent', 'no issue', 'never', 'fully fixed', 'completely fixed', 'is fixed now'],
               },
               {
                 label: 'A describing word needs no "like": "It looks fine", not "looks like fine"',
@@ -1660,9 +1660,9 @@
             ex: ["\"Apparently Sam's team tests on a slow office wifi too.\"", 'Apparently the old server restarts every Sunday night.'],
             with: ['apparently not', 'apparently so', 'apparently the client'],
             trap: {
-              wrong: 'I checked the logs myself, and apparently the token has expired.',
-              right: 'I checked the logs myself, and clearly the token has expired.',
-              note: '"apparently" means "I have heard it" or "it seems so", not "clearly". When you have seen it yourself, it sounds unsure. Strong on the second part: ap-PAR-ent-ly.',
+              wrong: 'Apparently I fixed the bug myself last night.',
+              right: 'I fixed the bug myself last night.',
+              note: '"apparently" means "I have heard it" or "it seems so". You know what you did yourself, so with your own action it sounds as if you do not remember. Use it to pass on news: "Apparently the release has moved." Strong on the second part: ap-PAR-ent-ly.',
             },
             quiz: {
               t: 'choose',
@@ -2062,7 +2062,7 @@
             trap: {
               wrong: 'The RCA for the bug was a missing check.',
               right: 'The root cause of the bug was a missing check.',
-              note: 'It is the root cause "of" a problem. To a client, say "root cause" in full: "RCA" is team talk that many people do not know. Say both words clearly.',
+              note: 'It is the root cause "of" a problem. "RCA" means "root cause analysis": the study you do, not the cause you find. To a client, say "root cause" in full. Say both words clearly.',
             },
             quiz: { t: 'fill', q: "We still don't know the root cause ___ the outage.", answers: ['of'], why: 'It is the root cause "of" a problem.' },
             review: [
@@ -2072,7 +2072,7 @@
                 q: 'On a call with a client, which is clearer?',
                 options: ['The RCA was a slow query.', 'The root cause was a slow query.'],
                 answer: 1,
-                why: '"RCA" is team talk. A client understands "root cause" at once.',
+                why: '"RCA" is team talk, and it means the analysis, not the cause. A client understands "root cause" at once.',
               },
             ],
           },
@@ -2175,7 +2175,7 @@
           { label: '"despite the fix" or "in spite of the fix": never "despite of" or "inspite"', any: ['despite of', 'inspite of'] },
           { label: '"because" before a whole sentence, "because of" only before a thing', any: ['because of the request was'] },
           { label: 'know takes no -ing: "I knew", never "I was knowing"', any: ['was knowing', 'were knowing'] },
-          { label: 'A bug does not "come": it is intermittent, it comes and goes', any: ['is coming intermittently'] },
+          { label: '"is coming intermittently" is an Indian habit: say it is intermittent, or it comes and goes', any: ['is coming intermittently'] },
           { label: 'For an app the past of hang is "hung"', any: ['app hanged'] },
           { label: '"What does it look like?", never "How does it look like?"', begins: ['how does it look like'] },
         ],

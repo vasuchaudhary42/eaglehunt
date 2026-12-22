@@ -72,7 +72,7 @@
               },
             ],
             avoid: [
-              { label: '"today itself" is an Indian habit: just say "today" or "this evening"', any: ['itself'] },
+              { label: '"today itself" is an Indian habit: just say "today" or "this evening"', any: ['today itself', 'tonight itself', 'now itself', 'evening itself'] },
               { label: 'Make it a promise: drop "try"', any: ['try to', 'try and', 'will try'] },
             ],
             bad: ['I\'ll try to send the numbers this evening.', 'I will send numbers today itself.', 'I\'ll send them.'],
@@ -80,7 +80,7 @@
           },
         ],
         story: {
-          title: 'Two requests',
+          title: 'Three requests',
           names: ['Sam', 'Vivian', 'Vikram', 'Kavita'],
           text: [
             'Sam has *three *requests | for the *team.',
@@ -109,8 +109,8 @@
           name: "I'll send it tonight",
           short: "'ll for a promise made now, going to for a plan made before",
           from: "I'll send them this evening.",
-          wrong: "I will going to fix it. I going to check. I'll to send it. I am going to fixing it.",
-          right: "I am going to fix it. I'll check. I'll send it.",
+          wrong: "I will going to fix it. I going to check. I'll to send it. We are going to adding it.",
+          right: "I am going to fix it. I am going to check. I'll send it. We are going to add it.",
           inText: ["We're going to add it in April", "I'll send them this evening", "I'll fix that this week", "I'll hold you to that promise"],
           points: [
             "When you decide at the moment you speak, or make a promise or an offer, use \"I'll\" and the plain verb: \"I'll check.\" \"I'll send them this evening.\"",
@@ -297,7 +297,7 @@
           {
             id: 'definitely',
             w: 'definitely',
-            pos: 'adverb',
+            pos: 'word for how sure you are',
             syl: ['def', 'i', 'nite', 'ly'],
             stress: 0,
             means: 'Surely, with no doubt at all.',
@@ -317,7 +317,7 @@
           {
             id: 'soon',
             w: 'soon',
-            pos: 'adverb',
+            pos: 'time word',
             syl: ['soon'],
             stress: 0,
             means: 'In a short time from now.',
@@ -331,7 +331,7 @@
             quiz: {
               t: 'choose',
               q: 'Kavita needs the logs now. Which one is natural?',
-              options: ['Send them as soon as possible.', 'Please send them across at the earliest.'],
+              options: ['Please send them as soon as possible.', 'Please send them at the earliest.'],
               answer: 0,
               why: '"As soon as possible" asks for it quickly. "At the earliest" only says when it can start.',
             },
@@ -420,7 +420,6 @@
                 answers: [
                   'I don\'t think I\'ll finish the filters this week.',
                   'This week I don\'t think I\'ll finish the filters.',
-                  'I don\'t think I\'ll finish the filters by this week.',
                 ],
                 bad: ['I don\'t think I\'ll finish the filters in this week.', 'I don\'t think I\'ll finish the filters on this week.'],
               },
@@ -620,7 +619,7 @@
             trap: {
               wrong: 'I expect that he comes on time tomorrow.',
               right: 'I expect him to come on time tomorrow.',
-              note: 'After "expect" put the person, then "to" and the action. And you expect a reply, but you wait for it: two different things. The second part is strong: ex-PECT.',
+              note: 'After "expect" put the person, then "to" and the action, or say "I expect he will come". And you expect a reply, but you wait for it: two different things. The second part is strong: ex-PECT.',
             },
             quiz: {
               t: 'fix',
@@ -784,14 +783,14 @@
             'At the stand-up | he *reads out his week.',
             "\"I'm *calling Zoya | at *eleven today.",
             '*Tomorrow | Tarun and I are *pairing | on the filter fix.',
-            "Vidya is *testing the filters | on *Wednesday, | and we're *releasing | to production | on the *twenty-eighth.",
+            "Vidya is *testing the filters | on the *twenty-sixth, | and we're *releasing | to production | on the *twenty-eighth.",
             "I'm *inviting Sam | to the release *call.\"",
             '"And *Friday?" | asks Kavita.',
             "\"I'm *leaving at four. | I have an *appointment | with the *dentist.\"",
             "\"Is it in the *calendar?\" | \"It *isn't. | I'll *add it now.\"",
           ],
           questions: [
-            { q: 'When is Vidya testing the filters?', options: ['On Monday', 'On Wednesday', 'On the twenty-eighth'], answer: 1, why: 'Vikram says: "Vidya is testing the filters on Wednesday." The twenty-eighth is the release.' },
+            { q: 'When is Vidya testing the filters?', options: ['On Monday', 'On the twenty-sixth', 'On the twenty-eighth'], answer: 1, why: 'Vikram says: "Vidya is testing the filters on the twenty-sixth." The twenty-eighth is the release.' },
             {
               q: 'Why is Vikram leaving at four on Friday?',
               options: ['He is calling Zoya.', 'He has an appointment with the dentist.', 'He is pairing with Tarun.'],
@@ -810,7 +809,7 @@
           inText: [
             "I'm calling Zoya at eleven today",
             'Tarun and I are pairing on the filter fix',
-            'Vidya is testing the filters on Wednesday',
+            'Vidya is testing the filters on the twenty-sixth',
             "we're releasing to production on the twenty-eighth",
             "I'm inviting Sam to the release call",
             "I'm leaving at four",
@@ -978,7 +977,7 @@
             trap: {
               wrong: 'I took an appointment with the doctor.',
               right: 'I made an appointment with the doctor.',
-              note: 'You make or book an appointment; "take an appointment" is not English. A call with your team is a meeting, not an appointment. Say ap-POINT-ment.',
+              note: 'You make or book an appointment; "take an appointment" is a habit. A call with your team is a meeting, not an appointment. Say ap-POINT-ment.',
             },
             quiz: { t: 'choose', q: 'Which one is right?', options: ['I made an appointment with the bank.', 'I took an appointment with the bank.'], answer: 0, why: 'You "make" an appointment, or "book" one. You do not "take" it.' },
             review: [{ t: 'stress', w: 'appointment', syl: ['ap', 'point', 'ment'], answer: 1 }, { t: 'fill', q: 'I have an appointment ___ the dentist at four.', answers: ['with'], why: 'An appointment is "with" a person.' }],
@@ -1148,7 +1147,7 @@
               { label: 'Say what it is about: the test plan', any: ['test plan', 'tests', 'testing', 'test days'] },
             ],
             avoid: [
-              { label: '"I have a doubt" is an Indian habit: outside India say "I have a question"', any: ['doubt', 'doubts'] },
+              { label: '"I have a doubt" is an Indian habit: outside India say "I have a question"', any: ['a doubt', 'one doubt', 'small doubt', 'some doubts', 'few doubts', 'my doubt', 'my doubts', 'doubt in', 'doubts in', 'doubt about the test', 'doubts about the test', 'doubt on'] },
               {
                 label: 'In a question, "are" comes before "you": "What are you doing?"',
                 begins: ['what you are', 'hi vidya what you are', 'vidya what you are', 'you are free', 'hi vidya you are free'],
@@ -1159,7 +1158,7 @@
               'What are you doing on Thursday? I have one doubt in the test plan.',
               'Are you free on Thursday?',
             ],
-            why: 'A plan question puts "are" before "you". Then say why you ask. "A question", not "a doubt": outside India a doubt means you do not believe something.',
+            why: 'A plan question puts "are" before "you". Then say why you ask. "A question", not "a doubt": outside India a doubt means you think something may not be true.',
           },
         ],
         story: {
@@ -1195,7 +1194,7 @@
             'The -ing form stays in the question: "Are you coming?", never "Are you come?"',
             "\"not\" goes right after am, is or are: \"I'm not working on Saturday.\" \"She isn't coming to the demo.\"",
             "Three ways, three jobs. \"I'll check\" is decided now. \"We're going to add it\" is a plan. \"I'm meeting Sam at ten\" is fixed, with a time.",
-            "know, need and want never take -ing, even for later: \"I'll need two days\", not \"I'm needing two days\".",
+            "know, need and want do not normally take -ing, even for later: \"I'll need two days\", not \"I'm needing two days\".",
           ],
           anim: {
             kind: 'frames',
@@ -1246,7 +1245,7 @@
               answers: ['Are you coming to the review tomorrow?', 'Will you come to the review tomorrow?', 'Are you going to come to the review tomorrow?'],
               why: 'After "Are you" the action takes -ing: Are you coming?',
             },
-            { k: 'k06', t: 'choose', q: 'Which one is right?', options: ["I'll need two days for the tests.", "I'm needing two days for the tests."], answer: 0, why: "\"need\" never takes -ing. For later, say \"I'll need\"." },
+            { k: 'k06', t: 'choose', q: 'Which one is right?', options: ["I'll need two days for the tests.", "I'm needing two days for the tests."], answer: 0, why: "\"need\" does not normally take -ing. For later, say \"I'll need\"." },
             { k: 'k07', t: 'dictate', say: 'Are you working from home on Friday?', why: '"Are" comes first, then "you", then the -ing form.' },
             { k: 'k08', t: 'place', words: ['We', 'are', 'releasing', 'on', 'Monday.'], gap: 2, word: 'not', options: ['no', 'not', "don't"], why: '"not" goes right after "are": We are not releasing on Monday.' },
             { k: 'k09', t: 'order', tiles: ["I'm", 'not', 'working', 'on', 'Saturday'], answers: ["I'm not working on Saturday.", "On Saturday I'm not working."], why: "\"not\" sits right after \"I'm\", before the -ing form." },
@@ -1255,7 +1254,7 @@
               t: 'fix',
               wrong: "What time you are leaving? I'm needing the keys.",
               answers: ['What time are you leaving? I need the keys.', 'What time are you leaving? I will need the keys.'],
-              why: "Two mistakes. \"are\" comes before \"you\" in a question. And \"need\" never takes -ing: I need, or I'll need.",
+              why: "Two mistakes. \"are\" comes before \"you\" in a question. And \"need\" does not normally take -ing: I need, or I'll need.",
             },
           ],
         },
@@ -1470,7 +1469,7 @@
               { label: 'Not "kindly": ask with "could you"', any: ['kindly'] },
               {
                 label: 'Not "if any issue comes": say "if you find a problem"',
-                any: ['issue comes', 'issues come', 'issue will come', 'problem comes', 'problem will come', 'will come'],
+                any: ['issue comes', 'issues come', 'issue will come', 'issues will come', 'problem comes', 'problem will come'],
               },
               {
                 label: 'The "if" half stays in the present: "if your team finds"',
@@ -1699,11 +1698,11 @@
             trap: {
               wrong: 'Please inform to Kavita about the delay.',
               right: 'Please inform Kavita about the delay.',
-              note: 'No "to" after "inform": inform Kavita. And "intimate me" is not used for this; say "let me know" or "inform me". Strong part: in-FORM.',
+              note: 'No "to" after "inform": inform Kavita. "Please intimate me" is an Indian habit that sounds odd abroad: say "let me know" or "inform me". Strong part: in-FORM.',
             },
             quiz: { t: 'fix', wrong: 'I will inform to the team today.', answers: ['I will inform the team today.', 'I will tell the team today.'], why: 'No "to" after "inform": inform the team.' },
             review: [
-              { t: 'choose', q: 'Please ___ when the build is ready.', options: ['intimate me', 'let me know'], answer: 1, why: 'Good speakers do not use "intimate" for "tell". Say "let me know" or "inform me".' },
+              { t: 'choose', q: 'Please ___ when the build is ready.', options: ['intimate me', 'let me know'], answer: 1, why: '"intimate" for "tell" is an Indian habit that sounds odd abroad. Say "let me know" or "inform me".' },
               { t: 'stress', w: 'inform', syl: ['in', 'form'], answer: 1 },
             ],
           },
@@ -1715,7 +1714,7 @@
             stress: 0,
             means: 'If not; if that does not happen.',
             ex: ['Otherwise, the date stays: the twenty-eighth.', 'Push the fix today. Otherwise, the release moves to Monday.'],
-            with: ['otherwise we wait', 'otherwise it breaks', 'or otherwise'],
+            with: ['otherwise we wait', 'otherwise it breaks', 'otherwise the date moves'],
             trap: {
               wrong: "Merge it today, or else otherwise we'll miss the date.",
               right: "Merge it today. Otherwise, we'll miss the date.",
@@ -1742,7 +1741,7 @@
         sound: {
           id: 'weak-words',
           part: 2,
-          tip: 'Yesterday "to" became "tuh". Today "for" is "fuh" and "of" is "uhv": wait fuh Friday, one uhv the tests. If your "for" sounds like the number four, it is too strong.',
+          tip: 'In the last lesson "to" became "tuh". Now "for" is "fuh" and "of" is "uhv": wait fuh Friday, one uhv the tests. If your "for" sounds like the number four, it is too strong.',
           inText: ['plan for the release', 'one of the tests', 'wait for Friday', 'for a moment', 'Thanks for that', 'a lot of teams'],
           pairs: [
             { t: 'choose', q: 'Which word is quick and quiet? "Thanks for the update."', options: ['Thanks', 'for', 'update'], answer: 1, why: '"for" is only "fuh". "Thanks" and "update" carry the meaning.' },
@@ -1808,7 +1807,7 @@
           {
             t: 'role',
             title: 'Three lines for Vivian',
-            who: 'Vivian, the client\'s project manager',
+            who: 'Vivian, your manager',
             scene: 'Friday. Vivian wants your plan for the filter fix: the release date is the twenty-eighth, and Vidya tests on Wednesday.',
             turns: [
               {
@@ -2152,7 +2151,7 @@
           { label: "No \"to\" after will or won't", any: ['will to send', 'will to fix', 'will to write', 'will to release', 'will to share', 'will not to'] },
           { label: '"look forward to" takes -ing: to meeting, to hearing', any: ['look forward to meet', 'look forward to hear'] },
         ],
-        model: "Dear Zoya, here is our plan for the next two weeks. We're going to add the map view in April, as we planned after the demo. I'm calling Sam on Tuesday at eleven to show him the new filters. Vidya is testing the filter fix on Wednesday. If the tests pass, we'll release it on Friday the twenty-eighth. If a test fails, we won't release on that day, and I'll write to you the same evening. When the release is live, I'll send you a short note. You'll get the full test report by Thursday at the latest.",
+        model: "Dear Zoya, here is our plan for the next two weeks. We're going to add the map view in April, as planned. I'm calling Sam on Tuesday at eleven to show him the new filters. Vidya is testing the filter fix on Wednesday. If the tests pass, we'll release it on Friday the twenty-eighth. If a test fails, we won't release on that day, and I'll write to you the same evening. When the release is live, I'll send you a short note. You'll get the full test report by Thursday at the latest.",
       },
       mission: "Make one real promise in English with a date: \"I'll send it by Thursday.\" Keep it. If the date moves, say so before the date, not after.",
     },

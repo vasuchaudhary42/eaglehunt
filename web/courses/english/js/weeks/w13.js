@@ -121,7 +121,7 @@
             'After "if", use the present, even about tomorrow. "will" goes in the other half: "If we cache it, it will be stale."',
             'The other half can also take "might" or "can": "If we rewrite the query, every search might get faster."',
             '"What if" starts a question about a worry, and it takes the present too: "What if the price changes?", not "What if the price will change?"',
-            '"Suppose" sets up a case to think through: "Suppose the cache fails. What then?" Use "suppose" or "if", never both: "if suppose" is wrong.',
+            '"Suppose" sets up a case to think through: "Suppose the cache fails. What then?" Use "suppose" or "if", never both: "if suppose" is a common Indian habit that sounds wrong abroad.',
           ],
           anim: {
             kind: 'frames',
@@ -235,9 +235,9 @@
             means: 'A way to fix a problem.',
             ex: ["It's a safe solution.", 'We need a solution to the slow query before the release.'],
             with: ['a solution to', 'find a solution', 'a simple solution'],
-            trap: { wrong: 'We found a solution of the problem.', right: 'We found a solution to the problem.', note: 'A solution is "to" a problem, as a key is "to" a door. The middle part is strong: so-LU-tion.' },
-            quiz: { t: 'choose', q: 'Is there a quick solution ___ this bug?', options: ['of', 'to'], answer: 1, why: 'A solution is always "to" a problem or a bug.' },
-            review: [{ t: 'fill', q: 'Farhan found a simple solution ___ the timeout.', answers: ['to'], why: 'A solution "to" something: a solution to the timeout.' }, { t: 'stress', w: 'solution', syl: ['so', 'lu', 'tion'], answer: 1 }],
+            trap: { wrong: 'We found a solution of the problem.', right: 'We found a solution to the problem.', note: 'At work a solution is "to" a problem, as a key is "to" a door; "a solution for" is heard too. "solution of" belongs to maths: "the solution of an equation". The middle part is strong: so-LU-tion.' },
+            quiz: { t: 'choose', q: 'Is there a quick solution ___ this bug?', options: ['of', 'to'], answer: 1, why: 'A solution is "to" a problem or a bug. "of" is for maths, as in "the solution of an equation".' },
+            review: [{ t: 'fill', q: 'Farhan found a simple solution ___ the timeout.', answers: ['to', 'for'], why: 'A solution "to" something: a solution to the timeout. "for" is heard too.' }, { t: 'stress', w: 'solution', syl: ['so', 'lu', 'tion'], answer: 1 }],
           },
           {
             id: 'suppose',
@@ -327,7 +327,7 @@
               right: 'The price of this hotel is high.',
               note: 'A thing is expensive; its price is high. Say "This hotel is expensive" or "The price is high". The middle is strong: ex-PEN-sive.',
             },
-            quiz: { t: 'fix', wrong: 'The price of the new server is very expensive.', answers: ['The price of the new server is very high.', 'The new server is very expensive.'], why: 'The server is expensive; its price is high.' },
+            quiz: { t: 'fix', wrong: 'The price of the new server is very expensive.', answers: ['The price of the new server is very high.', 'The price of the new server is high.', 'The new server is very expensive.', 'The new server is expensive.'], why: 'The server is expensive; its price is high.' },
             review: [
               { t: 'choose', q: 'Which one is right?', options: ['The price of a sea-view room is expensive.', 'The price of a sea-view room is high.'], answer: 1, why: 'A price is high or low. The room itself is expensive.' },
               { t: 'stress', w: 'expensive', syl: ['ex', 'pen', 'sive'], answer: 1 },
@@ -434,7 +434,7 @@
           title: "If we do, if we don't",
           names: ['Vikram', 'Kavita', 'Neha', 'Sam'],
           text: [
-            'On *Tuesday | Vikram *tries his page | on *Kavita.',
+            'On *Tuesday | Vikram *shows his page | to *Kavita.',
             "\"If we *add the cache, | we'll *have it in *two *days.\"",
             "\"If we *don't, | users will *wait one point eight *seconds | every *evening.\"",
             "\"*Even if we *rewrite the query *later, | we'll *still *want a cache | for the *busy hours.\"",
@@ -607,7 +607,7 @@
             trap: {
               wrong: 'The only down side is the cost.',
               right: 'The only downside is the cost.',
-              note: 'It is one word, "downside", and its opposite is "upside". Do not call it a "minus point". The first part is strong: DOWN-side.',
+              note: 'It is one word, "downside", and its opposite is "upside". "minus point" is understood, but at work the usual word is "downside". The first part is strong: DOWN-side.',
             },
             quiz: { t: 'fix', wrong: 'One down side of this library is its size.', answers: ['One downside of this library is its size.'], why: '"downside" is one word, with no space.' },
             review: [
@@ -617,7 +617,7 @@
                 q: 'Which one sounds natural at work?',
                 options: ['The minus point of the rewrite is time.', 'The downside of the rewrite is time.'],
                 answer: 1,
-                why: 'English says "the downside" of a choice. Nobody says "minus point" this way.',
+                why: '"downside" is the usual word at work. "minus point" is understood, but it sounds like a school essay.',
               },
             ],
           },
@@ -631,16 +631,16 @@
             ex: ["You've thought about the pros and cons.", "Let's write the pros and cons of both libraries."],
             with: ['weigh the pros and cons', 'the pros and cons of', 'list the pros and cons'],
             trap: {
-              wrong: "Let's list the plus points and minus points of both options.",
+              wrong: "Let's list the cons and pros of both options.",
               right: "Let's list the pros and cons of both options.",
-              note: '"plus points and minus points" is a translation. Say "the pros and cons". "pros" and "cons" both carry a beat; "and" is quick.',
+              note: 'The order is fixed: pros first, then cons. "plus points and minus points" is understood, but "pros and cons" is the usual pair at work. "pros" and "cons" both carry a beat; "and" is quick.',
             },
             quiz: {
               t: 'choose',
               q: "Before we pick a library, let's write down the ___.",
-              options: ['plus and minus points', 'pros and cons'],
+              options: ['cons and pros', 'pros and cons'],
               answer: 1,
-              why: 'At work in English, the good and bad points of a choice are its "pros and cons".',
+              why: 'The pair always runs "pros and cons", good points first. Nobody says "cons and pros".',
             },
             review: [
               { t: 'fill', q: 'What are the pros and ___ of moving to the new framework?', answers: ['cons'], why: 'The fixed pair is "pros and cons": the good points and the bad points.' },
@@ -723,7 +723,7 @@
             },
             {
               t: 'choose',
-              q: 'Vidya says, "The test server is down." Vikram answers, "The test server is up." Which word carries the beat in his reply?',
+              q: 'Vidya says, "The test server is down." Vikram answers, "No, the test server is up." Which word carries the beat in his reply?',
               options: ['up', 'server'],
               answer: 0,
               why: '"The test server" was just said, so it goes quiet. "up" is the only new word.',
@@ -865,7 +865,7 @@
           name: 'If we had two weeks',
           short: 'if + the past form for what is not real now; would in the other half',
           from: 'If we had two weeks, I would rewrite the query and add an index.',
-          wrong: 'If I would know, I would tell you. If I was you, I will wait.',
+          wrong: 'If I would know, I would tell you. If I were you, I will wait.',
           right: 'If I knew, I would tell you. If I were you, I would wait.',
           inText: [
             'If you had two weeks, what would you do',
@@ -879,7 +879,7 @@
           points: [
             'For something that is not real now, use the past form after "if": "If we had two weeks", "If I knew the cause". It still talks about now.',
             '"would" goes in the other half, never after "if": "If I knew, I would tell you", not "If I would know".',
-            "To give advice, say \"If I were you, I would ___\". Example: \"If I were you, I'd add an index.\" Never \"will\": you are not that person.",
+            "To give advice, say \"If I were you, I would ___\". Example: \"If I were you, I'd add an index.\" Never \"will\": you are not that person. \"If I was you\" is common in speech too; \"were\" is the safe choice in writing and interviews.",
             "In speech \"I would\" is usually \"I'd\": \"I'd take the cache.\" Write \"would\" in full when you want to sound firm.",
             'A wish about now takes the past form too: "I wish I had more time", not "I wish I have".',
           ],
@@ -995,14 +995,14 @@
             ex: ['If we had two weeks, I would rewrite the query.', 'Tarun wants to rewrite the old login code next year.'],
             with: ['rewrite the query', 'rewrite it from scratch', 'a full rewrite'],
             trap: {
-              wrong: 'We will re-write it again next month.',
-              right: 'We will rewrite it next month.',
-              note: '"re" already means "again", so "again" is extra, and "rewrite" is one word. The verb has the beat on the second part, re-WRITE; the thing, "a rewrite", has it on the first.',
+              wrong: 'We will re write the login code next month.',
+              right: 'We will rewrite the login code next month.',
+              note: '"rewrite" is one word, with no space. The verb has the beat on the second part, re-WRITE; the thing, "a rewrite", has it on the first: "a full REwrite".',
             },
-            quiz: { t: 'fix', wrong: 'Let us re write this function.', answers: ['Let us rewrite this function.'], why: '"rewrite" is one word, with no space and no hyphen.' },
+            quiz: { t: 'fix', wrong: 'We should re write this function.', answers: ['We should rewrite this function.'], why: '"rewrite" is one word, with no space and no hyphen.' },
             review: [
               { t: 'stress', w: 'rewrite', syl: ['re', 'write'], answer: 1 },
-              { t: 'fill', q: 'The old code is hard to read, so Meera wants to ___ it. (write it again)', answers: ['rewrite'], why: 'To write code again in a better way is to rewrite it: one word, no "again".' },
+              { t: 'fill', q: 'The old code is hard to read, so Meera wants to ___ it. (write it again)', answers: ['rewrite'], why: 'To write code again in a better way is to rewrite it: one word.' },
             ],
           },
           {
@@ -1363,7 +1363,7 @@
             trap: {
               wrong: 'I would rather to wait for the tests.',
               right: "I'd rather wait for the tests.",
-              note: "After \"I'd rather\" comes the plain verb, with no \"to\". To say no: \"I'd rather not\". The first part is strong, RA-ther, with the \"a\" of \"father\".",
+              note: "After \"I'd rather\" comes the plain verb, with no \"to\". To say no: \"I'd rather not\". The first part is strong, RA-ther: British speakers use the \"a\" of \"father\", Americans the \"a\" of \"cat\".",
             },
             quiz: {
               t: 'fix',
@@ -1585,8 +1585,8 @@
             "\"Can you *assure *Sam | it'll *work?\"",
             "\"I can *assure him | it'll *never be *slower | than *today.",
             '*Every search gets *faster, | *except the *first one | for an *area."',
-            '"So *unless means *if *not," | says *Neha.',
-            '"*Yes. | It *never *takes | a *second *not."',
+            '"So *unless *Vidya says *yes, | *nothing *moves," | says *Neha.',
+            '"*Exactly. | Her *test *comes *first."',
             "She *writes it on a *sticky *note: | \"That'll *stay on my *screen.\"",
           ],
           questions: [
@@ -1613,7 +1613,7 @@
           from: "We'll use the cache as long as prices stay live.",
           wrong: "Unless you don't test it, do not merge. As long as you will clear it, it is fine.",
           right: 'Unless you test it, do not merge. As long as you clear it, it is fine.',
-          inText: ['as long as prices stay live', 'Unless Vidya has tested it on a slow network', 'Unless a hotel changes', 'As long as we invalidate it when a hotel changes', 'So unless means if not'],
+          inText: ['as long as prices stay live', 'Unless Vidya has tested it on a slow network', 'Unless a hotel changes', 'As long as we invalidate it when a hotel changes', 'So unless Vidya says yes'],
           points: [
             '"unless" means "if not". "Unless you test it, do not merge" says the same as "If you do not test it, do not merge."',
             "\"unless\" already holds the \"not\", so it never takes a second one. \"Unless it doesn't pass\" means the opposite of what you want to say.",
@@ -1962,7 +1962,7 @@
                 bad: ['It is workaround only.', 'If we would have more time, we would rewrite the query.'],
               },
             ],
-            end: 'Clear. That\'ll work. Do the cache.',
+            end: 'Clear. That\'ll work. Go ahead.',
             why: 'A client wants the plan, the risk and the long view in a few short lines. Each condition word takes the present; "would" is for what is not real.',
           },
         ],
@@ -1972,7 +1972,7 @@
           text: [
             'On *Friday | Vikram *calls *Sam.',
             "\"We'll add a *cache. | *Unless *Vidya finds a *problem, | it'll be on the *test server | next *Thursday.",
-            'As long as it *works, | an *evening search | will take *fifty milliseconds.',
+            'As long as it *works, | a *repeated search | will take *fifty milliseconds.',
             "*Prices stay *live. | If the cache *fails, | the search goes to the *database | like *today, | so there's *no *downtime.",
             "If we had *more *time, | we'd *rewrite the *query | *too.\"",
             '"Is it a *workaround?" | Sam *asks.',
@@ -1980,7 +1980,7 @@
             "The *long-term fix | is the *rewrite: | we'll *revisit it | in *June.\"",
             '"*What if it *breaks | during the *release?"',
             "\"Then we *disable the cache: | it'll take a *minute, | and we *won't lose *data.\"",
-            "\"*Clear. | That'll *work. | *Do the cache.",
+            "\"*Clear. | That'll *work. | Go *ahead.",
             'My new *engineer | starts on the *nineteenth. | Can *someone *explain our *search to him?"',
             '*Vivian, | *quiet until *now, | says *one word: | "*Vikram."',
           ],
@@ -2132,14 +2132,14 @@
             w: 'long-term',
             pos: 'describing word',
             syl: ['long', 'term'],
-            stress: 0,
+            stress: 1,
             means: 'Planned for, or lasting, a long time into the future.',
             ex: ['The long-term fix is the rewrite.', 'In the long term, we want one search service for the app and the website.'],
             with: ['a long-term fix', 'in the long term', 'a long-term plan'],
             trap: {
               wrong: 'In long term, the rewrite is the real fix.',
               right: 'In the long term, the rewrite is the real fix.',
-              note: 'Say "in the long term", with "the". Before a thing, write a hyphen: "a long-term fix". After "in the", no hyphen: "in the long term". The beat moves with the sentence: "a LONG-term fix", but "in the long TERM".',
+              note: 'Say "in the long term", with "the". Before a thing, write a hyphen: "a long-term fix". After "in the", no hyphen: "in the long term". Said alone it is long-TERM, as in "in the long TERM"; before a thing the beat moves forward: "a LONG-term fix".',
             },
             quiz: { t: 'fix', wrong: 'In long term, Neha will own the map code.', answers: ['In the long term, Neha will own the map code.'], why: 'The phrase is "in the long term", always with "the".' },
             review: [
@@ -2159,13 +2159,13 @@
             trap: {
               wrong: 'We will revert back to it in June.',
               right: 'We will revisit it in June.',
-              note: '"revert" means to go back to an older version, as in "revert the commit", so "revert back" says "back" twice. For a plan you will look at again, say "revisit it" or "come back to it". The middle part is strong: re-VIS-it.',
+              note: '"revert" means to go back to an older version, as in "revert the commit". Using it for "come back to" or "reply" is an Indian habit that confuses colleagues abroad. For a plan you will look at again, say "revisit it" or "come back to it". The middle part is strong: re-VIS-it.',
             },
             quiz: {
               t: 'fix',
               wrong: 'Let us revert back to this point next week.',
               answers: ['Let us revisit this point next week.', 'Let us come back to this point next week.'],
-              why: 'To look at a point again later is to "revisit" it, or "come back to" it. "revert back" says "back" twice.',
+              why: 'To look at a point again later is to "revisit" it, or "come back to" it. "revert" means undo, as with a commit.',
             },
             review: [
               { t: 'choose', q: 'The commit broke the build, so we ___ it.', options: ['revisited', 'reverted'], answer: 1, why: 'To undo a commit, going back to the older version, is to "revert" it.' },
@@ -2213,14 +2213,14 @@
             w: 'short-term',
             pos: 'describing word',
             syl: ['short', 'term'],
-            stress: 0,
+            stress: 1,
             means: 'For now, or for a short time; not the final answer.',
             ex: ["I'd call it a short-term fix.", 'In the short term, we can add memory to the server.'],
             with: ['a short-term fix', 'in the short term', 'a short-term goal'],
             trap: {
               wrong: 'This cache is a fix for time being.',
               right: 'This cache is a short-term fix.',
-              note: '"for time being" misses a word: the phrase is "for the time being". Shorter still: "a short-term fix". Like "long-term", it takes a hyphen before a thing ("a short-term fix"), none after "in the" ("in the short term"). The beat moves the same way: "a SHORT-term fix", "in the short TERM".',
+              note: '"for time being" misses a word: the phrase is "for the time being". Shorter still: "a short-term fix". Like "long-term", it takes a hyphen before a thing ("a short-term fix"), none after "in the" ("in the short term"). The beat moves the same way: short-TERM alone, but "a SHORT-term fix".',
             },
             quiz: { t: 'choose', q: 'Which one is right?', options: ['Keep the old page for time being.', 'Keep the old page for the time being.'], answer: 1, why: 'The phrase is "for the time being", with "the". It means "for now".' },
             review: [
@@ -2331,7 +2331,7 @@
           { label: 'No second "not" after "unless"', any: ['unless you do not', 'unless we do not', 'unless it does not', 'unless they do not'] },
           { label: 'No "will" or "would" right after "if" or "as long as"', any: ['if i would', 'if we would', 'if it would', 'if it will', 'if we will', 'if you will', 'as long as it will', 'as long as we will'] },
           { label: '"rather" takes the plain verb; "If I were you, I would"', any: ['would rather to', 'i was you i will', 'were you i will'] },
-          { label: 'A price is high or low; "cost", not "costed"', any: ['costed', 'the price is costly', 'the price is cheap', 'the price is expensive'] },
+          { label: 'A price is high or low; "cost", not "costed"', any: ['costed', 'the price is costly', 'the price is expensive'] },
           { label: '"in the worst case", "urgently"', any: ['in worst case', 'on urgent basis'] },
         ],
         model: "We have two options for the charts on our dashboard: a small library we already know, or a big one with every kind of chart. If we take the small library, we will finish the page this week. If we don't, the page will need two more weeks. What if the client asks for a new kind of chart later? Then we can add the big library for that one page. If we had a bigger team, I would try the big library now. If I were you, I would still keep the page small. We won't change the library unless the client asks for more charts. As long as the page stays fast, the small library is enough. So my choice is the small library, and we'll revisit it in June.",

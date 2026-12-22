@@ -241,7 +241,7 @@
               t: 'fix',
               wrong: 'I have joined this team in January.',
               answers: ['I joined this team in January.'],
-              why: '"in January" is a finished time, so the plain past: "I joined". "have joined" never takes a month or a year.',
+              why: '"in January" is a finished time, so the plain past: "I joined". "have joined" never sits next to a finished time like "in January" or "in 2023".',
             },
             {
               k: 'k06',
@@ -332,7 +332,7 @@
               t: 'fix',
               wrong: 'Till date we have fixed six bugs.',
               answers: ['So far we have fixed six bugs.', 'We have fixed six bugs so far.', 'Up to now we have fixed six bugs.'],
-              why: '"till date" is not used by good speakers. Say "so far", at the start or at the end.',
+              why: '"till date" is an Indian office habit; listeners outside India find it odd. Say "so far", at the start or at the end.',
             },
             review: [
               {
@@ -340,7 +340,7 @@
                 q: 'Which one sounds natural in a stand-up?',
                 options: ['So far we have tested four phones.', 'Till date we have tested four phones.'],
                 answer: 0,
-                why: '"So far" is the natural phrase for "up to now". "Till date" sounds wrong to most listeners.',
+                why: '"So far" is the natural phrase for "up to now". "Till date" is an Indian habit that sounds odd to an international team.',
               },
               { t: 'fill', q: 'We have closed nine tickets so ___ this week.', answers: ['far'], why: '"so far" means up to now, and it goes with "have closed".' },
             ],
@@ -533,7 +533,7 @@
           name: 'Have you ever...? Not yet.',
           short: '"ever" in questions; "never", "already" and "just" before the third form; "yet" at the end',
           from: "I've just begun work on ours, and I've already read its guide twice.",
-          wrong: 'Did you ever worked on maps? I have not done it till now. Already I have sent it. Have you ever went there?',
+          wrong: 'Did you ever worked on maps? I haven\'t done it already. Already I have sent it. Have you ever went there?',
           right: "Have you ever worked on maps? I haven't done it yet. I have already sent it. Have you ever been there?",
           inText: [
             'Have you ever built a map view',
@@ -661,7 +661,7 @@
             trap: {
               wrong: 'I have ever worked on maps.',
               right: 'I have never worked on maps.',
-              note: '"ever" lives in questions ("Have you ever...?") and after "the best" or "the first". In a plain yes-sentence it is wrong; the "no" form is "never". The first part is strong: EV-er.',
+              note: '"ever" lives in questions ("Have you ever...?"), after "not" ("I haven\'t ever") and after "the best" or "the first". In a plain yes-sentence it is wrong; the "no" form is "never". The first part is strong: EV-er.',
             },
             quiz: { t: 'choose', q: 'Which one is right?', options: ['I have ever used Docker.', 'I have never used Docker.'], answer: 1, why: '"ever" does not go in a plain statement. With "no" in the meaning, say "never".' },
             review: [
@@ -992,7 +992,7 @@
             trap: {
               wrong: 'I have worked here since two years.',
               right: 'I have worked here for two years.',
-              note: '"since" needs a starting point: since Monday, since 2022, since I joined. A length of time takes "for". It is one part, said like "sins".',
+              note: '"since" needs a starting point: since Monday, since 2022, since I joined. A length of time takes "for". It is one part, and it rhymes with "prince".',
             },
             quiz: { t: 'choose', q: 'The test server has been down ___ ten minutes.', options: ['since', 'for'], answer: 1, why: '"ten minutes" is a length of time, so it takes "for".' },
             review: [
@@ -1187,7 +1187,7 @@
           text: [
             'On *Monday | *Kavita *brings *Neha *Rao | and a *batch of *documents | to *Vikram.',
             '"Our *new *joiner. | Her *probation | ends in *October."',
-            'Neha asks *fast.',
+            'Neha has *questions | *straight *away.',
             '"How *long have you been in the *team? | Who has been here the *longest?"',
             '"Since *January. | *Tarun has, | for *nine *years."',
             "\"I *graduated | last *year. | I *haven't had a *real *job | before *this one.\" | She *calls herself a *fresher.",
@@ -1260,7 +1260,7 @@
             answer: 1,
             show: 4,
             yes: 'Yes. "How long" first, then "have you" and the third form "been".',
-            no: 'The question starts with "How long", then "have you been". "Since how long" and "From when" are not English questions.',
+            no: 'The question starts with "How long", then "have you been". "Since how long" and "From when" are Indian habits; other listeners stumble on them.',
           },
           drills: [
             { k: 'k01', t: 'choose', q: 'I joined the team six weeks ___.', options: ['ago', 'for', 'since'], answer: 0, why: '"joined" is the plain past and says when it began, so it takes "ago".' },
@@ -1270,7 +1270,7 @@
               q: '___ have you worked with Kavita?',
               options: ['Since how long', 'How long', 'From when'],
               answer: 1,
-              why: 'A question about time up to now starts "How long have you...". "Since how long" and "From when" are not English questions.',
+              why: 'A question about time up to now starts "How long have you...". "Since how long" and "From when" are Indian habits that confuse other listeners.',
             },
             { k: 'k03', t: 'fill', q: "I haven't had a day off ___ Diwali.", answers: ['since'], why: 'Diwali is a point in time, the start, so it takes "since", even with "not".' },
             { k: 'k04', t: 'fill', q: "We haven't spoken to the client ___ two weeks.", answers: ['for', 'in'], why: '"two weeks" is a length of time, so "for". After "not", many speakers also say "in two weeks".' },
@@ -1279,7 +1279,7 @@
               t: 'fix',
               wrong: 'Since how long are you working on this bug?',
               answers: ['How long have you worked on this bug?', 'How long have you been working on this bug?'],
-              why: 'Start with "How long", then "have you" and the third form. "Since how long" is not an English question.',
+              why: 'Start with "How long", then "have you" and the third form. "Since how long" is an Indian habit, not standard English.',
             },
             {
               k: 'k06',
@@ -1319,9 +1319,9 @@
             ex: ['In Britain, a fresher is a first-year student.', "In Britain, freshers' week is a student's first week at university."],
             with: ["freshers' week", 'a fresher at university', "this year's freshers"],
             trap: {
-              wrong: 'I am a fresher.',
+              wrong: 'I am fresher.',
               right: "I'm a recent graduate, and this is my first job.",
-              note: "In India \"fresher\" is normal. Abroad, say \"I'm a recent graduate\" or \"This is my first job\": a British listener hears \"first-year student\". The first part is strong: FRESH-er.",
+              note: "The word needs \"a\": \"I am a fresher\". In India that is normal. Abroad, say \"I'm a recent graduate\" or \"This is my first job\": a British listener hears \"first-year student\". The first part is strong: FRESH-er.",
             },
             quiz: {
               t: 'choose',
@@ -1376,14 +1376,14 @@
             means: 'A person who has just joined a team or a company.',
             ex: ['Neha is our new joiner.', 'We give every new joiner a laptop on the first day.'],
             with: ['a new joiner', 'welcome new joiners', 'a new starter'],
-            trap: { wrong: 'She is a new joinee.', right: 'She is a new joiner.', note: '"joinee" is not an English word. Say "new joiner" or "new starter". The first part is strong: JOIN-er.' },
-            quiz: { t: 'choose', q: 'Kavita sends a welcome message to the new ___.', options: ['joinees', 'joiners'], answer: 1, why: '"joiner" is the English word. "joinee" does not exist.' },
+            trap: { wrong: 'She is a new joinee.', right: 'She is a new joiner.', note: '"joinee" is Indian office English; outside India nobody says it. Say "new joiner" or "new starter" (British) or "new hire" (American). The first part is strong: JOIN-er.' },
+            quiz: { t: 'choose', q: 'Kavita sends a welcome message to the new ___.', options: ['joinees', 'joiners'], answer: 1, why: '"joiner" is the standard word. "joinee" is an Indian office habit that listeners abroad do not know.' },
             review: [
               {
                 t: 'fix',
                 wrong: 'Please add the new joinee to the stand-up.',
-                answers: ['Please add the new joiner to the stand-up.', 'Please add the new starter to the stand-up.'],
-                why: '"joinee" is not an English word: "new joiner" or "new starter".',
+                answers: ['Please add the new joiner to the stand-up.', 'Please add the new starter to the stand-up.', 'Please add the new hire to the stand-up.'],
+                why: '"joinee" is an Indian habit: say "new joiner", "new starter" or "new hire".',
               },
               { t: 'dictate', say: 'Every new joiner gets a laptop on the first day.' },
             ],
@@ -1408,7 +1408,7 @@
               q: 'To a client in London: you and Asha left college in the same year. What do you say?',
               options: ['Asha and I graduated in the same year.', 'Asha and I are from the same batch.'],
               answer: 0,
-              why: 'Abroad "batch" means a set of things, not people from one year. "graduated in the same year" is clear to everyone.',
+              why: 'Abroad "batch" is mostly used for things, not for people who studied in one year. "graduated in the same year" is clear to everyone.',
             },
             review: [
               { t: 'fill', q: 'We process the orders in ___ of fifty. (batch)', answers: ['batches'], why: 'There are many groups of fifty, so the word takes -es: "batches".' },
@@ -1553,14 +1553,14 @@
           text: [
             "On *Tuesday at eleven | Kavita *stops at Neha's desk.",
             '"Neha, | what have you been *doing | all *morning?"',
-            "\"I've been *waiting for the access | since *nine, | so I've been reading *documents.\"",
+            "\"I've been *waiting for *access | since *nine, | so I've been reading *documents.\"",
             "Vikram adds, | \"I've been *installing the tools | on her *laptop. | I'll *configure the editor | after *lunch.\"",
             'Kavita turns to *him. | "And *you, | lately?"',
             "\"*Lately I've been working on the *map view, | and *Tarun has been helping me | with the hotel *query.\"",
             "Neha joins in: | \"I've been *practising *Git | at home | for a *week.\"",
             'Just then | *Varsha walks past | and hears "since *nine".',
             "\"Two *hours? | I'll do it *now.\"",
-            'She *gives Neha the access | in two *minutes, | just as she once did for *Vikram.',
+            'She *gives Neha *access | in two *minutes, | just as she once did for *Vikram.',
             'Neha can *hardly believe it. | "How *long have you been working here?" | she asks.',
             '"For six *years," | says Varsha, | and walks *on.',
           ],
@@ -1570,14 +1570,14 @@
               q: 'When did Neha start waiting for her access?',
               options: ['At nine', 'At eleven', 'After lunch'],
               answer: 0,
-              why: "She says: \"I've been waiting for the access since nine.\" Kavita comes at eleven, and the editor waits until after lunch.",
+              why: "She says: \"I've been waiting for access since nine.\" Kavita comes at eleven, and the editor waits until after lunch.",
             },
             {
               t: 'choose',
               q: 'Who has been helping Vikram with the hotel query?',
               options: ['Varsha', 'Tarun', 'Kavita'],
               answer: 1,
-              why: 'Vikram says: "Tarun has been helping me with the hotel query." Varsha gives Neha the access.',
+              why: 'Vikram says: "Tarun has been helping me with the hotel query." Varsha gives Neha access.',
             },
           ],
         },
@@ -1590,7 +1590,7 @@
           right: 'I have been waiting since this morning. I have been working on this for two days. I have known him for years.',
           inText: [
             'what have you been doing all morning',
-            "I've been waiting for the access since nine",
+            "I've been waiting for access since nine",
             "I've been reading documents",
             "I've been installing the tools on her laptop",
             "Lately I've been working on the map view",
@@ -1609,12 +1609,12 @@
             kind: 'frames',
             labels: { who: 'who', small: 'am / have / has', verb: 'the action', what: 'what', when: 'since, for, lately' },
             frames: [
-              { tab: 'Right now', blocks: [['who', 'I'], ['small', 'am'], ['verb', 'waiting'], ['what', 'for the access']], end: '.', say: 'I am waiting for the access.', note: 'Only now, with no start time. This is fine.' },
+              { tab: 'Right now', blocks: [['who', 'I'], ['small', 'am'], ['verb', 'waiting'], ['what', 'for access']], end: '.', say: 'I am waiting for access.', note: 'Only now, with no start time. This is fine.' },
               {
                 tab: 'Since nine',
-                blocks: [['who', 'I'], ['small', 'have'], ['verb', 'been waiting'], ['what', 'for the access'], ['when', 'since nine']],
+                blocks: [['who', 'I'], ['small', 'have'], ['verb', 'been waiting'], ['what', 'for access'], ['when', 'since nine']],
                 end: '.',
-                say: 'I have been waiting for the access since nine.',
+                say: 'I have been waiting for access since nine.',
                 note: 'Say when it started, and "am" turns into "have been".',
               },
               {
@@ -1635,7 +1635,7 @@
           },
           predict: {
             t: 'choose',
-            q: '"I am waiting for the access." Now add "since nine" at the end. How does the sentence start?',
+            q: '"I am waiting for access." Now add "since nine" at the end. How does the sentence start?',
             options: ['I am waiting', 'I have been waiting'],
             answer: 1,
             show: 1,
@@ -1743,9 +1743,9 @@
             ex: ["I'll configure the editor after lunch.", 'Have you configured the test server yet?'],
             with: ['configure the server', 'configure the build', 'configure it for'],
             trap: {
-              wrong: 'I will do the configuration of the laptop today.',
-              right: 'I will configure the laptop today.',
-              note: 'One verb does the job of four words. You can also say "set it up". The second part is strong: con-FIG-ure, and it ends like "figure".',
+              wrong: 'I have configure the editor on her laptop.',
+              right: 'I have configured the editor on her laptop.',
+              note: 'After "have" comes the third form, with -d: "have configured". And one verb does the job of "do the configuration of": "I will configure it", or simply "set it up". The second part is strong: con-FIG-ure, and it ends like "figure".',
             },
             quiz: {
               t: 'choose',
@@ -1806,8 +1806,8 @@
         sound: {
           id: 'linking',
           part: 2,
-          tip: 'When one word ends in a vowel and the next starts with one, slide a small w or y between them: after oo or oh comes w ("do it" is doo-wit), after ee or eye comes y ("the access" is thee-yaccess). Never a stop in your throat between them.',
-          inText: ['the access', "so I've", 'the editor', 'do it', 'Two hours', 'she asks'],
+          tip: 'When one word ends in a vowel and the next starts with one, slide a small w or y between them: after oo or oh comes w ("do it" is doo-wit), after ee or eye comes y ("the editor" is thee-yeditor). Never a stop in your throat between them.',
+          inText: ["so I've", 'the editor', 'do it', 'Two hours', 'she asks'],
           pairs: [
             { t: 'choose', q: 'Which small sound joins "do it"?', options: ['w', 'y'], answer: 0, why: '"do" ends in oo, with round lips, and round lips slide into a w: doo-wit.' },
             { t: 'choose', q: 'Which small sound joins "she asks"?', options: ['w', 'y'], answer: 1, why: '"she" ends in ee, with a smile, and ee slides into a y: shee-yasks.' },
@@ -1969,7 +1969,7 @@
           points: [
             'To count, or to show a finished result, use "have" and the third form: "I have fixed two bugs today."',
             'To say how long, or that it is still going on, use "have been" and the -ing form: "I have been fixing bugs all day."',
-            'Never put "been" before the third form when a thing follows it: "I have finished the tests", not "I have been finished the tests".',
+            'When you did the action yourself, never put "been" before the third form: "I have finished the tests", not "I have been finished the tests".',
             'In a question, "have" moves in front of the person: "How long have you been waiting?" "What have you done today?"',
             'Once you name a finished time, go back to the plain past: "I wrote it on Tuesday."',
           ],
@@ -2175,7 +2175,6 @@
           {
             id: 'start',
             w: 'start',
-            forms: ['started', 'starts'],
             pos: 'noun',
             syl: ['start'],
             stress: 0,

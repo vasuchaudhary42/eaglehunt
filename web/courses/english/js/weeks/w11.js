@@ -323,7 +323,7 @@
             trap: {
               wrong: 'As discussed with yourself, I will send the file today.',
               right: 'As we discussed, I will send the file today.',
-              note: 'Use "yourself" only when "you" is already in the sentence: "You can merge it yourself." It is not a polite "you". Strong part: your-SELF.',
+              note: 'Use "yourself" when "you" is already in the sentence: "You can merge it yourself." Some offices use it as a polite "you". It sounds stiff, and many listeners hear it as a mistake. Strong part: your-SELF.',
             },
             quiz: { t: 'choose', q: 'I will send the notes to ___ tonight.', options: ['you', 'yourself'], answer: 0, why: 'There is no "you" earlier in the sentence, so plain "you" is right.' },
             review: [
@@ -593,14 +593,14 @@
             trap: {
               wrong: 'The meeting room is small today, please adjust.',
               right: 'The meeting room is small today. Could you work with this for now?',
-              note: 'You adjust a thing: a plan, a setting, a time. "Please adjust" alone, meaning "put up with it", is not standard English. Strong part: ad-JUST.',
+              note: 'You adjust a thing: a plan, a setting, a time. "Please adjust" alone, meaning "put up with it", is an Indian habit that listeners abroad do not follow. Strong part: ad-JUST.',
             },
             quiz: {
               t: 'choose',
               q: 'Which one is natural English?',
               options: ['Can you adjust the font size on the form?', 'Only one screen is free, please adjust.'],
               answer: 0,
-              why: 'You adjust a thing, like a font size. "please adjust" with nothing after it is not standard English.',
+              why: 'You adjust a thing, like a font size. "please adjust" with nothing after it is an Indian habit, not standard English.',
             },
             review: [
               { t: 'stress', w: 'adjust', syl: ['ad', 'just'], answer: 1 },
@@ -637,7 +637,7 @@
             means: 'On your own computer, not on a shared server.',
             ex: ['Only locally. They pass on my laptop.', 'Can you run the app locally?'],
             with: ['run it locally', 'test locally', 'works locally'],
-            trap: { wrong: 'The tests pass in local.', right: 'The tests pass locally.', note: '"in local" is not English. Say "locally", "on my machine" or "in my local setup". Strong part: LO-cal-ly.' },
+            trap: { wrong: 'The tests pass in local.', right: 'The tests pass locally.', note: '"in local" is Indian team talk; elsewhere it sounds broken. Say "locally", "on my machine" or "in my local setup". Strong part: LO-cal-ly.' },
             quiz: {
               t: 'fix',
               wrong: 'It works in local but not on the server.',
@@ -663,7 +663,7 @@
               right: 'I am not able to connect to the VPN.',
               note: 'For a network or a server, say "connect to": "connect to the VPN". Keep "connect with" for people: "connect with the new team". Strong part: con-NECT.',
             },
-            quiz: { t: 'choose', q: 'My laptop cannot connect ___ the office Wi-Fi.', options: ['with', 'to'], answer: 1, why: 'A machine connects "to" a network.' },
+            quiz: { t: 'choose', q: 'My laptop cannot connect ___ the office wifi.', options: ['with', 'to'], answer: 1, why: 'A machine connects "to" a network.' },
             review: [{ t: 'fill', q: 'Can the app connect ___ the test database?', answers: ['to'], why: 'You connect "to" a database or a server.' }, { t: 'stress', w: 'connect', syl: ['con', 'nect'], answer: 1 }],
           },
         ],
@@ -958,15 +958,15 @@
             ex: ['Is the whole process compulsory?', 'A second review is compulsory for every change.'],
             with: ['compulsory for', 'a compulsory step', 'make it compulsory'],
             trap: {
-              wrong: 'Compulsorily you must test it on a phone.',
-              right: 'You must test it on a phone.',
-              note: '"compulsorily" and "must" say the same thing twice: keep one. Or say "Testing on a phone is compulsory." The second part is strong: com-PUL-so-ry.',
+              wrong: 'A second review is compulsory to every change.',
+              right: 'A second review is compulsory for every change.',
+              note: 'Something is compulsory "for" a person or a case: "compulsory for everyone", "compulsory for every change". Do not add "compulsorily" to "must": one is enough. The second part is strong: com-PUL-so-ry.',
             },
             quiz: {
               t: 'fix',
-              wrong: 'Compulsorily we must add a test.',
-              answers: ['We must add a test.', 'We have to add a test.', 'Adding a test is compulsory.'],
-              why: '"must" already says there is no choice. "compulsorily" says it a second time.',
+              wrong: 'The security training is compulsory to all new joiners.',
+              answers: ['The security training is compulsory for all new joiners.', 'The security training is compulsory for every new joiner.'],
+              why: 'It is compulsory "for" the people who must do it.',
             },
             review: [
               { t: 'stress', w: 'compulsory', syl: ['com', 'pul', 'so', 'ry'], answer: 1 },
@@ -1267,7 +1267,7 @@
             trap: {
               wrong: 'Yesterday I stayed back in office till nine.',
               right: 'Yesterday I stayed late at the office till nine.',
-              note: 'For extra hours at work, say "stay late". The place needs "the": "at the office". One part, like "day" with st in front.',
+              note: '"stay back" is an Indian habit; abroad it sounds like "stay behind". For extra hours at work, say "stay late". The place needs "the": "at the office". One part, like "day" with st in front.',
             },
             quiz: {
               t: 'choose',

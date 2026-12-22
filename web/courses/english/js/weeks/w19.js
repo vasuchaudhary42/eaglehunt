@@ -853,7 +853,7 @@
             'Our *analytics show | that the *latency | is in the *provider, | not our *code: | at *peak | it takes up to *eight *seconds.',
             'As a *result, | users *tap *Book again, | and *twelve | booked *twice in *June.',
             "Double *bookings | *lead to *refunds, | and refunds *result in | *angry *calls | to *Sam's team.",
-            'We *put each *e-mail | on a *queue, | so that the *page | does *not *wait.',
+            'We *put each *e-mail | on a *queue | so that the *page | does *not *wait.',
             'The page only *writes the e-mail | to the *queue; | *hence | it *returns | in *under a *second.',
             'A small *worker *sends it, | and it *retries | if the provider is *down.',
             'The *architecture | gets *one new *component | and *nothing *else."',
@@ -878,7 +878,7 @@
           id: 'reason-result',
           name: 'Because of the timeout, it failed',
           short: 'one joining word for one link: because, because of, due to, as a result, so that',
-          from: 'We put each e-mail on a queue, so that the page does not wait.',
+          from: 'We put each e-mail on a queue so that the page does not wait.',
           wrong: 'Because of the timeout so it failed. Due to the provider is slow, bookings wait. As a result of this, so users tap again.',
           right: 'It failed because of a timeout. Because the provider is slow, bookings wait. As a result, users tap again.',
           inText: ['Bookings are slow due to the e-mail call', 'As a result, users tap Book again', 'Double bookings lead to refunds', 'refunds result in angry calls', 'so that the page does not wait'],
@@ -886,7 +886,7 @@
             '"because" takes a whole sentence; "because of" and "due to" take a thing: "because the provider is slow", but "due to a slow provider".',
             'One link takes one joining word. Not "Because of the timeout so it failed", but "It failed because of the timeout."',
             '"As a result," starts a new sentence, with a comma after it, and no "so" follows: "As a result, users tap again."',
-            '"so that" says what you want to happen, and "can", "will" or "does not" follows: "so that the page does not wait".',
+            '"so that" says what you want to happen, and a whole sentence follows, often with "can", "will" or "does not": "so that the page does not wait".',
             '"lead to" and "result in" take a thing too: "It leads to refunds." Never "results into", and the past is "led".',
           ],
           anim: {
@@ -1236,7 +1236,7 @@
           title: 'One table',
           names: ['Vikram', 'Tarun', "Tarun's"],
           text: [
-            'Ten *minutes *later, | *Tarun *takes off his *headphones.',
+            'After the *review, | *Tarun *takes off his *headphones | as Vikram *walks *past.',
             '"*Why *not put the *e-mails | in their *own *database? | *Clean | and *separate."',
             "Vikram *feels the old *fear | of *Tarun's *short *questions, | and *answers *anyway.",
             '"We *thought about it. | A new database | is *one more thing to *maintain: | new *backups, | new *monitoring | and *someone on *call.',
@@ -1602,7 +1602,10 @@
                 any: ['double booking', 'double bookings', 'most of them', 'almost all', 'all of them', 'stop them', 'stop it'],
               },
             ],
-            avoid: [{ label: 'Not "will sure": say "will probably" or "will definitely"', any: ['will sure', 'sure shot', 'no doubt'] }],
+            avoid: [
+              { label: 'Not "will sure": say "will probably" or "will definitely"', any: ['will sure', 'sure shot'] },
+              { label: '"no doubt" promises more than you know: say how sure you are', any: ['no doubt'] },
+            ],
             bad: ['It will sure stop double bookings.', 'Yes, it will stop all of them, no doubt.'],
             why: 'A manager trusts a careful "probably" more than a promise. Say how sure you are, then give the likely number.',
           },
@@ -2048,7 +2051,7 @@
               q: 'Who watches the table, by the record?',
               options: ['Tarun, from the e-mail team', 'Vikram, until the new team', 'Varsha, as the architect'],
               answer: 1,
-              why: 'The record says: "Owner: me, until the new team takes it." That is the line Tarun asked for at the review.',
+              why: 'The record says: "Owner: me, until the new team takes it." That is the line Tarun asked for.',
             },
             {
               t: 'choose',
@@ -2071,7 +2074,7 @@
             "With \"will\", \"probably\" comes after it: \"It will probably fail.\" With \"won't\", it comes before: \"It probably won't fail.\" \"It will probably not fail\" is fine too. Never \"will not probably\".",
             '"unlikely to" and a plain verb says "probably not" in one go: "A new server is unlikely to help."',
             "English puts the \"not\" early, in \"I don't think\": \"I don't think it will help.\" It sounds softer than \"I think it won't help\".",
-            "For a doubt, use \"whether\" or \"if\": \"I'm not sure whether it will work.\" \"or not\" alone, with no \"whether\", is wrong.",
+            "For a doubt, use \"whether\" or \"if\", as in \"I'm not sure whether it will work\". Add \"or not\" only after one of them, never alone: \"I'm not sure it will work or not\" is wrong.",
             'In a question, "is" goes first and "likely to" stays together: "Is it likely to fail?"',
           ],
           anim: {
@@ -2213,7 +2216,7 @@
             trap: {
               wrong: 'In the worst case senario, the e-mail is late.',
               right: 'In the worst-case scenario, the e-mail is late.',
-              note: 'Spell it with "sc", like "science". Say si-NAH-ree-oh: the second part is strong, with the "a" of "car", not of "day".',
+              note: 'Spell it with "sc", like "science". The second part is strong: British speakers say si-NAH-ree-oh, Americans si-NAIR-ee-oh. Never the "a" of "day".',
             },
             quiz: { t: 'choose', q: 'Which spelling is right?', options: ['senario', 'scenario', 'scenerio'], answer: 1, why: 'It starts "sc" and has "a" in the middle: scenario.' },
             review: [
@@ -2228,7 +2231,7 @@
             syl: ['ap', 'prov', 'al'],
             stress: 1,
             means: 'Official permission to go ahead.',
-            ex: ['Vikram writes the decision record and sends it for approval.', 'We need approval from Varsha before we change the schema.'],
+            ex: ["Vikram writes the decision record after Varsha's approval.", 'We need approval from Varsha before we change the schema.'],
             with: ['get approval', 'approval from', 'send for approval'],
             trap: { wrong: 'We are waiting for the approve of Varsha.', right: "We are waiting for Varsha's approval.", note: '"approve" is the action and "approval" is the thing. Say ap-PROO-vul: the middle part is strong.' },
             quiz: { t: 'choose', q: 'The change needs ___ from the architect.', options: ['approve', 'approval'], answer: 1, why: 'After "needs" comes a thing, so "approval". "approve" is the action: she approves it.' },
@@ -2268,7 +2271,7 @@
             means: 'The level at which something starts to happen, or a rule starts to apply.',
             ex: ['Threshold: if the table passes a million rows, we review it.', 'The alert fires when errors go above the threshold of one percent.'],
             with: ['above the threshold', 'set a threshold', 'a threshold of'],
-            trap: { wrong: 'We set a thresh-hold of a million rows.', right: 'We set a threshold of a million rows.', note: 'One h in the middle, not two: thresh and old. Say THRESH-old: the first part is strong.' },
+            trap: { wrong: 'We set a thresh-hold of a million rows.', right: 'We set a threshold of a million rows.', note: 'Spelt with one h in the middle, thresh and old, even though many people say THRESH-hold. The first part is strong.' },
             quiz: { t: 'choose', q: 'Which spelling is right?', options: ['threshhold', 'threshold'], answer: 1, why: 'Only one h in the middle: thresh, then old.' },
             review: [
               { t: 'fill', q: 'The alert fires when the error rate goes above the ___.', answers: ['threshold'], why: 'The level where the alert starts is the threshold.' },

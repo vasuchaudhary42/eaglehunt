@@ -42,7 +42,7 @@
         use: [
           {
             t: 'upgrade',
-            ask: 'To Waseem, in the planning meeting, with Vivian listening. He wants to rewrite the whole app from zero.',
+            ask: 'To Waseem, in the planning meeting, with Vivian listening. He wants to rewrite the whole app from scratch.',
             plain: 'I am not agree. Rewrite is not needed.',
             answers: [
               'I see your point about the results list, but I\'m not sure we need a full rewrite.',
@@ -70,7 +70,7 @@
             ],
             avoid: [
               { label: '"I don\'t agree", never "I am not agree"', any: ['i am not agree', 'i am agree', 'i am partly agree'] },
-              { label: '"As per me" is never said, and "according to me" sounds odd abroad: use "I think"', any: ['as per me', 'according to me'] },
+              { label: '"As per me" and "according to me" are Indian habits that sound odd abroad: use "I think"', any: ['as per me', 'according to me'] },
               { label: 'Talk about the plan, not the person', any: ['you are wrong'] },
             ],
             bad: ['I am not agree. Rewrite is not needed.', 'As per me, a rewrite is not needed, but I see your point.', 'You are wrong, Waseem.'],
@@ -84,7 +84,7 @@
             'On *Tuesday at *eleven, | Vivian *opens the *planning meeting.',
             'Kavita, Varsha, Vidya, Neha, Waseem and Vikram | sit *round the *table.',
             "There are *three items on the *board: | the *booking e-mails, | saved searches for *Sam, | and \"*Waseem's idea\".",
-            'Waseem *proposes | a *rewrite of the *whole app | from *zero.',
+            'Waseem *proposes | a *rewrite of the *whole app | from *scratch.',
             '"The *code is *old, | and the *screens look *old."',
             'Neha says at *once, | "I *agree with *Waseem."',
             'A *few people *smile, | and Vikram *takes a *breath.',
@@ -123,7 +123,7 @@
           inText: ['I agree with Waseem', 'I see your point about the results list', 'In my opinion, it is hard to change', "But I'm not sure we need a full rewrite", 'I partly agree'],
           points: [
             "\"agree\" is a doing word, like \"work\". Say \"I agree\" and \"I don't agree\", never \"I am agree\" or \"I am not agree\".",
-            'Start your view with "I think" or "In my opinion". Good speakers never say "as per me". "According to me" is understood in India but sounds odd elsewhere.',
+            'Start your view with "I think" or "In my opinion". "As per me" and "according to me" are Indian habits: understood at home, odd to a listener abroad.',
             'To disagree softly, agree with one part first: "I see your point about the results list, but..." Then talk about the plan, not the person.',
             "Soft ways to say no: \"I'm not sure we need it\", \"I see it differently\". \"You are wrong\" is correct English, but in a meeting it closes the door.",
           ],
@@ -181,7 +181,7 @@
               t: 'fix',
               wrong: 'As per me, we should cache the results.',
               answers: ['In my opinion, we should cache the results.', 'I think we should cache the results.', 'In my view, we should cache the results.'],
-              why: 'Good speakers never say "as per me". Start a view with "In my opinion" or "I think".',
+              why: '"As per me" is an Indian habit that listeners abroad find odd. Start a view with "In my opinion" or "I think".',
             },
             {
               k: 'k06',
@@ -223,7 +223,7 @@
             trap: {
               wrong: 'As per me, the cache is enough.',
               right: 'In my opinion, the cache is enough.',
-              note: 'Good speakers never say "as per me", and "according to me" sounds odd outside India. Say "In my opinion" or "I think". The middle part is strong: o-PIN-ion.',
+              note: '"As per me" and "according to me" are Indian habits that sound odd outside India. Say "In my opinion" or "I think". The middle part is strong: o-PIN-ion.',
             },
             quiz: {
               t: 'choose',
@@ -310,7 +310,7 @@
             syl: ['pro', 'pose'],
             stress: 1,
             means: 'To put forward a plan or an idea, often in a meeting.',
-            ex: ['Waseem proposes a rewrite of the whole app from zero.', 'I propose a smaller change: one screen first.'],
+            ex: ['Waseem proposes a rewrite of the whole app from scratch.', 'I propose a smaller change: one screen first.'],
             with: ['propose a change', 'propose that we', 'make a proposal'],
             trap: {
               wrong: 'Waseem proposed for a rewrite.',
@@ -468,7 +468,7 @@
           points: [
             'You agree with a person or an idea: "I agree with you", "I agree with the plan". Never "agree to you".',
             'You agree to a request: "Sam agreed to the new date." You agree on a decision you reach together: "We agreed on one screen."',
-            "To join someone's view, say \"Me too\" or \"So do I\". After a \"not\" line, say \"Neither do I\". After \"I'm against it\", say \"So am I\". \"Me also\" is never said.",
+            "To join someone's view, say \"Me too\" or \"So do I\". After a \"not\" line, say \"Neither do I\". After \"I'm against it\", say \"So am I\". \"Me also\" is an Indian habit; elsewhere people say \"Me too\".",
             "Questions take \"do\": \"Do you agree?\", \"Don't you agree?\" With \"who\" as the person, there is no \"do\": \"Who agrees?\"",
             "The place of \"not\" changes the meaning: \"I don't completely agree\" means partly; \"I completely disagree\" means not at all.",
           ],
@@ -526,7 +526,7 @@
               t: 'fix',
               wrong: 'Me also. I think the cache is enough.',
               answers: ['Me too. I think the cache is enough.', 'So do I. I think the cache is enough.'],
-              why: "\"Me also\" is never said. Join someone's view with \"Me too\" or \"So do I\".",
+              why: "\"Me also\" is an Indian habit. Join someone's view with \"Me too\" or \"So do I\".",
             },
             {
               k: 'k06',
@@ -1575,7 +1575,7 @@
           inText: ["So we're not rewriting the whole app, right", "you'll review the design for the booking e-mails, right", 'The trial starts on Monday the seventh, right', 'Just to confirm: Monday the seventh of July'],
           points: [
             'To check what you understood, say it as a plain sentence, then add ", right?": "The trial starts on Monday, right?"',
-            "\", right?\" fits after any sentence, so it is the safe check. \"isn't it?\" fits only after a line with \"is\": \"You will send it, isn't it?\" is wrong.",
+            "\", right?\" fits after any sentence, so it is the safe check. \"isn't it?\" fits only after a line with \"is\". Putting it after every line (\"You will send it, isn't it?\") is an Indian habit that sounds wrong abroad.",
             "Start with \"So\" to show you are putting things together: \"So we're not rewriting the whole app, right?\"",
             'For a date, a time or a name, "Just to confirm:" works well: "Just to confirm: Monday the seventh of July."',
             'Keep the sentence itself plain: "We agree on this, right?", never "We are agree on this, no?". ", no?" is understood in India, but abroad it can sound unsure.',
@@ -1695,7 +1695,7 @@
             trap: {
               wrong: 'I will send the summery on the meeting.',
               right: 'I will send the summary of the meeting.',
-              note: '"summery" means full of summer. Write "summary", and say "the summary of", not "on". In speech, "To sum up," sounds better than "In summary,". The first part is strong: SUM-ma-ry.',
+              note: '"summery" means full of summer. Write "summary", and say "the summary of", not "on". The first part is strong: SUM-ma-ry.',
             },
             quiz: { t: 'choose', q: 'Which spelling is right in a mail?', options: ['Meeting summery', 'Meeting summary'], answer: 1, why: '"summary" ends in -ary. "summery" is about summer weather.' },
             review: [
@@ -1885,7 +1885,7 @@
             "\"I *did like *part of it. | The *results list is *old, | *isn't it? | We just *didn't agree | on *how much to *change.\"",
             'Waseem *smiles: | "I was a bit *tense on *Tuesday."',
             '"So *was I."',
-            "Waseem *laughs. | \"You *disagreed with me | *all *morning, | and I *still *liked it. | *Anyway, | we'll *redesign it *together, | *won't we?\"",
+            "Waseem *laughs. | \"You *disagreed with me | *all *morning, | but you were *fair. | *Anyway, | we'll *redesign it *together, | *won't we?\"",
             "\"We *will. | Let's *start on the *seventh, | *shall we? | A *trial | tells us *more than a *plan.\"",
             '*Vivian walks *past | with her *cup.',
             '"*Tuesday was a *good meeting. | You *disagreed, | and the team is *still having *tea."',

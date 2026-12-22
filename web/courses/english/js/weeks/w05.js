@@ -10,7 +10,7 @@
         kind: 'stress',
         name: 'weak syllables',
         lead: 'The weak parts of a word are short and soft',
-        how: 'Week 1 found the strong part of a word. Now look at the other parts: in a weak part the vowel shrinks to a small, lazy "uh". In "about" the first part is only "uh": uh-BOUT.',
+        how: 'Unit 1 found the strong part of a word. Now look at the other parts: in a weak part the vowel shrinks to a small, lazy "uh". In "about" the first part is only "uh": uh-BOUT.',
         feel: "Say \"support\" with almost no first vowel: s'PORT. If you say SUP-PORT with two full parts, the word sounds heavy, and the strong part is hard to find.",
         words: [
           { w: 'about', syl: ['a', 'bout'], stress: 1 },
@@ -48,7 +48,7 @@
         use: [
           {
             t: 'upgrade',
-            ask: 'In a hand-over email to Stuti, who takes the payment page back. Tell her what you have for her.',
+            ask: 'In a handover email to Stuti, who takes the payment page back. Tell her what you have for her.',
             plain: 'PFA all informations and feedbacks of client.',
             answers: [
               'Here is some information about the payment page, and some feedback from Sam Menon.',
@@ -99,10 +99,10 @@
           right: 'I need some information and feedback. I wrote some code. It is good software.',
           inText: ['some information about the payment page', 'I have feedback from Sam Menon', 'The new code is in one branch', 'the software runs on the test server', 'Did you make progress on the form', 'This is useful information'],
           points: [
-            'Some words name a thing you cannot count: information, feedback, code, work, progress, software, advice, time. They take no "a" and no -s.',
-            '"help" is usually like these: "I need help", "some help", never "helps" for an amount. But a person or thing that helps is "a help": "You were a big help." "The checklist is a great help."',
+            'Some words name a thing you cannot count: information, feedback, code, work, progress, software, advice, and time when it means an amount. They take no "a" and no -s.',
+            '"help" works the same way: "I need some help", never "some helps". Only a person or a thing that helps is "a help": "You were a big help."',
             'Put "some" or "the" in front, or nothing at all: "I wrote some code." "The feedback is clear." "We made progress."',
-            'For one part of it, say "a piece of": "a piece of code", "a piece of advice". "a code" is a secret number, like a discount code.',
+            'For one part of it, say "a piece of": "a piece of code", "a piece of advice". "a code" is a short code to type in, like a discount code or a login code.',
             'A describing word in front does not change this: "good software", "useful information". Never "a good software".',
           ],
           anim: {
@@ -127,11 +127,11 @@
             answer: 1,
             show: 1,
             yes: 'Yes. You cannot count code, so it takes "some", not "a".',
-            no: 'It is "some code". "a code" is a secret number, like a discount code.',
+            no: 'It is "some code". "a code" is a short code to type in, like a discount code.',
           },
           drills: [
             { k: 'k01', t: 'choose', q: 'I need ___ about the new API.', options: ['an information', 'some information', 'some informations'], answer: 1, why: '"information" takes no "an" and no -s: some information.' },
-            { k: 'k02', t: 'choose', q: 'Asha wrote ___ for the login page yesterday.', options: ['a code', 'some code', 'codes'], answer: 1, why: 'Code for a program takes no "a" and no -s. "a code" is a secret number.' },
+            { k: 'k02', t: 'choose', q: 'Asha wrote ___ for the login page yesterday.', options: ['a code', 'some code', 'codes'], answer: 1, why: 'Code for a program takes no "a" and no -s. "a code" is a short code to type in, like a discount code.' },
             { k: 'k03', t: 'fill', q: 'Here is one more ___ of information for you.', answers: ['piece', 'bit'], why: 'For one part of information, say "a piece of" or "a bit of".' },
             {
               k: 'k04',
@@ -230,7 +230,7 @@
             trap: {
               wrong: 'I wrote a code for the login page.',
               right: 'I wrote some code for the login page.',
-              note: 'Code for a program takes no "a" and no -s. "a code" is a secret number, like a discount code. One part, with a long o: "kohd".',
+              note: 'Code for a program takes no "a" and no -s. "a code" is a short code to type in, like a discount code or an error code. One part, with a long o: "kohd".',
             },
             quiz: { t: 'choose', q: 'Which one is right?', options: ['I pushed a code to the branch.', 'I pushed some code to the branch.'], answer: 1, why: 'Program code takes no "a": some code.' },
             review: [
@@ -240,7 +240,7 @@
                 q: 'You want program code for the login page from Farhan. You ask:',
                 options: ['Can you send me a code for the login page?', 'Can you send me the code for the login page?'],
                 answer: 1,
-                why: '"a code" sounds like a secret number, such as a one-time login code. Program code takes "the" or "some": the code.',
+                why: '"a code" sounds like a short code to type in, such as a one-time login code. Program code takes "the" or "some": the code.',
               },
             ],
           },
@@ -301,7 +301,7 @@
         },
         write: {
           title: 'Hand over your notes',
-          ask: 'A colleague takes over one of your tasks tomorrow. Write four sentences for her: what information you have, what feedback you got, where the code is, and what progress you made.',
+          ask: 'A colleague takes over one of your tasks tomorrow. Write four sentences for them: what information you have, what feedback you got, where the code is, and what progress you made.',
           min: 4,
           need: [
             {
@@ -313,7 +313,7 @@
           avoid: [
             {
               label: 'No "a" and no -s on information, feedback, software, progress',
-              any: ['informations', 'feedbacks', 'softwares', 'an information', 'a feedback', 'a software', 'a progress', 'did progress', 'did a progress', 'do progress', 'did good progress', 'a good feedback', 'a good software'],
+              any: ['informations', 'feedbacks', 'softwares', 'an information', 'a feedback on', 'a feedback from', 'a feedback about', 'a software for', 'a new software', 'a very good software', 'a progress on', 'did progress', 'did a progress', 'do progress', 'did good progress', 'a good feedback', 'a good software', 'a good progress'],
             },
           ],
           model: 'Here is some information about the search filters. I have feedback from the client on the date picker. The new code is in one branch on the test server. We made good progress on the filters, and the tests pass.',
@@ -379,7 +379,7 @@
             '"And the *comments | on the *code?"',
             '"I have *three comments | from *Vidya, | and one *message | from *Sam."',
             'Stuti *nods. | "You have good *knowledge | of this page *now.',
-            'It is a very *clear hand-over."',
+            'It is a very *clear handover."',
             'Vikram *breathes out | *slowly.',
             '"One *thing," | she adds. | "Put a *date | on every *note."',
           ],
@@ -536,7 +536,7 @@
             trap: {
               wrong: 'These datas are from production.',
               right: 'This data is from production.',
-              note: '"data" has no -s: this data, the data. In work talk it takes "is" ("the data are" is correct too, but rare). The first part is strong, and sounds like "day": DAY-tuh.',
+              note: '"data" has no -s: this data, the data. In work talk it takes "is" ("the data are" is correct too, but rare). The first part is strong: DAY-tuh in Britain and India, DAH-tuh for many others. Both are right.',
             },
             quiz: { t: 'fix', wrong: 'Where are the datas for the report?', answers: ['Where is the data for the report?', 'Where are the data for the report?'], why: '"data" never takes -s. In work talk: "Where is the data?"' },
             review: [
@@ -637,7 +637,7 @@
           avoid: [
             {
               label: 'No -s on documentation, data, feedback, information, knowledge, software',
-              any: ['documentations', 'datas', 'feedbacks', 'informations', 'knowledges', 'softwares', 'a feedback', 'an information', 'information are', 'documentation are', 'feedback are'],
+              any: ['documentations', 'datas', 'feedbacks', 'informations', 'knowledges', 'softwares', 'a feedback on', 'a feedback from', 'an information', 'information are', 'documentation are', 'feedback are'],
             },
           ],
           model: 'The documentation for the search page is up to date. Two documents about the filters are old. Our test data is on the shared drive. I have three comments from the tester on the results list.',
@@ -651,7 +651,7 @@
             ['I have ', { slot: 'proj-comments', ph: 'two open comments from my lead', w: 28 }, '.'],
           ],
           secs: 30,
-          checklist: ['I said "the documentation is" and "the data is", with no -s', 'The end of "documentation" was a quick "shun", and "data" started like "day"', 'I said each line in one breath, with a pause between lines'],
+          checklist: ['I said "the documentation is" and "the data is", with no -s', 'The end of "documentation" was a quick "shun", and the end of "message" was a short "ij"', 'I said each line in one breath, with a pause between lines'],
           model: 'The documentation for the login module is up to date. Our test data comes from a script on the test server. I have two open comments from my lead.',
         },
       },
@@ -850,11 +850,11 @@
             trap: {
               wrong: 'I can finish the balance work tomorrow.',
               right: 'I can finish the remaining work tomorrow.',
-              note: '"balance" is for money. For work that is left, say "the remaining work" or "the rest of the work". The middle part is strong: re-MAIN-ing.',
+              note: '"balance work" and "balance tasks" are an Indian habit that listeners abroad do not follow. Say "the remaining work" or "the rest of the work". The middle part is strong: re-MAIN-ing.',
             },
-            quiz: { t: 'fix', wrong: 'Who takes the balance tasks?', answers: ['Who takes the remaining tasks?', 'Who takes the rest of the tasks?'], why: '"balance" is for money. Tasks that are left are the remaining tasks.' },
+            quiz: { t: 'fix', wrong: 'Who takes the balance tasks?', answers: ['Who takes the remaining tasks?', 'Who takes the rest of the tasks?'], why: 'Tasks that are left are "the remaining tasks" or "the rest of the tasks". "balance tasks" is a habit.' },
             review: [
-              { t: 'choose', q: 'Two tests pass. What about the ___ three?', options: ['balance', 'remaining'], answer: 1, why: 'Things that are left are "remaining". "balance" is for money.' },
+              { t: 'choose', q: 'Two tests pass. What about the ___ three?', options: ['balance', 'remaining'], answer: 1, why: 'Things that are left are "remaining". "the balance three" is a habit listeners abroad do not follow.' },
               { t: 'stress', w: 'remaining', syl: ['re', 'main', 'ing'], answer: 1 },
             ],
           },
@@ -901,7 +901,7 @@
             syl: ['else'],
             stress: 0,
             means: 'More, or different, after the thing or person you named.',
-            ex: ['Do you need anything else?', 'What else is in the hand-over note?'],
+            ex: ['Do you need anything else?', 'What else is in the handover note?'],
             with: ['anything else', 'someone else', 'what else'],
             trap: { wrong: 'Do you need any other thing else?', right: 'Do you need anything else?', note: '"else" already means "other", so do not add "other" or "more". It goes right after anything, someone or what. One part only.' },
             quiz: { t: 'choose', q: 'Which one is right?', options: ['Do you want anything more else?', 'Do you want anything else?'], answer: 1, why: '"else" already means "more" or "other". Do not add a second one.' },
@@ -933,7 +933,7 @@
           ask: 'A colleague takes over one of your tasks tomorrow. Write four sentences: what you have for it, what you do not have, and one thing you have no idea about. End with a question with "any" that starts with Do or Did.',
           min: 4,
           need: [{ label: '"some" in a plain sentence', any: ['some'] }, { label: '"any" after "not"', re: '\\bnot\\s+(\\w+\\s+){0,2}any' }, { label: 'A question that starts with Do or Did', start: ['do', 'did'], n: 1 }],
-          avoid: [{ label: 'No "no any", and no "some" after "not"', any: ['no any'] }],
+          avoid: [{ label: 'Never "no any"', any: ['no any'] }],
           model: "I have some notes on the refund flow. I don't have any test data for UPI. I have no idea about the second timeout bug. Do you need anything else from me?",
         },
         speak: {
@@ -988,7 +988,7 @@
             '"How *many screens | are *left?"',
             '"*One. | It *still has | a few *small tasks."',
             '"How much *time | do you *need?"',
-            '"Not *much. | Stuti and I *spend a day | on the test *script, | and then *two days | on the *rest."',
+            '"Not *much. | Stuti and I can *spend a day | on the test *script, | and then *two days | on the *rest."',
             '"Is the *wallet option | in *scope?"',
             '"No, | it is *still | out of *scope."',
             'Vikram *stops for a moment. | He spent a lot of *evenings | on that *page.',
@@ -1012,8 +1012,8 @@
             '"many" goes with things you can count: "How many bugs?" "much" goes with things you cannot count: "How much time?" "How much code?"',
             'In a plain sentence "much" sounds stiff or wrong. Say "a lot of", which works for both: "I have a lot of work." "We have a lot of bugs."',
             "\"much\" and \"many\" are at home in questions and after \"not\": \"Not much.\" \"We don't have many tests.\"",
-            '"a few" goes with things you count and "a little" with things you cannot: "a few changes", "a little time". Without "a", "few" means almost none.',
-            "Yesterday's \"any\" asks yes or no: \"Do you have any time?\" \"How much\" asks for the amount: \"How much time do you have?\"",
+            '"a few" goes with things you count and "a little" with things you cannot: "a few changes", "a little time". Without "a", "few" means "not many", and it sounds like bad news.',
+            "The last lesson's \"any\" asks yes or no: \"Do you have any time?\" \"How much\" asks for the amount: \"How much time do you have?\"",
           ],
           anim: {
             kind: 'frames',
@@ -1100,19 +1100,19 @@
             ex: ['It still has a few small tasks.', 'Give me a few minutes, please.'],
             with: ['a few minutes', 'a few changes', 'only a few'],
             trap: {
-              wrong: 'I have few questions about the API.',
-              right: 'I have a few questions about the API.',
-              note: 'Without "a", "few" means "almost none", which is a different message. For a small number, say "a few". The strong word is "few": a FEW.',
+              wrong: 'Can I ask you few questions about the API?',
+              right: 'Can I ask you a few questions about the API?',
+              note: 'For a small number, say "a few". Without "a", "few" means "not many", and it sounds like bad news: "Few people came." The strong word is "few": a FEW.',
             },
             quiz: {
               t: 'choose',
               q: 'You want to ask Kavita three short questions. You say:',
               options: ['I have a few questions.', 'I have few questions.'],
               answer: 0,
-              why: '"a few" means a small number. "few" alone means almost none.',
+              why: '"a few" means a small number. "few" alone means "not many", which is a different message.',
             },
             review: [
-              { t: 'fix', wrong: 'Few changes are pending, so I need one more day.', answers: ['A few changes are pending, so I need one more day.'], why: '"few" alone means almost none, which does not fit "one more day". For a small number, keep the "a": a few changes.' },
+              { t: 'fix', wrong: 'Few changes are pending, so I need one more day.', answers: ['A few changes are pending, so I need one more day.'], why: '"few" alone means "not many", which does not fit "one more day". For a small number, keep the "a": a few changes.' },
               { t: 'choose', q: 'We need ___ time to test it.', options: ['a few', 'a little'], answer: 1, why: 'Time cannot be counted, so it is "a little". "a few" goes with things you count.' },
             ],
           },
@@ -1184,7 +1184,7 @@
             syl: ['spend'],
             stress: 0,
             means: 'To use time or money on something.',
-            ex: ['Stuti and I spend a day on the test script.', 'I spent two hours on this bug yesterday.'],
+            ex: ['Stuti and I can spend a day on the test script.', 'I spent two hours on this bug yesterday.'],
             with: ['spend time on', 'spend a day', 'spend money on'],
             trap: {
               wrong: 'I spend a lot of time in testing.',
@@ -1206,7 +1206,7 @@
         sound: {
           id: 's-start',
           part: 1,
-          tip: 'First train the ear. "state" has one part and starts on the s; "estate" has a vowel first and two parts. Many of us add that small e by habit, and then "school" turns into "eschool".',
+          tip: 'First train the ear. "state" has one part and starts on the s; "estate" has a vowel first and two parts. Many speakers add a small i or e here by habit, and then "school" turns into "ischool".',
           inText: ['screens', 'still', 'small', 'Stuti', 'spend', 'script', 'scope', 'stops', 'spent', 'estimate'],
           pairs: [
             { t: 'hear', say: 'state', options: ['state', 'estate'], answer: 0 },
@@ -1217,11 +1217,11 @@
             { t: 'choose', q: 'How many parts do you say? school', options: ['one', 'two'], answer: 0, why: '"school" is one part. It starts on the s, with nothing before it: not "e-school".' },
             { t: 'choose', q: 'How many parts do you say? support', options: ['one', 'two'], answer: 1, why: "\"support\" has two parts: a quick \"s'\" and then PORT. \"sport\" has one." },
           ],
-          say: [{ t: 'say', text: 'state, estate. sport, support.' }, { t: 'say', text: 'Stuti and I spend a day on the test script.' }, { t: 'say', text: 'The small screen is still out of scope.' }],
+          say: [{ t: 'say', text: 'state, estate. sport, support.' }, { t: 'say', text: 'Stuti and I can spend a day on the test script.' }, { t: 'say', text: 'The small screen is still out of scope.' }],
         },
         write: {
           title: 'Numbers for your lead',
-          ask: 'Your lead asks for numbers on your current task. Write four sentences: how many things are left, how much time you need, and one thing you have a lot of. End with a question that starts with "How many" or "How much".',
+          ask: 'Your lead asks for numbers on your current task. Write four sentences: how many things are left, how much time you need, and one thing you have a lot of. Use "not much" or "not many" once. End with a question that starts with "How many" or "How much".',
           min: 4,
           need: [
             { label: 'A question with "How many" or "How much"', re: '\\bhow (many|much)\\b' },
@@ -1242,7 +1242,7 @@
           frames: [
             ['I have a few ', { slot: 'proj-many', ph: 'review comments', w: 22 }, ' left.'],
             ["I don't need much ", { slot: 'proj-much', ph: 'time: about two days', w: 22 }, '.'],
-            ['This week I spend a lot of time on ', { slot: 'proj-spend', ph: 'the test script', w: 20 }, '.'],
+            ['These days I spend a lot of time on ', { slot: 'proj-spend', ph: 'the test script', w: 20 }, '.'],
           ],
           secs: 35,
           checklist: [
@@ -1250,7 +1250,7 @@
             'I started "spend", "small" and "still" on the s, with no "i" or "e" before it',
             'I gave real numbers, and I paused before each one',
           ],
-          model: "I have a few review comments left. I don't need much time: about two days. This week I spend a lot of time on the test script.",
+          model: "I have a few review comments left. I don't need much time: about two days. These days I spend a lot of time on the test script.",
         },
       },
       {
@@ -1326,7 +1326,7 @@
             'To say that something exists, start with "there is" or "there are": "There is a problem." Not "A problem is there."',
             '"there" at the end of a sentence means "in that place": "Your file is there, on the desk." To bring in a new thing, "there" goes first.',
             '"there is" goes with one thing, and with words you cannot count: "There is some test data." "there are" goes with two or more: "There are four screens."',
-            'The place comes last: "There are five screens in my project." Not "In my project five screens are there."',
+            'The place goes at the end, or at the start: "There are five screens in my project." Never "In my project five screens are there."',
             'For nothing at all, put "no" before the thing: "There is no space on the screen." Never "no any".',
           ],
           anim: {
@@ -1507,9 +1507,9 @@
             ex: ['There is no space on the results screen for the map.', 'There is not enough space on the disk.'],
             with: ['no space for', 'disk space', 'leave a space'],
             trap: {
-              wrong: 'There is no place on the screen for the logo.',
-              right: 'There is no space on the screen for the logo.',
-              note: '"place" is a spot where something is or happens. Empty room on a screen or a disk is "space". One part: start on the s, with no "i" before it.',
+              wrong: 'There is no place left on the disk.',
+              right: 'There is no space left on the disk.',
+              note: '"place" is a spot where something is or happens. Empty room on a disk or a screen is "space" (or "room"). One part: start on the s, with no "i" before it.',
             },
             quiz: { t: 'choose', q: 'The server stops because there is no ___ on the disk.', options: ['place', 'space'], answer: 1, why: 'Empty room on a disk is "space".' },
             review: [
@@ -1621,7 +1621,7 @@
             'Vikram *looks | at his *task list.',
             '"There is *one risk: | the *speed | on *slow phones.',
             "*Last week | there were *five bugs. | Now there *aren't any, | and there *isn't much work *left.",
-            'We go *step | by step."',
+            'We are *taking it | *step by step."',
             '"*Good," | says Vivian. | "The client wants to *see it | in *Vizag | next *week.',
             'Zoya Joshi | has the *schedule, | and *your name | is *on it."',
             '"*Me?" | "*Yes. | It is *your search."',
@@ -1636,12 +1636,12 @@
           name: 'Are there any bugs?',
           short: "Is there, Are there, there isn't any, there was and were, and \"it\" for a thing already named",
           from: 'Is there any risk?',
-          wrong: 'Is there any bugs? There have a problem. It has three bugs in the page. How many screens are in there? There is no any risk.',
+          wrong: 'Is there any bugs? There have a problem. It has three bugs in the page. How many screens there are? There is no any risk.',
           right: 'Are there any bugs? There is a problem. There are three bugs on the page. How many screens are there? There is no risk.',
           inText: ['How many screens are there', 'There are four', 'Is there any risk', 'There is one risk', 'there were five bugs', "there aren't any", "there isn't much work left"],
           points: [
             'To ask, swap the two words: "Is there a problem?" "Are there any bugs?" The thing after them decides: one thing "is", more than one "are".',
-            'With "how many", the thing comes first and "are there" follows: "How many screens are there?" Not "How many screens are in there?"',
+            'With "how many", the thing comes first and then "are there", in question order: "How many screens are there?" Not "How many screens there are?"',
             "For \"not\", say \"there isn't\" or \"there aren't any\": \"There aren't any open questions.\" \"there\" never takes \"have\": not \"There have a problem.\"",
             '"there is" brings in a new thing; once it is named, say "it": "There is one risk. It is the speed on slow phones."',
             'For the past, "there was" for one and "there were" for more: "Last week there were five open bugs."',
@@ -1655,7 +1655,7 @@
                 blocks: [['small', 'there'], ['verb', 'are'], ['what', 'three bugs'], ['when', 'on the page']],
                 end: '.',
                 say: 'There are three bugs on the page.',
-                note: 'The shape from yesterday: there, are, the thing, the place.',
+                note: 'The shape from the last lesson: there, are, the thing, the place.',
               },
               {
                 tab: 'Ask it',
@@ -1843,7 +1843,7 @@
             syl: ['step'],
             stress: 0,
             means: 'One action in a longer piece of work.',
-            ex: ['We go step by step.', 'The first step is to run the tests.'],
+            ex: ['We are taking it step by step.', 'The first step is to run the tests.'],
             with: ['step by step', 'the next step', 'the first step'],
             trap: { wrong: 'We fix it steps by steps.', right: 'We fix it step by step.', note: 'No -s in "step by step", and the middle word is "by", not "to". One part: start on the s: step, not istep.' },
             quiz: { t: 'choose', q: 'Which one is right?', options: ['We test it step to step.', 'We test it steps by steps.', 'We test it step by step.'], answer: 2, why: 'The phrase is "step by step": no -s, and "by" in the middle.' },
@@ -1862,7 +1862,7 @@
           id: 's-start',
           part: 3,
           tip: 'Now keep the s clean after another word: "this script", "test screen", "last sprint". And at the end of task, desk and risk, say s then k: not "taks", "decks" or "riks".',
-          inText: ['Vivian stops', "Vikram's desk", 'How many screens', 'she asks', 'any risk', 'one risk', 'task list', 'the speed', 'on slow phones', 'We go step', 'by step'],
+          inText: ['Vivian stops', "Vikram's desk", 'How many screens', 'she asks', 'any risk', 'one risk', 'task list', 'the speed', 'on slow phones', 'taking it step', 'by step'],
           pairs: [
             { t: 'hear', say: 'cool', options: ['school', 'cool'], answer: 1 },
             { t: 'hear', say: 'start', options: ['start', 'tart'], answer: 0 },
@@ -1881,7 +1881,7 @@
           min: 4,
           need: [{ label: 'A question with "is there" or "are there"', re: '\\b(is|are) there\\b' }, { label: "\"there isn't\" or \"there aren't\"", any: ['there is not', 'there are not'] }],
           avoid: [
-            { label: '"there" never takes "have"', any: ['there have', 'there has'] },
+            { label: '"there" never takes "have": "there is a problem"', any: ['there have a', 'there has a', 'there have one', 'there has one', 'there have two', 'there have some', 'there has some', 'there have no', 'there has no', 'there have many'] },
             { label: '"Are there" for more than one', any: ['is there any bugs', 'is there any issues', 'is there any questions', 'is there any tasks', 'is there any changes', 'is there any tickets'] },
             { label: 'Never "no any"', any: ['no any'] },
           ],
@@ -1905,8 +1905,8 @@
     check: {
       title: 'Week 5 checkpoint',
       piece: {
-        title: 'A hand-over note for a colleague',
-        ask: 'A colleague takes over your project tomorrow. Write her a hand-over note of eight sentences or more. Say what is in the project, and what information, feedback, code or documentation there is. Then say how many tasks are left, how much time they need, and one risk. End with one question with "any".',
+        title: 'A handover note for a colleague',
+        ask: 'A colleague takes over your project tomorrow. Write a handover note of eight sentences or more. Say what is in the project, and what information, feedback, code or documentation there is. Then say how many tasks are left, how much time they need, and one risk. End with one question with "any".',
         min: 8,
         need: [
           { label: '"there is" or "there are" for what is in the project', any: ['there is', 'there are'] },
@@ -1919,11 +1919,11 @@
         ],
         avoid: [
           { label: 'No -s on information, feedback, software, data, advice, knowledge or documentation', any: ['informations', 'feedbacks', 'softwares', 'datas', 'advices', 'knowledges', 'documentations'] },
-          { label: 'No "a" or "an" before feedback, information or software', any: ['a feedback', 'an information', 'a software'] },
+          { label: 'No "a" or "an" before feedback, information or software', any: ['a feedback on', 'a feedback from', 'a feedback about', 'an information', 'a software for', 'a new software', 'a good software', 'a good feedback'] },
           { label: 'Never "no any"', any: ['no any'] },
           { label: '"how many" with things you count, "how much" with time', any: ['how much bugs', 'how much tasks', 'how much tickets', 'how many time', 'much bugs'] },
         ],
-        model: "Here is my hand-over note for the payment page. There are four screens in it, and there is a separate script for the test data. The documentation for the card form is up to date, but two documents about refunds are old. I have some feedback from the client on the Pay button. The new code is in one branch, and Vidya left three comments on it. There are a few small tasks left, and they don't need much time: about two days. There is one risk: there aren't any test cases for refunds yet. Do you have any questions about the notes?",
+        model: "Here is my handover note for the payment page. There are four screens in it, and there is a separate script for the test data. The documentation for the card form is up to date, but two documents about refunds are old. I have some feedback from the client on the Pay button. The new code is in one branch, and Vidya left three comments on it. There are a few small tasks left, and they don't need much time: about two days. There is one risk: there aren't any test cases for refunds yet. Do you have any questions about the notes?",
       },
       mission: 'Describe your current project to one person, or record it for yourself, in six sentences: what is in it, and how much is left.',
     },

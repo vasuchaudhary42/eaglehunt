@@ -256,6 +256,8 @@
                 'First, I will talk about the problem, and then we will move to the next slide.',
                 'First, I will discuss the problem, and then we will move on to the next slide.',
                 'First, I will talk about the problem, and then we will move on to the next slide.',
+                'First, I will discuss the problem, then we will move on to the next slide.',
+                'First, I will talk about the problem, then we will move on to the next slide.',
               ],
               why: 'Two slips. "discuss" takes no "about", and there is only one next slide, so it is "the next slide".',
             },
@@ -453,13 +455,13 @@
           {
             t: 'build',
             start: 'The map opens with the hotels pinned.',
-            why: 'A slide is a surface: you see things "on this slide", not "in" it. "Already" sits just before the word it is about.',
+            why: 'Point to the screen with "as you can see on this slide": "on" is the usual word ("in this slide" is also heard), and never "in below slide". "already" sits just before the word it is about: "already pinned".',
             steps: [
               {
                 add: 'as you can see on this slide',
                 answers: ['As you can see on this slide, the map opens with the hotels pinned.'],
                 bad: [
-                  'As you can see in this slide, the map opens with the hotels pinned.',
+                  'As you can see in below slide, the map opens with the hotels pinned.',
                   'As you can see on this slide, the map is opening with the hotels pinned.',
                 ],
               },
@@ -468,7 +470,7 @@
                 answers: ['As you can see on this slide, the map opens with the hotels already pinned.'],
                 bad: [
                   'As you can see on this slide, the map opens with already the hotels pinned.',
-                  'As you can see in this slide, the map opens with the hotels already pinned.',
+                  'As you can see on this slide, the map opens already with the hotels pinned.',
                 ],
               },
             ],
@@ -536,7 +538,7 @@
           name: 'Close one part, open the next',
           short: "shut one door, open the next: \"That was the problem. Now let's look at...\"",
           from: 'Let me focus on what the user sees.',
-          wrong: 'As you can see in the slide, the map is there. I will not go in details. Let me show you how does it work.',
+          wrong: 'As you can see in below slide, the map is there. I will not go in details. Let me show you how does it work.',
           right: "As you can see on this slide, the map is there. I won't go into the details. Let me show you how it works.",
           inText: [
             "That was the problem. Now let's look at what we built",
@@ -549,7 +551,7 @@
           ],
           points: [
             "Close one part before you open the next: \"That was the problem. Now let's look at what we built.\" The room hears one door shut and the next one open.",
-            'Things are "on" a slide or "on" the screen: "As you can see on this slide". And it is "go into the details", with "into".',
+            'Things are "on" a slide or "on" the screen: "As you can see on this slide" ("in this slide" is also heard). "the below slide" is an Indian habit: say "this slide" or "the next slide". And it is "go into the details", with "into".',
             "To leave something out, say so in one line, then offer it for later: \"I won't go into the details of the cache. I'm happy to talk about it later.\"",
             'After "show you", "tell you" or "explain", a question word keeps the normal order: "Let me show you how it works", not "how does it work".',
             'Check the room with a real question, in question order: "Can everyone see the screen?" "Is the text big enough?"',
@@ -613,7 +615,7 @@
               k: 'k05',
               t: 'fix',
               wrong: 'I will not go in details of the login flow.',
-              answers: ['I will not go into the details of the login flow.', 'I will not go into detail on the login flow.', 'I will not go into detail about the login flow.', 'I will not go into details on the login flow.'],
+              answers: ['I will not go into the details of the login flow.', 'I will not go into detail on the login flow.', 'I will not go into detail about the login flow.', 'I will not go into details on the login flow.', 'I will not go into the details on the login flow.'],
               why: 'It is "go into", not "go in", and "the details of" a thing ("go into detail" also works).',
             },
             {
@@ -638,7 +640,7 @@
               k: 'k09',
               t: 'fix',
               wrong: 'Let me explain you how does the cache work.',
-              answers: ['Let me explain how the cache works.', 'Let me explain to you how the cache works.', 'Let me show you how the cache works.'],
+              answers: ['Let me explain how the cache works.', 'Let me explain to you how the cache works.', 'Let me show you how the cache works.', 'Let me tell you how the cache works.'],
               why: 'Two slips. "explain" takes no person straight after it, and inside a line there is no "does": "how the cache works".',
             },
             {
@@ -817,7 +819,7 @@
             { label: '"As you can see on" the slide or the screen', re: '\\bas you can see on\\b' },
           ],
           avoid: [
-            { label: 'Things are "on" a slide', any: ['see in the slide', 'see in this slide', 'shown in the slide', 'shown in this slide'] },
+            { label: 'Say "this slide" or "the next slide", not "below slide"', any: ['below slide', 'below screen'] },
             { label: '"go into the details"', any: ['go in details', 'go in detail'] },
             { label: 'After "show you how", no "does"', any: ['show you how does', 'explain how does', 'show you how do'] },
           ],
@@ -875,12 +877,12 @@
           },
           {
             t: 'upgrade',
-            ask: 'Recording the results slide: give the speed result at the busy hours as a change and a number',
+            ask: 'Recording the results slide: give the speed result at peak hours as a change and a number',
             plain: 'Search time decreased from 1.8 till 0.9 seconds, so performance is very much improved.',
             answers: [
-              'At the busy hours, search time went down by half, from one point eight to zero point nine seconds.',
+              'At peak hours, search time went down by half, from one point eight to zero point nine seconds.',
               'Search time fell from one point eight seconds to zero point nine: it went down by half.',
-              'At the busy hours, search time decreased by half: from 1.8 seconds to 0.9.',
+              'At peak hours, search time decreased by half: from 1.8 seconds to 0.9.',
             ],
             need: [
               { label: 'Say the change: went down, fell or decreased', any: ['fell', 'went down', 'decreased', 'dropped', 'halved', 'came down'] },
@@ -899,8 +901,8 @@
           names: ['Vikram', "Sam's", 'Kavita'],
           text: [
             'On *Wednesday | Vikram *records the *results slide | on his *phone, | *alone in a *meeting room.',
-            "\"In *April, | the map took *six seconds | on Sam's *old phone; | by *May | that *fell to *two.\"",
-            '"At the *busy hours | in early *May, | a search took *one point *eight seconds."',
+            "\"In *April, | in *testing, | the map took *six seconds | on Sam's *old phone; | by *May | that *fell to *two.\"",
+            '"At *peak hours | in early *May, | a search took *one point *eight seconds."',
             '"*Now it takes *zero point *nine, | so search time *decreased by *half: | the *speed has *doubled."',
             '"From *March to *July, | bookings from the *search page | *increased by *twelve *percent."',
             '"The upward *trend | *began in *mid-May, | when the *cache went in, | *two weeks *before the *map."',
@@ -1207,9 +1209,9 @@
             {
               t: 'choose',
               q: 'How do you say 0.9 seconds?',
-              options: ['zero point nine seconds', 'point nine zero seconds'],
+              options: ['zero point nine seconds', 'nine point zero seconds'],
               answer: 0,
-              why: 'Say the digits in order: "zero point nine". In Britain "nought point nine" is also right. "point nine zero" changes the number.',
+              why: 'Say the digits in order: "zero point nine". In Britain "nought point nine" is also right. "nine point zero" is a different number: nine seconds.',
             },
             {
               t: 'choose',
@@ -1298,7 +1300,7 @@
             ask: 'On the chart slide, with Sam on video: compare search speed now with May',
             plain: 'Search is twice faster than May.',
             answers: [
-              'At the busy hours, search is twice as fast as in May.',
+              'At peak hours, search is twice as fast as in May.',
               'Search is twice as fast as it was in May.',
               'Search is now twice as fast as in May: zero point nine seconds instead of one point eight.',
             ],
@@ -1326,7 +1328,7 @@
             '"As you can *see, | it *rose *sharply in *June, | and *now it is at *half | of *all phone searches."',
             '"*Half: | that *figure *surprised us *too."',
             '"*Thirty percent of *new users | *save a search | in their *first week, | at a *rate of about *two hundred a *day."',
-            '"And at the *busy hours, | search is *twice as *fast | as in *May."',
+            '"And at *peak hours, | search is *twice as *fast | as in *May."',
             '*Sam *leans towards his *camera. | "*Twice?"',
             'Vikram *could say *yes | and *move on, | but he does *not round the *number.',
             '"*Exactly twice: | *one point *eight seconds *then, | *zero point *nine *now."',
@@ -1359,7 +1361,7 @@
           inText: ['it was one search in eight', 'now it is at half of all phone searches', 'Thirty percent of new users save a search', 'at a rate of about two hundred a day', 'search is twice as fast as in May'],
           points: [
             'After "percent of" or "half of", the verb follows the people or things that come next: "30 percent of users save", "half of the tests pass".',
-            'For two, say "twice as fast as": "twice as fast as in May". "twice faster" is broken, and "two times faster" can be heard as three times, so keep it out of a talk. From three on, "three times as fast" is fine.',
+            'For two, say "twice as fast as": "twice as fast as in May". "twice faster" is not said. "two times faster" is common, but some listeners hear it as three times, so in a talk with numbers "twice as fast as" is the clear choice. From three on, "three times as fast" and "three times faster" are both fine.',
             'Compare like with like. The speed is not "faster than March"; it is "as fast as in March", or "as it was in March".',
             'A rate takes "a": "two hundred a day", "fifty an hour". "per day" is fine on a slide.',
             'To ask about a change, put "did" before the thing: "By how much did it go up?" For a share, ask "By what percentage?", never "how much percent".',
@@ -1417,7 +1419,7 @@
               k: 'k05',
               t: 'fix',
               wrong: 'By how much percent did it go up?',
-              answers: ['By what percentage did it go up?', 'By how much did it go up?', 'How much did it go up by?', 'What percentage did it go up by?'],
+              answers: ['By what percentage did it go up?', 'By what percent did it go up?', 'By how much did it go up?', 'How much did it go up by?', 'What percentage did it go up by?'],
               why: '"percent" goes after a number, never after "how much". Ask "By how much" or "By what percentage".',
             },
             {
@@ -1429,7 +1431,7 @@
               why: 'The question words first, then "did", then the thing, then "go down" in its plain form.',
             },
             { k: 'k07', t: 'dictate', say: 'Half of the test users opened the map on day one.', why: '"half of the test users": the share comes first, then what it is a share of.' },
-            { k: 'k08', t: 'place', words: ['We', 'send', 'about', 'five', 'hundred', 'e-mails', 'day.'], gap: 6, word: 'a', options: ['a', 'in', 'for'], why: 'A rate takes "a": five hundred e-mails a day.' },
+            { k: 'k08', t: 'place', words: ['We', 'send', 'about', 'five', 'hundred', 'emails', 'day.'], gap: 6, word: 'a', options: ['a', 'in', 'for'], why: 'A rate takes "a": five hundred emails a day.' },
             {
               k: 'k09',
               t: 'fix',
@@ -1442,7 +1444,7 @@
               t: 'fix',
               wrong: 'Our API is twice faster than March, and 60 percent of calls is cached.',
               answers: ['Our API is twice as fast as in March, and 60 percent of calls are cached.', 'Our API is twice as fast as it was in March, and 60 percent of calls are cached.'],
-              why: '"twice faster" is broken: say "twice as fast as", and compare with the speed "in March". The verb follows "calls", so "are cached".',
+              why: '"twice faster" is not said: say "twice as fast as", and compare with the speed "in March". The verb follows "calls", so "are cached".',
             },
           ],
         },
@@ -1601,7 +1603,7 @@
               answer: 0,
               why: 'In an answer, stress the word that answers the question. Zoya asked which searches, so "phone" is the news.',
             },
-            { t: 'stress', w: 'twice as fast', syl: ['twice', 'as', 'fast'], answer: 0 },
+            { t: 'choose', q: 'Sam asks, "Is it faster now?" You say, "It\'s twice as fast." Which word is the news?', options: ['twice', 'as'], answer: 0, why: 'Sam already knows it is faster. How much faster, "twice", is the news, so it is strong; "as" stays quick.' },
             {
               t: 'choose',
               q: 'Sam asks, "Did it go up or down?" You say, "It went up by twelve percent." Which word is the strongest?',
@@ -1622,11 +1624,11 @@
             { label: 'A comparison with "twice as ... as" or "times as ... as"', re: '\\b(twice|times) as \\w+ as\\b' },
           ],
           avoid: [
-            { label: 'For two, "twice as fast" is the clear form ("twice faster" is broken)', any: ['two times faster', 'two times slower', 'twice faster', 'twice slower'] },
+            { label: 'For two, say "twice as fast": "twice faster" is not said', any: ['twice faster', 'twice slower'] },
             { label: 'Ask "by how much" or "by what percentage", never "how much percent"', any: ['how much percent'] },
             { label: '"the chart below" reads better abroad than "the below chart"', any: ['the below chart', 'the below graph'] },
           ],
-          model: 'This chart shows logins to our admin app since January. The green line is logins from phones. Half of all logins now come from phones. Thirty percent of our users log in every day, at a rate of about five hundred an hour at the busy time. The app is twice as fast as it was in January.',
+          model: 'This chart shows logins to our admin app since January. The green line is logins from phones. Half of all logins now come from phones. Thirty percent of our users log in every day, at a rate of about five hundred an hour at peak times. The app is twice as fast as it was in January.',
         },
         speak: {
           title: 'Your numbers as shares',
@@ -1727,7 +1729,7 @@
           short: 'take the question, say it back if you need to, answer it, then stop',
           from: 'Let me answer that in two parts.',
           wrong: 'I will answer to your question. Your question is that why it went up?',
-          right: "I'll answer your question. You're asking why it went up?",
+          right: "I'll answer your question. You're asking why it went up.",
           inText: ['Good question', 'Let me answer that in two parts', "If I understand you correctly, you're asking about laptop users", 'Does that answer your question'],
           points: [
             'You answer a question with no "to" after "answer": "Let me answer your question." It works like "discuss it" and "tell me".',
@@ -1792,7 +1794,7 @@
               k: 'k05',
               t: 'fix',
               wrong: 'Your question is that why the page is slow?',
-              answers: ['You are asking why the page is slow.', 'Your question is why the page is slow.', 'If I understand you correctly, you are asking why the page is slow.'],
+              answers: ['You are asking why the page is slow.', 'Your question is why the page is slow.', 'If I understand you correctly, you are asking why the page is slow.', 'Your question is: why is the page slow?'],
               why: "Drop \"that\" before \"why\". Then say it as a statement: \"You're asking why the page is slow.\"",
             },
             {
@@ -1837,7 +1839,7 @@
             syl: ['ba', 'sic', 'al', 'ly'],
             stress: 0,
             means: 'In simple words, or in the main; used to sum up a point, and used far too often in talks.',
-            ex: ["So basically, you're saying the cache did it?", 'Basically, the page waits for the e-mail provider.'],
+            ex: ["So basically, you're saying the cache did it?", 'Basically, the page waits for the email provider.'],
             with: ['so basically', 'basically the same', 'basically means'],
             trap: {
               wrong: 'Basically, the map is fast. Basically, users like it. Basically, bookings went up.',
@@ -1937,8 +1939,8 @@
             syl: ['fol', 'low', 'up'],
             stress: 0,
             means: 'A second question or step that comes after the first one; as an action it is two words, "follow up".',
-            ex: ['I have a follow-up on cost.', 'I will send a follow-up mail after the call.'],
-            with: ['a follow-up question', 'a follow-up mail', 'follow up on'],
+            ex: ['I have a follow-up on cost.', 'I will send a follow-up email after the call.'],
+            with: ['a follow-up question', 'a follow-up email', 'follow up on'],
             trap: {
               wrong: 'Zoya asked about the cost. I will follow up it tomorrow.',
               right: 'Zoya asked about the cost. I will follow up on it tomorrow.',
@@ -2025,7 +2027,7 @@
             {
               q: 'Did the map cause the increase?',
               yes: 'Good question. Partly, yes: ___. Does that answer your question?',
-              no: "If I understand you correctly, you're asking whether the map did it alone. Not mostly. The increase started ___. Does that answer your question?",
+              no: "If I understand you correctly, you're asking whether the map did it alone. Only partly. The increase started ___. Does that answer your question?",
             },
             { q: 'Is it live for everyone?', yes: 'Yes, it is. Since ___, every user ___.', no: "Not yet. Right now it's live for ___. Everyone gets it by ___." },
           ],
@@ -2035,7 +2037,7 @@
             'In each answer I stressed the words that answer it, not the words of the question',
             'I answered, then stopped, with no "basically" to fill the gap',
           ],
-          model: "\"Can you show the map again?\" \"Sure. Here it is. As you can see, the hotels are already pinned.\" \"Did the map cause the increase?\" \"If I understand you correctly, you're asking whether the map did it alone. Not mostly. The increase started in mid-May, two weeks before the map. Does that answer your question?\" \"Is it live for everyone?\" \"Not yet. Right now it's live for phone users. Everyone gets it by the end of the month.\"",
+          model: "\"Can you show the map again?\" \"Sure. Here it is. As you can see, the hotels are already pinned.\" \"Did the map cause the increase?\" \"If I understand you correctly, you're asking whether the map did it alone. Only partly. The increase started in mid-May, two weeks before the map. Does that answer your question?\" \"Is it live for everyone?\" \"Not yet. Right now it's live for phone users. Everyone gets it by the end of the month.\"",
         },
       },
       {
@@ -2070,7 +2072,7 @@
               },
             ],
             avoid: [
-              { label: '"Revert" means "go back to an old version": say "get back to you"', any: ['revert'] },
+              { label: '"Revert" means "go back to an old version": say "get back to you"', any: ['revert you', 'revert to you', 'revert back', 'revert on'] },
               { label: '"get back to you on this", not "get back on this to you"', any: ['get back on this to you'] },
             ],
             bad: ['I will revert you on this.', 'I will get back on this to you.', 'It is around one lakh only.'],
@@ -2146,7 +2148,7 @@
             "At eleven *forty, | the *exact cost | is in Zoya's *inbox, | *twenty minutes | before *noon.",
             'At *two, | Rahul *calls: | "The *panel has *finished. | *HR will call you | on *Monday."',
             'That *evening, | Vivian *passes on | one more *line.',
-            '*Sam told Rahul: | "*Whatever you *decide, | I want *him | on our *search."',
+            '*Sam told Rahul: | "*Whatever you *decide, | I want *him | on the *search team."',
           ],
           questions: [
             {
@@ -2238,7 +2240,7 @@
               k: 'k06',
               t: 'choose',
               q: 'A client asks for a figure you are not sure of. Which answer is best?',
-              options: ['It is around two lakhs, I think, but maybe more or less.', 'I have no idea.', "I'd rather check than guess. You'll have it by four."],
+              options: ['It is around two lakh, I think, but maybe more or less.', 'I have no idea.', "I'd rather check than guess. You'll have it by four."],
               answer: 2,
               why: 'It gives no wrong number and makes a promise with a time. A guess can be quoted back to you, and "I have no idea" ends the talk.',
             },
@@ -2326,7 +2328,7 @@
             syl: ['ac', 'cu', 'rate'],
             stress: 0,
             means: 'Correct and true, with no mistakes in it.',
-            ex: ["I'd like it to be accurate.", 'The logs give an accurate picture of the busy hours.'],
+            ex: ["I'd like it to be accurate.", 'The logs give an accurate picture of peak hours.'],
             with: ['an accurate figure', 'accurate data', 'accurately'],
             trap: {
               wrong: 'I want an acurate figure before the call.',
@@ -2470,18 +2472,18 @@
         avoid: [
           { label: '"tell" needs a person ("tell you about"), and "discuss" takes no "about"', any: ['tell about', 'discuss about'] },
           { label: 'One next slide: "move to the next slide"', any: ['move to next slide', 'go to next slide'] },
-          { label: 'Things are "on" a slide', any: ['see in the slide', 'see in this slide', 'shown in the slide', 'shown in this slide'] },
+          { label: 'Say "this slide" or "the next slide", not "below slide"', any: ['below slide', 'below screen'] },
           { label: '"go into the details"', any: ['go in details', 'go in detail'] },
           { label: 'Say the direction once: no "up" after increased, no "down" after decreased', any: ['increased up', 'decreased down', 'rose up', 'dropped down'] },
           { label: 'Ask "by how much" or "by what percentage"', any: ['how much percent'] },
-          { label: 'For two, "twice as fast" is the clear form in a talk with numbers', any: ['two times faster', 'twice faster'] },
+          { label: 'For two, say "twice as fast": "twice faster" is not said', any: ['twice faster', 'twice slower'] },
           { label: 'No "to" after the action "answer": "answer your question"', any: ['will answer to your', 'let me answer to your', 'will answer to this', 'let me answer to this'] },
           { label: '"get back to you", never "revert you" or "get back on this to you"', any: ['revert you', 'revert back', 'get back on this to you', 'get back on it to you'] },
           { label: '"So, yeah" carries no meaning', begins: ['so yeah'] },
         ],
-        model: "Good morning, everyone, and thank you for coming. Today I'd like to talk about our new payment page. I'll cover three things. First, the problem we started with. Second, what we built. Third, the results. Let's start with the problem: at the busy hours, one payment in fifty failed. That was the problem. Now let's look at what we built: a small queue that retries each bank call. As you can see on this slide, failed payments fell from forty a day to three a day. Half of all payments now finish in under two seconds. If someone asks what the queue costs each month, I'll say: \"I don't have the exact figure with me. Let me check and get back to you by noon tomorrow.\" To sum up: fewer failed payments, a faster checkout, and calmer support calls. Thank you.",
+        model: "Good morning, everyone, and thank you for coming. Today I'd like to talk about our new payment page. I'll cover three things. First, the problem we started with. Second, what we built. Third, the results. Let's start with the problem: at peak times, one payment in fifty failed. That was the problem. Now let's look at what we built: a small queue that retries each bank call. As you can see on this slide, failed payments fell from forty a day to three a day. Half of all payments now finish in under two seconds. If someone asks what the queue costs each month, I'll say: \"I don't have the exact figure with me. Let me check and get back to you by noon tomorrow.\" To sum up: fewer failed payments, a faster checkout, and calmer support calls. Thank you.",
       },
-      mission: 'Give your three minutes to one person this week, with a timer. Then cut one slide.',
+      mission: 'Give your three-minute talk to one person, with a timer running. Then cut one slide.',
     },
   };
   if (typeof module !== 'undefined') module.exports = W; else root.EN.addWeek(23, W);

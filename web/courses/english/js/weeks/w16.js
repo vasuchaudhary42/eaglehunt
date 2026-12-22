@@ -28,7 +28,7 @@
         lines: [
           { text: "~Here's *how a *search *works.", note: 'Four beats; "a" disappears.' },
           { text: 'The *search *service | *looks ~in the *cache *first.', note: 'Pause after "search service": the part, then what it does.' },
-          { text: 'We *chose a *cache, | ~as *long ~as *prices *stayed *live.', note: 'Two groups; the second has five beats.' },
+          { text: 'We *chose a *cache, | ~which is *safe | ~as *long ~as *prices *stay *live.', note: 'Three groups. "as long as" runs together, with the beat on "long".' },
           { text: '*One *search ~in *eight | *starts ~from the *map.', note: 'The number first, a pause, then the rest.' },
         ],
       },
@@ -174,9 +174,9 @@
             {
               k: 'k05',
               t: 'fix',
-              wrong: 'Can you tell me where is the release note?',
-              answers: ['Can you tell me where the release note is?', 'Could you tell me where the release note is?'],
-              why: 'After "Can you tell me where", "the release note" comes before "is".',
+              wrong: 'Can you tell me where are the release notes?',
+              answers: ['Can you tell me where the release notes are?', 'Could you tell me where the release notes are?', 'Do you know where the release notes are?'],
+              why: 'After "Can you tell me where", "the release notes" comes before "are".',
             },
             { k: 'k06', t: 'fix', wrong: 'Do you know what does this function return?', answers: ['Do you know what this function returns?'], why: '"does" disappears inside the sentence, and the action takes the -s: "returns".' },
             { k: 'k07', t: 'dictate', say: 'I wonder why the build failed last night.', why: '"Why did it fail?" becomes "why the build failed": "did" goes, and the action takes -ed.' },
@@ -651,11 +651,11 @@
             trap: {
               wrong: 'With this bug, the chances are less.',
               right: 'With this bug, the chances are low.',
-              note: 'Chances are "high" or "low", "good" or "small", not "more" or "less". "chance" is one part, with the long "ah" of "dance" in British English.',
+              note: 'Chances are "high" or "low", "good" or "slim". "less" and "more" on their own, with nothing to compare, sound unfinished; to compare, say "higher" or "lower". "chance" is one part, with the long "ah" of "dance" in British English.',
             },
-            quiz: { t: 'choose', q: 'With this bug, the chances of a Friday release are ___.', options: ['less', 'low'], answer: 1, why: 'Chances are high or low, never "less".' },
+            quiz: { t: 'choose', q: 'With this bug, the chances of a Friday release are ___.', options: ['less', 'low'], answer: 1, why: 'On its own, a chance is "low" or "high". "less" needs something to compare with: "less than one in ten".' },
             review: [
-              { t: 'fix', wrong: 'The chances of a crash are more on old phones.', answers: ['The chances of a crash are higher on old phones.', 'The chances of a crash are greater on old phones.'], why: 'Chances are high or low, so a bigger chance is "higher", not "more".' },
+              { t: 'fix', wrong: 'The chances of a crash are more on old phones.', answers: ['The chances of a crash are higher on old phones.', 'The chances of a crash are greater on old phones.'], why: 'Chances are high or low, so a bigger chance is "higher" (or "greater"). "more" on its own sounds unfinished.' },
               { t: 'dictate', say: 'Is there any chance we can move the call?', why: '"Is there any chance" is the polite way to ask whether something is possible.' },
             ],
           },
@@ -825,7 +825,7 @@
               'She said me there was a new team and I should apply.',
               'New team is there, apply.',
             ],
-            why: '"said" takes the words straight after it; "told" takes a person first. Then the time moves back one step: "there was".',
+            why: '"said" takes the words straight after it; "told" takes a person first. Reported later, "there is" usually becomes "there was", though "is" may stay while the team still exists.',
           },
         ],
         story: {
@@ -848,9 +848,9 @@
             "Neha *writes on a *sticky note | and puts it on his *screen: | \"*Three people think you're *ready. | *Four, | with *me.\"",
           ],
           questions: [
-            { q: "What did Varsha want for the walk-through, in Vikram's words?", options: ['Slides', 'A whiteboard', 'A written report'], answer: 1, why: 'Vikram reports it: "She said she wanted a whiteboard, not slides."' },
+            { t: 'choose', q: "What did Varsha want for the walk-through, in Vikram's words?", options: ['Slides', 'A whiteboard', 'A written report'], answer: 1, why: 'Vikram reports it: "She said she wanted a whiteboard, not slides."' },
             {
-              q: 'Who said that Vikram was the obvious choice?',
+              t: 'choose', q: 'Who said that Vikram was the obvious choice?',
               options: ['Kavita', 'Vivian', 'Vidya'],
               answer: 2,
               why: "Neha says: \"According to Vidya, you're the obvious choice.\" Kavita only said he was ready, more or less.",
@@ -1019,7 +1019,7 @@
             trap: {
               wrong: 'According to me, the cache is the better option.',
               right: 'I think the cache is the better option.',
-              note: "\"according to\" reports other people's words or a record, never your own view: for that, say \"I think\" or \"In my view\". The strong part is \"cord\": ac-CORD-ing to.",
+              note: "\"according to\" reports other people's words or a record. \"According to me\" is a common habit in India, but elsewhere it sounds odd: for your own view, say \"I think\" or \"In my view\". The strong part is \"cord\": ac-CORD-ing to.",
             },
             quiz: {
               t: 'choose',
@@ -1166,7 +1166,7 @@
         sound: {
           id: 'steady-pace',
           part: 3,
-          tip: 'Now a whole answer: keep one pace from the first part to the last, and leave a full second of silence between the parts. Do not slow down to be safe: under 100 words a minute a listener starts to finish your sentences.',
+          tip: 'Now a whole answer: keep one pace from the first part to the last, and leave a full second of silence between the parts. Do not slow down to be safe: under 100 words a minute you sound unsure, and the listener stops paying attention.',
           inText: ['for an hour on Monday', 'the panel was in July', 'walk her and Varsha through my project first', 'a whiteboard not slides', 'more or less', 'for a moment', 'a rough idea of her questions'],
           pairs: [
             {
@@ -1179,9 +1179,9 @@
             {
               t: 'choose',
               q: 'Neha reads her answer at 90 words a minute, to be safe. What is the risk?',
-              options: ['The listener cannot follow her words', 'The listener starts to finish her sentences'],
+              options: ['The listener cannot follow her words', 'She sounds unsure, and the listener stops paying attention'],
               answer: 1,
-              why: 'Under 100 words a minute the listener runs ahead of you and waits. Slow is a risk, as fast is.',
+              why: 'Under 100 words a minute every word is clear, but the answer sounds unsure and the listener drifts. Too slow is a risk, as too fast is.',
             },
             {
               t: 'choose',
@@ -1286,8 +1286,8 @@
             'Vidya *nods. | "*Better. | Now I *believe you."',
           ],
           questions: [
-            { q: 'What did Varsha ask Vikram to bring?', options: ['Slides', 'One real number', 'His notes'], answer: 1, why: 'Vikram reports it: "she asked me to bring one real number."' },
-            { q: 'What did Vidya say after his first reading?', options: ['"Again. Louder."', '"Again. Slower."', "\"That's perfect.\""], answer: 1, why: 'He read it fast, so she asked for it again, slower.' },
+            { t: 'choose', q: 'What did Varsha ask Vikram to bring?', options: ['Slides', 'One real number', 'His notes'], answer: 1, why: 'Vikram reports it: "she asked me to bring one real number."' },
+            { t: 'choose', q: 'What did Vidya say after his first reading?', options: ['"Again. Louder."', '"Again. Slower."', "\"That's perfect.\""], answer: 1, why: 'He read it fast, so she asked for it again, slower.' },
           ],
         },
         pattern: {
@@ -1515,19 +1515,19 @@
             ex: ["Only a warning: don't exaggerate.", "I'm not exaggerating: the page took ten seconds to load."],
             with: ["don't exaggerate", 'exaggerate the numbers', 'slightly exaggerated'],
             trap: {
-              wrong: "Don't over-exaggerate your part in the project.",
+              wrong: "Don't exagerate your part in the project.",
               right: "Don't exaggerate your part in the project.",
-              note: '"exaggerate" already means "too much", so "over-" adds nothing. Say ig-ZAJ-er-ate: the double g is one j sound, and the strong part is the second.',
+              note: 'Two g\'s in the spelling, said as one j sound: ig-ZAJ-er-ate, strong on the second part. You will hear "over-exaggerate", but "exaggerate" already means "too much", so careful speakers drop the "over-".',
             },
-            quiz: { t: 'fix', wrong: "Please don't over-exaggerate the risk in the review.", answers: ["Please don't exaggerate the risk in the review."], why: '"exaggerate" already means "make it too big". "over-" adds nothing.' },
+            quiz: { t: 'fix', wrong: "Please don't exagerate the risk in the review.", answers: ["Please don't exaggerate the risk in the review."], why: 'The spelling has two g\'s: exaggerate. It is said with one j sound, ig-ZAJ-er-ate.' },
             review: [
               { t: 'stress', w: 'exaggerate', syl: ['ex', 'ag', 'ger', 'ate'], answer: 1 },
               {
                 t: 'choose',
                 q: 'The page takes two seconds. Rohan says, "It takes forever." Rohan is ___.',
-                options: ['exaggerate', 'over-exaggerating', 'exaggerating'],
+                options: ['exaggerate', 'exaggerated', 'exaggerating'],
                 answer: 2,
-                why: 'He makes it sound worse than it is, right now: he is exaggerating. "over-" adds nothing.',
+                why: 'He is doing it right now, so "is exaggerating". "Rohan is exaggerated" would mean someone made Rohan bigger.',
               },
             ],
           },
@@ -1543,7 +1543,7 @@
             trap: {
               wrong: 'Read your answer loudly, so I can check it.',
               right: 'Read your answer aloud, so I can check it.',
-              note: '"aloud" means so others can hear, in a normal voice; "loudly" means with a big voice. Strong at the end: a-LOUD.',
+              note: '"aloud" (or "out loud") means so others can hear, in a normal voice; "loudly" means with a big voice. Strong at the end: a-LOUD.',
             },
             quiz: { t: 'choose', q: "Vidya wants to hear Vikram's first line. She says, \"Read it ___.\"", options: ['loudly', 'in loud', 'aloud'], answer: 2, why: 'She wants to hear it, not to hear it shouted: "aloud".' },
             review: [
@@ -1650,9 +1650,9 @@
               'I\'ve worked on the map view since April, and we added the cache in May.',
             ],
             need: [
-              { label: 'Up to now takes "have": "I\'ve been working since April"', any: ['i have been', 'i have worked', 'i have built'] },
+              { label: 'Up to now takes "have": "I\'ve been working since April"', any: ['i have been', 'i have worked', 'i have built', 'we have been', 'we have worked', 'we have built'] },
               { label: 'Say since when: April', any: ['april'] },
-              { label: 'Say when the cache came: May', any: ['may'] },
+              { label: 'Say when the cache came: in May, or last month', any: ['may', 'last month'] },
             ],
             avoid: [
               {
@@ -1687,13 +1687,13 @@
           ],
           questions: [
             {
-              q: 'Why does Vidya stop him after one line?',
+              t: 'choose', q: 'Why does Vidya stop him after one line?',
               options: ['He starts with January, not with the map.', 'He reads the draft too fast.', 'His first verb is in the wrong form.'],
               answer: 0,
               why: 'She says: "Start with the map, not with January." A listener wants the project first; the dates can follow.',
             },
             {
-              q: 'What does Vikram do before he goes home?',
+              t: 'choose', q: 'What does Vikram do before he goes home?',
               options: ['He sends the draft to Vivian.', 'He rehearses his seven lines twice.', 'He reads the card to Neha.'],
               answer: 1,
               why: 'The last sentence: he writes seven lines on a card "and rehearses them twice before he goes home".',
@@ -1756,7 +1756,7 @@
             ],
           },
           predict: {
-            q: 'Next, Vikram says what he has been doing since April. Which line is right?',
+            t: 'choose', q: 'Next, Vikram says what he has been doing since April. Which line is right?',
             options: ['I am building the map view since April.', 'I have been building the map view since April.'],
             answer: 1,
             show: 1,
@@ -1872,7 +1872,7 @@
             means: 'A small piece of stiff paper; here, the one you write the notes for a talk on.',
             ex: ['He writes seven lines on a card.', 'Keep your three numbers on a card, and look at it only once.'],
             with: ['on a card', 'a note card', 'a card in your pocket'],
-            trap: { wrong: 'I wrote my points in a card.', right: 'I wrote my points on a card.', note: 'You write on a card, on paper and on the whiteboard, but in a notebook or in a document. One part, with the long "ah" of "car".' },
+            trap: { wrong: 'I wrote my points in a card.', right: 'I wrote my points on a card.', note: 'You write on a card, on paper and on the whiteboard, but in a notebook or in a document. (A birthday card that opens is the exception: you write in it.) One part, with the long "ah" of "car".' },
             quiz: { t: 'choose', q: 'He wrote the three numbers ___ a card.', options: ['in', 'on'], answer: 1, why: 'A card is a flat surface, so you write on it.' },
             review: [
               { t: 'choose', q: 'I keep my notes ___ a notebook, not on loose cards.', options: ['in', 'on'], answer: 0, why: 'A notebook has pages that close around the text, so "in a notebook". A card takes "on".' },
@@ -1996,7 +1996,7 @@
           ask: 'Write four or five sentences about your project for a walk-through. Say when you joined, and what you have been working on since then. Tell one moment when something went wrong while you were busy with something. End with one thing that was added or released, and its time.',
           min: 4,
           need: [
-            { label: 'Up to now with have: "I have been working" or "I have built"', re: '\\b(i|we) have (been \\w+ing|\\w+(ed|t|en|ne))\\b' },
+            { label: 'Up to now with have: "I have been working" or "I have built"', re: '\\b(i|we) have (been \\w+ing|\\w+(ed|t|en|ne)|made|led|had|run|begun|won|got)\\b' },
             { label: '"was" or "were" with an -ing word for the background', re: '\\b(was|were) \\w+ing\\b' },
             {
               label: 'A finished time: "ago", "last", or "in" and a month or a year',
@@ -2048,7 +2048,7 @@
             scene: 'Wednesday at three, Vivian\'s room. You walk Varsha and Vivian through the map view at the whiteboard. Varsha asks short, hard questions.',
             turns: [
               {
-                they: 'Let us start with some context. What is your part, and since when?',
+                they: "Let's start with some context. What's your part, and since when?",
                 ask: 'Say you have been building the map view since April.',
                 need: [
                   {
@@ -2108,7 +2108,7 @@
             '*First, | the *app *sends the *map *area.',
             '*Then the *API *checks the *token, | and the *search service, | which *looks in the *cache *first, | *finds the *hotels.',
             'The *biggest *difficulty | was a *bug: | while a user was *moving the map *fast, | an *old answer | *replaced a *new one, | because the app *showed whichever answer came *last.',
-            'We had *two *options, | and we *chose a *cache, | as *long as *prices stayed *live.',
+            'We had *two *options, | and we *chose a *cache, | which is *safe | as *long as *prices stay *live.',
             'The *outcome: | *two seconds | on an *old *phone, | and *one search in *eight | *starts from the *map."',
             'After the *walk-through, | *Varsha asks one *hard question, | and Vikram *answers it.',
             '*Vivian *smiles. | "Say it *exactly like *that | in *July."',
@@ -2116,13 +2116,13 @@
           ],
           questions: [
             {
-              q: 'Why did an old answer replace a new one?',
+              t: 'choose', q: 'Why did an old answer replace a new one?',
               options: ['The search service was down.', 'The app showed the last answer that came back.', 'The cache kept results for too long.'],
               answer: 1,
               why: 'He says the app "showed whichever answer came last". The old request was slow, so its answer came back last.',
             },
             {
-              q: 'What does Vivian ask him to do in July?',
+              t: 'choose', q: 'What does Vivian ask him to do in July?',
               options: ['To say it exactly the same way', 'To bring slides this time', 'To make it shorter'],
               answer: 0,
               why: 'She says: "Say it exactly like that in July." The panel is in July, and his walk-through was ready.',
@@ -2136,12 +2136,12 @@
           from: 'Then the API checks the token, and the search service, which looks in the cache first, finds the hotels.',
           wrong: 'Although it was slow, but we released it. Because the query was slow, so we added a cache. If suppose traffic doubles, we will rewrite it. First we built it, then after we tested it.',
           right: 'Although it was slow, we released it. Because the query was slow, we added a cache. If traffic doubles, we will rewrite it. First we built it, then we tested it.',
-          inText: ['First, the app sends the map area', 'Then the API checks the token', 'which looks in the cache first', 'because the app showed whichever answer came last', 'as long as prices stayed live'],
+          inText: ['First, the app sends the map area', 'Then the API checks the token', 'which looks in the cache first', 'because the app showed whichever answer came last', 'as long as prices stay live'],
           points: [
             'Each link takes one joining word, not two: "Although it was slow, we released it." Never "although ... but", and never "because ... so".',
-            '"unless" already holds the "not": "Unless the tests fail, we release on Friday." Never "unless the tests do not pass".',
+            '"unless" already holds the "not": "Unless the tests fail, we release on Friday." Another "not" turns the meaning upside down.',
             '"if" needs no "suppose" beside it: "If traffic doubles, we will rewrite it." Or ask it alone: "Suppose traffic doubles. What then?"',
-            'Steps take "first", then "then" or "after that": "First we built it, then we tested it." Never "then after".',
+            'Steps take "first", then "then" or "after that": "First we built it, then we tested it." Avoid "then after" on its own.',
             '"which" or "that" adds a detail to a thing without a new sentence: "the search service, which looks in the cache first".',
           ],
           anim: {
@@ -2186,7 +2186,7 @@
             ],
           },
           predict: {
-            q: 'Next, "although" joins the two parts. Which line is right?',
+            t: 'choose', q: 'Next, "although" joins the two parts. Which line is right?',
             options: ['Although the query was slow, but we released the map.', 'Although the query was slow, we released the map.'],
             answer: 1,
             show: 3,
@@ -2264,8 +2264,10 @@
                 'Unless the tests fail, we will merge it and then deploy it.',
                 'Unless the tests fail, we will merge it then deploy it.',
                 'Unless the tests fail, we will merge it and after that deploy it.',
+                'If the tests pass, we will merge it, then after that we will deploy it.',
+                'Unless the tests fail, we will merge it, then after that we will deploy it.',
               ],
-              why: 'Week 13: "unless" already holds the "not": say "if the tests pass" or "unless the tests fail". Week 14: "then", never "then after".',
+              why: 'Week 13: "unless" already holds the "not": say "if the tests pass" or "unless the tests fail". Week 14: "then" or "after that", not "then after" with nothing after it.',
             },
           ],
         },
@@ -2353,10 +2355,10 @@
             means: 'The final result of a piece of work or a decision.',
             ex: ['The outcome: two seconds on an old phone.', 'The outcome of the review was a clear plan for June.'],
             with: ['a good outcome', 'the outcome of', 'the final outcome'],
-            trap: { wrong: 'The outcome came good.', right: 'The outcome was good.', note: 'An outcome is good or was good; it does not "come". For what happened, say "it turned out well". OUT-come: the first part is strong.' },
-            quiz: { t: 'fix', wrong: 'The outcome of the test came positive.', answers: ['The outcome of the test was positive.'], why: 'An outcome "is" or "was" something. It does not "come".' },
+            trap: { wrong: 'The outcome came good.', right: 'The outcome was good.', note: 'An outcome "is" or "was" good. "The result came positive" is a common habit in India; elsewhere say "was positive", or for a test, "came back positive". OUT-come: the first part is strong.' },
+            quiz: { t: 'fix', wrong: 'The outcome of the test came positive.', answers: ['The outcome of the test was positive.', 'The outcome of the test came back positive.'], why: 'An outcome "was" positive, or a test result "came back" positive. "came positive" is a habit.' },
             review: [
-              { t: 'choose', q: 'Which one is right?', options: ['The outcome came very good.', 'The outcome was very good.'], answer: 1, why: 'An outcome was good. "came good" is not English.' },
+              { t: 'choose', q: 'Which one is right?', options: ['The outcome came very good.', 'The outcome was very good.'], answer: 1, why: 'An outcome "was" good. "came very good" is not how it is said.' },
               { t: 'stress', w: 'outcome', syl: ['out', 'come'], answer: 0 },
             ],
           },
@@ -2386,7 +2388,7 @@
           id: 'shadowing',
           part: 3,
           tip: 'Last step: shadow yourself. Record your whole walk-through, keep your best take, and speak over it at the same pace, so your own clear voice becomes the model.',
-          inText: ["Here's how a search works", 'the search service', 'which looks in the cache first', 'as long as prices stayed live', 'two seconds on an old phone', 'one search in eight starts from the map'],
+          inText: ["Here's how a search works", 'the search service', 'which looks in the cache first', 'as long as prices stay live', 'two seconds on an old phone', 'one search in eight starts from the map'],
           pairs: [
             {
               t: 'choose',
@@ -2397,10 +2399,10 @@
             },
             {
               t: 'choose',
-              q: 'Where does the voice pause in "We chose a cache, as long as prices stayed live"?',
+              q: 'Where does the voice pause in "We chose a cache, which is safe as long as prices stay live"?',
               options: ['after "cache"', 'after "long"'],
               answer: 0,
-              why: 'The choice first, a pause, then the condition in one group. "as long as" is never split.',
+              why: 'The choice first, a pause, then the detail. "as long as" is one quick group and is never split.',
             },
             {
               t: 'choose',
@@ -2444,8 +2446,8 @@
           ],
           avoid: [
             {
-              label: 'One joining word for each link: no "if suppose", no "then after", no "unless ... not"',
-              any: ['if suppose', 'suppose if', 'then after', 'after that then', 'unless we do not', 'unless you do not', 'unless it does not', 'unless they do not'],
+              label: 'One joining word for each link: no "if suppose", no "after that then", no "unless ... not"',
+              any: ['if suppose', 'suppose if', 'after that then', 'unless we do not', 'unless you do not', 'unless it does not', 'unless they do not'],
             },
           ],
           model: 'The outcome was good: the monthly report now opens in three seconds, not thirty. Although the old code was slow, we did not rewrite all of it. First we found the one query that took most of the time, and then we added an index to its table. We kept the totals live, because the finance team checks them every hour. Unless the data doubles, this fix is enough for this year.',
@@ -2491,8 +2493,8 @@
               { slot: 'walk-options', ph: 'a lock on the button or a check on the server', w: 26 },
               '. We chose ',
               { pick: 'walk-chose', options: ['the first', 'the second'] },
-              ', as long as ',
-              { slot: 'if-as-long-as', ph: 'it answers in under a second', w: 20 },
+              ". It'll be fine as long as ",
+              { slot: 'if-as-long-as', ph: 'the server check takes under a second', w: 24 },
               '.',
             ],
             ['The outcome: ', { slot: 'walk-result', ph: 'no double refunds since June', w: 24 }, '.'],
@@ -2504,7 +2506,7 @@
             'When I spoke over my best take, my beats and pauses matched it',
             'The whole walk-through took about two minutes, with a breath between the blocks',
           ],
-          model: "I work on the payments app. It's a mobile app for small shop owners. I've been at this company since last March. Lately I've been building the refund flow. So far I've built four screens. Here's how it works. First, the shop owner taps Refund. Then the app sends the order to our API. In our system, the refund service is the part that checks the payment with the bank. Finally, the app shows the new balance. Once, I was testing a refund on a slow network when the app sent it twice. It happened because the button stayed active, so the customer got two refunds. We had two options: a lock on the button or a check on the server. We chose the second, as long as it answers in under a second. The outcome: no double refunds since June. I learned to test on a slow network first. Next, I'm going to add refunds by UPI.",
+          model: "I work on the payments app. It's a mobile app for small shop owners. I've been at this company since last March. Lately I've been building the refund flow. So far I've built four screens. Here's how it works. First, the shop owner taps Refund. Then the app sends the order to our API. In our system, the refund service is the part that checks the payment with the bank. Finally, the app shows the new balance. Once, I was testing a refund on a slow network when the app sent it twice. It happened because the button stayed active, so the customer got two refunds. We had two options: a lock on the button or a check on the server. We chose the second. It'll be fine as long as the server check takes under a second. The outcome: no double refunds since June. I learned to test on a slow network first. Next, I'm going to add refunds by UPI.",
         },
       },
     ],
@@ -2512,7 +2514,7 @@
       title: 'Week 16 checkpoint: Stage 2',
       piece: {
         title: 'Walk me through your project, written',
-        ask: 'Write your own walk-through of your project in twelve sentences or more, with the seven blocks in order. The project: what it is and who it is for. Your part: what you have been working on, since when, and what you have built. How it works: first, then, the part that does the main job, finally. A problem: what you were doing when it happened, and why. A choice: the two options, and what you chose, as long as or unless something was true. The outcome. What you learned, and what you are going to do next.',
+        ask: 'Write your own walk-through of your project in twelve sentences or more, with the seven blocks in order. The project: what it is and who it is for. Your part: what you have been working on, since when, and what you have built. How it works: first, then, the part that does the main job, finally. A problem: what you were doing when it happened, and why. A choice: the two options, what you chose, and when it stays safe, with "as long as" or "unless". The outcome. What you learned, and what you are going to do next.',
         min: 12,
         need: [
           {
@@ -2547,7 +2549,7 @@
           { label: 'The third form after is and was: "is sent", "was written"', any: ['is send', 'are send', 'was wrote', 'were wrote', 'was send'] },
           {
             label: 'Report with "said that" or "told me that": never "said me", "told that he", "told to me"',
-            any: ['said me', 'said to me that', 'told that he', 'told that she', 'told that the', 'told that we', 'told that they', 'told that i', 'she told to me', 'he told to me', 'they told to me'],
+            any: ['said me', 'he told that', 'she told that', 'they told that', 'lead told that', 'manager told that', 'she told to me', 'he told to me', 'they told to me'],
           },
           { label: '"In my view" or "I think", never "according to me"', any: ['according to me'] },
           { label: 'Inside a sentence, plain order: "tell me where the file is", "know when the panel is"', any: ['tell me where is', 'tell me what does', 'know where is', 'know when is', 'know what does'] },
@@ -2555,7 +2557,7 @@
           { label: '"my time here", never "my journey" in a work answer; "unique", never "very unique"', any: ['my journey', 'very unique'] },
           { label: "\"Why don't we\", \"I suggest we\": never \"why not we\" or \"suggest you to\"", any: ['why not we', 'suggest you to', 'suggested you to', 'suggest to use', 'suggested to use'] },
         ],
-        model: "I work on the booking app of a bus company in Bengaluru. It's an Android app for people who travel between cities. I've been working on the seat map since February, and so far I've built the seat picker and the offline tickets. Here's how it works. First, the app asks the server for the seats on one bus. Then the seat service checks the bookings, and the cache, which keeps each answer for one minute, sends the list back. The payment service is the part that holds a seat for ten minutes. Finally, the app draws the free seats in green. Once, I was testing on a slow network when two people booked the same seat. It happened because the app held the seat after the payment, so we moved the hold to the start. We had two options: lock the seat in the database, or hold it in the cache. We chose the cache, as long as a hold lasted only ten minutes. The fix was released in March. The outcome: no double bookings in three months, and a faster seat map. I learned that a race needs a test, not a guess. Next, I'm going to add the seat prices to the map.",
+        model: "I work on the booking app of a bus company in Bengaluru. It's an Android app for people who travel between cities. I've been working on the seat map since February, and so far I've built the seat picker and the offline tickets. Here's how it works. First, the app asks the server for the seats on one bus. Then the seat service checks the bookings, and the cache, which keeps each answer for one minute, sends the list back. The payment service is the part that holds a seat for ten minutes. Finally, the app draws the free seats in green. Once, I was testing on a slow network when two people booked the same seat. It happened because the app held the seat after the payment, so we moved the hold to the start. We had two options: lock the seat in the database, or hold it in the cache. We chose the cache, which is safe as long as a hold lasts only ten minutes. The fix was released in March. The outcome: no double bookings in three months, and a faster seat map. I learned that a race needs a test, not a guess. Next, I'm going to add the seat prices to the map.",
       },
       mission: "Walk one person through your project in two minutes: a colleague, a friend or the talk partner. Then record it once more and keep the recording beside your Stage 1 'after'. It is your Stage 2 'after'.",
     },

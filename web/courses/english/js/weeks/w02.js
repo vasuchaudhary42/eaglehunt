@@ -212,7 +212,7 @@
             ex: ['We discuss big problems after the meeting.', 'Can we discuss the design today?'],
             with: ['discuss a problem', 'discuss it with the team', 'discuss the plan'],
             trap: { wrong: 'We discuss about the design every Wednesday.', right: 'We discuss the design every Wednesday.', note: 'No "about" after "discuss": the word already means "talk about". The second part is strong: dis-CUSS.' },
-            quiz: { t: 'fix', wrong: 'Can we discuss about the release plan?', answers: ['Can we discuss the release plan?', 'Can we talk about the release plan?'], why: 'No "about" after "discuss". Only "talk" takes "about".' },
+            quiz: { t: 'fix', wrong: 'Can we discuss about the release plan?', answers: ['Can we discuss the release plan?', 'Can we talk about the release plan?'], why: 'No "about" after "discuss". If you want "about", use "talk": talk about the plan.' },
             review: [
               {
                 t: 'choose',
@@ -236,7 +236,7 @@
             with: ['a small task', 'finish a task', 'assign a task'],
             trap: {
               wrong: 'I have many works today.',
-              right: 'I have many tasks today.',
+              right: 'I have a lot of tasks today.',
               note: '"work" has no plural and takes no "a". Count with "task": three tasks. Or say "a lot of work". "task" is one short part: say the s and the k.',
             },
             quiz: { t: 'choose', q: 'I have ___ today.', options: ['many works', 'a lot of work', 'a lot of works'], answer: 1, why: '"work" has no plural: a lot of work.' },
@@ -836,7 +836,7 @@
             trap: {
               wrong: 'The release is as per schedule.',
               right: 'The release is on schedule.',
-              note: 'Say "on schedule", "behind schedule" or "ahead of schedule". The first part is strong: SCHED-ule. "SHED-yool" and "SKED-jool" are both right.',
+              note: '"as per schedule" is an Indian habit. Say "on schedule", "behind schedule" or "ahead of schedule". The first part is strong: SCHED-ule. "SHED-yool" and "SKED-jool" are both right.',
             },
             quiz: { t: 'fill', q: 'The project is two days ___ schedule. We need more time.', answers: ['behind'], why: 'Later than the plan is "behind schedule".' },
             review: [{ t: 'fix', wrong: 'The work is as per schedule.', answers: ['The work is on schedule.'], why: 'The phrase is "on schedule", not "as per schedule".' }, { t: 'stress', w: 'schedule', syl: ['sched', 'ule'], answer: 0 }],
@@ -845,7 +845,7 @@
         sound: {
           id: 's-z',
           part: 3,
-          tip: 'After s, sh, ch and x the ending is a whole extra part, said "iz": fix-es, finish-es, watch-es. Today all three endings meet in one sentence.',
+          tip: 'After s, z, sh, ch, x and j sounds the ending is a whole extra part, said "iz": fix-es, finish-es, watch-es, chang-es. Today all three endings meet in one sentence.',
           inText: ['knows', "team's", 'habits', 'starts', 'speaks', 'misses', 'waits', 'watches', 'takes', 'minutes', 'says', 'rushes', 'notices', 'smiles', 'Wednesdays', 'laughs'],
           pairs: [
             { t: 'hear', say: 'prize', options: ['price', 'prize'], answer: 1 },
@@ -1406,7 +1406,7 @@
             means: 'With each other; not alone.',
             ex: ['They are doing that work together.', 'Can we look at this error together?'],
             with: ['work together', 'look at it together', 'all together'],
-            trap: { wrong: 'We both together test every release.', right: 'We test every release together.', note: '"together" goes at the end, and it needs no "both" before it. The second part is strong: to-GETH-er.' },
+            trap: { wrong: 'We both together test every release.', right: 'We test every release together.', note: '"together" usually goes after the action and the thing, and "both" adds nothing to it. The second part is strong: to-GETH-er.' },
             quiz: {
               t: 'order',
               tiles: ['Kavita', 'and', 'I', 'review', 'the', 'code', 'together'],
@@ -1551,10 +1551,10 @@
               },
               {
                 they: 'OK. And when do you want to finish?',
-                ask: 'Say you want to finish all three bugs by Thursday.',
+                ask: 'Say you want to fix all three bugs by Thursday.',
                 need: [
                   {
-                    label: 'Say what you want: "I want to finish"',
+                    label: 'Say what you want: "I want to fix"',
                     any: ['want to finish', 'want to close', 'want to fix', 'plan to finish', 'hope to finish'],
                   },
                   { label: 'Give the day: Thursday', any: ['thursday'] },
@@ -1563,8 +1563,8 @@
                   { label: 'Say "I want", never "I am wanting"', any: ['am wanting'] },
                   { label: 'A deadline takes "by": "by Thursday"', any: ['till thursday', 'until thursday'] },
                 ],
-                model: 'I want to finish all three bugs by Thursday.',
-                bad: ['I am wanting to finish them by Thursday.', 'I want to finish all three till Thursday.'],
+                model: 'I want to fix all three bugs by Thursday.',
+                bad: ['I am wanting to fix them by Thursday.', 'I want to fix all three till Thursday.'],
               },
             ],
             end: 'Fine. Talk to Tarun first: he knows that service. Then come to me for the access.',
@@ -1581,7 +1581,7 @@
             "I *don't understand | the *third one | yet.",
             'I *think | it comes from | the *auth service.',
             'I *need access | to that service, | and I need | *thirty minutes | with Varsha.',
-            'I *want to finish | all three bugs | by *Thursday."',
+            'I *want to fix | all three bugs | by *Thursday."',
             'Kavita *nods.',
             '"*Clear update. | *Thank you," | she says.',
             'Vikram *breathes out: | six sentences, | and *nothing | is missing.',
@@ -1590,9 +1590,9 @@
             { q: 'Which bug does Vikram not understand yet?', options: ['The first one', 'The third one', 'All three'], answer: 1, why: "He knows the reason for two of them, and says: \"I don't understand the third one yet.\"" },
             {
               q: 'What does Vikram want to do by Thursday?',
-              options: ['Finish all three bugs', 'Get access to the auth service', 'Meet Varsha for thirty minutes'],
+              options: ['Fix all three bugs', 'Get access to the auth service', 'Meet Varsha for thirty minutes'],
               answer: 0,
-              why: 'He says: "I want to finish all three bugs by Thursday." The access and the time with Varsha are what he needs for that.',
+              why: 'He says: "I want to fix all three bugs by Thursday." The access and the time with Varsha are what he needs for that.',
             },
           ],
         },
@@ -1609,11 +1609,11 @@
             "I don't understand the third one yet",
             'I need access to that service',
             'I need thirty minutes with Varsha',
-            'I want to finish all three bugs by Thursday',
+            'I want to fix all three bugs by Thursday',
           ],
           points: [
             'Some verbs are not actions. They say what is in your head or what is yours: know, understand, need, want, like, believe, and have when it means "own".',
-            'These verbs keep the simple form even for right now: "I know the answer", never "I am knowing the answer".',
+            'These verbs keep the simple form even for right now: "I know the answer", never "I am knowing the answer". You may hear "I\'m needing" in casual talk, but at work the simple form is the safe choice.',
             "For \"not\" and for questions they take do and does, like any simple verb: \"I don't understand this error.\" \"Does she need access?\"",
             '"have" takes -ing only when it is an action: "We are having lunch." For what is yours, no -ing: "I have two tasks."',
             'A good update uses both forms side by side: "I am fixing the form, and I need access to the server."',
@@ -1750,7 +1750,7 @@
             syl: ['want'],
             stress: 0,
             means: 'To wish to have something or to do something.',
-            ex: ['I want to finish all three bugs by Thursday.', 'Kavita wants you to check the logs.'],
+            ex: ['I want to fix all three bugs by Thursday.', 'Kavita wants you to check the logs.'],
             with: ['want to finish', 'want you to check', 'do you want'],
             trap: { wrong: 'I want that you check my code.', right: 'I want you to check my code.', note: 'After "want" comes the person, then "to" and the verb. There is no "that", and "want" never takes -ing.' },
             quiz: { t: 'fix', wrong: 'Kavita wants that I test the form.', answers: ['Kavita wants me to test the form.'], why: 'After "want" comes the person, then "to": wants me to test.' },
@@ -1788,7 +1788,7 @@
             syl: ['by'],
             stress: 0,
             means: 'Not later than a time or a day.',
-            ex: ['I want to finish all three bugs by Thursday.', 'Please send the file by five.'],
+            ex: ['I want to fix all three bugs by Thursday.', 'Please send the file by five.'],
             with: ['by Thursday', 'by the end of the day', 'by tomorrow morning'],
             trap: { wrong: 'I can finish it till Thursday.', right: 'I can finish it by Thursday.', note: '"by Thursday" means on Thursday or before it. "till" says how long something goes on: "I am on leave till Thursday."' },
             quiz: { t: 'choose', q: 'The release is on Friday. Please send me the file ___ Thursday evening.', options: ['by', 'till'], answer: 0, why: 'Thursday evening is the last moment for the file, so: by.' },

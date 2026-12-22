@@ -88,7 +88,7 @@
             'Our team is *very *small: | there are *five of us.',
             'We build a *travel app, | and I write the code | for the *search *view.',
             'My manager is *Vivian *West.',
-            'She is a *warm | and very *wise *woman.',
+            'She is *warm, | and a *very good *listener.',
             'Every *Wednesday | we have a *review, | and everyone is *welcome | to give *advice.',
           ],
           questions: [
@@ -103,7 +103,7 @@
           from: 'I am a web developer.',
           wrong: 'Myself Vikram. I am developer.',
           right: "I'm Vikram. I'm a developer.",
-          inText: ['I am a web developer', 'Our team is very small', 'there are five of us', 'My manager is Vivian West', 'She is a warm and very wise woman', 'everyone is welcome'],
+          inText: ['I am a web developer', 'Our team is very small', 'there are five of us', 'My manager is Vivian West', 'She is warm', 'everyone is welcome'],
           points: [
             'Start with "I\'m" or "My name is", not "Myself". "Myself" comes later in a sentence: "I fixed it myself."',
             '"am" goes with I. "is" goes with he, she, it or one name. "are" goes with we, you and they.',
@@ -169,7 +169,7 @@
             quiz: { t: 'choose', q: 'Which one sounds more natural?', options: ['Please do the review of my code.', 'Please review my code.'], answer: 1, why: 'Use "review" as the verb: review my code.' },
             review: [
               { t: 'stress', w: 'review', syl: ['re', 'view'], answer: 1 },
-              { t: 'order', tiles: ['we', 'have', 'a', 'code', 'review', 'every', 'Friday'], answers: ['We have a code review every Friday.'], why: 'The order is: who, have, what, when.' },
+              { t: 'order', tiles: ['we', 'have', 'a', 'code', 'review', 'every', 'Friday'], answers: ['We have a code review every Friday.', 'Every Friday we have a code review.'], why: 'The order is: who, have, what, when.' },
             ],
           },
           {
@@ -180,7 +180,7 @@
             trap: { wrong: 'He gave me many advices.', right: 'He gave me a lot of advice.', note: 'The verb is "advise", with a z sound: "I advise you to test it."' },
             quiz: { t: 'choose', q: 'Which one is right?', options: ['Can you give me an advice?', 'Can you give me some advice?'], answer: 1, why: '"advice" takes no "an" and no -s. Say: some advice, or a piece of advice.' },
             review: [
-              { t: 'fix', wrong: 'He gave me many advices.', answers: ['He gave me a lot of advice.', 'He gave me lots of advice.', 'He gave me much advice.', 'He gave me some advice.'], why: '"advice" has no plural: a lot of advice.' },
+              { t: 'fix', wrong: 'He gave me many advices.', answers: ['He gave me a lot of advice.', 'He gave me lots of advice.', 'He gave me some advice.', 'He gave me a lot of good advice.'], why: '"advice" has no plural: a lot of advice.' },
               { t: 'choose', q: 'I ___ you to test it first.', options: ['advice', 'advise'], answer: 1, why: 'The verb is "advise", with a z sound. "advice" is the noun.' },
             ],
           },
@@ -200,7 +200,7 @@
         sound: {
           id: 'v-w', part: 1,
           tip: 'First train your ear. You cannot say a difference that you cannot hear.',
-          inText: ['Vikram', 'Verma', 'web', 'developer', 'work', 'Vadodara', 'very', 'five', 'We', 'travel', 'view', 'Vivian', 'West', 'warm', 'wise', 'woman', 'Wednesday', 'review', 'welcome', 'advice'],
+          inText: ['Vikram', 'Verma', 'web', 'developer', 'work', 'Vadodara', 'very', 'five', 'We', 'travel', 'view', 'Vivian', 'West', 'warm', 'Wednesday', 'review', 'welcome', 'advice'],
           pairs: [
             { t: 'hear', say: 'west', options: ['vest', 'west'], answer: 1 },
             { t: 'hear', say: 'vet', options: ['vet', 'wet'], answer: 0 },
@@ -362,7 +362,7 @@
             means: 'A little afraid before something important.',
             ex: ['He is a little nervous in his first week.', "I'm nervous about the interview."],
             with: ['nervous about something', 'a little nervous', 'feel nervous'],
-            trap: { wrong: 'I am tensed about the demo.', right: 'I am nervous about the demo.', note: '"tensed" is not used this way. Say "nervous", or "tense".' },
+            trap: { wrong: 'I am tensed about the demo.', right: 'I am nervous about the demo.', note: '"I am tensed" is an Indian habit; outside India it sounds wrong. Say "nervous", or "tense" with no -d.' },
             quiz: { t: 'choose', q: 'Which one is right?', options: ["I'm tensed about the interview.", "I'm nervous about the interview."], answer: 1, why: 'Say "nervous" (or "tense"), not "tensed".' },
             review: [
               { t: 'fill', q: 'She is nervous ___ the client call.', answers: ['about', 'before'], why: 'The phrase is "nervous about something".' },
@@ -449,7 +449,7 @@
           ask: [
             { q: 'Are you a tester?', yes: 'Yes, I am.', no: "No, I'm not. I'm a ___." },
             { q: 'Is your team big?', yes: 'Yes, it is. There are ___ of us.', no: "No, it isn't. There are ___ of us." },
-            { q: 'Is your manager in your city?', yes: 'Yes, she is.', no: "No, he isn't. He is in ___." },
+            { q: 'Is your manager in your city?', yes: 'Yes, she is.', no: "No, she isn't. She's in ___." },
           ],
           secs: 40,
           checklist: ['After "yes" I used the full form: "Yes, I am"', 'After "no" I used "not": "I\'m not", "it isn\'t"', 'My v and my w sounded different'],
@@ -748,7 +748,7 @@
             { k: 'k02', t: 'choose', q: 'He is ___ good tester. We have four good testers.', options: ['a', 'the'], answer: 0, why: 'He is one of four, so: a good tester.' },
             { k: 'k03', t: 'fix', wrong: 'She is good team lead.', answers: ['She is a good team lead.'], why: 'A job word with a word like "good" before it needs "a": a good team lead.' },
             { k: 'k04', t: 'place', words: ['I', 'work', 'in', 'IT', 'department.'], gap: 3, word: 'the', why: 'A company has one IT department: the IT department.' },
-            { k: 'k05', t: 'fill', q: 'The answer is in ___ project document.', answers: ['the'], why: 'Both people know which document: the project document.' },
+            { k: 'k05', t: 'fill', q: 'The answer is in ___ project document.', answers: ['the', 'our'], why: 'Both people know which document: the project document.' },
             { k: 'k06', t: 'fix', wrong: 'The Kavita is my lead.', answers: ['Kavita is my lead.'], why: 'No "the" before the name of a person.' },
             { k: 'k07', t: 'order', tiles: ['I', 'have', 'a', 'question', 'about', 'the', 'login', 'page'], answers: ['I have a question about the login page.'], why: 'A new question: "a". The one login page: "the".' },
             { k: 'k08', t: 'dictate', say: 'Who is the owner of this page?', why: 'A page has one owner: the owner.' },
@@ -777,7 +777,7 @@
             trap: { wrong: 'I messaged to her.', right: 'I messaged her.', note: 'No "to" after the verb "message". You can also say: "I sent her a message."' },
             quiz: { t: 'choose', q: 'Which one is right?', options: ['I will message to you.', 'I will message you.'], answer: 1, why: 'No "to" after "message": I will message you.' },
             review: [
-              { t: 'order', tiles: ['I', 'sent', 'her', 'a', 'message', 'on', 'Thursday'], answers: ['I sent her a message on Thursday.'], why: 'The order is: sent, who, what, when.' },
+              { t: 'order', tiles: ['I', 'sent', 'her', 'a', 'message', 'on', 'Thursday'], answers: ['I sent her a message on Thursday.', 'On Thursday I sent her a message.'], why: 'The order is: sent, who, what, when.' },
               { t: 'stress', w: 'message', syl: ['mes', 'sage'], answer: 0 },
             ],
           },
@@ -786,7 +786,7 @@
             means: 'What you ask when you want to know something.',
             ex: ['I have a question about the payment page.', 'Good question!'],
             with: ['ask a question', 'a quick question', 'answer a question'],
-            trap: { wrong: 'I have a doubt.', right: 'I have a question.', note: 'In English a "doubt" means you think something may be wrong. When you want to ask, say "question".' },
+            trap: { wrong: 'I have a doubt.', right: 'I have a question.', note: '"I have a doubt" is an Indian habit. Elsewhere a "doubt" means you think something may be wrong, so the listener hears a complaint. When you want to ask, say "question".' },
             quiz: { t: 'choose', q: 'You did not understand one step. What do you say?', options: ['I have a doubt.', 'I have a question.'], answer: 1, why: 'When you want to ask something, it is a question.' },
             review: [
               { t: 'fix', wrong: 'I have one doubt about the design.', answers: ['I have a question about the design.', 'I have one question about the design.'], why: 'You want to ask something, so it is a question.' },
@@ -1194,7 +1194,7 @@
             trap: { wrong: 'My family members are four.', right: 'There are four of us in my family.', note: 'Count the people with "There are ... of us". The first part is strong: FAM-i-ly.' },
             quiz: { t: 'choose', q: 'Which one is right?', options: ['My family members are five.', 'There are five of us in my family.'], answer: 1, why: 'Count people with "There are five of us".' },
             review: [
-              { t: 'order', tiles: ['there', 'are', 'four', 'of', 'us', 'in', 'my', 'family'], answers: ['There are four of us in my family.'], why: 'The order is: there are, how many, of us, where.' },
+              { t: 'order', tiles: ['there', 'are', 'four', 'of', 'us', 'in', 'my', 'family'], answers: ['There are four of us in my family.', 'In my family there are four of us.'], why: 'The order is: there are, how many, of us, where.' },
               { t: 'stress', w: 'family', syl: ['fam', 'i', 'ly'], answer: 0 },
             ],
           },

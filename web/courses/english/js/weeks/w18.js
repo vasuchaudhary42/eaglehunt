@@ -74,7 +74,7 @@
             'On *Tuesday morning | Vidya *finds a bug: | after an *iPhone login, | the *saved searches are *gone.',
             "\"It's *not a UI bug. | The *login API | *drops the *session.\"",
             "The *fix needs a *small change | in *Tarun's auth service.",
-            'Neha *shows him her *draft to Tarun: | *urgent in the *subject, | *kindly in the *first line, | *no time | and *no thanks.',
+            'Neha *shows *Vikram her *draft to Tarun: | *urgent in the *subject, | *kindly in the *first line, | *no time | and *no thanks.',
             '"*Urgent tells him *nothing," | says Vikram. | "*By four | tells him *everything."',
             "\"And we don't *need *kindly. | A *clear question | is *polite enough.\"",
             'They *write it *together: | "Hi Tarun, | could you *please look at the *session change *today?',
@@ -304,13 +304,13 @@
             trap: {
               wrong: 'Please fix this on urgent basis.',
               right: 'Please fix this today, by four.',
-              note: '"On urgent basis" is not English: say "urgently", or better, give the time. "Very urgent" says little; "by four" says it all. The first part is strong: UR-gent.',
+              note: '"on urgent basis" is missing its "a", and "on an urgent basis" is heavy: say "urgently", or better, give the time. "Very urgent" says little; "by four" says it all. The first part is strong: UR-gent.',
             },
             quiz: {
               t: 'fix',
               wrong: 'Please share the logs on urgent basis.',
               answers: ['Please share the logs urgently.', 'Please share the logs today.', 'Please share the logs as soon as possible.', 'Please send the logs urgently.', 'Please share the logs on an urgent basis.'],
-              why: '"on urgent basis" is not English. Say "urgently", or give the time.',
+              why: '"on urgent basis" is missing its "a". Say "urgently", or give the time.',
             },
             review: [
               { t: 'choose', q: 'Which line tells Tarun the most?', options: ['This is very urgent.', 'I need it by four today.'], answer: 1, why: 'A time tells him exactly how soon. "very urgent" leaves him to guess.' },
@@ -416,7 +416,7 @@
             '"Asking *ten times | with *no time | *is."',
             '"So *when do you *chase?" | "When the *time | has *passed."',
             '"Do you know | *whether he has *read it?"',
-            '"He *has: | *two blue *ticks. | A *response will *come."',
+            '"He *has: | *two blue *ticks. | You\'ll *get a *response | *soon."',
             'Neha *adds Tarun | to her *mail. | "Can you tell me | *how he *spells *Kapoor? | K, | A, | P, | U, | R?"',
             '"*No," | says Vikram, | *slowly. | "K, | A, | P, | *double O, | R."',
             "At *four, | Tarun *writes: | \"*Five o'clock.\"",
@@ -885,7 +885,7 @@
               k: 'k01',
               t: 'choose',
               q: 'Your first mail to a client you have never met, Ms Joshi. Which greeting fits?',
-              options: ['Hey Zoya!', 'Dear Ms Joshi,', 'Respected madam,'],
+              options: ['Hey there!', 'Dear Ms Joshi,', 'Respected madam,'],
               answer: 1,
               why: 'A first mail is formal: "Dear" and the name. "Hey" is for friends, and "Respected madam" is an Indian letter habit that sounds odd abroad.',
             },
@@ -1062,7 +1062,7 @@
             trap: {
               wrong: 'Sorry for the inconvinience.',
               right: 'Sorry for the inconvenience.',
-              note: 'Spelt with "ven" in the middle, like "convenient". "Sorry for the inconvenience caused" is correct but stiff; "sorry for the trouble" sounds human. Strong part: in-con-VEN-ience.',
+              note: 'Spelt with "ven" in the middle, like "convenient". "Sorry for the inconvenience caused" is correct but stiff; "sorry for the trouble" sounds human. Strong part: in-con-VEE-nience.',
             },
             quiz: { t: 'choose', q: 'Which spelling is right?', options: ['inconvinience', 'inconveniance', 'inconvenience'], answer: 2, why: 'It is "con-ven-ience", the same as in "convenient": e after v, and -ence at the end.' },
             review: [
@@ -1090,7 +1090,7 @@
               answer: 1,
               why: 'In a version each number is read whole. 2.10 comes after 2.9, so it is "two point ten".',
             },
-            { t: 'choose', q: 'How do you say @ in an e-mail address?', options: ['at', 'at the rate'], answer: 0, why: '"at" is said everywhere. "at the rate" is an Indian habit that a reader abroad will not follow.' },
+            { t: 'choose', q: 'How do you say @ in an e-mail address?', options: ['at', 'at the rate'], answer: 0, why: '"at" is said everywhere. "at the rate" is an Indian habit that a listener abroad will not follow.' },
             {
               t: 'choose',
               q: 'How do you say _ in "qa_team"?',
@@ -1974,7 +1974,7 @@
             'Thank you for your *patience | since the *beginning of the week."',
             '"*Yesterday," | says Neha, | "you spelled *received wrong."',
             "\"And *today | I *didn't.\"",
-            'Zoya *answers: | "Thank you for telling us on *Tuesday, | not on *Monday."',
+            'Zoya *answers: | "Thank you for telling us on *Tuesday, | not on *release day."',
             'Then *Vivian forwards a line | from Rahul *Iyer: | a short *design note | on the booking *e-mails, | before the *panel.',
           ],
           questions: [
@@ -1990,7 +1990,7 @@
               q: 'What does Zoya thank the team for?',
               options: ['Telling her about the delay early', 'Releasing on Monday as planned', 'Fixing the bug in one day'],
               answer: 0,
-              why: 'She writes: "Thank you for telling us on Tuesday, not on Monday." The bad news came early.',
+              why: 'She writes: "Thank you for telling us on Tuesday, not on release day." The bad news came early.',
             },
           ],
         },
@@ -2005,8 +2005,8 @@
           points: [
             'The action is two words, and the thing is one: "Log in with your e-mail" but "the login page"; "Set up the server" but "the setup".',
             '"back up" and "every day" work the same way: "We back up the database every day" but "the nightly backup" and "my everyday laptop".',
-            'i before e, except after c: "receive", "received", but "believe" and "piece".',
-            'When the strong part is at the end, the last letter doubles: ocCURRED, beGINNING. When it is not, it stays single: VISited, OPENed.',
+            'i before e, except after c: "receive", "received", but "believe" and "piece". The rule has exceptions, such as "their" and "weird": learn those by sight.',
+            'When the strong part is at the end, the last letter doubles: ocCURRED, beGINNING. When it is not, it stays single: VISited, OPENed. British spelling also doubles a final l: cancelled, travelled.',
             'Learn the rest by sight: "until" has one l, "separate" has an a in the middle, "definitely" has no a.',
           ],
           anim: {

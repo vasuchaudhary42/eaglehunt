@@ -482,14 +482,14 @@
                   { label: 'Say what moves: the release date', any: ['tuesday', 'release', 'date', 'phase two', 'later'] },
                 ],
                 avoid: [
-                  { label: 'No "will" in the "if" part', any: ['if we will', 'if you will'] },
+                  { label: 'No "will" in the "if" part', any: ['if we will'] },
                   { label: '"unless" already means "if not": no "don\'t" after it', any: ['unless we do not', 'unless you do not'] },
                 ],
                 model: 'We can add photos if we move the full release to Tuesday the twelfth.',
                 bad: ['Yes, we will add them.', 'We can add photos if we will move the date.'],
               },
             ],
-            end: 'Put it in an e-mail. I\'ll think about it.',
+            end: 'All right. Put both options in an e-mail, and I\'ll think about it.',
             why: 'Pushback that keeps the client: a clear no, an offer with a date, and a yes that names its price.',
           },
         ],
@@ -502,7 +502,7 @@
             '"Hi Sam, | *thanks for *agreeing to the *pilot.',
             'We *can add *photos | if we *move the *full release | to *Tuesday the *twelfth of *August.',
             "*Unless we *reduce something *else, | photos *won't *fit | by the *eighth.",
-            'Could we *keep phase *one | to *price and *link, | and add *photos | in phase *two?',
+            'Could we *keep phase *one | to the *price and a *link, | and add *photos | in phase *two?',
             'That *keeps the *pilot on the *thirtieth | and the *full release | on the *eighth.',
             "I'm *flexible on the *order; | I'm *not flexible on *testing.",
             "As *long as every alert is *tested, | I'm *happy to *negotiate the *rest | on a *call.",
@@ -538,7 +538,7 @@
           inText: [
             'We can add photos if we move the full release to Tuesday the twelfth of August',
             "Unless we reduce something else, photos won't fit by the eighth",
-            'Could we keep phase one to price and link, and add photos in phase two',
+            'Could we keep phase one to the price and a link, and add photos in phase two',
             "As long as every alert is tested, I'm happy to negotiate the rest on a call",
           ],
           points: [
@@ -731,7 +731,7 @@
             syl: ['phase'],
             stress: 0,
             means: 'One stage of a piece of work that is done in parts.',
-            ex: ['Could we keep phase one to price and link, and add photos in phase two?', 'We will release the app in two phases.'],
+            ex: ['Could we keep phase one to the price and a link, and add photos in phase two?', 'We will release the app in two phases.'],
             with: ['phase one', 'in phases', 'the first phase'],
             trap: {
               wrong: 'We will release it phase-wise.',
@@ -859,7 +859,7 @@
           },
           {
             t: 'upgrade',
-            ask: 'To Neha in code review: her price check job works, but it is one long function with no tests',
+            ask: 'To Neha in code review: her photo job for phase two works, but it is one long function with no tests',
             plain: 'Your code is bad. Do like this only.',
             answers: [
               'What worked well was the logic, and your logs are clear. One thing I\'d change is the size: could we split this function into three?',
@@ -885,7 +885,7 @@
           title: 'Two hundred lines',
           names: ['Neha', 'Vikram'],
           text: [
-            "On *Wednesday, | Neha's *price check job | is *ready for *review.",
+            "On *Wednesday, | Neha's *photo job for phase *two | is *ready for *review.",
             'It *works, | but it is *one *long *function | with *no *tests.',
             '"I can *take *criticism," | she says.',
             'Vikram *wants his *feedback | to be *constructive, | not *harsh.',
@@ -894,7 +894,7 @@
             'Could we *split it | into *three?"',
             "\"So it's *bad,\" | says Neha.",
             "\"*No, | it *works. | It might be *easier to *test | if it's *smaller.",
-            'And have you *thought about | *adding a *test | for a price that goes *up?"',
+            'And have you *thought about | *adding a *test | for a hotel with *no *photos?"',
             "\"That's *fair,\" | she says.",
             'He *remembers his *first *review of her code | in *April, | when his *comments sounded like *orders, | and he *adds some *praise.',
             '"Your *names are *better | than *mine were | at your *stage."',
@@ -930,7 +930,7 @@
             "Say the change softly: \"One thing I'd change is the name of this function.\" \"Could we split it into two?\"",
             '"It might be clearer if..." and "Have you thought about adding...?" leave the choice with the writer. After "about", use the -ing form.',
             'Talk about the code, not the person: "This function is hard to read", never "You write bad code".',
-            'To show a way, say "Try it like this" or "Do it this way". "Do like this only" is not English: it needs "it", and "only" adds nothing.',
+            'To show a way, say "Try it like this" or "Do it this way". "Do like this only" is an Indian habit: elsewhere it sounds wrong, because English needs "it" and "only" adds nothing.',
           ],
           anim: {
             kind: 'frames',
@@ -990,7 +990,7 @@
               t: 'fix',
               wrong: 'For the date format, do like this only.',
               answers: ['For the date format, do it like this.', 'For the date format, do it this way.', 'For the date format, try it like this.', 'For the date format, try it this way.'],
-              why: 'English needs "it": "do it like this". The "only" at the end adds nothing in English.',
+              why: '"Do like this only" is an Indian habit. Standard English needs "it": "do it like this", and the "only" adds nothing.',
             },
             {
               k: 'k04',
@@ -1171,7 +1171,7 @@
               answer: 0,
               why: '"better" is the praise, so it is strong. "than" is a small word: quick and weak.',
             },
-            { t: 'stress', w: 'goes up', syl: ['goes', 'up'], answer: 1 },
+            { t: 'stress', w: 'into three', syl: ['into', 'three'], answer: 1 },
           ],
           say: [
             { t: 'say', text: 'What worked well was the logic, | and the logs are clear.' },
@@ -1217,7 +1217,7 @@
           {
             t: 'build',
             start: 'I\'ll say what I\'m checking.',
-            why: '"Next time" needs no "from". After "what", keep the plain order: "what I\'m checking", not "what am I checking".',
+            why: '"From next time" is an Indian habit: say "next time". After "what", keep the plain order: "what I\'m checking", not "what am I checking".',
             steps: [
               {
                 add: 'next time',
@@ -1296,7 +1296,7 @@
           points: [
             "Thank first, in one line. \"feedback\" takes no -s and no \"a\": \"Thank you for the feedback.\" For one comment, say \"That's a useful point.\"",
             "Agree with what is true, and name it: \"You're right about the tests.\" Then stop: a long reason here sounds like a defence.",
-            "Say what you will do with \"Next time, I'll...\" and no \"from\": \"Next time, I'll run it with an example first.\"",
+            "Say what you will do: \"Next time, I'll run it with an example first.\" Leave out the \"from\": \"from next time\" is an Indian habit.",
             'Ask one question to learn more: "Could you give me an example?", never "Give me example."',
             "If a point is not true, still thank first, then give the fact calmly: \"Thanks. The tests did run: I've attached the log.\"",
           ],
@@ -1478,7 +1478,7 @@
             trap: {
               wrong: 'From next time, I will add the test cases.',
               right: 'Next time, I will add the test cases.',
-              note: '"next time" needs no "from". For every time after today, say "from now on"; "next time onwards" is not English. "time" is the strong word, as in "next week"; "next" is strong only in a contrast.',
+              note: '"From next time" and "next time onwards" are Indian habits that sound wrong elsewhere. "Next time" is the next occasion; for every time after today, say "from now on". "time" is the strong word, as in "next week"; "next" is strong only in a contrast.',
             },
             quiz: {
               t: 'fix',
@@ -1492,7 +1492,7 @@
                 t: 'fix',
                 wrong: 'Next time onwards, I will send the notes.',
                 answers: ['From now on, I will send the notes.', 'Next time, I will send the notes.'],
-                why: '"Next time onwards" is not English. Say "From now on" or "Next time".',
+                why: '"Next time onwards" is an Indian habit. Say "From now on" or "Next time".',
               },
             ],
           },
@@ -1579,7 +1579,7 @@
                   'Before the release, we should have tested the worker with a slow provider.',
                 ],
                 bad: [
-                  'We should have tested the worker with a slow provider before the release itself.',
+                  'We should has tested the worker with a slow provider before the release.',
                   'We should had tested the worker with a slow provider before the release.',
                 ],
               },
@@ -2030,10 +2030,10 @@
           title: "That wasn't luck",
           names: ['Vizag', 'Sam', 'Vikram'],
           text: [
-            'On *Thursday morning, | the day *after the *pilot, | Vikram *reads the *numbers.',
-            'Price alerts went out | to *two thousand users | in *Vizag *yesterday.',
+            'On *Monday morning, | Vikram *reads the *numbers | from the *pilot.',
+            'On *Wednesday, | price alerts went out | to *two thousand users | in *Vizag.',
             '*One bug turned up | in the *first *hour, | and by *evening | it was *fixed.',
-            "Sam's *campaign started *last *Friday, | and the *full launch | is on the *eighth of *August.",
+            "Sam's *campaign *started on *Friday, | and the *full launch | is on the *eighth of *August.",
             'At *four, | *Sam calls.',
             '"If you had said *yes to *Friday," | he says, | "we would have *launched a *broken feature | in the *middle of my *campaign.',
             "You said *no to me, | and I'm *glad you did.\"",

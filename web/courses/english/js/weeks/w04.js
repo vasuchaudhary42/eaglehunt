@@ -132,7 +132,7 @@
           points: [
             'When the time is finished, such as yesterday or last week, the verb takes -ed. Say "Yesterday I fixed the bug", never "Yesterday I fix the bug".',
             'The -ed form is the same for I, you, he, she, we and they. The past has no -s: "He fixed it", never "He fixeds it".',
-            'A verb that ends in e takes only -d: "change, changed", "close, closed". A short verb like "stop" or "plan" doubles its last letter: "stopped", "planned".',
+            'A verb that ends in e takes only -d: "change, changed", "close, closed". A short verb that ends in one vowel and one consonant doubles that consonant: "stop, stopped", "plan, planned". But never w, x or y: "fixed", "stayed".',
             'A y after a letter like r or p becomes i: "try, tried", "copy, copied". After a vowel the y stays: "deploy, deployed", "stay, stayed".',
           ],
           anim: {
@@ -334,7 +334,7 @@
             quiz: { t: 'fix', wrong: 'Whole team attended the review.', answers: ['The whole team attended the review.', 'All the team attended the review.'], why: '"whole" needs "the" before it: the whole team.' },
             review: [
               { t: 'choose', q: 'Which one is right?', options: ['I checked the logs the whole morning.', 'I checked the logs whole morning.'], answer: 0, why: '"whole" needs "the" before it: the whole morning.' },
-              { t: 'fill', q: 'Rohan fixed small bugs ___ whole week.', answers: ['the', 'his', 'this'], why: '"whole" never stands alone before a time: the whole week.' },
+              { t: 'fill', q: 'Rohan fixed small bugs ___ whole week.', answers: ['the', 'his', 'this', 'that'], why: '"whole" never stands alone before a time: the whole week.' },
             ],
           },
         ],
@@ -401,7 +401,7 @@
               { label: '"It was", never "it were"', any: ['it were', 'reason were'] },
             ],
             bad: ['No, it is a config issue only.', 'No, it were a wrong value in the config.', 'No. Config.'],
-            why: '"Only" at the end is a habit outside India. Put it before what it limits, and answer a "was" question with "was".',
+            why: '"Only" at the end is an Indian habit that puzzles listeners abroad. Put it before what it limits, and answer a "was" question with "was".',
           },
         ],
         story: {
@@ -564,7 +564,7 @@
             },
             quiz: { t: 'choose', q: 'Which one is clearest for a listener abroad?', options: ['We need two minutes only.', 'We only need two minutes.'], answer: 1, why: 'Both are English, but "only" just before the part it limits is the usual place, and the easiest to catch: only need two minutes.' },
             review: [
-              { t: 'choose', q: 'Which one is the usual order?', options: ['It takes only five minutes.', 'It takes five minutes only.'], answer: 0, why: 'Both are said in India, but the standard place for "only" is before the part it limits: only five minutes.' },
+              { t: 'choose', q: 'Which one is the usual order?', options: ['It takes only five minutes.', 'It takes five minutes only.'], answer: 0, why: 'Both are English, but the usual place for "only" is just before the part it limits: only five minutes.' },
               { t: 'fix', wrong: 'Today only I will send the report.', answers: ['I will send the report today.', 'I will send the report later today.', 'I will send the report by the end of today.'], why: '"Today only" sounds like "today and no other day". To promise it today, just say "today".' },
             ],
           },
@@ -1082,7 +1082,7 @@
             trap: {
               wrong: 'I took a demo of the search page for the client.',
               right: 'I gave a demo of the search page to the client.',
-              note: 'The one who shows it "gives" a demo; the client "sees" it. Say DEM-o: the first part is strong, with the e of "bed".',
+              note: '"take a demo" is an Indian habit, and abroad it sounds as if you watched one. The one who shows it "gives" a demo; the client "sees" it. Say DEM-o: the first part is strong, with the e of "bed".',
             },
             quiz: { t: 'choose', q: 'Every Friday Asha ___ a demo of the new work to the client.', options: ['gives', 'takes'], answer: 0, why: 'Asha shows the new work, so she "gives" a demo.' },
             review: [
@@ -1167,7 +1167,7 @@
             means: 'Not good, or not pleasant.',
             ex: ['"That felt bad," he said.', 'I feel bad about the demo.'],
             with: ['feel bad', 'bad news', 'bad at'],
-            trap: { wrong: 'The demo went bad.', right: 'The demo went badly.', note: 'How something went takes "badly": "It went badly." How you feel takes "bad": "I feel bad." One part, with a wide a and the chin down.' },
+            trap: { wrong: 'He explains things very bad.', right: 'He explains things very badly.', note: 'How someone does something takes "badly": "It went badly." How you feel takes "bad": "I feel bad." One part, with a wide a and the chin down.' },
             quiz: { t: 'choose', q: 'Rohan handled the outage ___, and the client was upset.', options: ['bad', 'badly'], answer: 1, why: 'How someone did something takes "badly": handled it badly. "bad" describes a thing: a bad day.' },
             review: [
               { t: 'fix', wrong: 'I am bad in remembering passwords.', answers: ['I am bad at remembering passwords.'], why: 'You are good or bad "at" something, not "in" it.' },
@@ -1590,7 +1590,7 @@
                   { label: 'Name the thing: the Pay button', any: ['button'] },
                   { label: 'Say when: Thursday', any: ['thursday'] },
                 ],
-                avoid: [{ label: 'For a finished time, "changed", not "change"', any: ['i change the', 'i did change'] }],
+                avoid: [{ label: 'For a finished time, "changed", not "change"', any: ['i change the'] }],
                 model: 'I changed the Pay button, and I pushed it on Thursday evening.',
                 bad: ['I change the Pay button on Thursday.', 'Thursday evening.'],
               },
@@ -1742,7 +1742,7 @@
             trap: {
               wrong: 'Tarun learned me the auth service.',
               right: 'Tarun taught me the auth service.',
-              note: 'You learn; the other person teaches you, and its past is "taught". Say "what I learned", not "my learnings". One strong part.',
+              note: 'You learn; the other person teaches you, and its past is "taught". "my learnings" is office jargon; "what I learned" is plainer. One strong part.',
             },
             quiz: { t: 'choose', q: 'Kavita ___ me how to read the logs.', options: ['taught', 'learned'], answer: 0, why: 'The person who shows you teaches: Kavita taught me.' },
             review: [
@@ -1788,7 +1788,7 @@
             trap: {
               wrong: 'I rechecked the logs again.',
               right: 'I checked the logs again.',
-              note: '"re-" in recheck, redo and repeat already means "again", so say it once: "checked it again" or "rechecked it". Say a-GEN, with the e of "bed": the second part is strong.',
+              note: '"re-" in recheck, redo and repeat already means "again", so say it once: "checked it again" or "rechecked it". Say a-GEN, with the e of "bed" (a-GAIN is also heard): the second part is strong.',
             },
             quiz: {
               t: 'fix',

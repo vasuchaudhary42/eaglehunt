@@ -684,12 +684,12 @@
             trap: {
               wrong: 'She explained the problem very calm.',
               right: 'She explained the problem very calmly.',
-              note: 'After an action, use "calmly": explain calmly. After stay, keep or be, use "calm": "I stayed calm." The l is silent: "kahm", one part.',
+              note: 'After an action, use "calmly": explain calmly. After stay, keep or be, use "calm": "I stayed calm." The l is usually silent: "kahm", one part.',
             },
             quiz: { t: 'choose', q: 'Kavita answered the client ___.', options: ['calm', 'calmly'], answer: 1, why: 'It describes how she answered, an action, so "calmly".' },
             review: [
               { t: 'fill', q: 'When the site goes down, try to stay ___ and read the logs first.', answers: ['calm'], why: 'After "stay" comes "calm", not "calmly".' },
-              { t: 'choose', q: 'How do you say "calm"?', options: ['with the l heard: "kalm"', 'with a silent l: "kahm"'], answer: 1, why: 'The l is silent, as in "half" and "walk": "kahm".' },
+              { t: 'choose', q: 'How do you say "calm"?', options: ['with the l heard: "kalm"', 'with a silent l: "kahm"'], answer: 1, why: 'The l is usually silent, as in "half" and "walk": "kahm". Some Americans say it, but "kahm" is understood everywhere.' },
             ],
           },
           {
@@ -899,7 +899,7 @@
             ],
             avoid: [
               { label: 'Not the list everyone says', any: ['hard working', 'quick learner', 'team player'] },
-              { label: '"good at" takes an -ing word', any: ['good in', 'good at find', 'good at solve', 'good at debug'] },
+              { label: 'A skill is "good at" and an -ing word', any: ['good in finding', 'good in debugging', 'good in testing', 'good in solving', 'good in explaining', 'good at find', 'good at solve', 'good at debug'] },
             ],
             bad: ['I am hard-working, a quick learner and a team player.', 'I am good in finding bugs, for example in April.'],
             why: 'Everyone says "hard-working". One strength with one real example is the answer a panel remembers.',
@@ -1059,7 +1059,7 @@
             trap: {
               wrong: 'Can you be little more specific?',
               right: 'Can you be a little more specific?',
-              note: '"a little more" needs its "a". And say spuh-SIF-ik, not like the ocean "Pacific": the middle part is strong, spe-CIF-ic.',
+              note: '"a little more" needs its "a". And start it with a clear "sp": "pacific" is the ocean. The middle part is strong: spuh-SIF-ik.',
             },
             quiz: { t: 'choose', q: 'Which answer is specific?', options: ['I fixed it in two days.', 'I fixed it quite quickly.'], answer: 0, why: '"two days" is a fact the panel can write down. "quite quickly" could mean anything.' },
             review: [
@@ -1153,7 +1153,7 @@
             trap: {
               wrong: 'I did a through check of the code.',
               right: 'I did a thorough check of the code.',
-              note: 'In a quick mail, "thorough" often loses its "o" and becomes "through", which means from one side to the other. Two parts, the first strong: THUH-ruh.',
+              note: 'In a quick mail, "thorough" often loses its "o" and becomes "through", which means from one side to the other. Two parts, the first strong: THUH-ruh in British English, THUR-oh in American.',
             },
             quiz: { t: 'choose', q: 'Vidya did a ___ test of the new filters.', options: ['through', 'thorough'], answer: 1, why: 'Careful and complete is "thorough", in two parts. "through" is about going from one side to the other.' },
             review: [
@@ -1285,7 +1285,7 @@
                 ],
                 avoid: [
                   { label: 'Not the list everyone says', any: ['hard working', 'quick learner', 'team player'] },
-                  { label: '"good at" takes an -ing word', any: ['good in', 'good at find', 'good at solve', 'good at debug'] },
+                  { label: 'A skill is "good at" and an -ing word', any: ['good in finding', 'good in debugging', 'good in testing', 'good in solving', 'good in explaining', 'good at find', 'good at solve', 'good at debug'] },
                 ],
                 model: 'I\'m good at finding the cause of a problem.',
                 bad: ['I\'m hard-working, a quick learner and a team player.', 'I am good in finding bugs.'],

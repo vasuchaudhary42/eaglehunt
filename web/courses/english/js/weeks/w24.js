@@ -175,7 +175,7 @@
             'On *Monday at *ten, | Vikram *joins a *video call | with *Fatima *Shaikh of *HR.',
             '"Vikram, | the *panel has *recommended you | for the *Senior Developer role. | *Congratulations."',
             '"The *offer is a *CTC | of *thirteen lakhs per annum: | *eleven and a half *fixed, | *one and a half *variable, | paid *every year | on your *rating."',
-            'His *current CTC | is *nine and a *half.',
+            'His *current CTC | is *eleven.',
             'His *first *instinct | is to say *thank you | and *yes.',
             'But he *hears *Vivian | in his *head: | "Asking is *not rude. | Asking *badly is."',
             "On *Sunday | he *practised *one line | *aloud: | \"*Based on the *role, | I'm looking for *around *fifteen.\"",
@@ -218,7 +218,7 @@
           ],
           points: [
             "Thanks come first and the number second: \"Thank you for the offer. I'm very happy to get it.\" The number lands better after it.",
-            "A number with no reason sounds like a demand. Put the reason in front with \"based on\": \"Based on the role, I'm looking for around fifteen lakhs.\"",
+            "A number with no reason sounds like a demand. Put the reason in front with \"based on\": \"Based on the role, I'm looking for around fifteen lakhs.\" Know the market first. On a job change in India, 20 to 40 percent over your current CTC is a usual ask; more needs a competing offer or a much bigger role.",
             'Soften the number, not the reason: "around fifteen", "something closer to fifteen". "I was hoping for" sounds polite, and it is still a clear number.',
             '"Expected" needs its word after it: "my expected salary", never "my expected". And say "at least fifteen", not "minimum fifteen".',
             'Ask about one part, not the whole offer: "Is there any flexibility on the fixed part?" A question keeps the talk open.',
@@ -259,7 +259,7 @@
             answer: 0,
             show: 3,
             yes: "Yes: \"Based on the role, I'm looking for around fifteen lakhs.\" The reason comes first.",
-            no: "\"minimum\" makes it a demand, and \"I'm looking for minimum\" is not English. A reason in front, \"based on the role\", makes the number fair.",
+            no: "\"minimum\" makes it a demand, and in a sentence people say \"at least\". A reason in front, \"based on the role\", makes the number fair.",
           },
           drills: [
             {
@@ -291,7 +291,7 @@
               t: 'fix',
               wrong: 'I want minimum fifteen lakhs.',
               answers: ['I want at least fifteen lakhs.', 'I am looking for at least fifteen lakhs.', 'I would like at least fifteen lakhs.', "I'd like at least fifteen lakhs.", 'I want a minimum of fifteen lakhs.'],
-              why: '"minimum" cannot stand alone before a number in a sentence. Say "at least fifteen", or "a minimum of fifteen".',
+              why: '"minimum fifteen" is the short style of a job advert. In a spoken sentence, say "at least fifteen" or "a minimum of fifteen".',
             },
             { k: 'k06', t: 'fill', q: 'I was hoping ___ something closer to twelve lakhs.', answers: ['for'], why: 'You hope "for" a thing: "hoping for something closer".' },
             { k: 'k07', t: 'dictate', say: 'Is there any flexibility on the variable part?', why: 'One part of the offer, asked as a question: "any flexibility on" that part.' },
@@ -323,7 +323,7 @@
                 'Thank you for the offer. Based on my experience, I am looking for around fourteen lakhs.',
                 'Thank you for the offer. Based on my experience, I want a minimum of fourteen lakhs.',
               ],
-              why: '"offer" needs "the" here, because it is the one they just made. "minimum" alone is not English before a number: "at least fourteen".',
+              why: '"offer" needs "the" here, because it is the one they just made. And in a spoken sentence, "at least fourteen", not "minimum fourteen".',
             },
           ],
         },
@@ -340,23 +340,23 @@
             trap: {
               wrong: 'My CTC is thirteen lakhs, so thirteen lakhs will reach my account.',
               right: 'My CTC is thirteen lakhs, but my take-home pay is less.',
-              note: 'CTC counts the variable part, the provident fund and insurance too. Outside India say "total package". Said as three letters, the last one strongest: see-tee-SEE.',
+              note: 'CTC counts the variable part, the provident fund, gratuity and insurance too, and tax comes out of your pay. Compare offers on the fixed part. Outside India say "total package". Said as three letters, the last one strongest: see-tee-SEE.',
             },
             quiz: {
               t: 'choose',
               q: 'Your CTC is twelve lakhs. How much reaches your bank account in a year?',
               options: ['Exactly twelve lakhs', 'Less than twelve lakhs'],
               answer: 1,
-              why: 'CTC also counts the variable part, the provident fund and insurance, so take-home pay is lower.',
+              why: 'CTC also counts the variable part, the company\'s provident fund share and insurance, and tax comes out of what is left. Take-home pay is always lower.',
             },
             review: [
               { t: 'stress', w: 'CTC', syl: ['C', 'T', 'C'], answer: 2 },
               {
                 t: 'choose',
                 q: 'A recruiter in London asks about your pay. Which line can she read without help?',
-                options: ['My CTC is 9.5 LPA.', 'My total package is 950,000 rupees a year.'],
+                options: ['My CTC is 11 LPA.', 'My total package is 1,100,000 rupees a year.'],
                 answer: 1,
-                why: '"CTC", "LPA" and "lakh" are Indian English. Abroad, say "total package" and write the full number.',
+                why: '"CTC", "LPA" and "lakh" are Indian English. Abroad, say "total package" or "total compensation", and write the full number.',
               },
             ],
           },
@@ -597,7 +597,7 @@
           text: [
             'On *Tuesday | *Fatima *calls *back.',
             '"I *spoke to *Rahul | about *flexibility. | He can go to *fourteen: | *twelve and a half *fixed, | *one and a half *variable."',
-            "\"*Fifteen isn't *possible | *this year. | *Still, | that's a *hike | of almost *fifty *percent.\"",
+            "\"*Fifteen isn't *possible | *this year. | *Still, | that's a *hike | of *more than *twenty-five *percent.\"",
             'Vikram *thinks | for a *moment.',
             "\"*Thank you for *checking. | If you could *add a *pay *review | after *six *months, | I'd be *happy | to *accept *fourteen.\"",
             "\"Could we *put it | in the *offer *letter? | I'd like that | in *writing.\"",
@@ -638,7 +638,7 @@
           points: [
             "To ask for a condition, use \"if you could\", and \"I'd\" in the other half. \"If you could make it fifteen, I'd be happy to join.\" Not \"if you will give\".",
             'Turn the request into a question: "Could we add a pay review?" Or: "Would it be possible to start later?" After "possible" comes "to" and the plain verb.',
-            "\"in written\" is not English. Say \"in writing\": \"Could you put that in writing?\" \"I'd like that in writing.\"",
+            "\"in written\" is not English. Say \"in writing\", as in \"Could you put that in writing?\" And on a job change, resign only once the signed offer letter is in your hands.",
             '"a little" needs its "a": "Could you increase it a little?" "increase" also needs "it", the thing you want raised.',
             "When they say no, keep the \"if\" and change what you ask for: \"If fifteen isn't possible, could we add a review after six months?\"",
           ],
@@ -783,7 +783,7 @@
             syl: ['hike'],
             stress: 0,
             means: 'In Indian English, a rise in pay; in Britain people say "pay rise", in America "raise".',
-            ex: ["Still, that's a hike of almost fifty percent.", 'The yearly hike was eight percent this time.'],
+            ex: ["Still, that's a hike of more than twenty-five percent.", 'The yearly hike was eight percent this time.'],
             with: ['salary hike', 'a hike of', 'a good hike'],
             trap: {
               wrong: 'To a manager in London: "When is the salary hike?"',
@@ -800,7 +800,7 @@
             review: [
               {
                 t: 'fill',
-                q: 'Fourteen lakhs from nine and a half is a ___ of almost fifty percent.',
+                q: 'Fourteen lakhs from eleven is a ___ of more than twenty-five percent.',
                 answers: ['hike', 'rise', 'raise', 'jump', 'increase'],
                 why: 'A rise in pay: "hike" in India, "rise" in Britain, "raise" in America.',
               },
@@ -819,7 +819,7 @@
             trap: {
               wrong: 'I am serving notice period.',
               right: 'I am serving my notice period.',
-              note: "\"notice period\" needs \"my\" or \"the\" before it. In Britain people also say \"I'm working my notice\". Strong parts: NO-tice PE-ri-od.",
+              note: "\"notice period\" needs \"my\" or \"the\" before it. In India it is often sixty or ninety days, and a new employer may offer a buyout to shorten it. In Britain people also say \"I'm working my notice\". Strong parts: NO-tice PE-ri-od.",
             },
             quiz: {
               t: 'fix',
@@ -987,7 +987,7 @@
             'Rahul *stops. | "Good *question. | *Nobody asks that. | *Fewer slow *searches, | and a *team that can *ship | *without you."',
             'Vikram *feels his *face go *warm, | and he *reads the *last line.',
             '"What does *onboarding | look like?"',
-            '"A *week with *me. | You will *meet the *culture of the team | *before the *code."',
+            '"A *week with *me. | You will *meet the *team | and *learn its *culture | *before you *touch the *code."',
             'Under "*growth" on his *list, | he *writes one *line: | a team that can *ship | *without *me.',
           ],
           questions: [
@@ -1163,7 +1163,7 @@
             syl: ['cul', 'ture'],
             stress: 0,
             means: 'The way a team works: how people talk, decide and help each other.',
-            ex: ['You will meet the culture of the team before the code.', 'The culture here is open: anyone can question a design.'],
+            ex: ['You will meet the team and learn its culture before you touch the code.', 'The culture here is open: anyone can question a design.'],
             with: ['team culture', 'work culture', 'a culture of testing'],
             trap: {
               wrong: 'How is the culture of team?',
@@ -1197,9 +1197,9 @@
             ex: ['What does onboarding look like?', 'My onboarding took a week, with one small change at the end.'],
             with: ['onboarding plan', 'onboarding week', 'the onboarding process'],
             trap: {
-              wrong: 'I will onboard on Monday.',
-              right: 'I join the team on Monday.',
-              note: '"I will onboard" is heard in Indian offices, but in standard English the team onboards you, and you join. Say "I join on Monday" or "My onboarding starts on Monday". The first part is strong: ON-board-ing.',
+              wrong: 'How does the onboarding look like?',
+              right: 'What does the onboarding look like?',
+              note: '"look like" goes with "what", never "how". And for your first day, "I join the team on Monday" is clearer than "I will onboard on Monday": the team onboards you. The first part is strong: ON-board-ing.',
             },
             quiz: {
               t: 'choose',
@@ -1363,9 +1363,9 @@
             '"Will you be *involved | in *hiring?"',
             "\"I would *like to be. | *Who would I be *hiring *for: | *Sam's team, | or *all three *clients?\"",
             '"All *three, | in *time."',
-            'Rahul *pauses. | "Any *other *offers | I should *know *about?"',
+            'Rahul *pauses. | "Is there *anything *else | I should *know *about?"',
             'Vikram *thinks of the *safe *answer, | and *gives the *true one.',
-            '"*No. | *This is the *one | I *want."',
+            '"*One thing. | I\'d like *two *weeks | to hand *over my *current *work | *properly."',
             'After the *call | he *sits *still for a *minute. | The *development of the *new team | is in *his hands *now, | and he *knows it.',
           ],
           questions: [
@@ -1378,10 +1378,10 @@
             },
             {
               t: 'choose',
-              q: 'What does Vikram say about other offers?',
-              options: ['He has one more, from Surat', 'He has none: this is the one he wants', 'He will tell Rahul next week'],
+              q: 'What does Vikram ask for at the end?',
+              options: ['A bigger budget for hiring', 'Two weeks to hand over his work', 'A few more days to decide'],
               answer: 1,
-              why: 'He thinks of the safe answer and gives the true one: "No. This is the one I want."',
+              why: 'He thinks of the safe answer and gives the true one: "I\'d like two weeks to hand over my current work properly."',
             },
           ],
         },
@@ -1392,10 +1392,10 @@
           from: "Who do you think you'll report to?",
           wrong: 'To whom I will report? With whom I will work? Can you tell me who will I report to?',
           right: "Who will I report to? Who will I work with? Could you tell me who I'll report to?",
-          inText: ["Who do you think you'll report to", "Could you elaborate on what 'take over' means", 'Who would I be hiring for', 'Any other offers I should know about'],
+          inText: ["Who do you think you'll report to", "Could you elaborate on what 'take over' means", 'Who would I be hiring for', 'Is there anything else I should know about'],
           points: [
             'Many start with "To whom" and then forget to turn the question round. The everyday form starts with "Who" and keeps "to" at the end: "Who will I report to?"',
-            'The small word stays with its action, at the end: "Who will I work with?", "What is this budget for?", "Any offers I should know about?"',
+            'The small word stays with its action, at the end: "Who will I work with?", "What is this budget for?", "Is there anything else I should know about?"',
             '"To whom will I report?" is correct, but formal, like a letter. On a call, "Who will I report to?" sounds natural.',
             'After "Could you tell me" or "Do you know", the plain order comes back. Say "who I will report to", not "who will I report to".',
             'The same goes after "do you think": "Who do you think you will report to?", with "you will", not "will you".',
@@ -1559,9 +1559,9 @@
             means: 'A plan for a product over the next months: what gets built, and in what order.',
             ex: ["When could you take over the search roadmap for Sam's team?", 'Price alerts are next on the roadmap.'],
             with: ['the product roadmap', 'on the roadmap', 'the roadmap for search'],
-            trap: { wrong: 'This feature is in the roadmap.', right: 'This feature is on the roadmap.', note: 'A thing is "on" the roadmap, as it is on a list or on a map. ROAD-map: the first part is strong, and it is one word.' },
-            quiz: { t: 'choose', q: 'Is the new filter ___ the roadmap for this quarter?', options: ['in', 'on'], answer: 1, why: 'Things are "on" a roadmap, as they are "on" a list.' },
-            review: [{ t: 'fill', q: 'Hotel photos are ___ the roadmap for phase two.', answers: ['on'], why: 'A roadmap is like a list: things are "on" it.' }, { t: 'stress', w: 'roadmap', syl: ['road', 'map'], answer: 0 }],
+            trap: { wrong: 'This feature is on roadmap.', right: 'This feature is on the roadmap.', note: 'One known roadmap takes "the". Most people say a thing is "on" the roadmap, as it is on a list; "in the roadmap" is heard too, but less often. ROAD-map: the first part is strong, and it is one word.' },
+            quiz: { t: 'choose', q: 'Which do most people say?', options: ['It is on roadmap.', 'It is on the roadmap.'], answer: 1, why: 'One known roadmap takes "the": "on the roadmap", as you say "on the list".' },
+            review: [{ t: 'fill', q: 'Hotel photos are ___ the roadmap for phase two.', answers: ['on', 'in'], why: 'A roadmap is like a list: things are usually "on" it. "in" is heard too.' }, { t: 'stress', w: 'roadmap', syl: ['road', 'map'], answer: 0 }],
           },
           {
             id: 'elaborate',
@@ -1941,7 +1941,7 @@
         sound: {
           id: 'tl-tune',
           part: 2,
-          tip: 'Yesterday was the beat of one word; today it is the tune of a whole line. A how or where question comes down, a yes-or-no question goes up, and "And you?" lifts brightly to hand the talk back.',
+          tip: 'The last lesson was the beat of one word; this one is the tune of a whole line. A how or where question comes down, a yes-or-no question goes up, and "And you?" lifts brightly to hand the talk back.',
           inText: ['How was your trip', 'Did you have a holiday this summer', 'And you', 'How long have you been in Vadodara', "And how's Neha", 'Do you travel much'],
           pairs: [
             { t: 'choose', q: 'Up or down at the end? "How was your trip?"', options: ['down', 'up'], answer: 0, why: 'A question with how comes down at the end.' },
@@ -2029,7 +2029,7 @@
             'By the time I *looked, | our tester had *already written the *steps, | and we had the *fix *ready | in *three *days.',
             "I'm *looking *forward | to *working with you. | *What does a *good *first *month | look like | for *you?",
             '*Thank you for your *time. | It was a *pleasure | to *talk to you."',
-            '*Rahul *smiled. | "A *valuable *start. | *Welcome, | and see you on the *twenty-second."',
+            '*Rahul *smiled. | "That *search work | is *valuable to *all of us. | *Welcome, | and see you on the *twenty-second."',
             'Later, | over a *quick *chat, | *Neha asked | if she could use his *three *minutes | as a *template.',
             "\"*Use it,\" | he said. | \"And let's keep in *touch | when I *move.\"",
           ],
@@ -2057,7 +2057,7 @@
           right: "Thank you for your time. I'm looking forward to hearing from you. Please reply when you can.",
           inText: ["I'm looking forward to working with you", 'Thank you for your time', 'It was a pleasure to talk to you', "let's keep in touch"],
           points: [
-            "After \"looking forward to\", use the -ing form: \"I'm looking forward to working with you.\" Here \"to\" works like \"for\", so never \"to hear\".",
+            "After \"looking forward to\", use the -ing form: \"I'm looking forward to working with you.\" This \"to\" can take a thing: \"looking forward to the call\". So an action after it takes -ing too. Never \"to hear\".",
             'The same goes for "I look forward to": "I look forward to hearing from you." It sounds a little more formal, and it suits a mail.',
             'Close a call with thanks and a warm line: "Thank you for your time." "It was a pleasure to talk to you." Then stop.',
             "\"Ok bye\" is fine with a friend, but it ends a client call too fast. Say \"Have a good weekend\" or \"Let's keep in touch.\"",
@@ -2103,7 +2103,7 @@
             answer: 1,
             show: 1,
             yes: 'Yes. After "looking forward to" comes the -ing form: working.',
-            no: 'This "to" is like "for": it is followed by a thing or an -ing word. Say "looking forward to working".',
+            no: 'This "to" is followed by a thing ("the call") or an -ing word. Say "looking forward to working".',
           },
           drills: [
             { k: 'k01', t: 'choose', q: "I'm looking forward to ___ the new team on Monday.", options: ['meet', 'meeting', 'met'], answer: 1, why: 'After "looking forward to" comes the -ing form: meeting.' },
@@ -2135,7 +2135,7 @@
               t: 'order',
               tiles: ['it', 'was', 'a', 'pleasure', 'to', 'work', 'with', 'you', 'on', 'this', 'project'],
               answers: ['It was a pleasure to work with you on this project.', 'It was a pleasure to work on this project with you.'],
-              why: '"It was a pleasure to" and the plain verb. Here "to" is the usual one, so "work" stays plain.',
+              why: '"It was a pleasure to" takes the plain verb: "to work". Only a "to" that can be followed by a thing, as in "looking forward to", takes -ing.',
             },
             {
               k: 'k07',
@@ -2232,7 +2232,7 @@
             syl: ['val', 'u', 'a', 'ble'],
             stress: 0,
             means: 'Useful and important, or worth a lot.',
-            ex: ['Rahul smiled: "A valuable start."', 'Grace gave me valuable feedback on my code.'],
+            ex: ['Rahul smiled: "That search work is valuable to all of us."', 'Grace gave me valuable feedback on my code.'],
             with: ['valuable feedback', 'valuable time', 'a valuable lesson'],
             trap: {
               wrong: 'Thank you for your valuable feedbacks.',
@@ -2377,7 +2377,7 @@
         ],
         model: "Hi, everyone. My name is Vikram Verma, and I am a web developer in Vadodara. I'm from Valsad, and I joined the company in January. I work on hotel search for a travel company in Vizag. In May a search took nearly two seconds at the busy hours, and now it takes under one. Bookings from search went up by twelve percent from March to July. One story: in April a bug showed users hotels from the wrong city. My task was to find the cause and fix it fast. By the time I looked, our tester had already written the steps to repeat it. I found that a slow answer came back after a fast one and replaced it. We had the fix on the test server in three days, and that bug has not come back. I'm good at finding the cause of a bug, and that week is my proof. What does a good first month look like for you? Thank you for your time. It was a pleasure to talk to you, and I'm looking forward to working with all of you.",
       },
-      mission: 'Give your three minutes to someone this week, to a person or to your phone. Then give them again tomorrow, better. That is the course.',
+      mission: 'Give your three minutes to someone this week, to a person or to your phone. Then give them again a day or two later, better. That is the course.',
     },
   };
   if (typeof module !== 'undefined') module.exports = W; else root.EN.addWeek(24, W);

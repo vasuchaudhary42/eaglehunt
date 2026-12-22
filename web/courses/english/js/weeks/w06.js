@@ -102,7 +102,7 @@
           title: 'The schedule from Vizag',
           names: ['Zoya', 'Joshi', 'Vivian', 'Vizag', 'Kavita', "Vikram's"],
           text: [
-            'On *Monday morning | Vivian *reads a *message | from Zoya Joshi | *aloud.',
+            'On *Monday morning | Vivian *reads the *plan | from Zoya Joshi | *aloud.',
             '"The *visit is in *March, | on *Thursday the *thirteenth.',
             'The *demo is at *ten thirty | in the *morning.',
             'Our *flight | is on *Wednesday | at *six fifty, | and Zoya *meets us | at the hotel | in the *evening."',
@@ -111,7 +111,7 @@
             'Kavita *books a cab | for *five fifteen | on Wednesday *morning.',
             "Vikram's *hands | are *cold.",
             'At *night | he *calls his *mother.',
-            '"*Tonight I *pack | for Vizag," | he says.',
+            '"I am *packing | for Vizag *tonight," | he says.',
             '"Vizag in *March?" | she *laughs.',
             '"Take a *shirt, | not a *jacket."',
           ],
@@ -122,7 +122,7 @@
               answer: 1,
               why: 'Vivian reads: "The demo is at ten thirty in the morning." Six fifty is the flight, and five fifteen is the cab.',
             },
-            { q: 'Where does Zoya meet the team?', options: ['At the airport', "At the client's office", 'At the hotel'], answer: 2, why: 'The email says: "Zoya meets us at the hotel in the evening."' },
+            { q: 'Where does Zoya meet the team?', options: ['At the airport', "At the client's office", 'At the hotel'], answer: 2, why: 'The plan says: "Zoya meets us at the hotel in the evening."' },
           ],
         },
         pattern: {
@@ -203,7 +203,7 @@
               t: 'order',
               tiles: ['the', 'demo', 'is', 'on', 'Friday', 'at', 'eleven'],
               answers: ['The demo is on Friday at eleven.', 'The demo is at eleven on Friday.'],
-              why: '"on" goes with the day and "at" with the clock time. The day usually comes first.',
+              why: '"on" goes with the day and "at" with the clock time. Either can come first.',
             },
             {
               k: 'k10',
@@ -226,9 +226,9 @@
             ex: ['Our flight to Vizag is on Wednesday at six fifty.', 'I read the client notes on the flight.'],
             with: ['book a flight', 'an early flight', 'a flight to Vizag'],
             trap: {
-              wrong: 'I have a flight for Vizag, and I work in the flight.',
-              right: 'I have a flight to Vizag, and I work on the flight.',
-              note: 'A flight goes "to" a place, and you are "on" it, as you are on a train. One part: say f and l together, with no small vowel between them.',
+              wrong: 'I always work in the flight.',
+              right: 'I always work on the flight.',
+              note: 'You are "on" a flight, as you are on a train or a bus, and a flight goes "to" a place. One part: say f and l together, with no small vowel between them.',
             },
             quiz: { t: 'choose', q: 'We have a flight ___ Vizag on Wednesday.', options: ['to', 'till'], answer: 0, why: 'A flight goes "to" a place: a flight to Vizag.' },
             review: [
@@ -274,11 +274,11 @@
           {
             id: 'tonight',
             w: 'tonight',
-            pos: 'adverb and noun',
+            pos: 'time word',
             syl: ['to', 'night'],
             stress: 1,
             means: 'This evening or this night.',
-            ex: ['"Tonight I pack," he says.', 'I can send you the report tonight.'],
+            ex: ['"I am packing for Vizag tonight," he says.', 'I can send you the report tonight.'],
             with: ['tonight at nine', 'leave tonight', 'the deploy tonight'],
             trap: { wrong: 'Is the deploy today night?', right: 'Is the deploy tonight?', note: 'Say "tonight", never "today night". In the same way it is "this evening", never "today evening". The second part is strong: to-NIGHT.' },
             quiz: { t: 'choose', q: 'The server upgrade is ___ at eleven.', options: ['today night', 'tonight'], answer: 1, why: 'There is no "today night" in English: it is "tonight".' },
@@ -310,10 +310,10 @@
           id: 'z-j',
           part: 1,
           tip: 'First train your ear. You can stretch a z for as long as you like: zzzone. A j is over at once, after a short stop: jacket.',
-          inText: ['message', 'Zoya', 'Joshi', 'reads', 'visit', 'is', 'Thursday', 'Vizag', 'Wednesday', 'agenda', 'items', 'hands', 'his', 'calls', 'says', 'jacket'],
+          inText: ['Zoya', 'Joshi', 'reads', 'visit', 'is', 'Thursday', 'Vizag', 'Wednesday', 'agenda', 'items', 'hands', 'his', 'calls', 'says', 'jacket'],
           pairs: [
             { t: 'hear', say: 'gaze', options: ['gaze', 'gauge'], answer: 0 },
-            { t: 'hear', say: 'dodge', options: ['doze', 'dodge'], answer: 1 },
+            { t: 'hear', say: 'siege', options: ['seize', 'siege'], answer: 1 },
             { t: 'hear', say: 'fuzz', options: ['fuzz', 'fudge'], answer: 0 },
             { t: 'hear', say: 'raging', options: ['raising', 'raging'], answer: 1 },
             { t: 'hear', say: 'raise', options: ['raise', 'rage'], answer: 0 },
@@ -431,7 +431,7 @@
                   { label: 'A deadline takes "by", not "till" or "until"', any: ['till wednesday', 'until wednesday'] },
                   { label: '"This Thursday" takes no "on"', any: ['on this thursday', 'on next'] },
                 ],
-                model: 'Sure. So I confirm: Thursday at ten thirty, and the slides by Wednesday.',
+                model: 'Sure. So, to confirm: Thursday at ten thirty, and the slides by Wednesday.',
                 bad: ['Sure. Thursday at ten thirty, and the slides till Wednesday.', 'OK, sure.'],
               },
             ],
@@ -452,7 +452,7 @@
             '"Is the room *free | next *Monday too?"',
             "\"*No. | And *please | don't *postpone it. | Sam is not *here | next *week.\"",
             'Vikram *writes it all | on a *sticky note.',
-            '"*Sure. | So I *confirm: | *Thursday, | ten *thirty, | and the *slides | by *Wednesday."',
+            '"*Sure. | So, to *confirm: | *Thursday, | ten *thirty, | and the *slides | by *Wednesday."',
             'Zoya *laughs. | "You *check *everything. | *Thank you."',
           ],
           questions: [
@@ -471,7 +471,7 @@
           points: [
             'No small word before next, this, every or tomorrow: "next Monday", "this evening", "every Friday". Never "on next Monday".',
             'Ask about a time with "What time", then the usual question order: "What time is the demo?" "What time does Sam join?"',
-            "A \"no\" keeps the small word: \"Is it on Friday?\" \"No, it isn't on Friday. It's on Thursday.\"",
+            'People say "What time is the demo?" "At what time...?" is correct, but formal. Keep the question order: never "What time the demo is?"',
             '"until" means up to that moment, and then it stops: "He is busy until ten fifteen."',
             '"by" means not later than: "Send the slides by Wednesday." For a deadline, never say "till Wednesday".',
           ],
@@ -570,7 +570,7 @@
             trap: {
               wrong: 'Can we prepone the call to ten?',
               right: 'Can we bring the call forward to ten?',
-              note: '"prepone" is used only in India, and people outside do not understand it. Say "bring forward" or "move it earlier". "postpone" is strong at the end: post-PONE.',
+              note: '"prepone" is an Indian English word; most listeners outside India do not know it. Say "bring forward" or "move it earlier". "postpone" is strong at the end: post-PONE.',
             },
             quiz: {
               t: 'choose',
@@ -604,16 +604,16 @@
           {
             id: 'sharp',
             w: 'sharp',
-            pos: 'adverb',
+            pos: 'time word',
             syl: ['sharp'],
             stress: 0,
             means: 'Exactly at that time, not a minute later.',
             ex: ['Yes. At ten thirty sharp.', 'The stand-up starts at nine thirty sharp.'],
             with: ['at ten sharp', 'start sharp', 'nine thirty sharp'],
             trap: {
-              wrong: 'The call starts sharp at four.',
-              right: 'The call starts at four sharp.',
-              note: '"sharp" usually comes after the clock time: at four sharp. That is the order clients expect. One part, starting with a round, soft sh.',
+              wrong: 'Please join at sharp four.',
+              right: 'Please join at four sharp.',
+              note: '"sharp" comes after the clock time: at four sharp. "sharp at four" is also heard, but "at four sharp" is the usual order. One part, starting with a round, soft sh.',
             },
             quiz: { t: 'choose', q: 'Which line is the usual way to write it in an invite?', options: ['Please join sharp at nine.', 'Please join at nine sharp.'], answer: 1, why: '"sharp" usually goes after the time: at nine sharp.' },
             review: [
@@ -629,7 +629,7 @@
             syl: ['con', 'firm'],
             stress: 1,
             means: 'To say that something is now certain or correct.',
-            ex: ['So I confirm: Thursday, ten thirty.', 'Can you confirm the time of the call?'],
+            ex: ['So, to confirm: Thursday, ten thirty.', 'Can you confirm the time of the call?'],
             with: ['confirm the time', 'confirm the booking', 'confirm by email'],
             trap: {
               wrong: 'Please confirm me the time.',
@@ -650,11 +650,11 @@
           {
             id: 'sure',
             w: 'sure',
-            pos: 'adjective',
+            pos: 'describing word',
             syl: ['sure'],
             stress: 0,
             means: 'Certain, with no question in your mind. "Sure" alone also means "yes, of course".',
-            ex: ['Sure. So I confirm: Thursday, ten thirty.', 'Are you sure about the time?'],
+            ex: ['Sure. So, to confirm: Thursday, ten thirty.', 'Are you sure about the time?'],
             with: ['make sure', 'I am not sure', 'sure about the date'],
             trap: {
               wrong: 'Make it sure that the build passes.',
@@ -671,7 +671,7 @@
         sound: {
           id: 's-sh',
           part: 2,
-          tip: 'Yesterday the voice was on: z and j. Today it is off. For s, smile a little and keep the air thin; for sh, push your lips forward into a round shape: see, she.',
+          tip: 'In the last lesson the voice was on: z and j. Now it is off. For s, smile a little and keep the air thin; for sh, push your lips forward into a round shape: see, she.',
           inText: ['short', 'She', 'speaks', 'fast', 'so', 'checks', 'sharp', 'Sam', 'session', 'sticky', 'Sure', 'slides', 'Yes', 'postpone'],
           pairs: [
             { t: 'hear', say: 'ship', options: ['sip', 'ship'], answer: 1 },
@@ -696,10 +696,10 @@
           ],
           avoid: [
             {
-              label: 'No "on next", "on this Monday", "at what time the..." or "prepone"',
-              any: ['on next', 'in next', 'at next', 'on this monday', 'on this tuesday', 'on this wednesday', 'on this thursday', 'on this friday', 'on this week', 'prepone', 'confirm me', 'today night', 'today evening'],
+              label: 'No "on next", "on this Monday" or "prepone"',
+              any: ['on next monday', 'on next tuesday', 'on next wednesday', 'on next thursday', 'on next friday', 'on next week', 'in next week', 'on this monday', 'on this tuesday', 'on this wednesday', 'on this thursday', 'on this friday', 'on this week', 'prepone', 'confirm me', 'today night', 'today evening'],
             },
-            { label: 'No "on next", "on this Monday", "at what time the..." or "prepone"', begins: ['what time the'] },
+            { label: 'A "What time" question keeps the question order: "What time is the...?"', begins: ['what time the'] },
           ],
           model: 'What time is the review on Thursday? I am not free on Thursday morning, because I am in a client call until twelve. Can we meet next Friday at three? I can send you my notes by tonight.',
         },
@@ -952,7 +952,7 @@
             trap: {
               wrong: "Let's eat at that hotel near the office.",
               right: "Let's eat at that restaurant near the office.",
-              note: 'A hotel is a place to stay; a place to eat is a restaurant. The second part is strong: ho-TEL, not HO-tel.',
+              note: 'In India "hotel" often means a place to eat; abroad a hotel is a place to stay, and a place to eat is a restaurant. The second part is strong: ho-TEL, not HO-tel.',
             },
             quiz: { t: 'choose', q: 'We have lunch at a small ___ near the office.', options: ['hotel', 'restaurant'], answer: 1, why: 'A place where you only eat is a restaurant. A hotel is where you sleep.' },
             review: [{ t: 'stress', w: 'hotel', syl: ['ho', 'tel'], answer: 1 }, { t: 'fill', q: 'We stay ___ a hotel near the airport.', answers: ['at', 'in'], why: 'You stay "at" a hotel, or "in" it. Both are right.' }],
@@ -972,7 +972,7 @@
             { t: 'hear', say: 'stays', options: ['stays', 'stage'], answer: 0 },
             { t: 'hear', say: 'shy', options: ['sigh', 'shy'], answer: 1 },
           ],
-          say: [{ t: 'say', text: 'Zoya Joshi shows us the same short schedule.' }, { t: 'say', text: 'Stuti shares the jobs list with Sam on Tuesday.' }, { t: 'say', text: 'Is the shared drive on the same server?' }],
+          say: [{ t: 'say', text: 'Zoya Joshi shows us the same short schedule.' }, { t: 'say', text: 'Stuti shares the job list with Sam on Tuesday.' }, { t: 'say', text: 'Is the shared drive on the same server?' }],
         },
         write: {
           title: 'Your way to work',
@@ -1281,7 +1281,7 @@
                 'in third floor',
               ],
             },
-            { label: 'No "opposite to", no "besides me"', any: ['opposite to'] },
+            { label: 'No "opposite to"', any: ['opposite to'] },
             { label: '"on a call", not "in a call"', any: ['in a call'] },
           ],
           model: 'Our team sits on the third floor. My desk is next to the window, opposite the lift. The meeting room is between the kitchen and the stairs. Ask for me at reception on the ground floor.',
@@ -1360,7 +1360,7 @@
             'For a part of today, say "this": "this morning", "this afternoon". For the night that just ended, say "last night", never "yesterday night".',
             '"last" takes no small word in front: "last week", "last month", "last Friday". Never "in last week" or "on last Friday".',
             '"two years back" is casual. At work and with clients, "ago" is the standard word: "I joined two years ago."',
-            'A fixed point keeps the small words of day 31: "in 2019", "in January", "on the sixth of January". With "ago" and "last" there is none.',
+            'A fixed point keeps the small words of lesson 31: "in 2019", "in January", "on the sixth of January". With "ago" and "last" there is none.',
           ],
           anim: {
             kind: 'frames',
@@ -1420,7 +1420,7 @@
               answer: 0,
               why: 'Counting back from now, the amount comes first and "ago" after it. "before" needs a time after it: before lunch.',
             },
-            { k: 'k02', t: 'choose', q: 'Asha found the bug ___.', options: ['yesterday night', 'last night'], answer: 1, why: 'The night that just ended is "last night". "yesterday night" is not used.' },
+            { k: 'k02', t: 'choose', q: 'Asha found the bug ___.', options: ['yesterday night', 'last night'], answer: 1, why: 'The night that just ended is "last night". Good speakers do not say "yesterday night".' },
             { k: 'k03', t: 'fill', q: 'The client called us three days ___.', answers: ['ago'], why: 'An amount of time, then "ago": three days ago.' },
             { k: 'k04', t: 'fix', wrong: 'Today morning I restarted the server.', answers: ['This morning I restarted the server.', 'I restarted the server this morning.'], why: 'For a part of today, say "this": this morning.' },
             {
@@ -1474,7 +1474,7 @@
           {
             id: 'recently',
             w: 'recently',
-            pos: 'adverb',
+            pos: 'time word',
             syl: ['re', 'cent', 'ly'],
             stress: 0,
             means: 'Not long ago: a few days, weeks or months ago.',
@@ -1499,7 +1499,7 @@
           {
             id: 'previous',
             w: 'previous',
-            pos: 'adjective',
+            pos: 'describing word',
             syl: ['pre', 'vi', 'ous'],
             stress: 0,
             means: 'The one just before this one.',
@@ -1508,7 +1508,7 @@
             trap: {
               wrong: 'In my ex-company we used Java.',
               right: 'In my previous company we used Java.',
-              note: '"ex-" goes with people, as in an ex-colleague. For a job, say "my previous company" or "my last job". The first part is strong: PRE-vi-ous.',
+              note: '"ex-company" is a habit. "ex-" goes with people, as in an ex-colleague. For a job, say "my previous company" or "my last job". The first part is strong: PRE-vi-ous.',
             },
             quiz: { t: 'fix', wrong: 'My ex-company was in Pune.', answers: ['My previous company was in Pune.', 'My last company was in Pune.'], why: 'For a job, say "my previous company". "ex-" goes with people.' },
             review: [
@@ -1524,7 +1524,7 @@
           {
             id: 'during',
             w: 'during',
-            pos: 'preposition',
+            pos: 'small word',
             syl: ['dur', 'ing'],
             stress: 0,
             means: 'All through a period of time, or at some point inside it.',
@@ -1607,7 +1607,7 @@
                 'before three days',
               ],
             },
-            { label: 'No "today morning", "yesterday night" or "years back"', any: ['today morning', 'today evening', 'today night', 'yesterday night', 'years back', 'months back', 'days back', 'in last week', 'on last'] },
+            { label: 'No "today morning" or "yesterday night"; and in writing at work, "ago", not the casual "back"', any: ['today morning', 'today evening', 'today night', 'yesterday night', 'years back', 'months back', 'days back', 'in last week', 'on last week', 'on last monday', 'on last tuesday', 'on last wednesday', 'on last thursday', 'on last friday'] },
           ],
           model: 'I joined this company two years ago, on the fourth of March. Last month I moved to the payments team. This morning I fixed a small bug in the refund form. My previous company was a bank in Pune.',
         },
@@ -1879,17 +1879,17 @@
             ex: ['The new search can improve that.', 'We improved the page load last week.'],
             with: ['improve the speed', 'improve the code', 'improve a lot'],
             trap: {
-              wrong: 'I improvised the code before the release.',
-              right: 'I improved the code before the release.',
-              note: '"improvise" means to do something with no plan. To raise the quality, "improve". The second part is strong: im-PROVE.',
+              wrong: 'We did a lot of improvement in the page speed.',
+              right: 'We improved the page speed a lot.',
+              note: 'Use the action: "we improved it". With the thing, it is "make improvements to": never "do improvement in". The second part is strong: im-PROVE.',
             },
-            quiz: { t: 'choose', q: 'We need to ___ the speed of the search.', options: ['improve', 'improvise'], answer: 0, why: '"improve" raises the quality. "improvise" means doing it with no plan.' },
+            quiz: { t: 'choose', q: 'Which one is natural in a status update?', options: ['We did improvement in the load time.', 'We improved the load time.'], answer: 1, why: 'Use the action: "we improved it". "do improvement" is not English.' },
             review: [{ t: 'fill', q: 'The new cache ___ the load time a lot last month. (improve)', answers: ['improved'], why: 'Last month is past: improved.' }, { t: 'stress', w: 'improve', syl: ['im', 'prove'], answer: 1 }],
           },
           {
             id: 'average',
             w: 'average',
-            pos: 'noun and adjective',
+            pos: 'noun and describing word',
             syl: ['av', 'er', 'age'],
             stress: 0,
             means: 'The usual amount: add the numbers and divide by how many there are.',
@@ -1938,7 +1938,7 @@
           avoid: [
             {
               label: 'No "before" + an amount, no "How long before", no "on last"',
-              any: ['before two days', 'before three days', 'before a week', 'before one week', 'before two weeks', 'before a month', 'before two months', 'on last', 'in last week'],
+              any: ['before two days', 'before three days', 'before a week', 'before one week', 'before two weeks', 'before a month', 'before two months', 'in last week', 'on last week', 'on last monday', 'on last tuesday', 'on last wednesday', 'on last thursday', 'on last friday'],
             },
             { label: 'No time between the action and the place, no "reached to"', any: ['went yesterday to', 'came yesterday to', 'went last week to', 'arrived yesterday in', 'arrived yesterday at', 'reached to'] },
           ],
@@ -1980,11 +1980,11 @@
         avoid: [
           { label: 'No "to" after reach or arrive, and "go home" with no "to"', any: ['reached to', 'reach to', 'arrived to', 'arrive to', 'going to home', 'went to home', 'go to home', 'came to home'] },
           { label: '"this morning" and "last night", never "today morning" or "yesterday night"', any: ['today morning', 'today evening', 'today night', 'yesterday night'] },
-          { label: 'No small word before next or last', any: ['on next', 'on last', 'in last week', 'in next week'] },
+          { label: 'No small word before next or last', any: ['on next week', 'on last week', 'in last week', 'in next week', 'on next monday', 'on last monday', 'on next tuesday', 'on last tuesday', 'on next wednesday', 'on last wednesday', 'on next thursday', 'on last thursday', 'on next friday', 'on last friday'] },
           { label: '"ago" at work, not "back"', any: ['years back', 'months back', 'days back'] },
           { label: 'No "entered into", "return back", "opposite to" or "prepone"', any: ['entered into', 'return back', 'opposite to', 'prepone'] },
         ],
-        model: 'Next week I visit our client in Pune. The meeting is on Thursday at eleven in the morning, in their office near the station. Our train leaves on Wednesday at six fifteen in the evening, and we go to the hotel by cab. The meeting room is on the third floor, opposite the lift. My last visit there was in January. We arrived in Pune on a Monday night and reached the office at nine the next morning. I sat beside their architect, and the demo went well. That was two months ago, and last week the client sent us three new requests.',
+        model: 'Our client visit in Pune is next week. The meeting is on Thursday at eleven in the morning, in their office near the station. Our train leaves on Wednesday at six fifteen in the evening, and we go to the hotel by cab. The meeting room is on the third floor, opposite the lift. My last visit there was in January. We arrived in Pune on a Monday night and reached the office at nine the next morning. I sat beside their architect, and the demo went well. That was two months ago, and last week the client sent us three new requests.',
       },
       mission: 'Tell one person the plan of a real meeting or trip: the day, the date, the time and the place. Say one number twice, the second time digit by digit.',
     },

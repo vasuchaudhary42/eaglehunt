@@ -175,7 +175,7 @@
             },
             { k: 'k03', t: 'fill', q: 'Our logs ___ for thirty days. (keep)', answers: ['are kept'], why: 'Many logs take "are". The third form of "keep" is "kept".' },
             { k: 'k04', t: 'fill', q: 'The sales report ___ to the client every Monday. (send)', answers: ['is sent'], why: 'One report takes "is". The third form of "send" is "sent", never "send" or "sended".' },
-            { k: 'k05', t: 'fix', wrong: 'The user data stores in the database.', answers: ['The user data is stored in the database.'], why: 'The data does not store anything. It is stored: "is" and the third form.' },
+            { k: 'k05', t: 'fix', wrong: 'The user data stores in the database.', answers: ['The user data is stored in the database.', 'User data is stored in the database.', 'The user data is kept in the database.', 'We store the user data in the database.'], why: 'The data does not store anything. It is stored: "is" and the third form.' },
             { k: 'k06', t: 'order', tiles: ['the', 'images', 'are', 'resized', 'on', 'the', 'server'], answers: ['The images are resized on the server.'], why: 'The thing, then "are", then the third form, then where.' },
             { k: 'k07', t: 'dictate', say: 'Each order is saved in the database first.', why: 'One order takes "is". Listen for the d of "saved": it is short but it is there.' },
             {
@@ -209,9 +209,9 @@
             ex: ['Then the request is passed to the search service.', 'Live prices come from the price service.'],
             with: ['search service', 'the service is down', 'an IT services company'],
             trap: {
-              wrong: 'I worked in a service-based company in Surat.',
+              wrong: 'I worked at IT services company in Surat.',
               right: 'I worked at an IT services company in Surat.',
-              note: '"Service-based company" is clear in India and puzzling abroad. Say "an IT services company", or simply "a web agency". The first part is strong, SER-vice, with the "er" of week 9.',
+              note: 'One company needs "an". Also, "service-based company" is an Indian label: clear at home, puzzling to a client abroad, so say "an IT services company". The first part is strong, SER-vice, with the "er" of week 9.',
             },
             quiz: {
               t: 'choose',
@@ -235,18 +235,18 @@
             ex: ['The hotels are stored in the database.', 'The hotel query runs on the database.'],
             with: ['in the database', 'database table', 'the main database'],
             trap: {
-              wrong: 'We store it in DB.',
+              wrong: 'We store it in database.',
               right: 'We store it in the database.',
-              note: '"DB" is fine in a chat message. Spoken, say the whole word, with "the": "in the database". The first part is strong: DA-ta-base. Both DAY-ta and DAH-ta are right.',
+              note: 'Your team has one database that everyone knows, so it takes "the". Engineers often say "the DB" to each other; with a client, say the whole word. The first part is strong: DA-ta-base. Both DAY-ta and DAH-ta are right.',
             },
-            quiz: { t: 'fix', wrong: 'The old prices are still in DB.', answers: ['The old prices are still in the database.'], why: 'Said aloud, use the whole word, and "the" before it.' },
+            quiz: { t: 'fix', wrong: 'The old prices are still in DB.', answers: ['The old prices are still in the database.', 'The old prices are still in the DB.'], why: 'The one database you both know takes "the": "in the database" (or, between engineers, "in the DB").' },
             review: [
               {
                 t: 'choose',
                 q: 'On a call with the client: "The bookings are kept in ___."',
                 options: ['DB', 'database', 'the database'],
                 answer: 2,
-                why: 'Say the whole word, and it needs "the": there is one database you both know.',
+                why: 'With a client, say the whole word, and it needs "the": there is one database you both know.',
               },
               { t: 'stress', w: 'database', syl: ['da', 'ta', 'base'], answer: 0 },
             ],
@@ -284,9 +284,9 @@
             trap: {
               wrong: 'The cache is a layer in between of the API and the database.',
               right: 'The cache is a layer between the API and the database.',
-              note: '"between" needs no "in" or "of". In British English "layer" runs together and sounds close to "lair"; Americans say LAY-er. The strong part is the first.',
+              note: '"between" never takes "of". ("in between" alone is fine in speech: "the cache sits in between".) The first part is strong: LAY-er, often run together until it sounds close to "lair".',
             },
-            quiz: { t: 'choose', q: 'In British English, "layer" sounds close to which word?', options: ['lawyer', 'lair'], answer: 1, why: 'The two parts run together into almost one: "lair". "lawyer" has a different first sound.' },
+            quiz: { t: 'choose', q: 'The cache sits ___ the API and the database.', options: ['in between of', 'between'], answer: 1, why: '"between" takes the two things straight after it, with no "of".' },
             review: [
               { t: 'fill', q: 'The cache is a ___ between the search service and the database.', answers: ['layer'], why: 'A level of a system that sits between two others is a layer.' },
               { t: 'stress', w: 'layer', syl: ['lay', 'er'], answer: 0 },
@@ -521,7 +521,7 @@
             { k: 'k02', t: 'choose', q: 'When ___ deployed?', options: ['the fix was', 'did the fix', 'was the fix'], answer: 2, why: 'In a question, "was" comes before the thing: "When was the fix deployed?"' },
             { k: 'k03', t: 'fill', q: 'The bug ___ by Vidya on Tuesday. (find)', answers: ['was found'], why: 'One bug in the past takes "was". The third form of "find" is "found".' },
             { k: 'k04', t: 'fill', q: 'The prices are not ___. They come live every time. (cache)', answers: ['cached'], why: 'After "are not" the third form stays: "cached", never "cache".' },
-            { k: 'k05', t: 'fix', wrong: 'The login page tested yesterday.', answers: ['The login page was tested yesterday.'], why: 'A page cannot test anything. It was tested: "was" and the third form.' },
+            { k: 'k05', t: 'fix', wrong: 'The login page tested yesterday.', answers: ['The login page was tested yesterday.', 'We tested the login page yesterday.'], why: 'A page cannot test anything. It was tested: "was" and the third form.' },
             {
               k: 'k06',
               t: 'order',
@@ -575,9 +575,9 @@
             ex: ['They are fetched live from the price service.', 'The app fetches the hotels again when the map moves.'],
             with: ['fetch the prices', 'fetch data from', 'fetched live'],
             trap: {
-              wrong: 'The prices are fetch-ed live, in two parts.',
-              right: 'The prices are fetched live, in one part: FETCHT.',
-              note: '"fetched" is one part, with a t sound at the end: FETCHT. Never add an "ed" part. The same holds for "checked" (CHECKT) and "pushed" (PUSHT).',
+              wrong: 'The prices are fetch live from the price service.',
+              right: 'The prices are fetched live from the price service.',
+              note: 'After "are", the third form: "fetched". The -ed is easy to drop because it is quiet: say it as one part with a t at the end, FETCHT, never fetch-ED. The same holds for "checked" (CHECKT) and "pushed" (PUSHT).',
             },
             quiz: { t: 'choose', q: 'How many parts do you say in "fetched"?', options: ['two', 'one'], answer: 1, why: 'After the "ch" sound, "-ed" is only a t: FETCHT, one part.' },
             review: [
@@ -636,7 +636,7 @@
             trap: {
               wrong: 'The app retries the request again.',
               right: 'The app retries the request.',
-              note: '"retry" already means "try again", so "again" says it twice. The action is re-TRY; the thing is often a RE-try: "after one retry".',
+              note: '"retry" already means "try again", so "again" says it twice (unless you mean one more retry after an earlier one). The action is re-TRY; the thing is often a RE-try: "after one retry".',
             },
             quiz: { t: 'fix', wrong: 'Please retry again after five minutes.', answers: ['Please retry after five minutes.', 'Please try again after five minutes.'], why: '"retry" means "try again". Use one or the other, not both.' },
             review: [
@@ -936,7 +936,7 @@
             trap: {
               wrong: 'This function is used for to check the token.',
               right: 'This function checks the token.',
-              note: '"used for to" mixes two forms. Say what the function does, with its action: "checks the token". The first part is strong: FUNC-tion.',
+              note: '"used for to" mixes two right forms: "is used to check" and "is used for checking". Shortest of all, say what the function does: "checks the token". The first part is strong: FUNC-tion.',
             },
             quiz: {
               t: 'fix',
@@ -1153,7 +1153,7 @@
         pattern: {
           id: 'that-who-mix',
           name: 'The table where we keep the hotels',
-          short: '"that" can go when a person comes next; "where" for a place; ", which" for a comment; never a second "it"',
+          short: '"that" can go when a new doer comes next; "where" for a place; ", which" for a comment; never a second "it"',
           from: 'We never send the rest, which keeps the list short.',
           wrong: 'This is the table where we keep the hotels in it. The engineer who I met him yesterday is new. We show the hotels which they are near the map.',
           right: 'This is the table where we keep the hotels. The engineer who I met yesterday is new. We show the hotels that are near the map.',
@@ -1167,36 +1167,36 @@
             'the hotels that match the map',
           ],
           points: [
-            'When a person comes straight after the thing, "that" can go: "the hotels we show", "the bug Vidya found". With or without "that", both are right.',
-            'When the action comes straight after the thing, "that" must stay: "the hotels that match the map".',
+            'When a new doer comes straight after the thing ("we", "you", "Vidya", "the job"), "that" can go: "the hotels we show", "the bug Vidya found". With or without "that", both are right.',
+            'When the action comes straight after the thing, with no doer between, "that" must stay: "the hotels that match the map".',
             'For a place, use "where": "the table where we keep the hotels". "where" already means "in it", so nothing goes at the end.',
             'Put ", which" after a whole idea to comment on it: "We show only the hotels on the map, which keeps the list short."',
             'The thing is never said twice: "the engineer who I met yesterday", not "who I met him".',
           ],
           anim: {
             kind: 'frames',
-            labels: { who: 'the thing we mean', small: 'that, where, which', what: 'the person who acts', verb: 'the action', ask: 'the main news' },
+            labels: { who: 'the thing we mean', small: 'that, where, which', what: 'the doer', verb: 'the action', ask: 'the main news' },
             frames: [
               {
                 tab: 'With that',
                 blocks: [['who', 'the hotels'], ['small', 'that'], ['what', 'we'], ['verb', 'show'], ['ask', 'are on the map']],
                 end: '.',
                 say: 'The hotels that we show are on the map.',
-                note: 'A person, "we", comes after "that". This is right, and so is the next frame.',
+                note: 'A doer, "we", comes after "that". This is right, and so is the next frame.',
               },
               {
                 tab: 'Without that',
                 blocks: [['who', 'the hotels'], ['what', 'we'], ['verb', 'show'], ['ask', 'are on the map']],
                 end: '.',
                 say: 'The hotels we show are on the map.',
-                note: 'With a person next, "that" can go. Good speakers usually drop it.',
+                note: 'With a doer next, "that" can go. In speech, people usually drop it.',
               },
               {
                 tab: 'Action next',
                 blocks: [['who', 'the hotels'], ['small', 'that'], ['verb', 'match the map'], ['ask', 'are sent']],
                 end: '.',
                 say: 'The hotels that match the map are sent.',
-                note: 'No person here: the action comes next, so "that" must stay.',
+                note: 'No doer here: the action comes next, so "that" must stay.',
               },
               {
                 tab: 'A place',
@@ -1220,8 +1220,8 @@
             options: ['Yes: "The hotels we show are on the map."', 'No: "that" must stay.'],
             answer: 0,
             show: 1,
-            yes: 'Yes. A person, "we", comes after it, so "that" can go.',
-            no: 'It can go. A person, "we", comes after "that", so the sentence is clear without it.',
+            yes: 'Yes. A doer, "we", comes after it, so "that" can go.',
+            no: 'It can go. A doer, "we", comes after "that", so the sentence is clear without it.',
           },
           drills: [
             {
@@ -1246,7 +1246,7 @@
               t: 'order',
               tiles: ['the', 'report', 'you', 'sent', 'was', 'very', 'clear'],
               answers: ['The report you sent was very clear.'],
-              why: 'A person, "you", comes after "the report", so "that" is left out. Then the main news: "was very clear".',
+              why: 'A doer, "you", comes after "the report", so "that" can be left out. Then the main news: "was very clear".',
             },
             {
               k: 'k05',
@@ -1319,9 +1319,9 @@
             ex: ['The table has one row for each hotel.', 'Delete the empty rows before the import.'],
             with: ['one row for each', 'a new row', 'the first row'],
             trap: {
-              wrong: 'We have 2,000 hotels, so the table has 2,000 columns.',
-              right: 'We have 2,000 hotels, so the table has 2,000 rows.',
-              note: 'A row goes across: one hotel. A column goes down: one detail. "row" rhymes with "go"; the other "row", a loud fight, rhymes with "how". One part.',
+              wrong: 'The table has one row for each hotels.',
+              right: 'The table has one row for each hotel.',
+              note: '"each" picks one at a time, so the word after it has no -s. A row goes across: one hotel. A column goes down: one detail. "row" rhymes with "go"; the other "row", a loud fight, rhymes with "how". One part.',
             },
             quiz: { t: 'choose', q: 'The table keeps one hotel in each ___.', options: ['row', 'column'], answer: 0, why: 'One hotel goes across the table, from left to right: a row.' },
             review: [
@@ -1362,7 +1362,7 @@
             trap: {
               wrong: 'Our approach is very unique.',
               right: 'Our approach is unique.',
-              note: '"unique" already means the only one, so no "very", "more" or "most" before it. It starts with a y sound, so "a unique", not "an unique". Strong last: yoo-NEEK.',
+              note: '"unique" already means the only one, so careful readers object to "very", "more" or "most" before it; say "unusual" if you need "very". It starts with a y sound, so "a unique", not "an unique". Strong last: yoo-NEEK.',
             },
             quiz: { t: 'fix', wrong: 'This bug is very unique.', answers: ['This bug is unique.', 'This bug is very unusual.', 'This bug is unusual.'], why: 'Nothing is more than the only one. Drop "very", or say "very unusual".' },
             review: [{ t: 'choose', q: 'Every hotel has ___ ID.', options: ['an unique', 'a unique'], answer: 1, why: '"unique" starts with a y sound, so it takes "a".' }, { t: 'stress', w: 'unique', syl: ['u', 'nique'], answer: 1 }],
@@ -1531,7 +1531,7 @@
           ],
           points: [
             'Give each step one order word: "First", "Then", "After that", "Next", "Finally". One is enough: "then after" says the same thing twice.',
-            '"Finally" starts the last step of a list. "At last" means "after a long wait": "At last, the build is green."',
+            '"Finally" (or "Lastly") starts the last step of a list. "At last" means "after a long wait": "At last, the build is green."',
             '"Afterwards" stands alone, at the start or at the end: "We deploy it afterwards." Before a thing, use "after": "after the review".',
             'Say each step as a full sentence with its own action: "First we build it, then we test it." Not "First build then after test."',
             'Before a step, "next" needs "the": "in the next step". Or start the sentence with it: "Next, the API checks the token."',
@@ -1667,7 +1667,7 @@
               {
                 t: 'fill',
                 q: 'First we merge, then we deploy, and ___ we check the logs.',
-                answers: ['finally', 'then', 'after that', 'next', 'afterwards', 'afterward'],
+                answers: ['finally', 'lastly', 'then', 'after that', 'next', 'afterwards', 'afterward'],
                 why: 'The last step takes one order word, usually "finally".',
               },
               { t: 'stress', w: 'finally', syl: ['fi', 'nal', 'ly'], answer: 0 },
@@ -1812,7 +1812,7 @@
             { label: '"Finally" for the last step', any: ['finally'] },
           ],
           avoid: [
-            { label: 'One order word per step: not "after that then" or "then after"', any: ['after that then', 'then after we', 'then after i', 'then after they', 'then after it'] },
+            { label: 'One order word per step: not "after that then"', any: ['after that then'] },
             { label: '"At last" is for a long wait, not for the last step', begins: ['at last'] },
             { label: 'Explain something "to" someone', any: ['explain me'] },
           ],
@@ -1914,7 +1914,7 @@
                   },
                   { label: 'Say where it goes next: the search service', any: ['search service'] },
                 ],
-                avoid: [{ label: '"is checked", not "is check"; a token does not check itself', any: ['is check', 'token checks', 'token check'] }],
+                avoid: [{ label: '"is checked", not "is check"; a token does not check itself', any: ['is check', 'token checks'] }],
                 model: 'Once it reaches the API, the token is checked. Then the request is passed to the search service.',
                 bad: ['Token is check, then search.', 'The token checks in the API and the search service gets it.'],
               },
@@ -2077,7 +2077,7 @@
               k: 'k09',
               t: 'fix',
               wrong: 'After the build finishes, then we deploy it.',
-              answers: ['After the build finishes, we deploy it.', 'After the build has finished, we deploy it.'],
+              answers: ['After the build finishes, we deploy it.', 'After the build has finished, we deploy it.', 'After the build finishes, we will deploy it.'],
               why: '"After" already gives the order. A "then" in the other half says it twice.',
             },
             {
@@ -2102,7 +2102,7 @@
             trap: {
               wrong: 'Please check the logs once.',
               right: 'Could you check the logs, please?',
-              note: 'In English "once" means one time, so "check it once" sounds like "check it only one time". For a polite request, use "Could you ..., please?" One part, said "wuns".',
+              note: '"Check it once" is an Indian habit for a soft request. Outside India "once" means one time, so it sounds like "check it only one time". For a polite request, use "Could you ..., please?" One part, said "wuns".',
             },
             quiz: {
               t: 'choose',
@@ -2175,17 +2175,17 @@
             ex: ['Before the result is sent back, the hotels are combined with the live prices.', 'We combine the two reports into one.'],
             with: ['combine with', 'combine two lists', 'combined result'],
             trap: {
-              wrong: 'We combine together the hotels and the prices.',
-              right: 'We combine the hotels and the prices.',
-              note: '"combine" already means "put together", so "together" says it twice. Combine one thing "with" another. Strong on the second part: com-BINE.',
+              wrong: 'We combine the hotels to the prices.',
+              right: 'We combine the hotels with the prices.',
+              note: 'Combine one thing "with" another, or combine two things: "combine the hotels and the prices". "together" after "combine" is a spare word; careful writers leave it out. Strong on the second part: com-BINE.',
             },
             quiz: { t: 'choose', q: 'Which one says it with no spare word?', options: ['Combine the two lists together.', 'Combine the two lists.'], answer: 1, why: '"combine" already means "put together". Leave "together" out.' },
             review: [
               {
                 t: 'fix',
-                wrong: 'The service combines together the prices and the hotels.',
-                answers: ['The service combines the prices and the hotels.', 'The service combines the prices with the hotels.'],
-                why: '"combines" already means "puts together", so "together" goes.',
+                wrong: 'The service combines the prices to the hotels.',
+                answers: ['The service combines the prices with the hotels.', 'The service combines the prices and the hotels.', 'The service adds the prices to the hotels.'],
+                why: 'You combine one thing "with" another, not "to". ("add" is the verb that takes "to".)',
               },
               { t: 'stress', w: 'combine', syl: ['com', 'bine'], answer: 1 },
             ],
@@ -2298,7 +2298,7 @@
             label: '"who" for people, "that" or "which" for things',
             any: ['the service who', 'the server who', 'the app who', 'the system who', 'the module who', 'the developer which', 'the engineer which', 'the person which', 'the tester which'],
           },
-          { label: 'One order word for each step', any: ['then after we', 'then after it', 'then after i', 'then after they', 'after that then'] },
+          { label: 'One order word for each step', any: ['after that then'] },
           { label: '"explain it to me", "returns", "consists of", "comprises", "unique"', any: ['explain me', 'returns back', 'consists three', 'consists two', 'consists four', 'comprises of', 'very unique'] },
           { label: 'Spelling: "explanation", "receive"', any: ['explaination', 'recieve', 'recieves', 'recieved'] },
         ],

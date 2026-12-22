@@ -10,7 +10,7 @@
         kind: 'line',
         name: 'code and symbols aloud',
         lead: 'Read code aloud in words, with the names strong',
-        how: 'In a coding round you read your code aloud. Say each symbol as words: a single = is "is set to", == is "equals" or "is equal to", != is "is not equal to", < is "less than", i++ is "i plus plus", nums[i] is "nums of i" or "nums at i". Round brackets are "brackets", [ ] are "square brackets", { } are "curly brackets". The names and numbers are strong; the symbol words are quick. A name made of two words, such as maxPrice or max_price, is said as two words: "max price".',
+        how: 'In a coding round you read your code aloud. Say each symbol as words: a single = sets a value, so say "is set to" (many people say "equals" here too); == is "is equal to" or "equals"; != is "is not equal to", < is "less than", i++ is "i plus plus", nums[i] is "nums of i" or "nums at i". ( ) are "brackets" ("parentheses" or "parens" in American English), [ ] are "square brackets", { } are "curly brackets" or "braces". The names and numbers are strong; the symbol words are quick. A name made of two words, such as maxPrice or max_price, is said as two words: "max price".',
         feel: 'Read one line of your own code aloud with a finger on each part. If you said nothing for a symbol, or "dash greater than", say the line again in plain words.',
         lines: [
           { text: 'If *nums of *i | ~plus *nums of *j | ~equals the *target, | *return *both.', note: '"plus" and "equals" are quick; the names carry the line.' },
@@ -104,7 +104,7 @@
             '"If *target minus *nums of *i | is *already in the map, | I *return *both positions."',
             '"If *nothing adds up, | I *return | an *empty *list."',
             '"So *far | I *have | *one loop | and *one map."',
-            "Tarun *takes his *headphones *off. | \"*Now I can *follow you. | *That's the *whole *point.\"",
+            "Tarun *nods. | \"*Now I can *follow you. | *That's the *whole *point.\"",
           ],
           questions: [
             {
@@ -301,7 +301,7 @@
             trap: {
               wrong: 'I will iterate on the list.',
               right: "I'll iterate over the list.",
-              note: 'You iterate "over" or "through" a list. "Iterate on" means to improve something in rounds: "We iterate on the design." The first part is strong: IT-er-ate.',
+              note: 'You iterate "over" or "through" a list. "Iterate on" usually means to improve something in rounds: "We iterate on the design." The first part is strong: IT-er-ate.',
             },
             quiz: { t: 'choose', q: 'I ___ the prices and stop at the first match.', options: ['iterate on', 'iterate over'], answer: 1, why: 'Going through a list is "iterate over". "Iterate on" is for improving a design in rounds.' },
             review: [
@@ -342,7 +342,7 @@
           inText: ['nums of i plus nums of j equals the target', 'O of n squared', 'in a hash map', 'target minus nums of i', 'an empty list'],
           pairs: [
             { t: 'choose', q: 'How do you say nums[i] aloud?', options: ['nums of i', 'nums bracket i bracket'], answer: 0, why: 'Square brackets with a position are said "of": "nums of i". Many people also say "nums at i".' },
-            { t: 'choose', q: 'How do you say a == b in an if?', options: ['a equal equal b', 'a is equal to b'], answer: 1, why: 'In a talk, say what it means: "is equal to", or just "equals". It is clearer than reading the two marks.' },
+            { t: 'choose', q: 'How do you say a == b in an if statement?', options: ['a equal equal b', 'a is equal to b'], answer: 1, why: 'In a talk, say what it means: "is equal to", or just "equals". It is clearer than reading the two marks.' },
             { t: 'choose', q: 'How do you say a != b aloud?', options: ['a is not equal to b', 'a not equal equal b'], answer: 0, why: '!= means "is not equal to". Say the meaning, not the marks.' },
             { t: 'choose', q: 'How do you say O(n²) aloud?', options: ['O n square', 'O of n squared'], answer: 1, why: 'The brackets are "of", and the small 2 is "squared", with -d.' },
             {
@@ -691,7 +691,7 @@
               q: 'How do you say left < right?',
               options: ['left is lesser than right', 'left is less than right'],
               answer: 1,
-              why: 'The comparison is "less than". "Lesser" is a different word and never comes before "than".',
+              why: 'For numbers, the comparison is "less than". "Lesser" means smaller or less important, as in "the lesser evil", and is not used to compare numbers.',
             },
             { t: 'choose', q: 'How do you say count > 1?', options: ['count is greater than one', 'count greater one'], answer: 0, why: 'Say the whole comparison: "is greater than". "Is more than one" is also fine.' },
             { t: 'choose', q: 'How do you say i <= n?', options: ['i is less than n', 'i is less than or equal to n'], answer: 1, why: 'The line under the mark adds "or equal to". Drop it and you change the loop.' },
@@ -770,7 +770,7 @@
               },
               {
                 label: 'Ask with the helper first: can, could, should, do',
-                begins: ['can', 'could', 'should', 'do', 'does', 'is', 'are', 'what should', 'before i start', 'and should', 'and can'],
+                begins: ['can', 'could', 'should', 'do', 'does', 'is', 'are', 'will', 'what should', 'before i start', 'and should', 'and can', 'so can', 'so should', 'quick question', 'just to check', 'just to confirm', 'one question'],
               },
             ],
             avoid: [
@@ -786,7 +786,7 @@
           title: 'Hands off the keyboard',
           names: ['Grace', 'Thomas', 'Vikram'],
           text: [
-            'At *three on *Thursday, | Grace *Thomas *shares an *editor | on *video.',
+            'At *three on *Thursday, | Grace *Thomas *shares a *code editor | on *video.',
             '"You have a *sorted list of hotel *prices | and a *budget. | Return the *positions of *two hotels | whose prices *add up | to the budget."',
             'Vikram *keeps his hands | *off the *keyboard.',
             '"Before I *start, | could I *clarify | a few *things? | *Can the *input be *empty? | *Should I return the *positions | or the *prices?"',
@@ -1038,7 +1038,7 @@
             trap: {
               wrong: 'I have a requirement of a second monitor.',
               right: 'I need a second monitor.',
-              note: 'A task has requirements, and a requirement is "for" a thing, never "of". For what you yourself want, "requirement" sounds stiff: say "I need". The middle part is strong: re-QUIRE-ment.',
+              note: 'A task or a job has requirements: "the requirements of the role", "a requirement for the search page". For what you yourself want, "I have a requirement of" is not said, and "requirement" sounds stiff: say "I need". The middle part is strong: re-QUIRE-ment.',
             },
             quiz: {
               t: 'choose',
@@ -1120,7 +1120,7 @@
           ],
           avoid: [
             { label: 'One helper in a question: "Can the input...", not "Does the input can..."', any: ['does the input can', 'does it can', 'does the list can', 'is the input can', 'does the user can'] },
-            { label: 'After what, where or how, the helper comes before "I"', begins: ['what i should', 'where i should', 'how i should', 'when i should', 'what i can', 'what i will'] },
+            { label: 'After what, where or how, the helper comes before "I"', begins: ['what i should', 'where i should', 'how i should', 'when i should'] },
             { label: '"Can I assume" checks one guess: no "or not"', any: ['assume the input is sorted or not', 'assume the list is sorted or not', 'assume it is sorted or not'] },
           ],
           model: 'I have to add a filter for hotel ratings to the search page. Can a user pick more than one rating? Should the filter stay on when the user goes back to the list? Can I assume the ratings are whole numbers from one to five? Do you mean the map view needs the filter too?',
@@ -1594,7 +1594,7 @@
             "\"*Honestly, | I'm *not sure. | I'd have to *check.\"",
             "\"I *think | it goes to a *separate *list, | but I *don't want to *guess.\"",
             "\"Here's how I'd *find out: | I'd *fail one message | on *purpose | and *watch where it *goes.\"",
-            "Grace *writes | for a *long time. | \"That's *fine. | Most people *guess.\"",
+            "Grace *writes | for a *long time. | \"That's *fine. | It's called a *dead-letter *queue. | Most people *guess.\"",
             "The *silence | *didn't *stop him | this *time.",
           ],
           questions: [
@@ -1948,7 +1948,7 @@
                 avoid: [
                   {
                     label: 'Say "I haven\'t used it", not "I didn\'t use it ever"',
-                    any: ['did not use it ever', 'did not use kafka ever', 'not having'],
+                    any: ['did not use it ever', 'did not use kafka ever', 'am not having', 'not having any idea'],
                   },
                 ],
                 model: 'No, I haven\'t used it. But I\'ve built a simple queue for our booking e-mails, so I know the idea.',
@@ -2225,17 +2225,17 @@
             ex: ["I'd go through the official tutorial.", 'Follow the tutorial and build the sample app.'],
             with: ['a video tutorial', 'follow a tutorial', 'go through a tutorial'],
             trap: {
-              wrong: 'I did a tutorial on Kafka, so I am expert.',
-              right: 'I did a tutorial on Kafka, so I know the basics.',
-              note: 'A tutorial gives you the basics, so say what it gave you. If you ever do say it, it is "an expert", with "an". The second part is strong: tu-TOR-i-al.',
+              wrong: 'I learnt Kafka from a YouTube tuition.',
+              right: 'I learnt the basics of Kafka from a YouTube tutorial.',
+              note: 'A step-by-step lesson is a "tutorial". "Tuition" is teaching itself, or the fee for it, and in India it also means coaching classes. A tutorial gives you the basics, so claim the basics, not more. The second part is strong: tu-TOR-i-al.',
             },
             quiz: { t: 'choose', q: 'I learnt the basics from a free video ___.', options: ['tutorial', 'tuition'], answer: 0, why: 'A lesson you follow step by step is a "tutorial". "tuition" is teaching that you pay a teacher for.' },
             review: [
               {
                 t: 'fix',
-                wrong: 'He is expert in Docker.',
+                wrong: 'He is a expert in Docker.',
                 answers: ['He is an expert in Docker.', 'He is an expert on Docker.', 'He is an expert at Docker.', 'He is an expert with Docker.'],
-                why: '"expert" here is a person, one of many, so it needs "an": "an expert".',
+                why: '"expert" starts with a vowel sound, so it takes "an": "an expert".',
               },
               { t: 'stress', w: 'tutorial', syl: ['tu', 'tor', 'i', 'al'], answer: 1 },
             ],

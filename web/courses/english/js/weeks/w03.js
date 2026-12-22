@@ -186,7 +186,7 @@
             trap: {
               wrong: 'I have a doubt about the login flow.',
               right: 'I have a question about the login flow.',
-              note: 'In international English a "doubt" means you think something is not true. When you want to ask, say "I have a question". One part, and the b is silent: it rhymes with "out".',
+              note: '"I have a doubt" is an Indian habit. In international English a "doubt" means you think something is not true. When you want to ask, say "I have a question". One part, and the b is silent: it rhymes with "out".',
             },
             quiz: {
               t: 'choose',
@@ -545,9 +545,9 @@
             ex: ['What is the issue?', 'We have an issue with the login on the test server.'],
             with: ['an issue with', 'fix an issue', 'a known issue'],
             trap: {
-              wrong: 'There is an issue in the login.',
-              right: 'There is an issue with the login.',
-              note: 'A feature, a tool or a person has an issue "with" it: an issue with the login, with my VPN. "in" is for a place: an issue in the code, in production. Say ISH-oo (or IS-yoo): the first part is strong.',
+              wrong: 'There are some issue with the login.',
+              right: 'There are some issues with the login.',
+              note: 'More than one: issues. A feature, a tool or a person has an issue "with" it: an issue with the login, with my VPN. "in" is for a place: an issue in the code, in production. Say ISH-oo (or IS-yoo): the first part is strong.',
             },
             quiz: { t: 'fill', q: 'Asha has an issue ___ her VPN.', answers: ['with'], why: 'You have an issue "with" a thing.' },
             review: [
@@ -678,7 +678,7 @@
           names: ['Tarun', 'Vikram', 'Varsha'],
           text: [
             'On Wednesday *afternoon | Tarun has *no time.',
-            'Vikram does not *give up, | but he gives no *orders.',
+            'Vikram does not *give up, | and he does not give *orders.',
             '"Could you *look at this log | with me *tomorrow?" | he asks.',
             '"Can I *share my screen | on a *call?"',
             'Tarun *lifts his headphones. | "What do you *need?"',
@@ -1085,7 +1085,7 @@
             no: '"explain" never takes the person straight after it: "Could you explain the path to me?"',
           },
           drills: [
-            { k: 'k01', t: 'choose', q: 'Could you ___ me the build number?', options: ['say', 'tell', 'explain'], answer: 1, why: 'Only "tell" takes the person straight after it: tell me. "say me" and "explain me" are wrong.' },
+            { k: 'k01', t: 'choose', q: 'Could you ___ me the build number?', options: ['say', 'tell', 'explain'], answer: 1, why: 'Of these three, only "tell" takes the person straight after it: tell me. "say me" and "explain me" are wrong.' },
             {
               k: 'k02',
               t: 'fix',
@@ -1155,15 +1155,15 @@
             ex: ['Sorry, could you repeat that, please?', 'I repeat the same steps, and the test fails again.'],
             with: ['repeat that, please', 'repeat the steps', 'repeat the question'],
             trap: {
-              wrong: 'Can you repeat it again?',
+              wrong: 'Can you repeat once?',
               right: 'Can you repeat that, please?',
-              note: '"repeat" already means "say it again", so the first time you ask, "again" is extra. Ask "Could you repeat that, please?" rather than the casual "Come again?". The second part is strong: re-PEAT.',
+              note: '"once" at the end of a request is an Indian habit, and "repeat" needs a thing after it: repeat that. You will hear "repeat that again" too; it is fine, only longer. Ask "Could you repeat that, please?" rather than the casual "Come again?". The second part is strong: re-PEAT.',
             },
             quiz: {
               t: 'fix',
-              wrong: 'Sorry, could you repeat again?',
+              wrong: 'Sorry, could you repeat once?',
               answers: ['Sorry, could you repeat that?', 'Sorry, could you repeat that, please?', 'Sorry, could you repeat it?', 'Sorry, could you repeat?', 'Sorry, could you say that again?', 'Sorry, could you say it again?'],
-              why: '"repeat" already holds the "again". Say "repeat that".',
+              why: 'Drop the "once", and give "repeat" a thing: repeat that.',
             },
             review: [
               {
@@ -1171,7 +1171,7 @@
                 q: 'Asha speaks fast on the call. What do you say?',
                 options: ['Come again, please?', 'Could you repeat that?', 'Please repeat it again.'],
                 answer: 1,
-                why: '"Could you repeat that?" is clear and polite. "Come again?" is too casual for work, and "repeat again" says "again" twice.',
+                why: '"Could you repeat that?" is clear and polite. "Come again?" is too casual for a senior, and "repeat it again" says "again" twice.',
               },
               { t: 'stress', w: 'repeat', syl: ['re', 'peat'], answer: 1 },
             ],
@@ -1275,7 +1275,7 @@
           avoid: [
             { label: 'No "explain me", "describe me", "tell to me" or "say me"', any: ['explain me', 'describe me', 'tell to me', 'say me'] },
             { label: 'No "can able"', any: ['can able', 'cannot able'] },
-            { label: 'No "repeat again"', any: ['repeat again'] },
+            { label: 'No "repeat once"', any: ['repeat once'] },
           ],
           model: "Could you tell me the path to the repository? I can't clone it because I don't have access. Could you send me the access link, please? Could you explain the build steps to me?",
         },
@@ -1359,7 +1359,7 @@
             '"What means this?" is the most common slip. "this" is the thing that means something, so it goes after "does": "What does this mean?"',
             '"does" carries the -s, so the verb after it has none: "How does it work?" Never "How does it works?"',
             '"How to run this?" is a heading, not a question. Ask with "do I": "How do I run this?"',
-            'For time, ask "How long does it take?" in place of "How much time it takes?"',
+            'For time, "How long does it take?" is the usual question. "How much time it takes?" is missing "does".',
           ],
           anim: {
             kind: 'frames',
@@ -1533,7 +1533,7 @@
             means: 'The value or choice a system uses when nobody sets another one.',
             ex: ['By default, a token lives for five minutes on the test server.', 'The page shows ten results by default.'],
             with: ['by default', 'the default value', 'the default settings'],
-            trap: { wrong: 'In default, the cache is off.', right: 'By default, the cache is off.', note: 'It is always "by default", never "in default". The second part is strong: de-FAULT.' },
+            trap: { wrong: 'In default, the cache is off.', right: 'By default, the cache is off.', note: 'It is always "by default", never "in default". In British English the second part is strong: de-FAULT; many Americans say DEE-fault.' },
             quiz: { t: 'fill', q: 'The timeout is thirty seconds ___ default.', answers: ['by'], why: 'The fixed phrase is "by default".' },
             review: [
               { t: 'stress', w: 'default', syl: ['de', 'fault'], answer: 1 },
@@ -1574,7 +1574,7 @@
             trap: {
               wrong: 'Could you explain it in details?',
               right: 'Could you explain it in detail?',
-              note: '"in detail" has no -s. But the facts themselves are "the details": "Send me the details." The first part is strong: DEE-tail.',
+              note: '"in detail" has no -s. But the facts themselves are "the details": "Send me the details." In British English the first part is strong: DEE-tail; many Americans say de-TAIL.',
             },
             quiz: { t: 'fix', wrong: 'Kavita checks every change in details.', answers: ['Kavita checks every change in detail.'], why: 'The fixed phrase "in detail" has no -s.' },
             review: [
@@ -1659,7 +1659,7 @@
             '"I *own it. | *Kavita approves."',
             '"And what *happens next?"',
             '"I *raise a request. | Kavita *decides | on *Monday."',
-            'He is a *day | past his *deadline.',
+            'Vikram is a *day | past his *deadline.',
             'His *hands are cold, | but he *talks to Kavita | *straight away.',
             '"Two bugs are *gone. | I *know the cause | of the *third, | and Tarun can *change it | on *Monday."',
             '"*Good. | You ask the *right people | the right *questions," | she says. | "That is the *job."',
@@ -1853,7 +1853,7 @@
               q: 'You want to check your idea. You say:',
               options: ['The token is the cause, right no?', 'The token is the cause. Am I right?'],
               answer: 1,
-              why: '"right no?" is not English. Ask "Am I right?" or "Is that right?"',
+              why: '"right, no?" is an Indian habit that puzzles listeners abroad. "Am I right?" or "Is that right?" is clear to everyone.',
             },
             review: [
               {
@@ -1926,7 +1926,7 @@
           { label: 'is, are or can comes before the person: not "Why you are...?" or "Where I can...?"', begins: ['why you are', 'why it is not', 'where i can', 'where you are', 'what you are'] },
           { label: 'Ask "What does it mean?" and "How do I fix it?", not "What means" or "How to fix"', begins: ['what means', 'how to run', 'how to fix', 'how to do', 'how to change'] },
           { label: 'No "explain me", "tell to me" or "say me"', any: ['explain me', 'tell to me', 'say me'] },
-          { label: 'No "do the needful", "I have a doubt" or "repeat again"', any: ['do the needful', 'i have a doubt', 'repeat again'] },
+          { label: 'No "do the needful" or "I have a doubt"', any: ['do the needful', 'i have a doubt'] },
           { label: 'No "does" when who does the action', any: ['who does own', 'who does approve', 'who does decide', 'who does know'] },
         ],
         model: 'Hi Arjun, I am Priya, a new developer on the mobile team. I am stuck on a crash in the offline mode of our app. Where can I find the crash reports for the beta build? What does the retry limit in the sync config mean? Could you look at the logs with me for ten minutes tomorrow, please? Who approves a change to that config? Thank you for your time.',
