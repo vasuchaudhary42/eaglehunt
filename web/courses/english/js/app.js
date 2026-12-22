@@ -116,7 +116,7 @@
           return `<h2>Grow the sentence</h2><p class="small kick">Each step adds one block. Work it into the sentence and type the whole new sentence.</p><div class="bl">${rows.join('')}${now}</div>`;
         }
         case 'upgrade':
-          return `<h2>Say it the professional way</h2><p class="small kick">${esc(x.ask)}</p><div class="wrongbox plain"><span class="kick">Plain</span>${esc(x.plain)}</div><textarea class="inp wide" id="ans" rows="3" data-enter="check" aria-label="Your version" placeholder="Your version: the same message, said well" ${NOFIX}${dis()}>${esc(st.a || '')}</textarea>`;
+          return `<h2>Say it the professional way</h2><p class="small kick">${esc(x.ask)}</p><div class="wrongbox plain"><span class="kick">Before</span>${esc(x.plain)}</div><textarea class="inp wide" id="ans" rows="3" data-enter="check" aria-label="Your version" placeholder="Your version: the same message, said well" ${NOFIX}${dis()}>${esc(st.a || '')}</textarea>`;
         case 'role': {
           // A short scene: the other person speaks (and is heard), the learner answers, the model line follows each answer.
           const them = (t, i) => `<div><small>${esc(x.who)}</small><button type="button" data-a="rsay" data-i="${i}">${ICON.play.replace('width="20" height="20"', 'width="14" height="14"')} ${esc(t)}</button></div>`;
@@ -153,8 +153,17 @@
     }
     function draw() {
       if (mine !== alive) return;
-      const label = o.bare ? o.label : round === 1 ? `${o.label} ${i + 1} of ${queue.length}` : `Once more: ${i + 1} of ${queue.length}`;
-      host.innerHTML = `<p class="kick">${esc(label)}</p><section class="card">${body()}</section>${st.done ? feedback() : TYPED.includes(st.it.t) ? '<button type="button" class="btn" data-a="check">Check</button>' : ''}`;
+      const label = o.bare ? o.label : round === 1 ? `${o.label} ${i + 1} of ${queue.length}` : `The ones you missed, once more: ${i + 1} of ${queue.length}`;
+      host.innerHTML = `<p class="kick">${esc(label)}</p><section class="card">${body()}</section>${st.done ? feedback() : TYPED.includes(st.it.t) ? `<button type="button" class="btn" data-a="check"${ready() ? '' : ' disabled'}>Check</button>` : ''}`;
+      if (!o.bare) partFill(round > 1 ? 1 : (i + (st.done ? 1 : 0)) / queue.length);
+    }
+    // Check is live only when there is an answer to check.
+    function ready() {
+      const x = st.it;
+      if (x.t === 'order') return st.built.length === x.tiles.length;
+      if (x.t === 'place') return st.gap !== null && Boolean(st.word);
+      if (x.t === 'match') return !st.pairs.includes(null);
+      return st.a !== null && String(st.a).trim() !== '' && (x.t !== 'fix' || !EN.same(st.a, x.wrong));
     }
     const sayIt = slow => { const x = st.it; A.speak(x.t === 'stress' ? x.w : x.t === 'say' ? x.text : x.t === 'recall' ? x.better : x.say, { slow, model: x.t === 'hear' || x.t === 'stress' || x.src === 'sound' }); };
     function show() {
@@ -170,6 +179,13 @@
     function verdict(ok, a) {
       st.done = true; st.ok = ok; st.a = a;
       if (round === 1) { if (ok) right++; else redo.push(st.it); answered(st.it, ok, o.src); if (o.onItem) o.onItem(st.it, ok); }
+      // o.quick (the first check): no right or wrong shown, the tap is marked and the next question comes at once.
+      if (o.quick) {
+        host.querySelectorAll('[data-a="opt"]').forEach(b => { b.disabled = true; if (Number(b.dataset.i) === a) b.classList.add('chosen'); });
+        partFill((i + 1) / queue.length);
+        const at = i; setTimeout(() => { if (mine === alive && i === at) act.next(); }, 280);
+        return;
+      }
       draw();
       const n = $('nextBtn'); if (n) { n.focus({ preventScroll: true }); n.scrollIntoView({ block: 'nearest' }); }
     }
@@ -246,6 +262,11 @@
         o.onEnd({ right, total: items.length });
       },
     };
+    host.addEventListener('input', e => {
+      if (e.target.id !== 'ans' || !st || st.done) return;
+      const b = host.querySelector('[data-a="check"]'), v = e.target.value.trim();
+      if (b) b.disabled = !v || (st.it.t === 'fix' && EN.same(v, st.it.wrong));
+    });
     show();
     return { act };
   }
@@ -274,7 +295,7 @@
       if (!live()) return;
       const secs = Math.max(10, Math.round(text.words.length / 2.2 / 5) * 5);
       host.innerHTML = `<section class="card"><p class="para" id="rpara">${para()}</p></section>` + (
-        mode === 'ready' ? `<div class="two"><button type="button" class="btn ghost" data-a="rHear">${busy === 'hear' ? `${ICON.stop} Stop` : `${ICON.play} Hear it first`}</button><button type="button" class="btn ghost" data-a="rEcho">Practise line by line</button></div>
+        mode === 'ready' ? `${o.plain ? '' : `<div class="two"><button type="button" class="btn ghost" data-a="rHear">${busy === 'hear' ? `${ICON.stop} Stop` : `${ICON.play} Hear it first`}</button><button type="button" class="btn ghost" data-a="rEcho">Practise line by line</button></div>`}
           <button type="button" class="btn" data-a="rRec"${A.canRecord ? '' : ' disabled'}>${ICON.mic} Record · about ${secs} seconds</button>
           <p class="small kick">${A.canRecord ? 'Aim for 120 to 150 words a minute. That is slower than it feels.' : 'This browser cannot record. Read it aloud anyway, twice.'}</p>`
         : mode === 'rec' ? `<button type="button" class="btn rec" data-a="rStop">${ICON.stop} Stop · <span id="rt">0:00</span></button><p class="small kick">Read to the end, then tap Stop.</p>`
@@ -367,10 +388,13 @@
     return out;
   };
   // The bar shows one segment per part this kind of session has (six for a lesson, three for a unit test).
+  // The part in progress fills as its screens and questions are done (partFill), so every answer moves the bar.
+  const segFrac = f => { const cur = S.screens[S.i], own = S.screens.filter(x => SEG[x] === SEG[cur] && x !== 'done'); return Math.max(0, Math.min(1, (own.indexOf(cur) + (f || 0)) / Math.max(1, own.length))); };
   function sbar(label) {
     const parts = [...new Set(S.screens.filter(x => x !== 'done').map(x => SEG[x]))], seg = SEG[S.screens[S.i]], at = S.screens[S.i] === 'done' ? parts.length : parts.indexOf(seg);
-    return `<div class="sbar"><a class="x" href="#home" aria-label="Close the session">${ICON.x}</a><div class="segs" style="--n:${parts.length}" role="img" aria-label="Part ${at + 1} of ${parts.length}">${parts.map((_, k) => `<i class="${k < at ? 'done' : k === at ? 'now' : ''}"></i>`).join('')}</div><span class="kick">${esc(label)}</span></div>`;
+    return `<div class="sbar"><a class="x" href="#home" aria-label="Close the session. Your place is kept.">${ICON.x}</a><div class="segs" style="--n:${parts.length}" role="img" aria-label="Part ${at + 1} of ${parts.length}">${parts.map((_, k) => `<i class="${k < at ? 'done' : k === at ? 'now' : ''}"${k === at ? ` style="--f:${segFrac(0).toFixed(3)}"` : ''}></i>`).join('')}</div><span class="kick">${esc(label)}</span></div>`;
   }
+  const partFill = f => { if (!S || document.body.dataset.mode !== 'session') return; const n = view.querySelector('.segs i.now'); if (n) n.style.setProperty('--f', segFrac(f).toFixed(3)); };
   function startSession(n, kind, week, warmIds) {
     const warm = warmIds || warmNow();
     const screens = KINDS[kind].filter(s => (s !== 'warm' || warm.length) && (s !== 'write' || EN.day(n).write) && (s !== 'use' || (EN.day(n).use || []).length));
@@ -453,7 +477,7 @@
   // Use it: the long tasks of the day (build, upgrade, role-play). A wrong build or upgrade joins the mistake bank.
   SCREEN.use = () => {
     const day = EN.day(S.day);
-    paint(`${sbar('Practice')}<div><p class="kick">Put the pattern to work in a real sentence</p><h1>Put it to work</h1></div><div id="run"></div>`, {}, 'session');
+    paint(`${sbar('Use it')}<div><p class="kick">The pattern in real work sentences</p><h1>Put it to work</h1></div><div id="run"></div>`, {}, 'session');
     RUN = Runner($('run'), day.use, {
       label: 'Task', src: 'use',
       onItem: (it, ok) => { if (!ok && it.t !== 'role') { EN.bankAdd(P, it.id, today()); saveP(); } },
@@ -493,6 +517,7 @@
   function wordCard(k) {
     const day = EN.day(S.day), w = day.words[k], more = k + 1 < day.words.length;
     paint(`${sbar(`Word ${k + 1} of ${day.words.length}`)}<p class="kick">From the story. You know the word; now own how it is said and used.</p>${wordHtml(w)}<div id="run"></div>`, Object.assign({}, wordActs), 'session');
+    partFill(k / day.words.length);
     drawBeats();
     RUN = Runner($('run'), [w.quiz], { label: 'Quick check', src: 'word', bare: true, endLabel: more ? 'Next word' : 'Continue', onEnd: () => (more ? wordCard(k + 1) : next()) });
     window.scrollTo(0, 0);
@@ -561,7 +586,7 @@
 
   SCREEN.read = () => {
     const day = EN.day(S.day);
-    paint(`${sbar('Read aloud')}<div><h1>${S.kind === 'check' ? `Read lesson ${day.n} again` : 'Read the story aloud'}</h1><p class="kick">${S.kind === 'check' ? 'The first paragraph of the unit. It should feel easier now. ' : ''}Pause at each <b style="color:var(--p2)">|</b> mark. Say the <b style="color:var(--ink)">bold</b> words stronger.</p></div><div id="tool"></div><button type="button" class="btn ghost" data-a="next" id="readNext">Skip</button>`, { next }, 'session');
+    paint(`${sbar('Read aloud')}<div><h1>${S.kind === 'check' ? `Read lesson ${day.n} again` : 'Read the story aloud'}</h1><p class="kick">${S.kind === 'check' ? 'The first paragraph of the unit. It should feel easier now. ' : ''}Pause briefly at <b style="color:var(--p2)">|</b>, longer at <b style="color:var(--p2)">||</b>. Say the <b style="color:var(--ink)">bold</b> words stronger.</p></div><div id="tool"></div><button type="button" class="btn ghost" data-a="next" id="readNext">Skip</button>`, { next }, 'session');
     readTool($('tool'), day.story, `${day.id}.read`, { unit: EN.dayKey(day.n), onTake: r => { S.ra = r; saveCur(); const b = $('readNext'); if (b) { b.className = 'btn'; b.textContent = 'Continue'; } } });
   };
 
@@ -579,7 +604,7 @@
           <textarea class="inp wide" id="wtext" rows="6" data-wunit="${esc(unit)}" placeholder="Write here, in your own words and with your own facts." ${NOFIX}>${esc(v)}</textarea>
           <button type="button" class="btn${res && res.ok ? ' ghost' : ''}" data-a="wCheck">Check my writing</button>
           ${res ? `<div class="wchk">${res.checks.map(c => `<div class="${c.ok ? 'y' : 'n'}"><b>${c.ok ? 'Yes' : 'Not yet'}</b><span>${esc(c.text)}</span></div>`).join('')}</div>
-          <p class="small kick">${res.ok ? 'The shape is right. A machine cannot judge every word, so compare yours with the model answer below.' : 'Change the lines marked "Not yet", then check again.'}</p>` : '<p class="small kick">Your text is saved as you type. It goes into "Copy my results", so that it can be read and corrected.</p>'}
+          <p class="small kick">${res.ok ? 'The shape is right. A machine cannot judge every word, so compare yours with the model answer below.' : 'Change the lines marked "Not yet", then check again.'}</p>` : '<p class="small kick">Your text is saved as you type.</p>'}
         </section>
         ${res ? `<details class="more"><summary>See a model answer</summary><div><p>${esc(task.model)}</p><p class="small kick">Your facts will be different. Compare the small words (a, an, the) and the verb endings.</p></div></details>` : ''}`;
     };
@@ -607,7 +632,7 @@
   SCREEN.ctest = () => {
     const W = EN.WEEKS[S.week];
     S.right = 0; S.total = 0;
-    paint(`${sbar('Unit test')}<div><p class="kick">Unit ${W.n} test</p><h1>The whole unit, mixed</h1></div><div id="run"></div><p class="small kick">Nothing here is new. A wrong answer goes to your mistake bank.</p>`, {}, 'session');
+    paint(`${sbar('Unit test')}<div><p class="kick">Unit ${W.n} test</p><h1>The whole unit, mixed</h1></div><div id="run"></div><p class="small kick">Nothing here is new. A wrong answer comes back in your reviews.</p>`, {}, 'session');
     RUN = Runner($('run'), EN.checkItems(W), {
       label: 'Question', src: 'check',
       onItem: (it, ok) => { S.total++; if (ok) S.right++; else wrongInTest(it); saveCur(); },
@@ -619,20 +644,23 @@
   const dgItems = () => DG().errors.concat(DG().words, DG().sounds, DG().stress);
   SCREEN.dtest = () => {
     S.dg = {};
-    paint(`${sbar('First check')}<div><p class="kick">Answer fast. Do not look anything up: a wrong answer here is useful.</p><h1>The first check</h1></div><div id="run"></div>`, {}, 'session');
-    RUN = Runner($('run'), dgItems(), { label: 'Question', src: 'diag', onItem: (it, ok) => { S.dg[it.id] = ok; saveCur(); }, onEnd: next });
+    paint(`${sbar('First check')}<div><p class="kick">Answer fast and do not look anything up. Your answers are not marked here: you see the result at the end.</p></div><div id="run"></div>`, {}, 'session');
+    RUN = Runner($('run'), dgItems(), { label: 'Question', src: 'diag', quick: true, onItem: (it, ok) => { S.dg[it.id] = ok; saveCur(); }, onEnd: next });
   };
   SCREEN.dread = () => {
-    paint(`${sbar('Read aloud')}<div><h1>Read this aloud, once</h1><p class="kick">No practice first. This is your "before" recording.</p></div><div id="tool"></div><button type="button" class="btn ghost" data-a="next" id="readNext">Skip the recording</button>`, { next }, 'session');
-    readTool($('tool'), DG().story, 'g0.read', { unit: 'g.base', onTake: r => { S.ra = r; saveCur(); const b = $('readNext'); if (b) { b.className = 'btn'; b.textContent = 'See my result'; } } });
+    paint(`${sbar('Read aloud')}<div><h1>Read this aloud, once</h1><p class="kick">No practice first: this is your "before" recording. Pause briefly at <b style="color:var(--p2)">|</b>, longer at <b style="color:var(--p2)">||</b>. Say the <b style="color:var(--ink)">bold</b> words stronger.</p></div><div id="tool"></div><button type="button" class="btn ghost" data-a="next" id="readNext">Skip the recording</button>`, { next }, 'session');
+    readTool($('tool'), DG().story, 'g0.read', { plain: true, unit: 'g.base', onTake: r => { S.ra = r; saveCur(); const b = $('readNext'); if (b) { b.className = 'btn'; b.textContent = 'See my result'; } } });
   };
   // The saved result of the first check: note g.base, as JSON.
   const diagOf = () => { try { return JSON.parse(noteOf('g.base') || 'null'); } catch (e) { return null; } };
   const diagWatch = () => new Set(((diagOf() || {}).miss || []).map(id => { const it = getItem(id); return it && it.p ? it.p.join('-') : ''; }).filter(Boolean));
-  function diagHtml(g) {
+  // part: 'tiles' (the four scores), 'detail' (what to watch), or both.
+  function diagHtml(g, part) {
     const miss = (g.miss || []).map(getItem).filter(Boolean), pats = miss.filter(it => it.p), snd = [...new Set(miss.filter(it => it.name).map(it => it.name))];
     const tile = (a, label) => `<div class="tl"><b>${a[0]} of ${a[1]}</b><span>${label}</span></div>`;
-    return `<div class="tiles c2">${tile(g.e, 'sentence patterns right')}${tile(g.w, 'work words right')}${tile(g.s, 'sounds heard right')}${tile(g.t, 'strong parts found')}</div>
+    const tiles = `<div class="tiles c2">${tile(g.e, 'sentence patterns right')}${tile(g.w, 'work words right')}${tile(g.s, 'sounds heard right')}${tile(g.t, 'strong parts found')}</div>`;
+    if (part === 'tiles') return tiles;
+    return `${part === 'detail' ? '' : tiles}
       ${pats.length ? `<section class="card" style="gap:0"><h2>Patterns to watch</h2><div class="lst">${pats.map(it => { const w = PLAN.WEEKS[it.p[0] - 1], n = PLAN.dayOf(w.n, it.p[1] * 2 + 1); return `<a href="#day/${n}"><div class="grow"><b>${esc(it.options[it.answer])}</b><div class="small kick">Lesson ${n} · ${esc(w.patterns[it.p[1]])}</div></div><span class="chev">${UI.chev}</span></a>`; }).join('')}</div><p class="small kick" style="padding-top:8px">These are marked "watch" on the Grammar page. Each one has its own lesson.</p></section>` : '<p class="msg good">You missed no sentence pattern. The course will still make them come out right when you speak, which is harder.</p>'}
       ${snd.length ? `<section class="card"><h2>Sounds to watch</h2><div class="withs">${snd.map(x => `<span>${esc(x)}</span>`).join('')}</div><p class="small kick">Heard through your device's voice. If the voice itself was unclear, try once more with earphones.</p></section>` : ''}`;
   }
@@ -649,7 +677,7 @@
       ${take && !rec ? `<button type="button" class="btn ghost" data-a="playback">Play</button>` : ''}`;
     paint(`${sbar('Speak')}
       <div><p class="kick">${esc(sp.intro)}</p><h1>${esc(sp.title)}</h1></div>
-      <section class="card">${sp.frames ? `<div class="between"><b>Fill in your own facts</b><span class="kick">saved to My lines</span></div>${frames()}` : asks()}</section>
+      <section class="card">${sp.frames ? `<div class="between"><b>Fill in your own facts</b><span class="kick">saved for later lessons</span></div>${frames()}` : asks()}</section>
       <section class="rowx" id="recrow">${recRow()}</section>
       <section class="card" style="gap:0"><span class="kick">Listen to your recording, then tick what you did</span>${sp.checklist.map(c => `<label class="ck"><input type="checkbox"><span>${esc(c)}</span></label>`).join('')}</section>
       <details class="more"><summary>Hear a model answer</summary><div class="rowx"><button type="button" class="round line" data-a="model" aria-label="Hear the model answer">${ICON.play}</button><span class="grow">${esc(sp.model)}</span></div></details>
@@ -703,17 +731,21 @@
       full ? tile(`${S.right} of ${S.total}`, 'drills right the first time') : '',
       isRev || S.kind === 'short' ? (S.total ? tile(`${S.right} of ${S.total}`, 'right') : '') : '',
       ra && ra.wpm ? tile(ra.u === null ? '-' : ra.u + '%', 'of your reading understood by a machine') + tile(ra.wpm, 'words a minute') : '',
-      full ? tile(day.words.length, 'new words: they come back in your reviews') : '',
+      full ? tile(day.words.length, 'new words to review') : '',
       tile(`${mins} min`, 'this session'),
-    ].join('');
-    const nx = nextThing(true), nxHtml = isRev && waiting ? `<button type="button" class="btn" data-a="more">Review ${Math.min(REV_RUN, waiting)} more · ${waiting} due</button>` : nx ? nextBtn(nx, 'Next: ') : '';
+    ].filter(Boolean);
+    // One clear next step near the top: what comes next, and one button. The detail follows below it.
+    const nx = nextThing(true), nxi = nx ? thingInfo(nx) : null;
+    const nxHtml = isRev && waiting ? `<button type="button" class="btn" data-a="more">Review ${Math.min(REV_RUN, waiting)} more · ${waiting} due</button>`
+      : nx ? `${nxi && nx.k !== 'end' ? `<section class="upnext"><p class="kick">Up next</p><b>${esc(nxi.title)}</b></section>` : ''}${nextBtn(nx, true)}` : '';
+    const missed = full ? S.total - S.right : 0;
     paint(`<div class="donehero">${UI.check}<p class="kick" style="color:#fff;opacity:.9">${esc(head[0])}</p><h2>${esc(head[1])}</h2></div>
-      ${isDiag ? diagHtml(diagOf() || { e: [0, 0], w: [0, 0], s: [0, 0], t: [0, 0], miss: [] }) : ''}
-      <div class="tiles c2">${tiles}</div>
-      ${full ? `<p class="small kick">Say the paragraph once more later, from memory if you can. Sleep is when it sticks.</p>` : ''}
+      ${isDiag ? diagHtml(diagOf() || { e: [0, 0], w: [0, 0], s: [0, 0], t: [0, 0], miss: [] }, 'tiles') : `<div class="tiles${tiles.length === 4 || tiles.length === 2 ? ' c2' : ''}">${tiles.join('')}</div>`}
+      ${full ? `<p class="small kick">${missed ? `${plural(missed, 'drill')} you missed ${missed === 1 ? 'comes' : 'come'} back in your reviews. ` : ''}Say the paragraph once more later, from memory if you can.</p>` : ''}
       ${isRev && !waiting ? '<p class="msg good">Nothing else is due. Each answer moved its word or mistake to its next review date.</p>' : ''}
       ${nxHtml}
-      <a class="btn ghost" href="#home">Stop here</a>`, Object.assign({ more: () => startReview() }, seqActs()), 'session');
+      <a class="btn ghost" href="#home">Stop here</a>
+      ${isDiag ? diagHtml(diagOf() || { e: [0, 0], w: [0, 0], s: [0, 0], t: [0, 0], miss: [] }, 'detail') : ''}`, Object.assign({ more: () => startReview() }, seqActs()), 'session');
     if (first && (full || isCheck)) celebrate();
   };
 
@@ -765,7 +797,7 @@
       const t = c.kind === 'full' ? `Lesson ${d.n}: ${d.title}` : c.kind === 'check' ? `Unit ${c.week} test` : c.kind === 'diag' ? 'The first check' : c.kind === 'rev' ? 'Review' : c.kind === 'short' ? '10-minute session' : 'Reviews';
       return { kick: c.kind === 'full' ? `Unit ${d.week} · ${PLAN.WEEKS[d.week - 1].situation}` : c.kind === 'check' ? `Unit ${c.week} · ${PLAN.WEEKS[c.week - 1].situation}` : 'Picked up again', title: t, sub: `Half done: part ${at} of ${part.length}. Pick up where you stopped.`, c: 'lesson' };
     }
-    if (x.k === 'lesson') { const d = EN.day(x.n); return { kick: `Unit ${d.week} · ${PLAN.WEEKS[d.week - 1].situation}`, title: `Lesson ${x.n}: ${d.title}`, sub: `About ${Math.round(EN.dayTime(d, warmNow().length).total / 60)} minutes · ${d.pattern.right}`, c: 'lesson', mins: Math.round(EN.dayTime(d, warmNow().length).total / 60) }; }
+    if (x.k === 'lesson') { const d = EN.day(x.n); return { kick: `Unit ${d.week} · ${PLAN.WEEKS[d.week - 1].situation}`, title: `Lesson ${x.n}: ${d.title}`, sub: `About ${Math.round(EN.dayTime(d, warmNow().length).total / 60)} minutes · You learn: ${d.pattern.short || d.pattern.name}`, c: 'lesson', mins: Math.round(EN.dayTime(d, warmNow().length).total / 60) }; }
     if (x.k === 'test') return { kick: `Unit ${x.w} · ${PLAN.WEEKS[x.w - 1].situation}`, title: `Unit ${x.w} test`, sub: 'About 20 minutes: a mixed test of the unit, its first paragraph again, one longer piece of writing', c: 'lesson', mins: 20 };
     if (x.k === 'talk') { const t = PLAN.TALKS.find(y => y.id === x.id); return { kick: `Unit ${x.w} · after the test`, title: `${talkName(t)}: ${PLAN.WEEKS[x.w - 1].situation.replace(/^Stage review: /, '')}`, sub: '10 minutes of real talk with ChatGPT or Claude, then paste its report here', c: 'talk', mins: 10 }; }
     if (x.k === 'mission') { const m = missionOf(x.w); return { kick: `Unit ${x.w} · one real task`, title: `Unit ${x.w} mission: ${m.title}`, sub: 'Do it at work or with a friend, whenever you can. Then write one line on how it went.', c: 'mission' }; }
@@ -774,12 +806,15 @@
     return { kick: 'All 144 lessons are done', title: 'The course is finished', sub: 'Keep your reviews going, and use the mock interview before a real one.', c: 'lesson' };
   }
   // The button that opens a next thing (Continue on Home, "Next" on a done screen).
+  // Its label says what the tap does; the title is shown above it (on the hero, or as "Up next").
+  const startLabel = x => (x.k === 'resume' ? 'Continue where you stopped' : x.k === 'lesson' ? `Start lesson ${x.n}` : x.k === 'test' ? `Start the unit ${x.w} test` : x.k === 'diag' ? 'Start the first check'
+    : x.k === 'diary' ? 'Record your voice diary' : x.k === 'talk' ? 'Open the talk' : x.k === 'mission' ? 'See the mission' : 'Start');
   function nextBtn(x, pre) {
-    const i = thingInfo(x), label = pre ? `${pre}${i.title}${i.mins ? ` · ${i.mins} min` : ''}` : 'Continue';
+    const i = thingInfo(x), label = `${startLabel(x)}${pre && i.mins ? ` · ${i.mins} min` : ''}`;
     if (x.k === 'talk') return `<a class="btn" href="#talk/${x.id}">${esc(label)}</a>`;
     if (x.k === 'mission') return `<a class="btn" href="#mission/${x.w}">${esc(label)}</a>`;
     if (x.k === 'diary') return `<a class="btn" href="#diary/${x.id}">${esc(label)}</a>`;
-    if (x.k === 'end') return `<a class="btn" href="#practice">${esc(pre ? 'Next: your reviews' : 'Open Practice')}</a>`;
+    if (x.k === 'end') return `<a class="btn" href="#practice">${esc(pre ? 'Go to your reviews' : 'Open Practice')}</a>`;
     return `<button type="button" class="btn" data-a="go" data-k="${x.k}"${x.n ? ` data-n="${x.n}"` : ''}${x.w ? ` data-w="${x.w}"` : ''}>${esc(label)}</button>`;
   }
   const resumeCur = c => { S = c; S.at = Date.now(); if (location.hash === '#s') route(); else location.hash = '#s'; };
@@ -791,7 +826,7 @@
       else if (k === 'test') { const w = Number(t.dataset.w); startSession(PLAN.dayOf(w, 1), 'check', w); }
       else if (k === 'diag') startSession(1, 'diag');
     },
-    skipThing: t => { skip(t.dataset.s); toast('Skipped. It stays open in the Lessons list.'); route(); },
+    skipThing: t => { const k = t.dataset.s; skip(k); toast(k === 'diag' ? 'Skipped. Take it any time from Progress.' : /^v\d/.test(k) ? 'Skipped. Record it any time from Practice.' : 'Skipped. It stays open in the Lessons list.'); route(); },
   });
 
   /* ---------------- Grammar: the 72 patterns, and every written lesson, open at any time ---------------- */
@@ -820,7 +855,7 @@
             const key = EN.topicKey(t.id), old = P[key], mins = Math.max(1, Math.round((Date.now() - t0) / 60000));
             if (!old || !old.k || r.right >= old.k[0]) P[key] = { s: true, d: (old && old.d) || today(), r: true, v: 0, n: null, t: mins, k: [r.right, r.total] };
             saveP(); logIt({ slug: key, k: 'grammar', mins, right: r.right, total: r.total });
-            $('run').innerHTML = `<p class="msg good"><b>${r.right} of ${r.total}</b> right the first time. A wrong answer is in your mistake bank and returns in the warm-up.</p><button type="button" class="btn ghost" data-a="practise">Practise again</button>`;
+            $('run').innerHTML = `<p class="msg good"><b>${r.right} of ${r.total}</b> right the first time. A wrong answer comes back in your reviews.</p><button type="button" class="btn ghost" data-a="practise">Practise again</button>`;
           },
         });
         $('run').scrollIntoView({ behavior: 'smooth', block: 'start' });
@@ -845,7 +880,7 @@
         RUN = null; const mins = Math.max(1, Math.round((Date.now() - t0) / 60000));
         if (saveKey) { const old = P[saveKey]; if (!old || !old.k || r.right >= old.k[0]) P[saveKey] = { s: true, d: (old && old.d) || today(), r: true, v: 0, n: null, t: mins, k: [r.right, r.total] }; saveP(); }
         logIt({ slug: saveKey || 'hr.mix', k: 'grammar', mins, right: r.right, total: r.total });
-        $('run').innerHTML = `<p class="msg good"><b>${r.right} of ${r.total}</b> right the first time. A wrong answer is in your mistake bank and returns in the warm-up.</p>`;
+        $('run').innerHTML = `<p class="msg good"><b>${r.right} of ${r.total}</b> right the first time. A wrong answer comes back in your reviews.</p>`;
       },
     });
   }
@@ -901,7 +936,7 @@
             label: 'Drill', src: 'practice', again: true,
             onItem: (it, ok) => { if (!ok) { EN.bankAdd(P, it.id, today()); saveP(); } },
             onFlag: it => { EN.bankDrop(P, it.id); saveP(); },
-            onEnd: r => { RUN = null; $('run').innerHTML = `<p class="msg good"><b>${r.right} of ${r.total}</b> right the first time. A wrong answer is in your mistake bank and returns in your reviews.</p>`; },
+            onEnd: r => { RUN = null; $('run').innerHTML = `<p class="msg good"><b>${r.right} of ${r.total}</b> right the first time. A wrong answer comes back in your reviews.</p>`; },
           });
         },
       });
@@ -986,7 +1021,7 @@
     const frameText = line => line.map(x => typeof x === 'string' ? x : x.pick ? `[${x.options.join(' / ')}]` : `[${x.ph}]`).join('');
     let no = 0;
     const sec = (id, kick, title, body) => `<section class="card" id="${id}"><div><p class="kick">${++no} · ${kick}</p><h2>${esc(title)}</h2></div>${body}</section>`;
-    const parts = [['d-story', 'Story'], ['d-pattern', 'Pattern'], ['d-drills', 'Drills']].concat(day.use ? [['d-use', 'Practice']] : [], [['d-words', 'Words'], ['d-sound', 'Sound']], wr ? [['d-write', 'Write']] : [], [['d-speak', 'Speak']]);
+    const parts = [['d-story', 'Story'], ['d-pattern', 'Pattern'], ['d-drills', 'Drills']].concat(day.use ? [['d-use', 'Use it']] : [], [['d-words', 'Words'], ['d-sound', 'Sound']], wr ? [['d-write', 'Write']] : [], [['d-speak', 'Speak']]);
     const html = [
       `<div><p class="kick">Unit ${day.week} · lesson ${day.n} of ${EN.TOTAL_DAYS}${done ? ' · done' : ''}</p><h1>${esc(day.title)}</h1></div>`,
       knownNow().has(day.n) ? '<p class="msg good">You know this: you got this pattern right in the first check. In the session you may skip its lesson and drills.</p>' : '',
@@ -1002,7 +1037,7 @@
         <ul class="pts">${p.points.map(x => `<li>${esc(x)}</li>`).join('')}</ul>
         <div><span class="kick">In the story</span><div class="withs">${p.inText.map(x => `<span>${esc(x)}</span>`).join('')}</div></div>`),
       sec('d-drills', 'The ten drills', 'Drills', `<div class="qas hideans" id="drillqs">${p.drills.map(item).join('')}</div><div class="two"><button type="button" class="btn ghost" data-a="ans" id="ansBtn">Show answers</button><a class="btn ghost" href="#grammar/d/${day.n}">Practise them</a></div>`),
-      day.use ? sec('d-use', 'Practice', 'Put the pattern to work', `<div class="qas">${day.use.map((it, i) => useHtml(it, i)).join('')}</div><button type="button" class="btn ghost" data-a="useRun" id="useBtn">Do these tasks</button><div id="userun"></div>`) : '',
+      day.use ? sec('d-use', 'Use it', 'Put the pattern to work', `<div class="qas">${day.use.map((it, i) => useHtml(it, i)).join('')}</div><button type="button" class="btn ghost" data-a="useRun" id="useBtn">Do these tasks</button><div id="userun"></div>`) : '',
       `<div id="d-words"><p class="kick">${++no} · Five words from the story</p></div>`,
       day.words.map(wordHtml).join(''),
       sec('d-sound', `Sound · part ${so.part} of 3`, def.lead || def.name, `${def.kind === 'line' ? `<p>${esc(def.how)}</p><p class="small">${esc(def.feel)}</p><div class="lst">${def.lines.map(x => `<div><span class="grow" data-tune="${esc(x.text)}" data-end="${esc(x.end || '')}"></span></div>`).join('')}</div>` : def.kind === 'stress' ? `<p>${esc(def.how)}</p><p class="small">${esc(def.feel)}</p>` : ['a', 'b'].map(k => `<div class="gp"><b>${esc(def[k].label)}</b><span class="small">${esc(def[k].how)}</span><span class="small kick">${esc(def[k].feel)}</span><div class="withs">${def[k].words.map(x => `<span>${esc(x)}</span>`).join('')}</div></div>`).join('')}
@@ -1073,7 +1108,7 @@
   };
   function viewRead(arg, arg2) {
     const tool = (title, kick, story, key, unit, back) => {
-      paint(`<div data-c="read"><p class="kick">${esc(kick)}</p><h1>${esc(title)}</h1></div><div id="tool"></div>${back || '<a class="btn ghost" href="#read">All reading</a>'}`, {});
+      paint(`<div data-c="read"><p class="kick">${esc(kick)}</p><h1>${esc(title)}</h1></div><div id="tool"></div>${back || ''}`, {});
       readTool($('tool'), story, key, { unit });
     };
     if (arg === 'own') {
@@ -1091,9 +1126,9 @@
         const x = hit.x, k = order.indexOf(hit), nxt = order[k + 1];
         paint(`<div data-c="read"><p class="kick">${esc(hit.c.name)} · passage ${k + 1} of ${order.length} · ${x.text.join(' ').split(/\s+/).length} words</p><h1>${esc(x.title)}</h1></div>
           <details class="more"><summary>How to read this</summary><div><p><b>What it trains.</b> ${esc(x.focus)}</p><p style="margin-top:6px"><b>How.</b> ${esc(x.tip)}</p></div></details>
-          <div class="hards">${x.hard.map(h => `<button type="button" class="pick" data-a="hearW" data-t="${esc(h.w)}">${esc(h.w)} <span class="small kick">${esc(h.pr)}</span></button>`).join('')}</div>
+          <div class="hards">${x.hard.map(h => `<button type="button" class="pick" data-a="hearW" data-t="${esc(h.w)}">${esc(h.w)} <span class="small kick">${esc(h.pr)}</span></button>`).join('')}</div>${x.hard.length ? PR_KEY : ''}
           <div id="tool"></div>
-          <div class="two"><a class="btn ghost" href="#read">All reading</a>${nxt ? `<a class="btn ghost" href="#read/p/${nxt.x.id}">Next: ${esc(nxt.x.title)}</a>` : '<span></span>'}</div>`, Object.assign({}, sayActs));
+          ${nxt ? `<a class="btn ghost" href="#read/p/${nxt.x.id}">Next: ${esc(nxt.x.title)}</a>` : ''}`, Object.assign({}, sayActs));
         readTool($('tool'), ownStory(x.text.join('\n\n')), `p.${x.id}.read`, { unit: 'p.' + x.id });
         return;
       }
@@ -1127,6 +1162,8 @@
     const head = `<div class="bwh"><button type="button" class="bww" data-a="hearW" data-t="${esc(w.say && w.list === 'global' ? w.say : w.w)}">${w.list === 'global' ? `<span class="strike">${esc(w.w)}</span> → ${esc(w.say)}` : esc(w.w)}</button><span class="small kick">${w.list === 'global' ? '' : esc(w.pos)}${w.pr ? ` · ${esc(w.pr)}` : ''}</span><span class="grow"></span>${w.lv || w.use ? `<span class="tag">${TAGS[w.lv || w.use]}</span>` : ''}${state}</div>`;
     return `<div class="bw" id="w-${w.id}">${head}<p>${esc(w.m)}</p>${w.list === 'global' ? `<span class="no strike small">${esc(w.wrong)}</span>` : ''}<div class="exs">${w.ex.map(e => tap(e, 'exb')).join('')}</div>${w.note ? `<p class="small kick">${esc(w.note)}</p>` : ''}${w.lesson ? `<p class="small kick">Taught in <a href="#day/${w.lesson}">lesson ${w.lesson}</a>.</p>` : ''}</div>`;
   }
+  // The key to the respelling hints (WENZ-day) used by the passages and the word bank. One tap to open; closed by default.
+  const PR_KEY = '<details class="prkey"><summary>How to read the sound hints</summary><p class="small"><b>CAPITALS</b> are the strong part. <b>uh</b> is the weak vowel in "about". <b>UR</b> is the vowel in "work". <b>U</b> is the vowel in "cup". <b>dh</b> is the buzzing th in "this". There is no r after a vowel: "car" is KAH.</p></details>';
   function viewSet(id) {
     const L = BANKL().find(l => l.sets.some(x => x.id === id)); if (!L) return false;
     const k = L.sets.findIndex(x => x.id === id), set = L.sets[k], prev = L.sets[k - 1], nxt = L.sets[k + 1];
@@ -1135,7 +1172,7 @@
     paint(`<div data-c="words"><p class="kick">${esc(L.name)} · set ${k + 1} of ${L.sets.length} · ${started} of ${mine.length} started</p><h1>${esc(set.name)}</h1></div>
       ${set.why ? why1(set.why, 'words') : ''}
       <div id="run">${fresh.length ? `<button type="button" class="btn" data-a="learn">Learn the next ${Math.min(ROUND, fresh.length)} words</button>` : '<p class="msg good">Every word of this set is in your reviews. They come back after 1, 3, 7, 14 and 30 days.</p>'}<a class="btn ghost" href="#flash/${set.id}">${UI.cards} Flashcards of this set</a></div>
-      <p class="small kick">Tap a word or a sentence to hear it. Say each sentence aloud once: a word is yours only after you have said it.</p>
+      <p class="small kick">Tap a word or a sentence to hear it. Say each sentence aloud once: a word is yours only after you have said it.</p>${set.words.some(w => w.pr) ? PR_KEY : ''}
       <section class="card bwl" style="gap:0">${set.words.map(bankWordHtml).join('')}</section>
       <div class="two">${prev ? `<a class="btn ghost" href="#words/s/${prev.id}">Back: ${esc(prev.name)}</a>` : '<span></span>'}${nxt ? `<a class="btn ghost" href="#words/s/${nxt.id}">Next: ${esc(nxt.name)}</a>` : '<span></span>'}</div>`, Object.assign({
       learn: () => {
@@ -1208,7 +1245,7 @@
       ${bars.length ? `<section class="card"><h2>Reading aloud</h2><p class="small kick" style="margin:0">The share of words a machine understood, first take of each paragraph, oldest on the left.</p><div class="bars" role="img" aria-label="Understood: ${bars.map(e => e.u + ' percent').join(', ')}">${bars.map(e => `<div style="height:${Math.max(18, Math.round((e.u - 40) * 1.7))}px">${e.u}</div>`).join('')}</div>${lastRead && lastRead.wpm > 60 && lastRead.wpm < 240 ? `<p class="small kick">Latest pace: ${lastRead.wpm} words a minute. Aim for 120 to 150.</p>` : ''}</section>` : ''}
       ${talks.length ? `<section class="card"><h2>Talks</h2><div class="lst">${talks.map(({ t, r }) => `<a href="#talk/${t.id}"><div class="grow"><b>${esc(talkName(t))}</b><div class="small kick">${r.minutes ? r.minutes + ' min · ' : ''}${plural(r.mistakes.length, 'mistake')}${r.scores.clear ? ` · easy to understand ${r.scores.clear}/5` : ''}</div></div><span class="chev">${UI.chev}</span></a>`).join('')}</div></section>` : ''}
       <div class="stepz">${stepRow('lesson', UI.check, 'The first check', diagOf() ? `Taken on ${fmtDay(diagOf().d)}: see where you started` : 'Not taken yet: 12 minutes, once', '#first')}</div>
-      <section class="card"><h2>Copy my results</h2><p class="small kick">At the end of each stage, copy this and paste it into the chat where the course is written. The next lessons are shaped by it.</p><button type="button" class="btn ghost" data-a="copy">Copy my results</button><details class="more"><summary>See what is copied</summary><div><textarea class="prompt" readonly aria-label="Your results">${esc(myResults())}</textarea></div></details></section>`, {
+      <details class="more"><summary>Copy my results</summary><div><p class="small kick">At the end of each stage, copy this and paste it into the chat where the course is written. The next lessons are shaped by it.</p><button type="button" class="btn ghost" data-a="copy">Copy my results</button><textarea class="prompt" readonly aria-label="Your results">${esc(myResults())}</textarea></div></details>`, {
       copy: t => copy(myResults(), t, 'Copied'),
     });
   }
@@ -1227,9 +1264,9 @@
     const shown = () => {
       if (pasting) return `<textarea class="inp wide" id="rep" rows="5" placeholder="Paste the report from ChatGPT or Claude" ${NOFIX}></textarea><button type="button" class="btn ghost" data-a="read">Read the report</button>${msg ? `<p class="msg bad">${esc(msg)}</p>` : ''}`;
       const s = rep.scores;
-      return `<p class="msg good"><b>${rep.minutes ? `${rep.minutes} minutes · ` : ''}${plural(rep.mistakes.length, 'mistake')}${rep.mistakes.length ? ' added to your mistake bank' : ''}</b></p>
+      return `<p class="msg good"><b>${rep.minutes ? `${rep.minutes} minutes · ` : ''}${plural(rep.mistakes.length, 'mistake')}${rep.mistakes.length ? ' added to your reviews' : ''}</b></p>
         ${Object.keys(s).length ? `<p class="small">Easy to understand ${s.clear || '-'}/5 · Grammar ${s.grammar || '-'}/5 · Words ${s.words || '-'}/5 · Flow ${s.flow || '-'}/5</p>` : ''}
-        ${rep.mistakes.map(m => `<div class="mk"><span class="strike">${esc(m.said)}</span><b>${esc(m.better)}</b><span class="small kick">${esc(m.type)} · comes back in your warm-up</span></div>`).join('')}
+        ${rep.mistakes.map(m => `<div class="mk"><span class="strike">${esc(m.said)}</span><b>${esc(m.better)}</b><span class="small kick">${esc(m.type)} · comes back in your reviews</span></div>`).join('')}
         ${rep.unclear.length ? `<div><span class="kick">Words it could not catch</span><div class="withs">${rep.unclear.map(u => `<span>${esc(u.w)}${u.heard ? ` (heard "${esc(u.heard)}")` : ''}</span>`).join('')}</div></div>` : ''}
         ${rep.good ? `<p class="small"><b>Good:</b> ${esc(rep.good)}</p>` : ''}${rep.next ? `<p class="small"><b>Practise next:</b> ${esc(rep.next)}</p>` : ''}
         <a class="btn" href="#home">Back to Home</a><button type="button" class="link" data-a="again">Paste another report for this talk</button>`;
@@ -1238,8 +1275,7 @@
       <section class="card"><b>1. Copy the prompt</b><textarea class="prompt" readonly aria-label="The prompt">${esc(prompt)}</textarea><button type="button" class="btn" data-a="copy">Copy the prompt</button></section>
       <section class="card"><b>2. Talk</b><ol class="points"><li>Open ChatGPT or Claude on your phone and start a new chat.</li><li>Paste the prompt and send it.</li><li>Switch to voice (the microphone or headphones button) and talk. Earphones help.</li><li>After about 10 minutes say "report". If it reads the report aloud, end the voice chat: the text is in the chat.</li></ol></section>
       <section class="card" id="back"><b>3. Paste the report here</b>${shown()}</section>
-      <p class="small kick">Reports are saved with your progress. At the end of each stage they shape the next lessons (Progress, "Copy my results").</p>
-      <a class="btn ghost" href="#talk">All talks</a>`, {
+      <p class="small kick">Reports are saved with your progress. At the end of each stage they shape the next lessons (Progress, "Copy my results").</p>`, {
       copy: t => copy(prompt, t, 'Copied. Now open ChatGPT or Claude'),
       again: () => { pasting = true; msg = ''; $('back').innerHTML = `<b>3. Paste the report here</b>${shown()}`; },
       read: () => {
@@ -1359,7 +1395,7 @@
       return;
     }
     const start = () => { paint(`<div><p class="kick">${esc(g.about)}</p><h1>${esc(g.name)}</h1></div><div id="game"></div>`, { again: start }, 'game'); ({ sprint: playSprint, pairs: playPairs, rush: playRush, forms: playForms })[g.id](alive); };
-    paint(`<div data-c="play"><p class="kick">Game</p><h1>${esc(g.name)}</h1></div><section class="card"><p style="margin:0">${esc(g.about)}</p>${gBest(g.id) ? `<p class="small kick" style="margin:0">Your best: ${gBest(g.id)}</p>` : ''}<button type="button" class="btn" data-a="start">Start</button></section><a class="btn ghost" href="#play">All games</a>`, { start });
+    paint(`<div data-c="play"><p class="kick">Game</p><h1>${esc(g.name)}</h1></div><section class="card"><p style="margin:0">${esc(g.about)}</p>${gBest(g.id) ? `<p class="small kick" style="margin:0">Your best: ${gBest(g.id)}</p>` : ''}<button type="button" class="btn" data-a="start">Start</button></section>`, { start });
   }
 
   // Settings: the voice, the word check, my own facts, dark mode. Nothing to study here.
@@ -1529,17 +1565,19 @@
   const n0 = n => n.toLocaleString();
   function viewHome() {
     const x = nextThing(), info = thingInfo(x), c = EN.counts(P, today()), due = dueCount(), n = EN.currentDay(P), hour = new Date().getHours(), name = noteOf('l.name').split(' ')[0];
-    const skipK = SKIP_KEY(x), shortDay = n && EN.day(n) ? n : null;
+    const skipK = SKIP_KEY(x), shortDay = n && EN.day(n) ? n : null, waiting = c.bank + c.words - c.mastered;
+    // A first-time learner sees one thing: the first step. The tiles appear once there is something to review or shorten.
+    const fresh = !c.days && !due && !waiting;
     paint(`<p class="kick">${hour < 12 ? 'Good morning' : hour < 17 ? 'Good afternoon' : 'Good evening'}${name ? ', ' + esc(name) : ''}</p>
       <section class="hero" data-c="${info.c}"><p class="hk">${esc(info.kick)}</p><h1>${esc(info.title)}</h1><p class="hs">${esc(info.sub)}</p>
-        <div class="hbar" role="img" aria-label="${c.days} of ${EN.TOTAL_DAYS} lessons done"><i style="width:${Math.round(c.days / EN.TOTAL_DAYS * 100)}%"></i></div><p class="hs sm">${c.days} of ${EN.TOTAL_DAYS} lessons done</p>
+        ${c.days ? `<div class="hbar" role="img" aria-label="${c.days} of ${EN.TOTAL_DAYS} lessons done"><i style="width:${Math.max(1, Math.round(c.days / EN.TOTAL_DAYS * 100))}%"></i></div><p class="hs sm">${c.days} of ${EN.TOTAL_DAYS} lessons done</p>` : ''}
         ${nextBtn(x)}${skipK ? `<button type="button" class="hskip" data-a="skipThing" data-s="${skipK}">${x.k === 'diag' ? 'Skip it, start lesson 1' : 'Skip for now'}</button>` : ''}</section>
-      <div class="duo">
-        <button type="button" class="tile2" data-c="practice" data-a="review"${due ? '' : ' aria-disabled="true"'}><span class="ic">${UI.practice}</span><b>Review</b><span class="big">${n0(due)}</span><span>${due ? `due · ${Math.min(REV_RUN, due)} at a time` : 'Nothing due'}</span></button>
+      ${fresh ? '' : `<div class="duo">
+        <button type="button" class="tile2" data-c="practice" data-a="review"${due ? '' : ' aria-disabled="true"'}><span class="ic">${UI.practice}</span><b>Review</b><span class="big">${n0(due)}</span><span>${due ? `due now${due > REV_RUN ? ` · ${REV_RUN} at a time` : ''}` : waiting ? `Nothing due now. ${n0(waiting)} waiting for later.` : 'Nothing due'}</span></button>
         <button type="button" class="tile2" data-c="read" data-a="short"><span class="ic">${UI.clock}</span><b>Only 10 minutes?</b><span>${shortDay ? 'Review, read aloud, speak' : 'Review and read aloud'}</span></button>
-      </div>
+      </div>`}
       <a class="quiet" href="#path">All lessons ${UI.chev}</a>`, Object.assign(seqActs(), {
-      review: () => { if (due) startReview(); else toast('Nothing is due. Well done.'); },
+      review: () => { if (due) startReview(); else toast(waiting ? 'Nothing is due now. Each one comes back on its day.' : 'Nothing to review yet.'); },
       short: () => (shortDay ? startSession(shortDay, 'short') : startReview()),
     }));
   }
@@ -1612,14 +1650,13 @@
   function progressHead() {
     const c = EN.counts(P, today()), cats = CATS(), wt = wordTotals(), active = new Set(LOG.hist.map(e => e.d).filter(Boolean));
     const units = PLAN.WEEKS.filter(w => unitLessonsDone(w.n) && testDone(w.n)).length, revs = ANS.hist.filter(e => e.src === 'warm').length;
-    const diary = CF() ? diaryPts().filter(x => diaryOf(x.id)).length : 0, iv = CF() ? IVG().questions.filter(x => ivDone(x.id)).length : 0;
     // Four calendar weeks, Monday first, ending with this week. A darker square is a longer day.
     const mins = {}; LOG.hist.forEach(e => { if (e.d) mins[e.d] = (mins[e.d] || 0) + (Number.isFinite(e.mins) ? e.mins : 1); });
     const dow = (new Date(`${today()}T12:00:00`).getDay() + 6) % 7, start = R.addDays(today(), -dow - 21), days = Array.from({ length: 28 }, (_, i) => R.addDays(start, i));
     const last28 = days.filter(d => d <= today() && active.has(d)).length;
     const tile = (big, small) => `<div class="tl"><b>${esc(String(big))}</b><span>${esc(small)}</span></div>`;
     const B = [['lesson', 'First lesson', c.days >= 1], ['lesson', 'Unit 1', units >= 1], ['lesson', 'Stage 1', c.days >= 48], ['lesson', 'Stage 2', c.days >= 96], ['lesson', 'All 144', c.days >= 144], ['words', '100 words', c.words >= 100], ['words', '500 words', c.words >= 500], ['grammar', 'Full syllabus', cats[1].done >= cats[1].of && cats[1].of > 0], ['speaking', 'Ten book units', BOOKS().reduce((a, b) => a + bUnits(b).filter(uDone).length, 0) >= 10], ['star', 'Clean slate', c.cleared >= 20]].filter(b => b[2]);
-    return `<div class="tiles c3">${tile(`${c.days} of ${EN.TOTAL_DAYS}`, 'lessons done')}${tile(`${units} of 24`, 'units done')}${tile(n0(wt.started), 'words started')}${tile(n0(revs), 'review answers')}${tile(`${diary} of ${diaryPts().length || 4}`, 'voice diary takes')}${tile(`${iv}`, 'interview questions practised')}</div>
+    return `<div class="tiles c2">${tile(`${c.days} of ${EN.TOTAL_DAYS}`, 'lessons done')}${tile(`${units} of 24`, 'units done')}${tile(n0(wt.started), 'words started')}${tile(n0(revs), 'review answers')}</div>
       <section class="card"><div class="between"><h2>The last four weeks</h2><span class="kick">${last28} ${last28 === 1 ? 'day' : 'days'} studied</span></div><div class="heat">${['M', 'T', 'W', 'T', 'F', 'S', 'S'].map(x => `<span>${x}</span>`).join('')}${days.map(d => { const m = mins[d] || 0, fut = d > today(); return `<i class="${fut ? 'fut' : m >= 20 ? 'l3' : m >= 10 ? 'l2' : active.has(d) ? 'l1' : ''}${d === today() ? ' td' : ''}" title="${fmtDay(d)}${fut ? '' : `: ${m ? m + ' min' : 'no study'}`}"></i>`; }).join('')}</div><p class="small kick">A darker square is a longer study day. ${n0(active.size)} ${active.size === 1 ? 'day' : 'days'} studied in all.</p></section>
       <section class="card" style="gap:2px"><h2 style="padding-bottom:6px">The course</h2>${cats.map(x => `<a class="prow" data-c="${x.id}" href="${x.href}"><b>${esc(x.name)}</b>${bar(x.done, x.of)}<span>${n0(x.done)}/${n0(x.of)}</span></a>`).join('')}</section>
       ${B.length ? `<section class="card"><h2>Earned</h2><div class="bdg">${B.map(b => `<div data-c="${b[0] === 'star' ? 'sounds' : b[0]}"><span class="ic">${UI[b[0]]}</span><b>${esc(b[1])}</b></div>`).join('')}</div></section>` : ''}`;
@@ -1929,9 +1966,9 @@
   function confProgress() {
     const C = CF(); if (!C) return '';
     const pts = C.DIARY.points.map(x => ({ x, v: diaryOf(x.id) })), m = C.MISSIONS.filter(x => missionNote(x.week)).length, iv = IVG().questions.filter(x => ivDone(x.id)).length;
-    return `<section class="card" data-c="diary"><div class="between"><h2>Voice diary</h2><a class="kick" href="#diary">Open</a></div>
-        <div class="vmini">${pts.map(({ x, v }) => `<a href="#diary${v || !diaryOpen(x) ? '' : '/' + x.id}" class="${v ? 'on' : ''}"><b>${esc(x.name)}</b><span>${v ? `${v.wpm || '-'} wpm · ${v.long} long pauses${v.u !== null && v.u !== undefined ? ` · ${v.u}%` : ''}` : diaryOpen(x) ? 'record it' : 'later'}</span></a>`).join('')}</div></section>
-      <div class="stepz">
+    const took = pts.filter(y => y.v).length;
+    return `<div class="stepz">
+        <a class="step" data-c="diary" href="#diary"><span class="ic">${CI.diary}</span><span class="grow"><b>Voice diary</b><span>${took} of ${pts.length} takes${took > 1 ? ': play them side by side' : ''}</span></span><span class="chev">${UI.chev}</span></a>
         <a class="step" data-c="mission" href="#mission"><span class="ic">${CI.mission}</span><span class="grow"><b>Missions</b><span>${m} of ${C.MISSIONS.length} done in real life, one for each unit</span></span><span class="chev">${UI.chev}</span></a>
         <a class="step" data-c="interview" href="#interview"><span class="ic">${CI.interview}</span><span class="grow"><b>Mock interview</b><span>${iv} of ${IVG().questions.length} questions practised</span></span><span class="chev">${UI.chev}</span></a>
       </div>`;
