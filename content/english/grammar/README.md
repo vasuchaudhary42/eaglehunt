@@ -24,6 +24,10 @@ The topic id is saved in progress (`h.<id>`), and each practice item by its posi
   hook: 'One line to remember the whole topic (30 words at most).',
   use: 'When you use it at work, in one or two short sentences.',
   when: { yes: [{ name, r, ex: [1 to 4] }], words?, no?: [{ name, ex, t: topicId }] },  // "When to use it", 2 to 7 uses; no: what takes another form. A use lives here, not in rules
+  pick: [{ title, cols: [2 to 5], rows: [[...] x 2 to 7], note? }],  // "Which word to use", 1 to 4 small tables: who or what takes which word
+  daily: [{ name, ex: [2 to 5] }],     // "Everyday sentences", 2 to 5 groups: home, shops, travel, friends and work. Plain text, no sound
+  adv: { when: [6], form: [11], vs: [2], traps: [], practice: [10] },   // positions (1 = first) that daily speaking does not need: folded under "Advanced"
+  inPick: [1, 2],                      // form rows the `pick` tables already show: left out of the page, kept on the one-page sheet
   anim: { kind: 'frames' | 'time', ... }, // optional but expected wherever a picture helps (anim.js, EN.checkAnim)
   form: [['who or when', 'the form', 'an example'], ...],   // 3 to 13 rows
   rules: [{ r, ex: [1 to 4], not?, more?: true }, ...],     // 3 to 14, most useful first; more: true folds under "More detail"
@@ -36,6 +40,12 @@ The topic id is saved in progress (`h.<id>`), and each practice item by its posi
   see: ['t:doing', 'l:irregular-verbs', 'u:sp-standup'],   // optional links: topic, list, book unit
 }
 ```
+
+### Basic and advanced
+
+Done for `present` only, as the model; the owner looks at it before the other topics follow. A topic without `adv` keeps the older layout.
+
+The owner's request, 2026-12-23: the basic, daily-speaking part of each topic is on the page in full, and what is not necessary to learn is in one folded "Advanced" part. A rule with `more: true`, the positions in `adv`, and the sound section (`say`) are advanced. Questions listed in `adv.practice` come only after every basic one. New content has no tap-to-hear: he reads English well.
 
 ### Practice
 

@@ -6,8 +6,53 @@ module.exports = {
   title: 'I work, he works',
   level: 'core',
   needs: [ 'be' ],
-  hook: `Habits, facts and timetables take the plain verb. He, she and it add -s. "does" takes the -s back: he works, does he work, he doesn't work.`,
-  use: 'To say what you do regularly, how a system works, and what a timetable says. Most sentences in a stand-up, a document or an interview answer need it.',
+  hook: "Use it for habits and facts. I, you, we and they: work, do, have. He, she and it: works, does, has.",
+  use: "For what you do every day, what is always true, what you like, need or have, and what a timetable says.",
+  pick: [
+    {
+      title: 'Verb, do or does',
+      cols: ['Who', 'Say it', 'Say no', 'Ask'],
+      rows: [
+        ['I, you, we, they', 'I work.', "I don't work.", 'Do you work?'],
+        ['He, she, it, one person or thing', 'She works.', "She doesn't work.", 'Does she work?'],
+      ],
+      note: 'The -s comes only once. When "does" is there, the verb has no -s: "Does she work?", not "Does she works?".',
+    },
+    {
+      title: 'have or has',
+      cols: ['Who', 'Say it', 'Say no', 'Ask'],
+      rows: [
+        ['I, you, we, they', 'I have a car.', "I don't have a car.", 'Do you have a car?'],
+        ['He, she, it, one person or thing', 'She has a car.', "She doesn't have a car.", 'Does she have a car?'],
+      ],
+      note: 'After do, does, don\'t and doesn\'t, always say "have", never "has". This "have" means own something, or have lunch, have a meeting, have a cold.',
+    },
+    {
+      title: 'do, does or am, is, are',
+      cols: ['What comes next', 'Use', 'Say no', 'Ask'],
+      rows: [
+        ['An action or a state: work, like, agree, know', 'do, does', "I don't agree.", 'Do you agree?'],
+        ['How or who someone is: ready, busy, a doctor', 'am, is, are', "I'm not ready.", 'Are you ready?'],
+        ['A place: at home, in the office', 'am, is, are', "She isn't at home.", 'Is she at home?'],
+      ],
+      note: 'Never use both together. Say "Do you agree?", not "Are you agree?".',
+    },
+    {
+      title: 'do as a normal verb',
+      cols: ['Who', 'Say it', 'Say no', 'Ask'],
+      rows: [
+        ['I, you, we, they', 'I do yoga.', "I don't do yoga.", 'Do you do yoga?'],
+        ['He, she, it, one person or thing', 'She does yoga.', "She doesn't do yoga.", 'Does she do yoga?'],
+      ],
+      note: 'Here "do" is the action itself, so a question can have it twice: "What do you do?"',
+    },
+  ],
+  daily: [
+    { name: 'About you', ex: ['I live in Pune.', 'I have two brothers.', "I don't eat meat.", 'I speak three languages.'] },
+    { name: 'Your day', ex: ['I get up at seven.', 'My wife works from home.', 'We have dinner at nine.', 'The bus comes every ten minutes.'] },
+    { name: 'Questions you ask', ex: ['Where do you live?', 'What time does the shop open?', 'Do you have a minute?', 'How much does it cost?'] },
+    { name: 'At work', ex: ['I have a question.', "It doesn't work on my phone.", 'Who has the password?', "Rohan doesn't have access."] },
+  ],
   when: {
     yes: [
       {
@@ -113,80 +158,43 @@ module.exports = {
     [ 'every day, twice a week', 'at the end, or at the start', 'We meet the client twice a week.' ]
   ],
   rules: [
-    {
-      r: 'After he, she, it, or one person or thing, the verb gets -s. It is a small sound, but a listener notices at once when it is missing.',
-      ex: [ 'Asha leads the team.', 'The build takes ten minutes.', 'My manager wants a daily update.' ],
-      not: 'Asha lead the team.'
-    },
-    {
-      r: `To say no, use "don't" or "doesn't" and the plain verb. "doesn't" already holds the -s, so the verb has none.`,
-      ex: [ "I don't work on Saturdays.", "The link doesn't open.", "We don't have a staging server." ],
-      not: "The link doesn't opens."
-    },
-    {
-      r: 'To ask, start with "do" or "does", then the doer, then the plain verb. A question word goes before "do" or "does".',
-      ex: [ 'Do you use Git?', 'Does Arjun know about this?', 'Where do you work?', "Why doesn't the page load?" ],
-      not: 'Where you work?'
-    },
-    {
-      r: 'When "who" or "what" is the doer, use no "do" or "does". The verb stays as in a statement, with its -s.',
-      ex: [
-        'Who knows the password?',
-        'What happens after I click Deploy?',
-        'Which team owns this service?',
-        'Who do you report to? (here "you" is the doer, so "do" is back)'
-      ],
-      not: 'Who does know the password?'
-    },
-    {
-      r: 'A short answer repeats "do" or "does", not the main verb. A bare "Yes" or "No" can sound sharp, and half a sentence sounds unfinished.',
-      ex: [
-        '"Do you have access?" "Yes, I do."',
-        `"Does it work on mobile?" "No, it doesn't."`,
-        '"Who owns this ticket?" "Kavita does."'
-      ],
-      not: `"Do you have access?" "No, I don't have."`
-    },
-    {
-      r: 'Everyone, nobody, each and "one of the ..." take the -s form. People, and two names joined by "and", take the plain verb.',
-      ex: [
-        'Everyone knows the process.',
-        'One of the servers fails every night.',
-        'People say the new dashboard is confusing.',
-        'Rohan and Asha work on the same module.'
-      ],
-      not: 'People says the new dashboard is confusing.'
-    },
-    {
-      r: `How-often words (always, usually, often, sometimes, never) go before the verb, and after am, is or are. After "don't" or "doesn't" comes "always". "usually" and "often" go before it or after it, and "sometimes" goes before it.`,
-      ex: [
-        'I usually take the metro.',
-        'Priya never misses a stand-up.',
-        'He is often late.',
-        "It doesn't always fail. It sometimes doesn't start."
-      ],
-      not: 'I take usually the metro.'
-    },
-    {
-      r: 'Usually, normally, sometimes and often can also start a sentence, or end it. Always and never do not start an ordinary statement. Longer phrases such as "every day" go at the end or the start.',
-      ex: [
-        'Sometimes I work late.',
-        'Usually we release on Thursday.',
-        'I push my code every day.',
-        'Twice a week we meet the client.'
-      ],
-      not: 'I every day push my code.'
-    },
-    {
-      r: 'Some verbs name a state, not an action: know, understand, need, want, mean, agree, think (an opinion), see (understand), have (own). They stay in this form, even for right now. Grammar books call them stative verbs.',
-      ex: [ 'We need more time.', 'I agree with Asha.', 'I think the client is right.', 'I see what you mean.' ],
-      not: 'I am thinking the client is right.'
-    },
-    {
-      r: 'A team, a company or a department is one unit: "the team has" is always right. British speakers also say "the team have". At work, "the data shows" is normal; "the data show" is formal, scientific style.',
-      ex: [ 'Our team has a new lead.', 'The company pays on the last working day.', 'The data shows a drop in sign-ups.' ],
-      more: true
-    }
+    { r: "After he, she, it, or one person or thing, add -s to the verb. A listener notices at once when it is missing.",
+      ex: ["My sister lives in Delhi.","The shop opens at nine.","Asha leads the team."],
+      not: "My sister live in Delhi." },
+    { r: "To say no, put \"don't\" or \"doesn't\" before the verb. After \"doesn't\" the verb has no -s.",
+      ex: ["I don't drink coffee.","He doesn't eat meat.","The link doesn't open."],
+      not: "The link doesn't opens." },
+    { r: "To ask, start with \"do\" or \"does\", then the person, then the verb. Words like where, when and why go first.",
+      ex: ["Do you live near here?","Does this bus go to the station?","Where do you work?","Why doesn't the page load?"],
+      not: "Where you work?" },
+    { r: "When you ask who or what does the action, use no \"do\" or \"does\". The verb keeps its -s.",
+      ex: ["Who knows the password?","Who wants tea?","What happens after I click Pay?"],
+      not: "Who does know the password?" },
+    { r: "Answer a \"do\" question with \"do\", and a \"does\" question with \"does\". A bare \"No\" can sound sharp.",
+      ex: ["\"Do you have a minute?\" \"Yes, I do.\"","\"Does it work on mobile?\" \"No, it doesn't.\""],
+      not: "\"Do you have access?\" \"No, I don't have.\"" },
+    { r: "Everyone, nobody, each and \"one of the ...\" take the -s form. \"People\" takes the plain verb.",
+      ex: ["Everyone knows the way.","One of my friends lives in London.","One of the servers fails every night.","People say the food is good there."],
+      not: "People says the food is good there." },
+    { r: "Always, usually, often, sometimes and never go before the verb. With am, is and are, they go after it.",
+      ex: ["I usually take the metro.","She never eats breakfast.","He is often late."],
+      not: "I take usually the metro." },
+    { r: "Know, understand, need, want, like, agree and think (an opinion) stay in this form, even for right now. They name a state, not an action.",
+      ex: ["I need some help.","I agree with you.","I think the client is right."],
+      not: "I am thinking the client is right." },
+    { r: "Usually, normally, sometimes and often can also start a sentence, or end it. Always and never do not start an ordinary statement. Longer phrases such as \"every day\" go at the end or the start.",
+      ex: ["Sometimes I work late.","Usually we release on Thursday.","I push my code every day.","Twice a week we meet the client."],
+      not: "I every day push my code.",
+      more: true },
+    { r: "After \"don't\" or \"doesn't\" comes \"always\". \"usually\" and \"often\" go before it or after it, and \"sometimes\" goes before it.",
+      ex: ["It doesn't always fail.","I don't usually work on Sundays.","It sometimes doesn't start."],
+      more: true },
+    { r: "With \"who\" at the start, look for the doer. If another person does the action, \"do\" comes back.",
+      ex: ["Who reports to you? (who is the doer)","Who do you report to? (you are the doer)"],
+      more: true },
+    { r: "A team, a company or a department is one unit: \"the team has\" is always right. British speakers also say \"the team have\". At work, \"the data shows\" is normal; \"the data show\" is formal, scientific style.",
+      ex: ["Our team has a new lead.","The company pays on the last working day.","The data shows a drop in sign-ups."],
+      more: true },
   ],
   vs: [
     {
@@ -255,8 +263,7 @@ module.exports = {
     {
       wrong: 'She work from home on Fridays.',
       right: 'She works from home on Fridays.',
-      note: 'Leaving out the -s is a very common habit. An international listener hears it in every sentence, so fix it first.',
-      habit: true
+      note: 'Leaving out the -s is a very common slip. An international listener hears it in every sentence, so fix it first.'
     },
     {
       wrong: "He don't know the password.",
@@ -271,8 +278,7 @@ module.exports = {
     {
       wrong: 'Why you come late every day?',
       right: 'Why do you come late every day?',
-      note: 'A question needs "do" or "does" before the doer, also after why, where and when. Without it, a listener hears a statement and waits for more.',
-      habit: true
+      note: 'A question needs "do" or "does" before the doer, also after why, where and when. Without it, a listener hears a statement and waits for more.'
     },
     {
       wrong: 'I am having a doubt.',
@@ -675,5 +681,7 @@ module.exports = {
     'l:endings-s-ed',
     'u:sn-ending-s',
     'u:sp-demo'
-  ]
+  ],
+  adv: { when: [6], vs: [2], form: [11, 12, 13], practice: [10, 15, 20, 23, 28, 30] },
+  inPick: [1, 2, 5, 6, 7],
 };

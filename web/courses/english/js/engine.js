@@ -411,6 +411,24 @@
       if (w.no !== undefined && (!arr(w.no, 1, 4) || !w.no.every(x => s(x.name) && s(x.ex) && s(x.t)))) p.push('when.no: 1 to 4 of { name, ex, t: topic id }');
       if (w.words !== undefined && !s(w.words)) p.push('when.words must be text');
     }
+    if (t.pick !== undefined) {
+      if (!arr(t.pick, 1, 4)) p.push('pick: 1 to 4 tables');
+      else t.pick.forEach((k, i) => {
+        if (!s(k.title) || !arr(k.cols, 2, 5) || !k.cols.every(s) || !arr(k.rows, 2, 7) || !k.rows.every(r => Array.isArray(r) && r.length === k.cols.length && r.every(s))) p.push(`pick ${i + 1}: needs title, 2 to 5 cols and 2 to 7 rows of the same width`);
+        if (k.note !== undefined) { if (!s(k.note)) p.push(`pick ${i + 1}: note must be text`); else plain.push([`pick ${i + 1}`, k.note]); }
+      });
+    }
+    if (t.daily !== undefined && (!arr(t.daily, 2, 5) || !t.daily.every(d => s(d.name) && arr(d.ex, 2, 5) && d.ex.every(s)))) p.push('daily: 2 to 5 groups of { name, ex: [2 to 5] }');
+    if (t.inPick !== undefined && !(t.pick && Array.isArray(t.inPick) && t.inPick.every(n => Number.isInteger(n) && n >= 1 && n <= (t.form || []).length))) p.push('inPick: form rows (1 = the first) that the pick tables already show');
+    if (t.adv !== undefined) {
+      const size = { when: ((t.when || {}).yes || []).length, form: (t.form || []).length, vs: (t.vs || []).length, traps: (t.traps || []).length, practice: (t.practice || []).length };
+      Object.keys(t.adv).forEach(k => {
+        const l = t.adv[k];
+        if (!(k in size)) p.push(`adv.${k}: only when, form, vs, traps and practice (a rule uses more: true; sound is always advanced)`);
+        else if (!Array.isArray(l) || new Set(l).size !== l.length || !l.every(n => Number.isInteger(n) && n >= 1 && n <= size[k])) p.push(`adv.${k}: positions, 1 = the first`);
+        else if (k !== 'vs' && size[k] - l.length < (k === 'practice' ? 12 : 2)) p.push(`adv.${k}: too little is left in the basic part`);
+      });
+    }
     if (t.vs !== undefined) {
       if (!arr(t.vs, 1, 3)) p.push('vs: 1 to 3 comparisons, or leave it out');
       else t.vs.forEach((v, i) => {
@@ -534,7 +552,9 @@
   function grRun(t, a, size, rnd) {
     size = size || GR_RUN; rnd = rnd || Math.random;
     const all = t.practice.map((it, i) => ({ i, stage: [1, 2, 3].includes(it.stage) ? it.stage : 2 }));
-    const fresh = all.filter(x => a[x.i] === '-'), inOrder = l => l.sort((p, q) => p.stage - q.stage || p.i - q.i).map(x => x.i);
+    // Questions on the advanced part wait until every basic one has been answered.
+    const adv = new Set((t.adv || {}).practice || []), unseen = all.filter(x => a[x.i] === '-'), basic = unseen.filter(x => !adv.has(x.i + 1));
+    const fresh = basic.length ? basic : unseen, inOrder = l => l.sort((p, q) => p.stage - q.stage || p.i - q.i).map(x => x.i);
     if (!fresh.length) {
       const missed = all.filter(x => a[x.i] === '0'), rest = all.filter(x => a[x.i] !== '0').map(x => [rnd(), x]).sort((p, q) => p[0] - q[0]).map(p => p[1]);
       return { ids: inOrder(missed.slice(0, size).concat(rest.slice(0, Math.max(0, size - missed.length)))), kind: 'again', left: 0 };
@@ -545,7 +565,7 @@
       take = [1, 2, 3].flatMap((s, k) => by(s).slice(0, want[k]));
       for (const s of [2, 3, 1]) if (take.length < size) take = take.concat(by(s).filter(x => !take.includes(x)).slice(0, size - take.length));
     }
-    return { ids: inOrder(take.slice()), kind: 'new', left: fresh.length - take.length };
+    return { ids: inOrder(take.slice()), kind: 'new', left: unseen.length - take.length };
   }
   // The state of a topic, from its marks and the mistake bank: new (nothing answered), started (fewer than ten answers,
   // or fewer than six in ten of them right), practised, strong (four in five of all its questions right at the last
