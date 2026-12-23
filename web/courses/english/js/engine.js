@@ -356,8 +356,78 @@
   // The grammar handbook (js/grammar.js). A topic's practice items get the ids gr.<topic>.01 ...; its score is the unit h.<topic>.
   const topicKey = id => `h.${id}`;
   const GR_JARGON = /\b(auxiliar|determiner|copula|participle|conjugat|gerund|infinitive|transitive|predicate|syntax|morpholog|subject-verb|adverb|adjective|preposition|stative|clause|tense\b|pronoun|modal)/i;
+  // A topic of the grammar course (v: 2). The contract is content/english/grammar/README.md.
+  const GR_BANNED = /\b(copula|conjugat|predicate|syntax|morpholog)/i;
+  const GR_TYPES = ['choose', 'fill', 'fix', 'order', 'place', 'match', 'build', 'upgrade', 'dictate', 'say'];
+  function checkTopic2(t) {
+    const p = [], s = v => typeof v === 'string' && v.trim().length > 0, plain = [], arr = (v, lo, hi) => Array.isArray(v) && v.length >= lo && v.length <= hi;
+    const wc = x => String(x).trim().split(/\s+/).length;
+    if (!/^[a-z][a-z0-9-]{1,30}$/.test(t.id || '')) p.push('bad id');
+    if (!s(t.name) || !s(t.title) || !s(t.use) || !s(t.hook)) p.push('needs name, title, use and hook');
+    if (s(t.hook) && wc(t.hook) > 30) p.push('hook: more than 30 words');
+    if (!['core', 'next', 'polish'].includes(t.level)) p.push('level: core, next or polish');
+    if (t.needs !== undefined && !(Array.isArray(t.needs) && t.needs.every(s))) p.push('needs: a list of topic ids');
+    if (t.see !== undefined && !(Array.isArray(t.see) && t.see.every(x => /^[tlu]:[a-z0-9-]+$/.test(x)))) p.push('see: a list of t:<topic>, l:<list> or u:<book unit>');
+    if (!arr(t.form, 3, 13) || !t.form.every(r => Array.isArray(r) && r.length === 3 && r.every(s))) p.push('form: 3 to 13 rows of [who or when, form, example]');
+    if (t.anim !== undefined) checkAnim(t.anim).forEach(m => p.push(m));
+    if (!arr(t.rules, 3, 14)) p.push('rules: 3 to 14');
+    else if (t.rules.filter(r => !r.more).length < 2) p.push('rules: at least 2 main rules (without more: true)');
+    (t.rules || []).forEach((r, i) => {
+      if (!s(r.r) || !arr(r.ex, 1, 4) || !r.ex.every(s)) p.push(`rule ${i + 1}: needs r and 1 to 4 examples`);
+      if (r.not !== undefined && (!s(r.not) || (r.ex || []).some(e => same(e, r.not)))) p.push(`rule ${i + 1}: "not" must be a wrong sentence, different from the examples`);
+      if (r.more !== undefined && r.more !== true) p.push(`rule ${i + 1}: more is true or left out`);
+      plain.push([`rule ${i + 1}`, r.r]);
+    });
+    if (t.vs !== undefined) {
+      if (!arr(t.vs, 1, 3)) p.push('vs: 1 to 3 comparisons, or leave it out');
+      else t.vs.forEach((v, i) => {
+        if (!s(v.title) || !arr(v.cols, 2, 2) || !v.cols.every(s)) p.push(`vs ${i + 1}: needs title and cols [first form, second form]`);
+        if (!arr(v.rows, 2, 8) || !v.rows.every(r => Array.isArray(r) && r.length === 3 && r.every(s))) p.push(`vs ${i + 1}: 2 to 8 rows of [first, second, what changes]`);
+        if (v.tip !== undefined) { if (!s(v.tip)) p.push(`vs ${i + 1}: tip must be text`); else plain.push([`vs ${i + 1} tip`, v.tip]); }
+      });
+    }
+    if (t.say !== undefined) {
+      if (!arr(t.say, 1, 6)) p.push('say: 1 to 6 points, or leave it out');
+      else t.say.forEach((r, i) => { if (!s(r.r) || !arr(r.ex, 1, 4) || !r.ex.every(s)) p.push(`say ${i + 1}: needs r and 1 to 4 examples`); else plain.push([`say ${i + 1}`, r.r]); });
+    }
+    if (!arr(t.traps, 2, 8) || !t.traps.every(x => s(x.wrong) && s(x.right) && s(x.note) && !same(x.wrong, x.right))) p.push('traps: 2 to 8, each with wrong, right, note');
+    (t.traps || []).forEach((x, i) => { if (x.habit !== undefined && x.habit !== true) p.push(`trap ${i + 1}: habit is true or left out`); plain.push([`trap ${i + 1}`, x.note || '']); });
+    const pr = t.practice || [];
+    if (pr.length < 16 || pr.length > 30) p.push(`practice: ${pr.length} items, not 16 to 30`);
+    if (new Set(pr.map(x => x.t)).size < 5) p.push('practice: fewer than 5 exercise types');
+    if (pr.filter(x => x.t === 'choose').length > Math.floor(pr.length * 0.4)) p.push('practice: more than 40% "choose" items');
+    if (pr.filter(x => x.stage === 1).length < 3) p.push('practice: fewer than 3 stage 1 items (does the learner understand the idea?)');
+    if (pr.filter(x => x.stage === 3).length < 4) p.push('practice: fewer than 4 stage 3 items (using it in context)');
+    pr.forEach((it, i) => {
+      const k = `practice ${i + 1}`;
+      if (!GR_TYPES.includes(it.t)) p.push(`${k}: type "${it.t}" is not allowed here`);
+      if (![1, 2, 3].includes(it.stage)) p.push(`${k}: stage 1, 2 or 3`);
+      validate(Object.assign({ id: 'x' }, it)).forEach(m => p.push(`${k}: ${m}`));
+      if (it.t !== 'say' && !s(it.why)) p.push(`${k}: no why`);
+      if (s(it.why)) plain.push([k, it.why]);
+    });
+    if (!arr(t.tasks, 1, 2)) p.push('tasks: 1 or 2 (write or speak, about the learner\'s own work)');
+    else t.tasks.forEach((x, i) => {
+      const k = `task ${i + 1}`;
+      if (!['speak', 'write'].includes(x.kind)) p.push(`${k}: kind must be speak or write`);
+      if (!s(x.ask)) p.push(`${k}: no ask`);
+      if (!s(x.model)) p.push(`${k}: no model answer`); else if (wc(x.model) > 190) p.push(`${k}: model longer than 190 words`);
+      if (!arr(x.checklist, 3, 3) || !x.checklist.every(s)) p.push(`${k}: a checklist of exactly 3 things`);
+      if (x.kind === 'speak' && !(Number.isInteger(x.secs) && x.secs >= 15 && x.secs <= 150)) p.push(`${k}: secs 15 to 150`);
+      if (x.kind === 'write' && !(Number.isInteger(x.min) && x.min >= 1 && x.min <= 12)) p.push(`${k}: min (sentences) 1 to 12`);
+    });
+    if (!arr(t.probe, 1, 3) || !t.probe.every(n => Number.isInteger(n) && n >= 1 && n <= pr.length && pr[n - 1] && pr[n - 1].stage > 1 && pr[n - 1].t !== 'say')) p.push('probe: 1 to 3 practice numbers (1 = the first item) of stage 2 or 3 items that show whether the topic is known');
+    plain.push(['use', t.use || ''], ['hook', t.hook || '']);
+    for (const [where, text] of plain) {
+      if (GR_BANNED.test(text)) p.push(`${where}: uses a term outside the glossary: "${text}"`);
+      for (const sent of String(text).split(/(?<=[.!?])\s+/)) if (sent.split(/\s+/).length > 28) p.push(`${where}: a sentence is longer than 28 words`);
+    }
+    if (/[\u2014\u2013]/.test(JSON.stringify(t))) p.push('uses a long dash: use a colon, a comma or two sentences');
+    return p;
+  }
   function checkTopic(t) {
     const p = [], s = v => typeof v === 'string' && v.trim().length > 0, plain = [];
+    if (t.v === 2) return checkTopic2(t);
     if (!/^[a-z][a-z0-9-]{1,30}$/.test(t.id || '')) p.push('bad id');
     if (!s(t.title) || !s(t.use)) p.push('needs title and use');
     if (!Array.isArray(t.form) || t.form.length < 3 || t.form.length > (t.terms ? 13 : 8) || !t.form.every(r => Array.isArray(r) && r.length === 3 && r.every(s))) p.push('form: 3 to 8 rows of [who or when, form, example] (13 for a topic with terms: true)');
@@ -388,6 +458,141 @@
       for (const sent of String(text).split(/(?<=[.!?])\s+/)) if (sent.split(/\s+/).length > 28) p.push(`${where}: a sentence is longer than 28 words`);
     }
     return p;
+  }
+  /* ---------------- the grammar course: the path, a practice run, a topic's state, the gap check, the glossary, search ----------------
+     Nothing here needs a page, so the page and check.js use the same rules.
+     A topic's record is h.<id> in english.p: { s: practised, a: one mark per practice item by position ('1' right at the
+     last try, '0' wrong, '-' not answered), k: [right, items] }. A wrong answer is also the mistake x.gr.<id>.NN. */
+  const GR_LEVELS = ['core', 'next', 'polish'];
+  const GR_STAGES = ['Understand', 'Form', 'Use'];
+  const GR_RUN = 10;                                                          // questions in one practice run
+  const grLevel = t => (GR_LEVELS.includes(t.level) ? t.level : 'core');      // a topic in the old shape has no level
+  const grTopics = G => G.groups.flatMap(g => g.topics);
+  // The recommended order: every core topic in the order of the syllabus, then the "next" ones, then polish.
+  const grPath = G => GR_LEVELS.flatMap(l => grTopics(G).filter(t => grLevel(t) === l));
+  const grItemId = (t, i) => `gr.${t.id}.${String(i + 1).padStart(2, '0')}`;
+  // The marks of a topic, one per practice item. A record saved before marks were kept has only its best score: its
+  // items then count as right, except the ones still open in the mistake bank.
+  function grAnswers(P, t) {
+    const st = P[topicKey(t.id)], n = t.practice.length;
+    let a = st && typeof st.a === 'string' ? st.a : null;
+    if (a === null) {
+      a = '';
+      const old = st && st.s && Array.isArray(st.k) ? Math.min(n, st.k[1]) : 0;
+      for (let i = 0; i < old; i++) { const x = P[`x.${grItemId(t, i)}`]; a += x && x.s && !x.r && !x.f ? '0' : '1'; }
+    }
+    return a.replace(/[^01]/g, '-').slice(0, n).padEnd(n, '-');
+  }
+  // One answer to practice item i (0 = the first). The topic counts as practised (s) after ten answers, or all of them.
+  function grAnswer(P, t, i, ok, today) {
+    if (!(Number.isInteger(i) && i >= 0 && i < t.practice.length)) return null;
+    const key = topicKey(t.id), a = grAnswers(P, t).split(''), old = P[key] || {};
+    a[i] = ok ? '1' : '0';
+    const seen = a.filter(c => c !== '-').length;
+    P[key] = Object.assign(old, { s: Boolean(old.s) || seen >= Math.min(a.length, GR_RUN), d: old.d || today, r: true, v: 0, n: null, a: a.join(''), k: [a.filter(c => c === '1').length, a.length] });
+    return P[key];
+  }
+  // The next practice run: about ten questions in stage order (understand, form, use). Questions not answered yet
+  // come first, about three, four and three from the stages; a small rest joins the run so that no run is tiny. When
+  // every question has been answered, a run is the ones last answered wrong, filled up with others.
+  // a: the marks. Returns { ids: positions in t.practice, kind: 'new' | 'again', left: not answered after this run }.
+  function grRun(t, a, size, rnd) {
+    size = size || GR_RUN; rnd = rnd || Math.random;
+    const all = t.practice.map((it, i) => ({ i, stage: [1, 2, 3].includes(it.stage) ? it.stage : 2 }));
+    const fresh = all.filter(x => a[x.i] === '-'), inOrder = l => l.sort((p, q) => p.stage - q.stage || p.i - q.i).map(x => x.i);
+    if (!fresh.length) {
+      const missed = all.filter(x => a[x.i] === '0'), rest = all.filter(x => a[x.i] !== '0').map(x => [rnd(), x]).sort((p, q) => p[0] - q[0]).map(p => p[1]);
+      return { ids: inOrder(missed.slice(0, size).concat(rest.slice(0, Math.max(0, size - missed.length)))), kind: 'again', left: 0 };
+    }
+    let take = fresh;
+    if (fresh.length > size + 3) {
+      const by = s => fresh.filter(x => x.stage === s), want = [Math.round(size * 0.3), Math.round(size * 0.4)]; want.push(size - want[0] - want[1]);
+      take = [1, 2, 3].flatMap((s, k) => by(s).slice(0, want[k]));
+      for (const s of [2, 3, 1]) if (take.length < size) take = take.concat(by(s).filter(x => !take.includes(x)).slice(0, size - take.length));
+    }
+    return { ids: inOrder(take.slice()), kind: 'new', left: fresh.length - take.length };
+  }
+  // The state of a topic, from its marks and the mistake bank: new (nothing answered), started (fewer than ten answers),
+  // practised, strong (four in five of all its questions right at the last try), review (one of its mistakes is due
+  // today). done: practised enough for the path to move on. stages: right, seen and all, per stage.
+  function grStatus(P, t, today) {
+    const a = grAnswers(P, t), n = a.length, seen = a.replace(/-/g, '').length, right = a.replace(/[^1]/g, '').length;
+    let open = 0, due = 0;
+    for (let i = 0; i < n; i++) { const x = P[`x.${grItemId(t, i)}`]; if (x && x.s && !x.r && !x.f) { open++; if (R.isDue(x, today)) due++; } }
+    const done = n > 0 && seen >= Math.min(n, GR_RUN);
+    const st = due ? 'review' : !seen ? 'new' : right >= Math.ceil(n * 0.8) ? 'strong' : done ? 'practised' : 'started';
+    const stages = [1, 2, 3].map(s => { const ix = t.practice.map((it, i) => (it.stage === s ? i : -1)).filter(i => i >= 0); return { of: ix.length, seen: ix.filter(i => a[i] !== '-').length, right: ix.filter(i => a[i] === '1').length }; });
+    return { st, n, seen, right, open, due, done, stages, a };
+  }
+  // "Find your gaps": for every topic with probes, the question that best shows whether the topic is known, and a
+  // second one to confirm a right answer to a question that can be guessed (a choice among a few options).
+  const grProbes = topics => topics.map(t => { const ids = (Array.isArray(t.probe) ? t.probe : []).map(n => n - 1).filter(i => t.practice[i]); return { t, first: ids.length ? ids[0] : null, second: ids.length > 1 ? ids[1] : null }; }).filter(x => x.first !== null);
+  const grGuessable = it => it.t === 'choose';
+  // The glossary (GRAMMAR.terms) inside a line of explanation: the pieces of the text, a term marked with its key.
+  // The longest term wins ("past participle" before "participle"), a plural counts, and work phrases that only look
+  // like a term do not ("the subject line", "continuous integration").
+  const GR_NOT_TERM = /^(subject lines?|subject of (the|an|your|this) (email|message)|continuous (integration|delivery|deployment)|object (store|storage)|active (branch|users?|session|directory))\b/i;
+  const termRes = new Map();
+  function termParts(text, terms) {
+    const keys = Object.keys(terms || {}); text = String(text == null ? '' : text);
+    if (!keys.length || !text) return [{ text }];
+    let re = termRes.get(terms);
+    if (!re) { re = new RegExp(`\\b(${keys.slice().sort((a, b) => b.length - a.length).map(escRe).join('|')})(?:e?s)?\\b`, 'gi'); termRes.set(terms, re); }
+    const out = []; let at = 0, m; re.lastIndex = 0;
+    while ((m = re.exec(text))) {
+      if (GR_NOT_TERM.test(text.slice(m.index))) continue;
+      if (m.index > at) out.push({ text: text.slice(at, m.index) });
+      out.push({ text: m[0], term: keys.find(k => k.toLowerCase() === m[1].toLowerCase()) });
+      at = m.index + m[0].length;
+    }
+    if (at < text.length) out.push({ text: text.slice(at) });
+    return out;
+  }
+  // What the device voice says for an example as it is printed: a note in brackets is shown, not spoken ("She works
+  // here. (not: work)"), "/" or an arrow between two forms becomes a pause, and marks of stress are dropped.
+  const GR_ABBR = new Set('API UI QA OK CEO URL AWS UPI ETA EOD ASAP JSON CI ID OTP UAT RAM OS AI IT US UK USA EMI AM REST JIRA HTML IDE IOS MVP KPI OKR SLA RCA POC FAQ FYI NDA ROI SEO UX PTO EU UAE PII SSO IP'.split(' '));
+  function sayable(x) {
+    let s = String(x == null ? '' : x).replace(/\([^)]*\)|\[[^\]]*\]/g, ' ').trim();
+    s = s.replace(/^([^:]{1,40}):\s+\S*[A-Za-z]-\S*$/, '$1');                                              // "a bug: uh-BUG": the phrase, not its sound hint
+    s = s.replace(/(^|[.?!]\s+)Written:[^.?!]*[.?!]\s*/g, '$1').replace(/(^|[.?!]\s+)[A-Z][a-z]+:\s+/g, '$1');   // "Written: 5 May. Said: the fifth of May."
+    s = s.replace(/\s*(\/|\u2192|->|=>)\s*/g, ', ').replace(/[*~|_]+/g, ' ');
+    // Capitals that mark the strong word ("Yes, I HAVE", "rePORT") are for the eye: a voice may spell them out.
+    s = s.replace(/[A-Za-z][A-Za-z']+/g, w => (/^[A-Z']+$/.test(w) ? (GR_ABBR.has(w) || !/[AEIOUY]/.test(w) ? w : w.toLowerCase()) : /^[A-Z]{2,}s$/.test(w) ? w : /^[a-z]+[A-Z]|^[A-Z]{2,}[a-z]/.test(w) ? w.toLowerCase() : w));
+    return s.replace(/\s+([,.?!])/g, '$1').replace(/([.?!]),\s*/g, '$1 ').replace(/\s+/g, ' ').replace(/^[,\s]+|[,\s]+$/g, '');
+  }
+  // Search the grammar course. A sentence typed the way it is often said ("since two years", "explain me") finds the
+  // common mistake that holds it, and so the topic. A hit is { t, kind: 'topic' | 'trap' | 'rule' | 'drill', i, wrong,
+  // right, note, habit, score }, the best first. A wrong sentence scores 3 when it holds the whole phrase, 2 when it holds
+  // every word, 1 when it shares the faulty pair of words (a pair the wrong sentence has and the right one has not).
+  const GR_STOP = new Set('i you he she it we they am is are was were be have has had do does did the a an to of in on at and or will not this that my your'.split(' '));
+  function grFind(G, query, max) {
+    const q = norm(query), qw = q.split(' ').filter(Boolean), out = [];
+    if (q.length < 2 || !qw.length) return out;
+    const pairs = w => w.slice(0, -1).map((x, i) => `${x} ${w[i + 1]}`), qPairs = new Set(pairs(qw));
+    const phrase = text => (' ' + norm(text) + ' ').includes(' ' + q + ' ');
+    const wrongScore = (wrong, right) => {
+      const w = norm(wrong).split(' '), r = norm(right || '').split(' ');
+      if (qw.length === 1) return w.includes(q) && !r.includes(q) && !GR_STOP.has(q) ? 3 : 0;
+      if (phrase(wrong)) return 3;
+      if (qw.every(x => w.includes(x))) return 2;
+      const good = new Set(pairs(r));
+      return pairs(w).some(p => qPairs.has(p) && !good.has(p) && !p.split(' ').every(x => GR_STOP.has(x))) ? 1 : 0;
+    };
+    const soft = text => { const n = norm(text); return phrase(text) ? 3 : qw.length > 1 && qw.every(x => (' ' + n + ' ').includes(' ' + x + ' ')) ? 2 : q.length >= 3 && n.includes(q) ? 1 : 0; };
+    for (const t of grTopics(G)) {
+      // A little word alone ("the", "have") finds a topic by its name only: it stands in the text of every topic.
+      const little = qw.length === 1 && (GR_STOP.has(q) || q.length < 4);
+      const head = little ? (phrase(t.name || '') ? 3 : 0) : Math.max(soft(t.name || ''), soft(t.title || '')), body = little ? 0 : Math.max(phrase(t.use || '') ? 1 : 0, phrase(t.hook || '') ? 1 : 0);
+      if (head || body) out.push({ t, kind: 'topic', score: head ? head + 4 : body });
+      (t.traps || []).forEach((x, i) => { const w = wrongScore(x.wrong, x.right), r = qw.length > 1 && (phrase(x.right) || phrase(x.note)) ? 1 : 0; if (w || r) out.push({ t, kind: 'trap', i, wrong: x.wrong, right: x.right, note: x.note, habit: Boolean(x.habit), score: w ? w + 1 : r }); });
+      (t.rules || []).forEach((x, i) => { const w = x.not ? wrongScore(x.not, x.ex[0]) : 0; if (w) out.push({ t, kind: 'rule', i, wrong: x.not, right: x.ex[0], note: x.r, score: w + 0.5 }); });
+      (t.practice || []).forEach((x, i) => { if (x.t !== 'fix') return; const w = wrongScore(x.wrong, x.answers[0]); if (w > 1) out.push({ t, kind: 'drill', i, wrong: x.wrong, right: x.answers[0], note: x.why || '', habit: !x.err, score: w }); });
+    }
+    // The same wrong sentence is often a trap, a rule's "not" and a drill: keep its best hit. A drill is only a second
+    // wording of a mistake, so it is dropped where its topic already answers with a common mistake or a rule.
+    const seen = new Set(), named = new Set(out.filter(h => h.kind === 'trap' || h.kind === 'rule').map(h => h.t.id));
+    const best = out.filter(h => h.kind !== 'drill' || !named.has(h.t.id)).sort((a, b) => b.score - a.score).filter(h => { const k = h.kind === 'topic' ? `t ${h.t.id}` : `w ${norm(h.wrong)}`; if (seen.has(k)) return false; seen.add(k); return true; });
+    return best.slice(0, max || 12);
   }
   const checkKey = week => `c.w${String(week).padStart(2, '0')}`;
   // Testing out. Each of a week's patterns runs two days: pattern i of week w is taught on days 2i+1 and 2i+2 of that week.
@@ -909,7 +1114,7 @@
     TOTAL_DAYS, SECONDS, TYPES, BANK_GAPS, review: R,
     norm, same, esc, cap, parseStory,
     check, answerText, orderText, placeText, accepted, validate, shuffle, clauseSwaps, orderSwaps, wordTiles, POS, POS_HELP, itemSecs, checkLine, checkStep, stepBefore, avoidHit, avoidFails, patternDays, knownDays,
-    WEEKS, DAYS, WORDS, INDEX, dayId, addWeek, addItems, addBank, BANK, BANK_LISTS, bankSlug, checkBankSet, bankItems, checkAnim, checkList, listRows, listItem, checkPassage, BOOK_IDS, BLOCK_KINDS, MOUTH_IDS, checkUnit, unitItems, checkItems, checkKey, topicKey, checkTopic, checkWriting, dayTime, day: n => DAYS[n] || null, item: id => INDEX[id] || null, word: id => WORDS[id] || null,
+    WEEKS, DAYS, WORDS, INDEX, dayId, addWeek, addItems, addBank, BANK, BANK_LISTS, bankSlug, checkBankSet, bankItems, checkAnim, checkList, listRows, listItem, checkPassage, BOOK_IDS, BLOCK_KINDS, MOUTH_IDS, checkUnit, unitItems, checkItems, checkKey, topicKey, checkTopic, GR_LEVELS, GR_STAGES, GR_RUN, grLevel, grPath, grItemId, grAnswers, grAnswer, grRun, grStatus, grProbes, grGuessable, termParts, sayable, grFind, checkWriting, dayTime, day: n => DAYS[n] || null, item: id => INDEX[id] || null, word: id => WORDS[id] || null,
     align, scoreReading, pace, voiced, pausesAtMarks,
     dayKey, isDayDone, currentDay, finishDay, bankAdd, bankResult, bankDrop, wordResult, warmup, counts, streak,
     partnerPrompt, parseReport, reportItem,

@@ -258,7 +258,42 @@ for (const [n, W] of Object.entries(EN.WEEKS)) {
     EN.addItems(`gr.${t.id}.`, t.practice || [], 'grammar').forEach(it => { ok(!itemIds.has(it.id), `handbook: id ${it.id} is used twice`); itemIds.add(it.id); gItems++; });
   }
   ok(!/[ऀ-ॿ]/.test(fs.readFileSync(path.join(ROOT, 'js/grammar.js'), 'utf8')), 'handbook: contains Devanagari text');
-  console.log(`Handbook: ${topics} topics, ${gItems} practice items.`);
+  // The grammar course (v: 2 topics): built from content/english/grammar/, links that resolve, a glossary for its terms.
+  const built = require(path.join(ROOT, '../../../tools/build-grammar.js')).build();
+  built.problems.forEach(m => fail(`grammar source: ${m}`));
+  ok(built.text === fs.readFileSync(path.join(ROOT, 'js/grammar.js'), 'utf8'), 'grammar.js is out of date: run node tools/build-grammar.js');
+  ok(G.terms && typeof G.terms === 'object' && Object.values(G.terms).every(str), 'grammar: the glossary (terms) is missing or has an empty entry');
+  const allT = G.groups.flatMap(g => g.topics), tIds = new Set(allT.map(t => t.id).concat(G.groups.flatMap(g => (g.coming || []).map(c => c.id))));
+  const LL = require('./js/lists.js'), BB = fs.existsSync(path.join(ROOT, 'js/books.js')) ? require('./js/books.js') : [];
+  const listIds = new Set((Array.isArray(LL) ? LL : LL.lists || []).map(l => l.id)), unitIds = new Set((Array.isArray(BB) ? BB : BB.books || []).flatMap(b => (b.parts || []).flatMap(pt => (pt.units || []).map(u => u.id))));
+  let v2 = 0, v2Items = 0;
+  for (const t of allT.filter(x => x.v === 2)) {
+    v2++; v2Items += t.practice.length;
+    (t.needs || []).forEach(id => ok(tIds.has(id) && id !== t.id, `grammar ${t.id}: needs "${id}", which is not a topic`));
+    (t.see || []).forEach(x => { const [k, id] = x.split(':'); ok(k === 't' ? tIds.has(id) : k === 'l' ? listIds.has(id) : unitIds.has(id), `grammar ${t.id}: see "${x}" does not exist`); });
+  }
+  // The grammar pages (app.js) lean on these engine rules: the path holds every topic once, a practice run is in stage
+  // order and never repeats a question, the gap check asks only real questions, and what is spoken has no sound hint.
+  {
+    const all = G.groups.flatMap(g => g.topics), path = EN.grPath(G);
+    if (path.length !== all.length || new Set(path.map(t => t.id)).size !== all.length) fail('grammar path: it must hold every topic once');
+    for (const t of all) {
+      const P = {}, seen = new Set(); let guard = 0;
+      for (;;) {
+        const run = EN.grRun(t, EN.grAnswers(P, t));
+        if (run.kind !== 'new' || ++guard > 9) break;
+        const st = run.ids.map(i => t.practice[i].stage || 0);
+        if (st.some((x, k) => k && x < st[k - 1])) fail(`grammar ${t.id}: a practice run is not in stage order`);
+        for (const i of run.ids) { if (seen.has(i)) fail(`grammar ${t.id}: question ${i + 1} comes twice`); seen.add(i); EN.grAnswer(P, t, i, true, '2026-01-01'); }
+      }
+      if (seen.size !== t.practice.length) fail(`grammar ${t.id}: the practice runs reach ${seen.size} of ${t.practice.length} questions`);
+      if (EN.grStatus(P, t, '2026-01-01').st !== 'strong') fail(`grammar ${t.id}: every answer right must read as strong`);
+      for (const x of (t.say || []).flatMap(y => y.ex).concat(t.form.map(r => r[2]))) if (/[()\[\]]|[A-Z]{2,}-/.test(EN.sayable(x)) || !EN.sayable(x)) fail(`grammar ${t.id}: "${x}" cannot be spoken as it is written`);
+    }
+    for (const p of EN.grProbes(all.filter(t => t.v === 2))) if (!p.t.practice[p.first] || p.t.practice[p.first].t === 'say') fail(`grammar ${p.t.id}: its gap check question is missing`);
+    if (EN.termParts('the subject and the verb', G.terms).filter(x => x.term).length < 1 && G.terms.verb) fail('glossary: a term in a line of text is not found');
+  }
+  console.log(`Handbook: ${topics} topics, ${gItems} practice items. Grammar course: ${v2} of ${tIds.size} topics rebuilt (${v2Items} items).`);
 }
 
 /* ---------- the word bank (js/bank.js) ---------- */
