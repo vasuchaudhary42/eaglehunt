@@ -1,6 +1,6 @@
 // Offline support for every EagleHunt page. Bump VERSION whenever you deploy changed files.
 // The course files come from courses/registry.js, so adding a course needs no edit here.
-const VERSION = 'eaglehunt-v22';
+const VERSION = 'eaglehunt-v23';
 importScripts('courses/registry.js');
 const CORE = [
   './',
