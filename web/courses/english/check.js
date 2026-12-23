@@ -270,6 +270,7 @@ for (const [n, W] of Object.entries(EN.WEEKS)) {
   for (const t of allT.filter(x => x.v === 2)) {
     v2++; v2Items += t.practice.length;
     (t.needs || []).forEach(id => ok(tIds.has(id) && id !== t.id, `grammar ${t.id}: needs "${id}", which is not a topic`));
+    ((t.when || {}).no || []).forEach(x => ok(tIds.has(x.t), `grammar ${t.id}: when.no points to "${x.t}", which is not a topic`));
     (t.see || []).forEach(x => { const [k, id] = x.split(':'); ok(k === 't' ? tIds.has(id) : k === 'l' ? listIds.has(id) : unitIds.has(id), `grammar ${t.id}: see "${x}" does not exist`); });
   }
   // The grammar pages (app.js) lean on these engine rules: the path holds every topic once, a practice run is in stage
@@ -288,7 +289,12 @@ for (const [n, W] of Object.entries(EN.WEEKS)) {
       }
       if (seen.size !== t.practice.length) fail(`grammar ${t.id}: the practice runs reach ${seen.size} of ${t.practice.length} questions`);
       if (EN.grStatus(P, t, '2026-01-01').st !== 'strong') fail(`grammar ${t.id}: every answer right must read as strong`);
-      for (const x of (t.say || []).flatMap(y => y.ex).concat(t.form.map(r => r[2]))) if (/[()\[\]]|[A-Z]{2,}-/.test(EN.sayable(x)) || !EN.sayable(x)) fail(`grammar ${t.id}: "${x}" cannot be spoken as it is written`);
+      // Practised needs a real score: ten wrong answers leave the topic open, and a topic once practised stays practised.
+      const Q = {}; for (let i = 0; i < Math.min(10, t.practice.length); i++) EN.grAnswer(Q, t, i, i < 5, '2026-01-01');
+      const low = EN.grStatus(Q, t, '2026-01-01'); if (low.done || !low.low || low.st !== 'started' || Q[EN.topicKey(t.id)].s) fail(`grammar ${t.id}: five right in ten must not count as practised`);
+      EN.grAnswer(Q, t, 5, true, '2026-01-01'); if (!EN.grStatus(Q, t, '2026-01-01').done) fail(`grammar ${t.id}: six right in ten must count as practised`);
+      EN.grAnswer(Q, t, 0, false, '2026-01-01'); if (!EN.grStatus(Q, t, '2026-01-01').done) fail(`grammar ${t.id}: a practised topic must stay practised`);
+      for (const x of (t.say || []).flatMap(y => y.ex).concat(t.form.map(r => r[2]))) if (/[()\[\]]|[A-Z]{2,}-/.test(EN.sayable(x)) || (!EN.sayable(x) && !/[A-Z]{2,}-|-[A-Z]{2,}/.test(x))) fail(`grammar ${t.id}: "${x}" cannot be spoken as it is written`);
     }
     for (const p of EN.grProbes(all.filter(t => t.v === 2))) if (!p.t.practice[p.first] || p.t.practice[p.first].t === 'say') fail(`grammar ${p.t.id}: its gap check question is missing`);
     if (EN.termParts('the subject and the verb', G.terms).filter(x => x.term).length < 1 && G.terms.verb) fail('glossary: a term in a line of text is not found');
@@ -349,6 +355,17 @@ const eq = (a, b, m) => ok(JSON.stringify(a) === JSON.stringify(b), `engine: ${m
 eq(EN.norm("  She’s  NOT here, OK? "), 'she is not here ok', 'norm');
 eq(EN.same("I'm Neha, and I'm a tester.", 'I am Neha and I am a tester'), true, 'short forms compare equal');
 eq(EN.same("They aren't managers", 'They are not managers.'), true, "aren't = are not");
+// "I'd" and "should've" are opened only where the next word settles the meaning.
+eq(EN.same("I'd like to add a test", 'I would like to add a test'), true, "I'd + plain verb = I would");
+eq(EN.same("We'd already sent the fix", 'We had already sent the fix'), true, "we'd + third form = we had");
+eq(EN.same("You'd better check", 'You had better check'), true, "you'd better = you had better");
+eq(EN.same("I'd like it", 'I had like it'), false, "I'd like is never I had like");
+eq(EN.same("If I'd known", 'If I would known'), false, "I'd known is never I would known");
+eq(EN.norm("I'd put it in a queue"), "i'd put it in a queue", "I'd before put, come, read: left as typed");
+eq(EN.same("We should've tested it", 'We should have tested it'), true, "should've = should have");
+eq(EN.same("I would've to check", 'I would have to check'), false, "would've is not opened before to");
+eq(EN.checkLine({ answers: ['x y z'], need: [{ label: 'l', any: ["i'd"] }] }, "I think I'd ask Tarun first").ok, true, "a need phrase that ends in I'd finds I'd as typed");
+eq(EN.checkLine({ answers: ['x y z'], need: [{ label: 'l', any: ["i'd"] }] }, 'I think I had ask Tarun first').ok, false, "and never I had");
 eq(EN.same('There are 5 of us', 'there are five of us'), true, 'small numbers');
 eq([EN.same('I dont know, it didnt run', "I don't know, it didn't run"), EN.same('It went up by 12%', 'it went up by 12 percent')], [true, true], 'no apostrophe, and per cent sign');
 eq(EN.check({ t: 'fix', wrong: 'We are developer.', answers: ['We are developers.'] }, 'we are developer'), false, 'a fix item rejects the wrong sentence');

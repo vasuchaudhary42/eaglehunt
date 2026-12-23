@@ -8,6 +8,45 @@ module.exports = {
   needs: ['present', 'future'],
   hook: 'After when, as soon as, once, until, before and after: the present, even for the future. "will" stays in the other half. One "will" is enough.',
   use: 'To fix one action in time against another: at that moment, right after it, before it, up to it. Every promise, plan and status update at work has one.',
+  when: {
+    yes: [
+      {
+        name: 'Promising the next step',
+        r: '"when" means at that time, and "as soon as" means with no delay. "once" means after it is complete, and often "only after".',
+        ex: ["When the client calls, I'll join.", "As soon as the alert fires, I'll check the logs.", 'Once the build is green, we deploy.'],
+      },
+      {
+        name: 'Something goes on up to a point',
+        r: 'Say "until", or the more casual "till": it continues up to that moment and then stops. "not ... until" means "only after".',
+        ex: ["I'll stay online until the deployment finishes.", "We can't release until QA signs off.", 'Keep the old server running till we switch the traffic.'],
+      },
+      {
+        name: 'A deadline',
+        r: 'A deadline takes "by", not "until" or "till": "by Friday" means on Friday or before it. Before a full sentence, say "by the time".',
+        ex: ["I'll send the report by Friday.", 'Please reply by 5 pm.', "By the time you join, we'll have fixed it."],
+      },
+      {
+        name: 'Steps in the right order',
+        r: 'Say "before" or "after" to put two steps in order.',
+        ex: ['Run the tests before you merge.', 'After deploying, check the logs.'],
+      },
+      {
+        name: 'What happens every time',
+        r: 'Both halves are in the present. "whenever" stresses "every time".',
+        ex: ['When a test fails, the build stops.', 'Whenever I push to main, the pipeline runs.'],
+      },
+      {
+        name: 'A leave note or an end date',
+        r: '"until Monday" can leave a doubt about Monday itself. When the day matters, say what happens next as well.',
+        ex: ['I am on leave until Monday, and back on Tuesday.', 'The offer is open until 6 pm on Friday.'],
+      },
+    ],
+    no: [
+      { name: 'It may not happen at all', ex: 'If the build fails, I will tell you.', t: 'if' },
+      { name: 'A time with no verb after it', ex: 'The stand-up is at 9:30 on Monday.', t: 'in-on-at' },
+      { name: 'A question about the time', ex: 'When will the build finish?', t: 'ask' },
+    ],
+  },
   anim: {
     kind: 'time',
     frames: [
@@ -68,24 +107,6 @@ module.exports = {
       not: 'Once I will have reviewed it, I will approve it.',
     },
     {
-      r: '"until" says that something continues up to a moment and then stops. "not ... until" means "only after". "till" means the same and is a little more casual.',
-      ex: ["I'll stay online until the deployment finishes.", "We can't release until QA signs off.", 'Keep the old server running till we switch the traffic.'],
-      not: 'Wait here until I do not come back.',
-    },
-    {
-      r: 'A deadline takes "by", not "until" or "till". "by Friday" means on Friday or before it. Before a full sentence, say "by the time".',
-      ex: ["I'll send the report by Friday.", 'Please reply by 5 pm.', "By the time you join, we'll have fixed it."],
-      not: 'I will send the report till Friday.',
-    },
-    {
-      r: '"when" means at that time. "as soon as" means with no delay. "once" means after it is complete, and often "only after".',
-      ex: ["When the client calls, I'll join.", "As soon as the alert fires, I'll check the logs.", 'Once the build is green, we deploy.'],
-    },
-    {
-      r: 'For something that happens every time, both halves are in the present. "whenever" stresses "every time".',
-      ex: ['When a test fails, the build stops.', 'Whenever I push to main, the pipeline runs.'],
-    },
-    {
       r: 'About the past, both halves are in the past. To show that one action was already complete, use "had" + third form.',
       ex: ['When the build finished, I told the team.', 'As soon as I saw the alert, I called Asha.', 'I waited until the tests passed.', 'When I joined the call, the demo had already started.'],
     },
@@ -101,10 +122,6 @@ module.exports = {
       r: '"while" takes a full sentence, and "during" takes a noun. With the same doer in both halves, "before" and "after" can take the -ing form.',
       ex: ['Two alerts fired while we were deploying.', 'Two alerts fired during the deployment.', 'Before merging, run the tests.', 'After deploying, check the logs.'],
       not: 'Before to merge, run the tests.',
-    },
-    {
-      r: '"until Monday" can leave a doubt about Monday itself. When the day matters, say what happens next as well.',
-      ex: ['I am on leave until Monday, and back on Tuesday.', 'The offer is open until 6 pm on Friday.'],
     },
     {
       r: 'Other time phrases follow the same rule: "the moment", "the next time", "every time", "by the time". After them, the present means the future.',

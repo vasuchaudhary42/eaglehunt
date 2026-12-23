@@ -7,6 +7,46 @@ module.exports = {
   level: 'core',
   hook: 'Ask three things: when, finished or in progress, and linked to another time? Five tenses do most of the work. Learn those first.',
   use: 'To choose the right tense for what you mean. The chart starts from the meaning, gives the tense and its form, and then an example.',
+  when: {
+    yes: [
+      {
+        name: 'A habit, a fact or a timetable',
+        r: 'Present simple: work, works.',
+        ex: ['I work on payments.', 'We release every Thursday.', 'The demo starts at four.'],
+      },
+      {
+        name: 'In progress now, or only for these days',
+        r: 'Present continuous: am, is or are with -ing.',
+        ex: ['I am working on the login bug now.', 'This week I am working on refunds.'],
+      },
+      {
+        name: 'Finished, and you say when',
+        r: 'Past simple: worked, went. A finished time is said, or clear from the story.',
+        ex: ['I fixed it yesterday.', 'We released two days ago.'],
+      },
+      {
+        name: 'Done before now, and it matters now',
+        r: 'Present perfect: have or has with the third form. No finished time goes with it.',
+        ex: ['I have fixed it. You can test now.', 'We have already released twice this month.'],
+      },
+      {
+        name: 'Started in the past and still true',
+        r: 'With "since" or "for": the present perfect. For an action still going on, the present perfect continuous is usual.',
+        ex: ['I have worked on payments since 2021.', 'I have been waiting for twenty minutes.'],
+      },
+      {
+        name: 'What comes next',
+        r: '"will" for a decision made now, a promise or a guess, and "going to" for a plan. The present continuous for an arrangement.',
+        ex: ["I'll check the logs.", "I'm going to learn Go this year.", "I'm meeting the client at five."],
+      },
+      {
+        name: 'The background of a story, or one step back',
+        r: 'Past continuous for what was going on at a past moment. Past perfect, "had" with the third form, for the earlier of two past actions.',
+        ex: ['I was fixing it when you called.', 'When I reached the office, the meeting had started.'],
+      },
+    ],
+    words: 'every day, usually: present simple. Right now, this week: present continuous. Yesterday, ago, in 2022: past simple. Since, so far, yet: present perfect. Tomorrow, next week: a future form.',
+  },
   anim: {
     kind: 'time',
     frames: [
@@ -73,22 +113,6 @@ module.exports = {
     {
       r: 'Five tenses do most of the work in everyday speech: present simple, present continuous, past simple, present perfect, and the future with "will" or "going to". Master them first.',
       ex: ['I test every build. I am testing one now.', 'I tested it yesterday. I have tested it, so you can merge.', 'I will test it tomorrow.'],
-    },
-    {
-      r: 'For now: a habit or a fact takes the present simple. In progress, or only for these days, takes the present continuous. Started earlier and still true, with "since" or "for", takes the present perfect.',
-      ex: ['I work on payments.', 'This week I am working on refunds.', 'I have worked on payments since 2021.'],
-    },
-    {
-      r: 'For the past: a finished time takes the past simple. No time, with a result now, takes the present perfect. In progress at a past moment takes the past continuous.',
-      ex: ['I fixed it yesterday.', 'I have fixed it. You can test now.', 'I was fixing it when you called.'],
-    },
-    {
-      r: 'For the future: "will" for a decision made now, a promise or a guess. "going to" for a plan. The present continuous for an arrangement, and the present simple for a timetable.',
-      ex: ["I'll check the logs.", "I'm going to learn Go this year.", "I'm meeting the client at five.", 'The demo starts at four.'],
-    },
-    {
-      r: 'Time phrases are signals. Every day, usually: present simple. Right now, this week: present continuous. Yesterday, ago, in 2022: past simple. Since, so far, yet: present perfect. Tomorrow, next week: a future form.',
-      ex: ['We release every Thursday.', 'We released two days ago.', 'We have already released twice this month.'],
     },
     {
       r: 'Two mix-ups cost the most. The present perfect never takes a finished time: use the past simple. The present continuous cannot say how long with "since" or "for": use the present perfect or the present perfect continuous.',

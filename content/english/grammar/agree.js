@@ -8,6 +8,44 @@ module.exports = {
   needs: ['be'],
   hook: 'The verb looks at the main word of the subject, not the nearest word. One -s at a time: the test fails, the tests fail.',
   use: 'To give the verb the form that matches its subject: is, has and -s for one; are, have and no -s for more than one.',
+  when: {
+    yes: [
+      {
+        name: 'Every sentence about now',
+        r: 'In the present the verb changes with its subject. In the past only was and were change.',
+        ex: ['The test fails. The tests fail.', 'Meera has access. Meera and Rohan have access.', 'The build was slow. The builds were slow.'],
+      },
+      {
+        name: 'A long subject in a report or an email',
+        r: 'When other words stand between the main word and the verb, look back to the main word.',
+        ex: ['The list of open bugs is long.', 'The quality of the reports has improved.', 'The details of the release are in the email.'],
+      },
+      {
+        name: 'Starting with There, Here or Attached',
+        r: 'The verb comes first, so look ahead to the noun.',
+        ex: ['There are two open bugs.', 'Here is the link. Here are the logs.', 'Attached are the release notes.'],
+      },
+      {
+        name: 'Talking about everyone, each one, one of them',
+        r: 'These look at one person or thing at a time, so the verb is for one.',
+        ex: ['Everyone is ready for the demo.', 'One of the servers is down.', 'Each of the modules has its own tests.'],
+      },
+      {
+        name: 'Talking about a team, a company or data',
+        r: 'It is one unit, so "is" is always safe. So is "is" with news, information, feedback and software.',
+        ex: ['Our team is small.', 'The data is stored in Mumbai.', 'The feedback from the client is positive.'],
+      },
+      {
+        name: 'Asking a question with be, do or have',
+        r: 'The helper verb agrees with the subject that follows it.',
+        ex: ['What are the next steps?', 'Does everyone have access?', 'Where are the logs?'],
+      },
+    ],
+    no: [
+      { name: "After does and doesn't: the plain verb, no -s", ex: 'Does anyone have the meeting link?', t: 'present' },
+      { name: 'After will, can, should and must: no change', ex: 'She will join at four. They will join at four.', t: 'future' },
+    ],
+  },
   form: [
     ['one person or thing; he, she, it', 'is, was, has, does, verb + s', 'The test fails. Meera has access.'],
     ['more than one; we, you, they', 'are, were, have, do, plain verb', 'The tests fail. They have access.'],

@@ -8,6 +8,42 @@ module.exports = {
   needs: ['past', 'doing'],
   hook: 'was or were + -ing is the background: what was going on. The past simple is the event: what happened. Not for a past habit or a finished period.',
   use: 'To say what was in progress at a past moment, and to set the scene of a story or an incident report.',
+  when: {
+    yes: [
+      {
+        name: 'What was going on at a past moment',
+        r: 'The action had started before that moment and had not finished.',
+        ex: ['At ten I was presenting to the client.', 'This time last week we were moving to the new office.'],
+      },
+      {
+        name: 'A longer action that something cut into',
+        r: 'The longer action takes this form. The short one takes the past simple, usually after "when".',
+        ex: ['I was deploying when the VPN dropped.', 'We were discussing the budget when Rohan walked in.', 'While I was driving to work, the client called.'],
+      },
+      {
+        name: 'Two things going on side by side',
+        r: 'With "while", both actions take this form.',
+        ex: ['While I was writing the tests, Meera was reviewing the design.', 'While Asha was presenting, I was taking notes.'],
+      },
+      {
+        name: 'Setting the scene of a story or a report',
+        r: 'First the background in this form. Then the events follow in the past simple.',
+        ex: ['It was Friday evening. We were migrating the database, and traffic was rising.', 'Then the API went down, and the alerts started.'],
+      },
+      {
+        name: 'A softer request or idea',
+        r: '"I was wondering if", "I was hoping" and "I was thinking" are about now, not about the past. The past form only makes them softer.',
+        ex: ['I was wondering if you could review my design.', 'I was hoping to leave early on Friday.', 'I was thinking we could split the ticket.'],
+      },
+    ],
+    words: 'when, while, at ten, at that time, this time last week, all morning.',
+    no: [
+      { name: 'Finished actions, one after another', ex: 'I opened the laptop, checked my email and joined the call.', t: 'past' },
+      { name: 'A whole period that is over', ex: 'I worked at Wipro for three years.', t: 'past' },
+      { name: 'A past habit', ex: 'I used to work night shifts.', t: 'used-to' },
+      { name: 'A plan that changed', ex: 'I was going to call you, but the meeting ran over.', t: 'was-going-to' },
+    ],
+  },
   anim: {
     kind: 'time',
     frames: [
@@ -55,21 +91,9 @@ module.exports = {
   ],
   rules: [
     {
-      r: 'Use was or were with the -ing form for an action in progress at a past moment. It had started before that moment and had not finished.',
-      ex: ['At ten I was presenting to the client.', 'This time last week we were moving to the new office.'],
+      r: 'The form is was or were with -ing, and both parts must be there. I, he, she and it take "was"; you, we and they take "were".',
+      ex: ['At ten I was presenting to the client.', 'We were waiting for the client.'],
       not: 'At ten I presenting to the client.',
-    },
-    {
-      r: 'Use it for a longer action that a shorter one cut into. The shorter action takes the past simple (worked, went), usually after "when".',
-      ex: ['I was deploying when the VPN dropped.', 'We were discussing the budget when Rohan walked in.'],
-    },
-    {
-      r: 'With "while", use it for two actions going on side by side. "while" can also hold the longer action when a short one cuts in.',
-      ex: ['While I was writing the tests, Meera was reviewing the design.', 'While I was driving to work, the client called.'],
-    },
-    {
-      r: 'In a story or an incident report, it sets the scene. The events then follow in the past simple.',
-      ex: ['It was Friday evening. We were migrating the database, and traffic was rising.', 'Then the API went down, and the alerts started.'],
     },
     {
       r: 'For a finished action, or actions one after another, use the past simple, not this form. Compare the two after "when".',
@@ -100,17 +124,8 @@ module.exports = {
       not: 'I was knowing the answer.',
     },
     {
-      r: '"I was wondering if", "I was hoping" and "I was thinking" make a request or an idea softer. They are about now, not about the past.',
-      ex: ['I was wondering if you could review my design.', 'I was hoping to leave early on Friday.', 'I was thinking we could split the ticket.'],
-    },
-    {
       r: 'With "all morning" or "the whole day", both forms are right. This form shows the time filled with the activity. The past simple gives it as a plain fact.',
       ex: ['I was debugging all morning.', 'I debugged it all morning.'],
-      more: true,
-    },
-    {
-      r: 'For a plan that changed, use "was going to" and the plain verb. It has its own topic.',
-      ex: ['I was going to call you, but the meeting ran over.'],
       more: true,
     },
   ],

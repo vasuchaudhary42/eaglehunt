@@ -8,6 +8,51 @@ module.exports = {
   needs: ['ing-to'],
   hook: 'After let, make and have + person: the plain verb. After want, ask, tell and get + person: "to" + verb. Never "want that you".',
   use: "When one person causes, allows or wants another person's action: giving work, asking for a review, promising that someone will call back.",
+  when: {
+    yes: [
+      {
+        name: 'Giving work, or saying what you expect',
+        r: 'Use want, would like, need or expect + person + "to" + verb. After "want", never use "that".',
+        ex: ['I want you to review this today.', 'The client expects us to deliver on Monday.'],
+      },
+      {
+        name: 'Offering to do something',
+        r: 'Use "Let me" + plain verb.',
+        ex: ['Let me check and get back to you.', 'Let me share my screen.'],
+      },
+      {
+        name: 'Asking to be told',
+        r: 'Use "let me know" + if, when or a question word, and then normal word order.',
+        ex: ['Let me know when the build is ready.', 'Please let me know what you think.'],
+      },
+      {
+        name: 'Passing on a request or an instruction',
+        r: 'Use ask, tell or remind + person + "to" + verb. For "do not", say "not to".',
+        ex: ['She asked me to join the call.', 'He told us not to merge yet.'],
+      },
+      {
+        name: 'Promising that someone will do a job',
+        r: 'Use "have" + person + plain verb, or "get" + person + "to" + verb.',
+        ex: ['I\'ll have someone call you back today.', 'I will get Rohan to check the logs.'],
+      },
+      {
+        name: 'No choice, or a cause',
+        r: 'Use "make" + person or thing + plain verb. A person is forced; a thing is caused.',
+        ex: ['The auditor made us redo the report.', 'This bug makes the app crash on start.'],
+      },
+      {
+        name: 'What a tool or setting lets you do',
+        r: 'Use "lets you" + plain verb. "allows you to" and "enables you to" keep "to", and they need the person.',
+        ex: ['This flag lets you skip the tests.', 'This flag allows you to skip the tests.'],
+      },
+    ],
+    no: [
+      { name: 'A polite request to the person in front of you', ex: 'Could you review this today?', t: 'requests' },
+      { name: 'After suggest: "that" and a full sentence', ex: 'I suggest that we wait.', t: 'report-verbs' },
+      { name: 'Arranging a job without naming who does it', ex: 'I got the laptop repaired.', t: 'get-done' },
+      { name: 'A suggestion that includes you', ex: 'Let\'s start with the demo.', t: 'imperative' },
+    ],
+  },
   anim: {
     kind: 'frames',
     labels: { who: 'who', verb: 'first verb', ask: 'person', small: 'to', what: 'action' },
@@ -64,7 +109,7 @@ module.exports = {
   ],
   rules: [
     {
-      r: 'To say what you want from someone, use want, would like, need or expect + person + "to" + verb. Never "that".',
+      r: 'To say what you want from someone, use want, would like, need or expect + person + "to" + verb. After "want", never use "that".',
       ex: ['I want you to review this today.', 'I would like you to lead the demo.', 'We need him to approve the budget.', 'The client expects us to deliver on Monday.'],
       not: 'I want that you review this today.',
     },
@@ -142,7 +187,7 @@ module.exports = {
         ['I want you to join the call.', 'I hope (that) you can join the call.', '"Want" never takes "that". "Hope" does.'],
         ['I would like you to review it.', 'I suggest (that) you review it.', '"Would like" takes a person. "Suggest" never takes a person + "to".'],
         ['She told me to wait.', 'She said (that) I should wait.', '"Tell" takes a person. "Say" does not.'],
-        ['We expect him to finish today.', 'We think (that) he will finish today.', 'After "expect": person + "to". After "think": "that".'],
+        ['We expect him to finish today.', 'We think (that) he will finish today.', 'After "expect", a person + "to" is usual; "that" is also right. After "think", only "that".'],
       ],
       tip: 'Want, would like, need, expect, ask and tell take a person and "to". Hope, think, say and suggest take "that" and a full sentence.',
     },

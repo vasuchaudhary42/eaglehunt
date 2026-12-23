@@ -34,17 +34,43 @@
   };
   const NUM = ['zero', 'one', 'two', 'three', 'four', 'five', 'six', 'seven', 'eight', 'nine', 'ten', 'eleven', 'twelve', 'thirteen', 'fourteen', 'fifteen', 'sixteen', 'seventeen', 'eighteen', 'nineteen', 'twenty'];
   // One spelling for comparing: lower case, no punctuation, short forms opened, small numbers as words.
-  function norm(s) {
-    return String(s == null ? '' : s).toLowerCase().replace(/[‘’ʼ`]/g, "'")
+  // "I'd" is "I had" or "I would". It is opened only where the next word settles it: "had" before "better" and before a
+  // third form (I'd seen, I'd already finished), "would" before a plain verb (I'd like, I'd say). Before a verb whose
+  // plain and third forms are the same (I'd put, I'd come, I'd read) it is left as it was typed, since both are possible.
+  const D_WHO = /^(i|you|he|she|it|we|they|who|that|there)'d$/;
+  const D_SKIP = new Set('already never just also probably really still always definitely only even not ever often certainly recently'.split(' '));
+  const D_HAD = new Set(('better been had got gotten done gone seen known taken given written spoken broken chosen forgotten driven eaten fallen flown grown thrown shown drawn worn torn sworn begun drunk sung rung sunk swum risen ridden hidden bitten frozen stolen woken ' +
+    'made said told sold paid sent spent lent built felt kept left meant met slept lost won held brought bought thought caught taught fought sought found heard stood understood sat led fed fled withdrawn undone redone rewritten overwritten overridden rebuilt mistaken misunderstood forgiven proven ' +
+    'laid lit shot stuck struck hung dug spun swept bent dealt dreamt learnt burnt spelt spilt bound shaken').split(' '));
+  const D_BOTH = new Set('put set let cut hit quit shut cost hurt read run rerun come become overcome spread split bet cast reset upset beat broadcast forecast input output fit shed rid wed'.split(' '));
+  const D_PLAIN_ED = /^(need|feed|proceed|exceed|succeed|speed|embed|bleed|breed|seed|weed|heed|shred)$/;
+  // "should've" is "should have" before a third form (should've tested), never before "to" or a thing ("would've to").
+  const VE = /^(should|could|would|might|must)'ve$/, VE_NOT = new Set('to a an the any some no my your our their his her its this that these those'.split(' '));
+  function openD(w) {
+    return w.map((x, i) => {
+      if (VE.test(x)) return w[i + 1] && !VE_NOT.has(w[i + 1]) ? `${x.slice(0, -3)} have` : x;
+      if (!D_WHO.test(x)) return x;
+      let k = i + 1; while (k < w.length && D_SKIP.has(w[k])) k++;
+      const nx = w[k];
+      if (!nx || D_BOTH.has(nx) || !/^[a-z]+$/.test(nx)) return x;
+      return `${x.slice(0, -2)} ${D_HAD.has(nx) || (/ed$/.test(nx) && !D_PLAIN_ED.test(nx)) ? 'had' : 'would'}`;
+    });
+  }
+  function norm(s, keepD) {
+    const w = String(s == null ? '' : s).toLowerCase().replace(/[‘’ʼ`]/g, "'")
       .replace(/\b(he|she|it|that|there|who|what|where|how|everyone|nobody)'s (been|got|had)\b/g, '$1 has $2')   // "'s" is "has" before been, got, had
       .replace(/(\d)\s*%/g, '$1 percent').replace(/\bper cent\b/g, 'percent')                                // 12% = 12 percent = 12 per cent
       .replace(/\be-mail/g, 'email')                                                                          // e-mail = email
       .replace(/[^a-z0-9' ]+/g, ' ').split(/\s+/)
-      .map(w => w.replace(/^'+|'+$/g, '')).filter(Boolean)
+      .map(w => w.replace(/^'+|'+$/g, '')).filter(Boolean);
+    return (keepD ? w : openD(w))
       .map(w => SHORT[w] || (/^\d+$/.test(w) && NUM[Number(w)]) || w).join(' ')
       .replace(/\bcan not\b/g, 'cannot').replace(/\bokay\b/g, 'ok');
   }
   const same = (a, b) => norm(a) === norm(b);
+  // Does a text hold a phrase of a need or avoid list (inside it, or at its start)? A phrase that ends in "I'd" cannot
+  // be opened, so it is looked for in the text as typed: there it finds "I'd like" and "I'd seen", and nothing else.
+  const holds = (x, p, start) => { const n = norm(p), h = norm(x, /'d$/.test(n)); return start ? (h + ' ').startsWith(n + ' ') : (' ' + h + ' ').includes(' ' + n + ' '); };
   const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]);
   const cap = s => s.charAt(0).toUpperCase() + s.slice(1);
 
@@ -150,23 +176,23 @@
   // An avoid phrase is looked for inside one stretch of a sentence, never across a full stop, a question mark or a comma:
   // "No, any developer can merge." does not hold the habit "no any". A phrase that itself has a comma is looked for in
   // whole sentences.
-  const stretches = (text, re) => String(text || '').split(re).map(x => ' ' + norm(x) + ' ').filter(x => x.trim());
+  const stretches = (text, re) => String(text || '').split(re).filter(x => norm(x));
   function avoidHit(text, list) {
     const parts = stretches(text, /[.!?,;:]+(?=\s|$)|\s[\u2013\u2014-]\s/), sents = stretches(text, /[.!?]+(?=\s|$)/);
-    return (list || []).some(p => (/,/.test(p) ? sents : parts).some(x => x.includes(' ' + norm(p) + ' ')));
+    return (list || []).some(p => (/,/.test(p) ? sents : parts).some(x => holds(x, p)));
   }
   // One avoid entry against a text: true when the text holds the habit. `begins` looks at how a sentence starts, `any`
   // anywhere inside a stretch. With q: true only sentences that end with a question mark are looked at, read before
   // the punctuation is dropped: "How to fix it?" is the slip, "I know how to fix it." is not.
   function avoidFails(text, c) {
     const all = sentencesOf(text), sents = c.q ? all.filter(x => /\?["')\]]*$/.test(x)) : all;
-    if (c.begins) return sents.some(x => c.begins.some(p => (norm(x) + ' ').startsWith(norm(p) + ' ')));
+    if (c.begins) return sents.some(x => c.begins.some(p => holds(x, p, true)));
     return avoidHit(c.q ? sents.join(' ') : text, c.any || []);
   }
   function ruleChecks(text, need, avoid) {
     const n = ' ' + norm(text) + ' ', sents = sentencesOf(text);
-    const hasAny = list => list.some(p => n.includes(' ' + norm(p) + ' '));
-    const begins = list => sents.some(s => list.some(p => (norm(s) + ' ').startsWith(norm(p) + ' ')));
+    const hasAny = list => list.some(p => holds(text, p));
+    const begins = list => sents.some(s => list.some(p => holds(s, p, true)));
     return (need || []).map(c => ({ ok: c.re ? new RegExp(c.re).test(n.trim()) : c.begins ? begins(c.begins) : hasAny(c.any || []), text: c.label }))
       .concat((avoid || []).map(c => ({ ok: !avoidFails(text, c), text: c.label, avoid: true })));
   }
@@ -378,6 +404,13 @@
       if (r.more !== undefined && r.more !== true) p.push(`rule ${i + 1}: more is true or left out`);
       plain.push([`rule ${i + 1}`, r.r]);
     });
+    if (t.when !== undefined) {
+      const w = t.when || {};
+      if (!arr(w.yes, 2, 7) || !w.yes.every(x => s(x.name) && s(x.r) && arr(x.ex, 1, 4) && x.ex.every(s))) p.push('when.yes: 2 to 7 uses, each with name, r and 1 to 4 examples');
+      else w.yes.forEach((x, i) => plain.push([`when ${i + 1}`, x.r]));
+      if (w.no !== undefined && (!arr(w.no, 1, 4) || !w.no.every(x => s(x.name) && s(x.ex) && s(x.t)))) p.push('when.no: 1 to 4 of { name, ex, t: topic id }');
+      if (w.words !== undefined && !s(w.words)) p.push('when.words must be text');
+    }
     if (t.vs !== undefined) {
       if (!arr(t.vs, 1, 3)) p.push('vs: 1 to 3 comparisons, or leave it out');
       else t.vs.forEach((v, i) => {
@@ -466,6 +499,9 @@
   const GR_LEVELS = ['core', 'next', 'polish'];
   const GR_STAGES = ['Understand', 'Form', 'Use'];
   const GR_RUN = 10;                                                          // questions in one practice run
+  const GR_PASS = 0.6;                                                        // the share of the answered questions that must be right
+  // Practised: ten answers (or all of them) and six in ten of them right. Ten wrong answers are not practice done.
+  const grPassed = a => { const seen = a.replace(/-/g, '').length, right = a.replace(/[^1]/g, '').length; return a.length > 0 && seen >= Math.min(a.length, GR_RUN) && right >= Math.ceil(seen * GR_PASS); };
   const grLevel = t => (GR_LEVELS.includes(t.level) ? t.level : 'core');      // a topic in the old shape has no level
   const grTopics = G => G.groups.flatMap(g => g.topics);
   // The recommended order: every core topic in the order of the syllabus, then the "next" ones, then polish.
@@ -483,13 +519,12 @@
     }
     return a.replace(/[^01]/g, '-').slice(0, n).padEnd(n, '-');
   }
-  // One answer to practice item i (0 = the first). The topic counts as practised (s) after ten answers, or all of them.
+  // One answer to practice item i (0 = the first). The topic counts as practised (s) once grPassed holds; it then stays so.
   function grAnswer(P, t, i, ok, today) {
     if (!(Number.isInteger(i) && i >= 0 && i < t.practice.length)) return null;
     const key = topicKey(t.id), a = grAnswers(P, t).split(''), old = P[key] || {};
     a[i] = ok ? '1' : '0';
-    const seen = a.filter(c => c !== '-').length;
-    P[key] = Object.assign(old, { s: Boolean(old.s) || seen >= Math.min(a.length, GR_RUN), d: old.d || today, r: true, v: 0, n: null, a: a.join(''), k: [a.filter(c => c === '1').length, a.length] });
+    P[key] = Object.assign(old, { s: Boolean(old.s) || grPassed(a.join('')), d: old.d || today, r: true, v: 0, n: null, a: a.join(''), k: [a.filter(c => c === '1').length, a.length] });
     return P[key];
   }
   // The next practice run: about ten questions in stage order (understand, form, use). Questions not answered yet
@@ -512,17 +547,18 @@
     }
     return { ids: inOrder(take.slice()), kind: 'new', left: fresh.length - take.length };
   }
-  // The state of a topic, from its marks and the mistake bank: new (nothing answered), started (fewer than ten answers),
-  // practised, strong (four in five of all its questions right at the last try), review (one of its mistakes is due
-  // today). done: practised enough for the path to move on. stages: right, seen and all, per stage.
+  // The state of a topic, from its marks and the mistake bank: new (nothing answered), started (fewer than ten answers,
+  // or fewer than six in ten of them right), practised, strong (four in five of all its questions right at the last
+  // try), review (one of its mistakes is due today). done: practised with a real score, so the path moves on; once
+  // reached it is kept (s in the record). low: enough answers, too few right. stages: right, seen and all, per stage.
   function grStatus(P, t, today) {
     const a = grAnswers(P, t), n = a.length, seen = a.replace(/-/g, '').length, right = a.replace(/[^1]/g, '').length;
     let open = 0, due = 0;
     for (let i = 0; i < n; i++) { const x = P[`x.${grItemId(t, i)}`]; if (x && x.s && !x.r && !x.f) { open++; if (R.isDue(x, today)) due++; } }
-    const done = n > 0 && seen >= Math.min(n, GR_RUN);
+    const rec = P[topicKey(t.id)], enough = n > 0 && seen >= Math.min(n, GR_RUN), done = Boolean(rec && rec.s) || grPassed(a);
     const st = due ? 'review' : !seen ? 'new' : right >= Math.ceil(n * 0.8) ? 'strong' : done ? 'practised' : 'started';
     const stages = [1, 2, 3].map(s => { const ix = t.practice.map((it, i) => (it.stage === s ? i : -1)).filter(i => i >= 0); return { of: ix.length, seen: ix.filter(i => a[i] !== '-').length, right: ix.filter(i => a[i] === '1').length }; });
-    return { st, n, seen, right, open, due, done, stages, a };
+    return { st, n, seen, right, open, due, done, low: enough && !done, stages, a };
   }
   // "Find your gaps": for every topic with probes, the question that best shows whether the topic is known, and a
   // second one to confirm a right answer to a question that can be guessed (a choice among a few options).
@@ -549,12 +585,14 @@
     return out;
   }
   // What the device voice says for an example as it is printed: a note in brackets is shown, not spoken ("She works
-  // here. (not: work)"), "/" or an arrow between two forms becomes a pause, and marks of stress are dropped.
-  const GR_ABBR = new Set('API UI QA OK CEO URL AWS UPI ETA EOD ASAP JSON CI ID OTP UAT RAM OS AI IT US UK USA EMI AM REST JIRA HTML IDE IOS MVP KPI OKR SLA RCA POC FAQ FYI NDA ROI SEO UX PTO EU UAE PII SSO IP'.split(' '));
+  // here. (not: work)"), "/" or an arrow between two forms becomes a pause, and marks of stress are dropped. An empty
+  // answer means there is nothing to say (a note alone, or a line that holds a sound hint): the page shows it as text.
+  const GR_ABBR = new Set('API UI QA OK CEO URL AWS UPI ETA EOD ASAP JSON CI ID OTP UAT RAM OS AI IT US UK USA EMI AM REST JIRA HTML IDE IOS MVP KPI OKR SLA RCA POC FAQ FYI NDA ROI SEO UX PTO EU UAE PII SSO IP MBA PFA INR HDMI'.split(' '));
   function sayable(x) {
     let s = String(x == null ? '' : x).replace(/\([^)]*\)|\[[^\]]*\]/g, ' ').trim();
     s = s.replace(/^([^:]{1,40}):\s+\S*[A-Za-z]-\S*$/, '$1');                                              // "a bug: uh-BUG": the phrase, not its sound hint
-    s = s.replace(/(^|[.?!]\s+)Written:[^.?!]*[.?!]\s*/g, '$1').replace(/(^|[.?!]\s+)[A-Z][a-z]+:\s+/g, '$1');   // "Written: 5 May. Said: the fifth of May."
+    if (/(^|\s)(?=[A-Za-z'-]*[A-Z]{2})(?=[A-Za-z'-]*[a-z])[A-Za-z']+(-[A-Za-z']+)+(?![A-Za-z'-])/.test(s)) return '';        // a sound hint inside a sentence ("We SHUUD-uh checked"): shown, never spoken
+    s = s.replace(/(^|[.?!]\s+)Written:[^.?!]*[.?!]\s*(?=\S)/g, '$1').replace(/(^|[.?!]\s+)[A-Z][a-z]+:\s+/g, '$1');   // "Written: 5 May. Said: the fifth of May."
     s = s.replace(/\s*(\/|\u2192|->|=>)\s*/g, ', ').replace(/[*~|_]+/g, ' ');
     // Capitals that mark the strong word ("Yes, I HAVE", "rePORT") are for the eye: a voice may spell them out.
     s = s.replace(/[A-Za-z][A-Za-z']+/g, w => (/^[A-Z']+$/.test(w) ? (GR_ABBR.has(w) || !/[AEIOUY]/.test(w) ? w : w.toLowerCase()) : /^[A-Z]{2,}s$/.test(w) ? w : /^[a-z]+[A-Z]|^[A-Z]{2,}[a-z]/.test(w) ? w.toLowerCase() : w));
@@ -614,7 +652,7 @@
   const sentencesOf = text => (String(text || '').replace(/\s+/g, ' ').trim().match(/[^.!?]+[.!?]+["')\]]*|[^.!?]+$/g) || []).map(s => s.trim()).filter(Boolean);
   function checkWriting(task, text) {
     const sents = sentencesOf(text), n = ' ' + norm(text) + ' ', min = task.min || 2, out = [];
-    const hasAny = list => list.some(p => n.includes(' ' + norm(p) + ' '));
+    const hasAny = list => list.some(p => holds(text, p));
     out.push({ ok: sents.length >= min, text: `${min} sentences or more (you wrote ${sents.length})` });
     if (sents.length) {
       out.push({ ok: sents.every(s => /^["'(]?[A-Z0-9]/.test(s)), text: 'Every sentence starts with a capital letter' });
@@ -625,7 +663,7 @@
       const hit = c.re ? new RegExp(c.re).test(n.trim()) : c.start ? sents.filter(s => c.start.includes(norm(s).split(' ')[0])).length >= (c.n || 1) : hasAny(c.any);
       out.push({ ok: hit, text: c.label });
     }
-    const begins = list => sents.some(s => list.some(p => (norm(s) + ' ').startsWith(norm(p) + ' ')));
+    const begins = list => sents.some(s => list.some(p => holds(s, p, true)));
     for (const c of task.avoid || []) out.push({ ok: !avoidFails(text, c), text: c.label });
     return { sentences: sents.length, words: norm(text).split(' ').filter(Boolean).length, checks: out, ok: out.every(x => x.ok) };
   }

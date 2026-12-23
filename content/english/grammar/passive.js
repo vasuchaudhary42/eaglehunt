@@ -11,6 +11,46 @@ module.exports = {
   needs: ['be', 'verbs3'],
   hook: 'Start with the thing when the doer is unknown, obvious or not the point. Then "be" + the third form: is deployed, was fixed, has been merged.',
   use: 'To describe a system, a process or an incident, where the thing matters more than who did it. Also for news of a result: "Your request has been approved."',
+  when: {
+    yes: [
+      {
+        name: 'How a system or a process works',
+        r: 'In a document or a demo the steps matter, not the doer. Start each step with the thing.',
+        ex: ['The request is sent to the API, and the token is checked.', 'Passwords are never stored in plain text.', 'The logs are checked every morning.'],
+      },
+      {
+        name: 'An incident review',
+        r: 'Say what happened, not who did it. The review stays on the event, and nobody is blamed.',
+        ex: ['The wrong config was pushed at 2:10 a.m.', 'The table was deleted by mistake.'],
+      },
+      {
+        name: 'Nobody knows who did it, or everybody does',
+        r: 'The doer is unknown or obvious. The passive is cleaner than "someone" or "they".',
+        ex: ['The config was changed on Friday.', 'Salaries are paid on the last working day.'],
+      },
+      {
+        name: 'News that something is done',
+        r: 'To announce a result, use "has been" + third form.',
+        ex: ['Your request has been approved.', 'The fix has been merged.'],
+      },
+      {
+        name: 'Duties and plans in a policy',
+        r: 'A passive + "to" states a duty or a plan: is required to, is expected to, is allowed to.',
+        ex: ['All users are required to reset their passwords.', 'The fix is expected to go live on Friday.', 'Contractors are not allowed to access production.'],
+      },
+      {
+        name: 'What you were given, told or asked',
+        r: 'With give, tell, ask, send and offer, start with yourself. "I was given" is the usual choice.',
+        ex: ['I was told to wait.', 'We were given two days for testing.'],
+      },
+    ],
+    no: [
+      { name: 'Your own work: take the credit', ex: 'I deployed the fix at six.', t: 'past' },
+      { name: 'A promise, or owning a mistake: say who', ex: 'I will send the report by five.', t: 'future' },
+      { name: 'It happened by itself', ex: 'The build failed twice last night.', t: 'past' },
+      { name: 'In speech, a sudden or lucky event', ex: 'My PR finally got merged.', t: 'get-done' },
+    ],
+  },
   anim: {
     kind: 'frames',
     labels: { who: 'doer', small: 'was, has been', verb: 'action', what: 'the thing', when: 'when' },
@@ -111,14 +151,6 @@ module.exports = {
       r: 'With give, send, tell, ask, show, offer and pay, a person can come first. This is the usual choice: I was given access.',
       ex: ['I was told to wait.', 'We were given two days for testing.', 'She was offered the lead role.'],
       not: 'I told to wait.',
-    },
-    {
-      r: 'Use the passive for systems, processes, documents and incident reviews, where the event matters. Use the active to take credit, to promise and to own a mistake. A passive with no doer can sound like hiding: "Mistakes were made."',
-      ex: ['The request is sent to the API, and the token is checked.', 'The wrong config was pushed at 2:10 a.m.', 'I will send the report by five.'],
-    },
-    {
-      r: 'In documents and policies, a passive + "to" states a duty or a plan: is required to, is expected to, is allowed to.',
-      ex: ['All users are required to reset their passwords.', 'The fix is expected to go live on Friday.', 'Contractors are not allowed to access production.'],
     },
     {
       r: 'Formal reports use "It was decided that" and "It is believed that" to leave out who decides or believes.',

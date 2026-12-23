@@ -7,6 +7,49 @@ module.exports = {
   level: 'core',
   hook: 'Why you do something: "to" + verb. A new doer: "so that". "for" takes a noun; "for" + -ing only says what a thing is used for.',
   use: 'To say why someone does something: the goal of an action. You need it in every email opening, pull request, stand-up update and design explanation.',
+  when: {
+    yes: [
+      {
+        name: 'Why you do something',
+        r: 'Say "to" + the plain verb. It is the everyday form, right in speech and in writing.',
+        ex: ['I called to check the status.', 'I am writing to confirm our meeting on Monday.', 'She stayed late to finish the migration.'],
+      },
+      {
+        name: 'The goal involves someone else',
+        r: 'When the purpose has its own doer, say "so that" + a full sentence, usually with "can" or "will". In speech, "that" is often dropped.',
+        ex: ['I added logs so that we can trace the error.', 'Send the draft today so that Meera has time to review it.', 'I will share my screen so you can see the error.'],
+      },
+      {
+        name: 'The goal is a thing, not an action',
+        r: '"for" + a noun is right. The test is the next word: a noun takes "for", a verb takes "to".',
+        ex: ['We went out for lunch.', 'We went out to have lunch.', 'I am here for the interview.', 'I am here to attend the interview.'],
+      },
+      {
+        name: 'What a tool or a script is for',
+        r: '"for" + -ing names the job of a thing: what a tool, a script or a button is used for. It does not give a person\'s purpose.',
+        ex: ['This script is for cleaning old logs.', 'We need a tool for tracking errors.', 'I use this script to clean old logs.'],
+      },
+      {
+        name: 'Steps in a README or a guide',
+        r: 'Put the purpose first, with a comma after it: "To" + plain verb, not "For" + -ing.',
+        ex: ['To run the tests, type npm test.', 'To reproduce the bug, open the page in Safari.', 'To save time, we reused the old module.'],
+      },
+      {
+        name: 'Something you want to avoid',
+        r: 'Say "so as not to", "in order not to", "so that ... not" or "to avoid" + -ing. "not to" alone does not carry the purpose.',
+        ex: ['I muted my mic so as not to disturb the call.', 'I set a reminder so that I would not forget.', 'Save the file in order not to lose your changes.', 'I saved a copy to avoid losing my work.'],
+      },
+      {
+        name: 'A formal document',
+        r: '"in order to" and "so as to" mean the same as "to". They are longer and more formal: good in a document, heavy in speech.',
+        ex: ['We added an index in order to speed up the search.', 'The job runs at night so as to reduce the load.'],
+      },
+    ],
+    no: [
+      { name: 'A result: what happened', ex: 'The link was broken, so I sent the file again.', t: 'joining' },
+      { name: 'Being ready for what may happen', ex: 'Keep the old build in case we need to roll back.', t: 'if' },
+    ],
+  },
   anim: {
     kind: 'frames',
     labels: { who: 'doer', verb: 'action', small: 'purpose word', ask: 'new doer', what: 'the goal' },
@@ -62,55 +105,8 @@ module.exports = {
   ],
   rules: [
     {
-      r: 'To say why someone does something, use "to" + the plain verb. It is the everyday form, right in speech and in writing.',
-      ex: ['I called to check the status.', 'I am writing to confirm our meeting on Monday.', 'She stayed late to finish the migration.'],
-      not: 'I called for checking the status.',
-    },
-    {
-      r: '"for" + -ing does not give a person\'s purpose. It names the job of a thing: what a tool, a script or a button is used for.',
-      ex: ['This script is for cleaning old logs.', 'We need a tool for tracking errors.', 'I use this script to clean old logs.'],
-      not: 'I came here for meeting the client.',
-    },
-    {
-      r: '"for" + a noun is fine for a purpose. The test is the next word: a noun takes "for", a verb takes "to".',
-      ex: ['We went out for lunch.', 'We went out to have lunch.', 'I am here for the interview.', 'I am here to attend the interview.'],
-    },
-    {
-      r: 'When the purpose has its own doer, use "so that" + a full sentence, usually with "can" or "will". In speech, "that" is often dropped.',
-      ex: [
-        'I added logs so that we can trace the error.',
-        'Send the draft today so that Meera has time to review it.',
-        'I will share my screen so you can see the error.',
-      ],
-      not: 'I added logs so as we can trace the error.',
-    },
-    {
       r: 'After a past action, "so that" usually takes "could" or "would". When the goal is still ahead of you, "can" and "will" stay.',
-      ex: [
-        'I sent the agenda early so that everyone could prepare.',
-        'We kept the old build so that we could roll back.',
-        'I have booked the room so that we can meet tomorrow.',
-      ],
-    },
-    {
-      r: 'For a purpose with "not", say "so as not to", "in order not to" or "so that ... not". "not to" alone does not carry the purpose. "to avoid" + -ing is another easy way.',
-      ex: [
-        'I muted my mic so as not to disturb the call.',
-        'I set a reminder so that I would not forget.',
-        'Save the file in order not to lose your changes.',
-        'I saved a copy to avoid losing my work.',
-      ],
-      not: 'I muted my mic not to disturb the call.',
-    },
-    {
-      r: '"in order to" and "so as to" mean the same as "to". They are longer and more formal: good in a document, heavy in speech. "in order" is two words.',
-      ex: ['We added an index in order to speed up the search.', 'The job runs at night so as to reduce the load.'],
-      not: 'We added an index inorder to speed up the search.',
-    },
-    {
-      r: 'The purpose can come first, with a comma after it. Instructions and documents start this way: "To" + plain verb, not "For" + -ing.',
-      ex: ['To run the tests, type npm test.', 'To reproduce the bug, open the page in Safari.', 'To save time, we reused the old module.'],
-      not: 'For running the tests, type npm test.',
+      ex: ['I sent the agenda early so that everyone could prepare.', 'We kept the old build so that we could roll back.', 'I have booked the room so that we can meet tomorrow.'],
     },
     {
       r: '"so" after a comma gives a result: something that happened. "so that" gives a purpose: something you want. In speech both can be "so", and the pause tells them apart.',

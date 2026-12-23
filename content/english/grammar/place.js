@@ -7,6 +7,49 @@ module.exports = {
   level: 'core',
   hook: 'In a space, on a surface or a line, at a point. Movement takes "to", but go home, come here, reach the office and enter the room take nothing.',
   use: 'To say where a person or a thing is, and where it is going. At work that also means online: on a call, in the channel, on the server.',
+  when: {
+    yes: [
+      {
+        name: 'Inside a room, a city or a file',
+        r: 'Say "in" for the inside of a space: a room, a building, an area, a city, a country. Say it also for what a text holds: in the file, in the logs.',
+        ex: ['Asha is in the meeting room.', 'I live in Chennai.', 'The details are in the email.', 'The error is in the logs.'],
+      },
+      {
+        name: 'On a floor, a road or a page',
+        r: 'Say "on" for a surface or a line: a desk, a wall, a page, a screen, a road, a floor of a building.',
+        ex: ['My laptop is on the desk.', 'The diagram is on page two.', 'We sit on the third floor.', 'The office is on MG Road.'],
+      },
+      {
+        name: 'At a desk, an address or an event',
+        r: 'Say "at" for a point: a door, a desk, a gate, an address with a number, an event. Say at home (never "in home"), at work and at the airport.',
+        ex: ['I am at my desk.', 'We met at a conference.', 'She is at home today.', 'The office is at 14 MG Road.'],
+      },
+      {
+        name: 'Tools, calls, servers and repos',
+        r: 'Online, a platform, a device or a line takes "on". A container of content takes "in".',
+        ex: ['I will share it on Slack.', 'The price is on the website.', 'The link is in the channel.', 'The fix is in production.'],
+      },
+      {
+        name: 'Saying how you are travelling',
+        r: 'Say "on" for a bus, a train, a flight and the metro, and "in" for a car, a cab or an auto. For how you travel, say "by" with no article: by metro, not "by the metro".',
+        ex: ['I am on the bus.', 'I am in a cab, ten minutes away.', 'I come to work by metro.', 'She came on foot.'],
+      },
+      {
+        name: 'Going somewhere, or sending something',
+        r: 'Movement to a place or a person takes "to".',
+        ex: ['I go to the office by metro.', 'Please send the file to me.', 'They moved to Germany.'],
+      },
+      {
+        name: 'Pointing at something on a screen',
+        r: 'Say at the top and at the bottom, on the left and on the right, in the middle and in the corner.',
+        ex: ['The search box is at the top of the page.', 'The menu is on the left.', 'Click the icon in the top right corner.'],
+      },
+    ],
+    no: [
+      { name: 'A time, not a place', ex: 'The call is at 9:30 on Monday.', t: 'in-on-at' },
+      { name: 'The preposition belongs to the verb', ex: 'It depends on the client.', t: 'verb-with' },
+    ],
+  },
   anim: {
     kind: 'frames',
     labels: { who: 'subject', verb: 'verb', small: 'to, at, in', what: 'place' },
@@ -65,38 +108,13 @@ module.exports = {
   ],
   rules: [
     {
-      r: 'Use "in" for the inside of a space: a room, a building, an area, a city, a country. Use it also for what a text holds: in the file, in the logs.',
-      ex: ['Asha is in the meeting room.', 'I live in Chennai.', 'The details are in the email.', 'The error is in the logs.'],
-      not: 'Our head office is at Chennai.',
-    },
-    {
-      r: 'Use "on" for a surface or a line: a desk, a wall, a page, a screen, a road, a floor of a building.',
-      ex: ['My laptop is on the desk.', 'The diagram is on page two.', 'We sit on the third floor.', 'The office is on MG Road.'],
-      not: 'We sit in the third floor.',
-    },
-    {
-      r: 'Use "at" for a point: a door, a desk, a gate, an address with a number, an event. Say at home, at work and at the airport.',
-      ex: ['I am at my desk.', 'We met at a conference.', 'She is at home today.', 'The office is at 14 MG Road.'],
-      not: 'She is in home today.',
-    },
-    {
-      r: 'Online, a platform, a device or a line takes "on". A container of content takes "in".',
-      ex: ['I will share it on Slack.', 'The price is on the website.', 'The link is in the channel.', 'The fix is in production.'],
-      not: 'The price is in the website.',
-    },
-    {
       r: 'You are "on a call" and "in a meeting". Code runs on a server, on my laptop and on a branch, but it lives in a repo, in a folder and in the cloud.',
       ex: ['Meera is on a call with the vendor.', 'She is in a meeting until four.', 'It works on my laptop.', 'The script is in the tools folder.'],
       not: 'She is on a meeting until four.',
     },
     {
-      r: 'Say "on" for a bus, a train, a flight and the metro, and "in" for a car, a cab or an auto. To say how you travel, use "by" with no article.',
-      ex: ['I am on the bus.', 'I am in a cab, ten minutes away.', 'I come to work by metro.', 'She came on foot.'],
-      not: 'I come to work by the metro.',
-    },
-    {
-      r: 'Movement to a place or a person takes "to". There is no "to" before home, here, there, abroad, upstairs or outside.',
-      ex: ['I go to the office by metro.', 'Please send the file to me.', 'I went home at six.', 'Please come here.'],
+      r: 'There is no "to" before home, here, there, abroad, upstairs or outside.',
+      ex: ['I went home at six.', 'Please come here.', 'They moved abroad last year.'],
       not: 'I went to home at six.',
     },
     {
@@ -113,11 +131,6 @@ module.exports = {
       r: 'For position, say next to, in front of and close to. Opposite, behind, near, above and below take the noun directly. Between takes "and".',
       ex: ['I sit next to Farhan.', 'The cafe is opposite the office.', 'Park behind the building.', 'The pantry is between the lift and the stairs.'],
       not: 'The cafe is opposite to the office.',
-    },
-    {
-      r: 'On a screen or a page, say at the top and at the bottom, on the left and on the right, in the middle and in the corner.',
-      ex: ['The search box is at the top of the page.', 'The menu is on the left.', 'Click the icon in the top right corner.'],
-      not: 'The search box is in the top of the page.',
     },
     {
       r: 'British speakers say "in the team", and Americans say "on the team". Both are right. Everyone says "in the company" and "in the department".',

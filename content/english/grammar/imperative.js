@@ -8,6 +8,49 @@ module.exports = {
   needs: ['not'],
   hook: 'The plain verb gives a step or a warning: "Run the tests." To ask a person for something, turn it into a question: "Could you run the tests?"',
   use: 'For steps in a README, a runbook or a demo, for warnings, offers and suggestions with "Let\'s". And for knowing when a plain verb sounds like an order.',
+  when: {
+    yes: [
+      {
+        name: 'Steps in a README, a runbook or a guide',
+        r: 'Start each step with the plain verb.',
+        ex: ['Open the terminal and run the install script.', 'Click Export, then choose CSV.', 'If the build fails, check the logs.'],
+      },
+      {
+        name: 'Warnings and reminders',
+        r: `Use "Don't", "Never", "Make sure" or "Remember to".`,
+        ex: ["Don't merge yet.", 'Never commit a password.', 'Make sure you take a backup first.'],
+      },
+      {
+        name: 'Offers, invitations and good wishes',
+        r: 'The plain verb is not rude in itself. It is the normal, friendly form when the action helps the listener.',
+        ex: ['Have a seat.', 'Take your time.', 'Enjoy your leave!'],
+      },
+      {
+        name: 'Suggesting what the team should do',
+        r: `Say "Let's" and the plain verb: you and the listener do it together.`,
+        ex: ["Let's start with the demo.", "Let's keep this pull request small.", "Let's not release on a Friday."],
+      },
+      {
+        name: 'Offering to do something yourself',
+        r: 'Say "Let me" and the plain verb.',
+        ex: ['Let me check and get back to you.', 'Let me share my screen.'],
+      },
+      {
+        name: 'Routine written instructions to a group',
+        r: 'A plain verb with "please" suits a notice or a routine email.',
+        ex: ['Please update the ticket by Friday.', 'Please mute your mic when you join.'],
+      },
+      {
+        name: 'Small, quick things between close colleagues',
+        r: 'Direct is fine here, and in an emergency.',
+        ex: ['Send me the link when you can.', 'Roll it back now.'],
+      },
+    ],
+    no: [
+      { name: 'A favour: the action helps you', ex: 'Could you send me the logs?', t: 'requests' },
+      { name: 'Steps in a live demo', ex: 'First you open Settings, then you click Export.', t: 'present' },
+    ],
+  },
   form: [
     ['an instruction', 'plain verb first', 'Click Save. Run the tests first.'],
     ['a negative instruction', "Don't / Do not + plain verb", "Don't merge yet. Do not share the key."],
@@ -74,15 +117,11 @@ module.exports = {
       not: 'Not merge it yet.',
     },
     {
-      r: 'The plain verb is not rude in itself. It is the normal, friendly form when the action helps the listener: steps, warnings, offers and good wishes.',
-      ex: ['Open the terminal and run the install script.', 'Have a seat.', 'Take your time.', 'Enjoy your leave!'],
-    },
-    {
       r: 'When the action helps you, a plain verb sounds like an order to a listener abroad. Turn it into a question, so that the person can say no.',
       ex: ['Could you send me the logs?', 'Can you review this today?', 'Would you mind sharing your screen?'],
     },
     {
-      r: '"Please" makes an order polite, but it is still an order. It suits routine written instructions. It goes first, or last after a comma.',
+      r: '"Please" makes an order polite, but it is still an order. It goes first, or last after a comma.',
       ex: ['Please update the ticket by Friday.', 'Mute your mic, please.', 'Could you please resend the invite?'],
     },
     {

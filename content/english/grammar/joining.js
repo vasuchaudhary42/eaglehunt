@@ -7,6 +7,50 @@ module.exports = {
   level: 'core',
   hook: 'One link, one linking word: "although" or "but", "because" or "so", never both. A comma alone joins nothing.',
   use: 'To join two ideas and show the link between them: one more point, a contrast, a reason or a result. Good linking turns short correct sentences into connected speech.',
+  when: {
+    yes: [
+      {
+        name: 'Adding one more point',
+        r: 'Say "and" inside the sentence. In a report, start a new sentence with "In addition,".',
+        ex: ['I fixed the bug and added a test.', 'I fixed the bug. In addition, I added a test.'],
+      },
+      {
+        name: 'A contrast, or a surprise',
+        r: 'Say "but", or put "although" at the head of one half. "even though" is stronger, and "However," starts a new sentence.',
+        ex: ['The fix is ready, but it is not tested.', 'Although the deadline was tight, we delivered on time.', 'The fix works. However, it needs more testing.'],
+      },
+      {
+        name: 'Giving a reason',
+        r: 'Say "because" before a full sentence, and "because of" before a noun.',
+        ex: ['We were late because the build failed.', 'We were late because of the build failure.'],
+      },
+      {
+        name: 'Giving a result',
+        r: 'Say "so" inside the sentence. In a report, start a new sentence with "Therefore," or "As a result,".',
+        ex: ['The tests passed, so we released it.', 'The disk filled up. As a result, the backup failed.'],
+      },
+      {
+        name: 'Comparing two options',
+        r: 'Say "while" or "whereas" inside one sentence. In a new sentence, say "On the other hand,".',
+        ex: ['The old service is in Java, whereas the new one is in Go.', 'A queue is safer. On the other hand, it adds one more component.'],
+      },
+      {
+        name: 'Talk and chat, or a report',
+        r: 'In speech and chat, say "and", "but", "so" and "also". Keep "however", "therefore", "moreover" and "hence" for reports and formal email, where they are at home.',
+        ex: ['Stand-up: The build is green, so I will merge today.', 'Report: All tests passed. Therefore, the release can go ahead.', 'Chat: Also, the staging data is two weeks old.'],
+      },
+      {
+        name: 'Moving your talk along',
+        r: 'In speech, "so" opens a new point and "anyway" goes back to the main point. "actually" corrects or surprises, so do not start every sentence with it.',
+        ex: ['So, yesterday I finished the migration.', 'Anyway, the fix is in review now.', '"Is the bug in the app?" "Actually, it is in the API."'],
+      },
+    ],
+    no: [
+      { name: 'Why you do something: a purpose', ex: 'I called to ask about the invoice.', t: 'purpose' },
+      { name: 'One action timed against another', ex: "I'll merge it as soon as the tests pass.", t: 'time-clauses' },
+      { name: 'A condition', ex: 'If the build fails, I will tell you.', t: 'if' },
+    ],
+  },
   anim: {
     kind: 'frames',
     labels: { what: 'first idea', small: 'linking word', verb: 'second idea' },
@@ -64,12 +108,7 @@ module.exports = {
   rules: [
     {
       r: 'One link needs one linking word. After "although", "though" or "even though", do not add "but". After "because", "as" or "since", do not add "so".',
-      ex: [
-        'Although the deadline was tight, we delivered on time.',
-        'The deadline was tight, but we delivered on time.',
-        'Because the server was down, we could not test.',
-        'The server was down, so we could not test.',
-      ],
+      ex: ['Although the deadline was tight, we delivered on time.', 'The deadline was tight, but we delivered on time.', 'Because the server was down, we could not test.', 'The server was down, so we could not test.'],
       not: 'Although the deadline was tight, but we delivered on time.',
     },
     {
@@ -88,11 +127,7 @@ module.exports = {
     },
     {
       r: '"However", "Therefore", "As a result" and "On the other hand" start a new sentence and take a comma after them. With only a comma before them, they cannot join two sentences.',
-      ex: [
-        'The fix works. However, it needs more testing.',
-        'Two tests failed. Therefore, we stopped the release.',
-        'The disk filled up. As a result, the backup failed.',
-      ],
+      ex: ['The fix works. However, it needs more testing.', 'Two tests failed. Therefore, we stopped the release.', 'The disk filled up. As a result, the backup failed.'],
       not: 'The demo went well, however the client wants changes.',
     },
     {
@@ -102,38 +137,13 @@ module.exports = {
     },
     {
       r: '"despite" and "in spite of" take a noun or an -ing form, never a full sentence. "despite" has no "of".',
-      ex: [
-        'Despite the delay, the client was happy.',
-        'In spite of the delay, the client was happy.',
-        'Despite working all weekend, we missed the date.',
-        'We missed the date despite the fact that we worked all weekend.',
-      ],
+      ex: ['Despite the delay, the client was happy.', 'In spite of the delay, the client was happy.', 'Despite working all weekend, we missed the date.', 'We missed the date despite the fact that we worked all weekend.'],
       not: 'Despite of the delay, the client was happy.',
     },
     {
       r: 'To set two sides next to each other, use "while" or "whereas" inside one sentence, with a comma before it. In a new sentence, say "On the other hand," and always keep "the".',
-      ex: [
-        'The old service is in Java, whereas the new one is in Go.',
-        'Rohan prefers email, while Meera prefers chat.',
-        'A queue is safer. On the other hand, it adds one more component.',
-      ],
+      ex: ['The old service is in Java, whereas the new one is in Go.', 'Rohan prefers email, while Meera prefers chat.', 'A queue is safer. On the other hand, it adds one more component.'],
       not: 'On other hand, it adds one more component.',
-    },
-    {
-      r: 'Match the linker to the place. In speech and chat, say "and", "but", "so" and "also". Keep "however", "therefore", "moreover" and "hence" for reports and formal email, where they are at home.',
-      ex: [
-        'Stand-up: The build is green, so I will merge today.',
-        'Report: All tests passed. Therefore, the release can go ahead.',
-        'Chat: Also, the staging data is two weeks old.',
-      ],
-    },
-    {
-      r: 'In speech, "so" opens a new point, "anyway" goes back to the main point, and "actually" corrects or surprises. "Actually" at the start of every sentence is a habit: the listener waits for a correction.',
-      ex: [
-        'So, yesterday I finished the migration.',
-        'Anyway, the fix is in review now.',
-        '"Is the bug in the app?" "Actually, it is in the API."',
-      ],
     },
     {
       r: 'Careful writers keep "due to" after "be" and use "because of" with other verbs. Today both are common after any verb. "due to the fact that" is heavy: "because" says it in one word.',
@@ -148,12 +158,7 @@ module.exports = {
     },
     {
       r: 'Pairs: "both ... and" (the two), "either ... or" (one of the two), "neither ... nor" (not one of the two), "not only ... but also". After "neither ... nor" there is no "not".',
-      ex: [
-        'Both the API and the app are slow.',
-        'You can either call or email.',
-        'Neither Rohan nor Meera was in the office.',
-        'She not only found the bug but also fixed it.',
-      ],
+      ex: ['Both the API and the app are slow.', 'You can either call or email.', 'Neither Rohan nor Meera was in the office.', 'She not only found the bug but also fixed it.'],
       not: 'Neither Rohan nor Meera was not in the office.',
       more: true,
     },

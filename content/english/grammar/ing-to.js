@@ -7,6 +7,51 @@ module.exports = {
   level: 'core',
   hook: 'The first verb chooses the form of the second: enjoy doing, want to do. After a preposition, always -ing: before leaving, look forward to hearing.',
   use: 'Whenever two verbs meet. You need it in interviews (I enjoy solving), in reviews (I suggest moving) and to end an email (I look forward to hearing).',
+  when: {
+    yes: [
+      {
+        name: 'Plans, decisions, offers and promises',
+        r: 'After want, plan, decide, offer, hope and promise, the second verb takes "to". These mostly look ahead to something not done yet.',
+        ex: ['We decided to wait for the client.', 'She offered to review my change.', 'I hope to meet you soon.'],
+      },
+      {
+        name: 'What you enjoy, avoid, finish or keep doing',
+        r: 'After enjoy, avoid, finish, keep, mind, suggest and consider, the second verb takes -ing, never "to".',
+        ex: ['I enjoy working with this team.', 'The build keeps failing.', 'I suggest moving the release to Monday.'],
+      },
+      {
+        name: 'After for, before, by, without, in, about',
+        r: 'After a small word like these (a preposition), a verb always takes -ing.',
+        ex: ['Thanks for helping.', 'Please test it before merging.', 'I fixed it by clearing the cache.'],
+      },
+      {
+        name: 'Closing an email or an interview answer',
+        r: 'In "look forward to", "committed to" and "open to", the word "to" is a preposition, so -ing follows.',
+        ex: ['I look forward to hearing from you.', 'I am open to relocating.'],
+      },
+      {
+        name: 'A polite wish for one time',
+        r: 'After "would like", "would love" and "would prefer", only "to" is right.',
+        ex: ['I would like to join the call.', 'I would prefer to discuss this on a call.'],
+      },
+      {
+        name: 'An activity as the topic of your sentence',
+        r: 'Start with the -ing form. It works like a noun.',
+        ex: ['Deploying on a Friday is risky.', 'Testing takes time.'],
+      },
+      {
+        name: 'Saying a thing is easy, hard or important',
+        r: 'After easy, hard, happy, ready, glad or important, use "to" + verb.',
+        ex: ['This bug is easy to miss.', 'Happy to help.'],
+      },
+    ],
+    no: [
+      { name: 'The meaning changes with the form', ex: 'He stopped to check his phone.', t: 'try-stop' },
+      { name: 'A person stands before the second verb', ex: 'I want you to check the logs.', t: 'let-make' },
+      { name: 'Something that is normal for you now', ex: 'I am used to working nights.', t: 'used-to' },
+      { name: 'Saying why you do something', ex: 'I called to confirm the time.', t: 'purpose' },
+    ],
+  },
   anim: {
     kind: 'frames',
     labels: { who: 'who', verb: 'first verb', neg: 'not', small: 'to', ask: 'preposition', what: 'second verb' },

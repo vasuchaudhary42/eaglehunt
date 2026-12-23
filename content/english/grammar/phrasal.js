@@ -7,6 +7,38 @@ module.exports = {
   level: 'core',
   hook: 'Learn the pair as one verb. A noun goes on either side, but "it" goes in the middle: turn it off. After into, with, for: it comes last.',
   use: 'In every stand-up, chat and call: set up, roll back, look into, get back to. These are the normal verbs of spoken work English.',
+  when: {
+    yes: [
+      {
+        name: 'Stand-ups, chat, calls and most email',
+        r: 'The two-word verb is the natural choice here. It is what people say, and it is not careless.',
+        ex: ['Can you look into this ticket?', 'They put off the release.', 'Something urgent has come up.'],
+      },
+      {
+        name: 'Setting up, releasing and rolling back',
+        r: 'The daily verbs of software work are pairs: set up, log in, roll out, roll back, back up, shut down.',
+        ex: ['We rolled out the fix last night.', 'Back up the files before you start.'],
+      },
+      {
+        name: 'Promising to check and reply',
+        r: 'Use look into, find out, follow up with and get back to.',
+        ex: ['I will look into it today.', 'I will follow up with Sam on the invoice.', 'I will get back to you by five.'],
+      },
+      {
+        name: 'A formal notice or report',
+        r: 'Switch to the one-word verb: postpone, cancel, investigate.',
+        ex: ['The release has been postponed to Monday.', 'The audit has been cancelled.', 'We are investigating the outage.'],
+      },
+      {
+        name: 'Naming the thing, not the action',
+        r: 'Write the thing as one word: a backup, the setup, a login. The action stays two words.',
+        ex: ['The backup takes an hour.', 'Log in with your office login.'],
+      },
+    ],
+    no: [
+      { name: 'A verb with its own preposition, meaning unchanged', ex: 'It depends on the client.', t: 'verb-with' },
+    ],
+  },
   anim: {
     kind: 'frames',
     labels: { ask: 'please', who: 'who', verb: 'verb', small: 'its small word', what: 'thing' },
@@ -97,10 +129,6 @@ module.exports = {
       r: 'Write the action as two words and the thing as one. So: back up and a backup, set up and the setup, log in and a login.',
       ex: ['Back up the files before you start.', 'The backup takes an hour.', 'Log in with your office login.'],
       not: 'Please backup the files before you start.',
-    },
-    {
-      r: 'In speech and most email the two-word verb is the natural choice. In a formal notice or report, use the one-word verb: postpone, cancel, investigate.',
-      ex: ['The release has been postponed to Monday.', 'The audit has been cancelled.', 'We are investigating the outage.'],
     },
     {
       r: 'A long thing goes after the pair, not in the middle. Only a short thing sits well between the two words.',

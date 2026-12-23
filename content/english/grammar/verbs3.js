@@ -8,6 +8,38 @@ module.exports = {
   needs: ['past'],
   hook: 'The second form stands alone for the past: I wrote. The third form needs a helper: I have written, it was written. After did, to and will: the plain verb.',
   use: 'To pick the right form of a verb that takes no -ed: "sent", not "sended"; "went" for the past; "gone" after have. A wrong form is noticed at once on a CV or in an interview.',
+  when: {
+    yes: [
+      {
+        name: 'Saying what you did: a stand-up, a report, a CV',
+        r: 'The second form, alone, with no helper before it.',
+        ex: ['I sent the build and wrote the release notes.', 'I led a team of five from 2021 to 2023.', 'We found the cause and built a fix.'],
+      },
+      {
+        name: 'After have, has or had',
+        r: 'The third form: your news, your experience, or the earlier of two past events.',
+        ex: ['I have seen the logs.', 'We have chosen a vendor.', 'She had gone home before the call.'],
+      },
+      {
+        name: 'Saying what was done to a thing',
+        r: 'The third form after is, are, was, were or been.',
+        ex: ['The report was written by Meera.', 'The vendor has been paid.', 'The server was shut down at midnight.'],
+      },
+      {
+        name: 'Asking, or saying no, about the past',
+        r: 'After "did" and "didn\'t" the verb goes back to the plain form.',
+        ex: ['Did you see my email?', "I didn't know about the change."],
+      },
+      {
+        name: 'Describing a thing: a known issue',
+        r: 'The third form also works as a describing word before a noun.',
+        ex: ['a known issue', 'a broken build', 'a hidden field', 'a built-in function'],
+      },
+    ],
+    no: [
+      { name: 'A regular verb: add -ed for both forms', ex: 'We tested the fix. We have tested the fix.', t: 'past' },
+    ],
+  },
   anim: {
     kind: 'frames',
     labels: { who: 'doer', small: 'has, did, was', neg: 'not', verb: 'take, took, taken', what: 'the thing' },
@@ -143,10 +175,6 @@ module.exports = {
       r: 'A verb with a prefix changes exactly as the verb inside it: write, wrote, written gives rewrite, rewrote, rewritten.',
       ex: ['We rewrote the login module.', 'The script has overwritten my changes.', 'I undid the last commit.', 'The index is rebuilt every night.'],
       not: 'The script has overwrited my changes.',
-    },
-    {
-      r: 'The third form also works as a describing word before a noun.',
-      ex: ['a known issue', 'a broken build', 'a hidden field', 'a built-in function'],
     },
     {
       r: 'British and American English differ in a few verbs. British English has learnt, spelt and burnt beside learned, spelled and burned; American keeps the -ed forms. American also uses "gotten" as the third form of "get". All are correct.',

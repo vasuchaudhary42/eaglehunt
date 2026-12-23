@@ -11,6 +11,51 @@ module.exports = {
   needs: ['present'],
   hook: 'One helper, then the plain verb. "can" for what is possible, "managed to" for one past success, "might" for perhaps, "would" only for what is imagined.',
   use: 'To say what you can do, what you managed to do, how likely something is, and what would happen in an imagined case. Every stand-up and every estimate needs these words.',
+  when: {
+    yes: [
+      {
+        name: 'What you are able to do',
+        r: 'Say "can". It also covers what is possible or allowed now.',
+        ex: ['I can review it after lunch.', "We can't deploy on a Friday.", 'Can you see my screen?'],
+      },
+      {
+        name: 'What you were able to do before',
+        r: '"could" is for being able in general, over a period, and "couldn\'t" is right for any past time. For one success on one occasion, say "managed to" or "was able to".',
+        ex: ['In my last team I could deploy on my own.', 'The site was down, but we managed to restore it by ten.', "I couldn't log in yesterday."],
+      },
+      {
+        name: 'How sure you are',
+        r: 'One small word shows it: "will" (sure), "should" (you expect it), "may, might, could" (perhaps), "can\'t" (impossible).',
+        ex: ['It will work.', 'It should work.', 'It might work.', "It can't work."],
+      },
+      {
+        name: 'Perhaps this time, or it happens sometimes',
+        r: 'For "perhaps, this time", say may, might or could. "can" only says that something happens sometimes, in general.',
+        ex: ['The release might slip this week.', 'It could be a cache problem.', 'Releases can slip. (it happens)'],
+      },
+      {
+        name: 'Perhaps not, or not possible',
+        r: '"may not" and "might not" mean "perhaps not". "can\'t" and "couldn\'t" mean "it is not possible". The difference is large.',
+        ex: ['I may not attend: it depends on the release.', "I can't attend: I am on leave that day."],
+      },
+      {
+        name: 'An idea that is not real yet',
+        r: '"would" is for what is imagined, often an idea that nobody has agreed to yet. A real plan takes "will".',
+        ex: ['A rewrite would take three weeks. (nothing is decided)', 'The rewrite will take three weeks. (we are doing it)', "I'd join, but I have a client call."],
+      },
+      {
+        name: 'Giving an estimate or an opinion',
+        r: '"I\'d say", "I\'d suggest" and "I\'d recommend" soften it. They are the normal polite way to give your view.',
+        ex: ["I'd say it needs about two days.", "I'd suggest a smaller release.", "I'd recommend a rollback."],
+      },
+    ],
+    no: [
+      { name: 'Asking a favour, or asking permission', ex: 'Could I leave at four today?', t: 'requests' },
+      { name: 'A duty, a rule or advice', ex: 'We have to fix this before the release.', t: 'must' },
+      { name: 'A sure guess from the signs', ex: 'It must be the cache.', t: 'ought-need' },
+      { name: 'Looking back at a missed chance', ex: 'We could have caught it in review.', t: 'modal-have' },
+    ],
+  },
   anim: {
     kind: 'frames',
     labels: { who: 'what', small: 'how sure', neg: 'not', verb: 'action' },
@@ -73,8 +118,8 @@ module.exports = {
       not: 'She can speaks Tamil.',
     },
     {
-      r: 'Use "can" for what you are able to do, and for what is possible or allowed now. To ask, move "can" to the front: there is no "do".',
-      ex: ['I can review it after lunch.', "We can't deploy on a Friday.", 'Can you join at four?'],
+      r: 'To ask with "can", move it to the front: there is no "do". For "not", say "can\'t" or "cannot".',
+      ex: ['Can you join at four?', "We can't deploy on a Friday.", 'I cannot open the file.'],
       not: 'Do you can join at four?',
     },
     {
@@ -88,34 +133,6 @@ module.exports = {
       not: 'I will can join after three.',
     },
     {
-      r: 'In the past, "could" means you were able in general, over a period. For one success on one occasion, say "managed to" or "was able to". With "not", "couldn\'t" is always right.',
-      ex: ['In my last team I could deploy on my own.', 'The site was down, but we managed to restore it by ten.', "I couldn't log in yesterday."],
-      not: 'I could fix the bug last night.',
-    },
-    {
-      r: 'For "perhaps, this time", use may, might or could. "can" only says that something happens sometimes, in general.',
-      ex: ['The release might slip this week.', 'It could be a cache problem.', 'Releases can slip. (it happens)'],
-      not: 'It can rain this evening.',
-    },
-    {
-      r: 'One small word shows how sure you are: "will" (sure), "should" (you expect it), "may, might, could" (perhaps), "can\'t" (impossible). Each already holds the "perhaps", so add nothing to it.',
-      ex: ['It will work.', 'It should work.', 'It might work.', "It can't work."],
-      not: 'It may be can work.',
-    },
-    {
-      r: '"may not" and "might not" mean "perhaps not". "can\'t" and "couldn\'t" mean "it is not possible". The difference is large, so choose with care.',
-      ex: ['I may not attend: it depends on the release.', "I can't attend: I am on leave that day."],
-    },
-    {
-      r: '"would" is for what is imagined, not real: often an idea that nobody has agreed to yet. A real plan takes "will".',
-      ex: ['A rewrite would take three weeks. (nothing is decided)', 'The rewrite will take three weeks. (we are doing it)', "I'd join, but I have a client call."],
-      not: 'I would be on leave tomorrow. (a real, approved leave)',
-    },
-    {
-      r: '"I\'d say", "I\'d suggest" and "I\'d recommend" soften an opinion or an estimate. They are the normal polite way to give your view.',
-      ex: ["I'd say it needs about two days.", "I'd suggest a smaller release.", "I'd recommend a rollback."],
-    },
-    {
       r: 'With see, hear, remember and understand, use "can", and "could" for one past moment too. On a call, ask "Can you hear me?" and "Can you see my screen?"',
       ex: ['I can see your screen now.', 'Can everyone hear me?', 'I could hear you, but I could not see the slides.'],
     },
@@ -127,11 +144,6 @@ module.exports = {
     {
       r: '"may" and "might" mean almost the same. "might" is a little less sure, and "may" is more common in writing. To ask about chances, say "could" or "Do you think".',
       ex: ['The client may ask for a discount.', 'Could the job fail again?', 'Do you think it might rain?'],
-      more: true,
-    },
-    {
-      r: 'Two uses have their own topics. Asking and permission ("Could you", "May I"): Requests. Looking back ("could have", "would have"): Past modals.',
-      ex: ['Could you send me the logs?', 'We could have caught it in review.'],
       more: true,
     },
   ],

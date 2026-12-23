@@ -8,6 +8,49 @@ module.exports = {
   needs: ['nouns'],
   hook: 'Every and each: singular noun, singular verb. All and both: plural. And after "of" comes the, my, these or them: most of the users.',
   use: 'To speak about a whole group, each member of it, two things together, none of them, or one more.',
+  when: {
+    yes: [
+      {
+        name: 'A rule or a fact for the whole group',
+        r: 'Say "every" with a singular noun, or "all" with a plural. For people, say "everyone".',
+        ex: ['Every developer has access to the repo.', 'All the tickets are closed.', 'Everyone has joined the call.'],
+      },
+      {
+        name: 'The members one by one, or only two of them',
+        r: 'Say "each": it sees them one at a time.',
+        ex: ['Each ticket needs an owner.', 'Each of my two monitors has its own cable.'],
+      },
+      {
+        name: 'Most or some of a group',
+        r: 'For a known group, say "most of the" or "some of my". For things in general, say "most" or "some" alone.',
+        ex: ['Most of the tests pass.', 'Some of my colleagues work from Kochi.', 'Most people prefer email.'],
+      },
+      {
+        name: 'Exactly two things',
+        r: 'Say "both" for the two, "either" for one of them, and "neither" for not one.',
+        ex: ['Both options are fine.', 'You can take either laptop.', 'Neither option works for the client.'],
+      },
+      {
+        name: 'Zero, or fewer than all',
+        r: 'Say "none of" or "no" for zero, and "not all" for fewer than all.',
+        ex: ['None of the tests passed.', 'No tickets are open.', 'Not all the tests passed: two failed.'],
+      },
+      {
+        name: 'One more, or the rest',
+        r: '"Another" is one more. "The other" is the second of two, and "the others" are all the rest.',
+        ex: ['Can I have another day?', 'One laptop works. The other is dead.', 'Some left; the others stayed.'],
+      },
+      {
+        name: 'How often, and for how long',
+        r: '"Every day" says how often. "All day" means from morning to evening.',
+        ex: ['We meet every Monday.', 'We release every two weeks.', 'I was in meetings all day.'],
+      },
+    ],
+    no: [
+      { name: 'How much or how many, without a number', ex: 'We have a lot of work this week.', t: 'much-many' },
+      { name: 'Nobody, nothing, never', ex: 'Nobody told me about the meeting.', t: 'not' },
+    ],
+  },
   anim: {
     kind: 'frames',
     labels: { small: 'every, all', what: 'thing', verb: 'has, have', when: 'the rest' },

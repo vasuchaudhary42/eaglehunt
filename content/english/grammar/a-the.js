@@ -8,6 +8,49 @@ module.exports = {
   needs: ['nouns'],
   hook: 'One of many: a. The one we both know: the. Things in general: nothing. And a singular noun you can count almost never stands alone.',
   use: 'Every time you name a thing, the article tells your listener one fact: any one, the one you both know, or all of them in general.',
+  when: {
+    yes: [
+      {
+        name: 'One of many, or the first mention',
+        r: 'Say "a" or "an". The listener cannot yet tell which one you mean.',
+        ex: ['We need a tester.', 'I found a bug.', 'Can you send me a report?'],
+      },
+      {
+        name: 'Saying what a person or a thing is',
+        r: 'A job, and what a thing is, take "a" or "an".',
+        ex: ['Farhan is an architect.', 'It is a bug, not a feature.', 'I work as a backend developer.'],
+      },
+      {
+        name: 'You have already mentioned it',
+        r: 'Say "the": the listener now knows which one you mean.',
+        ex: ['I found a bug. The bug is in the payment flow.', 'We hired a tester and two developers. The tester starts on Monday.'],
+      },
+      {
+        name: 'There is only one around you both',
+        r: 'Say "the" for the one in your project: the server, the client, the backend, the build. Also for the one in the world: the internet, the cloud, the market.',
+        ex: ['Please restart the server.', 'The client called this morning.', 'The build is red again.', 'I found the answer on the internet.'],
+      },
+      {
+        name: 'The words around the noun leave only one',
+        r: 'Say "the" with same, only, first, last, next, latest, main, best and biggest. But say "last week" and "next week", with no "the". An "of" phrase or a "that" part often does it too.',
+        ex: ['We use the same database.', 'Please install the latest version.', 'What is the status of the release?', 'I fixed the bug that Asha reported.'],
+      },
+      {
+        name: 'Things in general',
+        r: 'Use nothing before a plural or an uncountable noun. With "the", you would mean some known ones.',
+        ex: ['Bugs are normal.', 'Code review takes time.', 'I like coffee.', 'Feedback helps a new developer.'],
+      },
+      {
+        name: 'Titles, commit messages, bullet points and notes',
+        r: 'These drop a, an and the on purpose. A full sentence keeps them, in an email, a document or speech.',
+        ex: ['Commit message: Fix login bug', 'Email: I have fixed the login bug.', 'Ticket title: Add retry to payment client', 'Stand-up: I added a retry to the payment client.'],
+      },
+    ],
+    no: [
+      { name: 'A rough amount: some, any, a few', ex: 'I have some questions.', t: 'much-many' },
+      { name: 'A mass noun such as feedback or advice', ex: 'She gave me good advice.', t: 'nouns' },
+    ],
+  },
   anim: {
     kind: 'frames',
     labels: { who: 'doer', verb: 'action', small: 'a, an, the', what: 'thing' },
@@ -71,34 +114,9 @@ module.exports = {
       not: 'I opened ticket.',
     },
     {
-      r: 'Use "the" when your listener knows which one you mean. The first way to know: you have already mentioned it.',
-      ex: ['I found a bug. The bug is in the payment flow.', 'We hired a tester and two developers. The tester starts on Monday.'],
-      not: 'We hired a tester. Tester starts on Monday.',
-    },
-    {
-      r: 'The second way: there is only one around you both. In a project that means the server, the client, the backend, the build. In the world: the internet, the cloud, the market.',
-      ex: ['Please restart the server.', 'The client called this morning.', 'The build is red again.', 'I found the answer on the internet.'],
-      not: 'Please restart server.',
-    },
-    {
-      r: 'The third way: the words around the noun leave only one. Same, only, first, last, next, latest, main and words like best and biggest do this. An "of" phrase or a "that" part often does.',
-      ex: ['We use the same database.', 'Please install the latest version.', 'What is the status of the release?', 'I fixed the bug that Asha reported.'],
-      not: 'Please install latest version.',
-    },
-    {
-      r: 'Use a or an for one of many, and the first time you mention something. A job, and what a thing is, also take a or an.',
-      ex: ['We need a tester.', 'Farhan is an architect.', 'It is a bug, not a feature.', 'I work as a backend developer.'],
-      not: 'Farhan is architect.',
-    },
-    {
       r: 'Choose a or an by the first sound of the next word, not by its first letter. Say short forms and numbers aloud to hear it.',
       ex: ['an hour, an honest answer', 'a user, a URL, a one-time password', 'an MBA, an API, an HR call, an SMS', 'an 8-hour shift, an 11-member team'],
       not: 'She has a MBA from an university.',
-    },
-    {
-      r: 'Use nothing when you mean things in general: a plural, or an uncountable noun. With "the", you would mean some known ones.',
-      ex: ['Bugs are normal.', 'Code review takes time.', 'I like coffee.', 'Feedback helps a new developer.'],
-      not: 'The patience is important for a tester.',
     },
     {
       r: 'A name stands alone: people, companies, tools, programming languages, cities, most countries, days and months. A few names have "the" built in: the US, the UK, the UAE, the Tata Group, the Reserve Bank of India.',
@@ -119,10 +137,6 @@ module.exports = {
       r: 'Many fixed phrases take nothing: in production, on leave, on call, on time, in progress, by email, by bus, at night, have lunch.',
       ex: ['The fix is in production.', 'Priya is on leave till Monday.', 'I will send it by email.', 'We had lunch at one.'],
       not: 'The fix is in the production.',
-    },
-    {
-      r: 'Titles, commit messages, bullet points and notes drop a, an and the on purpose. A full sentence keeps them, in an email, a document or speech.',
-      ex: ['Commit message: Fix login bug', 'Email: I have fixed the login bug.', 'Ticket title: Add retry to payment client', 'Stand-up: I added a retry to the payment client.'],
     },
     {
       r: 'Next week, last month and this year take nothing. "The next two weeks" means the fourteen days from now. Parts of the day: in the morning, in the evening, but at night.',

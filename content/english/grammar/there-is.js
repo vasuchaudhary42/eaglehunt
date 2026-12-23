@@ -11,6 +11,43 @@ module.exports = {
   needs: ['be'],
   hook: '"There is" brings in something new; "it is" talks about what we already know. "There" comes first: "There are two bugs", not "Two bugs are there".',
   use: 'To say that something exists or is present, in a stand-up, a bug report or a status update. "It" takes over for a known thing, the time, the weather and distance.',
+  when: {
+    yes: [
+      {
+        name: 'Reporting something new: a bug, a delay, a meeting',
+        r: 'Bring it in with "there is" or "there are".',
+        ex: ['There is a problem with the payment page.', "There's a call with the client at four.", 'There has been an outage in the Mumbai region.'],
+      },
+      {
+        name: 'Asking if something exists or is available',
+        r: 'Ask with "Is there" or "Are there".',
+        ex: ['Is there a canteen in the building?', 'Are there any open tickets?', 'Is there any update on the ticket?'],
+      },
+      {
+        name: 'Saying how many or how much there is',
+        r: 'Use "there are" with a number or a plural, and "there is" with a mass.',
+        ex: ['There are six people on my team.', 'There are two days left.', "There isn't enough time."],
+      },
+      {
+        name: 'Going on about a thing you have just brought in',
+        r: '"there is" brings in something new. Once it is known, go on with it, he, she or they.',
+        ex: ['There is a bug on the page. It is in the search box.', 'There is a new joiner on our team. She is from Kochi.'],
+      },
+      {
+        name: 'The time, the day, the weather, a distance',
+        r: 'Use "it", not "there".',
+        ex: ["It is ten o'clock.", 'It is a long way to the client site.', 'It is raining, so I will be late.'],
+      },
+      {
+        name: 'Saying what a place or a moment was like',
+        r: '"It" takes a describing word (noisy, late). "There" brings in a thing (noise, a delay).',
+        ex: ['It was noisy in the office.', 'There was a lot of noise in the office.', 'There is a lot of traffic today. (not "It is a lot of traffic")'],
+      },
+    ],
+    no: [
+      { name: 'Saying where a known thing is', ex: 'The design document is in the shared drive.', t: 'place' },
+    ],
+  },
   form: [
     ['one thing', 'there is', "There is a bug on the login page. (There's)"],
     ['more than one', 'there are', 'There are two meetings today.'],
@@ -90,15 +127,6 @@ module.exports = {
       r: `To say no, use "there isn't a" or "there aren't any", or "there is no" and "there are no". Use "no" or "not any", never the two together.`,
       ex: ["There isn't a meeting room free.", "There aren't any comments on the pull request.", 'There are no seats left.'],
       not: 'There are no any seats left.',
-    },
-    {
-      r: '"there is" brings in something new. Once it is known, go on with it, he, she or they.',
-      ex: ['There is a bug on the page. It is in the search box.', 'There is a new joiner on our team. She is from Kochi.'],
-    },
-    {
-      r: 'For the time, the day, the weather and a distance, use "it". "It" also takes a describing word (noisy, late). "There" brings in a thing (noise, a delay).',
-      ex: ["It is ten o'clock.", 'It is a long way to the client site.', 'It was noisy in the office.', 'There was a lot of noise in the office.'],
-      not: 'It is a lot of traffic today.',
     },
     {
       r: 'For other times, change only "be": there was, there were, there will be, there has been, there might be. "There" never takes "have" to mean "exists".',

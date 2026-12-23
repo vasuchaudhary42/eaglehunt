@@ -8,6 +8,44 @@ module.exports = {
   needs: ['ask', 'not'],
   hook: `A tag copies the helper and flips the sign: "You have tested it, haven't you?" Not sure of the tag? "right?" is always safe.`,
   use: 'To check a fact or ask for agreement in a meeting or on chat. Also to answer yes or no in a few words, and to say "the same for me".',
+  when: {
+    yes: [
+      {
+        name: 'Checking a fact you think you know',
+        r: 'Say the fact and add a tag, or "right?". You expect the listener to agree.',
+        ex: ["The release is on Friday, isn't it?", "You have tested it, haven't you?", 'You have merged the branch, right?'],
+      },
+      {
+        name: 'Checking when you fear the answer is no',
+        r: 'Say it in the negative and add a positive tag.',
+        ex: ["You haven't merged it, have you?", "It isn't live yet, is it?"],
+      },
+      {
+        name: 'Answering yes or no without sounding cold',
+        r: 'After Yes or No, add a pronoun and the helper of the question.',
+        ex: [`"Do you have access?" "No, I don't."`, '"Is it live?" "Yes, it is."', '"Can you join at four?" "Yes, I can."'],
+      },
+      {
+        name: 'Saying the same is true for you',
+        r: 'Use So + helper + I after a positive sentence, and Neither + helper + I after a negative one. In casual talk: "Me too", "Me neither".',
+        ex: ['"I work from home on Fridays." "So do I."', `"I haven't seen the email." "Neither have I."`, '"I need a coffee." "Me too."'],
+      },
+      {
+        name: 'Answering when you are not sure',
+        r: `Say "I think so" or "I hope so". For no, say "I don't think so", "I hope not" or "I'm afraid not".`,
+        ex: ['"Is the server back?" "I think so."', `"Can we release today?" "I'm afraid not."`],
+      },
+      {
+        name: "Showing interest in someone's news",
+        r: 'Answer with a short question: the helper and a pronoun. It means "Really? Tell me more."',
+        ex: ['"I have resigned." "Have you?"', '"The demo went really well." "Did it? Great."', `"I can't log in." "Can't you? Let me check."`],
+      },
+    ],
+    no: [
+      { name: 'You do not know the answer at all', ex: 'Is the build green?', t: 'ask' },
+      { name: 'You thought it was so, and you are surprised', ex: "Isn't Rohan on leave?", t: 'ask' },
+    ],
+  },
   form: [
     ['after a positive sentence', "helper + n't + pronoun", "You have tested it, haven't you?"],
     ['after a negative sentence', 'positive helper + pronoun', "It isn't ready, is it?"],
@@ -140,11 +178,6 @@ module.exports = {
       r: `After "I think" or "I don't think", the tag follows the second part of the sentence, not "I".`,
       ex: ["I think the build is green, isn't it?", "I don't think she has replied, has she?"],
       not: "I think the build is green, don't I?",
-      more: true,
-    },
-    {
-      r: 'To show interest in news, answer with a short question: the helper and a pronoun. It means "Really? Tell me more."',
-      ex: ['"I have resigned." "Have you?"', '"The demo went really well." "Did it? Great."', `"I can't log in." "Can't you? Let me check."`],
       more: true,
     },
   ],

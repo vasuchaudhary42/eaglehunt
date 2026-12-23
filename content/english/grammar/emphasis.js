@@ -8,6 +8,50 @@ module.exports = {
   needs: ['order', 'who-which'],
   hook: 'To point at one part, pull it out: "It was the cache that failed." "What we need is a test." In speech, lean on that word.',
   use: 'In presentations, design reviews and interviews: to make the key point stand out, to correct a wrong idea politely, and to disagree without sounding rude.',
+  when: {
+    yes: [
+      {
+        name: 'Making one word stand out in speech',
+        r: 'Lean on the word with your voice. This is the everyday way, and it needs no extra words.',
+        ex: ['The call is at FOUR, not at two.', 'I asked ROHAN to review it.'],
+      },
+      {
+        name: 'Correcting a wrong idea politely',
+        r: 'Say "It wasn\'t X" and then name Y. The rest of the sentence stays as the fact you both accept.',
+        ex: ['It wasn\'t the deploy that caused the outage. It was an expired certificate.', 'It\'s not the cost that worries me. It\'s the timeline.'],
+      },
+      {
+        name: 'Leading up to your main point',
+        r: 'In a talk or a review, start with "What" + doer + verb + "is". The listener waits for the last words.',
+        ex: ['What we need is a rollback plan.', 'What I\'d like to show you today is the new search.'],
+      },
+      {
+        name: 'Disagreeing gently',
+        r: 'Agree with one part using "do", then give your real worry with "What ... is". "It\'s not that ..., it\'s that ..." removes a wrong guess about you.',
+        ex: ['I do see your point, but what worries me is the timeline.', 'It\'s not that I disagree. It\'s that we have no time to test it.'],
+      },
+      {
+        name: 'Answering a doubt',
+        r: 'A strong "do", "does" or "did" insists that it is true. In a plain report it sounds as if someone doubted you.',
+        ex: ['"You never tested it." "I did test it. Here are the results."', 'I did send the email. Could you check your spam folder?'],
+      },
+      {
+        name: 'Closing an explanation',
+        r: '"That\'s why", "That\'s what" and "This is where" point back at what was just said or shown. They close an explanation well.',
+        ex: ['That\'s why we chose Postgres.', 'That\'s exactly what I meant.', 'This is where the request fails.', 'That\'s how we found the leak.'],
+      },
+      {
+        name: 'Making an action sound small',
+        r: '"All I did was" + plain verb means "the only thing I did".',
+        ex: ['All I did was restart the pod.', 'All I changed was the timeout.'],
+      },
+    ],
+    no: [
+      { name: 'A plain report that nobody doubts', ex: 'Yesterday I finished the tests and raised the pull request.', t: 'past' },
+      { name: 'Limiting, not stressing: "only" before the word', ex: 'I joined only last month.', t: 'also-only' },
+      { name: 'Saying which one you mean, with no stress', ex: 'The developer who fixed it is on leave.', t: 'who-which' },
+    ],
+  },
   form: [
     ['in speech', 'lean on one word', 'I sent it on MONDAY.'],
     ['pointing at one part', 'It is / was + that part + that / who ...', 'It was the cache that caused the outage.'],
@@ -73,10 +117,6 @@ module.exports = {
       not: 'It was the cache caused the outage.',
     },
     {
-      r: `To correct a wrong idea politely, say "It wasn't X" and then name Y. The rest of the sentence stays as the fact you both accept.`,
-      ex: ["It wasn't the deploy that caused the outage. It was an expired certificate.", "It's not the cost that worries me. It's the timeline."],
-    },
-    {
       r: 'To lead up to your main point, start with "What" + doer + verb, then "is" or "was", then the point. The listener waits for the last words.',
       ex: ['What we need is a rollback plan.', 'What worries me is the timeline.', "What I'd like to show you today is the new search.", 'What happened was that the token expired.'],
       not: 'What we need it is a rollback plan.',
@@ -91,10 +131,6 @@ module.exports = {
       ex: ["The thing is, we don't have the budget.", 'The problem is that nobody owns this service.', 'The reason is that the old API could not scale.'],
     },
     {
-      r: `"That's why", "That's what" and "This is where" point back at what was just said or shown. They close an explanation well.`,
-      ex: ["That's why we chose Postgres.", "That's exactly what I meant.", 'This is where the request fails.', "That's how we found the leak."],
-    },
-    {
       r: 'A strong "do", "does" or "did" before the plain verb insists that something is true. Use it to answer a doubt, or to agree before a "but".',
       ex: ['I do agree, but the timeline is tight.', 'I did send the email. Could you check your spam folder?', 'It does work on my machine.'],
       not: 'I did sent the email.',
@@ -103,14 +139,6 @@ module.exports = {
       r: 'With be, have, will and can there is no extra "do". Say that helper in full and lean on it.',
       ex: ['I AM listening.', 'We HAVE tested it on mobile.', 'It WILL be ready by Friday.'],
       not: 'I do am listening.',
-    },
-    {
-      r: 'Use "do" this way only to insist or to contrast. In a plain report it sounds as if someone doubted you.',
-      ex: ['Yesterday I finished the tests and raised the pull request.', '"You never tested it." "I did test it. Here are the results."'],
-    },
-    {
-      r: 'These forms let you disagree gently: agree with one part using "do", then give your real worry with "What ... is". "It\'s not that ..., it\'s that ..." removes a wrong guess about you.',
-      ex: ['I do see your point, but what worries me is the timeline.', "It's not that I disagree. It's that we have no time to test it."],
     },
     {
       r: 'Standard English does not put "only" or "itself" after a word to make it strong. Lean on the word, use "It was ... that", or use just, right or very.',

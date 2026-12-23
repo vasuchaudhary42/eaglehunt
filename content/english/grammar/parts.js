@@ -7,6 +7,30 @@ module.exports = {
   level: 'core',
   hook: 'The kind of a word decides its form and its place. Test it by place: after "the" comes a noun, after "will" a verb.',
   use: 'To know what kind each word is, because the kind decides its form and its place. The rest of this course uses these names.',
+  when: {
+    yes: [
+      {
+        name: 'Choosing between two forms of one word',
+        r: 'Advice or advise, quick or quickly, success or succeed: the place in the sentence tells you which kind of word it needs.',
+        ex: ['Thanks for the advice. Could you advise me on the visa process?', 'It was a quick reply. She replied quickly.', 'We did not succeed in the first attempt.'],
+      },
+      {
+        name: 'Checking a sentence that feels wrong',
+        r: 'Find the subject and the verb first. Then check each other word: is it the right kind for its place?',
+        ex: ['Thanks for sharing the logs. (after "for": a noun or an -ing form)', 'The test failed because the server was down. (two clauses: a conjunction joins them)'],
+      },
+      {
+        name: 'Looking a word up in a dictionary',
+        r: 'The labels n, v, adj and adv tell you which kind a word is, so you pick the right entry and the right form.',
+        ex: ['update (n, v): an update, to update', 'friendly (adj): a friendly client', 'well (adv): She speaks English well.'],
+      },
+      {
+        name: 'Reading a rule in this course',
+        r: 'Rules use these names: "an adjective goes before the noun", "after a preposition, the verb takes -ing". Know the names and every rule is short.',
+        ex: ['We need a quick fix. (adjective, then noun)', 'She is good at explaining designs. (preposition, then -ing)'],
+      },
+    ],
+  },
   form: [
     ['noun', 'names a person, place, thing or idea', 'Asha, office, laptop, advice'],
     ['pronoun', 'stands in place of a noun', 'I, she, it, them'],

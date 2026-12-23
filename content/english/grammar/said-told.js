@@ -11,6 +11,50 @@ module.exports = {
   needs: ['past', 'ask'],
   hook: '"say" + the words, "tell" + a person. A report is a statement: normal word order, and the verb steps back unless it is still true.',
   use: 'To pass on what someone said, asked or told you to do: in a stand-up, in a meeting summary, in an email after a call.',
+  when: {
+    yes: [
+      {
+        name: 'Passing on what someone told you',
+        r: 'In a stand-up or a summary: "said" + the words, or "told" + the person + the words.',
+        ex: ['Asha said the build was green.', 'The client told us that the invoice had been paid.'],
+      },
+      {
+        name: 'Passing on a question',
+        r: 'Use "asked" + if, whether or a question word, and then normal word order.',
+        ex: ['He asked if I was free at four.', 'She asked why the build had failed.'],
+      },
+      {
+        name: 'Passing on an instruction or a request',
+        r: 'Use "told" or "asked" + person + "to" + verb. For "do not", say "not to".',
+        ex: ['She told me to wait.', 'He asked us not to deploy on Friday.'],
+      },
+      {
+        name: 'Fresh news that is still true',
+        r: 'Report it with "says", or keep the verb after "said". Nothing has to step back.',
+        ex: ['Asha says the build is green.', 'She said she is on leave this week.'],
+      },
+      {
+        name: 'What a ticket, log or error says',
+        r: 'Use "says" in the present, and quote the exact words.',
+        ex: ['The ticket says that the bug appears only on Android.', 'The error says "Access denied".'],
+      },
+      {
+        name: 'It is over, or you doubt it',
+        r: 'Step the verb back: "is" becomes "was", and "will" becomes "would".',
+        ex: ['He said the build was green, but it is red now.', 'She said she would send it on Monday, but nothing came.'],
+      },
+      {
+        name: 'Saying that a conversation took place',
+        r: 'Use "spoke" or "talked": to a person, about a thing. The message itself needs "said" or "told".',
+        ex: ['I spoke to the client about the delay.', 'We talked about the roadmap.'],
+      },
+    ],
+    no: [
+      { name: 'A sharper verb than "said"', ex: 'She reminded me to send the invoice.', t: 'report-verbs' },
+      { name: 'Your own polite question', ex: 'Could you tell me where the file is?', t: 'indirect-q' },
+      { name: 'Asking the question directly', ex: 'Where is the file?', t: 'ask' },
+    ],
+  },
   anim: {
     kind: 'frames',
     labels: { who: 'doer', verb: 'said, told, asked', when: 'person', small: 'that, if, to', what: 'the words' },

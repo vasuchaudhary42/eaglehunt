@@ -8,6 +8,40 @@ module.exports = {
   needs: ['parts'],
   hook: 'One family, four forms: decide, decision, decisive, decisively. The place in the sentence picks the form. After "the" comes the noun. After "to" comes the verb.',
   use: 'When you know the word but pick the wrong member of its family: in reports, reviews and interview answers about what you analysed, decided and improved.',
+  when: {
+    yes: [
+      {
+        name: 'Reports and status updates',
+        r: 'After "the" or a preposition you need the noun. After "to" or "will" you need the verb.',
+        ex: ['The deployment took an hour.', 'We will deploy on Friday.', 'Thank you for your analysis.'],
+      },
+      {
+        name: 'Saying whether something worked',
+        r: 'A result takes the adjective or the verb, not the noun: successful, succeeded, failed.',
+        ex: ['The build was successful.', 'The deployment failed.'],
+      },
+      {
+        name: 'Describing how a system behaves',
+        r: 'The adjective describes the thing. The adverb says how it runs.',
+        ex: ['It is a reliable service.', 'The job restarts automatically.'],
+      },
+      {
+        name: 'Interview answers about what you did',
+        r: 'Build the sentence on the verb, not on its noun. "We implemented the cache" beats "We did the implementation of the cache".',
+        ex: ['We analysed the logs.', 'The team decided to migrate.', 'We optimised two queries.'],
+      },
+      {
+        name: 'Reading a word you have not met',
+        r: 'The ending and the first part give the meaning: -able is "can be", mis- is "wrongly", re- is "again".',
+        ex: ['The server was misconfigured.', 'The new code is readable.'],
+      },
+    ],
+    no: [
+      { name: 'Which verb goes with a noun', ex: 'We made a decision.', t: 'make-do' },
+      { name: 'Words that sound alike', ex: 'It\'s on its way.', t: 'writing' },
+      { name: 'A noun that describes another noun', ex: 'Please file a bug report.', t: 'noun-groups' },
+    ],
+  },
   anim: {
     kind: 'frames',
     labels: { who: 'who', verb: 'verb', what: 'a, the, my', small: 'family word' },
@@ -118,11 +152,6 @@ module.exports = {
       r: 'Indian offices use "updation" and "upgradation", but readers abroad do not know these words. The nouns are "update" and "upgrade", the same as the verbs.',
       ex: ['The update of the records is complete.', 'The upgrade is planned for June.'],
       not: 'The updation of the records is complete.',
-      more: true,
-    },
-    {
-      r: 'A sentence built on the verb is shorter and clearer than one built on its noun. "We implemented the cache" beats "We did the implementation of the cache".',
-      ex: ['We analysed the logs.', 'The team decided to migrate.', 'We optimised two queries.'],
       more: true,
     },
   ],

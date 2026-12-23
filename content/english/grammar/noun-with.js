@@ -11,6 +11,44 @@ module.exports = {
   needs: ['verb-with'],
   hook: 'The noun chooses the preposition: a reason for, a solution to, the cause of, an increase in, an impact on, a problem with.',
   use: 'To write reports, incident notes and profiles, which are built from nouns. You name the cause of an outage, its impact on users and the solution to it.',
+  when: {
+    yes: [
+      {
+        name: 'An incident note: cause, impact, fix',
+        r: 'You name the cause of an outage, its impact on users, the reason for a delay and the solution to it.',
+        ex: ['What was the cause of the outage?', 'The outage had an impact on sales.', 'We found a solution to the problem.'],
+      },
+      {
+        name: 'Access, updates and feedback',
+        r: 'Requests in chat and email are built from these pairs: access to, a request for, an update on, feedback on.',
+        ex: ['I do not have access to that folder.', 'Is there any update on the ticket?', 'Thanks for your feedback on the design.'],
+      },
+      {
+        name: 'The status of a task',
+        r: 'A stand-up update uses fixed phrases: in progress, on hold, on track, under review.',
+        ex: ['The migration is in progress.', 'The feature is on hold until May.', 'Your request is under review.'],
+      },
+      {
+        name: 'Raising a problem or a question',
+        r: 'Many times a day you raise a problem with a build, or a question about an invoice.',
+        ex: ['There is a problem with the build.', 'I have a question about the invoice.', 'I have a meeting with the vendor about the renewal.'],
+      },
+      {
+        name: 'Numbers in a report',
+        r: 'A monthly report says what changed and by how much: an increase in traffic, a drop of 5 per cent.',
+        ex: ['There was an increase in traffic.', 'We saw an increase of 20 per cent.', 'There has been a drop in sales.'],
+      },
+      {
+        name: 'Your profile and interview answers',
+        r: 'A CV line and a "tell me about yourself" answer need experience in, experience with, knowledge of and a degree in.',
+        ex: ['I have six years of experience in backend development.', 'She has experience with Kafka.', 'He has a degree in computer science.'],
+      },
+    ],
+    no: [
+      { name: 'The verb, not the noun', ex: 'We discussed the budget.', t: 'verb-with' },
+      { name: 'Two nouns with no preposition between', ex: 'The release date has moved.', t: 'noun-groups' },
+    ],
+  },
   anim: {
     kind: 'frames',
     labels: { who: 'subject', verb: 'verb', what: 'noun', small: 'preposition', when: 'the thing' },

@@ -7,6 +7,40 @@ module.exports = {
   level: 'core',
   hook: 'No action in the sentence? Then the verb is be: I am, it is, they were. An action verb? Then no be: I agree, it depends.',
   use: 'To say who someone is, what something is like, where it is or how old it is. It is also the helper verb for -ing forms and for the passive.',
+  when: {
+    yes: [
+      {
+        name: 'Saying who you are and what you do',
+        r: 'Your name, your job, your team. One job takes a or an.',
+        ex: ["I'm Rohan, the new backend developer.", 'Hello, this is Rohan from the payments team.', 'She is an engineer.'],
+      },
+      {
+        name: 'Saying what something is like',
+        r: 'The state of a build, a server, a person or a plan. After be comes a describing word, not an action.',
+        ex: ['The build is green.', "The fix isn't ready.", 'The client was happy with the demo.'],
+      },
+      {
+        name: 'Saying where someone or something is',
+        r: 'A place, a meeting, a call, leave.',
+        ex: ["I'm in a meeting.", 'Where is the design document?', 'I was on leave on Monday.'],
+      },
+      {
+        name: 'Age, hunger, being right, wrong or late',
+        r: 'English uses be for these, not "have".',
+        ex: ['I am 28.', 'You were right about the cache.', 'Sorry, we were late.'],
+      },
+      {
+        name: 'As a helper: in progress, or done to a thing',
+        r: 'Before an -ing form, be shows an action in progress. Before a third form, it says what is done to a thing.',
+        ex: ['I am testing it now.', 'The bug was fixed yesterday.'],
+      },
+    ],
+    no: [
+      { name: 'An action verb: agree, depend, know, understand', ex: 'I agree with you. It depends on the client.', t: 'present' },
+      { name: 'True from the past until now', ex: 'The server has been down for an hour.', t: 'have-done' },
+      { name: 'Saying that something exists', ex: 'There is a problem with the build.', t: 'there-is' },
+    ],
+  },
   form: [
     ['I', "am ('m)", "I'm ready."],
     ['he, she, it, one person or thing', "is ('s)", 'Asha is a tester.'],

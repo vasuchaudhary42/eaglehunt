@@ -200,10 +200,12 @@
           ['sew', 'sewed', 'sewn / sewed', 'The tailor has sewn the buttons on.'],
           ['sow', 'sowed', 'sown / sowed', 'The farmers have sown wheat this year.'],
         ] },
-        { name: 'A prefix on a verb you know: the same change', note: 'The second part changes exactly as it does alone: do, did, done gives undo, undid, undone. \'Misled\' is said mis-LED. The same goes for rerun (reran, rerun) and resend (resent, resent).', rows: [
+        { name: 'A prefix on a verb you know: the same change', note: 'The second part changes as it does alone: do, did, done gives undo, undid, undone. \'Misled\' is said mis-LED. So do rerun (reran, rerun) and resend (resent, resent). Input and output stay the same, like put.', rows: [
           ['undo', 'undid', 'undone', 'I have undone the last change.'],
           ['redo', 'redid', 'redone', 'The whole page has been redone.'],
           ['reset', 'reset', 'reset', 'I have reset your password.'],
+          ['input', 'input / inputted', 'input / inputted', 'She has input the figures by hand.'],
+          ['output', 'output', 'output', 'The job has output three files.'],
           ['rewrite', 'rewrote', 'rewritten', 'We have rewritten the login module.'],
           ['overwrite', 'overwrote', 'overwritten', 'The script has overwritten my changes.'],
           ['override', 'overrode', 'overridden', 'The manager has overridden the earlier decision.'],
@@ -1105,7 +1107,7 @@
           ['in / on', 'the team (in: British; on: American)', 'There are eight people in the team.'],
           ['in', 'production (software: live)', 'The bug appears only in production.'],
         ] },
-        { name: 'on: a surface, a line, a large vehicle, a device', note: '\'On\' for a surface, a floor, a street, a page or screen, and transport you can walk about in (bus, train, plane) or sit on top of (bike, horse). Say \'on the bus\' and \'on a call\', not \'in\'.', rows: [
+        { name: 'on: a surface, a line, a large vehicle, a device', note: '\'On\' for a surface, a floor, a street, a page or screen, and transport you walk about in (bus, train, plane) or sit on (bike). \'On a call\' is always safe; \'in a call\' is also heard.', rows: [
           ['on', 'the bus / train / metro / plane', 'I read the news on the metro.'],
           ['on', 'a bike / a scooter', 'He comes to work on a bike.'],
           ['on', 'foot', 'The office is ten minutes away on foot.'],

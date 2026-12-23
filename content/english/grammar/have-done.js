@@ -8,6 +8,37 @@ module.exports = {
   needs: ['past'],
   hook: 'A finished time (yesterday, in 2022, two days ago) takes the past: I fixed it. No time, or a time that is still open, takes have: I have fixed it.',
   use: 'At work it carries your news ("I\'ve fixed it"), your experience ("I\'ve led two releases") and how long something has been true ("I\'ve been here since 2021").',
+  when: {
+    yes: [
+      {
+        name: 'Giving news: it is done',
+        r: 'A past action that matters now: you can see or use the result. No time is said.',
+        ex: ["I've fixed the bug. You can test it now.", 'The client has approved the design, so we can start.', 'Meera has left. Her desk is empty.'],
+      },
+      {
+        name: 'Your experience up to now',
+        r: 'What you have done in your life or career, when the time is not said. "ever" asks about any time, and "never" means at no time.',
+        ex: ['Have you ever used Kafka?', "I've never worked with this client.", "I've led two releases and mentored three juniors.", '"Have you ever been on call?" "Yes, I have. I did it for a year at my last company."'],
+      },
+      {
+        name: 'How long something has been true',
+        r: 'A state that started in the past and is still true, with "for" or "since": be, know, have, like.',
+        ex: ['I have known Kavita since 2019.', 'She has been on this project since March.', 'We have had this problem for a week.'],
+      },
+      {
+        name: 'A count so far: today, this week, this year',
+        r: 'A period that reaches up to now is still open, so it takes have. Once that part of the day is over, use the past simple.',
+        ex: ["I've closed four tickets this week.", "In the last year I've led three releases.", 'At 11 am: "I\'ve had three calls this morning."', 'At 4 pm: "I had three calls this morning."'],
+      },
+    ],
+    words: 'just, already, yet, ever, never, so far, since, for, today, this week, this year, in the last few days.',
+    no: [
+      { name: 'A finished time is said', ex: 'I fixed it yesterday.', t: 'past' },
+      { name: 'Asking when', ex: 'When did you join the team?', t: 'past' },
+      { name: 'A job or a company you have left', ex: 'I worked at Infosys for three years.', t: 'past' },
+      { name: 'How long, for an action such as waiting', ex: 'I have been waiting since nine.', t: 'have-been-doing' },
+    ],
+  },
   anim: {
     kind: 'time',
     frames: [
@@ -56,10 +87,6 @@ module.exports = {
   ],
   rules: [
     {
-      r: 'Use have or has with the third form when a past action matters now: it is news, or you can see or use the result.',
-      ex: ["I've fixed the bug. You can test it now.", 'Meera has left. Her desk is empty.', 'The client has approved the design, so we can start.'],
-    },
-    {
       r: 'As soon as you say a finished time, use the past simple. Yesterday, last week, in 2022, on Monday, at ten and two days ago are all finished times. A "When" question asks for one, so it takes "did".',
       ex: ['I fixed it yesterday.', 'We released version 2 two days ago.', 'When did you join the team?'],
       not: 'I have fixed it yesterday.',
@@ -86,24 +113,6 @@ module.exports = {
       r: 'For an action that is still going on, such as waiting, testing or working, English usually prefers "have been" with -ing. That form has its own topic, the next one.',
       ex: ['I have been waiting since nine.', 'How long have you been working on this?'],
       not: 'I am waiting since nine.',
-    },
-    {
-      r: 'Use it for your experience up to now, when the time is not said. "ever" asks about any time in your life, and "never" means at no time.',
-      ex: [
-        'Have you ever used Kafka?',
-        "I've never worked with this client.",
-        "I've led two releases and mentored three juniors.",
-        '"Have you ever been on call?" "Yes, I have. I did it for a year at my last company."',
-      ],
-    },
-    {
-      r: 'A period that reaches up to now is still open, so it takes have: today, this week, this year, so far, in the last few days. Once that part of the day is over, use the past simple.',
-      ex: [
-        "I've closed four tickets this week.",
-        "In the last year I've led three releases.",
-        'At 11 am: "I\'ve had three calls this morning."',
-        'At 4 pm: "I had three calls this morning."',
-      ],
     },
     {
       r: '"just" means a moment ago, and "already" means sooner than expected. "yet" means up to now, for something you expect: it goes in questions and with "not". "still" with "not" shows it is taking too long.',

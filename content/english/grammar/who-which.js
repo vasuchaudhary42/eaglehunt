@@ -7,6 +7,46 @@ module.exports = {
   level: 'core',
   hook: '"who", "which" and "that" stand for the noun: never add he, it or them again. Commas mean an extra fact: then never "that".',
   use: 'To say which person or thing you mean, or to add a fact about it, inside one sentence. It turns two short sentences into one clear one.',
+  when: {
+    yes: [
+      {
+        name: 'Saying which person or thing you mean',
+        r: 'Add the part straight after the noun, with no commas: "who" for a person, "that" for a thing. Before another doer you can leave the word out.',
+        ex: ['The developer who fixed it is on leave.', 'Open the file that has the error.', 'The bug we found is small.'],
+      },
+      {
+        name: 'An extra fact about someone already named',
+        r: 'Put it between commas, with "who" or "which", never "that".',
+        ex: ['Asha, who joined in May, leads the team.', 'The search API, which we released last week, is faster.'],
+      },
+      {
+        name: 'A comment on what you have just said',
+        r: 'Add a comma and "which". It stands for the whole idea before it.',
+        ex: ['The build failed again, which means we slip by a day.', 'She replied in an hour, which was a nice surprise.'],
+      },
+      {
+        name: 'Saying whose it is',
+        r: 'Use "whose" + noun, for a person, a team or a thing.',
+        ex: ['We called the customers whose payments failed.', 'The colleague whose laptop crashed is using mine.'],
+      },
+      {
+        name: 'A place, a case or a time',
+        r: 'Use "where" for a place or a case, "when" for a time, and "why" after "the reason".',
+        ex: ['It fails in cases where the list is empty.', 'This is the room where we hold stand-ups.'],
+      },
+      {
+        name: 'A number out of a group',
+        r: 'After a comma, write "two of which" for things and "most of whom" for people.',
+        ex: ['We ran 400 tests, 12 of which failed.', 'The team has nine engineers, most of whom work remotely.'],
+      },
+    ],
+    no: [
+      { name: 'Asking a question with who or which', ex: 'Who fixed the login bug?', t: 'ask' },
+      { name: 'A question inside a sentence', ex: 'Do you know who fixed it?', t: 'indirect-q' },
+      { name: 'A shorter phrase, with -ing or the third form', ex: 'The ticket assigned to me is blocked.', t: 'ing-clauses' },
+      { name: 'Making one part stand out', ex: 'It was Meera who found the leak.', t: 'emphasis' },
+    ],
+  },
   anim: {
     kind: 'frames',
     labels: { who: 'person or thing', small: 'who, that', verb: 'which one', what: 'the main point' },

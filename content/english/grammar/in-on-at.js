@@ -10,6 +10,44 @@ module.exports = {
   level: 'core',
   hook: 'At a clock time, on a day, in a month or year. Nothing before this, last, next, every. By is a deadline; until means it continues.',
   use: 'To say when something happens, how long it lasts and when it is due. You need it in every invite, deadline, leave request and status update.',
+  when: {
+    yes: [
+      {
+        name: 'The time of a meeting or a release',
+        r: 'Say "at" for a clock time and "on" for a day or a date: on Friday, never "in Friday". Say "in" for a month, a year, a season or any longer period.',
+        ex: ['The stand-up is at 9:30.', 'The release is on Friday.', 'She joined on 5 March.', 'I joined in 2021.'],
+      },
+      {
+        name: 'A deadline',
+        r: '"By" means at that time or before it.',
+        ex: ['Please send the invoice by Friday.', 'Can you finish it by Monday?', 'I will be back by six.'],
+      },
+      {
+        name: 'Leave, or anything that continues',
+        r: '"Until" (or "till") says that something goes on up to that time. "Not ... until" means not before.',
+        ex: ['I am on leave until Friday.', 'The office is open till eight.', 'The build will not be ready until four.'],
+      },
+      {
+        name: 'How soon, or how long ago',
+        r: 'Forward from now, say "in" + a length of time, or "within" for a limit. Back from now, put "ago" after the length.',
+        ex: ['I will send it in two days.', 'We reply to every email within 24 hours.', 'I joined two years ago.', 'The server went down ten minutes ago.'],
+      },
+      {
+        name: 'How long something lasts',
+        r: 'A length of time takes "for", and a starting point takes "since". The event it fell inside takes "during".',
+        ex: ['It was down for two hours.', 'I have worked here since 2022.', 'The server went down during the demo.'],
+      },
+      {
+        name: 'Not late, or early enough',
+        r: '"On time" means at the planned time, not late. "In time" means early enough for something: in time for the demo, in time to test it.',
+        ex: ['The train left on time.', 'Every call here starts on time.', 'We fixed it just in time for the launch.'],
+      },
+    ],
+    no: [
+      { name: 'A verb follows the time word', ex: "I'll stay online until the deployment finishes.", t: 'time-clauses' },
+      { name: 'A place, not a time', ex: 'She is at her desk, on the third floor.', t: 'place' },
+    ],
+  },
   anim: {
     kind: 'time',
     frames: [
@@ -62,11 +100,6 @@ module.exports = {
   ],
   rules: [
     {
-      r: 'Use "at" for a clock time, "on" for a day or a date, and "in" for a month, a year, a season or any longer period.',
-      ex: ['The stand-up is at 9:30.', 'The release is on Friday.', 'She joined on 5 March.', 'I joined in 2021.'],
-      not: 'The release is in Friday.',
-    },
-    {
       r: 'Say in the morning, in the afternoon and in the evening, but at night. When you add the day, the preposition becomes "on": on Monday morning, on Friday night.',
       ex: ['I check my email in the morning.', 'The batch job runs at night.', 'The call is on Tuesday afternoon.'],
       not: 'The call is in Tuesday afternoon.',
@@ -77,18 +110,8 @@ module.exports = {
       not: 'The audit is in next week.',
     },
     {
-      r: '"By" gives a deadline: at that time or before it. "Until" (or "till") says that something continues up to that time. "Not ... until" means not before.',
-      ex: ['Please send the invoice by Friday.', 'I am on leave until Friday.', 'The build will not be ready until four.', 'The office is open till eight.'],
-      not: 'Please send the invoice until Friday.',
-    },
-    {
-      r: 'Counting forward from now, say "in" + a length of time. "Within" means not later than that. "After" needs an event or a point: after lunch, after the release.',
-      ex: ['I will send it in two days.', 'We reply to every email within 24 hours.', 'Let us talk after the demo.'],
-      not: 'I will send it after two days.',
-    },
-    {
-      r: 'Counting back from now, put "ago" after the length of time. "Before" needs an event or a point: before lunch, before 2020. Alone at the end, "before" means at some earlier time.',
-      ex: ['I joined two years ago.', 'The server went down ten minutes ago.', 'We tested it before the release.', 'I have seen this error before.'],
+      r: '"After" and "before" need an event or a point: after the demo, before 2020. They do not count a length of time from now: that is "in" and "ago". Alone at the end, "before" means at some earlier time.',
+      ex: ['Let us talk after the demo.', 'We tested it before the release.', 'I have seen this error before.', 'I joined two years ago.'],
       not: 'I joined before two years.',
     },
     {
@@ -100,10 +123,6 @@ module.exports = {
       r: '"During" takes a noun and says when: during the meeting. "For" says how long: for two hours. "While" takes a clause, with a subject and a verb.',
       ex: ['The server went down during the demo.', 'It was down for two hours.', 'She called while I was in a meeting.'],
       not: 'It was down during two hours.',
-    },
-    {
-      r: '"On time" means at the planned time, not late. "In time" means early enough for something: in time for the demo, in time to test it.',
-      ex: ['The train left on time.', 'Every call here starts on time.', 'We fixed it just in time for the launch.'],
     },
     {
       r: 'British speakers say "at the weekend", and Americans say "on the weekend". Both say "over the weekend" for some time during it. Festivals take "at" (at Diwali), and the one day takes "on".',

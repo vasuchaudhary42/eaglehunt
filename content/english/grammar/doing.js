@@ -8,6 +8,42 @@ module.exports = {
   needs: ['be', 'present'],
   hook: 'am, is or are + -ing: in progress now, true only for these days, or already arranged. Never without the helper, and not with "since" for how long.',
   use: 'To say what is happening now or these days, what is changing, and what is already arranged. It is the form of every status update.',
+  when: {
+    yes: [
+      {
+        name: 'A status update: what you are doing now',
+        r: 'An action in progress as you speak. It has started and has not finished.',
+        ex: ["I'm sharing my screen.", 'The build is running.', "We're looking into it."],
+      },
+      {
+        name: 'This week, this sprint, these days',
+        r: 'Something true for a short time, even if not at this second.',
+        ex: ["I'm working on the payment module this sprint.", "We're hiring two testers at the moment.", 'Farhan is staying with his brother until he finds a flat.'],
+      },
+      {
+        name: 'A trend: going up, getting better',
+        r: 'A change that is under way, often with get, grow, go up, go down, improve or become.',
+        ex: ['The error rate is going up.', 'Our team is growing fast.', 'The response time is improving.', "It's getting late."],
+      },
+      {
+        name: 'A meeting, a trip or leave that is fixed',
+        r: 'An arrangement that is already made. Say the future time, or the listener hears "now".',
+        ex: ["I'm meeting the client tomorrow.", 'We are releasing on Friday.', 'Priya is taking leave next week.'],
+      },
+      {
+        name: 'Something that happens too often',
+        r: 'With "always" or "constantly": it happens very often, more than you expect. Often it shows that you are annoyed.',
+        ex: ['He is always changing the requirements.', 'The build is constantly breaking.', "She's always helping the new joiners."],
+      },
+    ],
+    words: 'now, right now, at the moment, today, this week, this sprint, these days, currently. For an arrangement: tomorrow, on Friday, next week.',
+    no: [
+      { name: 'Usual, or always true', ex: 'The office opens at nine.', t: 'present' },
+      { name: 'What you know, need, want or own', ex: 'I understand the problem now.', t: 'present' },
+      { name: 'From the past until now, with since or for', ex: "I've been working here since 2021.", t: 'have-been-doing' },
+      { name: 'A decision made as you speak', ex: "Asha is free at four? Fine, I'll meet her then.", t: 'future' },
+    ],
+  },
   anim: {
     kind: 'time',
     frames: [
@@ -56,14 +92,6 @@ module.exports = {
   ],
   rules: [
     {
-      r: 'Use am, is or are with the -ing form for an action in progress right now.',
-      ex: ["I'm sharing my screen.", 'The build is running.', "They're having lunch."],
-    },
-    {
-      r: 'Use it also for these days: something true for a short time, even if not at this second.',
-      ex: ["I'm working on the payment module this sprint.", 'Farhan is staying with his brother until he finds a flat.', "We're hiring two testers at the moment."],
-    },
-    {
       r: 'The helper am, is or are must be there. The -ing form cannot stand alone.',
       ex: ['She is waiting for approval.', 'We are looking into it.'],
       not: 'She waiting for approval.',
@@ -83,14 +111,6 @@ module.exports = {
       not: 'The office is opening at nine every day.',
     },
     {
-      r: 'Use it for a change that is under way, often with get, grow, go up, go down, improve or become.',
-      ex: ['The error rate is going up.', "It's getting late.", 'Our team is growing fast.', 'The response time is improving.'],
-    },
-    {
-      r: 'Use it for an arrangement that is already fixed: a meeting, a trip or leave. Say the future time, or the listener hears "now".',
-      ex: ["I'm meeting the client tomorrow.", 'We are releasing on Friday.', 'Priya is taking leave next week.'],
-    },
-    {
       r: 'Know, understand, need, want, mean, believe and have (for what you own) name a state. They take no -ing, even for right now.',
       ex: ['I understand the problem now.', 'She needs your help at the moment.', 'We have two open tickets.'],
       not: 'I am understanding the problem now.',
@@ -103,11 +123,6 @@ module.exports = {
     {
       r: 'Drop a silent -e before -ing: write, writing. Double the last letter when the verb ends in one vowel letter and one consonant, and that part is strong: run, running; commit, committing. Not when it is weak: open, opening. Never double w, x or y: fixing, showing, deploying. British spelling also doubles a final l: travelling, cancelling.',
       ex: ['Vikram is writing the release notes.', 'I am committing the fix now.', 'The error is occurring only on staging.', 'We are monitoring it.'],
-    },
-    {
-      r: 'With "always" or "constantly", this form says that something happens very often, more than you expect. Often it shows that you are annoyed.',
-      ex: ['He is always changing the requirements.', 'The build is constantly breaking.', "She's always helping the new joiners."],
-      more: true,
     },
     {
       r: 'With feel, look, hope and "look forward to", both forms are right and mean the same. In an email, the plain form is a little more formal.',

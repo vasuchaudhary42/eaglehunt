@@ -12,6 +12,45 @@ module.exports = {
   needs: ['can'],
   hook: 'Ask with a question, name the exact action, and add the time and the reason. The bigger the favour, or the greater the distance, the longer the question.',
   use: 'To ask people to do things, offer help, ask permission and suggest ideas, at the right level for a teammate, a manager or a client. In English the question form carries the politeness, not words like "kindly" or "sir".',
+  when: {
+    yes: [
+      {
+        name: 'Asking someone to do something',
+        r: 'Say "Can you" to a teammate, "Could you" to anyone and "Could you please" to a client. For a real favour, say "Would you mind" + -ing.',
+        ex: ['Can you rerun the job?', 'Could you approve the access request by Thursday?', 'Could you please confirm the delivery date?', 'Would you mind sharing the logs?'],
+      },
+      {
+        name: 'A big favour, or a senior person',
+        r: 'Match the size of the ask. A big favour, a senior person or a client needs a longer, softer form.',
+        ex: ['Would you be able to share the test data by Monday?', 'I was wondering if you could introduce me to the platform team.', 'Can you pass me the charger? (a small ask needs no more)'],
+      },
+      {
+        name: 'Asking for a thing',
+        r: 'Say "Could I have" or "Can I get" for a thing, and "I\'d like" for what you want. "I want" and "Give me" sound like demands.',
+        ex: ['Could I have the meeting link, please?', "I'd like to take Friday off.", "I'd like a copy of the report."],
+      },
+      {
+        name: 'Asking permission',
+        r: '"Can I" is the everyday form, "Could I" is more polite, and "May I" is formal.',
+        ex: ['Can I use this desk?', 'Could I leave at four today?', 'May I add one point?'],
+      },
+      {
+        name: 'Offering to do something',
+        r: 'Say "Shall I" or "Would you like me to". A quick offer on the spot is "I\'ll" or "Let me".',
+        ex: ['Shall I share my screen?', 'Would you like me to send a summary?', "I'll book the room.", 'Let me check that for you.'],
+      },
+      {
+        name: 'Suggesting an idea',
+        r: 'Say "Let\'s", "Why don\'t we" or "How about" + -ing. "We could" is the softest.',
+        ex: ["Let's start with the open tickets.", 'How about moving the demo to Thursday?', 'We could try a smaller batch size.'],
+      },
+    ],
+    no: [
+      { name: 'An emergency, or a step in a guide', ex: 'Rohan, roll back the release now.', t: 'imperative' },
+      { name: 'Saying what you are able to do', ex: 'I can review it after lunch.', t: 'can' },
+      { name: 'A rule, not a favour', ex: 'You need to restart the service after the change.', t: 'must' },
+    ],
+  },
   anim: {
     kind: 'frames',
     labels: { ask: 'asking words', verb: 'action', what: 'the rest' },
@@ -74,7 +113,7 @@ module.exports = {
       ex: ['Could you send me the report today?', 'Can you check the build?'],
     },
     {
-      r: 'Three steps cover most of working life: "Can you" for a teammate, "Could you" for anyone, "Would you mind" for a real favour. After the first two comes the plain verb. After "mind" comes -ing.',
+      r: 'After "Can you" and "Could you" comes the plain verb. After "Would you mind" comes -ing, never "to".',
       ex: ['Can you share the link?', 'Could you review my pull request by Thursday?', 'Would you mind joining the client call with me?'],
       not: 'Would you mind to join the client call with me?',
     },
@@ -83,24 +122,12 @@ module.exports = {
       ex: ['Could you approve request IT-3391 by Thursday? I need the logs for the audit.', 'Can you restart the staging job? My tests are stuck.'],
     },
     {
-      r: 'Match the size of the ask. A small ask to a teammate needs only "Can you". A big favour, a senior person or a client needs a longer, softer form.',
-      ex: ['Can you pass me the charger?', 'Would you be able to share the test data by Monday?', 'I was wondering if you could introduce me to the platform team.'],
-    },
-    {
       r: 'To say yes: "Sure", "Of course", "No problem", "Will do". After "Would you mind", say "Not at all": there "no" means "I do not mind". To say no, add a reason and an offer.',
-      ex: [
-        '"Could you send the invite?" "Sure, will do."',
-        '"Would you mind waiting five minutes?" "Not at all."',
-        '"Could you review it today?" "I\'m afraid I can\'t today. I can do it first thing tomorrow."',
-      ],
+      ex: ['"Could you send the invite?" "Sure, will do."', '"Would you mind waiting five minutes?" "Not at all."', '"Could you review it today?" "I\'m afraid I can\'t today. I can do it first thing tomorrow."'],
     },
     {
-      r: 'To ask for a thing, say "Could I have" or "Can I get". For what you want, say "I\'d like". "I want" and "Give me" sound like demands.',
-      ex: ['Could I have the meeting link, please?', "I'd like to take Friday off.", "I'd like a copy of the report."],
-    },
-    {
-      r: 'To ask permission: "Can I" is the everyday form, "Could I" is more polite, and "May I" is formal. To say yes: "Yes, of course" or "Sure, go ahead". "could" never gives permission.',
-      ex: ['Can I use this desk?', 'Could I leave at four today?', 'May I add one point?'],
+      r: 'To give permission, say "Yes, of course" or "Sure, go ahead". "could" never gives permission.',
+      ex: ['"Can I use this desk?" "Sure, go ahead."', '"Could I leave at four today?" "Yes, of course."'],
       not: '"Could I leave early?" "Yes, you could."',
     },
     {
@@ -108,18 +135,14 @@ module.exports = {
       ex: ['Is it OK if I work from home tomorrow?', 'Do you mind if I record this call?', 'Would you mind if I joined ten minutes late?'],
     },
     {
-      r: 'To offer: "Shall I" or "Would you like me to" + the plain verb. Americans mostly say "Should I". A quick offer on the spot is "I\'ll" or "Let me".',
-      ex: ['Shall I share my screen?', 'Would you like me to send a summary?', "I'll book the room.", 'Let me check that for you.'],
+      r: 'After "Shall I" and "Would you like me to" comes the plain verb. Americans mostly say "Should I".',
+      ex: ['Shall I send the invite?', 'Would you like me to book the room?', 'Should I share my screen?'],
       not: 'Would you like that I send a summary?',
     },
     {
-      r: 'To suggest: "Let\'s", "Shall we" and "Why don\'t we" take the plain verb. "How about" and "What about" take -ing. "We could" is the softest.',
-      ex: ["Let's move the stand-up to ten.", "Why don't we ask the client directly?", 'How about splitting the ticket?', 'We could try a smaller batch size.'],
+      r: '"Let\'s", "Shall we" and "Why don\'t we" take the plain verb. "How about" and "What about" take -ing.',
+      ex: ["Let's move the stand-up to ten.", "Why don't we ask the client directly?", 'How about splitting the ticket?'],
       not: 'Why not we ask the client directly?',
-    },
-    {
-      r: 'Choose the level by the reader. Team chat: "Can you". Email inside the company: "Could you". A client or a first email: "Could you please". An emergency: a clear order to one named person.',
-      ex: ['Can you rerun the job? (chat)', 'Could you please confirm the delivery date? (client)', 'Rohan, roll back the release now. (incident call)'],
     },
     {
       r: 'For a big favour, longer frames add distance: "I was wondering if you could" (a statement, with a full stop) and "Would it be possible to". Careful writers keep the "it" in "I\'d appreciate it if you could".',

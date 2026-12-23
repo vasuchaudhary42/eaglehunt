@@ -8,6 +8,36 @@ module.exports = {
   needs: ['if'],
   hook: 'Give each half its own time. Past cause: "if" + had done. Result now: would + plain verb. "If we had tested it, we would be live now."',
   use: 'To link a past cause to a result now, when neither is real. It is the language of reviews after an incident, and of talking about your career choices in an interview.',
+  when: {
+    yes: [
+      {
+        name: 'A past mistake you still pay for today',
+        r: 'The cause is over, but the result is with you now: "if" + had + third form, then "would" + plain verb. It is the usual line in an incident review.',
+        ex: ['If we had added alerts, we would know the cause today.', 'If we had taken a backup, we would not be rebuilding the data now.'],
+      },
+      {
+        name: 'A career choice and where you are now',
+        r: 'In an interview, link a past decision to your job or your skills today.',
+        ex: ['If I had stayed in testing, I would not be leading this team today.', 'If I had not changed jobs, I would still be in Chennai.'],
+      },
+      {
+        name: 'Giving credit for a past save',
+        r: '"If it had not been for" + a person or thing means "without that, in the past". The result is often about now. It is a warm way to give credit.',
+        ex: ['If it had not been for Asha, we would still be looking for the bug.', 'If it had not been for the cache, the site would be down now.'],
+      },
+      {
+        name: 'A lasting fact that explains one past event',
+        r: 'Rare. The fact is true then and now, so it takes the past. The one past result takes "would have" + third form.',
+        ex: ['If I spoke Kannada, I would have handled that call myself.'],
+      },
+    ],
+    words: 'In the result half: now, today, still, by now.',
+    no: [
+      { name: 'Cause and result both in the past', ex: 'If the vendor had warned us, we would have avoided the outage.', t: 'if' },
+      { name: 'Both halves about now', ex: 'If I knew Go, I would take the task.', t: 'if' },
+      { name: 'A past mistake, with no "if"', ex: 'We should have tested it on mobile.', t: 'modal-have' },
+    ],
+  },
   anim: {
     kind: 'time',
     frames: [
@@ -89,11 +119,6 @@ module.exports = {
     {
       r: 'Formal writing can drop "if" and start with "Had". The meaning does not change.',
       ex: ['Had we taken a backup, we would not be rebuilding the data now.', 'Had I joined in 2020, I would be a team lead today.'],
-      more: true,
-    },
-    {
-      r: '"If it had not been for" + a person or thing means "without that, in the past". The result is often about now. It is a warm way to give credit.',
-      ex: ['If it had not been for Asha, we would still be looking for the bug.', 'If it had not been for the cache, the site would be down now.'],
       more: true,
     },
   ],

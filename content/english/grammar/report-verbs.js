@@ -11,6 +11,40 @@ module.exports = {
   needs: ['said-told', 'ing-to'],
   hook: 'Each reporting verb brings its own pattern. Learn them as pairs: suggest doing, explain it to me, remind me to, agree to, apologise for, insist on.',
   use: 'To report what people agreed, suggested, promised or refused, with a sharper verb than "said" and the right pattern after it. For meeting summaries and emails.',
+  when: {
+    yes: [
+      {
+        name: 'A meeting summary or minutes',
+        r: '"said" is always right, but it tells the reader nothing more. A sharper verb shows what the words were for: agreed, confirmed, promised, refused.',
+        ex: ['"Yes, it is done." He confirmed that it was done.', 'The vendor agreed to reduce the price.', 'It was agreed that QA would own the test plan.'],
+      },
+      {
+        name: 'Passing on a reminder, a warning or advice',
+        r: 'Use remind, warn, advise or ask + person + "to" + verb.',
+        ex: ['"Do not forget the invoice." She reminded me to send the invoice.', 'She warned us not to click the link.'],
+      },
+      {
+        name: 'Passing on an idea',
+        r: 'Use suggest, recommend or propose + -ing, or + "that" + doer + plain verb. Never a person + "to".',
+        ex: ['He suggested restarting the router.', 'I suggested that we move the demo.'],
+      },
+      {
+        name: 'Reporting thanks, an apology or a complaint',
+        r: 'The verb brings its own small word, and -ing follows: apologise for, thank someone for, complain about.',
+        ex: ['She apologised for joining late.', 'He thanked the team for staying back.'],
+      },
+      {
+        name: 'Your own ask or offer in an email',
+        r: 'The same patterns work with "I": I suggest + -ing, I recommend that we, I apologise for, I can confirm that.',
+        ex: ['I suggest moving the call to Thursday.', 'I recommend that we take a backup first.', 'I apologise for the late reply.', 'I can confirm that the payment has cleared.'],
+      },
+    ],
+    no: [
+      { name: 'The plain report, with said, told or asked', ex: 'He said that the build was ready.', t: 'said-told' },
+      { name: 'Saying what you want from someone', ex: 'I want you to review this today.', t: 'let-make' },
+      { name: 'Asking the person directly and politely', ex: 'Could you send me the logs?', t: 'requests' },
+    ],
+  },
   anim: {
     kind: 'frames',
     labels: { who: 'doer', verb: 'reporting verb', when: 'person', small: 'to, for', what: 'the words' },
@@ -67,10 +101,6 @@ module.exports = {
   ],
   rules: [
     {
-      r: '"said" is always right, but it tells the listener nothing more. A sharper verb shows what the words were for: confirm, remind, warn, promise, admit.',
-      ex: ['"Yes, it is done." He confirmed that it was done.', '"Do not forget the invoice." She reminded me to send the invoice.'],
-    },
-    {
       r: 'After agree, offer, promise, refuse and threaten comes "to" + the plain verb, with no person in between.',
       ex: ['The vendor agreed to reduce the price.', 'Arjun offered to take the night shift.', 'She refused to sign the form.'],
       not: 'The vendor agreed reducing the price.',
@@ -118,10 +148,6 @@ module.exports = {
       r: 'In minutes, the passive keeps names out: "It was agreed that", "It was decided to", "We were asked to". Only a verb that takes a person can follow "We were".',
       ex: ['It was agreed that QA would own the test plan.', 'We were asked to share the logs by Friday.', 'It was suggested that we move the release.'],
       not: 'We were suggested to move the release.',
-    },
-    {
-      r: 'In your own emails, the same patterns make a clear ask or offer: I suggest + -ing, I recommend that we, I apologise for, I can confirm that.',
-      ex: ['I suggest moving the call to Thursday.', 'I recommend that we take a backup first.', 'I apologise for the late reply.', 'I can confirm that the payment has cleared.'],
     },
     {
       r: '"remind someone about" a thing ahead, "remind someone of" a memory. "warn someone about" a danger, "warn someone against" doing something.',

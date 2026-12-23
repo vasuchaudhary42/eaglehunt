@@ -8,6 +8,44 @@ module.exports = {
   needs: ['be', 'present'],
   hook: `"not" joins the helper, and the verb after it stays plain: didn't go, doesn't work. One negative word is enough in a sentence.`,
   use: 'To say that something is not so, did not happen or will not happen, and to turn something down at work without sounding blunt.',
+  when: {
+    yes: [
+      {
+        name: 'Saying something is not so, or did not happen',
+        r: `Add "not" to the helper: isn't, don't, doesn't, didn't, can't, won't.`,
+        ex: ["The fix isn't ready.", "The client didn't reply.", "I can't open the file."],
+      },
+      {
+        name: 'Saying there is none of something',
+        r: 'Use "no" before the noun, or "not" with "any".',
+        ex: ['There are no open tickets.', "We don't have any budget.", 'I have no idea.'],
+      },
+      {
+        name: 'Not at any time, or not on one occasion',
+        r: `"never" means "not at any time", and its verb is positive. For one occasion, say "didn't".`,
+        ex: ['I have never used Rust.', 'He never replies on weekends.', "I didn't get the invite on Monday.", '"I never said that." (casual speech: a strong denial)'],
+      },
+      {
+        name: 'Fewer than all, but not zero',
+        r: 'Put "not" in front of all, every, everyone, many or enough. "All the tests did not pass" can be heard two ways, so write "Not all" or "None".',
+        ex: ['Not all the tests passed: two failed.', 'None of the tests passed: every one failed.', 'Not everyone has access yet.'],
+      },
+      {
+        name: 'Turning something down without sounding blunt',
+        r: `At work, a bare "No" or "Not possible" sounds blunt. Soften it: "Not yet", "Not really", "Not quite", "I'm afraid not", "I'm not sure".`,
+        ex: ['"Is it ready?" "Not yet. I need one more hour."', `"Can we ship today?" "I'm afraid not."`, "That's not quite right: the limit is 50, not 15."],
+      },
+      {
+        name: 'Giving a negative opinion',
+        r: `Good speakers usually say "I don't think", with a positive verb after it.`,
+        ex: ["I don't think we need a meeting.", "I don't think it is ready."],
+      },
+    ],
+    no: [
+      { name: 'Not necessary, as against not allowed', ex: "You don't have to join the call.", t: 'must' },
+      { name: 'Telling someone not to do something', ex: "Don't merge yet.", t: 'imperative' },
+    ],
+  },
   form: [
     ['am, is, are, was, were', 'add not to that word', "The fix isn't ready. They weren't in the office."],
     ['I, you, we, they + action', "don't + plain verb", "I don't use that tool."],
@@ -108,18 +146,6 @@ module.exports = {
       r: `In a question with "not", the short form stays in one piece before the doer. Such a question shows surprise, so it can sound like blame. For a neutral check, ask the positive question: "Did you test it?"`,
       ex: ["Why didn't you tell me?", "Doesn't the script run on Windows?", "Isn't Rohan on leave today?"],
       not: "Why you didn't tell me?",
-    },
-    {
-      r: 'Put "not" in front of all, every, everyone, many or enough to say "fewer than that". "All the tests did not pass" can be heard two ways, so write "Not all" or "None".',
-      ex: ['Not all the tests passed: two failed.', 'None of the tests passed: every one failed.', 'Not everyone has access yet.'],
-    },
-    {
-      r: '"never" means "not at any time", and its verb is positive. For one occasion, say "didn\'t". In casual speech, "I never said that" is a strong denial.',
-      ex: ['I have never used Rust.', 'He never replies on weekends.', "I didn't get the invite on Monday."],
-    },
-    {
-      r: `At work, a bare "No" or "Not possible" sounds blunt. Soften it: "Not yet", "Not really", "Not quite", "I'm afraid not", "I'm not sure".`,
-      ex: ['"Is it ready?" "Not yet. I need one more hour."', `"Can we ship today?" "I'm afraid not."`, "That's not quite right: the limit is 50, not 15."],
     },
     {
       r: 'Hardly, barely, rarely and seldom are already negative, so they take no "not". "hardly" means "almost not". It is not the adverb of "hard".',

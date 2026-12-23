@@ -11,6 +11,46 @@ module.exports = {
   needs: ['passive', 'joining'],
   hook: 'An opening -ing or -ed phrase borrows its doer from the main sentence. Check that the doer after the comma is the one who did it.',
   use: 'In reports, emails and documents, to join two ideas in one tight sentence: a reason, a time or a basis before the main point. Also for attachments and closing lines.',
+  when: {
+    yes: [
+      {
+        name: 'A reason or basis before the main point',
+        r: 'An opening -ing or third-form phrase gives the reason, the time or the basis first. Use one to a sentence, in writing and prepared talks.',
+        ex: ['Based on the logs, the issue is in the payment service.', 'Given the deadline, I suggest we drop the export feature.', 'Not knowing the codebase, I paired with Asha.'],
+      },
+      {
+        name: 'Steps in a runbook or a document',
+        r: 'Use before, after, when or while + -ing. Use once, if or unless + third form.',
+        ex: ['Before merging, run the tests.', 'Once deployed, the change cannot be rolled back.'],
+      },
+      {
+        name: 'The result, in an incident report',
+        r: 'After the main sentence, add a comma and -ing: causing, resulting in, restoring.',
+        ex: ['The service crashed, causing a 20-minute outage.', 'We rolled back the release, restoring service by 2:40.'],
+      },
+      {
+        name: 'Saying which one, in fewer words',
+        r: 'After a noun, -ing or the third form is short for "who is" or "which was".',
+        ex: ['The engineer handling the migration is on leave.', 'The bug reported by QA is fixed.'],
+      },
+      {
+        name: 'Attachments and email closings',
+        r: 'Write "Attached is" or "Attached are" for files, and "Looking forward to" + -ing to close.',
+        ex: ['Attached are the two invoices.', 'Looking forward to hearing from you.'],
+      },
+      {
+        name: 'One action finished before the next',
+        r: 'In formal writing, use "Having" + third form. In speech say "After checking" or "After I checked".',
+        ex: ['Having reviewed the design, I have two concerns.'],
+      },
+    ],
+    no: [
+      { name: 'In conversation: a full part with a joining word', ex: 'Because I did not know the codebase, I paired with Asha.', t: 'joining' },
+      { name: 'The two parts have different doers', ex: 'While I was testing the fix, the server crashed.', t: 'past-doing' },
+      { name: 'The full form, with who, which or that', ex: 'The bug that QA reported is fixed.', t: 'who-which' },
+      { name: 'A verb after a preposition or another verb', ex: 'I fixed it by clearing the cache.', t: 'ing-to' },
+    ],
+  },
   anim: {
     kind: 'frames',
     labels: { when: 'opening phrase', who: 'doer', verb: 'action', what: 'the rest' },
@@ -116,10 +156,6 @@ module.exports = {
     {
       r: '"Hoping for a positive reply" and "Thanking you" come from old letters. Today a full sentence is usual: "I hope to hear from you soon." "Thank you."',
       ex: ['I hope to hear from you soon.', 'Thank you for your help.'],
-    },
-    {
-      r: 'These phrases belong to writing and prepared talks, one to a sentence. In conversation, a full part with when, after or because sounds more natural.',
-      ex: ['Written: Having reviewed the design, I have two concerns.', "Spoken: I've reviewed the design, and I have two concerns."],
     },
     {
       r: '"With" + noun + -ing or third form sets the scene without a verb of its own.',

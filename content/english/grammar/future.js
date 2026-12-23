@@ -8,6 +8,51 @@ module.exports = {
   needs: ['present', 'doing'],
   hook: "Decided now, or a promise: I'll. Planned before: I'm going to. Fixed in the calendar: I'm meeting. On a timetable: it starts at ten.",
   use: 'To talk about what comes next: a decision, a promise, an offer, a plan, a calendar entry, a timetable or a guess.',
+  when: {
+    yes: [
+      {
+        name: 'Deciding as you speak, promising, offering',
+        r: '"will". In speech it is almost always "I\'ll".',
+        ex: ["I'll look at it after lunch.", "I'll send the report by five.", "Don't worry, I'll help you."],
+      },
+      {
+        name: 'A plan you made before now',
+        r: '"going to", with am, is or are before it and the plain verb after it.',
+        ex: ["I'm going to take Friday off.", "We're going to move the release to next week."],
+      },
+      {
+        name: 'A meeting, a trip or leave that is fixed',
+        r: 'am, is or are with -ing: the time is set and other people know. Give the time, or make it clear.',
+        ex: ["I'm meeting the client tomorrow at eleven.", 'Asha is flying to Delhi on Monday.', 'Are you joining the call at four?'],
+      },
+      {
+        name: 'A timetable or a schedule',
+        r: 'The present simple: trains, flights, sprints, office hours, a meeting in the calendar. Nobody decides it afresh.',
+        ex: ['The sprint ends on Friday.', 'My flight leaves at 6.40 tomorrow.', 'The demo starts at four.', 'What time does the stand-up start tomorrow?'],
+      },
+      {
+        name: 'A guess about what will happen',
+        r: 'From what you think: "will", often with "I think" or "probably". From what you can already see: "going to".',
+        ex: ['I think the client will like it.', 'It will probably take two days.', 'The disk is 98 per cent full. It is going to fill up tonight.'],
+      },
+      {
+        name: 'A plain fact about the future',
+        r: '"will" is the neutral form.',
+        ex: ['I will be on leave tomorrow.', 'The office will be closed on Friday.'],
+      },
+      {
+        name: 'Offering or suggesting with a question',
+        r: '"Shall I" or "Shall we" is British; American English prefers "Should I". For every other use, say "will", not "shall".',
+        ex: ['Shall I book the room?', 'Shall we start?', 'Should I share my screen? (American)', 'Do you want me to send the invite? (American)'],
+      },
+    ],
+    words: 'tomorrow, tonight, next week, on Friday, at four, later, soon; I think, probably.',
+    no: [
+      { name: 'After if, when, until and as soon as', ex: "I'll call you when I reach the office.", t: 'time-clauses' },
+      { name: 'Seconds away, or on a formal schedule', ex: 'The session is about to expire. The release is due to go out on Friday.', t: 'was-going-to' },
+      { name: 'In progress at a future time, or done before it', ex: 'At ten tomorrow I will be presenting. By Friday I will have finished.', t: 'future-more' },
+    ],
+  },
   anim: {
     kind: 'time',
     frames: [
@@ -56,39 +101,9 @@ module.exports = {
   ],
   rules: [
     {
-      r: 'Use "will" for something you decide while you are speaking, and for a promise or an offer. In speech it is almost always "I\'ll".',
-      ex: ["I'll look at it after lunch.", "I'll send the report by five.", "Don't worry, I'll help you."],
-    },
-    {
-      r: 'Use "going to" for a plan you made before now. It needs am, is or are before it, and the plain verb after it.',
-      ex: ["I'm going to take Friday off.", "We're going to move the release to next week."],
-      not: 'I going to take Friday off.',
-    },
-    {
-      r: 'Use am, is or are with -ing for a fixed arrangement: the time is set and other people know. Give the time, or make it clear.',
-      ex: ["I'm meeting the client tomorrow at eleven.", 'Asha is flying to Delhi on Monday.', 'Are you joining the call at four?'],
-    },
-    {
-      r: 'Use the present simple for a timetable or a schedule: trains, flights, sprints, office hours, a meeting in the calendar. Nobody decides it afresh. It is simply on the schedule.',
-      ex: ['The sprint ends on Friday.', 'My flight leaves at 6.40 tomorrow.', 'The demo starts at four.', 'What time does the stand-up start tomorrow?'],
-    },
-    {
-      r: 'For a guess from what you think, use "will", often with "I think" or "probably". For a guess from what you can already see, use "going to".',
-      ex: ['I think the client will like it.', 'It will probably take two days.', 'The disk is 98 per cent full. It is going to fill up tonight.'],
-    },
-    {
-      r: 'Often two forms are right. "I\'m going to meet her on Monday" and "I\'m meeting her on Monday" mean almost the same. Plain "will" for a fixed plan is not wrong, but it can sound like a fresh decision.',
-      ex: ["I'm seeing the dentist at five. (it is booked)", "I'll see the dentist at five. (I have just decided, or I am promising)"],
-    },
-    {
       r: 'After "will" comes the plain verb: no "to", no -s, no -ing. Use "will" or "going to", never both together.',
       ex: ['She will join at four.', "I'm going to fix it.", "I'll fix it."],
       not: 'I will going to fix it.',
-    },
-    {
-      r: '"will" cannot stand next to "can" or "must". Say "will be able to" and "will have to".',
-      ex: ['I will be able to finish it tomorrow.', 'We will have to test it again.'],
-      not: 'I will can finish it tomorrow.',
     },
     {
       r: 'To ask, put "will" before the doer. To say no, use "won\'t". For a soft no, put "not" on "think".',
@@ -101,22 +116,22 @@ module.exports = {
       not: 'I will call you when I will reach the office.',
     },
     {
+      r: 'Often two forms are right. "I\'m going to meet her on Monday" and "I\'m meeting her on Monday" mean almost the same. Plain "will" for a fixed plan is not wrong, but it can sound like a fresh decision.',
+      ex: ["I'm seeing the dentist at five. (it is booked)", "I'll see the dentist at five. (I have just decided, or I am promising)"],
+    },
+    {
+      r: '"will" cannot stand next to "can" or "must". Say "will be able to" and "will have to".',
+      ex: ['I will be able to finish it tomorrow.', 'We will have to test it again.'],
+      not: 'I will can finish it tomorrow.',
+    },
+    {
       r: 'For a plain future fact, "will" is the neutral form. Do not use "would" for it: "would" sounds unreal, as if an "if" were missing.',
       ex: ['I will be on leave tomorrow.', 'The office will be closed on Friday.'],
       not: 'I would be on leave tomorrow.',
     },
     {
-      r: 'Use "Shall I" or "Shall we" to offer or suggest. It is British. American English prefers "Should I" or "Do you want me to". For every other use, say "will", not "shall".',
-      ex: ['Shall I book the room?', 'Shall we start?', 'Should I share my screen?'],
-    },
-    {
       r: '"won\'t" also means that a person refuses, or that a thing does not do its job.',
       ex: ["The build won't start.", "He won't share the password."],
-      more: true,
-    },
-    {
-      r: 'For something that is seconds away, use "about to". For a schedule in formal writing, use "due to". Both are in the topic on "was going to".',
-      ex: ['The session is about to expire.', 'The release is due to go out on Friday.'],
       more: true,
     },
   ],
