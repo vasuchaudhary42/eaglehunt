@@ -11,6 +11,9 @@
   const SET_KEY = 'english.set';      // per device, not synced: { accent, voice, rate, check, sfx, haptic, tiles }
   const settings = () => { try { return JSON.parse(localStorage.getItem(SET_KEY)) || {}; } catch (e) { return {}; } };
   const saveSettings = patch => { const s = Object.assign(settings(), patch); try { localStorage.setItem(SET_KEY, JSON.stringify(s)); } catch (e) { /* private mode */ } return s; };
+  // Owner's decision (2026-12-23): an Indian English voice by default, because most of his work talk is with Indian colleagues.
+  // Applied once on each device, so a later choice in Settings sticks.
+  if (!settings().inDefault) saveSettings({ accent: 'in', voice: '', inDefault: 1 });
   const wait = ms => new Promise(r => setTimeout(r, ms));
 
   /* ---------------- listening ---------------- */
@@ -22,11 +25,12 @@
   if (synth) { loadVoices(); if (synth.addEventListener) synth.addEventListener('voiceschanged', loadVoices); }
   const langOf = v => v.lang.replace('_', '-').toLowerCase();
   const best = lang => { const l = voiceList.filter(v => langOf(v) === lang.toLowerCase()); return l.find(v => /google|natural|enhanced|premium|siri/i.test(v.name)) || l[0] || null; };
-  // model: for sound practice. Never the Indian voice there: it may say v and w the same way.
+  // model: for sound practice only. Never an Indian device voice there: some say v and w the same way,
+  // which would make a v/w drill unfair. Everything else follows the chosen accent (Indian by default).
   function pickVoice(model) {
     if (!voiceList.length) loadVoices();
     const s = settings();
-    let v = (s.voice && voiceList.find(x => x.voiceURI === s.voice)) || best(ACCENT[s.accent] || 'en-GB');
+    let v = (s.voice && voiceList.find(x => x.voiceURI === s.voice)) || best(ACCENT[s.accent || 'in']);
     if (v && model && langOf(v) === 'en-in') v = null;
     return v || best('en-GB') || best('en-US') || best('en-AU') || (model ? voiceList.find(x => langOf(x) !== 'en-in') : null) || voiceList[0] || null;
   }
