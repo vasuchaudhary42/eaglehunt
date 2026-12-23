@@ -166,6 +166,7 @@ module.exports = {
         ['fewer bugs, fewer meetings', 'less work, less time, less code', 'Count the first kind. Measure the second.'],
         ['fewer than ten people', 'less than ten minutes', 'A length of time, a sum of money or a distance is one measure.'],
         ['fewer bugs (careful writing)', 'less bugs (speech)', 'Both are heard. Write "fewer" in an email or a document.'],
+        ['very few bugs', 'very little time', 'Never "very less". "Less" compares, so it cannot follow "very".'],
       ],
       tip: 'Test: would you ask "how many" or "how much"? How many bugs: fewer. How much work: less.',
     },
@@ -200,9 +201,10 @@ module.exports = {
       habit: true,
     },
     {
-      wrong: 'How much members are in your team?',
-      right: 'How many members are in your team?',
-      note: 'Members can be counted, so: how many.',
+      wrong: 'We have very less time for testing.',
+      right: 'We have very little time for testing.',
+      note: 'A habit. "Less" compares: less time than last sprint. After "very", say "little" for a mass and "few" for a plural: very little time, very few testers.',
+      habit: true,
     },
     {
       wrong: 'We have much work this week.',
@@ -481,7 +483,7 @@ module.exports = {
       need: [
         { label: 'The bugs: "a lot of" or "many"', any: ['a lot of bugs', 'many bugs', 'lots of bugs', 'plenty of bugs', 'so many bugs', 'too many bugs', 'quite a few bugs', 'several bugs', 'a number of bugs'] },
         { label: 'The fixed ones: "a few" or "some"', any: ['a few', 'some', 'a couple', 'several', 'most', 'half', 'many of them'] },
-        { label: 'The time: "not much", "not enough", "little" or "no time"', any: ['much time', 'enough time', 'little time', 'no time', 'any time', 'out of time', 'short of time'] },
+        { label: 'The time: "not much", "not enough", "little" or "no time"', any: ['much time', 'enough time', 'little time', 'no time', 'any time', 'out of time', 'short of time', 'short on time', 'time is short', 'time is tight', 'tight on time', 'more time', 'time left'] },
       ],
       avoid: [
         { label: '"Much" does not go with a plural like "bugs"', any: ['much bugs'] },

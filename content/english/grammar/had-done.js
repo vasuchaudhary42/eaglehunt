@@ -263,7 +263,7 @@ module.exports = {
       t: 'fix',
       stage: 2,
       wrong: 'I wish I would have applied for that role.',
-      answers: ['I wish I had applied for that role.'],
+      answers: ['I wish I had applied for that role.', "I wish I'd applied for that role.", 'If only I had applied for that role.'],
       why: 'A regret about the past takes "had" and the third form after "wish", not "would have".',
     },
     {
@@ -471,7 +471,7 @@ module.exports = {
       need: [
         {
           label: '"I wish" or "If only", then had + third form: "we had taken"',
-          re: "\\b(wish|if only) (that )?((we|i|someone|somebody|they|the team) had|we'd|i'd|they'd) (taken|made|kept|run|done|created|saved|checked|backed|thought|planned|asked)\\b",
+          re: "\\b(wish|if only) (that )?((we|i|someone|somebody|they|the team) had|we'd|i'd|they'd) (taken|made|kept|run|done|created|saved|checked|backed|thought|planned|asked|had|remembered|insisted|tested|exported|stored|copied)\\b",
         },
       ],
       avoid: [

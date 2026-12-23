@@ -56,7 +56,7 @@ module.exports = {
     ['the doer acts: time or reason', '-ing ..., + main sentence', 'Looking at the logs, I found the cause.'],
     ['an earlier, finished action', 'Having + third form ...,', 'Having checked the logs, I restarted the service.'],
     ['it is done to the doer', 'third form ...,', 'Written in Go, the service starts fast.'],
-    ['with a joining word', 'before, after, while, since + -ing', 'Before merging, run the tests.'],
+    ['with a joining word', 'before, after, while, when, since + -ing', 'Before merging, run the tests.'],
     ['with a joining word', 'once, if, when, unless, as + third form', 'Once deployed, the change cannot be undone.'],
     ['not', 'Not + -ing', 'Not knowing the codebase, I asked Asha.'],
     ['a result, at the end', '..., + -ing', 'The service crashed, causing a 20-minute outage.'],
@@ -81,8 +81,8 @@ module.exports = {
       not: 'Comparing with last month, latency is down.',
     },
     {
-      r: 'A joining word makes the link clear. Before, after, while and since take -ing; once, if, when, unless and as take the third form.',
-      ex: ['Before merging, run the tests.', 'While testing, I found two bugs.', 'Once deployed, the change cannot be rolled back.', 'As discussed, I have updated the plan.'],
+      r: 'A joining word makes the link clear. Before, after, while, when and since take -ing; once, if, when, unless and as take the third form.',
+      ex: ['Before merging, run the tests.', 'When deploying, check the logs.', 'Once deployed, the change cannot be rolled back.', 'As discussed, I have updated the plan.'],
       not: 'While testing the fix, the server crashed.',
     },
     {
@@ -290,8 +290,8 @@ module.exports = {
       t: 'fill',
       stage: 2,
       q: 'Before ___ the branch, please run the tests. (merge)',
-      answers: ['merging'],
-      why: 'After before, after, while and since, the verb takes -ing when there is no doer: before merging.',
+      answers: ['merging', 'you merge'],
+      why: 'After before, after, while and since, the verb takes -ing when there is no doer: before merging. With a doer it is a full part: before you merge.',
     },
     {
       t: 'fix',
@@ -388,7 +388,7 @@ module.exports = {
       stage: 2,
       wrong: 'As informed earlier, the server will be down tonight.',
       answers: each(
-        ['As mentioned earlier', 'As I mentioned earlier', 'As I said earlier', 'As we said earlier', 'As stated earlier', 'As noted earlier', 'As announced earlier', 'As I informed you earlier', 'As we informed you earlier', 'As you were informed earlier'],
+        ['As mentioned earlier', 'As I mentioned earlier', 'As I said earlier', 'As we said earlier', 'As stated earlier', 'As noted earlier', 'As announced earlier', 'As I informed you earlier', 'As we informed you earlier', 'As you were informed earlier', 'As discussed earlier', 'As communicated earlier', 'As I told you earlier', 'As we mentioned earlier'],
         [', the server will be down tonight.'],
       ),
       why: '"inform" needs a person, so "As informed" is not complete. "As mentioned", "As discussed" and "As agreed" are the set phrases.',
@@ -508,7 +508,7 @@ module.exports = {
         },
         {
           add: 'in the payment flow',
-          answers: ['Having found the bug in the payment flow, we rolled back the release.'],
+          answers: ['Having found the bug in the payment flow, we rolled back the release.', 'We rolled back the release, having found the bug in the payment flow.'],
           bad: ['Having found the bug, we rolled back the release in the payment flow.'],
         },
         {

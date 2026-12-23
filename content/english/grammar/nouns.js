@@ -65,7 +65,7 @@ module.exports = {
   ],
   rules: [
     {
-      r: 'Some nouns name a mass, not separate things. These uncountable nouns have no plural and never take "a" or "an": information, feedback, advice, software, hardware, equipment, code, documentation, research, training.',
+      r: 'Some nouns name a mass, not separate things. These uncountable nouns have no plural and never take "a" or "an": information, feedback, advice, software, hardware, equipment, code, documentation, research, training, access, progress.',
       ex: ['Thanks for the feedback.', 'We need more information.', 'The software is old.', 'She gave me good advice.'],
       not: 'Thanks for the feedbacks.',
     },
@@ -177,7 +177,7 @@ module.exports = {
   ],
   say: [
     {
-      r: 'The plural -s has three sounds: s after p, t, k and f; iz after s, z, sh, ch and j sounds; z after everything else.',
+      r: 'The plural -s has three sounds. It is s after p, t, k, f and the th of "month". It is iz after s, z, sh, ch and j sounds. It is z after everything else.',
       ex: ['s: tickets, scripts, clicks', 'z: bugs, users, files, APIs', 'iz: branches, classes, pages, patches'],
     },
     {
@@ -217,9 +217,10 @@ module.exports = {
       habit: true,
     },
     {
-      wrong: 'I borrowed my friend laptop for the demo.',
-      right: "I borrowed my friend's laptop for the demo.",
-      note: "The owner needs 's. Without it, the two nouns do not connect.",
+      wrong: 'I have a doubt in the deployment steps.',
+      right: 'I have a question about the deployment steps.',
+      note: 'A habit. Abroad, "a doubt" means that you do not believe something. For a thing you want to ask, say "a question". The same goes for "Any doubts?": say "Any questions?"',
+      habit: true,
     },
     {
       wrong: "All the API's are documented.",
@@ -335,7 +336,7 @@ module.exports = {
       stage: 3,
       t: 'fix',
       wrong: 'The childrens school is a ten-minutes walk from my friend house.',
-      answers: ["The children's school is a ten-minute walk from my friend's house."],
+      answers: ["The children's school is a ten-minute walk from my friend's house.", "The children's school is ten minutes' walk from my friend's house."],
       why: "Both owners take 's: children's, friend's. Before a noun, a number and its unit take no -s: a ten-minute walk.",
     },
     {
@@ -418,7 +419,7 @@ module.exports = {
       stage: 2,
       t: 'fix',
       wrong: 'This is the laptop of Meera.',
-      answers: ["This is Meera's laptop."],
+      answers: ["This is Meera's laptop.", "This laptop is Meera's."],
       why: 'With a person, use \'s: Meera\'s laptop. "Of" is for a part of a thing: the screen of the laptop.',
     },
     {

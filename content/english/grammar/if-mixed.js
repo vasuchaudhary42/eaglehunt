@@ -65,7 +65,7 @@ module.exports = {
       not: 'If we had fixed the leak last month, the server will be stable now.',
     },
     {
-      r: 'In every pattern, "would" stays out of the if half.',
+      r: 'In all of these patterns, "would" stays out of the if half.',
       ex: ['If you had told me, I would know what to do now.'],
       not: 'If you would have told me, I would know what to do now.',
     },
@@ -152,7 +152,7 @@ module.exports = {
     {
       wrong: 'If I had not changed jobs, I would have still been in Chennai today.',
       right: 'If I had not changed jobs, I would still be in Chennai today.',
-      note: '"today" shows that the result is about now. "would have been" would put it in the past.',
+      note: '"today" shows that the result is about now, so "would still be" is the clear form. "would have been" points the listener to the past.',
     },
   ],
   practice: [

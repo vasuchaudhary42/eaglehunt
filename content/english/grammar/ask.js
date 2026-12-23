@@ -64,7 +64,7 @@ module.exports = {
   },
   rules: [
     {
-      r: 'Every question needs a helper verb (auxiliary verb) before the subject: be, do, have, will, can and the like. After a question word, the order is the same.',
+      r: 'A question puts a helper verb (auxiliary verb) before the subject: be, do, have, will, can and the like. After a question word, the order is the same.',
       ex: ['Are you on the call?', 'Why are you late?', 'Where can I find the logs?', 'When will it be ready?'],
       not: 'Why you are late?',
     },

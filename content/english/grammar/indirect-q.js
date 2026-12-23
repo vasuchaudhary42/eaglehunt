@@ -153,7 +153,7 @@ module.exports = {
         ['I am not sure if it works or not.', 'I am not sure whether or not it works.', '"or not" can follow "whether" directly. With "if" it goes to the end.'],
         ['Let me know if you need help.', 'Let me know whether you need help.', 'The first can mean "only if you need it". The second always asks for a yes or a no.'],
       ],
-      tip: 'When in doubt, "whether" is right in every indirect question.',
+      tip: 'When in doubt between the two, choose "whether": it is right wherever "if" is.',
     },
     {
       title: 'Question mark or full stop?',

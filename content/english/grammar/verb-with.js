@@ -199,8 +199,8 @@ module.exports = {
     },
     {
       wrong: 'Please revert at the earliest.',
-      right: 'Please reply as soon as possible.',
-      note: 'In India "revert" means reply. Elsewhere it means go back to an earlier state: "The app reverted to the old version." A reader abroad may not understand it.',
+      right: 'Could you reply by Friday?',
+      note: 'In Indian English "revert" also means reply. Elsewhere it means go back to an earlier state: "The app reverted to the old version." Say "reply", and give a day.',
       habit: true,
     },
     {
@@ -245,7 +245,7 @@ module.exports = {
       q: 'It depends ___ the client.',
       options: ['of', 'on', 'from'],
       answer: 1,
-      why: '"Depend" always takes "on".',
+      why: '"Depend" takes "on" before the thing that decides.',
     },
     {
       t: 'choose',
@@ -371,7 +371,7 @@ module.exports = {
       q: 'A client in London writes: "Please revert the change." What does she want?',
       options: ['The change undone, back to how it was.', 'A reply to her email.', 'A second review of the change.'],
       answer: 0,
-      why: 'In standard English "revert" means go back to an earlier state. Only in India does it mean "reply".',
+      why: 'In standard English "revert" means go back to an earlier state. The meaning "reply" belongs to Indian English, and she may not know it.',
     },
     {
       t: 'choose',
@@ -400,7 +400,7 @@ module.exports = {
       stage: 2,
       q: 'The new squad consists ___ four developers and two testers.',
       answers: ['of'],
-      why: '"Consist" always takes "of".',
+      why: '"Consist" takes "of" before its parts.',
     },
     {
       t: 'fill',
@@ -499,11 +499,12 @@ module.exports = {
     {
       t: 'upgrade',
       stage: 3,
-      ask: 'The last line of an email to a client in Canada. You need their answer soon.',
+      ask: 'The last line of an email to a client in Canada. You need their answer by Friday.',
       plain: 'Kindly revert back at the earliest.',
       answers: [
-        'Please reply as soon as you can.',
         'Could you reply by Friday?',
+        'Could you let me know by Friday?',
+        'Please reply as soon as you can.',
         'Please let me know as soon as possible.',
         'I look forward to your reply.',
       ],
@@ -516,10 +517,10 @@ module.exports = {
       avoid: [
         { label: '"Revert" means go back to an earlier state, not reply', any: ['revert', 'reverting', 'reverted'] },
         { label: '"At the earliest" alone is an Indian habit: say "as soon as you can"', any: ['at the earliest'] },
-        { label: '"Kindly" sounds cold or dated outside India: say "please"', any: ['kindly'] },
+        { label: '"Kindly" reads like an official notice abroad: say "please", or ask with "Could you"', any: ['kindly'] },
       ],
       bad: ['Please revert as soon as you can.', 'Kindly reply as soon as you can.', 'Please reply at the earliest.'],
-      why: 'Abroad, "revert" means go back to an earlier state. Say "reply", and give a time or "as soon as you can".',
+      why: 'Abroad, "revert" means go back to an earlier state. Say "reply". A question with a day ("Could you reply by Friday?") is the clearest request.',
     },
     {
       t: 'upgrade',
@@ -535,7 +536,7 @@ module.exports = {
       need: [
         {
           label: '"discuss" + the thing, or "talk about"',
-          any: ['discuss the', 'discuss a', 'discuss our', 'discuss this', 'discuss that', 'discuss it', 'talk about', 'talk to you about', 'speak to you about', 'speak about', 'chat about', 'talk through', 'go over', 'go through', 'ask you about', 'ask about', 'question about'],
+          re: '\\b(discuss(ing)? (?!about\\b)[a-z]+|talk(ing)? (to you |with you )?about|speak(ing)? (to you |with you )?about|chat (to you |with you )?about|talk through|go over|go through|ask(ing)?( you)? about|questions? about|a word about)\\b',
         },
         {
           label: '"explain" + the thing, then "to me" if you need it',

@@ -479,7 +479,7 @@ module.exports = {
         'Option B is better than option A, and it also costs less.',
       ],
       need: [
-        { label: 'Compare with "than"', any: ['than'] },
+        { label: 'Compare with "than"', any: ['than', 'the better', 'of the two'] },
         { label: '"better", alone or with much, far or a lot', any: ['better'] },
         { label: '"cheaper", or "costs less"', any: ['cheaper', 'costs less', 'cost less', 'costs much less', 'costs a lot less', 'less expensive', 'costs far less'] },
       ],
@@ -502,6 +502,7 @@ module.exports = {
         'I prefer the second design to the first, and Kavita, who is senior to me, agrees.',
         'I prefer the second design to the first, and Kavita, who is more senior than me, agrees.',
         'I prefer the second design over the first, and Kavita, who is senior to me, agrees.',
+        'I prefer the second design over the first, and Kavita, who is more senior than me, agrees.',
       ],
       why: '"Prefer" and "senior" take "to", not "than": prefer A to B, senior to me.',
     },

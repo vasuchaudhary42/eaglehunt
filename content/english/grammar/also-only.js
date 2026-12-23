@@ -439,7 +439,7 @@ module.exports = {
       answers: ['I will join the workshop too.', 'I will also join the workshop.', 'I will join the workshop as well.', 'I will be there too.'],
       need: [
         { label: 'Add yourself with also, too or as well', any: ['also', 'too', 'as well', 'so will i'] },
-        { label: 'Say that you will be there', any: ['join', 'joining', 'be there', 'attend', 'attending', 'come', 'coming', 'be at the workshop', 'be in the workshop', 'so will i'] },
+        { label: 'Say that you will be there', any: ['join', 'joining', 'be there', 'attend', 'attending', 'come', 'coming', 'be at the workshop', 'be in the workshop', 'so will i', 'count me in', 'i am in'] },
       ],
       avoid: [{ label: '"Even I" tells this listener that you are the last person anyone expected', any: ['even i', 'even me', 'even myself'] }],
       bad: ['Even I will join the workshop too.', 'Even I am joining the workshop.', 'I will join the workshop.'],
@@ -458,7 +458,7 @@ module.exports = {
       need: [
         {
           label: 'Say that the data has not arrived',
-          any: ['not received', 'has not arrived', 'has not reached us', 'have not got', 'have not had', 'waiting for', 'have yet to receive', 'did not receive', 'not yet received', 'is still missing', 'has not come', 'has not been shared', 'has not been sent', 'have not seen', 'has not yet arrived', 'not yet arrived'],
+          any: ['not received', 'has not arrived', 'has not reached us', 'have not got', 'have not had', 'waiting for', 'have yet to receive', 'did not receive', 'not yet received', 'is still missing', 'has not come', 'has not been shared', 'has not been sent', 'have not seen', 'has not yet arrived', 'not yet arrived', 'yet to receive', 'yet to arrive', 'do not have', 'not have the', 'pending', 'outstanding', 'awaiting', 'has not reached', 'not come through', 'still not arrived', 'still not received', 'still not reached'],
         },
         { label: 'Use yet, still or so far', any: ['yet', 'still', 'so far'] },
       ],

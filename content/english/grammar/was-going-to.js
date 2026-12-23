@@ -87,8 +87,8 @@ module.exports = {
       ex: ['The build was supposed to finish by six.', 'The vendor was supposed to deliver the laptops last week.', 'I was supposed to be on leave today.'],
     },
     {
-      r: 'Use "due to" with a verb for something on a schedule. It is a little formal. With a noun, say "due on" a day or "due in" a period.',
-      ex: ['The release is due to go out on Friday.', 'She is due to join on 1 March.', 'The report is due on Monday.'],
+      r: 'Use "due to" with a verb for something on a schedule. It is a little formal. For a deadline, say "due on" a day or "due in" a period. Before a noun, "due to" means "because of".',
+      ex: ['The release is due to go out on Friday.', 'She is due to join on 1 March.', 'The report is due on Monday.', 'The call started late due to a power cut. (because of)'],
       not: 'The report is due to Monday.',
     },
     {
@@ -366,6 +366,9 @@ module.exports = {
         'I wanted to send it yesterday, but the VPN was down.',
         'I was about to send it yesterday, but the VPN was down.',
         'I meant to send it yesterday, but the VPN was down.',
+        'I was planning to send it yesterday, but the VPN was down.',
+        'I had planned to send it yesterday, but the VPN was down.',
+        'I tried to send it yesterday, but the VPN was down.',
       ],
       why: 'A past plan that did not happen takes "was going to". "would" alone cannot say this. "would have sent" is also right.',
     },
@@ -434,9 +437,9 @@ module.exports = {
       need: [
         {
           label: 'The past plan: "I was going to finish"',
-          any: ['was going to', 'was planning to', 'was supposed to', 'had planned to', 'was hoping to', 'was meant to', 'was about to'],
+          any: ['was going to', 'was planning to', 'was supposed to', 'had planned to', 'was hoping to', 'was meant to', 'was about to', 'planned to', 'meant to', 'intended to', 'had hoped to', 'was due to', 'was intending to'],
         },
-        { label: 'What changed, after "but"', any: ['but', 'however', 'until', 'when', 'then'] },
+        { label: 'What changed, after "but"', any: ['but', 'however', 'until', 'when', 'then', 'instead', 'so', 'because'] },
         { label: 'Name the production issue', any: ['production', 'prod'] },
       ],
       avoid: [
@@ -465,7 +468,7 @@ module.exports = {
       need: [
         {
           label: 'A soft opening: "I was going to ask", "I was wondering"',
-          any: ['i was going to ask', 'i was wondering', 'i wanted to ask', 'i was hoping to ask', 'i was meaning to ask', 'i have been meaning to ask', 'i was just going to ask', 'i was just wondering', 'i just wanted to ask', 'i was about to ask'],
+          any: ['i was going to ask', 'i was wondering', 'i wanted to ask', 'i was hoping to ask', 'i was meaning to ask', 'i have been meaning to ask', 'i was just going to ask', 'i was just wondering', 'i just wanted to ask', 'i was about to ask', 'i wanted to check', 'i just wanted to check', 'i was going to check', 'i was hoping', 'i wanted to know', 'i was thinking of asking'],
         },
         { label: 'Name the budget', any: ['budget'] },
         { label: 'Say what it is for: two more testers', any: ['testers', 'tester', 'test engineers', 'qa engineers'] },

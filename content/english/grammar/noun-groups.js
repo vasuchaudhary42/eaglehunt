@@ -95,7 +95,7 @@ module.exports = {
       not: 'I have a five years experience in Java.',
     },
     {
-      r: 'A particular owner or doer takes \'s. A kind of thing takes noun + noun. A named person always takes \'s.',
+      r: 'A particular owner or doer takes \'s. A kind of thing takes noun + noun. A named person takes \'s.',
       ex: ["It was the team's decision.", 'Kavita is the team lead.', "We acted on the client's feedback.", 'Every new joiner gets a company laptop.'],
       not: 'This is Meera laptop.',
     },
@@ -112,7 +112,7 @@ module.exports = {
     {
       r: 'After an amount, a group or a part, use "of", not noun + noun: a list of users, a piece of code, the end of the sprint.',
       ex: ['Here is a list of open tickets.', 'This piece of code handles the retry.', 'We release at the end of the sprint.'],
-      not: 'We release at the sprint end.',
+      not: 'This code piece handles the retry.',
     },
     {
       r: 'Two words that describe a noun together take a hyphen before it: a real-time update, a full-time job, an open-source tool. After the verb there is no hyphen.',
@@ -162,7 +162,7 @@ module.exports = {
         ["the team's decision", 'the team lead', 'The team decided it. Or: a kind of lead.'],
         ["the client's feedback", 'client feedback', 'From one client we both know. Or: feedback from clients in general.'],
         ["the user's password", 'user passwords', 'One known user. Or: a kind of data.'],
-        ["Meera's laptop", 'a company laptop', 'A named person always takes \'s.'],
+        ["Meera's laptop", 'a company laptop', 'A named person takes \'s.'],
       ],
       tip: 'If you can name the owner, use \'s. If the first noun only answers "what kind?", use noun + noun.',
     },
@@ -423,10 +423,10 @@ module.exports = {
         'I have five years of experience and have led a four-person team.',
       ],
       need: [
-        { label: '"five years of experience"', any: ['years of experience', 'years experience'] },
+        { label: '"five years of experience"', re: 'years (of )?(\\w+ ){0,3}experience' },
         {
           label: '"a four-member team" or "a team of four"',
-          any: ['four member team', 'team of four', 'four person team', 'four engineers', 'four developers', 'four people'],
+          any: ['four member team', 'team of four', 'four person team', 'four engineer team', 'four developer team', 'four engineers', 'four developers', 'four people', 'four members'],
         },
       ],
       avoid: [
@@ -482,9 +482,77 @@ module.exports = {
       answers: [
         'The workshop was for two days, and the team has five members.',
         'The workshop lasted two days, and the team has five members.',
+        'The workshop was two days long, and the team has five members.',
+        'The workshop was for two days, and it is a five-member team.',
+        'The workshop was a two-day one, and the team has five members.',
       ],
       why: 'With no noun after it, the unit is an ordinary plural: two days, five members.',
       err: true,
+    },
+    {
+      stage: 3,
+      t: 'fix',
+      wrong: 'Senior developer with 6 years experience, leading a 8 members team on a two years migration project.',
+      answers: [
+        'Senior developer with six years of experience, leading an eight-member team on a two-year migration project.',
+        'Senior developer with six years of experience, leading a team of eight on a two-year migration project.',
+        'Senior developer with six years of experience, leading an eight-person team on a two-year migration project.',
+        'Senior developer with six years of experience, leading a team of eight people on a two-year migration project.',
+        "Senior developer with six years' experience, leading an eight-member team on a two-year migration project.",
+        "Senior developer with six years' experience, leading a team of eight on a two-year migration project.",
+        "Senior developer with six years' experience, leading an eight-person team on a two-year migration project.",
+      ],
+      why: 'Three CV fixes: "six years of experience"; "an eight-member team", with "an" before the sound of "eight"; and "a two-year project".',
+    },
+    {
+      stage: 3,
+      t: 'fill',
+      q: 'In an interview: "I have a ___ notice period, so I can join in March." (60 days)',
+      answers: ['60-day', 'sixty-day', 'two-month'],
+      why: 'Before "notice period", the number and the unit join with a hyphen and take no -s: a 60-day notice period. After the verb: my notice period is 60 days.',
+    },
+    {
+      stage: 3,
+      t: 'fix',
+      wrong: "I handled client's escalations and wrote the users guide for Meera team.",
+      answers: [
+        "I handled client escalations and wrote the user guide for Meera's team.",
+        "I handled client escalations and wrote a user guide for Meera's team.",
+        "I handled customer escalations and wrote the user guide for Meera's team.",
+      ],
+      why: "\"Client\" only says what kind of escalations, so no 's. The describer in \"user guide\" takes no -s. Meera is a named owner, so: Meera's team.",
+    },
+    {
+      stage: 3,
+      t: 'upgrade',
+      ask: 'In an interview: "How does your team work?" Say it in standard English.',
+      plain: 'We work in 2 weeks sprints and have 15 minutes stand-up every day.',
+      answers: [
+        'We work in two-week sprints and have a 15-minute stand-up every day.',
+        'We work in two-week sprints, with a 15-minute stand-up every morning.',
+        'Our sprints last two weeks, and we have a 15-minute stand-up every day.',
+        'We work in two-week sprints, and the daily stand-up takes 15 minutes.',
+      ],
+      need: [
+        {
+          label: '"two-week sprints", or "sprints last two weeks"',
+          any: ['two week sprint', 'two week sprints', 'sprints last two weeks', 'sprints are two weeks', 'sprint lasts two weeks', 'sprint is two weeks', 'sprints of two weeks', 'sprints run for two weeks', 'sprints take two weeks', 'sprint every two weeks'],
+        },
+        {
+          label: '"a 15-minute stand-up", or "the stand-up takes 15 minutes"',
+          re: 'fifteen minute (daily |morning |team )?(stand up|standup|stand ups|standups|scrum|call|meeting|sync|catch up)|(takes|lasts|is|for|of|runs for|run for) (about |around |only |just )?fifteen minutes',
+        },
+      ],
+      avoid: [
+        { label: 'Before a noun, the unit takes no -s: a two-week sprint, a 15-minute stand-up', any: ['weeks sprint', 'weeks sprints', 'minutes stand up', 'minutes standup', 'minutes daily', 'minutes scrum', 'minutes call', 'minutes meeting'] },
+        { label: 'One stand-up needs "a": a 15-minute stand-up', any: ['have 15 minute', 'do 15 minute', 'with 15 minute'] },
+      ],
+      bad: [
+        'We work in two weeks sprints and have a 15-minute stand-up every day.',
+        'We work in two-week sprints and have a 15 minutes stand-up every day.',
+        'We work in two-week sprints and have 15-minute stand-up every day.',
+      ],
+      why: 'Before a noun, the number and unit lose the -s: two-week sprints, a 15-minute stand-up. After a verb they are plain plurals: the sprint lasts two weeks.',
     },
   ],
   tasks: [

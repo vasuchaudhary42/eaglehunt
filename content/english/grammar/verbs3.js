@@ -125,7 +125,7 @@ module.exports = {
       not: 'I sended the build and spended an hour on the tests.',
     },
     {
-      r: 'The past of "lead" is spelt "led", with three letters, and it rhymes with "red". Writing "lead" for the past is the most common verb mistake on a CV.',
+      r: 'The past of "lead" is spelt "led", with three letters, and it rhymes with "red". Writing "lead" for the past is one of the most common verb mistakes on a CV.',
       ex: ['I led a team of five from 2021 to 2023.', 'She has led two migrations.'],
       not: 'I lead a team of five from 2021 to 2023.',
     },
@@ -149,7 +149,7 @@ module.exports = {
       ex: ['a known issue', 'a broken build', 'a hidden field', 'a built-in function'],
     },
     {
-      r: 'British and American English differ in a few verbs. British has learnt, spelt and burnt, where American has learned, spelled and burned. American also uses "gotten" as the third form of "get". Both sets are correct.',
+      r: 'British and American English differ in a few verbs. British English has learnt, spelt and burnt beside learned, spelled and burned; American keeps the -ed forms. American also uses "gotten" as the third form of "get". All are correct.',
       ex: ['I have learnt a lot here. (British)', 'I have learned a lot here. (American)', 'The page has gotten slower. (American)'],
       more: true,
     },
@@ -431,6 +431,7 @@ module.exports = {
       stage: 2,
       tiles: ['the', 'old', 'config', 'was', 'overwritten', 'by', 'the', 'script'],
       answers: ['The old config was overwritten by the script.'],
+      also: ['The script was overwritten by the old config.'],
       why: 'After "was" comes the third form. "overwrite" changes like "write": overwrote, overwritten.',
     },
     {

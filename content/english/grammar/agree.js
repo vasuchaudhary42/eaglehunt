@@ -186,7 +186,7 @@ module.exports = {
       ex: ['works, tests, asks (s)', 'runs, needs, fails, plays (z)', 'fixes, pushes, manages, releases (iz)'],
     },
     {
-      r: 'Three common verbs change their vowel too: "does" is "DUZ", "says" is "SEZ", and "has" ends in a z sound.',
+      r: 'Two common verbs change their vowel too: "does" is "DUZ" and "says" is "SEZ". "has" ends in a z sound.',
       ex: ['It does not work. (DUZ)', 'She says it is ready. (SEZ)', 'He has access. (haz)'],
     },
     {

@@ -6,7 +6,7 @@ module.exports = {
   title: 'I was working',
   level: 'next',
   needs: ['past', 'doing'],
-  hook: 'was or were + -ing is the background: what was going on. The past simple is the event: what happened. Never use it for a habit or a finished period.',
+  hook: 'was or were + -ing is the background: what was going on. The past simple is the event: what happened. Not for a past habit or a finished period.',
   use: 'To say what was in progress at a past moment, and to set the scene of a story or an incident report.',
   anim: {
     kind: 'time',
@@ -422,8 +422,8 @@ module.exports = {
         'The API went down while we were migrating the database.',
       ],
       need: [
-        { label: 'The background with were + -ing: "were migrating"', any: ['were migrating', 'was migrating', 'were running', 'were moving', 'was running'] },
-        { label: 'The sudden event in the past simple: "went down"', any: ['went down', 'crashed', 'failed', 'stopped', 'dropped'] },
+        { label: 'The background with were + -ing: "were migrating"', any: ['were migrating', 'was migrating', 'were running', 'were moving', 'was running', 'were in the middle of', 'was in the middle of', 'were still migrating', 'were busy migrating', 'were doing', 'were carrying out', 'was in progress', 'was under way'] },
+        { label: 'The sudden event in the past simple: "went down"', any: ['went down', 'crashed', 'failed', 'stopped', 'dropped', 'went offline', 'began', 'started', 'broke', 'timed out', 'became unavailable', 'fell over'] },
       ],
       avoid: [{ label: 'The sudden event takes no -ing', any: ['was going down', 'was crashing', 'was failing'] }],
       bad: ['We migrated the database and the API was going down.', 'We migrated the database and suddenly the API went down.'],

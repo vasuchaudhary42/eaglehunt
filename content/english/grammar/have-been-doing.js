@@ -14,7 +14,7 @@ module.exports = {
       {
         tab: 'Now only',
         say: 'I am working on the report.',
-        note: 'The present continuous shows what is going on now. It cannot say since when: it never takes "since".',
+        note: 'The present continuous shows what is going on now. It cannot say since when, or for how long.',
         marks: [{ k: 'span', from: -1, to: 1, label: 'going on now' }],
       },
       {
@@ -61,7 +61,7 @@ module.exports = {
       not: 'She has been testing since three hours.',
     },
     {
-      r: 'The present continuous (I am working) shows only what is going on now. It cannot say how long, so it never takes "since", or "for" up to now.',
+      r: 'The present continuous (I am working) shows only what is going on now. It cannot say how long, so it does not take "since", or "for" up to now.',
       ex: ['I am working on the report. (now)', 'I have been working on the report since nine. (from nine until now)'],
       not: 'I am working on the report since nine.',
     },
@@ -198,7 +198,7 @@ module.exports = {
     {
       wrong: 'How long you are working here?',
       right: 'How long have you been working here?',
-      note: '"How long" up to now takes "have been". In a question, "have" comes before "you".',
+      note: '"How long" up to now takes "have been", and "have" comes before "you". The same goes for "Since when have you been working here?"',
       habit: true,
     },
     {
@@ -245,14 +245,14 @@ module.exports = {
     {
       t: 'fix',
       stage: 2,
-      wrong: 'She is preparing the slides since morning.',
+      wrong: 'She is preparing the slides since this morning.',
       answers: [
-        'She has been preparing the slides since morning.',
         'She has been preparing the slides since this morning.',
+        'She has been preparing the slides since morning.',
         'She has been preparing the slides since the morning.',
         'She has been preparing the slides all morning.',
       ],
-      why: 'The present continuous never takes "since". From morning until now takes "has been preparing".',
+      why: 'The present continuous cannot say how long. From this morning until now takes "has been preparing".',
     },
     {
       t: 'order',
@@ -371,9 +371,14 @@ module.exports = {
     {
       t: 'fix',
       stage: 2,
-      wrong: 'We are testing this build from Monday.',
-      answers: ['We have been testing this build since Monday.', 'Since Monday we have been testing this build.'],
-      why: 'From Monday until now takes "have been testing". "from" needs an end, so the starting point takes "since".',
+      wrong: 'We are testing this build from last Monday.',
+      answers: [
+        'We have been testing this build since last Monday.',
+        'Since last Monday we have been testing this build.',
+        'We have been testing this build since Monday.',
+        'We have tested this build since last Monday.',
+      ],
+      why: 'From last Monday until now takes "have been testing", and the starting point takes "since". "We are testing it from Monday" is right only for a plan that starts next Monday.',
     },
     {
       t: 'fix',
@@ -467,14 +472,14 @@ module.exports = {
     {
       t: 'fix',
       stage: 3,
-      wrong: 'Hi Meera, I am working on the report since morning. I have been finished two sections, and I am knowing the numbers for the third.',
+      wrong: 'Hi Meera, I am working on the report since this morning. I have been finished two sections, and I am knowing the numbers for the third.',
       answers: [
-        'Hi Meera, I have been working on the report since morning. I have finished two sections, and I know the numbers for the third.',
         'Hi Meera, I have been working on the report since this morning. I have finished two sections, and I know the numbers for the third.',
+        'Hi Meera, I have been working on the report since morning. I have finished two sections, and I know the numbers for the third.',
         'Hi Meera, I have been working on the report since the morning. I have finished two sections, and I know the numbers for the third.',
         'Hi Meera, I have been working on the report all morning. I have finished two sections, and I know the numbers for the third.',
       ],
-      why: 'Since morning until now: have been working. A count of finished work: have finished, with no "been". "know" is a state: I know.',
+      why: 'From this morning until now: have been working. A count of finished work: have finished, with no "been". "know" is a state: I know.',
     },
     { t: 'say', stage: 3, text: "I've been working here for four years, and I've been leading the team since March." },
   ],

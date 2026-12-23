@@ -86,7 +86,7 @@ module.exports = {
       not: 'The job restarts automatic.',
     },
     {
-      r: 'An opposite takes un-, in-, im-, il- or ir-, and each word has its own. Write im- before p and m, il- before l, and ir- before r.',
+      r: 'An opposite takes un- or in-, and each word has its own. "in-" turns into im- before p and m, il- before l, and ir- before r. Many such words still take un-: unpaid, unlikely, unreliable.',
       ex: ['The build is unstable.', 'The total is incorrect.', 'That is impossible in one sprint.', 'The data is incomplete.'],
       not: 'The total is uncorrect.',
     },
@@ -229,7 +229,7 @@ module.exports = {
   practice: [
     {
       t: 'choose',
-      stage: 1,
+      stage: 2,
       q: 'We need a ___ by Friday.',
       options: ['decide', 'decision', 'decisive'],
       answer: 1,
@@ -238,10 +238,10 @@ module.exports = {
     {
       t: 'choose',
       stage: 1,
-      q: 'The new cache is very ___.',
-      options: ['efficiency', 'efficiently', 'efficient'],
-      answer: 2,
-      why: 'After "is very", the place is for a describing word: the adjective "efficient".',
+      q: '"The fix was effective, but it was not efficient." What does the speaker mean?',
+      options: ['It was quick, but it did not solve the problem.', 'It solved the problem, but it cost too much time or money.', 'It solved the problem quickly and cheaply.'],
+      answer: 1,
+      why: 'Two adjectives, two meanings. "Effective": it worked. "Efficient": it used little time or money. Both stand after "was", the place for a describing word.',
     },
     {
       t: 'match',
@@ -252,7 +252,7 @@ module.exports = {
     },
     {
       t: 'fill',
-      stage: 1,
+      stage: 2,
       q: 'After the fix, the service runs ___. (reliable)',
       answers: ['reliably'],
       why: 'The word says how the service runs, so it is the adverb: reliable, reliably.',
@@ -300,7 +300,7 @@ module.exports = {
       stage: 2,
       left: ['stable', 'correct', 'possible', 'legal', 'regular'],
       right: ['un-', 'in-', 'im-', 'il-', 'ir-'],
-      why: 'im- before p, il- before l, ir- before r. Between un- and in-, each word has its own.',
+      why: '"in-" turns into im- before p, il- before l and ir- before r. Between un- and in-, each word has its own: unstable, but incorrect.',
     },
     {
       t: 'fill',
@@ -356,14 +356,14 @@ module.exports = {
     },
     {
       t: 'match',
-      stage: 2,
+      stage: 1,
       left: ['disable', 'misconfigure', 'non-technical', 'reusable', 'unstable'],
       right: ['switch off', 'set up wrongly', 'not of the technical kind', 'can be used again', 'not steady'],
       why: 'dis- reverses, mis- is wrongly, non- is not that kind, -able is "can be", un- is the opposite.',
     },
     {
       t: 'choose',
-      stage: 2,
+      stage: 1,
       q: 'Sorry, I am ___ to join the call on Friday.',
       options: ['disable', 'enable', 'unable'],
       answer: 2,

@@ -104,7 +104,7 @@ module.exports = {
       not: '"Could I leave early?" "Yes, you could."',
     },
     {
-      r: 'A softer way to ask permission is "Is it OK if I" or "Do you mind if I", with the present. "Would you mind if I" takes the past form, and is softer still.',
+      r: 'A softer way to ask permission is "Is it OK if I" or "Do you mind if I", with the present. In careful English "Would you mind if I" takes the past form, and it is softer still.',
       ex: ['Is it OK if I work from home tomorrow?', 'Do you mind if I record this call?', 'Would you mind if I joined ten minutes late?'],
     },
     {
@@ -127,7 +127,7 @@ module.exports = {
       more: true,
     },
     {
-      r: '"please" is lightest at the end of a question. "Could you please" is a little more formal, and right for clients. "kindly" is correct English, but abroad it reads like an official notice.',
+      r: '"please" is lightest at the end of a question. "Could you please" is a little more formal, and right for clients. "kindly" is correct English, but abroad it reads like an official notice. "Will you ...?" can sound impatient: "Could you" is safer.',
       ex: ['Could you send it today, please?', 'Could you please send the signed copy?'],
       more: true,
     },
@@ -156,11 +156,11 @@ module.exports = {
       cols: ['a request: you act', 'permission: I act'],
       rows: [
         ['Would you mind sharing your screen?', 'Do you mind if I share my screen?', 'After "mind": -ing when you act. "if I" + verb when I act.'],
-        ['Would you mind waiting five minutes?', 'Would you mind if I joined five minutes late?', 'After "Would you mind if I", the verb takes its past form: joined.'],
+        ['Would you mind waiting five minutes?', 'Would you mind if I joined five minutes late?', 'After "Would you mind if I", careful English uses the past form: joined.'],
         ['Could you book the room?', 'Could I book the room?', 'One word changes who acts.'],
         ['"Not at all." (I will do it.)', '"Not at all. Go ahead." (You may.)', 'Both times the friendly answer is a "no": "No, I do not mind."'],
       ],
-      tip: 'A bare "Yes" to a "mind" question means "Yes, I mind". Say "Not at all" or "No problem".',
+      tip: 'A bare "Yes" to a "mind" question can be heard as "Yes, I mind". Say "Not at all" or "No problem".',
     },
     {
       title: 'How long should the question be?',
@@ -426,6 +426,8 @@ module.exports = {
         'Would you mind checking my pull request, and would you be able to merge it today?',
         'Do you mind checking my pull request, and can you merge it today?',
         'Do you mind checking my pull request, and could you merge it today?',
+        'Would you mind checking my pull request, and will you be able to merge it today?',
+        'Would you mind checking my pull request, and could you please merge it today?',
       ],
       why: 'After "mind" comes -ing: checking. And "can" never stands with "able": can you merge.',
     },
@@ -456,7 +458,7 @@ module.exports = {
         { label: 'Say by when: Thursday', any: ['thursday'] },
       ],
       avoid: [
-        { label: '"do the needful" names no action, and "kindly" reads like a notice abroad', any: ['needful', 'kindly'] },
+        { label: '"do the needful" names no action, and "kindly" reads like an official notice abroad', any: ['needful', 'kindly'] },
         { label: 'It is "access to", not "access of"', any: ['access of'] },
       ],
       bad: [
@@ -481,7 +483,7 @@ module.exports = {
       need: [
         {
           label: 'Ask with a question: "Could you", "Would you be able to"',
-          any: ['could you', 'can you', 'would you', 'would it be possible', 'wondering if', 'is it possible', "i'd appreciate", 'i would appreciate', 'do you think you could', 'will you be able'],
+          any: ['could you', 'can you', 'would you', 'would it be possible', 'wondering if', 'is it possible', "i'd appreciate", 'i would appreciate', 'do you think you could', 'will you be able', 'could i', 'can i', 'may i', 'could we', 'can we', 'i was hoping', "i'd like", 'i would like'],
         },
         { label: 'Say by when: Friday', any: ['friday'] },
         { label: 'Name the thing: the design doc', any: ['design doc', 'design document', 'the doc', 'the document'] },
@@ -489,6 +491,7 @@ module.exports = {
       avoid: [
         { label: 'To an engineer "revert" means "undo": say "reply" or "get back to me"', any: ['revert', 'revert back'] },
         { label: 'Give the day, not "at the earliest" or "ASAP"', any: ['at the earliest', 'asap', 'earliest'] },
+        { label: '"kindly" reads like an official notice abroad: the question is polite enough', any: ['kindly'] },
       ],
       bad: [
         'Please revert on the design doc by Friday.',
@@ -511,7 +514,7 @@ module.exports = {
       need: [
         {
           label: 'Ask permission: "Could I", "Is it OK if I", "I\'d like to"',
-          any: ['could i', 'can i', 'may i', 'is it ok if', 'is it all right if', 'is it alright if', 'is it fine if', 'would it be ok', 'would it be all right', 'would it be alright', 'would it be fine', 'would it be possible', "i'd like to", 'i would like to', 'do you mind if', 'would you mind if', 'is that ok', 'is it possible'],
+          any: ['could i', 'can i', 'may i', 'is it ok if', 'is it all right if', 'is it alright if', 'is it fine if', 'would it be ok', 'would it be all right', 'would it be alright', 'would it be fine', 'would it be possible', "i'd like to", 'i would like to', 'do you mind if', 'would you mind if', 'is that ok', 'is it possible', 'wondering if', 'i was hoping', 'would that be ok', 'would that be all right', 'would that be alright', 'would that be fine', 'is that all right', 'is that alright', 'is that fine', 'would you be ok', 'are you ok with'],
         },
         { label: 'Say which day: Friday', any: ['friday'] },
       ],
@@ -533,7 +536,7 @@ module.exports = {
       need: [
         {
           label: 'Offer with "Would you like me to", "Shall I" or "I can"',
-          any: ['would you like me to', 'shall i', 'should i', 'i can send', 'i can share', 'i will send', 'i will share', 'do you want me to', 'let me send', 'let me share', 'i could send', 'i could share', 'happy to send', 'happy to share', 'glad to send'],
+          any: ['would you like', 'shall i', 'should i', 'i can', 'i will', 'i could', 'do you want me to', 'want me to', 'let me', 'happy to', 'glad to', 'can i send', 'could i send', 'may i send', 'can i share', 'could i share'],
         },
         { label: 'Name the thing: the recording', any: ['recording'] },
       ],
@@ -552,9 +555,9 @@ module.exports = {
         "Sorry, I'm on the incident call until five. I can look at it this evening.",
       ],
       need: [
-        { label: 'Open softly: "Sorry" or "I\'m afraid"', any: ['sorry', 'i am afraid', 'afraid i', 'unfortunately', 'i wish i could', "i'd love to", 'i would love to'] },
-        { label: 'Give the reason: the incident call', any: ['incident', 'until five', 'till five', 'on a call', 'on call'] },
-        { label: 'Offer what you can do, with a time', any: ['tomorrow', 'after five', 'this evening', 'tonight', 'later today', 'once the call', 'after the call', 'after that', 'by six', 'after the incident', 'once the incident'] },
+        { label: 'Open softly: "Sorry" or "I\'m afraid"', any: ['sorry', 'i am afraid', 'afraid i', 'unfortunately', 'i wish i could', "i'd love to", 'i would love to', 'apologies'] },
+        { label: 'Give the reason: the incident call', any: ['incident', 'until five', 'till five', 'until 5pm', 'till 5pm', 'on a call', 'on call', 'on the call', 'in a call', 'tied up'] },
+        { label: 'Offer what you can do, with a time', any: ['tomorrow', 'after five', 'this evening', 'tonight', 'later today', 'once the call', 'after the call', 'after that', 'by six', 'after the incident', 'once the incident', 'first thing', 'in the morning', 'at five', 'at six', 'end of the day', 'end of day', 'monday'] },
       ],
       avoid: [{ label: '"Not possible" sounds like a closed door', any: ['not possible', 'no time', 'impossible'] }],
       bad: ['Not possible today, I am busy.', 'Sorry, not possible today.', 'No, I am on the incident call.'],

@@ -125,8 +125,8 @@ module.exports = {
       more: true,
     },
     {
-      r: 'would, could, should, might and "had done" do not move back again. In speech the past simple often stays as it is.',
-      ex: ['"I could help." He said he could help.', '"I sent it." He said he sent it. / He said he had sent it.'],
+      r: 'would, could, should, might and "had done" do not move back again. "must" may stay, or become "had to". In speech the past simple often stays as it is.',
+      ex: ['"I could help." He said he could help.', '"You must reset it." She said I must reset it. / She said I had to reset it.', '"I sent it." He said he sent it. / He said he had sent it.'],
       more: true,
     },
   ],
@@ -327,6 +327,11 @@ module.exports = {
         'She asked what time the meeting starts.',
         'She asked what time the meeting started.',
         'She asked me what time the meeting would start.',
+        'She asked what time the meeting would start.',
+        'She asked me when the meeting would start.',
+        'She asked when the meeting starts.',
+        'She asked when the meeting started.',
+        'She asked when the meeting would start.',
       ],
       why: 'After a question word in a report, use normal order: no "does", and the verb takes its ending back.',
     },
@@ -449,7 +454,7 @@ module.exports = {
         },
         {
           label: 'Rohan is "he" in your report: he will send',
-          any: ['he will send', 'he would send', "he'd send", 'he is going to send', 'he is sending', 'he will be sending', 'he plans to send', 'he can send', 'he will share', 'he would share', 'he will push', 'he would push', 'he will have', 'he will deliver', 'to send the fix'],
+          any: ['he will send', 'he would send', "he'd send", 'he is going to send', 'he is sending', 'he will be sending', 'he plans to send', 'he can send', 'he will share', 'he would share', 'he will push', 'he would push', 'he will have', 'he will deliver', 'to send the fix', 'the fix will be', 'the fix would be', 'the fix is coming', 'we will get the fix', 'we will have the fix', 'he will get'],
         },
       ],
       avoid: [

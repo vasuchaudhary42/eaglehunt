@@ -96,7 +96,7 @@ module.exports = {
       ex: ['There is a bug on the page. It is in the search box.', 'There is a new joiner on our team. She is from Kochi.'],
     },
     {
-      r: 'For the time, the day, the weather and a distance, use "it". Before an adjective, use "it"; before a noun, use "there".',
+      r: 'For the time, the day, the weather and a distance, use "it". "It" also takes a describing word (noisy, late). "There" brings in a thing (noise, a delay).',
       ex: ["It is ten o'clock.", 'It is a long way to the client site.', 'It was noisy in the office.', 'There was a lot of noise in the office.'],
       not: 'It is a lot of traffic today.',
     },
@@ -494,6 +494,11 @@ module.exports = {
             'we have two',
             'two tests in the nightly build are failing',
             'two tests in the nightly build failed',
+            'tests are failing',
+            'tests failed',
+            'tests have failed',
+            'two failures',
+            'two test failures',
           ],
         },
         { label: 'Name it with "the": the nightly build', any: ['the nightly build', 'the nightly', "last night's build", 'our nightly build'] },
@@ -516,7 +521,7 @@ module.exports = {
       need: [
         {
           label: 'Start the question with "Is there", "Are there" or "Do you have"',
-          re: '(is there|are there|if there is|whether there is|if there are|whether there are) (an?|any|some) |(do|if|whether) (you|we) have (an?|any|some) |(has|have) there been ',
+          re: '(is there|are there|if there is|whether there is|if there are|whether there are) (an?|any|some|news|anything|more|further) |(do|if|whether) (you|we) have (an?|any|some|news|anything|more|further) |(has|have) there been ',
         },
         { label: 'Name the ticket', any: ['ticket', '4521'] },
       ],

@@ -41,7 +41,7 @@ module.exports = {
         blocks: [['who', 'the fix'], ['small', 'might'], ['neg', 'not'], ['verb', 'work']],
         end: '.',
         say: 'The fix might not work.',
-        note: 'Perhaps not. "may not" fits too. "could not" does not fit: it means "was impossible".',
+        note: 'Perhaps not. "may not" fits too. "could not" does not fit: it says "impossible".',
       },
       {
         tab: 'Impossible',
@@ -120,7 +120,7 @@ module.exports = {
       ex: ['I can see your screen now.', 'Can everyone hear me?', 'I could hear you, but I could not see the slides.'],
     },
     {
-      r: '"maybe" in one word starts a sentence. "may be" in two words is "may" with the verb "be". If "might be" fits, write two words.',
+      r: '"maybe" in one word usually starts a sentence. "may be" in two words is "may" with the verb "be". If "might be" fits, write two words.',
       ex: ['Maybe the cache is stale.', 'The cache may be stale.'],
       not: 'The cache maybe stale.',
     },
@@ -235,7 +235,7 @@ module.exports = {
     {
       wrong: 'Am I audible? Is my screen visible?',
       right: 'Can you hear me? Can you see my screen?',
-      note: 'Understood in India, and rare elsewhere. With hear and see, English asks with "can".',
+      note: '"Am I audible?" is understood in India, and rare elsewhere. "Is my screen visible?" is fine, but with hear and see most speakers ask with "can".',
       habit: true,
     },
     {
@@ -440,7 +440,7 @@ module.exports = {
       stage: 2,
       q: 'It ___ a cache problem. (maybe / may be)',
       answers: ['may be', 'might be', 'could be'],
-      why: 'A verb is needed here, so two words: "may be", like "might be". The one word "maybe" starts a sentence: "Maybe it is a cache problem."',
+      why: 'A verb is needed here, so two words: "may be", like "might be". The one word "maybe" usually starts a sentence: "Maybe it is a cache problem."',
     },
     {
       t: 'fill',
@@ -462,7 +462,7 @@ module.exports = {
       need: [
         {
           label: 'Say that you did it: "managed to", "was able to", or the plain past',
-          any: ['managed to', 'was able to', 'were able to', 'finally able to', 'just able to', 'completed', 'finished', 'succeeded in', 'got the migration done', 'got it done', 'is done', 'is complete', 'went through'],
+          any: ['managed to', 'was able to', 'were able to', 'finally able to', 'just able to', 'completed', 'finished', 'succeeded in', 'got the migration', 'got it done', 'got it through', 'is done', 'is complete', 'went through', 'migrated', 'finally', 'successfully'],
         },
         { label: 'Say when: last night', any: ['last night', 'yesterday evening', 'late yesterday', 'yesterday'] },
       ],
@@ -486,7 +486,7 @@ module.exports = {
         'I will be on leave on Monday and Tuesday, so Farhan will look after the release.',
       ],
       need: [
-        { label: 'Your leave, as a real plan', any: ['on leave', 'be off', 'be away', 'be out', 'am off', 'am away', 'am out', 'taking leave', 'out of office', 'out of the office', 'not be in', 'not be working', 'not be available'] },
+        { label: 'Your leave, as a real plan', any: ['on leave', 'be off', 'be away', 'be out', 'am off', 'am away', 'am out', 'taking leave', 'out of office', 'out of the office', 'not be in', 'not be working', 'not be available', 'tuesday off', 'days off', 'on holiday', 'on vacation', 'not be at work', 'not working'] },
         { label: 'Who covers: Farhan', any: ['farhan'] },
       ],
       avoid: [
@@ -513,10 +513,10 @@ module.exports = {
       ],
       need: [
         { label: 'Ask about the sound with "hear me"', any: ['hear me'] },
-        { label: 'Ask about the screen with "see"', any: ['see my screen', 'see the screen', 'see it', 'see my slides', 'see the slides', 'see this', 'see my shared screen'] },
+        { label: 'Ask about the screen: "Can you see my screen?"', any: ['see my screen', 'see the screen', 'see it', 'see my slides', 'see the slides', 'see this', 'see my shared screen', 'my screen', 'the screen', 'my slides'] },
       ],
-      avoid: [{ label: '"Am I audible?" is a habit in India: ask "Can you hear me?"', any: ['audible', 'visible'] }],
-      bad: ['Hello, am I audible? Can you see my screen?', 'Can you hear me? Is my screen visible?'],
+      avoid: [{ label: '"Am I audible?" is a habit in India: ask "Can you hear me?"', any: ['audible'] }],
+      bad: ['Hello, am I audible? Can you see my screen?', 'Am I audible to everyone? Is my screen visible?', 'Can you see my screen?'],
       why: 'With hear and see, English asks with "can". "Am I audible?" is understood in India and rare elsewhere.',
     },
     {

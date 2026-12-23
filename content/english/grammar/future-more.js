@@ -73,7 +73,7 @@ module.exports = {
       not: 'By Friday I will have finish the report.',
     },
     {
-      r: '"by" gives a deadline: not later than. "until", or "till", gives the end of an activity that goes on. A deadline never takes "until" or "till".',
+      r: '"by" gives a deadline: not later than. "until", or "till", gives the end of an activity that goes on. A deadline does not take "until" or "till".',
       ex: ["I'll have finished it by Friday.", "I'll be working on it until Friday.", 'Please send it by five.'],
       not: 'I will finish it till Friday.',
     },
@@ -138,7 +138,7 @@ module.exports = {
         ['Please reply by five.', 'I am in meetings until five.', 'The latest moment for one action. How long something lasts.'],
         ["We'll have moved by June.", "We'll stay in this office until June.", 'Finished before June. It continues up to June.'],
       ],
-      tip: '"till" means "until". So "I will send it till Friday" does not work: a deadline takes "by".',
+      tip: '"till" means "until". So "I will send it till Friday" does not work: a deadline takes "by". With "not", "until" means "not before": "It won\'t be ready until Friday."',
     },
   ],
   say: [
@@ -417,7 +417,7 @@ module.exports = {
       need: [
         {
           label: 'Start with "Will you be", then an -ing form: "Will you be joining"',
-          re: '\\bwill you be (joining|attending|coming|able to join|able to attend|able to come|there|free|available|at|in|on|sitting in|dropping in|taking part|present)\\b',
+          re: '\\bwill you be (\\w+ing|able to join|able to attend|able to come|there|free|available|at|in|on|sitting in|dropping in|taking part|present)\\b',
         },
         { label: 'Name the demo', any: ['demo'] },
       ],

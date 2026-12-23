@@ -369,7 +369,7 @@ module.exports = {
       t: 'fill',
       stage: 2,
       q: 'Make sure the tests ___ before you merge. (pass)',
-      answers: ['pass', 'have passed'],
+      answers: ['pass', 'have passed', 'are passing', 'all pass'],
       why: 'After "Make sure", use a present form, even for the future: make sure the tests pass. Not "will pass".',
     },
     {
@@ -398,9 +398,9 @@ module.exports = {
       need: [
         {
           label: 'Make it a question: "Could you", "Can you", "Would you" or "If you could"',
-          any: ['could you', 'can you', 'would you', 'if you could', 'would it be possible', 'is it possible', 'could i', 'can i', 'may i', 'i was wondering if', 'i would appreciate it if', 'i would be grateful if', 'do you think you could'],
+          any: ['could you', 'can you', 'would you', 'if you could', 'would it be possible', 'is it possible', 'could i', 'can i', 'may i', 'i was wondering if', 'i would appreciate it if', 'i would be grateful if', 'do you think you could', 'do you mind', 'any chance you could', 'would you mind'],
         },
-        { label: 'Say what you need: the staging logs', any: ['staging logs'] },
+        { label: 'Say what you need: the staging logs', any: ['staging logs', 'logs from staging', 'logs for staging', 'staging log'] },
       ],
       avoid: [{ label: 'Not "kindly" or "do the needful"', any: ['kindly', 'needful'] }],
       bad: ['Please send me the staging logs today.', 'Kindly send me the staging logs today.', 'Send me the staging logs today, please.'],
@@ -420,7 +420,7 @@ module.exports = {
       need: [
         {
           label: 'Make it a suggestion: "Could we", "Consider", "How about", "Let\'s", "I\'d suggest"',
-          any: ['could we', 'could you', 'can we', 'can you', 'shall we', 'would you', 'consider', 'how about', 'what about', 'let us', 'i would', "i'd", 'i suggest', 'maybe', 'perhaps', 'why do not we', 'what do you think', 'might be', 'may be worth', 'would be worth', 'it is worth'],
+          any: ['could we', 'could you', 'can we', 'can you', 'shall we', 'would you', 'consider', 'how about', 'what about', 'let us', 'i would', "i'd", 'i suggest', 'maybe', 'perhaps', 'why do not we', 'what do you think', 'might be', 'may be worth', 'would be worth', 'it is worth', 'could use', 'might', 'would it make sense', 'do you think', 'i wonder', 'suggest', 'suggestion', 'thoughts on', 'wdyt'],
         },
         { label: 'Keep the action: rename, or a clearer name', any: ['rename', 'renaming', 'clearer name', 'better name', 'different name', 'another name', 'new name'] },
       ],

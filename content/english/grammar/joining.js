@@ -136,12 +136,12 @@ module.exports = {
       ],
     },
     {
-      r: 'Careful writers keep "due to" after "be" and use "because of" with other verbs. Today both are common after any verb. Never write "due to the fact that": say "because".',
+      r: 'Careful writers keep "due to" after "be" and use "because of" with other verbs. Today both are common after any verb. "due to the fact that" is heavy: "because" says it in one word.',
       ex: ['The delay was due to a network issue.', 'We were delayed because of a network issue.', 'Because the vendor was late, we moved the date.'],
       more: true,
     },
     {
-      r: 'To add a point inside a sentence, "also" goes before the main verb, and "too" and "as well" go at the end. The Word position topic has the full rule.',
+      r: 'To add a point inside a sentence, "also" goes before the main verb, and "too" and "as well" go at the end. The topic "Position of adverbs" has the full rule.',
       ex: ['I also updated the document.', 'I updated the document too.', 'She reviewed the design as well.'],
       not: 'I updated also the document.',
       more: true,

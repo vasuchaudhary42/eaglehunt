@@ -6,7 +6,7 @@ module.exports = {
   title: 'I am working',
   level: 'core',
   needs: ['be', 'present'],
-  hook: 'am, is or are + -ing: in progress now, true only for these days, or already arranged. Never without the helper, and never with "since".',
+  hook: 'am, is or are + -ing: in progress now, true only for these days, or already arranged. Never without the helper, and not with "since" for how long.',
   use: 'To say what is happening now or these days, what is changing, and what is already arranged. It is the form of every status update.',
   anim: {
     kind: 'time',
@@ -101,7 +101,7 @@ module.exports = {
       not: 'I am working here since 2021.',
     },
     {
-      r: 'Drop a silent -e before -ing: write, writing. Double the last letter when the verb ends in one vowel letter and one consonant, and that part is strong: run, running; commit, committing. Not when it is weak: open, opening. British spelling also doubles a final l: travelling, cancelling.',
+      r: 'Drop a silent -e before -ing: write, writing. Double the last letter when the verb ends in one vowel letter and one consonant, and that part is strong: run, running; commit, committing. Not when it is weak: open, opening. Never double w, x or y: fixing, showing, deploying. British spelling also doubles a final l: travelling, cancelling.',
       ex: ['Vikram is writing the release notes.', 'I am committing the fix now.', 'The error is occurring only on staging.', 'We are monitoring it.'],
     },
     {
@@ -298,7 +298,7 @@ module.exports = {
       t: 'fix',
       stage: 3,
       wrong: 'Usually I am taking the bus, but today I drive.',
-      answers: ['Usually I take the bus, but today I am driving.', 'I usually take the bus, but today I am driving.'],
+      answers: ['Usually I take the bus, but today I am driving.', 'I usually take the bus, but today I am driving.', 'Usually I take the bus, but I am driving today.', 'I usually take the bus, but I am driving today.'],
       why: 'What is usual takes the plain verb: I take. What is only for today takes am + -ing: I am driving.',
     },
     {
@@ -454,7 +454,7 @@ module.exports = {
         "Today I'm fixing the login bug. I need access to the logs.",
       ],
       need: [
-        { label: 'Today\'s work with am + -ing: "I\'m working"', any: ['i am working', 'i am fixing', 'i am looking', 'i am debugging', 'i am still working', 'i am investigating', 'i am checking'] },
+        { label: 'Today\'s work with am + -ing: "I\'m working"', re: '\\b(i am|we are) (still |now |also )?\\w+ing\\b' },
         { label: '"need", with no -ing', any: ['i need', 'need access', 'we need'] },
       ],
       avoid: [

@@ -106,7 +106,7 @@ module.exports = {
       not: 'I would be on leave tomorrow.',
     },
     {
-      r: 'Use "Shall I" or "Shall we" to offer or suggest. It is British. American English prefers "Should I" or "Do you want me to". Everywhere else, "will" is the everyday word.',
+      r: 'Use "Shall I" or "Shall we" to offer or suggest. It is British. American English prefers "Should I" or "Do you want me to". For every other use, say "will", not "shall".',
       ex: ['Shall I book the room?', 'Shall we start?', 'Should I share my screen?'],
     },
     {
@@ -257,7 +257,7 @@ module.exports = {
       t: 'fix',
       stage: 2,
       wrong: 'I will message you when I will reach the station.',
-      answers: ['I will message you when I reach the station.'],
+      answers: ['I will message you when I reach the station.', 'I will message you when I have reached the station.', 'When I reach the station, I will message you.', 'I will message you once I reach the station.'],
       why: 'After "when", use the present: when I reach. Only the other half takes "will".',
     },
     {

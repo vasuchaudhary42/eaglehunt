@@ -263,7 +263,7 @@ module.exports = {
   practice: [
     {
       t: 'choose',
-      stage: 1,
+      stage: 2,
       q: 'Sorry, I ___ a mistake in the invoice total.',
       options: ['did', 'made', 'took'],
       answer: 1,
@@ -272,14 +272,14 @@ module.exports = {
     {
       t: 'choose',
       stage: 1,
-      q: 'I will ___ the testing after lunch.',
-      options: ['do', 'make', 'give'],
+      q: '"Asha made a test for the new joiners. Rohan did the test on Monday." Who wrote the questions?',
+      options: ['Asha', 'Rohan', 'Both of them'],
       answer: 0,
-      why: 'Work and activity take "do": do the testing.',
+      why: '"Make" is for a new thing that comes out: Asha produced the test. "Do" is the activity: Rohan carried it out. In the same way you do the testing.',
     },
     {
       t: 'fill',
-      stage: 1,
+      stage: 2,
       q: "Let's ___ a short break and start again at four.",
       answers: ['take', 'have'],
       why: 'A break goes with "take". British speakers also say "have a break".',
@@ -299,7 +299,7 @@ module.exports = {
     },
     {
       t: 'choose',
-      stage: 1,
+      stage: 2,
       q: 'We are ___ a farewell lunch for Kavita on Friday.',
       options: ['making', 'doing', 'having'],
       answer: 2,
@@ -381,7 +381,7 @@ module.exports = {
     },
     {
       t: 'match',
-      stage: 2,
+      stage: 1,
       left: ['The candidate', 'The examiner', 'The interviewer', 'The speaker'],
       right: ['takes the exam.', 'sets the exam.', 'holds the interview.', 'gives the talk.'],
       why: 'Which verb you use shows which side you are on. The one who is tested takes the exam.',
@@ -408,7 +408,7 @@ module.exports = {
     },
     {
       t: 'choose',
-      stage: 3,
+      stage: 1,
       q: 'You write to a client in Berlin: "We will take a call on this on Friday." What may the client understand?',
       options: ['You will decide on Friday.', 'You will answer a phone call on Friday.', 'You will cancel the call on Friday.'],
       answer: 1,
@@ -499,7 +499,7 @@ module.exports = {
         'My VPN access has expired. Please renew it by Monday.',
       ],
       need: [
-        { label: 'Name the action: renew, restore, extend', any: ['renew', 'restore', 'extend', 'reactivate', 'enable', 'reset', 'grant', 'reinstate', 'activate', 'unblock', 'access back', 'give me access', 'get access', 'have access', 'set up', 'fix'] },
+        { label: 'Name the action: renew, restore, extend', any: ['renew', 'restore', 'extend', 'reactivate', 'renewed', 'restored', 'extended', 'reactivated', 'enabled', 'reinstated', 'enable', 'reset', 'grant', 'reinstate', 'activate', 'unblock', 'access back', 'give me access', 'get access', 'have access', 'set up', 'fix'] },
         { label: 'Say by when', any: ['monday'] },
       ],
       avoid: [{ label: 'Name the action in place of "do the needful"', any: ['needful'] }],
@@ -517,7 +517,7 @@ module.exports = {
       ],
       need: [
         { label: 'make + a mistake', re: '\\bma(de|ke) (a|an|one) (small |silly |big )?(mistake|error)' },
-        { label: 'get + approval', re: '\\b(got|have|received|obtained|have got) (the |my manager s |an? )?approval|\\b(was|is|has been|got) approved' },
+        { label: 'get + approval', re: '\\b(got|have|received|obtained|have got) (the |my manager\'s |an? )?approval|\\b(was|is|has been|got) approved' },
         { label: 'make + progress', re: '\\bma(de|king|ke) ((very |really )?[a-z]+ )?progress' },
       ],
       avoid: [{ label: 'A mistake is made, approval is got, progress is made', any: ['did a mistake', 'took approval', 'taken approval', 'did good progress', 'did progress', 'done a mistake', 'did a good progress'] }],

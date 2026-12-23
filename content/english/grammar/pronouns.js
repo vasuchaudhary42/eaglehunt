@@ -84,12 +84,12 @@ module.exports = {
       ex: ['I taught myself SQL.', 'Let me introduce myself.', 'She fixed the bug herself.', 'We built the tool ourselves.'],
     },
     {
-      r: 'In careful English, "myself" never stands in place of "I" or "me". There must be an "I" earlier in the same sentence.',
+      r: 'In careful English, "myself" never stands in place of "I" or "me". It must point back to an "I" or a "me" in the same sentence.',
       ex: ['I am Vikram.', 'Asha and I will send the report.', 'Please send it to me.', 'Contact Kavita or me.'],
       not: 'Myself Vikram. Please send it to myself.',
     },
     {
-      r: 'For a company or a team, careful writing uses "it" and "its". In speech, "they" and "their" are common. Choose one and do not mix them.',
+      r: 'For a company or a team, "it" and "its" are the safe choice in writing. In speech, and often in British English, "they" and "their" are common. Choose one and do not mix them.',
       ex: ['Infosys has announced its results.', 'The team is ready; it has its plan.', 'I called the bank, and they said no.'],
       not: 'The company changed their policy, and it is hiring.',
     },
@@ -104,7 +104,7 @@ module.exports = {
       not: 'I need a new.',
     },
     {
-      r: 'Keep the object. Verbs like get, receive, send, check, like and know need "it" or "them" after them.',
+      r: 'Keep the object. Verbs like get, receive, send, like, want and need take "it" or "them" after them. Know, check and understand can stand alone: "Yes, I know", "I will check".',
       ex: ['"Did you get my email?" "Yes, I got it."', 'I have received it. I will check it today.', 'Thanks for the notes. I liked them.'],
       not: 'Yes, I have received.',
     },
@@ -211,8 +211,8 @@ module.exports = {
     },
     {
       wrong: 'Yes, I have received. I will check and revert.',
-      right: 'Yes, I have received it. I will check it and reply.',
-      note: 'A habit. "Receive" and "check" need an object, so keep "it". "Reply" is the standard word for "revert" here.',
+      right: 'Yes, I have received it. I will check and reply.',
+      note: 'A habit. "Receive" needs an object, so keep "it". "I will check" can stand alone. "Reply" is the standard word for "revert" here.',
       habit: true,
     },
     {
@@ -453,7 +453,7 @@ module.exports = {
         { label: 'The doers: "Asha and I"', any: ['asha and i'] },
         {
           label: 'After the verb: "contact me"',
-          any: ['contact me', 'reach me', 'write to me', 'email me', 'ask me', 'call me', 'message me', 'reach out to me', 'let me know', 'tell me', 'contact asha or me', 'contact either of us', 'contact us'],
+          any: ['contact me', 'reach me', 'write to me', 'email me', 'ask me', 'call me', 'message me', 'ping me', 'reach out to me', 'get in touch with me', 'let me know', 'tell me', 'send me', 'to me', 'contact asha or me', 'email asha or me', 'contact either of us', 'contact us', 'reach out to us', 'email us', 'write to us', 'let us know'],
         },
       ],
       avoid: [

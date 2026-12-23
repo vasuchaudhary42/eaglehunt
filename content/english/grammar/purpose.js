@@ -411,7 +411,7 @@ module.exports = {
         "I'm writing to tell you that the release has moved to next week.",
       ],
       need: [
-        { label: 'State your purpose with "to" + verb: writing to let you know, to inform you', re: '\\bto (let you know|inform you|tell you|update you|share|say|confirm|explain|notify you|advise you|give you|apologise|apologize|report)\\b' },
+        { label: 'State your purpose with "to" + verb: writing to let you know, to inform you', re: '\\bto (let you know|inform you|tell you|update you|share|say|confirm|explain|notify you|advise you|give you|apologise|apologize|report|flag|announce|warn you|make you aware|keep you|bring you|pass on|mention|ask|check|request|follow up)\\b' },
         { label: 'Say what has happened to the release', any: ['release'] },
       ],
       avoid: [{ label: '"for informing" is a habit: say "to inform" or "to let you know"', any: ['for informing', 'for letting', 'for telling', 'for updating', 'for sharing', 'for notifying', 'for to'] }],
@@ -470,7 +470,7 @@ module.exports = {
         'I am learning Go because I want to move into backend work.',
       ],
       need: [
-        { label: 'Give the goal with "to" + verb, or "so that I can"', re: "\\b(to (move|switch|shift|work|get|become|build|join|grow|transition|write|take|start|do|be|contribute|apply|handle|pick|go|make|improve|prepare|understand|add)|so that|so i can|so i could|in order to)\\b" },
+        { label: 'Give the goal with "to" + verb, or "so that I can"', re: "\\b(to [a-z]+|so that|so i can|so i could|in order to|because)\\b" },
         { label: 'Keep the fact: you are learning Go', any: ['learning go', 'learn go', 'studying go', 'picking up go', 'learnt go', 'learned go'] },
       ],
       avoid: [{ label: '"for moving" is a habit: your own goal takes "to move"', any: ['for moving', 'for shifting', 'for switching', 'for getting into', 'for becoming', 'for doing backend', 'for to'] }],

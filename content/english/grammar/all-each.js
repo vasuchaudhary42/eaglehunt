@@ -6,7 +6,7 @@ module.exports = {
   title: 'all, every, each, both, neither, none, other, another',
   level: 'next',
   needs: ['nouns'],
-  hook: 'Every and each: singular noun, singular verb. All and both: plural. And after "of", always the, my, these or them: most of the users.',
+  hook: 'Every and each: singular noun, singular verb. All and both: plural. And after "of" comes the, my, these or them: most of the users.',
   use: 'To speak about a whole group, each member of it, two things together, none of them, or one more.',
   anim: {
     kind: 'frames',
@@ -147,7 +147,7 @@ module.exports = {
         ['Everyone is here.', 'All of us are here.', '"All" alone is rare. Say "everyone", or "all of us".'],
         ['every one of the tests', 'everyone', 'Two words for things, with "of". One word for people.'],
       ],
-      tip: 'Test: look at the noun. No -s: every or each. With -s: all.',
+      tip: 'Test: look at the noun. One thing, with no -s: every or each. A plural with -s, or a mass like "work": all.',
     },
     {
       title: 'most, or most of the?',
@@ -476,11 +476,11 @@ module.exports = {
       need: [
         {
           label: 'Make it clear that some passed: "Not all ...", "Most ..." or the number',
-          any: ['not all', 'not every', 'almost all', 'nearly all', 'most of the', 'most of them', 'most test cases', 'most cases', 'most tests', 'three', '37'],
+          any: ['not all', 'not every', 'almost all', 'nearly all', 'most of the', 'most of them', 'most of our', 'most test cases', 'most cases', 'most tests', 'three', '37', 'thirty seven', 'all but'],
         },
         {
           label: 'Say how many failed: "a few", "three" or "some"',
-          any: ['a few', 'three', 'some', 'a small number', 'not many', 'a couple'],
+          any: ['a few', 'three', 'some', 'a small number', 'not many', 'a couple', '37', 'thirty seven', 'very few'],
         },
       ],
       avoid: [

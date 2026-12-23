@@ -75,7 +75,7 @@ module.exports = {
       not: "I didn't was at my desk.",
     },
     {
-      r: `With can, will, have, should, must or would, "not" joins that word: can't, won't, haven't. Never add "do" to them. "cannot" is one word.`,
+      r: `With can, will, should, must or would, and with "have" as a helper, "not" joins that word: can't, won't, haven't started. Never add "do" to them. Only "have" as the main verb takes it: I don't have access.`,
       ex: ["I can't open the file.", "We won't finish today.", "He hasn't replied yet."],
       not: "I don't can open the file.",
     },
@@ -500,7 +500,7 @@ module.exports = {
       need: [
         {
           label: 'Put the "not" on think, sure or convinced',
-          any: ['i do not think', 'i am not sure', 'i am not convinced', 'i do not believe', 'i am not certain', 'i do not feel', 'i do not expect', 'i doubt', 'i would not say'],
+          any: ['i do not think', 'i am not sure', 'i am not convinced', 'i do not believe', 'i am not certain', 'i do not feel', 'i do not expect', 'i doubt', 'i would not say', 'not sure', 'not so sure', 'not convinced', 'not certain', 'i wonder if', 'i wonder whether'],
         },
       ],
       bad: ['It will not work.', 'No, it will not fix the slow page.', 'I think it will not work.'],

@@ -34,7 +34,7 @@ module.exports = {
         blocks: [['who', 'what'], ['verb', 'is'], ['what', 'the reason'], ['small', 'for'], ['when', 'the delay']],
         end: '?',
         say: 'What is the reason for the delay?',
-        note: 'A reason is always "for" something. Not "the reason of the delay".',
+        note: 'A reason is "for" something. Not "the reason of the delay".',
       },
       {
         tab: 'impact on',
@@ -402,7 +402,7 @@ module.exports = {
       t: 'dictate',
       stage: 3,
       say: 'What was the reason for the delay?',
-      why: '"For" is weak here and easy to miss. A reason is always "for" something.',
+      why: '"For" is weak here and easy to miss. A reason is "for" something.',
     },
     {
       t: 'build',
@@ -440,11 +440,11 @@ module.exports = {
       need: [
         {
           label: 'experience "in" a field or "with" a tool',
-          any: ['experience in', 'experience with', 'experience of', 'experience as', 'experience building', 'experience working', 'experience developing', 'worked in', 'worked on', 'worked as', 'working in', 'working as'],
+          any: ['experience in', 'experience with', 'experience of', 'experience as', 'experience building', 'experience working', 'experience developing', 'years of experience', 'years experience', 'worked in', 'worked on', 'worked as', 'working in', 'working as'],
         },
         {
           label: 'knowledge "of", or skills',
-          any: ['knowledge of', 'sql skills', 'skills in', 'skilled in', 'expert in', 'strong in', 'good at sql', 'know sql', 'proficient in', 'command of', 'understanding of', 'expertise in'],
+          any: ['knowledge of', 'sql skills', 'skills in', 'skilled in', 'expert in', 'strong in', 'good at sql', 'know sql', 'proficient in', 'command of', 'understanding of', 'expertise in', 'sql expertise', 'sql knowledge', 'fluent in', 'comfortable with', 'experienced in', 'well versed in', 'skills'],
         },
       ],
       avoid: [

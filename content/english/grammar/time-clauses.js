@@ -205,7 +205,7 @@ module.exports = {
     {
       wrong: 'Until and unless the client confirms, we cannot start.',
       right: 'Until the client confirms, we cannot start.',
-      note: 'Choose one: "until" for time, "unless" for a condition. Together they say the same thing twice.',
+      note: 'Choose one: "until" for time, "unless" for a condition. English has a formal "unless and until" for strong emphasis, but daily work needs only one.',
       habit: true,
     },
     {
@@ -511,7 +511,7 @@ module.exports = {
         "Please don't push before I review your changes.",
       ],
       need: [
-        { label: '"until" or "before" + the present, or have + third form', re: '\\b(until|till|before|once|after|when|as soon as) (i|my review|the review)\\b' },
+        { label: '"until" or "before" + the present, or have + third form', re: '\\b(until|till|before|once|after|when|as soon as|wait for)\\b' },
         { label: 'Keep the instruction about pushing', any: ['push', 'pushing', 'merge', 'commit'] },
       ],
       avoid: [

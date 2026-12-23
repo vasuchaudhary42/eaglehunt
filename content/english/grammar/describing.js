@@ -112,7 +112,7 @@ module.exports = {
       not: 'It was a so slow build.',
     },
     {
-      r: '"Very much" goes with a verb, at the end. "Too much" and "too many" go before a noun. Before an adjective, say "very" or "too" alone, with no "much".',
+      r: '"Very much" goes with a verb, usually at the end. "Too much" and "too many" go before a noun. Before an adjective, say "very" or "too" alone, with no "much".',
       ex: ['I like this team very much.', 'There is too much noise in this room.', 'We have too many meetings.', 'I am very tired.'],
       not: 'I am very much tired.',
     },
@@ -163,7 +163,7 @@ module.exports = {
         ['a hard problem', 'We worked hard.', 'The same word. "We hardly worked" means we did almost nothing.'],
         ['a late reply', 'He replied late.', 'The same word. "Lately" means in recent days or weeks.'],
         ['The code looks clean.', 'Look carefully at line 40.', 'Look meaning "seem" takes an adjective. Look meaning "use your eyes" takes an adverb.'],
-        ['I feel good about the plan.', 'I do not feel well today.', '"Well" is also an adjective, for health only.'],
+        ['I feel good about the plan.', 'I do not feel well today.', '"Well" is also an adjective, mainly for health.'],
       ],
       tip: 'Put "is" in place of the verb. If the sentence still makes sense, you need the adjective: "It looks good" becomes "It is good".',
     },
@@ -186,7 +186,7 @@ module.exports = {
       ex: ['I was bored. (BAWD, one syllable)', 'We were confused. (kuhn-FYOOZD)', 'She was excited. (ik-SY-tid)'],
     },
     {
-      r: 'Interesting and interested have three syllables each, not four. The "e" after the t is silent.',
+      r: 'Interesting and interested usually have three syllables each, not four. The "e" after the t is mostly silent.',
       ex: ['That is an interesting question. (IN-truh-sting)', 'I am interested in the role. (IN-truh-stid)'],
     },
     {
@@ -457,7 +457,7 @@ module.exports = {
       need: [
         {
           label: 'Praise the session with very, really or so, or with a strong adjective',
-          any: ['very good', 'really good', 'so good', 'very useful', 'really useful', 'so useful', 'very helpful', 'really helpful', 'so helpful', 'extremely useful', 'extremely helpful', 'very interesting', 'really interesting', 'so interesting', 'very informative', 'really informative', 'very valuable', 'really valuable', 'excellent', 'great', 'fantastic', 'wonderful', 'brilliant', 'enjoyed', 'very well run', 'really well run', 'went very well', 'went really well'],
+          any: ['very good', 'really good', 'so good', 'very useful', 'really useful', 'so useful', 'very helpful', 'really helpful', 'so helpful', 'extremely useful', 'extremely helpful', 'very interesting', 'really interesting', 'so interesting', 'very informative', 'really informative', 'very valuable', 'really valuable', 'excellent', 'great', 'fantastic', 'wonderful', 'brilliant', 'enjoyed', 'liked', 'loved', 'learned a lot', 'learnt a lot', 'very well run', 'really well run', 'went very well', 'went really well', 'very clear', 'really clear', 'very engaging', 'really engaging', 'very insightful', 'really insightful', 'extremely good', 'extremely interesting', 'very well organised', 'very well organized', 'really well organised', 'really well organized', 'very productive', 'really productive'],
         },
         { label: 'Your own feeling takes -ed: interested', any: ['interested', 'keen', 'looking forward', 'look forward', 'excited'] },
       ],
@@ -487,6 +487,8 @@ module.exports = {
       answers: [
         'It was such good feedback that I changed the whole design.',
         'It was such useful feedback that I changed the whole design.',
+        'It was such great feedback that I changed the whole design.',
+        'It was such helpful feedback that I changed the whole design.',
         'The feedback was so good that I changed the whole design.',
       ],
       why: 'Before adjective + noun, use "such": such good feedback. "Feedback" cannot be counted, so there is no "a".',

@@ -473,7 +473,7 @@ module.exports = {
       need: [
         {
           label: `End with a tag that fits "you will": "won't you?", or "right?"`,
-          re: 'you will .* (will not you|will you not)$|you are .* are not you$|(right|correct)$',
+          re: '(you|we|they) will .* (will not (you|we|they)|will (you|we|they) not)$|(you|they) are .* are not (you|they)$|you can .* cannot you$|(right|correct|yes)$',
         },
         { label: 'Keep the fact: the test data, on Monday', any: ['monday'] },
       ],

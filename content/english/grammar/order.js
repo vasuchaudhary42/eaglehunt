@@ -98,7 +98,7 @@ module.exports = {
       not: 'Is very slow today.',
     },
     {
-      r: 'Words like also, always, never, already and just go before the main verb. They go after am, is, are, was and were, and after the first helper verb. The topic "Word position" has the full lesson, with "only" and "even".',
+      r: 'Words like also, always, never, already and just go before the main verb. They go after am, is, are, was and were, and after the first helper verb. The topic "Position of adverbs" has the full lesson, with "only" and "even".',
       ex: ['She also reviews my code.', 'He is always on time.', 'I have already sent the email.', 'We can also test it on mobile.'],
       not: 'She reviews also my code.',
     },
@@ -447,7 +447,7 @@ module.exports = {
         },
         {
           label: 'The build and QA after the verb: "send the build to QA"',
-          re: '\\bbuild (over )?(today )?(to|with) (the )?qa\\b|\\bqa (team )?(the|a) (new )?build\\b|\\bqa (team )?will (get|have|receive) the (new )?build\\b',
+          re: '\\bbuild (over |goes |will go |is going )?(today )?(to|with) (the )?qa\\b|\\bqa (team )?(the|a) (new )?build\\b|\\bqa (team )?will (get|have|receive) the (new )?build\\b',
         },
       ],
       avoid: [

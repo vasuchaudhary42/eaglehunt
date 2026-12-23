@@ -91,8 +91,8 @@ module.exports = {
       ex: ['We release every Thursday.', 'We released two days ago.', 'We have already released twice this month.'],
     },
     {
-      r: 'Two mix-ups cost the most. The present perfect never takes a finished time: use the past simple. The present continuous never takes "since": use the present perfect or the present perfect continuous.',
-      ex: ['I called him yesterday.', 'I have been calling him since morning.'],
+      r: 'Two mix-ups cost the most. The present perfect never takes a finished time: use the past simple. The present continuous cannot say how long with "since" or "for": use the present perfect or the present perfect continuous.',
+      ex: ['I called him yesterday.', 'I have been calling him since this morning.'],
       not: 'I have called him yesterday.',
     },
     {
@@ -294,8 +294,8 @@ module.exports = {
       t: 'fix',
       stage: 2,
       wrong: 'She is leading the team since March.',
-      answers: ['She has been leading the team since March.', 'She has led the team since March.'],
-      why: 'The present continuous never takes "since". From a past point up to now takes "has been leading" or "has led".',
+      answers: ['She has been leading the team since March.', 'She has led the team since March.', "She's led the team since March."],
+      why: 'The present continuous cannot say how long with "since". From a past point up to now takes "has been leading" or "has led".',
     },
     {
       t: 'choose',
@@ -378,7 +378,7 @@ module.exports = {
       t: 'fill',
       stage: 2,
       q: 'By the time QA started, we ___ the bug. (already fix)',
-      answers: ['had already fixed'],
+      answers: ['had already fixed', "'d already fixed"],
       why: 'The fix came before another past moment, the start of QA. So the past perfect: had already fixed.',
     },
     {
@@ -462,7 +462,7 @@ module.exports = {
       ],
       need: [
         { label: 'Yesterday in the past simple: "fixed"', any: ['i fixed', 'fixed the login bug'] },
-        { label: 'Today with am + -ing: "I\'m working"', any: ['i am working', 'i am writing', 'i am adding', 'i am finishing', 'i am fixing', 'i am doing', 'i am testing'] },
+        { label: 'Today with am + -ing: "I\'m working"', re: '\\b(i am|we are) (still |now |also )?\\w+ing\\b' },
         { label: '"need", with no -ing', any: ['i need', 'need access'] },
       ],
       avoid: [

@@ -312,6 +312,7 @@ module.exports = {
       stage: 2,
       tiles: ['I', "haven't", 'finished', 'the', 'review', 'yet'],
       answers: ["I haven't finished the review yet."],
+      also: ["I haven't yet finished the review."],
       why: '"haven\'t" goes before the third form, and "yet" goes at the end. "yet" says you still expect to finish.',
     },
     {

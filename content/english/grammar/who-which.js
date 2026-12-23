@@ -78,7 +78,7 @@ module.exports = {
       not: 'The bug broke the login is fixed.',
     },
     {
-      r: 'A part that tells us which one you mean has no commas. An extra fact about a person or thing we already know goes between commas, with "who" or "which", never "that".',
+      r: 'A part that tells us which one you mean has no commas. An extra fact about a person or thing we already know goes between commas, with "who" or "which", never "that". Between commas the word is never left out.',
       ex: [
         'The API that we released last week is faster.',
         'The search API, which we released last week, is faster.',

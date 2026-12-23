@@ -444,7 +444,7 @@ module.exports = {
       need: [
         {
           label: 'suggested + -ing, or suggested that we + verb',
-          re: '\\b(suggested|suggests|proposed|proposes|recommended|recommends) (that )?(we|the team|everyone|the release) (should |could |be )?[a-z]+|\\b(suggested|proposed|recommended) monday|\\b(suggested|suggests|proposed|proposes|recommended|recommends) (not )?[a-z]+ing\\b|\\b(suggested|proposed|recommended) (a|the) (move|delay|shift|change|new date)|\\bproposed to [a-z]+|\\bit was (suggested|proposed) that',
+          re: '\\b(suggested|suggests|proposed|proposes|recommended|recommends) (that )?(we|the team|everyone|the release) (should |could |be )?[a-z]+|\\b(suggested|proposed|recommended) monday|\\b(suggested|suggests|proposed|proposes|recommended|recommends) (not )?[a-z]+ing\\b|\\b(suggested|proposed|recommended) (a|the) (move|delay|shift|change|new date|monday)|\\bproposed to [a-z]+|\\bit was (suggested|proposed) that',
         },
         { label: 'Keep the plan: the release, Monday', any: ['monday'] },
       ],

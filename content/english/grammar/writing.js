@@ -5,7 +5,7 @@ module.exports = {
   name: 'Punctuation and spelling',
   title: "Writing it right: capitals, commas, it's and its",
   level: 'core',
-  hook: 'Capitals for names only. One full stop for each sentence. A comma cannot join two sentences. "It\'s" means "it is", and a plural never takes an apostrophe.',
+  hook: 'Capitals for names, not for important words. One full stop for each sentence. A comma cannot join two sentences. "It\'s" means "it is", and a plural never takes an apostrophe.',
   use: 'Every email, chat message, ticket and document: the right capitals, marks and spellings, so that nothing distracts the reader from what you say.',
   anim: {
     kind: 'frames',
@@ -75,7 +75,7 @@ module.exports = {
       not: 'Ok....I will do it now !!',
     },
     {
-      r: 'Put a comma after an opening part, and between the items of a list. Put one before and, but or so when a full sentence follows.',
+      r: 'Put a comma after an opening part, and between the items of a list. Put one before and, but or so when a full sentence follows. In a list, a comma before the last "and" is optional.',
       ex: ['After the call, I updated the ticket.', 'We need a laptop, a monitor and a headset.', 'The build passed, but two tests are slow.', 'If the test fails, please tell me.'],
     },
     {
@@ -258,7 +258,7 @@ module.exports = {
     },
     {
       t: 'fill',
-      stage: 1,
+      stage: 2,
       q: 'Keep the charger in your bag. Do not ___ it. (lose / loose)',
       answers: ['lose'],
       why: '"Lose" with one o means not keep. "Loose" means not tight.',
@@ -297,7 +297,7 @@ module.exports = {
     },
     {
       t: 'fill',
-      stage: 1,
+      stage: 2,
       q: 'The new build is faster ___ the old one. (then / than)',
       answers: ['than'],
       why: 'To compare, use "than". "Then" is about time: first this, then that.',
@@ -452,7 +452,7 @@ module.exports = {
       t: 'fix',
       stage: 2,
       wrong: 'I will be on leave for atleast two days, upto Wednesday.',
-      answers: ['I will be on leave for at least two days, up to Wednesday.', 'I will be on leave for at least two days, until Wednesday.'],
+      answers: ['I will be on leave for at least two days, up to Wednesday.', 'I will be on leave for at least two days, until Wednesday.', 'I will be on leave for at least two days, up until Wednesday.', 'I will be on leave for at least two days, till Wednesday.'],
       why: '"At least" and "up to" are always two words.',
     },
     {
@@ -482,7 +482,7 @@ module.exports = {
         { label: '"Please" in full', re: '\\bplease\\b' },
         { label: '"you" in full', re: '\\b(you|your)\\b' },
       ],
-      avoid: [{ label: 'Full words, not short forms like "pls" and "chk"', any: ['pls', 'chk', 'plz'] }],
+      avoid: [{ label: 'Full words, not short forms like "pls" and "chk"', any: ['pls', 'chk', 'plz', 'u', 'r', 'n'] }],
       bad: ['pls chk the doc n tell me if u r ok with it', 'Please chk the doc n tell me if u r ok with it.', 'Pls check the document and tell me if you are ok with it.'],
       why: 'A client reads short forms as hurry or carelessness. Full words cost you five seconds.',
     },

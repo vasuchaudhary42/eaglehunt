@@ -135,7 +135,7 @@ module.exports = {
         ['Shut it down.', 'We ran out of it.', '"Down" splits. "Of" never does.'],
         ['Hand it over.', 'Go through it.', '"Over" splits. "Go through" is a fixed pair to learn.'],
       ],
-      tip: 'Look at the last small word. Up, out, off, back, down and over nearly always split. Into, with, for, to and of never do.',
+      tip: 'Look at the last small word. Up, out, off, back and down nearly always split, and over usually does (but: go over it). Into, with, for, to and of never do.',
     },
     {
       title: 'The action, or the thing',
@@ -359,7 +359,7 @@ module.exports = {
       q: 'You want to say "look into" with "it". Where does "it" go?',
       options: ['In the middle: look it into', 'In either place', 'At the end: look into it'],
       answer: 2,
-      why: 'After "into" the thing always comes last, even "it". Only pairs with up, out, off, back and down take "it" in the middle.',
+      why: 'After "into" the thing always comes last, even "it". Pairs with up, out, off, back and down take "it" in the middle.',
     },
     {
       t: 'match',

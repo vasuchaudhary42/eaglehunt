@@ -130,6 +130,12 @@ module.exports = {
       ex: ['I want to be kept in the loop.', 'Nobody likes being interrupted in a demo.', 'This script needs fixing.'],
       more: true,
     },
+    {
+      r: 'A verb with a small word keeps it in the passive, right after the third form: looked into, dealt with, taken care of.',
+      ex: ['The issue is being looked into.', 'The complaint has been dealt with.', 'The renewal will be taken care of this week.'],
+      not: 'The issue is being looked.',
+      more: true,
+    },
   ],
   vs: [
     {
@@ -472,7 +478,7 @@ module.exports = {
         },
         {
           label: 'Say that there was no review',
-          any: ['not reviewed', 'not been reviewed', 'never reviewed', 'without a review', 'without review', 'without any review', 'without being reviewed', 'no review', 'unreviewed', 'not checked', 'not been checked', 'without a check', 'without approval', 'not approved', 'not been approved', 'review was skipped', 'review was missed', 'skipped review', 'skipped the review', 'bypassed review', 'bypassed the review', 'nobody reviewed', 'no one reviewed', 'nobody had reviewed', 'no one had reviewed'],
+          any: ['not reviewed', 'not been reviewed', 'never reviewed', 'never been reviewed', 'never been checked', 'never checked', 'without a review', 'without review', 'without any review', 'without being reviewed', 'no review', 'unreviewed', 'not checked', 'not been checked', 'without a check', 'without approval', 'not approved', 'not been approved', 'review was skipped', 'review was missed', 'skipped review', 'skipped the review', 'bypassed review', 'bypassed the review', 'nobody reviewed', 'no one reviewed', 'nobody had reviewed', 'no one had reviewed'],
         },
       ],
       avoid: [{ label: 'Leave the name out: the review is blameless', any: ['ravi'] }],

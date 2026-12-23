@@ -179,7 +179,7 @@ module.exports = {
       ex: ['5 March: the fifth of March', 'March 5: March fifth', '21 June: the twenty-first of June', '3 May: the third of May'],
     },
     {
-      r: 'Say a year in two halves. For 2000 to 2009, say "two thousand and".',
+      r: 'Say a year in two halves. For 2000 to 2009, say "two thousand and". Americans often drop the "and".',
       ex: ['2026: twenty twenty-six', '2019: twenty nineteen', '2005: two thousand and five', '1998: nineteen ninety-eight'],
     },
     {
@@ -219,7 +219,7 @@ module.exports = {
     {
       wrong: 'I joined the company before two years.',
       right: 'I joined the company two years ago.',
-      note: 'Counted back from now, say "ago". "Two years back" is also an Indian habit: it is understood, but "ago" is the standard word.',
+      note: 'Counted back from now, say "ago". "Two years back" is informal, and more common in India than elsewhere: "ago" is always safe.',
       habit: true,
     },
     {
@@ -323,7 +323,7 @@ module.exports = {
       t: 'fix',
       stage: 3,
       wrong: 'We are waiting for the build since 20 minutes.',
-      answers: ['We have been waiting for the build for 20 minutes.', 'We have waited for the build for 20 minutes.', 'We have been waiting for the build for the last 20 minutes.', 'We have been waiting for the build for the past 20 minutes.', 'We have been waiting 20 minutes for the build.'],
+      answers: ['We have been waiting for the build for 20 minutes.', 'We have waited for the build for 20 minutes.', 'We have been waiting for the build for the last 20 minutes.', 'We have been waiting for the build for the past 20 minutes.', 'We have been waiting 20 minutes for the build.', 'We have been waiting for 20 minutes for the build.'],
       why: 'A length of time takes "for". The waiting started earlier and still continues, so the verb is "have been waiting".',
     },
     {
@@ -425,7 +425,7 @@ module.exports = {
       words: ['The', 'audit', 'team', 'arrived', 'two', 'days', 'and', 'left', 'this', 'morning.'],
       gap: 6,
       word: 'ago',
-      options: ['ago', 'before', 'back'],
+      options: ['ago', 'before', 'past'],
       why: '"Ago" follows the length of time: two days ago.',
     },
     {
@@ -472,7 +472,7 @@ module.exports = {
         'I will send the fix by Friday at the latest.',
         'I will send the fix by Friday.',
       ],
-      need: [{ label: 'Give the deadline with "by"', any: ['by friday', 'by the end of friday', 'by end of day friday', 'by the end of the week', 'by this friday', 'no later than friday', 'on or before friday', 'before friday', 'by eod friday', 'by the end of the day on friday'] }],
+      need: [{ label: 'Give the deadline with "by"', any: ['by friday', 'by the end of friday', 'by end of day friday', 'by the end of the week', 'by this friday', 'no later than friday', 'on or before friday', 'before friday', 'by eod friday', 'by the end of the day on friday', 'on friday', 'friday at the latest'] }],
       avoid: [
         { label: 'A length counted from now takes "in" or "within", not "after"', any: ['after two days', 'after two more days', 'two days after', 'after a couple of days'] },
         { label: '"Latest by" is an Indian habit: say "by Friday at the latest"', any: ['latest by', 'by latest', 'maximum by', 'max by'] },
@@ -490,8 +490,8 @@ module.exports = {
       t: 'fix',
       stage: 3,
       wrong: 'I am in this project since six months, and I will be here till the release.',
-      answers: pairs(['have been', 'have worked'], ['until', 'till'], (a, b) => `I ${a} on this project for six months, and I will be here ${b} the release.`)
-        .concat(pairs(['have been', 'have worked'], ['until', 'till'], (a, b) => `I ${a} in this project for six months, and I will be here ${b} the release.`)),
+      answers: pairs(['have been', 'have worked', 'have been working'], ['until', 'till'], (a, b) => `I ${a} on this project for six months, and I will be here ${b} the release.`)
+        .concat(pairs(['have been', 'have worked', 'have been working'], ['until', 'till'], (a, b) => `I ${a} in this project for six months, and I will be here ${b} the release.`)),
       why: 'Six months is a length, so it takes "for" with have + third form. "Till the release" is right: staying continues up to it.',
     },
     {

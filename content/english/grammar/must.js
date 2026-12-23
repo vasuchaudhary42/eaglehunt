@@ -108,7 +108,7 @@ module.exports = {
       not: 'We had better to leave now.',
     },
     {
-      r: '"have got to" means "have to" in British speech: "I\'ve got to go". "must" in a friendly voice is a strong recommendation, not an order.',
+      r: '"have got to" means "have to" in everyday speech, in British English above all: "I\'ve got to go". "must" in a friendly voice is a strong recommendation, not an order.',
       ex: ["I've got to finish this by six.", 'You must try the biryani at that place.'],
       more: true,
     },
@@ -440,11 +440,11 @@ module.exports = {
       need: [
         {
           label: 'Softer than "you must": "we need to", "should", "could you"',
-          any: ['need to', 'needs', 'we need', 'should', 'could you', 'can you', 'i would suggest', "i'd suggest", 'how about', 'it might be worth', 'might want to', 'let us', 'would you mind', 'can we', 'could we', 'shall we', 'why do not we', 'what about', 'it would be good', 'it would be safer'],
+          any: ['need to', 'needs', 'we need', 'should', 'could you', 'can you', 'i would suggest', "i'd suggest", 'how about', 'it might be worth', 'might want to', 'let us', 'would you mind', 'can we', 'could we', 'shall we', 'why do not we', 'what about', 'it would be good', 'it would be safer', 'worth', 'i think', 'maybe', 'perhaps', 'we could', 'you could', 'consider', 'would it make sense', 'what if', 'what happens if', 'do you think', 'is missing', 'i would add', "i'd add"],
         },
         {
           label: 'Keep the point: error handling',
-          any: ['error handling', 'handle errors', 'handle the error', 'handle the errors', 'handle this error', 'handle failures', 'handle the failure', 'handle exceptions', 'handle the exception', 'handle a timeout', 'handle the timeout', 'handle timeouts', 'catch the error', 'catch errors', 'try catch', 'error check'],
+          any: ['error handling', 'handle errors', 'handle the error', 'handle the errors', 'handle this error', 'handle failures', 'handle the failure', 'handle exceptions', 'handle the exception', 'handle a timeout', 'handle the timeout', 'handle timeouts', 'catch the error', 'catch errors', 'try catch', 'error check', 'timeout handling', 'catch the timeout', 'catch timeouts', 'catch the exception', 'catch exceptions', 'handle the case', 'handle this case'],
         },
       ],
       avoid: [{ label: '"you must" reads as an order in a review', any: ['you must', 'you have to', 'you had better', "you'd better", 'must and should'] }],
@@ -465,7 +465,7 @@ module.exports = {
         { label: 'The rule: "must", "have to" or "need"', any: ['must', 'have to', 'has to', 'need to', 'needs to', 'needs two', 'need two', 'will need', 'are required', 'is required', 'are mandatory', 'are compulsory'] },
         {
           label: 'The ticket is optional: "don\'t have to", "don\'t need to", "needn\'t"',
-          any: ['do not have to', 'do not need to', 'need not', 'no need', 'not necessary', 'not required', 'not needed', 'is optional', 'are optional', 'does not need', 'do not need', 'does not have to', 'will not need', 'will not have to'],
+          any: ['do not have to', 'do not need to', 'need not', 'no need', 'not necessary', 'not required', 'not needed', 'is optional', 'are optional', 'does not need', 'do not need', 'does not have to', 'will not need', 'will not have to', 'optional', 'can skip', 'up to you', 'your choice', 'only if you want', 'if you like', 'if you wish'],
         },
         { label: 'Keep the number: two approvals', any: ['two approvals', 'two approvers', 'two reviewers', 'two people', 'two reviews', '2 approvals'] },
       ],
@@ -526,6 +526,10 @@ module.exports = {
         'Better check with Meera before you merge.',
         'It would be better to check with Meera before you merge.',
         'You need to check with Meera before you merge.',
+        'It is better to check with Meera before you merge.',
+        'You had better check with Meera before merging.',
+        "You'd better check with Meera before merging.",
+        'You should check with Meera before merging.',
       ],
       why: 'The standard warning is "You had better" + plain verb, short form "You\'d better". "You should" is softer.',
     },

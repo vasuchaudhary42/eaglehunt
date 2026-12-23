@@ -208,7 +208,7 @@ module.exports = {
     {
       wrong: 'As you would have seen in my email, the release moves to Thursday.',
       right: 'As you have probably seen in my email, the release moves to Thursday.',
-      note: 'In India "would have" often means "probably did". Elsewhere it means "but did not", so the reader hears the opposite.',
+      note: 'In India "would have" often means "probably did". Elsewhere it usually means "but did not", so the reader may hear the opposite. The standard form is "As you will have seen".',
       habit: true,
     },
     {
@@ -224,7 +224,8 @@ module.exports = {
     {
       wrong: 'If I would have known, I would have told you.',
       right: 'If I had known, I would have told you.',
-      note: 'After "if", say "had" + third form. "would have" belongs in the other half. It is heard in casual speech, but not in careful English.',
+      note: 'After "if", say "had" + third form. "would have" belongs in the other half. "If I would have" is heard in casual speech, American too, but not in careful English.',
+      habit: true,
     },
   ],
   practice: [
@@ -361,7 +362,7 @@ module.exports = {
         'As you saw in my email, the demo is now on Thursday.',
         'As you probably have seen in my email, the demo is now on Thursday.',
       ],
-      why: 'For "you probably did", say "have probably seen" or "may have seen". To an international reader, "would have seen" means "but you did not".',
+      why: 'For "you probably did", say "have probably seen" or "may have seen". To an international reader, "would have seen" can mean "but you did not".',
     },
     {
       t: 'fix',
@@ -373,6 +374,11 @@ module.exports = {
         "If I had known about the freeze, I wouldn't have merged it.",
         "If I'd known about the freeze, I wouldn't have merged it.",
         'Had I known about the freeze, I would not have merged.',
+        'Had I known about the freeze, I would not have merged it.',
+        'I would not have merged if I had known about the freeze.',
+        "I would not have merged if I'd known about the freeze.",
+        'I would not have merged it if I had known about the freeze.',
+        "I would not have merged it if I'd known about the freeze.",
       ],
       why: 'After "if", the imagined past is "had" + third form. "would have" stays in the other half only.',
     },
@@ -418,7 +424,7 @@ module.exports = {
         'We should have had a check for the migration script in the pipeline.',
       ],
       need: [
-        { label: 'Look back with "should have" + third form', any: ['should have', "should've", 'ought to have', 'could have', "could've", 'would have', "would've"] },
+        { label: 'Look back with "should have" + third form', any: ['should have', "should've", 'should not have', 'should never have', 'should also have', 'ought to have', 'could have', "could've", 'would have', "would've"] },
         { label: 'Name the step: the migration script', any: ['migration script', 'migration'] },
       ],
       avoid: [
@@ -447,13 +453,13 @@ module.exports = {
       need: [
         {
           label: 'Say "you probably did" the standard way: "have probably seen", "may have seen"',
-          any: ['have probably', 'probably have', 'may have', 'might have', 'will have', 'must have', 'probably saw', 'probably read', 'as you saw', 'as you read', 'as you know', 'as you have seen', 'as you have read', 'as mentioned in', 'as the release notes'],
+          any: ['have probably', 'probably have', 'may have', 'might have', 'will have', 'must have', 'probably saw', 'probably read', 'as you saw', 'as you read', 'as you know', 'as you have seen', 'as you have read', 'as mentioned in', 'as the release notes', 'you have seen', 'you have read', 'had a chance', 'as noted in', 'as described in', 'as explained in', 'you may', 'you might', 'you will', 'if you have'],
         },
         { label: 'Name the thing: the release notes', any: ['release notes'] },
       ],
       avoid: [{ label: '"would have" tells this reader "but you did not"', any: ['would have', "would've"] }],
       bad: ['As you would have seen in the release notes, the new login is live.', 'As you would have read the release notes, the new login is live.'],
-      why: 'In standard English "would have" is for what did not happen. For a polite "you probably did", say "have probably seen" or "may have seen".',
+      why: 'In standard English "would have" is mostly for what did not happen. For a polite "you probably did", say "have probably seen" or "may have seen".',
     },
     {
       t: 'upgrade',
@@ -466,7 +472,7 @@ module.exports = {
         "I shouldn't have changed the retry count on release day.",
       ],
       need: [
-        { label: 'Own it with "shouldn\'t have" or "should have"', any: ['should not have', 'should have', "should've", 'could have', "could've", 'ought to have', 'ought not to have'] },
+        { label: 'Own it with "shouldn\'t have" or "should have"', any: ['should not have', 'should never have', 'should have', "should've", 'could have', "could've", 'ought to have', 'ought not to have'] },
         { label: 'Name the thing: the retry count', any: ['retry count', 'retry', 'retries'] },
       ],
       avoid: [

@@ -111,8 +111,8 @@ module.exports = {
       not: "We decided to don't release today.",
     },
     {
-      r: 'A few phrases take -ing as well: be worth, be busy, have trouble, have difficulty, spend time, there is no point (in).',
-      ex: ['It is worth adding a retry here.', 'I had trouble setting up the VPN.', 'We spent two days debugging it.'],
+      r: 'A few phrases take -ing as well: be worth, be busy, have trouble, have difficulty, spend time, end up, there is no point (in).',
+      ex: ['It is worth adding a retry here.', 'I had trouble setting up the VPN.', 'We spent two days debugging it.', 'We ended up rewriting the module.'],
       not: 'I had difficulty to understand the code.',
       more: true,
     },
@@ -201,7 +201,7 @@ module.exports = {
     {
       wrong: 'Would you mind to share the file?',
       right: 'Would you mind sharing the file?',
-      note: 'After "mind" comes -ing, never "to". The same goes for "I don\'t mind waiting".',
+      note: 'After "mind" comes -ing, never "to". The same goes for "I don\'t mind waiting". The Requests topic shows how to ask and answer with "Would you mind".',
     },
     {
       wrong: 'I am interested to join your team.',
@@ -279,7 +279,7 @@ module.exports = {
       tiles: ['would', 'you', 'mind', 'sending', 'the', 'file', 'again'],
       end: '?',
       answers: ['Would you mind sending the file again?'],
-      why: 'After "mind" comes the -ing form: mind sending. Never "mind to send".',
+      why: 'After "mind" comes the -ing form: mind sending. Never "mind to send". For when to ask this way, see the Requests topic.',
     },
     {
       t: 'fill',
@@ -307,6 +307,10 @@ module.exports = {
         'He suggested that I should take a day off.',
         'He suggested I should take a day off.',
         'He suggested to me that I take a day off.',
+        'He advised me to take a day off.',
+        'He told me to take a day off.',
+        'He recommended that I take a day off.',
+        'He recommended taking a day off.',
       ],
       why: '"Suggest" takes no person and no "to" straight after it. Say "suggested taking", or "suggested that I take".',
     },
@@ -456,7 +460,7 @@ module.exports = {
       need: [
         {
           label: 'suggest + -ing, or suggest (that) we + verb',
-          re: '\\b(suggest|suggested|recommend|recommended|propose|proposed) adding\\b|\\b(suggest|suggested|recommend|recommended|propose|proposed) (that )?(we|you|they) (should |could )?add\\b|\\b(how|what) about adding\\b|\\bwhy do not we add\\b|\\b(could|can|shall|should) we add\\b|\\blet us add\\b|\\bwe (could|should|can) add\\b|\\bworth adding\\b',
+          re: '\\b(suggest|suggested|recommend|recommended|propose|proposed) adding\\b|\\b(suggest|suggested|recommend|recommended|propose|proposed) (that )?(we|you|they) (should |could )?add\\b|\\b(how|what) about adding\\b|\\bwhy do not we add\\b|\\b(could|can|shall|should) we add\\b|\\blet us add\\b|\\bwe (could|should|can) add\\b|\\bworth adding\\b|\\bconsider adding\\b|\\b(suggest|suggested|recommend|recommended|propose|proposed) (a|one) retry\\b',
         },
       ],
       avoid: [
@@ -491,7 +495,13 @@ module.exports = {
       t: 'fix',
       stage: 3,
       wrong: 'Thanks for join the call. I enjoyed to meet the team and look forward to work with you.',
-      answers: ['Thanks for joining the call. I enjoyed meeting the team and look forward to working with you.'],
+      answers: [
+        'Thanks for joining the call. I enjoyed meeting the team and look forward to working with you.',
+        'Thanks for joining the call. I enjoyed meeting the team and I look forward to working with you.',
+        'Thanks for joining the call. I enjoyed meeting the team, and I look forward to working with you.',
+        'Thanks for joining the call. I enjoyed meeting the team and am looking forward to working with you.',
+        'Thanks for joining the call. I enjoyed meeting the team and I am looking forward to working with you.',
+      ],
       why: 'Three verbs, three -ing forms: after the preposition "for", after "enjoy", and after "look forward to".',
     },
     {

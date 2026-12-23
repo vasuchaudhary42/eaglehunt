@@ -197,7 +197,7 @@ module.exports = {
     {
       wrong: 'If I would have known, I would have told you.',
       right: 'If I had known, I would have told you.',
-      note: 'After "if" say "had known". You may hear "if I would have" in casual American speech, but not in an interview or an email.',
+      note: 'After "if", say "had known". "would have" belongs in the other half. "If I would have" is heard in casual speech, American too, but not in careful English.',
       habit: true,
     },
     {
@@ -251,6 +251,9 @@ module.exports = {
         'If I have time, I will review your code.',
         'I will review your code if I have time.',
         'If I get time, I can review your code.',
+        'If I have the time, I will review your code.',
+        'If I find time, I will review your code.',
+        'If I find the time, I will review your code.',
       ],
       why: 'This is a condition, so there is no "will" after "if": if I get time.',
     },
@@ -486,7 +489,7 @@ module.exports = {
       avoid: [
         {
           label: 'No "will" or "would" in the if half: if a release failed, if that happened',
-          any: ['if release will', 'if the release will', 'if a release will', 'if it will', 'if that will', 'if release would', 'if the release would', 'if a release would', 'if it would', 'if that would'],
+          any: ['if release will', 'if the release will', 'if a release will', 'if it will fail', 'if that will happen', 'if release would', 'if the release would', 'if a release would', 'if it would fail', 'if that would happen'],
         },
       ],
       bad: ['If the release will fail, I would roll back.', 'If a release would fail, I would roll back first.', 'I will roll back the release.'],
@@ -571,5 +574,5 @@ module.exports = {
     },
   ],
   probe: [2, 10, 18],
-  see: ['t:if-mixed', 't:time-clauses', 't:modal-have', 't:requests', 't:indirect-q', 'u:sp-system-design', 'u:sp-say-no', 'u:sp-salary'],
+  see: ['t:if-mixed', 't:time-clauses', 't:modal-have', 't:had-done', 't:requests', 't:indirect-q', 'u:sp-system-design', 'u:sp-say-no', 'u:sp-salary'],
 };

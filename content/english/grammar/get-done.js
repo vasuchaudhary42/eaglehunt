@@ -70,7 +70,7 @@ module.exports = {
       ex: ['The ticket got closed by mistake.', 'Two of us got promoted this year.', 'Your request will get approved soon.'],
     },
     {
-      r: '"get" is for an event or a change, often sudden, lucky or unlucky. For a lasting state, keep "be": own, know, need, like and believe never take "get".',
+      r: '"get" is for an event or a change, often sudden, lucky or unlucky. For a lasting state, keep "be": own, need, like and believe do not take "get".',
       ex: ['The door got locked at six. (someone locked it then)', 'My PR finally got merged.', 'This flat is owned by my uncle.'],
       not: 'This flat got owned by my uncle.',
     },
@@ -149,7 +149,7 @@ module.exports = {
       title: 'get or have, with a person?',
       cols: ['get', 'have'],
       rows: [
-        ['I will get Rohan to review it.', 'I will have Rohan review it.', '"get" + person takes "to". "have" + person takes the plain verb.'],
+        ['I will get Rohan to review it.', 'I will have Rohan review it.', '"get" + person takes "to". "have" + person takes the plain verb, and is heard most in American English.'],
         ['I got it reviewed by Rohan.', 'I had it reviewed by Rohan.', 'After the third form, the person follows "by", never "from".'],
         ['Get it signed today.', 'Have it signed today.', '"get" is everyday. "have" is a little more formal.'],
       ],
@@ -408,7 +408,7 @@ module.exports = {
       need: [
         {
           label: 'Show that Rohan does the work: "get Rohan to review it" or "get it reviewed by Rohan"',
-          any: ['get rohan to', 'getting rohan to', 'got rohan to', 'have rohan review', 'have rohan check', 'have rohan do', 'have rohan look', 'having rohan review', 'reviewed by rohan', 'checked by rohan', 'done by rohan', 'ask rohan to', 'asking rohan to', 'asked rohan to', 'rohan will review', 'rohan is going to review', 'rohan is reviewing', 'rohan to review'],
+          any: ['get rohan to', 'getting rohan to', 'got rohan to', 'have rohan review', 'have rohan check', 'have rohan do', 'have rohan look', 'having rohan review', 'reviewed by rohan', 'checked by rohan', 'done by rohan', 'ask rohan to', 'asking rohan to', 'asked rohan to', 'rohan will review', 'rohan is going to review', 'rohan is reviewing', 'rohan to review', 'rohan will do', 'rohan is going to do', 'rohan is doing', 'rohan will be reviewing', 'rohan will check', 'rohan will take', 'rohan will handle'],
         },
       ],
       avoid: [

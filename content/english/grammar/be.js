@@ -151,7 +151,7 @@ module.exports = {
         ['You are right. I was wrong.', 'You have a point.', 'right and wrong take be.'],
         ['I am in a meeting.', 'I have a meeting at four.', 'Where you are now: be. What is on your calendar: have.'],
         ['She is afraid of public speaking.', 'She has a fear of public speaking.', 'An adjective goes with be; a noun goes with have.'],
-        ['I am not sure about this.', 'I have a question about this.', 'In Indian offices "a doubt" often means a question: "I have a question."'],
+        ['I am not sure about this.', 'I have a question about this.', 'not sure is an adjective, so be. A question is a noun, so have. To ask something, say "a question", not "a doubt".'],
       ],
       tip: 'Test: an adjective comes after be. A noun with a or an comes after have.',
     },
@@ -479,11 +479,11 @@ module.exports = {
     {
       t: 'fix',
       stage: 3,
-      wrong: 'The staging server is down since morning, and it will ready by noon.',
+      wrong: 'The staging server is down since this morning, and it will ready by noon.',
       answers: [
-        'The staging server has been down since morning, and it will be ready by noon.',
-        'The staging server has been down since the morning, and it will be ready by noon.',
         'The staging server has been down since this morning, and it will be ready by noon.',
+        'The staging server has been down since the morning, and it will be ready by noon.',
+        'The staging server has been down since morning, and it will be ready by noon.',
         'The staging server has been down since morning and will be ready by noon.',
         'The staging server has been down since the morning and will be ready by noon.',
         'The staging server has been down since this morning and will be ready by noon.',

@@ -63,7 +63,7 @@ module.exports = {
       not: 'I have joined this company in 2022.',
     },
     {
-      r: 'Most verbs add -ed, the same for every person. A final e takes only -d. A short verb doubles its last letter: stop, stopped. A y after a letter like r or p becomes -ied: try, tried.',
+      r: 'Most verbs add -ed, the same for every person. A final e takes only -d. A verb that ends in one vowel letter and one consonant, said strong, doubles the consonant: stop, stopped; commit, committed. Not: opened, fixed. A consonant + y becomes -ied: try, tried.',
       ex: ['Asha changed the config and deployed it.', 'We planned two sprints and stopped the old job.', 'I tried the fix and copied the logs.'],
     },
     {
@@ -310,7 +310,7 @@ module.exports = {
       q: '"I worked at Infosys for three years." Does the speaker work at Infosys now?',
       options: ['Yes, for three years so far.', 'No, that time is over.', 'We cannot tell from this.'],
       answer: 1,
-      why: 'The past form closes the period. If she were still there, she would say "I have worked at Infosys for three years".',
+      why: 'The past form closes the period. A speaker who is still there says "I have worked at Infosys for three years".',
     },
     {
       t: 'choose',
@@ -453,7 +453,7 @@ module.exports = {
       ],
       need: [
         { label: '"joined", with the year', any: ['joined'] },
-        { label: 'The past form for what you did: "built"', any: ['built', 'wrote', 'designed', 'developed', 'owned', 'led', 'created'] },
+        { label: 'The past form for what you did: "built"', any: ['built', 'wrote', 'designed', 'developed', 'owned', 'led', 'created', 'worked on', 'implemented', 'delivered', 'shipped', 'handled', 'made', 'set up', 'took over', 'rewrote', 'tested', 'maintained'] },
       ],
       avoid: [
         { label: 'No "have" with a finished time such as "in 2022"', any: ['have joined', 'has joined'] },

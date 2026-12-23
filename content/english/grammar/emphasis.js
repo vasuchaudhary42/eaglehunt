@@ -404,7 +404,7 @@ module.exports = {
       need: [
         {
           label: 'Point at the real cause: "It was ... that caused", or "What caused ... was"',
-          re: 'it was (actually )?(an?|the|our) (expired )?(ssl |tls )?cert(ificate)? that|what (actually |really )?caused (the outage|it) was|it was not the deploy',
+          re: 'it was (actually |really |in fact )?(an?|the|our) ([a-z]+ ){0,2}cert(ificate)?( [a-z]+)? that|what (actually |really )?caused (the outage|it) was|it was not the deploy',
         },
         { label: 'Name the certificate', any: ['certificate', 'cert'] },
       ],

@@ -109,7 +109,7 @@ module.exports = {
       not: 'Could you explain me the error?',
     },
     {
-      r: 'In the passive, "to" comes back after "made". "Let" has no passive: say "was allowed to".',
+      r: 'In the passive, "to" comes back after "made". "Let" is not used in the passive: say "was allowed to".',
       ex: ['We were made to wait for an hour.', 'I was asked to present the results.', 'We were allowed to leave early.'],
       not: 'We were let to leave early.',
     },
@@ -332,8 +332,8 @@ module.exports = {
       t: 'choose',
       stage: 2,
       q: 'This flag ___ run the tests in parallel.',
-      options: ['allows to', 'allows you', 'allows you to'],
-      answer: 2,
+      options: ['allows to', 'allows you to', 'allows that you'],
+      answer: 1,
       why: '"Allow" needs a person before "to": allows you to run. Or say "lets you run", with no "to".',
     },
     {
@@ -392,7 +392,7 @@ module.exports = {
       need: [
         {
           label: 'person + "to" + verb, or a "Could you" request',
-          re: '\\b(want|need|like|expect) you to (review|look|check|take|have|go)\\b|\\b(could|can|would|will) you (please |kindly )?(review|look|check|take|have|go)\\b|\\bwould you mind (reviewing|looking|checking|taking|having|going)\\b|\\bplease (review|look at|check|take a look|have a look|go through)\\b',
+          re: '\\b(want|need|like|expect) you to (review|look|check|take|have|go)\\b|\\b(could|can|would|will) you (please )?(review|look|check|take|have|go)\\b|\\bwould you mind (reviewing|looking|checking|taking|having|going)\\b|\\bplease (review|look at|check|take a look|have a look|go through)\\b',
         },
       ],
       avoid: [{ label: 'No "that" after want, would like or need: say "I want you to"', any: ['want that', 'like that you', 'need that you', 'wish that you'] }],
@@ -447,7 +447,11 @@ module.exports = {
       t: 'fix',
       stage: 3,
       wrong: 'My manager made me to redo the estimate, and she wants that I present it tomorrow.',
-      answers: ['My manager made me redo the estimate, and she wants me to present it tomorrow.'],
+      answers: [
+        'My manager made me redo the estimate, and she wants me to present it tomorrow.',
+        'My manager made me redo the estimate and wants me to present it tomorrow.',
+        'My manager made me redo the estimate, and she would like me to present it tomorrow.',
+      ],
       why: 'Made + me + plain verb: made me redo. Wants + me + "to" + verb: wants me to present.',
     },
     {

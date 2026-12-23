@@ -6,7 +6,7 @@ module.exports = {
   title: 'a, an, the, or nothing',
   level: 'core',
   needs: ['nouns'],
-  hook: 'One of many: a. The one we both know: the. Things in general: nothing. And a singular noun you can count never stands alone.',
+  hook: 'One of many: a. The one we both know: the. Things in general: nothing. And a singular noun you can count almost never stands alone.',
   use: 'Every time you name a thing, the article tells your listener one fact: any one, the one you both know, or all of them in general.',
   anim: {
     kind: 'frames',
@@ -58,7 +58,7 @@ module.exports = {
     ['before a vowel sound', 'an', 'an hour, an error, an MBA, an API, an 8-hour shift'],
     ['before any other sound', 'a', 'a user, a UI, a URL, a one-time password'],
     ['a job, or what something is', 'a / an', 'I am a developer. It is an open-source tool.'],
-    ['same, only, first, last, next, best', 'the', 'the same issue, the first step, the best option'],
+    ['same, only, first, last, next, latest, best', 'the', 'the same issue, the first step, the latest version'],
     ['office, bank, airport, station, gym', 'the', 'in the office, to the airport'],
     ['home, work, school, college, bed', 'nothing', 'at home, at work, go to college'],
     ['fixed phrases', 'nothing', 'in production, on leave, on call, by email, at night, have lunch'],
@@ -66,7 +66,7 @@ module.exports = {
   ],
   rules: [
     {
-      r: 'A singular noun you can count never stands alone: put a, an, the, my, this or each before it. Without one, the sentence sounds like a note, and the listener must guess which one you mean.',
+      r: 'A singular noun you can count almost never stands alone: put a, an, the, my, this or each before it. Without one, the sentence sounds like a note, and the listener must guess which one you mean.',
       ex: ['I opened a ticket.', 'Please share the link.', 'She forgot her laptop.', 'Each ticket needs an owner.'],
       not: 'I opened ticket.',
     },
@@ -76,14 +76,14 @@ module.exports = {
       not: 'We hired a tester. Tester starts on Monday.',
     },
     {
-      r: 'The second way: there is only one around you both. In a project that means the server, the client, the backend, the build, the database.',
-      ex: ['Please restart the server.', 'The client called this morning.', 'The build is red again.', 'Is the database up?'],
+      r: 'The second way: there is only one around you both. In a project that means the server, the client, the backend, the build. In the world: the internet, the cloud, the market.',
+      ex: ['Please restart the server.', 'The client called this morning.', 'The build is red again.', 'I found the answer on the internet.'],
       not: 'Please restart server.',
     },
     {
-      r: 'The third way: the words around the noun leave only one. That happens with an "of" phrase or a "that" part, and with same, only, first, last, next and best.',
-      ex: ['What is the status of the release?', 'I fixed the bug that Asha reported.', 'We use the same database.', 'What is the next step?'],
-      not: 'We use same database.',
+      r: 'The third way: the words around the noun leave only one. Same, only, first, last, next, latest, main and words like best and biggest do this. An "of" phrase or a "that" part often does.',
+      ex: ['We use the same database.', 'Please install the latest version.', 'What is the status of the release?', 'I fixed the bug that Asha reported.'],
+      not: 'Please install latest version.',
     },
     {
       r: 'Use a or an for one of many, and the first time you mention something. A job, and what a thing is, also take a or an.',
@@ -131,8 +131,8 @@ module.exports = {
       more: true,
     },
     {
-      r: 'An ache or a common illness takes a or an: a headache, a cold, a cough, a fever. "I have fever" is a habit.',
-      ex: ['I have a fever, so I am taking sick leave today.', 'She has a bad headache.'],
+      r: 'Two more uses of "a". In a rate it means "each": twice a week, 40 hours a week, 2,000 requests a second. And these take "a": a headache, a cold, a cough, a fever. "I have fever" is a habit.',
+      ex: ['We release twice a month.', 'The API handles 2,000 requests a second.', 'I have a fever, so I am taking sick leave today.', 'She has a bad headache.'],
       not: 'I have fever and headache today.',
       more: true,
     },
@@ -147,6 +147,7 @@ module.exports = {
         ['Can you send me a report?', 'Can you send me the report?', 'You choose which report. Or: the report we talked about.'],
         ['We hired a tester.', 'The tester starts on Monday.', 'First mention, then known.'],
         ['A good developer writes tests.', 'The developer on call writes the report.', 'Any typical developer. Or: one known person.'],
+        ['Please send me a copy of the report.', 'Please send me the summary of the report.', 'One of many possible copies. Or: the report has one summary. "Of" alone does not decide.'],
       ],
       tip: 'Test: can the listener answer "which one?" without asking you? If yes, say "the". If no, say "a" or "an".',
     },
@@ -168,7 +169,7 @@ module.exports = {
       title: 'a or an: say it aloud',
       cols: ['a: before any other sound', 'an: before a vowel sound'],
       rows: [
-        ['a user, a URL, a UI, a unit test', 'an update, an urgent fix, an unknown error', 'The letter u said "yoo" takes "a". Said as in "up", it takes "an".'],
+        ['a user, a URL, a UI, a unit test', 'an update, an urgent fix, an unknown error', 'The letter u said "yoo" takes "a". Said as a plain vowel, as in "up" or "urgent", it takes "an".'],
         ['a hotfix, a hard deadline', 'an hour, an honest answer', 'A silent h leaves a vowel sound first.'],
         ['a one-time password, a European client', 'an on-call engineer, an email', '"One" starts with a "w" sound, and "European" with a "y" sound.'],
         ['a PR, a VPN, a JSON file, a UX review', 'an API, an MBA, an HR call, an SMS, an FAQ', 'Say the letter: F, H, L, M, N, R, S and X start with a vowel sound.'],
@@ -188,7 +189,7 @@ module.exports = {
       ex: ['the bug: dhuh-BUG', 'the user: dhuh-YOO-zuh', 'the office: dhee-O-fis', 'the API: dhee-ay-pee-EYE'],
     },
     {
-      r: 'The article is quiet and the noun is strong. Said in full, "ay" and "dhee" sound like a contrast, and the listener waits for one.',
+      r: 'The article is quiet and the noun is strong. A stressed "AY" or "DHEE" sounds like a contrast, and the listener waits for one.',
       ex: ['I SENT the rePORT to a CLIent.', 'It is A fix. I am not sure it is THE fix.'],
     },
     {
@@ -333,7 +334,7 @@ module.exports = {
       stage: 3,
       t: 'fix',
       wrong: 'Farhan wants status of the release before the lunch.',
-      answers: ['Farhan wants the status of the release before lunch.'],
+      answers: ['Farhan wants the status of the release before lunch.', 'Farhan wants the release status before lunch.'],
       why: 'An "of" phrase leaves only one status: the status of the release. Meals take nothing.',
     },
     {
@@ -344,6 +345,7 @@ module.exports = {
         'He is an engineer in the US and works for a European client.',
         'He is an engineer in the U.S. and works for a European client.',
         'He is an engineer in the USA and works for a European client.',
+        'He is an engineer in the United States and works for a European client.',
       ],
       why: 'A job takes "a" or "an", and "engineer" starts with a vowel sound. "European" starts with the sound "yoo", so: a European client. "The US" is right.',
     },
@@ -409,9 +411,9 @@ module.exports = {
     {
       stage: 2,
       t: 'fill',
-      q: 'It is ___ 8-hour job, so I will finish it tomorrow.',
-      answers: ['an'],
-      why: 'Say the number aloud: "eight" starts with a vowel sound, so "an 8-hour job".',
+      q: 'The ticket is not in the backlog. Please check ___ Jira board.',
+      answers: ['the', 'our', 'your'],
+      why: 'Jira is a name, but here it only describes "board". A board is an ordinary noun you can count, so the article comes back: the Jira board.',
     },
     {
       stage: 2,
@@ -458,10 +460,17 @@ module.exports = {
     },
     {
       stage: 2,
-      t: 'order',
-      tiles: ['she', 'is', 'the', 'only', 'tester', 'on', 'the', 'team'],
-      answers: ['She is the only tester on the team.'],
-      why: '"Only" points at exactly one, so it takes "the". The team is the one we both know.',
+      t: 'fix',
+      wrong: 'She gave me a good advice and shared an information about the role.',
+      answers: [
+        'She gave me good advice and shared information about the role.',
+        'She gave me some good advice and shared some information about the role.',
+        'She gave me good advice and shared some information about the role.',
+        'She gave me some good advice and shared information about the role.',
+        'She gave me a good piece of advice and shared some information about the role.',
+        'She gave me a good piece of advice and shared information about the role.',
+      ],
+      why: 'Step 3 of the path: advice and information cannot be counted, so they never take "a" or "an". Use nothing, or "some".',
     },
     {
       stage: 3,
@@ -476,7 +485,7 @@ module.exports = {
       need: [
         { label: '"the login bug": the team knows which one', any: ['the login bug', 'a login bug', 'the bug', 'a bug'] },
         { label: '"a PR" or "a pull request"', any: ['a pr', 'the pr', 'a pull request', 'the pull request', 'my pr', 'my pull request'] },
-        { label: '"the team lead" or "my team lead"', any: ['the team lead', 'my team lead', 'our team lead', 'the lead', 'my lead', 'our lead', "the team lead's", "my team lead's", "our team lead's"] },
+        { label: '"the team lead" or "my team lead"', any: ['the team lead', 'my team lead', 'our team lead', 'the lead', 'my lead', 'our lead', "the team lead's", "my team lead's", "our team lead's", "the lead's", "my lead's", "our lead's", 'the tech lead', 'my tech lead', 'our tech lead'] },
       ],
       avoid: [
         {
