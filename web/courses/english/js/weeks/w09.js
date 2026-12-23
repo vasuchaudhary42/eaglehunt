@@ -89,12 +89,17 @@
                   'i have developed',
                   'i have contributed',
                   'i have also built',
+                  'have also written',
+                  'have also fixed',
+                  'have also contributed',
+                  'have already built',
+                  'we have built',
                 ],
               },
               { label: 'Name the work: the search page', any: ['search'] },
             ],
             avoid: [
-              { label: '"Only" and "nothing big" make real work sound small', any: ['only', 'nothing big', 'just a', 'small work'] },
+              { label: '"Only" and "nothing big" make real work sound small', any: ['page only', 'only the search page', 'only worked', 'worked only', 'only on the search page', 'nothing big', 'nothing much', 'just a small', 'small work'] },
               {
                 label: 'No finished time with "have": "I built it in January", "I\'ve built it"',
                 any: [
@@ -103,13 +108,13 @@
                   'have built it two',
                   'have fixed it yesterday',
                   'have fixed them yesterday',
-                  'page in january',
-                  'page in my first',
-                  'page last',
-                  'page yesterday',
-                  'page two months ago',
-                  'filters yesterday',
-                  'filters last',
+                  'have built the search page in',
+                  'have built the search page last',
+                  'have built the search page yesterday',
+                  'have built the search page two',
+                  'have fixed the filters yesterday',
+                  'have fixed the filters last',
+                  'have fixed the filters on',
                 ],
               },
               { label: '"have" takes the third form: "have written", not "have wrote"', any: ['have wrote', 'have builded', 'have did', 'have gave'] },
@@ -139,7 +144,7 @@
               q: 'When did Vikram fix three bugs on the payment page?',
               options: ['Last Friday', 'In his first month', 'On the day of the demo'],
               answer: 1,
-              why: 'Vikram says: "I fixed three bugs there in my first month." The filter fix went out on Friday, and the demo was in Vizag.',
+              why: 'Vikram says: "I fixed three bugs there in my first month." He gives no day for the demo in Vizag.',
             },
             {
               t: 'choose',
@@ -326,7 +331,7 @@
             trap: {
               wrong: 'Till date I have built two apps.',
               right: 'So far I have built two apps.',
-              note: '"till date" is Indian office English; a good speaker says "so far". It goes with "have" and the third form. The beat is on the second word: so FAR.',
+              note: '"till date" is an Indian office habit; listeners abroad find it odd. The standard phrase is "so far", and it goes with "have" and the third form. The beat is on the second word: so FAR.',
             },
             quiz: {
               t: 'fix',
@@ -420,10 +425,10 @@
           ask: 'Write four sentences about your work. Say two things you have built or done, with no time. Then say two things you did at a finished time: yesterday, last month, in a year.',
           min: 4,
           need: [
-            { label: '"have" or "has" with a third form', re: '\\b(have|has) (also )?(\\w+ed|built|written|done|seen|made|gone|come|taken|given|known|run|sent|found|been)\\b' },
+            { label: '"have" or "has" with a third form', re: '\\b(have|has) (also |already |just |never )?(\\w+ed|built|written|done|seen|made|gone|come|taken|given|known|run|sent|found|been|led|set|put|begun|chosen|spoken|taught|learnt|won)\\b' },
             {
               label: 'A finished time with the plain past (yesterday, ago, last, in + a year or a month)',
-              re: '\\b(yesterday|ago|last (week|month|year|monday|tuesday|wednesday|thursday|friday)|in (19|20)\\d\\d|in (january|february|march|april|june|july|august|september|october|november|december))\\b',
+              re: '\\b(yesterday|ago|last (night|week|month|year|quarter|sprint|monday|tuesday|wednesday|thursday|friday|saturday|sunday)|in (19|20)\\d\\d|in (january|february|march|april|may|june|july|august|september|october|november|december))\\b',
             },
           ],
           avoid: [
@@ -620,7 +625,7 @@
               t: 'fix',
               wrong: 'Already I have pushed the fix.',
               answers: ['I have already pushed the fix.', 'I have pushed the fix already.'],
-              why: '"already" does not open the sentence. It goes after "have", or at the very end.',
+              why: 'In everyday speech "already" does not open the sentence. It goes after "have", or at the very end.',
             },
             {
               k: 'k06',
@@ -636,7 +641,7 @@
               k: 'k09',
               t: 'fix',
               wrong: "I didn't finish the tests till now.",
-              answers: ["I haven't finished the tests yet.", "I haven't yet finished the tests.", "I still haven't finished the tests."],
+              answers: ["I haven't finished the tests yet.", "I haven't yet finished the tests.", "I still haven't finished the tests.", "I haven't finished the tests so far."],
               why: "The work runs up to now, so \"haven't finished\", and \"yet\" at the end in place of \"till now\".",
             },
             {
@@ -683,9 +688,9 @@
               right: "I haven't finished the review yet.",
               note: "\"yet\" closes the sentence: \"I haven't finished it yet.\" (\"I still haven't finished\" is also right: \"still\" goes before \"haven't\".) It is one short part.",
             },
-            quiz: { t: 'fix', wrong: 'Kavita did not reply till now.', answers: ["Kavita hasn't replied yet.", "Kavita still hasn't replied."], why: "Up to now: \"hasn't replied\", with \"yet\" at the end." },
+            quiz: { t: 'fix', wrong: 'Kavita did not reply till now.', answers: ["Kavita hasn't replied yet.", "Kavita still hasn't replied.", "Kavita hasn't yet replied.", "Kavita hasn't replied so far."], why: "Up to now: \"hasn't replied\", with \"yet\" at the end." },
             review: [
-              { t: 'order', tiles: ['passed', 'not', 'yet', 'the', 'tests', 'have'], answers: ['The tests have not passed yet.'], why: '"not" follows "have", and "yet" goes at the very end.' },
+              { t: 'order', tiles: ['passed', 'not', 'yet', 'the', 'tests', 'have'], answers: ['The tests have not passed yet.', 'The tests have not yet passed.'], why: '"not" follows "have", and "yet" most often goes at the very end. In careful writing "have not yet passed" is also right.' },
               { t: 'dictate', say: "We haven't merged the branch yet." },
             ],
           },
@@ -698,7 +703,7 @@
             means: 'Before now, or sooner than someone expected.',
             ex: ["I've already read its guide twice.", 'Meera has already fixed the login bug.'],
             with: ['already done', 'already sent', 'already know'],
-            trap: { wrong: 'Already I have sent the mail.', right: 'I have already sent the mail.', note: '"already" sits between "have" and the third form, or at the very end. The middle part is strong: al-READ-y.' },
+            trap: { wrong: 'Already I have sent the email.', right: 'I have already sent the email.', note: '"already" sits between "have" and the third form, or at the very end. The middle part is strong: al-READ-y.' },
             quiz: { t: 'choose', q: 'Which one is right?', options: ['Already I have merged it.', 'I have already merged it.'], answer: 1, why: '"already" goes after "have", not at the start.' },
             review: [
               { t: 'stress', w: 'already', syl: ['al', 'read', 'y'], answer: 1 },
@@ -715,13 +720,13 @@
             ex: ["I've just begun work on ours.", 'Tarun has just approved the merge request.'],
             with: ['just finished', 'just started', 'just joined'],
             trap: {
-              wrong: 'I have just now finished the review.',
+              wrong: 'I just have finished the review.',
               right: 'I have just finished the review.',
-              note: '"just" goes with "have": "I have just finished." "just now" goes with the plain past: "I finished it just now." Never both. It is one part.',
+              note: '"just" sits between "have" and the third form. With the plain past, put "just now" at the end: "I finished it just now." It is one part.',
             },
-            quiz: { t: 'fix', wrong: 'She has just now pushed the fix.', answers: ['She has just pushed the fix.', 'She pushed the fix just now.'], why: 'Keep "has just" or "just now" with the plain past, not both together.' },
+            quiz: { t: 'fix', wrong: 'She just has pushed the fix.', answers: ['She has just pushed the fix.', 'She just pushed the fix.', 'She pushed the fix just now.'], why: '"just" goes after "has", before the third form: "has just pushed". With the plain past, say "just pushed" or put "just now" at the end.' },
             review: [
-              { t: 'choose', q: '"Is the build running?" "Yes, Joseph ___ started it."', options: ['has just', 'has just now'], answer: 0, why: '"has just" means a moment ago. "just now" goes with the plain past only.' },
+              { t: 'choose', q: '"Is the build running?" "Yes, Joseph ___ started it."', options: ['has just', 'just has', 'has yet'], answer: 0, why: '"has just" means a moment ago, and "just" sits after "has". "yet" belongs at the end of a question or a "not" sentence.' },
               { t: 'fill', q: 'The client ___ just joined the call. (have)', answers: ['has'], why: 'One person, so "has", and "just" between it and the third form.' },
             ],
           },
@@ -788,7 +793,7 @@
             { label: '"yet", "already" or "just"', re: '\\b(yet|already|just)\\b' },
           ],
           avoid: [
-            { label: '"have just" or "just now", never both; "have ever been", never "have ever went"', any: ['have ever went', 'has ever went', 'have ever came', 'have just now', 'has just now', 'till date'] },
+            { label: 'After "have" comes the third form: "have ever been", never "have ever went". And "so far", not "till date"', any: ['have ever went', 'has ever went', 'have ever came', 'has ever came', 'till date'] },
             {
               label: '"I have already", "Have you ever worked", "When did you": never "Already I have" or "Did you ever worked"',
               begins: ['already i have', 'already we have', 'did you ever worked', 'did you ever went', 'when have you'],
@@ -963,7 +968,7 @@
               k: 'k09',
               t: 'fix',
               wrong: 'Joseph has worked here since three months.',
-              answers: ['Joseph has worked here for three months.'],
+              answers: ['Joseph has worked here for three months.', 'Joseph has been working here for three months.'],
               why: '"three months" is a length of time, so it takes "for". "since" needs a starting point, such as "since March".',
             },
             {
@@ -974,6 +979,9 @@
                 'Arjun has been in the data team since last year, and he has led it for two months.',
                 'Arjun has been in the data team since last year and has led it for two months.',
                 'Arjun has been in the data team since last year, and he has been leading it for two months.',
+                'Arjun has been in the data team since last year and has been leading it for two months.',
+                'Arjun has been on the data team since last year, and he has led it for two months.',
+                'Arjun has been on the data team since last year, and he has been leading it for two months.',
               ],
               why: 'Both times run up to now, so both need have or has: "has been", "has led". "last year" is a start: "since". "two months" is a length: "for".',
             },
@@ -983,7 +991,7 @@
           {
             id: 'since',
             w: 'since',
-            pos: 'time word',
+            pos: 'preposition and conjunction',
             syl: ['since'],
             stress: 0,
             means: 'From a point in the past up to now: "since January", "since I joined".',
@@ -996,14 +1004,14 @@
             },
             quiz: { t: 'choose', q: 'The test server has been down ___ ten minutes.', options: ['since', 'for'], answer: 1, why: '"ten minutes" is a length of time, so it takes "for".' },
             review: [
-              { t: 'fix', wrong: 'We have used React since four years.', answers: ['We have used React for four years.'], why: '"four years" is a length of time, so it takes "for".' },
+              { t: 'fix', wrong: 'We have used React since four years.', answers: ['We have used React for four years.', 'We have been using React for four years.'], why: '"four years" is a length of time, so it takes "for".' },
               { t: 'fill', q: 'Nothing has changed ___ the last release.', answers: ['since'], why: '"the last release" is the starting point, so it takes "since".' },
             ],
           },
           {
             id: 'experienced',
             w: 'experienced',
-            pos: 'describing word',
+            pos: 'adjective',
             syl: ['ex', 'pe', 'ri', 'enced'],
             stress: 1,
             means: 'Good at a job because you have done it for a long time.',
@@ -1023,7 +1031,7 @@
           {
             id: 'long',
             w: 'long',
-            pos: 'time word',
+            pos: 'adverb and adjective',
             syl: ['long'],
             stress: 0,
             means: 'For a lot of time. "How long" asks about a length of time.',
@@ -1043,7 +1051,7 @@
           {
             id: 'total',
             w: 'total',
-            pos: 'amount word',
+            pos: 'noun and adjective',
             syl: ['to', 'tal'],
             stress: 0,
             means: 'The whole number when everything is added up.',
@@ -1065,7 +1073,7 @@
           {
             id: 'ages',
             w: 'ages',
-            pos: 'time word (friendly speech)',
+            pos: 'noun',
             syl: ['a', 'ges'],
             stress: 0,
             means: 'A very long time. It belongs to friendly, everyday speech.',
@@ -1111,8 +1119,8 @@
           ask: 'Write four sentences about your time at work. Say how long you have worked in software and how long you have been in your team. Then name one person you have known for a long time, and one tool you have used since a point in time.',
           min: 4,
           need: [
-            { label: 'have or has with a third form', re: '\\b(have|has) (\\w+ed|been|known|had|led|built|written|done|seen|taken|run)\\b' },
-            { label: '"for" with a length of time', re: '\\bfor (a|an|one|two|three|four|five|six|seven|eight|nine|ten|eleven|twelve|many|several|ages|\\d+)\\b' },
+            { label: 'have or has with a third form', re: '\\b(have|has) (also |always |only |now )?(\\w+ed|been|known|had|led|built|written|done|seen|taken|run|made|kept|held|taught)\\b' },
+            { label: '"for" with a length of time', re: '\\bfor (about |around |nearly |almost |over |just over |just under |more than |less than |the last |the past )?(a|an|one|two|three|four|five|six|seven|eight|nine|ten|eleven|twelve|thirteen|fourteen|fifteen|sixteen|eighteen|twenty|half|many|several|some|ages|years|months|\\d+)\\b' },
             { label: '"since" with a starting point', any: ['since'] },
           ],
           avoid: [
@@ -1279,7 +1287,7 @@
               t: 'fix',
               wrong: 'Since how long are you working on this bug?',
               answers: ['How long have you worked on this bug?', 'How long have you been working on this bug?'],
-              why: 'Start with "How long", then "have you" and the third form. "Since how long" is an Indian habit, not standard English.',
+              why: 'Start with "How long", then "have you" and the third form. "Since how long" is an Indian habit; the standard question starts with "How long".',
             },
             {
               k: 'k06',
@@ -1302,7 +1310,14 @@
               k: 'k10',
               t: 'fix',
               wrong: 'Since how long is Anita in Pune? She is there from 2020.',
-              answers: ['How long has Anita been in Pune? She has been there since 2020.', 'How long has Anita lived in Pune? She has lived there since 2020.'],
+              answers: [
+                'How long has Anita been in Pune? She has been there since 2020.',
+                'How long has Anita lived in Pune? She has lived there since 2020.',
+                'How long has Anita lived in Pune? She has been there since 2020.',
+                'How long has Anita been in Pune? She has lived there since 2020.',
+                'How long has Anita been living in Pune? She has been living there since 2020.',
+                'How long has Anita been living in Pune? She has been there since 2020.',
+              ],
               why: 'Ask with "How long has Anita been". The answer runs up to now, so it keeps "has been", and 2020 is a start: "since".',
             },
           ],
@@ -1376,7 +1391,7 @@
             means: 'A person who has just joined a team or a company.',
             ex: ['Neha is our new joiner.', 'We give every new joiner a laptop on the first day.'],
             with: ['a new joiner', 'welcome new joiners', 'a new starter'],
-            trap: { wrong: 'She is a new joinee.', right: 'She is a new joiner.', note: '"joinee" is Indian office English; outside India nobody says it. Say "new joiner" or "new starter" (British) or "new hire" (American). The first part is strong: JOIN-er.' },
+            trap: { wrong: 'She is a new joinee.', right: 'She is a new joiner.', note: '"joinee" is an Indian office habit; listeners outside India do not know the word. Say "new joiner" or "new starter" (British) or "new hire" (American). The first part is strong: JOIN-er.' },
             quiz: { t: 'choose', q: 'Kavita sends a welcome message to the new ___.', options: ['joinees', 'joiners'], answer: 1, why: '"joiner" is the standard word. "joinee" is an Indian office habit that listeners abroad do not know.' },
             review: [
               {
@@ -1458,7 +1473,7 @@
               answer: 1,
               why: '"internship" ends in p and "ended" starts with a vowel: internshi-pended. "my" starts with m, not a vowel.',
             },
-            { t: 'choose', q: 'How does "a line of it" sound in good speech?', options: ['a li-no-fit, with no gaps', 'a line, of, it, with three gaps'], answer: 0, why: 'n moves on to "of", and f moves on to "it": a li-no-fit.' },
+            { t: 'choose', q: 'How does "a line of it" sound in natural speech?', options: ['a li-no-fit, with no gaps', 'a line, of, it, with three gaps'], answer: 0, why: 'n moves on to "of", and f moves on to "it": a li-no-fit.' },
             {
               t: 'choose',
               q: 'Which phrase joins like "worked on it"?',
@@ -1527,17 +1542,16 @@
               { label: 'Say how long with "has been waiting"', any: ['has been waiting', 'have been waiting', 'she has been waiting'] },
               {
                 label: 'Say since when: since nine or since this morning',
-                any: ['since nine', 'since 9', 'since this morning', 'for two hours', 'since 9 am', 'since nine am', 'all morning'],
+                any: ['since nine', 'since 9', 'since this morning', 'since morning', 'for two hours', 'for the last two hours', 'for the past two hours', 'for over two hours', 'for about two hours', 'for a couple of hours', 'two hours now', 'all morning'],
               },
               { label: 'Ask for the access: "could you" or "please"', any: ['could you', 'can you', 'would you', 'please'] },
             ],
             avoid: [
-              { label: 'Not "kindly do the needful": say what you need', any: ['kindly', 'do the needful'] },
+              { label: 'Not "do the needful": say what you need', any: ['do the needful', 'kindly do'] },
               {
                 label: 'Still going on: "has been waiting since", not "is waiting since"',
-                any: ['is waiting since', 'is waiting from', 'waiting from morning', 'waiting from nine'],
+                any: ['is waiting since', 'is waiting for access since', 'is waiting from', 'is waiting for access from', 'waiting from morning', 'waiting from nine', 'waiting from this morning'],
               },
-              { label: '"since morning" is an Indian habit: say "since this morning"', any: ['since morning'] },
             ],
             bad: [
               'Neha is waiting for access since this morning. Could you give it to her?',
@@ -1600,7 +1614,7 @@
           ],
           points: [
             'When something started in the past and is still going on, say "have been" and the -ing form: "I have been waiting since nine."',
-            'The moment you add a start or a length ("since nine", "for two hours"), "am waiting" is wrong. Say "I have been working on this for two days", never "I am working on this from two days".',
+            'To say how long something has gone on up to now ("since nine", "for two hours"), "am waiting" is wrong. Say "I have been working on this for two days", never "I am working on this from two days".',
             'It also fits something that has only just stopped, when you can still see the signs: "You look tired." "I have been fixing bugs all day."',
             'Words like know, need, want, understand and have (own) do not take -ing. Say "I have known him for years", not "have been knowing".',
             "He, she and it take \"has been\": \"Tarun has been helping me.\" In speech, say \"I've been\" and \"she's been\".",
@@ -1676,7 +1690,7 @@
               k: 'k09',
               t: 'fix',
               wrong: 'She is working on the search API from last week.',
-              answers: ['She has been working on the search API since last week.', 'She has worked on the search API since last week.'],
+              answers: ['She has been working on the search API since last week.', 'She has worked on the search API since last week.', 'She has been working on the search API for a week.'],
               why: '"last week" is a starting point, so it takes "since", and a time that runs up to now needs "has been working".',
             },
             {
@@ -1806,7 +1820,7 @@
         sound: {
           id: 'linking',
           part: 2,
-          tip: 'When one word ends in a vowel and the next starts with one, slide a small w or y between them: after oo or oh comes w ("do it" is doo-wit), after ee or eye comes y ("the editor" is thee-yeditor). Never a stop in your throat between them.',
+          tip: 'When one word ends in a vowel and the next starts with one, slide a small w or y between them: after oo or oh comes w ("do it" is doo-wit), after ee or eye comes y ("the editor" is dhee-yeditor, where dh is the buzzing th of "this"). Never a stop in your throat between them.',
           inText: ["so I've", 'the editor', 'do it', 'Two hours', 'she asks'],
           pairs: [
             { t: 'choose', q: 'Which small sound joins "do it"?', options: ['w', 'y'], answer: 0, why: '"do" ends in oo, with round lips, and round lips slide into a w: doo-wit.' },
@@ -1815,14 +1829,14 @@
             {
               t: 'choose',
               q: 'Before "access", how do you say "the"?',
-              options: ['thee, sliding into a small y', 'thuh, then a stop in the throat'],
+              options: ['dhee, sliding into a small y', 'dhuh, followed by a short stop'],
               answer: 0,
-              why: 'Before a vowel "the" becomes "thee", and a y joins it on: thee-yaccess.',
+              why: 'Before a vowel "the" becomes "thee", and a y joins it on: dhee-yaccess.',
             },
             {
               t: 'choose',
               q: "In \"so I've been reading\", what happens between \"so\" and \"I've\"?",
-              options: ['a short stop in the throat', 'a small w: so-wive'],
+              options: ['a short stop: so, then eye-v', 'a small w: so-wive'],
               answer: 1,
               why: "\"so\" ends in oh, with round lips, so a w slides into \"I've\". A stop breaks the line.",
             },
@@ -1844,15 +1858,15 @@
         },
         speak: {
           title: 'What you have been doing',
-          intro: 'Kavita asked Neha and Vikram about their morning. Now answer the same question about your own week, in three lines.',
+          intro: 'Kavita asked Neha and Vikram about their morning. Now answer the same question about your own work, in three lines.',
           frames: [
-            ["This week I've been ", { slot: 'exp-been-doing', ph: 'writing tests for the login page', w: 24 }, '.'],
+            ["For the last few days I've been ", { slot: 'exp-been-doing', ph: 'writing tests for the login page', w: 24 }, '.'],
             ["Lately I've been ", { slot: 'exp-lately', ph: 'working on the payment API', w: 22 }, '.'],
             ["Outside work I've been learning ", { slot: 'exp-learning', ph: 'Docker, for about a month', w: 22 }, '.'],
           ],
           secs: 35,
           checklist: ["I said \"I've been\" and the -ing form in every line", 'Where two vowels met, as in "do it" or "the app", I joined them with no stop', 'I said each line in one go, then stopped'],
-          model: "This week I've been writing tests for the login page. Lately I've been working on the payment API. Outside work I've been learning Docker, for about a month.",
+          model: "For the last few days I've been writing tests for the login page. Lately I've been working on the payment API. Outside work I've been learning Docker, for about a month.",
         },
       },
       {
@@ -1888,7 +1902,7 @@
                 they: 'And what have you been doing this afternoon?',
                 ask: 'Say you have been writing tests for it all afternoon.',
                 need: [
-                  { label: 'How long: "I\'ve been writing"', any: ['have been writing', 'been writing', 'have been testing', 'been adding'] },
+                  { label: 'How long: "I\'ve been writing"', any: ['been writing', 'been testing', 'been adding', 'been working on', 'been doing'] },
                   { label: 'Say what: tests', any: ['test', 'tests'] },
                 ],
                 avoid: [
@@ -2082,7 +2096,7 @@
             trap: {
               wrong: 'I was involved into the payment release.',
               right: 'I was involved in the payment release.',
-              note: 'You are involved "in" something, never "into" it. The second part is strong: in-VOLVED, and the end is only a d sound: in-volvd.',
+              note: 'You are involved "in" something, never "into" it. The second part is strong: in-VOLVED, and the end is only a d sound, with no extra part: in-VOLVD.',
             },
             quiz: { t: 'choose', q: 'Kavita has been involved ___ the hiring of new joiners.', options: ['into', 'in'], answer: 1, why: 'You are involved "in" a piece of work.' },
             review: [
@@ -2134,7 +2148,7 @@
               t: 'fix',
               wrong: 'We support different different browsers.',
               answers: ['We support a variety of browsers.', 'We support many different browsers.', 'We support different browsers.', 'We support a wide variety of browsers.'],
-              why: 'English never doubles a word for "many kinds". Say "a variety of browsers".',
+              why: 'Standard English does not double a word for "many kinds". Say "a variety of browsers".',
             },
             review: [
               { t: 'choose', q: 'Vidya tests the app on ___ phones.', options: ['a variety of', 'variety of'], answer: 0, why: 'The phrase always has "a": a variety of phones.' },
@@ -2184,13 +2198,13 @@
             trap: {
               wrong: 'In the starting I was nervous on calls.',
               right: 'At the start I was nervous on calls.',
-              note: '"the starting" is not used for the beginning. Say "at the start", "at first" or "in the beginning". One part, with the wide "ar" of "car".',
+              note: '"in the starting" is an Indian habit. The standard phrases are "at the start", "at first" and "in the beginning". One part, with the wide "ar" of "car".',
             },
             quiz: {
               t: 'fix',
               wrong: 'In the starting the API was very slow.',
               answers: ['At the start the API was very slow.', 'At first the API was very slow.', 'In the beginning the API was very slow.'],
-              why: '"the starting" is not English for the beginning. Say "at the start" or "at first".',
+              why: '"in the starting" is an Indian habit. The standard phrase is "at the start" or "at first".',
             },
             review: [
               { t: 'choose', q: 'Something is unclear? I can explain it again from the ___.', options: ['starting', 'start'], answer: 1, why: 'The beginning is "the start": "from the start".' },
@@ -2225,9 +2239,9 @@
           ask: 'It is Friday. Write four or five sentences about your week. Give one or two things you have done (a number or a result) and one thing you have been doing for a while. Add one thing you did on a day you name.',
           min: 4,
           need: [
-            { label: 'Something you have done: have and the third form', re: '\\b(have|has) (\\w+ed|written|done|seen|taken|given|built|made|found|sent|read|run|broken|chosen|spoken|begun|met|set|put)\\b' },
+            { label: 'Something you have done: have and the third form', re: '\\b(have|has) (also |already |just |now )?(\\w+ed|written|done|seen|taken|given|built|made|found|sent|read|run|broken|chosen|spoken|begun|met|set|put)\\b' },
             { label: 'Something you have been doing: have been and the -ing form', re: '\\b(have|has) been \\w+ing\\b' },
-            { label: 'A finished day with the plain past: on Monday, yesterday...', re: '\\b(on (monday|tuesday|wednesday|thursday|friday)|yesterday)\\b' },
+            { label: 'A finished day with the plain past: on Monday, yesterday...', re: '\\b(on (monday|tuesday|wednesday|thursday|friday|saturday|sunday)|yesterday|last night|\\w+ days? ago)\\b' },
           ],
           avoid: [
             { label: 'After "been" comes the -ing form, not the third form', any: ['i have been fixed', 'we have been fixed', 'i have been finished the', 'i have been completed the', 'i have been written the'] },
@@ -2236,10 +2250,10 @@
           model: "This week I've fixed three bugs in the login page. I've also written the tests for them. I've been working on the new date picker since Wednesday, and it isn't finished yet. On Monday I met the client's tester for the first time.",
         },
         speak: {
-          title: 'Your week, done and still going',
-          intro: 'Vikram told Neha about his week: the results, and the work still going on. Now do the same for your week and your job so far.',
+          title: 'Done, and still going',
+          intro: 'Vikram told Neha about his week: the results, and the work still going on. Now do the same for your recent work and your whole time in the job.',
           frames: [
-            ["This week I've ", { slot: 'exp-done-week', ph: 'fixed three bugs in the login page', w: 24 }, '.'],
+            ["So far I've ", { slot: 'exp-done-week', ph: 'fixed three bugs in the login page', w: 24 }, '.'],
             ["Since Monday I've been ", { slot: 'exp-been-week', ph: 'writing tests for the new form', w: 22 }, '.'],
             ["In total I've ", { slot: 'exp-total', ph: 'built four features and about two hundred tests', w: 28 }, ' since I joined.'],
           ],
@@ -2249,12 +2263,12 @@
             'I joined "bugs in" and "since I" with no gap, and said the r of "for" or "four" only before a vowel',
             'I spoke all three lines without going back to restart one',
           ],
-          model: "This week I've fixed three bugs in the login page. Since Monday I've been writing tests for the new form. In total I've built four features and about two hundred tests since I joined.",
+          model: "So far I've fixed three bugs in the login page. Since Monday I've been writing tests for the new form. In total I've built four features and about two hundred tests since I joined.",
         },
       },
     ],
     check: {
-      title: 'Week 9 checkpoint',
+      title: 'Unit 9 test',
       piece: {
         title: 'Your experience in one answer',
         ask: 'A client asks: "How long have you worked in software, and what have you built?" Answer in eight sentences or more. Say how long you have worked in software and how long you have been in your team, with "for" and "since". Give two things you have built or done, with no time. Add one thing you did at a finished time, with a year, "last" or "ago". Then say one thing you have never done or not done yet, and what you have been doing lately.',
@@ -2266,10 +2280,10 @@
           },
           {
             label: 'How long: "for" and a length of time, or "since" and a starting point',
-            re: '\\b(for (a|an|one|two|three|four|five|six|seven|eight|nine|ten|eleven|twelve|many|several|\\d+) (\\w+ )?(minute|hour|day|week|month|year)s?|for ages|since \\w+)\\b',
+            re: '\\b(for (about |around |nearly |almost |over |just over |more than |the last |the past )?(a|an|one|two|three|four|five|six|seven|eight|nine|ten|eleven|twelve|fifteen|twenty|many|several|\\d+) (\\w+ )?(minute|hour|day|week|month|year)s?|for ages|since \\w+)\\b',
           },
           { label: 'Something still going on: "have been" and the -ing form', re: '\\b(have|has) been \\w+ing\\b' },
-          { label: 'A finished time with the plain past: "ago", "last", "yesterday" or "in" and a year', re: '\\b(ago|yesterday|last (week|month|year|monday|tuesday|wednesday|thursday|friday|quarter|sprint)|in (19|20)\\d\\d)\\b' },
+          { label: 'A finished time with the plain past: "ago", "last", "yesterday" or "in" and a year', re: '\\b(ago|yesterday|last (week|month|year|monday|tuesday|wednesday|thursday|friday|quarter|sprint)|in (19|20)\\d\\d|in (january|february|march|april|june|july|august|september|october|november|december))\\b' },
           { label: 'Something you have never done, or not done yet: "never" or "yet"', re: '\\b(never|yet)\\b' },
         ],
         avoid: [
@@ -2286,7 +2300,7 @@
         ],
         model: "I have worked in software for five years. I have been in my current team since March 2023. Before that, I worked at a small agency in Pune. I have built the booking page of our travel app, and I have written most of its tests. I have also given two demos to our biggest client. I gave my first talk at a meet-up in 2022. I have never led a team, and I haven't used Kotlin yet. Lately I have been learning AWS in the evenings. So far, I have enjoyed every part of this job.",
       },
-      mission: "Answer two real questions in English this week, to a colleague or in a recording: 'How long have you worked here?' and 'What have you built?' Use for or since in the first, and no time at all in the second.",
+      mission: "Answer two real questions in English, to a colleague or in a recording: 'How long have you worked here?' and 'What have you built?' Use for or since in the first, and no time at all in the second.",
     },
   };
   if (typeof module !== 'undefined') module.exports = W; else root.EN.addWeek(9, W);

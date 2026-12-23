@@ -59,6 +59,10 @@
     catch (e) { const ta = btn.parentElement.querySelector('textarea'); if (ta) { ta.focus(); ta.select(); } btn.textContent = 'Select all, then copy'; }
   };
 
+  // A small signal on every answer: a soft sound and, on a phone, a short buzz for a wrong one. Both can be turned
+  // off in Settings; the picture part is CSS and stops under reduced motion.
+  const cue = ok => { A.cue(ok); const s = A.settings(); if (!ok && s.haptic !== false && navigator.vibrate) { try { navigator.vibrate([18, 50, 18]); } catch (e) { /* not allowed here */ } } };
+
   /* ---------------- one exercise item after another ---------------- */
   const NOFIX = 'autocapitalize="off" autocomplete="off" autocorrect="off" spellcheck="false"';   // the keyboard must not correct the learner's English
   const TYPED = ['fill', 'dictate', 'fix', 'order', 'place', 'match', 'upgrade'];
@@ -69,6 +73,15 @@
     const qHtml = q => esc(q).replace('___', '<span class="gapline"></span>');
     const mark = k => (!st.done ? '' : k === st.it.answer ? ' right' : k === st.a ? ' wrong' : '');
     const dis = () => (st.done ? ' disabled' : '');
+    // Word tiles in place of typing (a fix or an upgrade whose answer is one short sentence). On by default on a phone.
+    const tilesOn = () => { const v = A.settings().tiles; return v === undefined ? phone : Boolean(v); };
+    const swLink = () => (st.wt && !st.done ? `<button type="button" class="link sw" data-a="mode">${st.tm ? 'Type it instead' : 'Tap the words instead'}</button>` : '');
+    const tileBox = (tiles, end, whole) => {
+      const used = new Set(st.built);
+      return `<div class="built" aria-label="Your sentence">${st.built.length ? '' : '<span class="kick ph">Tap the words below in order</span>'}${st.built.map((k, at) => `<button type="button" class="tile" data-a="untile" data-i="${at}"${dis()}>${esc(at === 0 ? EN.cap(tiles[k]) : tiles[k])}</button>`).join('')}${st.built.length && (!whole || st.built.length === tiles.length) ? `<b>${esc(end || '.')}</b>` : ''}</div>
+            <div class="pool">${st.order.filter(k => !used.has(k)).map(k => `<button type="button" class="tile" data-a="tile" data-i="${k}"${dis()}>${esc(tiles[k])}</button>`).join('')}</div>`;
+    };
+    const builtText = () => EN.cap(st.built.map(k => st.wt.tiles[k]).join(' ')) + st.wt.end;
     const selfBtns = () => `<div class="two"><button type="button" class="btn ghost" data-a="self" data-ok="0">Not yet</button><button type="button" class="btn" data-a="self" data-ok="1">${st.it.t === 'say' ? 'It was clear' : 'I had it'}</button></div>`;
     function body() {
       const x = st.it;
@@ -79,20 +92,21 @@
         case 'hear':
           return `<h2>Which word do you hear?</h2><div class="rowx"><button type="button" class="round big" data-a="hear" aria-label="Play the word again">${ICON.play}</button><div class="opts side grow">${x.options.map((s, k) => `<button type="button" class="opt${mark(k)}" data-a="opt" data-i="${k}"${dis()}>${esc(s)}</button>`).join('')}</div></div>`;
         case 'stress':
-          return `<h2>${x.w.includes(' ') ? 'Tap the strongest word' : 'Tap the strong part of the word'}</h2><div class="rowx"><button type="button" class="round line" data-a="hear" aria-label="Hear the word">${ICON.play}</button><div class="opts side grow">${x.syl.map((s, k) => `<button type="button" class="pick${mark(k)}" data-a="opt" data-i="${k}"${dis()}>${esc(s)}</button>`).join('')}</div></div>`;
+          return `${x.q ? `<p class="small kick">${esc(x.q)}</p>` : ''}<h2>${x.w.includes(' ') ? 'Tap the strongest word' : 'Tap the strong part of the word'}</h2><div class="rowx"><button type="button" class="round line" data-a="hear" aria-label="Hear the word">${ICON.play}</button><div class="opts side grow">${x.syl.map((s, k) => `<button type="button" class="pick${mark(k)}" data-a="opt" data-i="${k}"${dis()}>${esc(s)}</button>`).join('')}</div></div>`;
         case 'fill': {
-          const [a, b] = x.q.split('___');
-          return `<h2>Type the missing word</h2><div class="q">${esc(a)}<input class="inp" id="ans" size="8" data-enter="check" aria-label="The missing word" value="${esc(st.a || '')}" ${NOFIX}${dis()}>${esc(b)}</div>`;
+          let [a, b] = x.q.split('___'), ask = '';
+          // A list question with its example: the question on its own line, the gapped sentence below it.
+          if (x.src === 'list') { const m = /^(.*[?:)])\s+(\S.*)?$/.exec(a); if (m && (m[2] || b.trim())) { ask = m[1]; a = m[2] || ''; } }
+          return `<h2>${x.src === 'list' && !ask ? 'Type the answer' : 'Type the missing word'}</h2>${ask ? `<p class="small kick">${esc(ask)}</p>` : ''}<div class="q">${esc(a)}<input class="inp" id="ans" size="8" data-enter="check" aria-label="The missing word" value="${esc(st.a || '')}" ${NOFIX}${dis()}>${esc(b)}</div>`;
         }
         case 'dictate':
           return `<h2>Type what you hear</h2><div class="rowx"><button type="button" class="round big" data-a="hear" aria-label="Play the sentence">${ICON.play}</button><button type="button" class="btn ghost" data-a="hearSlow">Slower</button></div><input class="inp wide" id="ans" data-enter="check" aria-label="The sentence you hear" placeholder="Type the sentence" value="${esc(st.a || '')}" ${NOFIX}${dis()}>`;
         case 'fix':
-          return `<h2>Fix this sentence</h2><div class="wrongbox">${esc(x.wrong)}</div><textarea class="inp wide" id="ans" rows="2" data-enter="check" aria-label="Your corrected sentence" ${NOFIX}${dis()}>${esc(st.a == null ? x.wrong : st.a)}</textarea>`;
-        case 'order': {
-          const used = new Set(st.built);
-          return `<h2>Put the words in order</h2><div class="built" aria-label="Your sentence">${st.built.map((k, at) => `<button type="button" class="tile" data-a="untile" data-i="${at}"${dis()}>${esc(at === 0 ? EN.cap(x.tiles[k]) : x.tiles[k])}</button>`).join('')}${st.built.length === x.tiles.length ? `<b>${esc(x.end || '.')}</b>` : ''}</div>
-            <div class="pool">${st.order.filter(k => !used.has(k)).map(k => `<button type="button" class="tile" data-a="tile" data-i="${k}">${esc(x.tiles[k])}</button>`).join('')}</div>`;
-        }
+          // Many of these are habits that are understood, not errors, so the heading does not call them wrong
+          // unless the item says so (err: true).
+          return `<h2>${x.err ? 'Fix this sentence' : 'Write it the standard way'}</h2><div class="wrongbox">${esc(x.wrong)}</div>${st.tm ? tileBox(st.wt.tiles, st.wt.end) : `<textarea class="inp wide" id="ans" rows="2" data-enter="check" aria-label="Your corrected sentence" ${NOFIX}${dis()}>${esc(st.a == null ? x.wrong : st.a)}</textarea>`}${swLink()}`;
+        case 'order':
+          return `<h2>Put the words in order</h2>${tileBox(x.tiles, x.end, true)}`;
         case 'place': {
           const gapBtn = (k, label) => `<button type="button" class="gap" data-a="gap" data-i="${k}" aria-pressed="${st.gap === k}" aria-label="${esc(label)}"${dis()}>${st.gap === k && st.word ? esc(st.word) : '+'}</button>`;
           const cells = x.words.map((w, k) => `${gapBtn(k, `Place before ${w}`)}<b>${esc(w)}</b>`).join('') + gapBtn(x.words.length, 'Place at the end');
@@ -100,8 +114,12 @@
           return `<h2>One word is missing. Tap the place where it goes.</h2><div class="sentence">${cells}</div>${ask}`;
         }
         case 'match': {
+          // One line is "open" at a time (the first empty one, or the one tapped); a partner from the pool fills it.
+          // After Check every line shows right or wrong, with the right partner under a wrong one.
           const used = new Set(st.pairs.filter(v => v !== null));
-          return `<h2>Tap the words that go together</h2><div class="opts">${x.left.map((l, k) => `<div class="rowx"><b class="grow">${esc(l)}</b>${st.pairs[k] === null ? '<span class="kick">...</span>' : `<button type="button" class="tile" data-a="unpair" data-i="${k}"${dis()}>${esc(x.right[st.pairs[k]])}</button>`}</div>`).join('')}</div>
+          const row = (l, k) => { const v = st.pairs[k], good = st.done && v === k, on = !st.done && k === st.sel;
+            return `<div class="mrow${v === null ? ' mt' : ''}${on ? ' on' : ''}${st.done ? (good ? ' ok' : ' no') : ''}"><button type="button" class="mleft" data-a="msel" data-i="${k}"${dis()}>${esc(l)}</button>${v === null ? `<button type="button" class="mslot" data-a="msel" data-i="${k}"${dis()}>${on ? 'choose below' : 'tap'}</button>` : `<button type="button" class="tile" data-a="unpair" data-i="${k}"${dis()} aria-label="${esc(x.right[v])}. Tap to take it back.">${esc(x.right[v])}</button>`}${st.done && !good ? `<span class="small mfix">${esc(x.right[k])}</span>` : ''}</div>`; };
+          return `<h2>Match the pairs</h2><p class="small kick">Tap a line, then its partner. Tap a partner again to take it back.</p><div class="mrows">${x.left.map(row).join('')}</div>
             <div class="pool">${st.order.filter(k => !used.has(k)).map(k => `<button type="button" class="tile" data-a="pair" data-i="${k}">${esc(x.right[k])}</button>`).join('')}</div>`;
         }
         case 'say':
@@ -116,7 +134,7 @@
           return `<h2>Grow the sentence</h2><p class="small kick">Each step adds one block. Work it into the sentence and type the whole new sentence.</p><div class="bl">${rows.join('')}${now}</div>`;
         }
         case 'upgrade':
-          return `<h2>Say it the professional way</h2><p class="small kick">${esc(x.ask)}</p><div class="wrongbox plain"><span class="kick">Before</span>${esc(x.plain)}</div><textarea class="inp wide" id="ans" rows="3" data-enter="check" aria-label="Your version" placeholder="Your version: the same message, said well" ${NOFIX}${dis()}>${esc(st.a || '')}</textarea>`;
+          return `<h2>Say it the professional way</h2><p class="small kick">${esc(x.ask)}</p><div class="wrongbox plain"><span class="kick">Before</span>${esc(x.plain)}</div>${st.tm ? tileBox(st.wt.tiles, st.wt.end) : `<textarea class="inp wide" id="ans" rows="3" data-enter="check" aria-label="Your version" placeholder="Your version: the same message, said well" ${NOFIX}${dis()}>${esc(st.a || '')}</textarea>`}${swLink()}`;
         case 'role': {
           // A short scene: the other person speaks (and is heard), the learner answers, the model line follows each answer.
           const them = (t, i) => `<div><small>${esc(x.who)}</small><button type="button" data-a="rsay" data-i="${i}">${ICON.play.replace('width="20" height="20"', 'width="14" height="14"')} ${esc(t)}</button></div>`;
@@ -145,22 +163,26 @@
     }
     function feedback() {
       const x = st.it, ok = st.ok, own = x.t === 'say' || x.t === 'recall', why = x.why || (ok ? x.yes : x.no) || '';
-      const showAns = !own && !['build', 'upgrade', 'role'].includes(x.t) && (!ok || ['fix', 'order', 'dictate', 'place'].includes(x.t));
+      const showAns = !own && !['build', 'upgrade', 'role', 'match'].includes(x.t) && (!ok || ['fix', 'order', 'dictate', 'place'].includes(x.t));
       const last = i + 1 >= queue.length && !(round === 1 && o.again && redo.length);
-      return `<div class="fb ${ok ? 'good' : 'bad'}" aria-live="polite"><b class="v">${ok ? 'Right' : own ? 'Not yet. It comes back in your next review.' : x.t === 'build' || x.t === 'role' ? 'Not every line was right. Read the corrected lines above.' : 'Not quite'}</b>${showAns ? `<span class="ans">${esc(EN.answerText(x))}</span>` : ''}${x.t === 'upgrade' ? upgradeFb(x) : ''}${why ? `<span class="small">${esc(why)}</span>` : ''}</div>
-        ${!ok && !own && o.onFlag && !st.flagged ? '<button type="button" class="link" data-a="flag">I think my answer is right</button>' : ''}${st.flagged ? '<p class="msg">Saved. This one will not count against you, and it will be looked at.</p>' : ''}
+      // A tile sentence built in the other clause order is right too: say so, and show the comma rule.
+      const swapped = ok && x.t === 'order' && !x.answers.some(a => EN.same(a, st.a.join(' ')));
+      const fxn = st.fx ? ' fxn' : ''; st.fx = false;
+      return `<div class="fb ${ok ? 'good' : 'bad'}${fxn}" aria-live="polite"><b class="v"><i class="fbi" aria-hidden="true">${ok ? UI.check : ICON.x}</i>${ok ? 'Right' : own ? 'Not yet. It comes back in your next review.' : x.t === 'build' || x.t === 'role' ? 'Not every line was right. Read the corrected lines above.' : 'Not quite'}</b>${swapped ? `<span class="small">Your order is right too. When the part with if, when or because comes first, write a comma after it. The other order:</span>` : ''}${showAns ? `<span class="ans">${esc(EN.answerText(x))}</span>` : ''}${x.t === 'upgrade' ? upgradeFb(x) : ''}${why ? `<span class="small">${esc(why)}</span>` : ''}</div>
+        ${!ok && !own && o.onFlag && !st.flagged && !['choose', 'hear', 'stress', 'place', 'match'].includes(x.t) ? '<button type="button" class="link" data-a="flag">I think my answer is right</button>' : ''}${st.flagged ? '<p class="msg">Saved. This one will not count against you, and it will be looked at.</p>' : ''}
         <button type="button" class="btn" data-a="next" id="nextBtn">${esc(last ? o.endLabel || 'Continue' : 'Next')}</button>`;
     }
     function draw() {
       if (mine !== alive) return;
       const label = o.bare ? o.label : round === 1 ? `${o.label} ${i + 1} of ${queue.length}` : `The ones you missed, once more: ${i + 1} of ${queue.length}`;
-      host.innerHTML = `<p class="kick">${esc(label)}</p><section class="card">${body()}</section>${st.done ? feedback() : TYPED.includes(st.it.t) ? `<button type="button" class="btn" data-a="check"${ready() ? '' : ' disabled'}>Check</button>` : ''}`;
+      host.innerHTML = `<p class="kick">${esc(label)}</p><section class="card${st.fx ? ' fxa' : ''}">${body()}</section>${st.done ? feedback() : TYPED.includes(st.it.t) ? `<button type="button" class="btn" data-a="check"${ready() ? '' : ' disabled'}>Check</button>` : ''}`;
       if (!o.bare) partFill(round > 1 ? 1 : (i + (st.done ? 1 : 0)) / queue.length);
     }
     // Check is live only when there is an answer to check.
     function ready() {
       const x = st.it;
       if (x.t === 'order') return st.built.length === x.tiles.length;
+      if (st.tm) return st.built.length >= 3 && !(x.t === 'fix' && EN.same(builtText(), x.wrong));
       if (x.t === 'place') return st.gap !== null && Boolean(st.word);
       if (x.t === 'match') return !st.pairs.includes(null);
       return st.a !== null && String(st.a).trim() !== '' && (x.t !== 'fix' || !EN.same(st.a, x.wrong));
@@ -168,8 +190,10 @@
     const sayIt = slow => { const x = st.it; A.speak(x.t === 'stress' ? x.w : x.t === 'say' ? x.text : x.t === 'recall' ? x.better : x.say, { slow, model: x.t === 'hear' || x.t === 'stress' || x.src === 'sound' }); };
     function show() {
       const x = queue[i];
-      st = { it: x, done: false, ok: null, a: null, built: [], gap: null, word: null, pairs: [], order: null, shown: false, flagged: false, heard: null, take: null, rec: false, msg: '', k: 0, parts: [], draft: null };
+      st = { it: x, done: false, ok: null, a: null, built: [], gap: null, word: null, pairs: [], order: null, shown: false, flagged: false, heard: null, take: null, rec: false, msg: '', k: 0, parts: [], draft: null, sel: 0 };
       if (x.t === 'order') st.order = EN.shuffle(x.tiles, x.id);
+      st.wt = EN.wordTiles(x); st.tm = Boolean(st.wt) && tilesOn();
+      if (st.wt) st.order = EN.shuffle(st.wt.tiles, x.id + '.t');
       if (x.t === 'match') { st.order = EN.shuffle(x.right, x.id); st.pairs = x.left.map(() => null); }
       draw();
       if (x.t === 'hear' || x.t === 'dictate') sayIt(false);
@@ -177,7 +201,8 @@
       const a = $('ans'); if (a && !phone) { a.focus(); if (a.setSelectionRange) a.setSelectionRange(a.value.length, a.value.length); }
     }
     function verdict(ok, a) {
-      st.done = true; st.ok = ok; st.a = a;
+      st.done = true; st.ok = ok; st.a = a; st.fx = true;
+      if (!o.quick) cue(ok);
       if (round === 1) { if (ok) right++; else redo.push(st.it); answered(st.it, ok, o.src); if (o.onItem) o.onItem(st.it, ok); }
       // o.quick (the first check): no right or wrong shown, the tap is marked and the next question comes at once.
       if (o.quick) {
@@ -196,15 +221,19 @@
         if (x.t === 'order') { if (st.built.length < x.tiles.length) return; const a = st.built.map(k => x.tiles[k]); verdict(EN.check(x, a), a); return; }
         if (x.t === 'place') { if (st.gap === null || !st.word) return; const a = { gap: st.gap, word: st.word }; verdict(EN.check(x, a), a); return; }
         if (x.t === 'match') { if (st.pairs.includes(null)) return; verdict(EN.check(x, st.pairs), st.pairs.slice()); return; }
+        if (st.tm) { if (!ready()) return; const a = builtText(); verdict(EN.check(x, a), a); return; }
         const v = $('ans').value.trim(); if (!v) return;
         verdict(EN.check(x, v), v);
       },
       tile: t => { st.built.push(Number(t.dataset.i)); draw(); },
       untile: t => { st.built.splice(Number(t.dataset.i), 1); draw(); },
+      // Typing or tiles: the choice is kept for this device (Settings shows it too).
+      mode() { const box = $('ans'); st.tm = !st.tm; A.saveSettings({ tiles: st.tm }); st.built = []; if (box && !st.tm) st.a = null; draw(); const a = $('ans'); if (a && !phone) a.focus(); },
       gap: t => { st.gap = Number(t.dataset.i); st.word = st.it.options ? null : st.it.word; draw(); },
       gword: t => { st.word = st.it.options[Number(t.dataset.i)]; draw(); },
-      pair: t => { const k = st.pairs.indexOf(null); if (k >= 0) { st.pairs[k] = Number(t.dataset.i); draw(); } },
-      unpair: t => { st.pairs[Number(t.dataset.i)] = null; draw(); },
+      pair: t => { const k = st.pairs[st.sel] === null ? st.sel : st.pairs.indexOf(null); if (k < 0) return; st.pairs[k] = Number(t.dataset.i); const n = st.pairs.length, nx = st.pairs.map((_, j) => (k + 1 + j) % n).find(j => st.pairs[j] === null); st.sel = nx === undefined ? -1 : nx; draw(); },
+      unpair: t => { st.pairs[Number(t.dataset.i)] = null; st.sel = Number(t.dataset.i); draw(); },
+      msel: t => { st.sel = Number(t.dataset.i); draw(); },
       hear: () => sayIt(false), hearSlow: () => sayIt(true),
       reveal: () => { st.shown = true; draw(); A.speak(st.it.better); },
       sayT: t => A.speak(t.dataset.t),
@@ -422,7 +451,7 @@
     const light = i => view.querySelectorAll('#para .w').forEach(n => { const k = Number(n.dataset.s); n.classList.toggle('cur', k === i); n.classList.toggle('later', i >= 0 && k > i); });
     const qBlock = k => {
       const q = s.questions[k], a = picked[k];
-      return `<div class="between"><h2>${esc(q.q)}</h2><span class="kick">${k + 1} of ${s.questions.length}</span></div><div class="opts">${q.options.map((o, j) => `<button type="button" class="opt${a === null ? '' : j === q.answer ? ' right' : j === a ? ' wrong' : ''}" data-a="sq" data-q="${k}" data-i="${j}"${a === null ? '' : ' disabled'}>${esc(o)}</button>`).join('')}</div>${a === null ? '' : `<p class="small" aria-live="polite">${esc(q.why)}</p>`}`;
+      return `<div class="between"><h2>${esc(q.q)}</h2><span class="kick">${k + 1} of ${s.questions.length}</span></div><div class="opts">${EN.shuffle(q.options, q.id || q.q).map(j => `<button type="button" class="opt${a === null ? '' : j === q.answer ? ' right' : j === a ? ' wrong' : ''}" data-a="sq" data-q="${k}" data-i="${j}"${a === null ? '' : ' disabled'}>${esc(q.options[j])}</button>`).join('')}</div>${a === null ? '' : `<p class="small" aria-live="polite">${esc(q.why)}</p>`}`;
     };
     paint(`${sbar('Story')}
       <div><p class="kick">Listen first. Do not read aloud yet.</p><h1>${esc(s.title)}</h1></div>
@@ -433,7 +462,7 @@
       next,
       slow: t => { slow = !slow; t.setAttribute('aria-pressed', String(slow)); },
       sent: t => { playing = false; $('playBtn').innerHTML = `${ICON.play} Play the story`; const i = Number(t.dataset.s); light(i); A.speak(sents[i], { slow }).then(() => { if (mine === alive && !playing) light(-1); }); },
-      sq: t => { const k = Number(t.dataset.q), j = Number(t.dataset.i); if (picked[k] !== null) return; picked[k] = j; answered(s.questions[k], j === s.questions[k].answer, 'story'); $('q' + k).innerHTML = qBlock(k); },
+      sq: t => { const k = Number(t.dataset.q), j = Number(t.dataset.i); if (picked[k] !== null) return; picked[k] = j; cue(j === s.questions[k].answer); answered(s.questions[k], j === s.questions[k].answer, 'story'); $('q' + k).classList.add('fxa'); $('q' + k).innerHTML = qBlock(k); },
       async play() {
         const b = $('playBtn');
         if (playing) { playing = false; A.stop(); light(-1); b.innerHTML = `${ICON.play} Play the story`; return; }
@@ -454,15 +483,15 @@
       ${known ? `<section class="card known" id="known"><h2>You know this</h2><p class="small">You got this pattern right in the first check. You may skip the lesson and the drills${S.screens.includes('use') ? '; the practice tasks still come next' : ''}.</p><div class="two"><button type="button" class="btn ghost" data-a="practiseKnown">Practise it anyway</button><button type="button" class="btn" data-a="skipKnown">Skip to ${S.screens.includes('use') ? 'practice' : 'the words'}</button></div></section>` : ''}
       <div><p class="kick">From the story: ${esc(p.from)}</p><h1>${esc(p.name)}</h1></div>
       <section class="card fix2"><span class="tg" style="color:var(--bad)">Many say</span><span class="strike">${esc(p.wrong)}</span><span class="tg" style="color:var(--good)">Say</span><b>${esc(p.right)}</b></section>
-      <section class="card" id="anim"></section>
       <section class="card hl" id="pred">${pred()}</section>
+      <section class="card" id="anim"></section>
       ${timeCard(p)}
       <section class="card"><h2>The pattern</h2><ol class="points">${p.points.map(x => `<li>${esc(x)}</li>`).join('')}</ol></section>
       <button type="button" class="btn" data-a="next">Practise it · ${p.drills.length} drills</button>`, {
       next,
       skipKnown: () => { S.skipped = true; go(skipTo); },
       practiseKnown: () => { const k = $('known'); if (k) k.remove(); },
-      guess: t => { if (guess !== null) return; guess = Number(t.dataset.i); answered(pr, guess === pr.answer, 'predict'); $('pred').innerHTML = pred(); fr.show(pr.show); },
+      guess: t => { if (guess !== null) return; guess = Number(t.dataset.i); cue(guess === pr.answer); answered(pr, guess === pr.answer, 'predict'); $('pred').classList.add('fxa'); $('pred').innerHTML = pred(); fr.show(pr.show); $('anim').scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth', block: 'nearest' }); },
     }, 'session');
     fr = EN.anim.frames($('anim'), p.anim);
     drawTime(p);
@@ -499,27 +528,44 @@
   };
 
   const NTH = ['first', 'second', 'third', 'fourth', 'fifth'];
-  const wordHtml = w => `<section class="card wd">
-      <div class="rowx"><div class="grow"><h1>${esc(w.w)}</h1><span class="kick">${esc(w.pos)}</span></div><button type="button" class="round" data-a="hearWord" data-w="${esc(w.id)}" aria-label="Hear the word">${ICON.play}</button></div>
-      <div class="rowx"><span data-beats="${esc(w.id)}"></span><span class="kick">strong on the ${NTH[w.stress]} part</span></div>
+  // The word class of a word ("noun and verb"), with each standard term explained in plain words on a tap.
+  const posHtml = pos => {
+    const label = String(pos || ''), bare = label.replace(/phrasal verb/g, ' ');
+    const terms = Object.keys(EN.POS_HELP).filter(t => (t === 'phrasal verb' ? /phrasal verb/.test(label) : new RegExp(`\\b${t}\\b`).test(bare)));
+    return terms.length ? `<details class="posd"><summary>${esc(label)}</summary>${terms.map(t => `<p class="small">${esc(EN.POS_HELP[t])}</p>`).join('')}</details>` : `<span class="kick">${esc(label)}</span>`;
+  };
+  // What the card must hold back until its quick check is answered, so that the answer is never already on show:
+  // the strong part (a stress question), the "Watch out" pair (when the check asks for it), the first example.
+  function cardHides(w) {
+    const q = w.quiz; if (!q) return {};
+    const ans = EN.answerText(q), text = JSON.stringify([q.q || '', q.wrong || '']);
+    const stress = q.t === 'stress' || /\bstress|strong (part|at|on)|[A-Z]{2,}-[a-z]|[a-z]-[A-Z]{2,}/.test(text);
+    const trap = EN.same(ans, w.trap.right) || (q.t === 'fix' && EN.same(q.wrong, w.trap.wrong)) || (q.t === 'choose' && q.options.some(o => EN.same(o, w.trap.wrong)));
+    const ex = EN.same(ans, w.ex[0]) && w.ex[1] && !EN.same(ans, w.ex[1]) ? 1 : 0;
+    return { stress, trap, ex };
+  }
+  // quiz: true in a session, where the quick check follows the card.
+  const wordHtml = (w, quiz) => { const h = quiz ? cardHides(w) : {}, ex = h.ex || 0; return `<section class="card wd">
+      <div class="rowx"><div class="grow"><h1>${esc(w.w)}</h1>${posHtml(w.pos)}</div><button type="button" class="round" data-a="hearWord" data-w="${esc(w.id)}" aria-label="Hear the word">${ICON.play}</button></div>
+      <div class="rowx${h.stress ? ' later' : ''}"><span data-beats="${esc(w.id)}"></span><span class="kick">strong on the ${NTH[w.stress]} part</span></div>
       <p>${esc(w.means)}</p>
-      <div class="rowx"><div class="exbox grow">${esc(w.ex[0])}</div><button type="button" class="round line" data-a="hearEx" data-w="${esc(w.id)}" aria-label="Hear the example">${ICON.play}</button></div>
+      <div class="rowx"><div class="exbox grow">${esc(w.ex[ex])}</div><button type="button" class="round line" data-a="hearEx" data-w="${esc(w.id)}" data-x="${ex}" aria-label="Hear the example">${ICON.play}</button></div>
       <div><span class="kick">Goes with</span><div class="withs">${w.with.map(x => `<span>${esc(x)}</span>`).join('')}</div></div>
-      <div class="trap"><b class="small">Watch out</b><span class="strike">${esc(w.trap.wrong)}</span><b>${esc(w.trap.right)}</b><span class="small">${esc(w.trap.note)}</span></div>
-    </section>`;
+      <div class="trap${h.trap ? ' later' : ''}"><b class="small">Watch out</b><span class="strike">${esc(w.trap.wrong)}</span><b>${esc(w.trap.right)}</b><span class="small">${esc(w.trap.note)}</span></div>
+    </section>`; };
   const BEATS = {};
   const wordActs = {
     hearWord: t => { const w = EN.word(t.dataset.w); A.speak(w.w, { model: true }); if (BEATS[w.id]) BEATS[w.id].pulse(); },
-    hearEx: t => A.speak(EN.word(t.dataset.w).ex[0]),
+    hearEx: t => A.speak(EN.word(t.dataset.w).ex[Number(t.dataset.x) || 0]),
   };
   const drawBeats = () => view.querySelectorAll('[data-beats]').forEach(n => { const w = EN.word(n.dataset.beats); BEATS[w.id] = EN.anim.beats(n, w.syl, w.stress); });
   SCREEN.words = () => wordCard(0);
   function wordCard(k) {
     const day = EN.day(S.day), w = day.words[k], more = k + 1 < day.words.length;
-    paint(`${sbar(`Word ${k + 1} of ${day.words.length}`)}<p class="kick">From the story. You know the word; now own how it is said and used.</p>${wordHtml(w)}<div id="run"></div>`, Object.assign({}, wordActs), 'session');
+    paint(`${sbar(`Word ${k + 1} of ${day.words.length}`)}<p class="kick">From the story. You know the word; now own how it is said and used.</p>${wordHtml(w, true)}<div id="run"></div>`, Object.assign({}, wordActs), 'session');
     partFill(k / day.words.length);
     drawBeats();
-    RUN = Runner($('run'), [w.quiz], { label: 'Quick check', src: 'word', bare: true, endLabel: more ? 'Next word' : 'Continue', onEnd: () => (more ? wordCard(k + 1) : next()) });
+    RUN = Runner($('run'), [w.quiz], { label: 'Quick check', src: 'word', bare: true, endLabel: more ? 'Next word' : 'Continue', onItem: () => view.querySelectorAll('.wd .later').forEach(n => n.classList.add('shown')), onEnd: () => (more ? wordCard(k + 1) : next()) });
     window.scrollTo(0, 0);
   }
 
@@ -586,7 +632,7 @@
 
   SCREEN.read = () => {
     const day = EN.day(S.day);
-    paint(`${sbar('Read aloud')}<div><h1>${S.kind === 'check' ? `Read lesson ${day.n} again` : 'Read the story aloud'}</h1><p class="kick">${S.kind === 'check' ? 'The first paragraph of the unit. It should feel easier now. ' : ''}Pause briefly at <b style="color:var(--p2)">|</b>, longer at <b style="color:var(--p2)">||</b>. Say the <b style="color:var(--ink)">bold</b> words stronger.</p></div><div id="tool"></div><button type="button" class="btn ghost" data-a="next" id="readNext">Skip</button>`, { next }, 'session');
+    paint(`${sbar('Read aloud')}<div><h1>${S.kind === 'check' || S.kind === 'short' ? `Read lesson ${day.n} again` : 'Read the story aloud'}</h1><p class="kick">${S.kind === 'check' ? 'The first paragraph of the unit. It should feel easier now. ' : S.kind === 'short' ? 'You know this story. Aim for a smoother reading than last time. ' : ''}Pause briefly at <b style="color:var(--p2)">|</b>, longer at <b style="color:var(--p2)">||</b>. Say the <b style="color:var(--ink)">bold</b> words stronger.</p></div><div id="tool"></div><button type="button" class="btn ghost" data-a="next" id="readNext">Skip</button>`, { next }, 'session');
     readTool($('tool'), day.story, `${day.id}.read`, { unit: EN.dayKey(day.n), onTake: r => { S.ra = r; saveCur(); const b = $('readNext'); if (b) { b.className = 'btn'; b.textContent = 'Continue'; } } });
   };
 
@@ -995,7 +1041,7 @@
   function useHtml(it, i) {
     const n = `<span class="dn">${i + 1}</span>`, line = t => `<button type="button" class="link sayl" data-a="sayT" data-t="${esc(t)}">${esc(t)}</button>`;
     if (it.t === 'build') return `<div class="qa">${n}<div class="grow"><span class="small">Grow the sentence: ${esc(it.start)}</span>${it.steps.map(st => `<span class="small kick">+ ${esc(st.add)}</span><b>${esc(st.answers[0])}</b>`).join('')}<span class="small kick">${esc(it.why)}</span></div></div>`;
-    if (it.t === 'upgrade') return `<div class="qa">${n}<div class="grow"><span class="small">${esc(it.ask)}</span><span class="strike">${esc(it.plain)}</span>${it.answers.slice(0, 3).map(a => `<b>${esc(a)}</b>`).join('')}<span class="small kick">${esc(it.why)}</span></div></div>`;
+    if (it.t === 'upgrade') return `<div class="qa">${n}<div class="grow"><span class="small">${esc(it.ask)}</span><span class="kick">Before: ${esc(it.plain)}</span>${it.answers.slice(0, 3).map(a => `<b>${esc(a)}</b>`).join('')}<span class="small kick">${esc(it.why)}</span></div></div>`;
     return `<div class="qa">${n}<div class="grow"><span class="small">Role-play: ${esc(it.title)}. ${esc(it.scene)}</span><div class="tk rp">${it.turns.map(tn => `<div><small>${esc(it.who)}</small><button type="button" data-a="sayT" data-t="${esc(tn.they)}">${esc(tn.they)}</button></div><div class="r"><small>You: ${esc(tn.ask)}</small><button type="button" data-a="sayT" data-t="${esc(tn.model)}">${esc(tn.model)}</button></div>`).join('')}${it.end ? `<div><small>${esc(it.who)}</small><button type="button" data-a="sayT" data-t="${esc(it.end)}">${esc(it.end)}</button></div>` : ''}</div><span class="small kick">${esc(it.why)}</span></div></div>`;
   }
   // Where to go deeper from a lesson (plan.js RELATED): grammar topics, lists, book units.
@@ -1159,11 +1205,11 @@
   function bankWordHtml(w) {
     const st = wst(w.id), state = st ? (st.r ? '<span class="tag ok">mastered</span>' : '<span class="tag on">learning</span>') : '';
     const tap = (t, cls) => `<button type="button" class="${cls}" data-a="sayT" data-t="${esc(t)}">${esc(t)}</button>`;
-    const head = `<div class="bwh"><button type="button" class="bww" data-a="hearW" data-t="${esc(w.say && w.list === 'global' ? w.say : w.w)}">${w.list === 'global' ? `<span class="strike">${esc(w.w)}</span> → ${esc(w.say)}` : esc(w.w)}</button><span class="small kick">${w.list === 'global' ? '' : esc(w.pos)}${w.pr ? ` · ${esc(w.pr)}` : ''}</span><span class="grow"></span>${w.lv || w.use ? `<span class="tag">${TAGS[w.lv || w.use]}</span>` : ''}${state}</div>`;
-    return `<div class="bw" id="w-${w.id}">${head}<p>${esc(w.m)}</p>${w.list === 'global' ? `<span class="no strike small">${esc(w.wrong)}</span>` : ''}<div class="exs">${w.ex.map(e => tap(e, 'exb')).join('')}</div>${w.note ? `<p class="small kick">${esc(w.note)}</p>` : ''}${w.lesson ? `<p class="small kick">Taught in <a href="#day/${w.lesson}">lesson ${w.lesson}</a>.</p>` : ''}</div>`;
+    const head = `<div class="bwh"><button type="button" class="bww" data-a="hearW" data-t="${esc(w.say && w.list === 'global' ? w.say : w.w)}">${w.list === 'global' ? `<span class="hab">${esc(w.w)}</span> → ${esc(w.say)}` : esc(w.w)}</button><span class="small kick">${w.list === 'global' ? '' : esc(w.pos)}${w.pr ? ` · ${esc(w.pr)}` : ''}</span><span class="grow"></span>${w.lv || w.use ? `<span class="tag">${TAGS[w.lv || w.use]}</span>` : ''}${state}</div>`;
+    return `<div class="bw" id="w-${w.id}">${head}<p>${esc(w.m)}</p>${w.list === 'global' ? `<span class="small kick">The habit: ${esc(w.wrong)}</span>` : ''}<div class="exs">${w.ex.map(e => tap(e, 'exb')).join('')}</div>${w.note ? `<p class="small kick">${esc(w.note)}</p>` : ''}${w.lesson ? `<p class="small kick">Taught in <a href="#day/${w.lesson}">lesson ${w.lesson}</a>.</p>` : ''}</div>`;
   }
   // The key to the respelling hints (WENZ-day) used by the passages and the word bank. One tap to open; closed by default.
-  const PR_KEY = '<details class="prkey"><summary>How to read the sound hints</summary><p class="small"><b>CAPITALS</b> are the strong part. <b>uh</b> is the weak vowel in "about". <b>UR</b> is the vowel in "work". <b>U</b> is the vowel in "cup". <b>dh</b> is the buzzing th in "this". There is no r after a vowel: "car" is KAH.</p></details>';
+  const PR_KEY = '<details class="prkey"><summary>How to read the sound hints</summary><p class="small"><b>CAPITALS</b> are the strong part. <b>uh</b> is the weak vowel in "about". <b>UR</b> is the vowel in "work". <b>U</b> is the vowel in "cup". <b>uu</b> is the vowel in "good". <b>dh</b> is the buzzing th in "this". There is no r after a vowel: "car" is KAH.</p></details>';
   function viewSet(id) {
     const L = BANKL().find(l => l.sets.some(x => x.id === id)); if (!L) return false;
     const k = L.sets.findIndex(x => x.id === id), set = L.sets[k], prev = L.sets[k - 1], nxt = L.sets[k + 1];
@@ -1242,7 +1288,7 @@
     paint(`<div><p class="kick">Measured from your own answers and recordings</p><h1>Progress</h1></div>
       ${progressHead()}
       ${confProgress()}
-      ${bars.length ? `<section class="card"><h2>Reading aloud</h2><p class="small kick" style="margin:0">The share of words a machine understood, first take of each paragraph, oldest on the left.</p><div class="bars" role="img" aria-label="Understood: ${bars.map(e => e.u + ' percent').join(', ')}">${bars.map(e => `<div style="height:${Math.max(18, Math.round((e.u - 40) * 1.7))}px">${e.u}</div>`).join('')}</div>${lastRead && lastRead.wpm > 60 && lastRead.wpm < 240 ? `<p class="small kick">Latest pace: ${lastRead.wpm} words a minute. Aim for 120 to 150.</p>` : ''}</section>` : ''}
+      ${bars.length ? `<section class="card"><h2>Reading aloud</h2><p class="small kick" style="margin:0">The share of words a machine understood, first take of each paragraph, oldest on the left.</p><div class="bars" role="img" aria-label="Understood: ${bars.map(e => e.u + ' per cent').join(', ')}">${bars.map(e => `<div style="height:${Math.max(18, Math.round((e.u - 40) * 1.7))}px">${e.u}</div>`).join('')}</div>${lastRead && lastRead.wpm > 60 && lastRead.wpm < 240 ? `<p class="small kick">Latest pace: ${lastRead.wpm} words a minute. Aim for 120 to 150.</p>` : ''}</section>` : ''}
       ${talks.length ? `<section class="card"><h2>Talks</h2><div class="lst">${talks.map(({ t, r }) => `<a href="#talk/${t.id}"><div class="grow"><b>${esc(talkName(t))}</b><div class="small kick">${r.minutes ? r.minutes + ' min · ' : ''}${plural(r.mistakes.length, 'mistake')}${r.scores.clear ? ` · easy to understand ${r.scores.clear}/5` : ''}</div></div><span class="chev">${UI.chev}</span></a>`).join('')}</div></section>` : ''}
       <div class="stepz">${stepRow('lesson', UI.check, 'The first check', diagOf() ? `Taken on ${fmtDay(diagOf().d)}: see where you started` : 'Not taken yet: 12 minutes, once', '#first')}</div>
       <details class="more"><summary>Copy my results</summary><div><p class="small kick">At the end of each stage, copy this and paste it into the chat where the course is written. The next lessons are shaped by it.</p><button type="button" class="btn ghost" data-a="copy">Copy my results</button><textarea class="prompt" readonly aria-label="Your results">${esc(myResults())}</textarea></div></details>`, {
@@ -1414,6 +1460,11 @@
         <p class="small kick">${A.serverReady() ? 'On. Your recording goes to the EagleHunt server to be turned into text, and is not kept there. Recordings themselves stay on this device.' : self.EH && EH.sync.connected() ? 'Sync is on, but you are offline or the check is switched off.' : 'The word check on a phone needs sync: turn it on once on the EagleHunt home page.'}</p></section>
       <section class="card"><h2>My facts</h2><p class="small kick">The speaking steps fill these in, and lesson by lesson they become your interview script.</p>
         <div class="frames">${SLOTS.map(([k, n]) => `<div class="fl"><span style="width:84px">${n}</span><input class="inp" style="flex:1" data-slot="${k}" aria-label="${n}" value="${esc(noteOf('l.' + k))}" autocomplete="off"></div>`).join('')}</div></section>
+      <section class="card"><h2>Answers</h2>
+        <label class="ck"><input type="checkbox" id="sfx"${s.sfx === false ? '' : ' checked'}><span>Play a soft sound on a right or a wrong answer</span></label>
+        ${navigator.vibrate ? `<label class="ck"><input type="checkbox" id="haptic"${s.haptic === false ? '' : ' checked'}><span>Vibrate on a wrong answer</span></label>` : ''}
+        <label class="ck"><input type="checkbox" id="tilesOn"${(s.tiles === undefined ? phone : s.tiles) ? ' checked' : ''}><span>Tap word tiles instead of typing, where a sentence can be built from tiles</span></label>
+        <p class="small kick">Typing is harder and teaches more. Tiles are quicker on a phone. You can also switch on any such question.</p></section>
       <section class="card"><h2>Display</h2><button type="button" class="btn ghost" data-a="theme" id="theme">${isDark() ? 'Light mode' : 'Dark mode'}</button></section>
       <a class="btn ghost" href="../../index.html">All courses, sync and the daily reminder</a>`, {
       test: () => A.speak('We review every Wednesday, and everyone is welcome to give advice.'),
@@ -1423,6 +1474,9 @@
     if ($('voice')) $('voice').addEventListener('change', e => A.saveSettings({ voice: e.target.value }));
     $('rate').addEventListener('change', e => A.saveSettings({ rate: Number(e.target.value) }));
     $('check').addEventListener('change', e => A.saveSettings({ check: e.target.checked }));
+    $('sfx').addEventListener('change', e => { A.saveSettings({ sfx: e.target.checked }); if (e.target.checked) A.cue(true); });
+    if ($('haptic')) $('haptic').addEventListener('change', e => A.saveSettings({ haptic: e.target.checked }));
+    $('tilesOn').addEventListener('change', e => A.saveSettings({ tiles: e.target.checked }));
   }
 
   /* ---------------- celebration ---------------- */
@@ -1565,7 +1619,7 @@
   const n0 = n => n.toLocaleString();
   function viewHome() {
     const x = nextThing(), info = thingInfo(x), c = EN.counts(P, today()), due = dueCount(), n = EN.currentDay(P), hour = new Date().getHours(), name = noteOf('l.name').split(' ')[0];
-    const skipK = SKIP_KEY(x), shortDay = n && EN.day(n) ? n : null, waiting = c.bank + c.words - c.mastered;
+    const skipK = SKIP_KEY(x), lastDone = n === null ? EN.TOTAL_DAYS : n - 1, shortDay = lastDone >= 1 && EN.day(lastDone) ? lastDone : null, waiting = c.bank + c.words - c.mastered;
     // A first-time learner sees one thing: the first step. The tiles appear once there is something to review or shorten.
     const fresh = !c.days && !due && !waiting;
     paint(`<p class="kick">${hour < 12 ? 'Good morning' : hour < 17 ? 'Good afternoon' : 'Good evening'}${name ? ', ' + esc(name) : ''}</p>
@@ -1574,7 +1628,7 @@
         ${nextBtn(x)}${skipK ? `<button type="button" class="hskip" data-a="skipThing" data-s="${skipK}">${x.k === 'diag' ? 'Skip it, start lesson 1' : 'Skip for now'}</button>` : ''}</section>
       ${fresh ? '' : `<div class="duo">
         <button type="button" class="tile2" data-c="practice" data-a="review"${due ? '' : ' aria-disabled="true"'}><span class="ic">${UI.practice}</span><b>Review</b><span class="big">${n0(due)}</span><span>${due ? `due now${due > REV_RUN ? ` · ${REV_RUN} at a time` : ''}` : waiting ? `Nothing due now. ${n0(waiting)} waiting for later.` : 'Nothing due'}</span></button>
-        <button type="button" class="tile2" data-c="read" data-a="short"><span class="ic">${UI.clock}</span><b>Only 10 minutes?</b><span>${shortDay ? 'Review, read aloud, speak' : 'Review and read aloud'}</span></button>
+        <button type="button" class="tile2" data-c="read" data-a="short"><span class="ic">${UI.clock}</span><b>Only 10 minutes?</b><span>${shortDay ? `Review, then read and say lesson ${shortDay} again` : 'A short review'}</span></button>
       </div>`}
       <a class="quiet" href="#path">All lessons ${UI.chev}</a>`, Object.assign(seqActs(), {
       review: () => { if (due) startReview(); else toast(waiting ? 'Nothing is due now. Each one comes back on its day.' : 'Nothing to review yet.'); },

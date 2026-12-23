@@ -74,7 +74,7 @@
             'It is *Monday, | and Vikram has his *first stand-up | at nine *thirty.',
             'He finds *Vidya | at her *desk.',
             '"Do *you speak | every *day?" | he asks.',
-            '"*Yes. | Everyone *attends the stand-up | and *explains | one or two *tasks."',
+            '"*Every day. | Everyone *attends | and *explains | one or two *tasks."',
             '"Does *Kavita | ask *questions?"',
             '"She *does, | but she *listens more | than she *speaks."',
             '"What does she *ask?"',
@@ -129,7 +129,7 @@
             no: '"does" takes the -s, so the verb loses it: "Does she test the app?"',
           },
           drills: [
-            { k: 'k01', t: 'choose', q: '___ you work from home on Friday?', options: ['Do', 'Does', 'Are'], answer: 0, why: 'With "you" the question starts with "do". "Are" cannot stand before a verb like "work".' },
+            { k: 'k01', t: 'choose', q: '___ you work from home on Fridays?', options: ['Do', 'Does', 'Are'], answer: 0, why: 'With "you" the question starts with "do". "Are" cannot stand before a verb like "work".' },
             { k: 'k02', t: 'choose', q: '___ Asha review your code?', options: ['Do', 'Does', 'Is'], answer: 1, why: 'Asha is one person, so the question starts with "does".' },
             { k: 'k03', t: 'fill', q: 'Does Rohan ___ the release notes? (write)', answers: ['write'], why: 'After "does" the verb has no -s: write.' },
             { k: 'k04', t: 'order', tiles: ['do', 'you', 'use', 'the', 'test', 'server'], end: '?', answers: ['Do you use the test server?'], why: 'A question starts with "do", then who, then the action.' },
@@ -171,7 +171,7 @@
             syl: ['ex', 'plain'],
             stress: 1,
             means: 'To make something clear to someone by giving the details or the reasons.',
-            ex: ['Everyone attends the stand-up and explains one or two tasks.', 'Can you explain this error to me?'],
+            ex: ['Everyone attends and explains one or two tasks.', 'Can you explain this error to me?'],
             with: ['explain it to me', 'explain the problem', 'explain why'],
             trap: { wrong: 'Please explain me the flow.', right: 'Please explain the flow to me.', note: 'First the thing, then "to" and the person: explain it to me. The second part is strong: ex-PLAIN.' },
             quiz: { t: 'choose', q: 'Which one is right?', options: ['Can you explain me this function?', 'Can you explain this function to me?'], answer: 1, why: 'First the thing, then "to me": explain this function to me.' },
@@ -193,9 +193,9 @@
             syl: ['at', 'tend'],
             stress: 1,
             means: 'To be present at a meeting, a class or an event.',
-            ex: ['Everyone attends the stand-up.', 'I cannot attend the review on Wednesday.'],
+            ex: ['Everyone attends the stand-up at nine thirty.', 'I cannot attend the review on Wednesday.'],
             with: ['attend a meeting', 'attend the stand-up', 'attend a training'],
-            trap: { wrong: 'I attend to the stand-up every day.', right: 'I attend the stand-up every day.', note: 'No "to" after "attend" when it is a meeting. The second part is strong: at-TEND.' },
+            trap: { wrong: 'I attend to the stand-up every day.', right: 'I attend the stand-up every day.', note: 'No "to" after "attend" when it is a meeting. ("attend to" means "deal with": attend to a customer.) The second part is strong: at-TEND.' },
             quiz: { t: 'fix', wrong: 'Do you attend to the Monday meeting?', answers: ['Do you attend the Monday meeting?'], why: 'No "to" after "attend": attend the meeting.' },
             review: [
               { t: 'choose', q: 'The client is on the phone. Can you ___ the call?', options: ['attend', 'take'], answer: 1, why: 'You attend a meeting, but you take or answer a phone call.' },
@@ -258,7 +258,7 @@
             trap: {
               wrong: 'Can we have a five minutes call?',
               right: 'Can we have a five-minute call?',
-              note: 'Before the thing it describes there is no -s: a five-minute call, a two-day training. Say MIN-it: the first part is strong, the second is short.',
+              note: 'Before the thing it describes there is no -s: a five-minute call, a two-day training. Say MIN-it: the first part is strong, the second is short and quiet.',
             },
             quiz: { t: 'choose', q: 'Which one is right?', options: ['We take a ten minutes break.', 'We take a ten-minute break.'], answer: 1, why: 'Before "break" there is no -s: a ten-minute break.' },
             review: [
@@ -290,7 +290,7 @@
         },
         write: {
           title: 'Questions for a new team',
-          ask: 'You join a new team tomorrow. Write four questions about its daily work. Start two with "Do" or "Does", and two with a question word such as What, When or How often.',
+          ask: 'You are about to join a new team. Write four questions about its daily work. Start two with "Do" or "Does", and two with a question word such as What, When or How often.',
           min: 4,
           need: [{ label: 'Two questions that start with Do or Does', start: ['do', 'does'], n: 2 }, { label: 'A question word, then "do" or "does"', re: '\\b(what|when|where|why|who|which|how)\\b(\\s+\\w+){0,2}\\s+(do|does)\\b' }],
           avoid: [
@@ -343,7 +343,7 @@
               'The deploy script doesn\'t work on my machine. Please do the needful.',
               'The script doesn\'t works on my machine.',
             ],
-            why: '"Do the needful" is understood in India, but not outside it. Say exactly what does not work, and what you do not have.',
+            why: '"Do the needful" is an Indian habit: people outside India may not know what you want. Say exactly what does not work, and what you do not have.',
           },
         ],
         story: {
@@ -410,7 +410,7 @@
                 blocks: [['small', 'does'], ['who', 'it'], ['verb', 'work'], ['what', 'on your machine']],
                 end: '?',
                 say: 'Does it work on your machine?',
-                note: 'The question from yesterday: "does" jumps to the front.',
+                note: 'The question from the last lesson: "does" jumps to the front.',
               },
               {
                 tab: 'Why...?',
@@ -499,9 +499,9 @@
             trap: {
               wrong: 'I take permission from my manager.',
               right: 'I ask my manager for permission.',
-              note: 'You ask for permission, and then you get it. Good speakers do not say "take permission". The second part is strong: per-MIS-sion.',
+              note: '"Take permission" is an Indian habit. The standard words are "ask for" permission, and then "get" it. The second part is strong: per-MIS-sion.',
             },
-            quiz: { t: 'choose', q: 'Which one is right?', options: ['Take permission from Kavita first.', 'Ask Kavita for permission first.'], answer: 1, why: 'You "ask for" permission. You do not "take" it.' },
+            quiz: { t: 'choose', q: 'Which one is right?', options: ['Take permission from Kavita first.', 'Ask Kavita for permission first.'], answer: 1, why: 'The standard phrase is "ask for permission". "Take permission" is an Indian habit.' },
             review: [{ t: 'fill', q: 'You need permission ___ deploy on Friday.', answers: ['to'], why: 'It is "permission to" do something.' }, { t: 'stress', w: 'permission', syl: ['per', 'mis', 'sion'], answer: 1 }],
           },
           {
@@ -530,7 +530,7 @@
             means: 'A computer, in the everyday talk of developers. Also any device with moving parts.',
             ex: ["The script works on Vidya's machine.", 'It runs fine on my machine.'],
             with: ['on my machine', 'a virtual machine', 'restart the machine'],
-            trap: { wrong: 'It works in my machine.', right: 'It works on my machine.', note: 'Software runs "on" a machine, a laptop or a server. The second part is strong, and "ch" sounds like "sh": ma-SHEEN.' },
+            trap: { wrong: 'It works in my machine.', right: 'It works on my machine.', note: 'Software runs "on" a machine, a laptop or a server. The second part is strong, and "ch" sounds like "sh": muh-SHEEN.' },
             quiz: { t: 'fill', q: 'The tests pass ___ my machine.', answers: ['on'], why: 'Software runs "on" a machine.' },
             review: [
               { t: 'fix', wrong: "The app doesn't start in my laptop.", answers: ["The app doesn't start on my laptop."], why: 'Software runs "on" a laptop, a machine or a server.' },
@@ -550,7 +550,7 @@
             trap: {
               wrong: 'The bug is only in the production.',
               right: 'The bug is only in production.',
-              note: '"production" takes no "the", but "the test environment" does. Say four parts, with the second one strong: en-VI-ron-ment.',
+              note: '"production" takes no "the", but "the test environment" does. Say four parts, with the second one strong: en-VY-ruhn-muhnt.',
             },
             quiz: { t: 'choose', q: 'Which one is right?', options: ['The fix is in the production.', 'The fix is in production.'], answer: 1, why: '"in production" has no "the".' },
             review: [
@@ -582,12 +582,13 @@
         },
         write: {
           title: 'Say what blocks you',
-          ask: 'Think of a real problem in your work this week. Write four sentences to your lead: what does not work, what you do not have or do not understand, and one thing you ask for.',
+          ask: 'Think of a real problem in your work right now. Write four sentences to your lead: what does not work, what you do not have or do not understand, and one thing you ask for.',
           min: 4,
           need: [{ label: "A sentence with \"don't\" or \"do not\"", any: ['do not'] }, { label: "A sentence with \"doesn't\" or \"does not\"", any: ['does not'] }],
           avoid: [
             { label: "No -s on the verb after \"doesn't\"", any: ['does not works', 'does not runs', 'does not starts', 'does not opens', 'does not shows', 'does not gives', 'does not goes', 'does not knows', 'does not has'] },
-            { label: "No \"he don't\", no \"I not have\", no \"isn't work\"", any: ['he do not', 'she do not', 'it do not', 'i not have', 'i not know', 'i not understand', 'is not work', 'am not understand', 'am not know'] },
+            { label: "No \"he don't\", no \"isn't work\": he doesn't, it doesn't work", any: ['he do not', 'she do not', 'it do not work', 'it do not run', 'it do not start', 'it do not open', 'it do not show', 'script do not', 'build do not', 'is not work on', 'is not work in', 'is not start', 'am not understand', 'am not know', 'am not have'] },
+            { label: "No \"I not have\": say \"I don't have\"", begins: ['i not have', 'i not know', 'i not understand', 'i not get'] },
           ],
           model: "The deploy script doesn't run on my machine. I don't have access to the test environment. I don't understand the error in the log. Can you give me access today?",
         },
@@ -645,7 +646,7 @@
           title: 'The habits of the team',
           names: ['Vikram', 'Kavita', 'Vidya', 'Waseem'],
           text: [
-            "It is *Wednesday, | and Vikram *knows | the team's *habits now.",
+            "By *Wednesday | Vikram *knows | the team's *habits.",
             'Kavita *always starts | the stand-up | *on time.',
             'Vidya *usually speaks *first, | because she *has | the bug list.',
             'Waseem is *often *late, | and he *sometimes misses | the first *update.',
@@ -686,7 +687,7 @@
           points: [
             'Five words say how often, from every time down to no time: always, usually, often, sometimes, never.',
             'They go before the action, not after it: "I always check the logs." Not "I check always the logs."',
-            'With am, is or are they go after it: "She is always late." "I am never late." Not "She always is late."',
+            'With am, is or are they go after it: "She is always late." "I am never late." In a plain sentence, not "She always is late."',
             'After he, she or one name the action keeps its -s: "He usually works from home." Not "He usually work."',
             '"sometimes" and "usually" can also start the sentence: "Sometimes the build fails." "always" and "never" stay in the middle.',
           ],
@@ -718,10 +719,10 @@
               why: '"usually" goes before the action, and the action keeps its -s: usually speaks.',
             },
             { k: 'k02', t: 'fix', wrong: 'I check always the logs first.', answers: ['I always check the logs first.'], why: '"always" goes before the action: I always check.' },
-            { k: 'k03', t: 'place', words: ['The', 'build', 'is', 'slow', 'on', 'Monday.'], gap: 3, word: 'often', why: 'With "is", the word goes after it: is often slow.' },
+            { k: 'k03', t: 'place', words: ['The', 'build', 'is', 'slow', 'on', 'Mondays.'], gap: 3, word: 'often', why: 'With "is", the word goes after it: is often slow.' },
             { k: 'k04', t: 'order', tiles: ['he', 'is', 'never', 'late', 'for', 'a', 'meeting'], answers: ['He is never late for a meeting.'], why: '"never" goes after "is": he is never late.' },
             { k: 'k05', t: 'fix', wrong: 'She always is late for the review.', answers: ['She is always late for the review.'], why: 'With "is", the order is: is, then always.' },
-            { k: 'k06', t: 'fill', q: 'Rohan usually ___ from home on Friday. (work)', answers: ['works'], why: 'One name, so the action takes -s. "usually" does not change that: usually works.' },
+            { k: 'k06', t: 'fill', q: 'Rohan usually ___ from home on Fridays. (work)', answers: ['works'], why: 'One name, so the action takes -s. "usually" does not change that: usually works.' },
             { k: 'k07', t: 'dictate', say: 'She usually finishes her work on time.', why: 'Listen for "usually" before the action, and for the extra part in fin-ish-es.' },
             {
               k: 'k08',
@@ -750,13 +751,13 @@
             means: 'On most days, or most of the time, but not every time.',
             ex: ['Vidya usually speaks first.', 'I usually start work at nine.'],
             with: ['usually on time', 'usually works', 'not usually'],
-            trap: { wrong: 'I use to get to the office at nine.', right: 'I usually get to the office at nine.', note: 'For a habit you have now, say "usually", not "use to". Say three parts, the first one strong: YOO-zhu-ly.' },
+            trap: { wrong: 'I use to get to the office at nine.', right: 'I usually get to the office at nine.', note: 'Saying "use to" for a habit you have now is an Indian habit. The standard word is "usually"; "used to" is only for the past. Say three parts, the first one strong: YOO-zhuh-lee.' },
             quiz: {
               t: 'choose',
               q: 'Which one is right for a habit you have now?',
               options: ['I use to test on my own machine.', 'I usually test on my own machine.'],
               answer: 1,
-              why: 'A habit you have now takes "usually". "use to" is not said for the present.',
+              why: 'A habit you have now takes "usually". In standard English "used to" is only for a past habit that has stopped.',
             },
             review: [
               { t: 'stress', w: 'usually', syl: ['u', 'sual', 'ly'], answer: 0 },
@@ -836,16 +837,16 @@
             trap: {
               wrong: 'The release is as per schedule.',
               right: 'The release is on schedule.',
-              note: '"as per schedule" is an Indian habit. Say "on schedule", "behind schedule" or "ahead of schedule". The first part is strong: SCHED-ule. "SHED-yool" and "SKED-jool" are both right.',
+              note: '"as per schedule" is an Indian habit. Say "on schedule", "behind schedule" or "ahead of schedule". The first part is strong. British speakers say SHED-yool, Americans say SKED-jool, and both are right.',
             },
             quiz: { t: 'fill', q: 'The project is two days ___ schedule. We need more time.', answers: ['behind'], why: 'Later than the plan is "behind schedule".' },
-            review: [{ t: 'fix', wrong: 'The work is as per schedule.', answers: ['The work is on schedule.'], why: 'The phrase is "on schedule", not "as per schedule".' }, { t: 'stress', w: 'schedule', syl: ['sched', 'ule'], answer: 0 }],
+            review: [{ t: 'fix', wrong: 'The work is as per schedule.', answers: ['The work is on schedule.'], why: 'The standard phrase is "on schedule". "As per schedule" is an Indian habit.' }, { t: 'stress', w: 'schedule', syl: ['sched', 'ule'], answer: 0 }],
           },
         ],
         sound: {
           id: 's-z',
           part: 3,
-          tip: 'After s, z, sh, ch, x and j sounds the ending is a whole extra part, said "iz": fix-es, finish-es, watch-es, chang-es. Today all three endings meet in one sentence.',
+          tip: 'After s, z, sh, ch, x and j sounds the ending is a whole extra part, said "iz": fix-es, finish-es, watch-es, chang-es. In this story all three endings meet: knows, starts, watches.',
           inText: ['knows', "team's", 'habits', 'starts', 'speaks', 'misses', 'waits', 'watches', 'takes', 'minutes', 'says', 'rushes', 'notices', 'smiles', 'Wednesdays', 'laughs'],
           pairs: [
             { t: 'hear', say: 'prize', options: ['price', 'prize'], answer: 1 },
@@ -856,6 +857,8 @@
             { t: 'hear', say: 'niece', options: ['niece', 'knees'], answer: 0 },
             { t: 'hear', say: 'advise', options: ['advice', 'advise'], answer: 1 },
             { t: 'hear', say: 'face', options: ['face', 'phase'], answer: 0 },
+            { t: 'choose', q: 'Which verb gets a whole extra part, said "iz", when you add the ending?', options: ['push', 'help', 'send'], answer: 0, why: '"push" ends in a sh sound, so the ending is an extra part: push-es. "helps" and "sends" stay one part each.' },
+            { t: 'choose', q: 'How does the ending of "sends" sound?', options: ['s, as in "works"', 'z, as in "plans"', 'iz, as in "fixes"'], answer: 1, why: 'After d the voice stays on, so the ending is z: sends. There is no extra part.' },
           ],
           say: [{ t: 'say', text: 'She fixes bugs and writes tests.' }, { t: 'say', text: 'He watches the logs and closes the tickets.' }, { t: 'say', text: 'Vidya finishes her tests, pushes the code and relaxes.' }],
         },
@@ -867,7 +870,7 @@
             { label: 'always, usually, often, sometimes or never', any: ['always', 'usually', 'often', 'sometimes', 'never'] },
             { label: 'One of them after am, is or are: "is usually", "am never"', re: '\\b(am|is|are) (always|usually|often|sometimes|never)\\b' },
           ],
-          avoid: [{ label: 'No "always is" or "never am": the word goes after am, is, are', any: ['always is', 'always am', 'always are', 'never is', 'never am', 'never are', 'usually is', 'usually are', 'often is', 'often are'] }],
+          avoid: [{ label: 'In a plain sentence the word goes after am, is, are: "she is always", not "she always is"', any: ['always is late', 'always is on', 'always is in', 'always is at', 'always is busy', 'always is the', 'always am late', 'always am on', 'always are late', 'always are on', 'never is late', 'never is on', 'never am late', 'never are late', 'usually is late', 'usually is on', 'usually is in', 'usually is at', 'usually is busy', 'usually are on', 'usually are late', 'often is late', 'often is slow', 'often is busy', 'often are late', 'sometimes is late'] }],
           model: 'Our stand-up always starts at ten. My manager is usually on time. I often speak first. We sometimes go over ten minutes, but the meeting is never long.',
         },
         speak: {
@@ -918,7 +921,7 @@
           title: 'Three questions from Vidya',
           names: ['Vikram', 'Vidya'],
           text: [
-            'It is *Thursday, | and Vidya has *three questions | for Vikram.',
+            'On *Thursday | Vidya has *three questions | for Vikram.',
             '"Do you *usually test | your *own code?"',
             '"*Yes. | I go *through everything | before a *push."',
             '"How *often | do you push?"',
@@ -954,7 +957,7 @@
             kind: 'frames',
             labels: { ask: 'do, does', who: 'who', neg: "don't, doesn't", small: 'how often', verb: 'action', what: 'what' },
             frames: [
-              { tab: 'Say it', blocks: [['who', 'I'], ['small', 'usually'], ['verb', 'test'], ['what', 'my code']], say: 'I usually test my code.', note: "Yesterday's rule: \"usually\" stands before the action." },
+              { tab: 'Say it', blocks: [['who', 'I'], ['small', 'usually'], ['verb', 'test'], ['what', 'my code']], say: 'I usually test my code.', note: "The rule from the last lesson: \"usually\" stands before the action." },
               {
                 tab: 'Ask it',
                 blocks: [['ask', 'do'], ['who', 'you'], ['small', 'usually'], ['verb', 'test'], ['what', 'your code']],
@@ -1079,7 +1082,7 @@
             means: 'To have an opinion about something.',
             ex: ['"I think we both need that rest," says Vidya.', 'I think the bug is on the search page.'],
             with: ['I think so', "I don't think so", 'think about it'],
-            trap: { wrong: 'I am thinking it is right.', right: 'I think it is right.', note: 'For an opinion say "I think", not "I am thinking". Start with th, the tongue between the teeth: "think", not "tink".' },
+            trap: { wrong: 'I am thinking it is right.', right: 'I think it is right.', note: 'For an opinion say "I think", not "I am thinking". ("I am thinking about it" is fine: there your mind is at work.) Start with th, the tongue between the teeth: "think", not "tink".' },
             quiz: { t: 'fix', wrong: 'I am thinking the fix is correct.', answers: ['I think the fix is correct.', 'I think that the fix is correct.'], why: 'An opinion takes the simple form: I think.' },
             review: [
               { t: 'choose', q: 'Which one is more usual?', options: ['I think it is not ready.', "I don't think it is ready."], answer: 1, why: "English usually puts the \"not\" on \"think\": I don't think it is ready. It also sounds softer." },
@@ -1089,7 +1092,7 @@
           {
             id: 'both',
             w: 'both',
-            pos: 'word for two',
+            pos: 'adjective and pronoun',
             syl: ['both'],
             stress: 0,
             means: 'The one and also the other: two out of two.',
@@ -1120,7 +1123,7 @@
             trap: {
               wrong: 'I go though the code before a push.',
               right: 'I go through the code before a push.',
-              note: '"through" has an r and is said "throo". "though" means "but" and is said "tho". Start with th, not t: "through", not "true".',
+              note: '"through" has an r and is said "throo". "though" means "but" and is said "dhoh". Start with th, not t: "through", not "true".',
             },
             quiz: { t: 'choose', q: 'Can you go ___ my pull request today?', options: ['though', 'through', 'thought'], answer: 1, why: 'From start to end is "through", with an r: go through.' },
             review: [
@@ -1223,9 +1226,9 @@
             '*Another developer | is on *leave, | so they are doing | that work *together.',
             '"Is this your *new team?" | asks Vidya.',
             '"*No, | it is only *temporary," | says Vikram.',
-            '"I am *not writing | the search code | this week.',
-            'I am fixing | the *payment form | *instead.',
-            'Kavita is *explaining | every step to me, | and I am learning | more than *ever."',
+            '"I\'m *not writing | the search code | this week.',
+            "I'm fixing | the *payment form | *instead.",
+            'Kavita is *explaining | every step to me, | and I\'m learning | more than *ever."',
             '"Then come back *soon," | says Vidya.',
             '"Those search bugs | are *waiting for you."',
           ],
@@ -1255,17 +1258,17 @@
             'Vikram usually works on the search page',
             'he is working on the payment page',
             'they are doing that work together',
-            'I am not writing the search code this week',
-            'I am fixing the payment form instead',
+            "I'm not writing the search code this week",
+            "I'm fixing the payment form instead",
             'Kavita is explaining every step to me',
-            'I am learning more than ever',
+            "I'm learning more than ever",
             'Those search bugs are waiting for you',
           ],
           points: [
             'For what is always true, or happens again and again, use the simple form: "I work on the search page."',
             'For what is happening now, or only for a short time, use am, is or are and the -ing form. "This week I am working on the payment page."',
             'The time words tell you which one. "every day" and "usually" go with the simple form. "now", "today", "this week" and "currently" go with the -ing form.',
-            'Never drop am, is or are before the -ing form. Say "She is testing it", not "She testing it".',
+            'Never drop am, is or are before the -ing form. Say "She is testing it", not "She testing it". In speech it gets short, but it stays: "She\'s testing it."',
             '"not" and questions work as they do with am, is and are alone: "I am not writing tests this week." "Are you working on it now?"',
           ],
           anim: {
@@ -1384,8 +1387,8 @@
             means: 'For a short time only; not for ever.',
             ex: ['No, it is only temporary.', 'This is a temporary fix: the real one needs more time.'],
             with: ['a temporary fix', 'a temporary change', 'a temporary password'],
-            trap: { wrong: 'This fix is only for temporary.', right: 'This fix is only temporary.', note: 'No "for" before it. The first part is strong and the rest is quick: TEM-po-ra-ry, never tem-po-RA-ry.' },
-            quiz: { t: 'fix', wrong: 'This fix is only for temporary.', answers: ['This fix is only temporary.', 'This is only a temporary fix.'], why: '"temporary" describes the fix, so it needs no "for": the fix is temporary.' },
+            trap: { wrong: 'This fix is only for temporary.', right: 'This fix is only temporary.', note: 'No "for" before it. The first part is strong and the rest is quick: TEM-po-ra-ry, never tem-po-RA-ry. Many speakers shorten it to three parts: TEM-pruh-ree.' },
+            quiz: { t: 'fix', wrong: 'My access is only for temporary.', answers: ['My access is only temporary.', 'My access is temporary only.', 'I only have temporary access.', 'I have only temporary access.'], why: '"temporary" describes the access, so it needs no "for": my access is temporary.' },
             review: [
               { t: 'stress', w: 'temporary', syl: ['tem', 'po', 'ra', 'ry'], answer: 0 },
               {
@@ -1472,7 +1475,7 @@
         sound: {
           id: 'th',
           part: 2,
-          tip: 'Today the th with voice, as in "this", "they" and "together". The tongue is between the teeth as before, but now your throat buzzes; if the tongue stays behind the teeth, "they" turns into "day".',
+          tip: 'Now the th with voice, as in "this", "they" and "together". The tongue is between the teeth as before, but now your throat buzzes; if the tongue stays behind the teeth, "they" turns into "day".',
           inText: ['this', 'the', 'with', 'Another', 'they', 'that', 'together', 'than', 'Then', 'Those'],
           pairs: [
             { t: 'hear', say: 'day', options: ['they', 'day'], answer: 1 },
@@ -1493,7 +1496,7 @@
             { label: 'A time word for now: today, now, this week, currently or at the moment', any: ['today', 'now', 'this week', 'this month', 'currently', 'at the moment'] },
             { label: 'A word for a habit: usually, normally, always or every', any: ['usually', 'normally', 'always', 'often', 'every'] },
           ],
-          avoid: [{ label: 'No "I am usually working": a habit takes "I usually work"', any: ['i am usually working', 'usually i am working', 'i am always working', 'i am often working'] }],
+          avoid: [{ label: 'After am, is or are the verb takes -ing: "I am working", not "I am work"', any: ['i am work', 'we are work', 'i am fix', 'we are fix', 'i am test', 'we are test', 'i am write', 'i am do', 'i am help', 'i working', 'we working', 'i fixing', 'we fixing'] }],
           model: 'I usually work on the search page. I fix two or three bugs every day. This week I am working on the payment page with my team lead. Today we are testing the new form together.',
         },
         speak: {
@@ -1543,7 +1546,7 @@
                 avoid: [
                   {
                     label: 'Say "I don\'t understand" and "I think", not "I am not understanding" or "I am thinking"',
-                    any: ['not understanding', 'am thinking it', 'am thinking the'],
+                    any: ['am not understanding', 'am thinking it', 'am thinking the', 'am thinking that'],
                   },
                 ],
                 model: 'I don\'t understand the third bug yet. I think it comes from the auth service.',
@@ -1561,7 +1564,7 @@
                 ],
                 avoid: [
                   { label: 'Say "I want", never "I am wanting"', any: ['am wanting'] },
-                  { label: 'A deadline takes "by": "by Thursday"', any: ['till thursday', 'until thursday'] },
+                  { label: 'A deadline takes "by": "by Thursday"', any: ['bugs till thursday', 'bugs until thursday', 'them till thursday', 'them until thursday', 'three till thursday', 'three until thursday', 'it till thursday', 'it until thursday', 'finish till thursday', 'finish until thursday', 'this till thursday', 'this until thursday'] },
                 ],
                 model: 'I want to fix all three bugs by Thursday.',
                 bad: ['I am wanting to fix them by Thursday.', 'I want to fix all three till Thursday.'],
@@ -1575,8 +1578,8 @@
           title: "Vikram's update",
           names: ['Vikram', 'Kavita', 'Varsha'],
           text: [
-            "It is *Monday, | and it is Vikram's *turn | at the stand-up.",
-            '"This week | I am working | on the *payment form | with Kavita.',
+            "*Monday again, | and it is Vikram's *turn | at the stand-up.",
+            '"This week | I\'m working | on the *payment form | with Kavita.',
             'I *have three bugs | on my list, | and I *know the reason | for *two of them.',
             "I *don't understand | the *third one | yet.",
             'I *think | it comes from | the *auth service.',
@@ -1829,12 +1832,12 @@
             { label: 'know, understand, need or want in the simple form, after "I"', re: '\\bi (do not )?(know|understand|need|want)\\b' },
             { label: '"by" before the day you want to finish', any: ['by'] },
           ],
-          avoid: [{ label: 'No -ing on know, understand, need, want or have', any: ['am knowing', 'is knowing', 'are knowing', 'am understanding', 'is understanding', 'are understanding', 'am needing', 'is needing', 'are needing', 'am wanting', 'is wanting', 'are wanting', 'am having access', 'am having experience', 'am having a doubt', 'am having two', 'am not having access'] }],
+          avoid: [{ label: 'No -ing on know, understand, need, want or have', any: ['am knowing', 'is knowing', 'are knowing', 'am not understanding', 'is not understanding the', 'are not understanding the', 'am understanding the', 'is understanding the', 'are understanding the', 'am needing', 'is needing', 'are needing', 'am wanting', 'is wanting', 'are wanting', 'am having access', 'am having experience', 'am having a doubt', 'am having two', 'am not having access'] }],
           model: "Today I am working on the export for the reports page. I know how the old export works. I don't understand the new file format yet. I need a sample file from the client. I want to finish the first version by Wednesday.",
         },
         speak: {
           title: 'Your stand-up update',
-          intro: 'Vikram gave his update in six sentences. Now give yours, about your real work this week. Say it as you would at your next stand-up.',
+          intro: 'Vikram gave his update in six sentences. Now give yours, about your real work. Say it as you would at your next stand-up.',
           frames: [
             ['This week I am working on ', { slot: 'su-working-on', ph: 'the payment page', w: 16 }, '.'],
             ['I know ', { slot: 'su-know', ph: 'the reason for the bug', w: 20 }, ', but I do not understand ', { slot: 'su-not-understand', ph: 'the new API', w: 14 }, ' yet.'],
@@ -1848,7 +1851,7 @@
       },
     ],
     check: {
-      title: 'Week 2 checkpoint',
+      title: 'Unit 2 test',
       piece: {
         title: 'Your stand-up update, written',
         ask: 'Write the update you would give at a stand-up, six sentences or more. Say what you usually work on, what you are working on this week, and how often you do one thing. Then say one thing you do not understand, what you need, and ask a colleague one question.',
@@ -1861,12 +1864,12 @@
           { label: 'A question with "do" or "does"', re: '\\b(do|does) (you|we|they|he|she|it|the|i|anyone|anybody|someone|everyone|my|our|your|this|that)\\b' },
         ],
         avoid: [
-          { label: 'No -ing on know, understand, need or want', any: ['am knowing', 'is knowing', 'are knowing', 'am understanding', 'is understanding', 'are understanding', 'am needing', 'is needing', 'are needing', 'am wanting', 'is wanting', 'are wanting', 'am having access', 'am having experience', 'am having a doubt', 'am having two'] },
-          { label: "No \"does not works\", no \"he don't\", no \"always is\"", any: ['does not works', 'does not knows', 'does not has', 'he do not', 'she do not', 'it do not', 'always is', 'always am'] },
+          { label: 'No -ing on know, understand, need or want', any: ['am knowing', 'is knowing', 'are knowing', 'am not understanding', 'is not understanding the', 'are not understanding the', 'am understanding the', 'is understanding the', 'are understanding the', 'am needing', 'is needing', 'are needing', 'am wanting', 'is wanting', 'are wanting', 'am having access', 'am having experience', 'am having a doubt', 'am having two'] },
+          { label: "No \"does not works\", no \"he don't\", no \"always is\"", any: ['does not works', 'does not runs', 'does not knows', 'does not has', 'he do not', 'she do not', 'it do not work', 'it do not run', 'always is late', 'always is on', 'always am late', 'usually is late', 'usually is on', 'never is late', 'never am late'] },
         ],
         model: "I usually work on the search page. This week I am working on the payment form with Kavita. I push my code every day, and I always test it first. I know the reason for two bugs, but I don't understand the third one yet. The deploy script doesn't run on my machine, so I need access to the test environment. Does anyone have ten minutes after the stand-up?",
       },
-      mission: 'This week, give one update in English at your stand-up or to a colleague: what you are working on, one thing you need, and one question. Use your lines from day 12.',
+      mission: 'Give one update in English at your stand-up or to a colleague: what you are working on, one thing you need, and one question. Use your lines from lesson 12.',
     },
   };
   if (typeof module !== 'undefined') module.exports = W; else root.EN.addWeek(2, W);

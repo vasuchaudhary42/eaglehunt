@@ -10,8 +10,8 @@
         kind: 'stress',
         name: 'endings that move the beat',
         lead: '-tion, -ity and -ic put the beat just before them',
-        how: 'In a word that ends in -tion, -sion, -ity or -ic, the strong part is the one just before the ending. When a word takes one of these endings, the beat moves: AC-tive, ac-TIV-i-ty; AU-to-mate, au-to-MAT-ic.',
-        feel: 'Find the ending, step back one part, and hit that part. Say the ending itself quickly and lightly: -shn, -i-tee, -ik.',
+        how: 'In a word that ends in -tion, -sion, -ity or -ic, the strong part is almost always the one just before the ending (TEL-e-vi-sion is one of the few that break the rule). When a word takes one of these endings, the beat moves: AC-tive, ac-TIV-i-ty; AU-to-mate, au-to-MAT-ic.',
+        feel: 'Find the ending, step back one part, and hit that part. Say the ending itself quickly and lightly: -shuhn, -uh-tee, -ik.',
         words: [
           { w: 'location', syl: ['lo', 'ca', 'tion'], stress: 1 },
           { w: 'application', syl: ['ap', 'pli', 'ca', 'tion'], stress: 2 },
@@ -190,16 +190,16 @@
               k: 'k02',
               t: 'choose',
               q: 'The tests ___ while Anita was updating the library.',
-              options: ['were failed', 'failed', 'were fail'],
+              options: ['were failed', 'failed', 'have failed'],
               answer: 1,
-              why: 'The failure was the short thing that broke in. It simply happened, so it takes the plain past with no "were": failed.',
+              why: 'The failure was the short thing that broke in. It simply happened at that past moment, so it takes the plain past with no "were" and no "have": failed.',
             },
             { k: 'k03', t: 'fill', q: 'Rohan was ___ the build when the power went off. (run)', answers: ['running'], why: 'After "was" the verb takes -ing: was running. "run" doubles its n.' },
             {
               k: 'k04',
               t: 'order',
               tiles: ['we', 'were', 'deploying', 'the', 'fix', 'when', 'the', 'alert', 'came'],
-              answers: ['We were deploying the fix when the alert came.', 'When the alert came, we were deploying the fix.'],
+              answers: ['We were deploying the fix when the alert came.', 'When the alert came, we were deploying the fix.', 'The alert came when we were deploying the fix.', 'When we were deploying the fix, the alert came.'],
               why: 'The longer thing takes "were deploying"; the alert broke into it, so it takes the plain past "came".',
             },
             {
@@ -300,8 +300,8 @@
               {
                 t: 'fix',
                 wrong: 'Please zoom on the map so I can see the pins.',
-                answers: ['Please zoom in on the map so I can see the pins.', 'Please zoom in on the map so that I can see the pins.'],
-                why: 'Say which way, then "on" before the place: zoom in on the map.',
+                answers: ['Please zoom in on the map so I can see the pins.', 'Please zoom in on the map so that I can see the pins.', 'Please zoom in to the map so I can see the pins.', 'Please zoom into the map so I can see the pins.', 'Please zoom in so I can see the pins.'],
+                why: 'Say which way, then "on" before the place: zoom in on the map. You will also hear "zoom into the map".',
               },
             ],
           },
@@ -364,7 +364,7 @@
             quiz: {
               t: 'fix',
               wrong: 'Please take a snap of the error and send it.',
-              answers: ['Please take a screenshot of the error and send it.'],
+              answers: ['Please take a screenshot of the error and send it.', 'Please take a screenshot of the error and send it to me.', 'Please send a screenshot of the error.', 'Please send me a screenshot of the error.'],
               why: 'A picture of the screen is "a screenshot". "a snap" is a photo taken with a camera, and it sounds casual.',
             },
             review: [
@@ -382,7 +382,7 @@
         sound: {
           id: 'tion-ity-ic',
           part: 1,
-          tip: 'Find -tion at the end of a word, step back one part, and hit that part: lo-CA-tion, ap-pli-CA-tion. The -tion itself is only a quick, light "shn".',
+          tip: 'Find -tion at the end of a word, step back one part, and hit that part: lo-CA-tion, ap-pli-CA-tion. The -tion itself is only a quick, light "shuhn".',
           inText: ['Tuesday', 'testing', 'suddenly', 'reproduce', 'slowly', 'nothing', 'happened', 'screenshot', 'location', 'notification', 'problem'],
           pairs: [
             { t: 'stress', w: 'location', syl: ['lo', 'ca', 'tion'], answer: 1 },
@@ -391,7 +391,7 @@
             { t: 'stress', w: 'notification', syl: ['no', 'ti', 'fi', 'ca', 'tion'], answer: 3 },
             { t: 'stress', w: 'reproduce', syl: ['re', 'pro', 'duce'], answer: 2 },
             { t: 'stress', w: 'screenshot', syl: ['screen', 'shot'], answer: 0 },
-            { t: 'choose', q: 'Where is the beat in "direction"? di / rec / tion', options: ['di', 'rec', 'tion'], answer: 1, why: 'Step back one part from -tion: di-REC-tion. The -tion is only a light "shn".' },
+            { t: 'choose', q: 'Where is the beat in "direction"? di / rec / tion', options: ['di', 'rec', 'tion'], answer: 1, why: 'Step back one part from -tion: di-REC-tion. The -tion is only a light "shuhn".' },
             { t: 'choose', q: 'Where is the beat in "question"? ques / tion', options: ['ques', 'tion'], answer: 0, why: 'The part just before -tion is the first one, so the beat is at the start: QUES-tion.' },
           ],
           say: [{ t: 'say', text: 'The location is right, but the list is wrong.' }, { t: 'say', text: 'Can you send me a screenshot of the notification?' }, { t: 'say', text: 'I have a question about the application.' }],
@@ -440,14 +440,14 @@
             need: [
               {
                 label: 'Ask what she was doing: "What were you doing...?"',
-                any: ['what were you doing', 'what were you testing', 'what were you trying'],
+                any: ['what were you doing', 'what were you testing', 'what were you trying', 'what exactly were you doing', 'what were you working'],
               },
-              { label: 'Ask about the network: wifi or mobile data', any: ['wifi', 'wi fi', 'mobile data', 'network'] },
+              { label: 'Ask about the network: wifi or mobile data', any: ['wifi', 'wi fi', 'mobile data', 'network', 'connection', '4g', '5g'] },
             ],
             avoid: [
               {
                 label: '"were" comes before "you" in a question: "What were you doing?"',
-                begins: ['what you were', 'hi vidya what you were', 'vidya what you were', 'you were on', 'you was'],
+                begins: ['what you were', 'hi vidya what you were', 'vidya what you were', 'you was'],
               },
               { label: '"you" always takes "were": "Were you on wifi?"', any: ['was you', 'you was'] },
             ],
@@ -467,7 +467,7 @@
             '"What were you *doing | when the list *changed?"',
             '"Were you on *wifi | or on *mobile data? | Was the map still *moving?"',
             '"I was *dragging it | with one *finger," | said Vidya.',
-            '"I was on the *guest wifi, | and the *network was *slow. | Its *quality is always *poor."',
+            '"I was on the *guest wifi, | and the *network was *slow. | The *quality is *never good there."',
             '"Which *city was the list *showing | while the map was *moving?"',
             '"*Mumbai, | the *whole time."',
             '"Was it the *app on your *device, | or the site in a *browser?" | "The *app."',
@@ -600,7 +600,7 @@
               k: 'k10',
               t: 'fix',
               wrong: 'The VPN was not connect, and I was not knowing the reason.',
-              answers: ['The VPN was not connecting, and I did not know the reason.', 'The VPN did not connect, and I did not know the reason.'],
+              answers: ['The VPN was not connecting, and I did not know the reason.', 'The VPN did not connect, and I did not know the reason.', 'The VPN was not connected, and I did not know the reason.', 'The VPN was not connecting, and I did not know why.', 'The VPN did not connect, and I did not know why.', 'The VPN was not connected, and I did not know why.'],
               why: "Two fixes. After \"was not\" comes the -ing form: wasn't connecting. \"know\" takes no -ing, so \"not\" needs \"did\": I didn't know the reason.",
             },
           ],
@@ -632,7 +632,7 @@
           {
             id: 'while',
             w: 'while',
-            pos: 'joining word',
+            pos: 'conjunction',
             syl: ['while'],
             stress: 0,
             means: 'During the time that something else was going on. It comes before a whole sentence.',
@@ -641,11 +641,11 @@
             trap: {
               wrong: 'My phone rang while the demo.',
               right: 'My phone rang during the demo.',
-              note: '"while" comes before a sentence with a person and a verb: while I was testing. "during" comes before a thing: during the demo. One part; the wh is said as w.',
+              note: '"while" comes before a sentence with a person and a verb: while I was testing. "during" comes before a thing: during the demo. You will also hear "while" with an -ing form alone: "while testing". One part; the wh is said as w.',
             },
             quiz: { t: 'choose', q: 'Kavita called me ___ the stand-up.', options: ['while', 'during'], answer: 1, why: '"the stand-up" is a thing, not a sentence, so it takes "during".' },
             review: [
-              { t: 'fix', wrong: 'Please keep your camera on while the call.', answers: ['Please keep your camera on during the call.'], why: '"the call" is a thing, so it takes "during".' },
+              { t: 'fix', wrong: 'Please keep your camera on while the call.', answers: ['Please keep your camera on during the call.', 'Please keep your camera on while you are on the call.', 'Please keep your camera on while on the call.', 'Please keep your camera on throughout the call.'], why: '"the call" is a thing, so it takes "during". To keep "while", give it a whole sentence: "while you are on the call".' },
               { t: 'choose', q: 'The demo froze ___ Rohan was sharing his screen.', options: ['during', 'while'], answer: 1, why: '"Rohan was sharing his screen" is a whole sentence, so it takes "while".' },
             ],
           },
@@ -751,7 +751,7 @@
         },
         speak: {
           title: "Yes, I was. No, I wasn't.",
-          intro: 'Vidya answered every question with a short answer and then the details. Answer these three about your own week the same way.',
+          intro: 'Vidya answered every question with a short answer and then the details. Answer these three about your own work the same way.',
           ask: [
             { q: 'Were you working from the office last Friday?', yes: 'Yes, I was. I was working on ___.', no: "No, I wasn't. I was ___." },
             { q: 'Was your build passing when you left yesterday?', yes: 'Yes, it was. ___.', no: "No, it wasn't. The tests were ___." },
@@ -838,27 +838,27 @@
         pattern: {
           id: 'because-so',
           name: 'Because, so, although',
-          short: 'one joining word for one link: "because" or "so", never both; "although" with no "but"',
+          short: 'one conjunction (a joining word) for one link: "because" or "so", never both; "although" with no "but"',
           from: 'Although the Pune list was right, the Mumbai answer replaced it.',
           wrong: 'Although it was late, but we finished. Because the request was slow, so the list was wrong.',
           right: 'Although it was late, we finished. The list was wrong because the request was slow.',
           inText: ['Because the Mumbai answer came last', 'so the database took two seconds', 'so its answer came first', 'Although the Pune list was right, the Mumbai answer replaced it', "That's why it's my bug"],
           points: [
             '"because" comes before the reason: "The page was late because the query was slow." "so" comes before the result: "The query was slow, so the page was late."',
-            'One link needs one joining word. "Because ..., so ..." says the same link twice, so drop one of the two.',
+            'One link needs one conjunction. "Because ..., so ..." says the same link twice, so drop one of the two.',
             '"although" brings a surprise: the second half is not what you expect. "Although the tests passed, the build failed." It already holds the "but", so never add "but" after it.',
             "\"That's why\" starts a new sentence with the result: \"The cache was empty. That's why the first search was slow.\"",
           ],
           anim: {
             kind: 'frames',
-            labels: { small: 'joining word', who: 'the reason', neg: 'one word too many', what: 'the result' },
+            labels: { small: 'conjunction', who: 'the reason', neg: 'one word too many', what: 'the result' },
             frames: [
               {
                 tab: 'Two words',
                 blocks: [['small', 'because'], ['who', 'the request was slow,'], ['neg', 'so'], ['what', 'the list was wrong']],
                 end: '.',
                 say: 'Because the request was slow, so the list was wrong.',
-                note: 'Two joining words for one link. This is the mistake.',
+                note: 'Two conjunctions for one link. This is the mistake.',
               },
               {
                 tab: 'One word',
@@ -886,7 +886,7 @@
           predict: {
             t: 'choose',
             q: 'Is this sentence right? "Because the request was slow, so the list was wrong."',
-            options: ['Yes: the link needs both words', 'No: one joining word is enough'],
+            options: ['Yes: the link needs both words', 'No: one conjunction is enough'],
             answer: 1,
             show: 1,
             yes: 'Right, it is wrong: "because" and "so" mark the same link, so drop one of them.',
@@ -907,7 +907,7 @@
               k: 'k04',
               t: 'fix',
               wrong: 'Although the fix is small, but it touches three files.',
-              answers: ['Although the fix is small, it touches three files.', 'The fix is small, but it touches three files.'],
+              answers: ['Although the fix is small, it touches three files.', 'The fix is small, but it touches three files.', 'Though the fix is small, it touches three files.', 'Even though the fix is small, it touches three files.'],
               why: '"although" already holds the "but". Keep one of the two words.',
             },
             {
@@ -937,7 +937,7 @@
               k: 'k09',
               t: 'fix',
               wrong: 'Even though the server was fast, but the page was slow.',
-              answers: ['Even though the server was fast, the page was slow.', 'The server was fast, but the page was slow.'],
+              answers: ['Even though the server was fast, the page was slow.', 'The server was fast, but the page was slow.', 'Although the server was fast, the page was slow.', 'The page was slow even though the server was fast.'],
               why: '"even though" works like "although": it already holds the "but", so the second half takes no "but".',
             },
             {
@@ -952,7 +952,7 @@
                 'Nobody read the alert because Joseph was on leave. Although it fired twice, nobody saw it.',
                 'Nobody read the alert because Joseph was on leave. It fired twice, but nobody saw it.',
               ],
-              why: 'Two links, and each had two joining words. Keep "because" or "so" in the first, and "although" or "but" in the second.',
+              why: 'Two links, and each had two conjunctions. Keep "because" or "so" in the first, and "although" or "but" in the second.',
             },
           ],
         },
@@ -960,7 +960,7 @@
           {
             id: 'although',
             w: 'although',
-            pos: 'joining word',
+            pos: 'conjunction',
             syl: ['al', 'though'],
             stress: 1,
             means: 'A word that brings a surprise: the second half is not what you expect after the first.',
@@ -969,7 +969,7 @@
             trap: {
               wrong: 'Although it was slow, but it worked.',
               right: 'Although it was slow, it worked.',
-              note: '"although" already does the work of "but", so the second half takes no "but". The strong part is at the end, al-THOUGH, and the "gh" is silent.',
+              note: '"although" already does the work of "but", so the second half takes no "but". The strong part is at the end, al-THOUGH (awl-DHOH), and the "gh" is silent.',
             },
             quiz: {
               t: 'choose',
@@ -1057,7 +1057,7 @@
             trap: {
               wrong: 'I wrote one logic for the filter.',
               right: 'I wrote the logic for the filter.',
-              note: 'You cannot count "logic": no "one logic", "a logic" or "logics". Say "the logic", "some logic" or "a piece of logic". The first part is strong: LOG-ic, with a soft g as in "page".',
+              note: 'You cannot count "logic": no "one logic", "a logic" or "logics". Say "the logic", "some logic" or "a piece of logic". The first part is strong: LOG-ic (LOJ-ik), with a soft g as in "page".',
             },
             quiz: { t: 'choose', q: 'Which one is right?', options: ['I added a logic to skip old answers.', 'I added some logic to skip old answers.'], answer: 1, why: 'You cannot count logic, so it takes "some" or "the", never "a".' },
             review: [
@@ -1102,14 +1102,14 @@
         },
         speak: {
           title: 'Because, so, although',
-          intro: 'At the review Vikram gave the real reason, not the easy one. Now give the reason for a bug of your own, with one joining word for each link.',
+          intro: 'At the review Vikram gave the real reason, not the easy one. Now give the reason for a bug of your own, with one conjunction for each link.',
           frames: [
             ['It happened because ', { slot: 'bug-because', ph: 'a slow answer came back last', w: 24 }, ', so ', { slot: 'bug-so', ph: 'the list showed the wrong city', w: 24 }, '.'],
             ['Although ', { slot: 'bug-although', ph: 'the server was slow', w: 22 }, ', it was not the real cause.'],
             ["That's why it was ", { pick: 'bug-whose', options: ['my bug', 'a server problem', 'a data problem'] }, '.'],
           ],
           secs: 35,
-          checklist: ['I used one joining word for each link: no "because ... so" and no "although ... but"', 'Every word I said with -ic or -tion had its beat just before the ending', 'I paused before "so" and after the "although" half'],
+          checklist: ['I used one conjunction for each link: no "because ... so" and no "although ... but"', 'Every word I said with -ic or -tion had its beat just before the ending', 'I paused before "so" and after the "although" half'],
           model: "It happened because a slow answer came back last, so the list showed the wrong city. Although the server was slow, it was not the real cause. That's why it was my bug.",
         },
       },
@@ -1204,7 +1204,7 @@
           ],
           anim: {
             kind: 'frames',
-            labels: { small: 'joining word', who: 'the reason', neg: 'one word too many', what: 'what happened' },
+            labels: { small: 'conjunction', who: 'the reason', neg: 'one word too many', what: 'what happened' },
             frames: [
               {
                 tab: 'A sentence',
@@ -1262,7 +1262,7 @@
               k: 'k05',
               t: 'fix',
               wrong: 'The build failed because of the test was slow.',
-              answers: ['The build failed because the test was slow.', 'The build failed because of the slow test.'],
+              answers: ['The build failed because the test was slow.', 'The build failed because of the slow test.', 'The build failed because of a slow test.', 'The build failed due to the slow test.', 'The build failed due to a slow test.'],
               why: '"the test was slow" is a whole sentence, so it takes "because". "because of" needs a thing: "the slow test".',
             },
             {
@@ -1307,7 +1307,7 @@
           {
             id: 'despite',
             w: 'despite',
-            pos: 'joining word',
+            pos: 'preposition',
             syl: ['de', 'spite'],
             stress: 1,
             means: 'A word before a thing, for a surprise: something happened, though that thing was there.',
@@ -1338,8 +1338,8 @@
             means: 'A contest of speed. In code, a "race condition" is a bug where two things finish in an order nobody planned.',
             ex: ["That's a race condition.", 'Two requests started together, and the slower one won the race.'],
             with: ['a race condition', 'win the race', 'fix a race'],
-            trap: { wrong: 'It is a racing issue.', right: 'It is a race condition.', note: 'The name of this bug is fixed: "a race condition", never "a racing issue" or "a racing condition". "race" is one part, said like "face".' },
-            quiz: { t: 'choose', q: 'Two saves finish in the wrong order, and the old data wins. What is it?', options: ['a racing issue', 'a race condition'], answer: 1, why: 'The fixed name for this bug is "a race condition".' },
+            trap: { wrong: 'It is a racing issue.', right: 'It is a race condition.', note: 'The name of this bug is "a race condition" (in team talk, just "a race"), never "a racing issue" or "a racing condition". "race" is one part, said like "face".' },
+            quiz: { t: 'choose', q: 'Two saves finish in the wrong order, and the old data wins. What is it?', options: ['a racing issue', 'a race condition'], answer: 1, why: 'The name engineers use for this bug is "a race condition".' },
             review: [
               { t: 'fill', q: 'Both saves happen at the same moment, and the result changes each time: it is a ___ condition.', answers: ['race'], why: 'Two things that finish in an order nobody planned make a race condition.' },
               { t: 'dictate', say: 'Kavita found a race condition in the payment code.' },
@@ -1377,7 +1377,7 @@
             trap: {
               wrong: 'What are your office timings?',
               right: 'What are your office hours?',
-              note: '"office timings" is an Indian habit. For the hours you work, say "office hours" or "working hours". "timing" is about when one thing happens next to another: "a timing problem". The first part is strong: TIM-ing.',
+              note: '"office timings" is an Indian habit. For the hours you work, say "office hours" or "working hours". "timing" is about when one thing happens next to another: "a timing problem". The first part is strong and keeps the long i of "time": TY-ming.',
             },
             quiz: { t: 'choose', q: 'Our ___ are ten to six.', options: ['office timings', 'office hours'], answer: 1, why: 'The hours you work are "office hours" or "working hours".' },
             review: [
@@ -1477,7 +1477,7 @@
               'It seems to work on the slow wifi. It looks like the app ignores the old answers now.',
             ],
             need: [
-              { label: 'Say what you see, not what you are sure of: "seems" or "looks"', any: ['seems', 'looks', 'appears', 'seem to', 'look'] },
+              { label: 'Say what you see, not what you are sure of: "seems" or "looks"', any: ['seems', 'looks', 'appears', 'seem to', 'seem', 'look', 'looking', 'seemed', 'looked'] },
               {
                 label: 'Say where you saw it: the phones, the wifi or the logs',
                 any: ['phone', 'phones', 'wifi', 'wi fi', 'logs', 'network', 'test', 'tests', 'tested', 'testing'],
@@ -1486,10 +1486,10 @@
             avoid: [
               {
                 label: 'After one test, do not promise: no "100%" or "no issue"',
-                any: ['100', 'hundred percent', 'no issue', 'never', 'fully fixed', 'completely fixed', 'is fixed now'],
+                any: ['100', 'hundred percent', 'no issue will', 'no issues will', 'no issue now', 'will never', 'fully fixed', 'completely fixed', 'totally fixed'],
               },
               {
-                label: 'A describing word needs no "like": "It looks fine", not "looks like fine"',
+                label: 'An adjective needs no "like": "It looks fine", not "looks like fine"',
                 any: ['looks like fine', 'seems like fine', 'looks like stable', 'seems like stable', 'looks like good', 'seems like good', 'is seeming'],
               },
             ],
@@ -1535,15 +1535,15 @@
         pattern: {
           id: 'seems',
           name: 'It seems slow. It looks like a timing problem.',
-          short: 'seems or looks + a describing word; seems to + a verb; looks like + a thing or a whole sentence',
+          short: 'seems or looks + an adjective (a describing word); seems to + a verb; looks like + a thing or a whole sentence',
           from: 'It looks like the app ignores the old answers now.',
           wrong: 'It is seeming slow. It looks like slow. It seems like fine.',
           right: 'It seems slow. It looks slow. It seems fine.',
           inText: ['It seems to work', 'It looks fine on my phone', 'The list looks right', 'It looks like the app ignores the old answers now', 'That seems to be the wifi'],
           points: [
             '"seem" never takes -ing: "It seems slow", never "It is seeming slow". For what you see now, plain "looks" is the safe choice: "The list looks right."',
-            'A describing word comes straight after "seems" or "looks", with no "like": "It seems fine", "The page looks empty".',
-            '"like" comes before a thing or a whole sentence: "It looks like a network problem", "It looks like the app ignores old answers".',
+            'An adjective (a describing word) comes straight after "seems" or "looks", with no "like": "It seems fine", "The page looks empty".',
+            '"like" comes before a thing or a whole sentence: "It looks like a network problem", "It looks like the app ignores old answers". "It seems like..." and "It looks as if..." work the same way, and both are fine.',
             'To add an action, use "seems to" and the plain word: "It seems to work", "That seems to be the wifi".',
             'These words are for what you see before you are sure. They keep a bug report honest: "It seems fine" is not "It is fixed".',
           ],
@@ -1551,7 +1551,7 @@
             kind: 'frames',
             labels: { who: 'the thing', verb: 'seems, looks', small: 'like', what: 'what you see' },
             frames: [
-              { tab: 'Describing word', blocks: [['who', 'the list'], ['verb', 'looks'], ['what', 'right']], end: '.', say: 'The list looks right.', note: 'A describing word comes straight after "looks". No "like", no -ing.' },
+              { tab: 'Adjective', blocks: [['who', 'the list'], ['verb', 'looks'], ['what', 'right']], end: '.', say: 'The list looks right.', note: 'An adjective comes straight after "looks". No "like", no -ing.' },
               {
                 tab: 'A thing',
                 blocks: [['who', 'it'], ['verb', 'looks'], ['small', 'like'], ['what', 'a timing problem']],
@@ -1586,7 +1586,7 @@
               q: 'The dashboard ___ empty after the update.',
               options: ['looks like', 'looks'],
               answer: 1,
-              why: '"empty" is a describing word, so it comes straight after "looks". "like" is only for a thing or a sentence.',
+              why: '"empty" is an adjective, so it comes straight after "looks". "like" is only for a thing or a sentence.',
             },
             { k: 'k03', t: 'fill', q: 'The error looks ___ a memory leak.', answers: ['like'], why: '"a memory leak" is a thing, so it needs "like" before it.' },
             { k: 'k04', t: 'place', words: ['The', 'fix', 'seems', 'work', 'on', 'both', 'phones.'], gap: 3, word: 'to', options: ['to', 'like', 'for'], why: 'Before an action, "seems to" and the plain word: seems to work.' },
@@ -1604,7 +1604,7 @@
               t: 'fix',
               wrong: "Meera's screen looks like blank after the update.",
               answers: ["Meera's screen looks blank after the update.", "Meera's screen seems blank after the update."],
-              why: '"blank" is a describing word, so no "like": looks blank.',
+              why: '"blank" is an adjective, so no "like": looks blank.',
             },
             {
               k: 'k09',
@@ -1612,7 +1612,7 @@
               q: 'Which message is right?',
               options: ['The API seems fine, but the app looks like slow.', 'The API is seeming fine, but the app looks slow.', 'The API seems fine, but the app looks slow.'],
               answer: 2,
-              why: 'No -ing with "seem", and no "like" before a describing word: seems fine, looks slow.',
+              why: 'No -ing with "seem", and no "like" before an adjective: seems fine, looks slow.',
             },
             {
               k: 'k10',
@@ -1624,7 +1624,7 @@
                 "Rohan's fix seems to be working, but the list looks wrong.",
                 "Rohan's fix seems to be working, but the list seems wrong.",
               ],
-              why: 'Two fixes. "seem" takes no -ing: seems to work. "wrong" is a describing word, so no "like": looks wrong.',
+              why: 'Two fixes. "seem" takes no -ing: seems to work. "wrong" is an adjective, so no "like": looks wrong.',
             },
           ],
         },
@@ -1695,12 +1695,12 @@
             trap: {
               wrong: 'We need more stableness before the release.',
               right: 'We need more stability before the release.',
-              note: 'The thing is "stability", never "stableness". Say STAY-bl: the first part is strong and sounds like "stay".',
+              note: 'The noun is "stability", never "stableness". Say STAY-buhl: the first part is strong and sounds like "stay".',
             },
             quiz: { t: 'fix', wrong: 'The new build has good stableness.', answers: ['The new build has good stability.', 'The new build is stable.'], why: 'The thing is "stability". "stableness" is not used.' },
             review: [
               { t: 'stress', w: 'stable', syl: ['sta', 'ble'], answer: 0 },
-              { t: 'choose', q: 'The release looks ___ on all three phones.', options: ['stability', 'stable'], answer: 1, why: 'After "looks" comes a describing word: stable. "stability" is the thing.' },
+              { t: 'choose', q: 'The release looks ___ on all three phones.', options: ['stability', 'stable'], answer: 1, why: 'After "looks" comes an adjective: stable. "stability" is the thing.' },
             ],
           },
           {
@@ -1713,7 +1713,7 @@
             means: 'To pay no attention to something, on purpose.',
             ex: ['It looks like the app ignores the old answers now.', 'Ignore the warning in the build log: it is an old one.'],
             with: ['ignore a warning', 'ignore an old answer', 'ignore a message'],
-            trap: { wrong: 'He ignored about my mail.', right: 'He ignored my mail.', note: 'Nothing comes between "ignore" and the thing: ignore the mail, ignore the warning. The second part is strong: ig-NORE.' },
+            trap: { wrong: 'He ignored about my email.', right: 'He ignored my email.', note: 'Nothing comes between "ignore" and the thing: ignore the email, ignore the warning. The second part is strong: ig-NORE.' },
             quiz: { t: 'fix', wrong: 'Please ignore about the first message.', answers: ['Please ignore the first message.'], why: '"ignore" takes the thing straight after it, with no "about".' },
             review: [
               { t: 'stress', w: 'ignore', syl: ['ig', 'nore'], answer: 1 },
@@ -1765,13 +1765,13 @@
           need: [{ label: '"seems" or "seem"', re: '\\bseems?\\b' }, { label: '"looks" or "look"', re: '\\blooks?\\b' }, { label: '"looks like" or "seems to"', any: ['looks like', 'seems to', 'look like', 'seem to'] }],
           avoid: [
             { label: 'No -ing with "seem"', any: ['is seeming', 'was seeming', 'am seeming', 'are seeming', 'were seeming'] },
-            { label: 'No "like" before a describing word', any: ['looks like fine', 'seems like fine', 'looks like ok', 'seems like ok', 'looks like stable', 'seems like stable', 'looks like empty', 'seems like empty'] },
+            { label: 'No "like" before an adjective', any: ['looks like fine', 'seems like fine', 'looks like ok', 'seems like ok', 'looks like stable', 'seems like stable', 'looks like empty', 'seems like empty'] },
           ],
           model: 'I am testing the new search filter today. It seems to work on my laptop. The list looks right, but the page seems slow on my old phone. It looks like the photos are too big.',
         },
         speak: {
           title: 'Say what it seems like',
-          intro: 'Tarun and Vidya tested the fix and said only what they saw. Do the same for something you tested this week: what it seems like, what it looks like, and how it looks now.',
+          intro: 'Tarun and Vidya tested the fix and said only what they saw. Do the same for something you tested recently: what it seems like, what it looks like, and how it looks now.',
           frames: [
             ['It seems ', { slot: 'bug-seems', ph: 'to work on my phone', w: 22 }, '.'],
             ['It looks like ', { slot: 'bug-looks-like', ph: 'the slow answer caused it', w: 24 }, '.'],
@@ -1806,7 +1806,7 @@
                 avoid: [
                   {
                     label: 'The short thing stays in the plain past: "the list showed"',
-                    any: ['was showed', 'was changed', 'list was show', 'is moving', 'was move'],
+                    any: ['was showed', 'list was changed', 'list was show', 'is moving', 'was move'],
                   },
                 ],
                 model: 'On Tuesday Vidya was moving the map fast when the list showed the wrong city.',
@@ -1838,13 +1838,13 @@
                 they: 'And what does it look like now?',
                 ask: 'Say it looks normal now, and that you have tested it on three phones.',
                 need: [
-                  { label: 'Say how it looks: "It looks" or "It seems"', any: ['looks', 'seems'] },
+                  { label: 'Say how it looks: "It looks" or "It seems"', any: ['looks', 'seems', 'looking', 'look', 'seem'] },
                   { label: 'Say what you have done: "We\'ve tested it"', any: ['have tested', 'tested'] },
                   { label: 'Give the number: three phones', any: ['three'] },
                 ],
                 avoid: [
                   {
-                    label: 'No "like" before a describing word: "It looks normal"',
+                    label: 'No "like" before an adjective: "It looks normal"',
                     any: ['looks like normal', 'seems like normal', 'looks like fine', 'is seeming'],
                   },
                 ],
@@ -1955,7 +1955,7 @@
                 'When I was checking the logs, the error looked strange.',
                 'When I was checking the logs, the error seemed strange.',
               ],
-              why: 'Two fixes. "was" needs the -ing form: was checking. "strange" is a describing word, so no "like": looked strange.',
+              why: 'Two fixes. "was" needs the -ing form: was checking. "strange" is an adjective, so no "like": looked strange.',
             },
             {
               k: 'k09',
@@ -1963,7 +1963,7 @@
               q: 'Sam asks about the fix. Which answer is right?',
               options: ["It doesn't seems slower, and it looks fine now.", "It doesn't seem slower, and it looks fine now.", "It doesn't seem slower, and it looks like fine now."],
               answer: 1,
-              why: "After \"doesn't\", the plain \"seem\". Before a describing word like \"fine\", no \"like\".",
+              why: "After \"doesn't\", the plain \"seem\". Before an adjective like \"fine\", no \"like\".",
             },
             {
               k: 'k10',
@@ -1977,7 +1977,7 @@
                 'The list was wrong because the answer came late, and now it looks fine.',
                 'The list was wrong because the answer came late, but now it looks fine.',
               ],
-              why: 'Two fixes. One joining word for one link: "because" or "so", never both. And no "like" before "fine".',
+              why: 'Two fixes. One conjunction for one link: "because" or "so", never both. And no "like" before "fine".',
             },
           ],
         },
@@ -2021,7 +2021,7 @@
             trap: {
               wrong: 'There was a down in the night.',
               right: 'There was an outage in the night.',
-              note: '"down" describes the system: "the server was down". The event is "an outage". Strong on the first part, OUT-age, and the end sounds like "ij".',
+              note: '"down" describes the system: "the server was down". The event is "an outage". Strong on the first part, OUT-age (OWT-ij): the end sounds like "ij".',
             },
             quiz: {
               t: 'fix',
@@ -2043,7 +2043,7 @@
             means: 'Small and not serious.',
             ex: ['It was only on the test server, so the impact was minor.', 'It is a minor issue: the button is two pixels too low.'],
             with: ['a minor issue', 'a minor change', 'a minor impact'],
-            trap: { wrong: 'It is a small minor issue.', right: 'It is a minor issue.', note: '"minor" already means small, so "small minor" says it twice. Say MY-nor: the first part is strong, with the i of "my".' },
+            trap: { wrong: 'It is a small minor issue.', right: 'It is a minor issue.', note: '"minor" already means small, so "small minor" says it twice. Say MY-nuh: the first part is strong, with the i of "my".' },
             quiz: { t: 'fix', wrong: 'We found a small minor bug in the filter.', answers: ['We found a minor bug in the filter.', 'We found a small bug in the filter.'], why: '"minor" already means small. Keep one of the two.' },
             review: [
               { t: 'stress', w: 'minor', syl: ['mi', 'nor'], answer: 0 },
@@ -2127,11 +2127,11 @@
             { label: '"was" or "were" + an -ing word', re: '\\b(was|were) \\w+ing\\b' },
             { label: '"because" or "so" for the reason', re: '\\b(because|so)\\b' },
             { label: "\"seems\", \"looks\", \"doesn't seem\" or \"doesn't look\"", re: '\\b(seems?|looks?)\\b' },
-            { label: '"have" or "has" + a third form, such as "we have tested"', re: '\\b(have|has) (\\w+ed|done|written|run|taken|seen|given|gone|been|begun|broken|chosen|spoken|become|come|known|forgotten)\\b' },
+            { label: '"have" or "has" + a third form, such as "we have tested"', re: '\\b(have|has) ((not|also|now|already|just|since|all) )?(\\w+ed|done|written|rewritten|run|taken|seen|given|gone|been|begun|broken|chosen|spoken|become|come|known|forgotten|made|put|set|kept|built|rebuilt|sent|found|had|got|left|told|shown|held|brought|caught|cut|learnt|spent|shut|drawn|hidden|understood)\\b' },
           ],
           avoid: [
             { label: "After \"does not\" or \"did not\", the plain word: no \"doesn't seems\"", any: ['does not seems', 'does not looks', 'did not seemed', 'did not looked'] },
-            { label: 'No -ing with "seem", no "like" before a describing word', any: ['is seeming', 'was seeming', 'looks like fine', 'seems like fine', 'looks like normal', 'seems like normal'] },
+            { label: 'No -ing with "seem", no "like" before an adjective', any: ['is seeming', 'was seeming', 'looks like fine', 'seems like fine', 'looks like normal', 'seems like normal'] },
             { label: 'No "was crashed" or "was happened": it crashed, it happened', any: ['was crashed', 'was happened', 'is happened'] },
             { label: '"What does it look like?", never "How does it look like?"', begins: ['how does it look like'] },
           ],
@@ -2139,7 +2139,7 @@
         },
         speak: {
           title: 'Close the incident',
-          intro: 'Vikram told Sam the cause, not only the fix. Close your own bug story the same way: the root cause, the impact and what you have done since. If you like, say your lines from this week first.',
+          intro: 'Vikram told Sam the cause, not only the fix. Close your own bug story the same way: the root cause, the impact and what you have done since. If you like, say your lines from this unit first.',
           frames: [
             ['The root cause was ', { slot: 'bug-root-cause', ph: 'my code, not the server', w: 24 }, '.'],
             ['The impact was ', { slot: 'bug-impact', ph: 'minor: it was only on the test server', w: 28 }, ", so it doesn't ", { pick: 'bug-seem-look', options: ['seem', 'look'] }, ' serious now.'],
@@ -2156,7 +2156,7 @@
       },
     ],
     check: {
-      title: 'Week 10 checkpoint',
+      title: 'Unit 10 test',
       piece: {
         title: 'An incident note',
         ask: 'Write an incident note about a real bug or outage from your work, in eight sentences or more. Say what you or a user were doing when it happened, and what the app was showing. Give the reason with "because" and with "so". Add one "although" or "even though", and one "because of" or "despite" before a thing. Then say what it seems or looks like now, and what you have done since.',
@@ -2171,7 +2171,7 @@
         avoid: [
           { label: 'Something that happened takes no "was": it crashed, it happened', any: ['was crashed', 'was happened', 'is happened', 'was occurred', 'is occurred'] },
           { label: '"seem" takes no -ing: it seems', any: ['is seeming', 'was seeming'] },
-          { label: 'No "like" before a describing word: it looks slow, it seems fine', any: ['looks like slow', 'looks like fine', 'seems like slow', 'seems like fine'] },
+          { label: 'No "like" before an adjective: it looks slow, it seems fine', any: ['looks like slow', 'looks like fine', 'seems like slow', 'seems like fine'] },
           { label: '"despite the fix" or "in spite of the fix": never "despite of" or "inspite"', any: ['despite of', 'inspite of'] },
           { label: '"because" before a whole sentence, "because of" only before a thing', any: ['because of the request was'] },
           { label: 'know takes no -ing: "I knew", never "I was knowing"', any: ['was knowing', 'were knowing'] },

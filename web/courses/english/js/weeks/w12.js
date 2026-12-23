@@ -189,7 +189,7 @@
               answers: ['The login test might fail on Friday.', 'The login test may fail on Friday.', 'The login test could fail on Friday.'],
               why: 'After "might" the verb never takes -s: "might fail".',
             },
-            { k: 'k05', t: 'fix', wrong: 'May be the token has expired.', answers: ['Maybe the token has expired.', 'The token may have expired.', 'The token might have expired.', 'Perhaps the token has expired.'], why: 'At the start of a sentence, "maybe" is one word. "may be" in two words needs a "who or what" before it.' },
+            { k: 'k05', t: 'fix', wrong: 'May be the token has expired.', answers: ['Maybe the token has expired.', 'The token may have expired.', 'The token might have expired.', 'The token could have expired.', 'Perhaps the token has expired.', 'It may be that the token has expired.', 'The token may be expired.', 'The token might be expired.'], why: 'At the start of a sentence, "maybe" is one word. "may be" in two words needs a "who or what" before it.' },
             { k: 'k06', t: 'order', tiles: ['the', 'slow', 'might', 'make', 'page', 'the', 'photos'], answers: ['The photos might make the page slow.'], why: 'The thing first, then "might", the plain verb "make", and the rest.' },
             { k: 'k07', t: 'dictate', say: 'Maybe it is the new library. It might be too heavy.', why: '"Maybe" in one word starts a sentence. "might be" is two words after "It".' },
             {
@@ -205,8 +205,16 @@
               k: 'k09',
               t: 'fix',
               wrong: 'The new index might be can solve the timeout.',
-              answers: ['The new index might solve the timeout.', 'The new index may solve the timeout.', 'The new index could solve the timeout.'],
-              why: '"might" already says "it is possible", so "be can" goes. The plain verb follows straight after: "might solve".',
+              answers: [
+                'The new index might solve the timeout.',
+                'The new index may solve the timeout.',
+                'The new index could solve the timeout.',
+                'The new index might be able to solve the timeout.',
+                'The new index may be able to solve the timeout.',
+                'Maybe the new index can solve the timeout.',
+                'Maybe the new index will solve the timeout.',
+              ],
+              why: '"might" already says "it is possible", so "be can" goes. The plain verb follows straight after: "might solve". "might be able to solve" is right too.',
             },
             {
               k: 'k10',
@@ -234,7 +242,7 @@
           {
             id: 'maybe',
             w: 'maybe',
-            pos: 'word for a guess',
+            pos: 'adverb',
             syl: ['may', 'be'],
             stress: 0,
             means: 'Perhaps: you think it is possible, but you are not sure.',
@@ -337,7 +345,7 @@
             trap: {
               wrong: 'I doubt it is the pins.',
               right: "I suspect it's the pins.",
-              note: 'Many say "I doubt" to mean "I think so". In standard English "I doubt it is the pins" means you think it is NOT the pins. For "I think it is", say "I suspect". The action is said sus-PECT.',
+              note: 'A common Indian habit is "I doubt" for "I think so". The sentence is good English, but it says the opposite: "I doubt it is the pins" means you think it is NOT the pins. For "I think it is", say "I suspect". The verb is said sus-PECT.',
             },
             quiz: {
               t: 'choose',
@@ -366,8 +374,8 @@
             { t: 'choose', q: 'Which one sounds sure?', options: ["It's the pins.", 'It might be the pins.'], answer: 0, why: "\"It's the pins\" is a fact. \"might\" turns the same words into a guess." },
             {
               t: 'choose',
-              q: 'Up or down at the very end of "It might be the pins"?',
-              options: ['Down, all the way', 'A small lift up'],
+              q: 'Vikram is only guessing, and he wants to hear other ideas: "It might be the pins." What does his voice do at the very end?',
+              options: ['It falls all the way down', 'It lifts a little'],
               answer: 1,
               why: 'A guess falls on "pins" and lifts a little at the end, as if the sentence is still open.',
             },
@@ -386,7 +394,7 @@
               answer: 1,
               why: 'Falling all the way closes the sentence. The words say "may", but the tune says "I am sure".',
             },
-            { t: 'choose', q: 'Which word makes "It might be the pins" soft, even with no tune at all?', options: ['might', 'the'], answer: 0, why: '"might" carries most of the softness. The tune only helps it.' },
+            { t: 'choose', q: 'Which word makes "It might be the pins" soft, even with no tune at all?', options: ['might', 'pins'], answer: 0, why: '"might" carries most of the softness. The tune only helps it.' },
             { t: 'stress', w: 'the pins', syl: ['the', 'pins'], answer: 1 },
             { t: 'stress', w: 'at once', syl: ['at', 'once'], answer: 1 },
           ],
@@ -486,7 +494,7 @@
             'To ask about a guess, put "could" first: "Could it be the memory?" Never "Is it might be the memory?"',
             "\"It can't be the server\" means you are sure it is not, because you have proof. For a softer no, say \"It might not be\".",
             'For a guess that it is, say "It could be the cache", not "It can be the cache". Keep "can be" for what happens sometimes: "Tests can be slow on Mondays."',
-            '"May I...?" asks for permission, which is a different "may": "May I take the phone home tonight?" The answer is "Yes, you may" or "Of course".',
+            '"May I...?" asks for permission, which is a different "may": "May I take the phone home tonight?" It is the careful form. With colleagues, "Can I...?" and "Could I...?" are just as right. The answer is "Of course" or "Sure".',
           ],
           anim: {
             kind: 'frames',
@@ -535,7 +543,7 @@
               k: 'k04',
               t: 'fix',
               wrong: 'It may not possible to release today.',
-              answers: ['It may not be possible to release today.', 'It might not be possible to release today.'],
+              answers: ['It may not be possible to release today.', 'It might not be possible to release today.', 'It may be impossible to release today.', 'It might be impossible to release today.'],
               why: 'After "may not" you need the verb "be": "may not be possible".',
             },
             {
@@ -567,7 +575,7 @@
               k: 'k09',
               t: 'fix',
               wrong: 'Might be the VPN is blocking it.',
-              answers: ['Maybe the VPN is blocking it.', 'The VPN might be blocking it.', 'The VPN may be blocking it.', 'The VPN could be blocking it.'],
+              answers: ['Maybe the VPN is blocking it.', 'The VPN might be blocking it.', 'The VPN may be blocking it.', 'The VPN could be blocking it.', 'Perhaps the VPN is blocking it.', 'It might be that the VPN is blocking it.', 'It might be the VPN blocking it.', 'It might be the VPN that is blocking it.'],
               why: '"might" needs a "who or what" before it: "The VPN might be blocking it." Or start with one word, "Maybe".',
             },
             {
@@ -600,7 +608,7 @@
             trap: {
               wrong: 'Take measure of the load time.',
               right: 'Measure the load time.',
-              note: '"measure" is the action itself, with the thing straight after it. Said MEZH-er: the s sounds like the s in "usual", and the first part is strong.',
+              note: '"measure" is the action itself, with the thing straight after it. Said MEZH-uh: the s sounds like the s in "usual", and the first part is strong.',
             },
             quiz: { t: 'fix', wrong: 'Please take measure of the page speed.', answers: ['Please measure the page speed.', 'Please measure the speed of the page.'], why: '"measure" is the action: "measure the page speed". No "take".' },
             review: [
@@ -620,7 +628,7 @@
             trap: {
               wrong: 'The phone has 64 GB storages.',
               right: 'The phone has 64 GB of storage.',
-              note: 'Storage has no -s, and after a size put "of": 64 GB of storage. Storage keeps your files; memory is the working space an app uses while it runs. Said STOR-ij: the first part is strong.',
+              note: 'Storage has no -s, and after a size put "of": 64 GB of storage. Storage keeps your files; memory is the working space an app uses while it runs. Said STAW-rij: the first part is strong.',
             },
             quiz: {
               t: 'choose',
@@ -630,7 +638,7 @@
               why: 'Files live in storage. Memory is the working space for apps while they run: here, the 16 GB.',
             },
             review: [
-              { t: 'fix', wrong: 'My laptop has 512 GB memory.', answers: ['My laptop has 512 GB of storage.'], why: 'A laptop keeps its files in storage, and the size takes "of": "512 GB of storage".' },
+              { t: 'fix', wrong: 'My laptop has 512 GB storages for my files.', answers: ['My laptop has 512 GB of storage for my files.'], why: 'Storage has no -s, and the size takes "of": "512 GB of storage".' },
               { t: 'dictate', say: 'The app needs more memory, not more storage.' },
             ],
           },
@@ -643,8 +651,8 @@
             means: 'The part inside a phone or laptop with its power in it.',
             ex: ['Bring it back with a full battery.', 'My battery is low, so I will join from the laptop.'],
             with: ['a full battery', 'low battery', 'battery life'],
-            trap: { wrong: 'My phone is down, so I will join from the laptop.', right: 'My battery is low, so I will join from the laptop.', note: '"My phone is down" is an Indian habit; abroad it sounds as if the phone network is broken. A battery is "low", "flat" or "dead". BAT-ter-y: the first part is strong, and the middle is very short, almost "BAT-ree".' },
-            quiz: { t: 'choose', q: "I can't join from my phone. The battery is ___.", options: ['down', 'flat'], answer: 1, why: 'A battery with no power left is "flat" or "dead". "down" for a battery is an Indian habit.' },
+            trap: { wrong: 'My phone is down, so I will join from the laptop.', right: 'My battery is low, so I will join from the laptop.', note: '"down" for a battery is an Indian habit; abroad "my phone is down" sounds as if the phone network is broken. A battery is "low", "flat" or "dead". BAT-ter-y: the first part is strong, and the middle is very short, so most people say BAT-ree.' },
+            quiz: { t: 'choose', q: "I can't join from my phone. The battery is ___.", options: ['down', 'flat'], answer: 1, why: 'A battery with no power left is "flat" (British) or "dead" (everywhere). "down" for a battery is an Indian habit.' },
             review: [{ t: 'fill', q: 'Please charge the test phone. Its battery is very ___.', answers: ['low'], why: 'A battery with little power left is "low".' }, { t: 'stress', w: 'battery', syl: ['bat', 'ter', 'y'], answer: 0 }],
           },
           {
@@ -656,15 +664,15 @@
             means: 'The mobile network or wifi as it reaches your phone: strong, weak or none.',
             ex: ['The signal is strong.', 'There is no signal in the meeting room.'],
             with: ['a weak signal', 'no signal', 'a strong signal'],
-            trap: { wrong: 'Network is not coming in this room.', right: "There's no signal in this room.", note: "\"Network is not coming\" is an Indian habit. Say \"There's no signal\" or \"I've got no signal\". SIG-nal: the first part is strong." },
+            trap: { wrong: 'Network is not coming in this room.', right: "There's no signal in this room.", note: "\"Network is not coming\" is an Indian habit, and people abroad may not follow it. Say \"There's no signal\" or \"I've got no signal\". SIG-nal: the first part is strong." },
             quiz: {
               t: 'fix',
               wrong: 'Network is not coming, so I will call you later.',
-              answers: ["There's no signal, so I will call you later.", "I've got no signal, so I will call you later.", 'I have no signal, so I will call you later.', 'The signal is weak, so I will call you later.'],
+              answers: ["There's no signal, so I will call you later.", "I've got no signal, so I will call you later.", 'I have no signal, so I will call you later.', 'The signal is weak, so I will call you later.', 'There is no signal here, so I will call you later.', 'I have got no signal here, so I will call you later.', 'The signal is bad, so I will call you later.', 'The signal is poor, so I will call you later.', 'I have no network, so I will call you later.', 'There is no network, so I will call you later.'],
               why: "The phone gets a \"signal\". Say \"There's no signal\" or \"I've got no signal\".",
             },
             review: [
-              { t: 'choose', q: 'Which one is right?', options: ['The signal is weak here.', 'The network is not coming here.'], answer: 0, why: 'You talk about the "signal": weak, full, or none.' },
+              { t: 'choose', q: 'Which one does a client abroad understand at once?', options: ['The signal is weak here.', 'The network is not coming here.'], answer: 0, why: 'You talk about the "signal": weak, strong, or none. "Network is not coming" is an Indian habit.' },
               { t: 'stress', w: 'signal', syl: ['sig', 'nal'], answer: 0 },
             ],
           },
@@ -714,7 +722,7 @@
           inText: ['It might not be the network', 'Could it be the memory', 'It could be', "It can't be the server", 'May I take the phone home tonight', 'And the server'],
           pairs: [
             { t: 'choose', q: 'Which word takes the fall in "It might not be the network"?', options: ['not', 'be'], answer: 0, why: '"not" carries the news here, so the voice falls on it. "be" stays quick.' },
-            { t: 'choose', q: 'Up or down at the end of "Could it be the memory?"', options: ['Down', 'Up'], answer: 1, why: 'A guess asked as a question climbs at the end. It hands the next word to the other person.' },
+            { t: 'choose', q: 'Neha is guessing, and she wants Vikram\'s view: "Could it be the memory?" What does her voice do at the end?', options: ['It falls', 'It climbs'], answer: 1, why: 'A guess asked as a question climbs at the end. It hands the next word to the other person.' },
             { t: 'choose', q: 'Which one sounds sure?', options: ['It might not be the server.', "It can't be the server."], answer: 1, why: "\"can't be\" says you have proof. \"might not be\" is still a guess." },
             {
               t: 'choose',
@@ -792,7 +800,7 @@
             need: [
               {
                 label: 'Suggest: how about, why don\'t we, let\'s or shall we',
-                any: ['how about', 'why do not we', 'why not', 'let us', 'shall we', 'could we', 'what about', 'we could', 'i suggest', 'would it help'],
+                any: ['how about', 'why do not we', 'why do not you', 'why not', 'let us', 'shall we', 'could we', 'can we', 'could you', 'what about', 'what if', 'we could', 'you could', 'i suggest', 'i would suggest', "i'd suggest", 'would it help', 'worth', 'have you considered', 'have you thought', 'maybe we', 'consider'],
               },
               { label: 'Name the loop', any: ['loop'] },
               { label: 'Name the images', any: ['image', 'images', 'photo', 'photos'] },
@@ -862,7 +870,7 @@
           right: "Why don't we try a cache? Let's try it. How about loading fewer pins?",
           inText: ['How about loading only the pins on the screen', "Why don't we group the pins when they're close", "Let's try small photos first", 'Shall we test it together after lunch'],
           points: [
-            'After "how about", the verb takes -ing: "How about loading fewer pins?" Never "how about to load". ("How about we load fewer pins?" is heard too.)',
+            'After "how about", the verb takes -ing: "How about loading fewer pins?" Never "how about to load". ("How about we load fewer pins?" is also right in friendly speech.)',
             "Say \"Why don't we try a cache?\", or the short \"Why not try a cache?\". \"Why not we try\" mixes the two: an Indian habit, not standard English.",
             "\"Let's\" already holds \"us\", so the plain verb comes straight after it: \"Let's try it.\" Never \"Let's we try it\".",
             "\"Shall we...?\" asks the other person to decide with you: \"Shall we test it after lunch?\" The usual yes is \"Yes, let's.\"",
@@ -916,7 +924,7 @@
               k: 'k05',
               t: 'fix',
               wrong: "Let's we merge it after the review.",
-              answers: ["Let's merge it after the review.", 'Shall we merge it after the review?'],
+              answers: ["Let's merge it after the review.", 'Shall we merge it after the review?', "Why don't we merge it after the review?", 'We can merge it after the review.', 'We could merge it after the review.'],
               why: "\"Let's\" already means \"let us\". Adding \"we\" says \"us\" twice.",
             },
             {
@@ -953,6 +961,13 @@
                 'Maybe the pins are the problem. Why not load them later?',
                 'Maybe the pins are the problem. How about loading them later?',
                 'Maybe the pins are the problem. How about we load them later?',
+                'Maybe the pins are the problem. Shall we load them later?',
+                "Maybe the pins are the problem. Let's load them later.",
+                'Maybe the pins are the problem. Could we load them later?',
+                "The pins may be the problem. Why don't we load them later?",
+                "The pins might be the problem. Why don't we load them later?",
+                'The pins may be the problem. Why not load them later?',
+                'The pins might be the problem. Why not load them later?',
               ],
               why: "At the start of a sentence \"maybe\" is one word. Then \"Why don't we load\", or the short \"Why not load\", never \"Why not we\".",
             },
@@ -972,11 +987,11 @@
             trap: {
               wrong: 'I have suggestion for the API.',
               right: 'I have a suggestion for the API.',
-              note: 'One suggestion needs "a", and its action word is "make": "make a suggestion". The middle part is strong, said with a j: suh-JES-chun.',
+              note: 'One suggestion needs "a", and its action word is "make": "make a suggestion". The middle part is strong, said with a j: suh-JES-chuhn.',
             },
-            quiz: { t: 'choose', q: 'Can I ___ a suggestion about the naming?', options: ['do', 'make'], answer: 1, why: 'You make a suggestion. "do a suggestion" is not English.' },
+            quiz: { t: 'choose', q: 'Can I ___ a suggestion about the naming?', options: ['do', 'make'], answer: 1, why: 'You make a suggestion. Nobody says "do a suggestion".' },
             review: [
-              { t: 'fill', q: 'Can I make ___ suggestion about the error messages?', answers: ['a', 'one'], why: 'One suggestion needs "a" in front of it.' },
+              { t: 'fill', q: 'Can I make ___ suggestion about the error messages?', answers: ['a', 'one', 'another', 'a small', 'a quick'], why: 'One suggestion needs "a" in front of it.' },
               { t: 'stress', w: 'suggestion', syl: ['sug', 'ges', 'tion'], answer: 1 },
             ],
           },
@@ -987,26 +1002,26 @@
             syl: ['tone'],
             stress: 0,
             means: 'The feel of a message for the reader or the listener: friendly, cold, angry.',
-            ex: ['His first comments have the tone of orders.', 'Read your comment again and check the tone before you send it.'],
+            ex: ["But your tone isn't polite.", 'Read your comment again and check the tone before you send it.'],
             with: ['a friendly tone', 'tone of voice', 'the tone of a message'],
             trap: {
               wrong: "Please don't take it otherwise.",
               right: "Please don't take it the wrong way.",
-              note: '"take it otherwise" is Indian English, and people abroad do not follow it. Say "the wrong way". "tone" is one part, with the long o of "phone".',
+              note: '"take it otherwise" is an Indian English habit, and people abroad may not follow it. Say "the wrong way". "tone" is one part, with the long o of "phone".',
             },
             quiz: {
               t: 'choose',
               q: 'Which line does a colleague in London understand at once?',
               options: ["Please don't take it otherwise.", "Please don't take it the wrong way."],
               answer: 1,
-              why: '"take it the wrong way" is the usual phrase everywhere. "take it otherwise" is heard only in India.',
+              why: '"take it the wrong way" is the usual phrase everywhere. "take it otherwise" is heard mostly in India.',
             },
             review: [
               { t: 'fill', q: 'Your review was short, but the ___ was friendly.', answers: ['tone'], why: 'How a message sounds is its tone.' },
               {
                 t: 'fix',
                 wrong: "Sorry for the long comment, don't take it otherwise.",
-                answers: ["Sorry for the long comment, don't take it the wrong way.", "Sorry for the long comment. Don't take it the wrong way.", "Sorry for the long comment. Please don't take it the wrong way."],
+                answers: ["Sorry for the long comment, don't take it the wrong way.", "Sorry for the long comment, please don't take it the wrong way.", "Sorry for the long comment, don't take it badly.", "Sorry for the long comment, don't take it personally."],
                 why: 'The usual phrase is "take it the wrong way".',
               },
             ],
@@ -1020,11 +1035,11 @@
             means: 'Easy to read and follow.',
             ex: ["She's written readable code.", 'Short functions make the code more readable.'],
             with: ['readable code', 'clean and readable', 'more readable'],
-            trap: { wrong: 'The code is not in readable format.', right: 'The code is hard to read.', note: 'Code is not "in a format": say it is hard to read, or not very readable. The first part is strong: READ-a-ble.' },
+            trap: { wrong: 'The code is not in readable format.', right: 'The code is hard to read.', note: 'Say what the reader feels: the code is hard to read, or not very readable. Keep "format" for files and data: "a readable format" (with "a"). The first part is strong: READ-a-ble.' },
             quiz: {
               t: 'fix',
-              wrong: 'This file is not in readable format.',
-              answers: ['This file is hard to read.', 'This file is not very readable.', 'This file is not readable.', 'This file is not easy to read.'],
+              wrong: 'This function is not in readable format.',
+              answers: ['This function is hard to read.', 'This function is not very readable.', 'This function is not readable.', 'This function is not easy to read.', 'This function is difficult to read.', 'This function is not in a readable format.'],
               why: 'Say what the reader feels: hard to read, or not very readable.',
             },
             review: [
@@ -1044,12 +1059,12 @@
             trap: {
               wrong: 'The naming is not proper.',
               right: 'The names are not clear.',
-              note: '"proper" for "good" is Indian English, and "not proper" tells the writer nothing. Say what is wrong: not clear, too long, too short. The first part is strong: NAM-ing.',
+              note: '"proper" for "good" is an Indian English habit, and "not proper" tells the writer nothing. Say what is wrong: not clear, too long, too short. The first part is strong: NAM-ing.',
             },
             quiz: {
               t: 'choose',
               q: 'Which comment helps the writer most?',
-              options: ['The naming of the variables in this file is not proper.', 'Could we rename "data2" to "hotelPins"? It says more.'],
+              options: ['The naming of the variables in this whole file is not proper.', 'Could we rename "data2" to "hotelPins"? It says more.'],
               answer: 1,
               why: 'It points at one name and offers a better one, so the writer can act on it. "not proper" gives no clue.',
             },
@@ -1067,14 +1082,14 @@
             trap: {
               wrong: 'Tarun is very polite in nature.',
               right: 'Tarun is very polite by nature.',
-              note: "\"in nature\" for a person's character is Indian English. Say \"very polite\", or \"polite by nature\". The second part is strong: po-LITE, which rhymes with \"light\".",
+              note: "\"in nature\" for a person's character is an Indian English habit. Say \"very polite\", or \"polite by nature\". The second part is strong: po-LITE, which rhymes with \"light\".",
             },
             quiz: {
               t: 'choose',
               q: 'Which one sounds natural to a colleague in London?',
               options: ['Asha is polite by nature.', 'Asha is polite in nature.'],
               answer: 0,
-              why: "For a person's character, English says \"by nature\". \"in nature\" is heard in India, not abroad.",
+              why: "For a person's character, the standard phrase is \"by nature\". \"in nature\" is an Indian habit.",
             },
             review: [
               { t: 'fix', wrong: 'Neha is very polite in nature.', answers: ['Neha is very polite.', 'Neha is very polite by nature.', 'Neha is polite by nature.'], why: 'Drop "in nature", or say "by nature".' },
@@ -1095,7 +1110,7 @@
               answer: 1,
               why: '"Could we" asks, and the voice climbs at the end. "Group the pins." tells, and falls.',
             },
-            { t: 'choose', q: 'Up or down at the very end of "Shall we test it after lunch?"', options: ['up', 'down'], answer: 0, why: 'It asks the other person to decide, so it climbs a little at the end.' },
+            { t: 'choose', q: 'Vikram offers, and Neha may say no: "Shall we test it after lunch?" What does his voice do at the very end?', options: ['It climbs a little', 'It falls all the way down'], answer: 0, why: 'It asks the other person to decide, so it climbs a little at the end.' },
             {
               t: 'choose',
               q: 'Which reply keeps the review friendly?',
@@ -1103,8 +1118,8 @@
               answer: 0,
               why: "\"Why don't we\" asks and leaves the choice with the writer. The other line is an order.",
             },
-            { t: 'choose', q: 'Neha asks, "Could it be the pins?" Up or down at the very end?', options: ['up', 'down'], answer: 0, why: 'A guess asked as a question climbs at the end, like "Could it be the memory?" on Tuesday.' },
-            { t: 'choose', q: "Vikram's first comment was \"Remove this loop.\" Up or down at the end?", options: ['up', 'down'], answer: 1, why: 'An order falls all the way down. That is part of why it sounded cold to Neha.' },
+            { t: 'choose', q: 'Say "Could we group the pins?" twice: once climbing at the end, once falling all the way down. Which one sounds like an order?', options: ['The one that climbs', 'The one that falls'], answer: 1, why: 'The same words, but a full fall closes the question. It sounds as if the answer is already decided.' },
+            { t: 'choose', q: "Vikram's first comment was \"Remove this loop.\" Read it aloud as an order. What does your voice do at the end?", options: ['It climbs a little', 'It falls all the way down'], answer: 1, why: 'An order falls all the way down. That is part of why it sounded cold to Neha.' },
             { t: 'stress', w: 'after lunch', syl: ['after', 'lunch'], answer: 1 },
           ],
           say: [{ t: 'say', text: 'How about loading the pins in groups of fifty?' }, { t: 'say', text: "Why don't we test it on the old phone first?" }, { t: 'say', text: 'Shall we go through the comments together after lunch?' }],
@@ -1268,7 +1283,7 @@
               k: 'k05',
               t: 'fix',
               wrong: "Why you don't ask Anita for a second review?",
-              answers: ["Why don't you ask Anita for a second review?", 'Why not ask Anita for a second review?'],
+              answers: ["Why don't you ask Anita for a second review?", 'Why not ask Anita for a second review?', 'How about asking Anita for a second review?', 'You could ask Anita for a second review.'],
               why: "In a suggestion \"don't\" comes straight after \"why\", before \"you\".",
             },
             { k: 'k06', t: 'order', tiles: ['about', 'a', 'how', 'instead', 'colour', 'using'], end: '?', answers: ['How about using a colour instead?'], why: '"How about", the action with -ing, then "instead" at the end.' },
@@ -1277,7 +1292,7 @@
               k: 'k08',
               t: 'fix',
               wrong: 'It might breaks on old phones. Shall we to test it first?',
-              answers: ['It might break on old phones. Shall we test it first?'],
+              answers: ['It might break on old phones. Shall we test it first?', 'It may break on old phones. Shall we test it first?', 'It could break on old phones. Shall we test it first?', "It might break on old phones. Let's test it first.", "It might break on old phones. Why don't we test it first?"],
               why: '"might" and "shall" both take the plain action, with no -s and no "to".',
             },
             { k: 'k09', t: 'fix', wrong: 'Let us not to merge it before the demo.', answers: ["Let's not merge it before the demo."], why: "\"Let's not\" takes the plain action, with no \"to\"." },
@@ -1311,7 +1326,7 @@
             trap: {
               wrong: 'On the phone, click the pin to open the photo.',
               right: 'On the phone, tap the pin to open the photo.',
-              note: 'You tap a screen and click a mouse. In a test case for a phone, write "tap". One part, with the short a of "cat".',
+              note: 'You tap a screen and click a mouse. People say "click" loosely in speech, but in a test case or a bug report for a phone, write "tap". One part, with the short a of "cat".',
             },
             quiz: { t: 'choose', q: 'On the phone, ___ the pin to see the hotel.', options: ['tap', 'click'], answer: 0, why: 'A finger on a screen taps. A mouse clicks.' },
             review: [
@@ -1337,7 +1352,7 @@
             trap: {
               wrong: 'What colour the cheap pins are?',
               right: 'What colour are the cheap pins?',
-              note: 'In a question, "are" or "is" comes before the thing: "What colour is it?" Code and CSS use the spelling "color". The first part is strong: COL-our, said "culler".',
+              note: 'In a question, "are" or "is" comes before the thing: "What colour is it?" Code and CSS use the spelling "color". The first part is strong, with the U of "cup": KUL-uh.',
             },
             quiz: { t: 'fix', wrong: 'What colour the button is?', answers: ['What colour is the button?'], why: 'In a question, "is" comes before "the button".' },
             review: [
@@ -1372,9 +1387,9 @@
             trap: {
               wrong: 'Can you click a photo of the error?',
               right: 'Can you take a photo of the error?',
-              note: 'You "take" a photo; "click a photo" is Indian English. The plural is "photos", with no e. The first part is strong: PHO-to.',
+              note: 'You "take" a photo; "click a photo" is an Indian English habit. The plural is "photos", with no e. The first part is strong: PHO-to.',
             },
-            quiz: { t: 'fix', wrong: 'I clicked a photo of the screen.', answers: ['I took a photo of the screen.'], why: 'You take a photo. "click" is for a mouse.' },
+            quiz: { t: 'fix', wrong: 'I clicked a photo of the screen.', answers: ['I took a photo of the screen.', 'I took a picture of the screen.', 'I have taken a photo of the screen.'], why: 'You take a photo. "click a photo" is an Indian habit.' },
             review: [{ t: 'choose', q: 'The hotel ___ are full size.', options: ['photoes', 'photos'], answer: 1, why: '"photo" takes only -s: photos.' }, { t: 'stress', w: 'photo', syl: ['pho', 'to'], answer: 0 }],
           },
           {
@@ -1391,7 +1406,7 @@
               right: 'We reached a compromise on the design.',
               note: 'You reach, find or make a compromise, never "do" one. The first part is strong, and the end rhymes with "rise": COM-pro-mise.',
             },
-            quiz: { t: 'choose', q: 'After an hour, the two teams ___ a compromise.', options: ['did', 'reached'], answer: 1, why: 'You reach a compromise. "do a compromise" is not English.' },
+            quiz: { t: 'choose', q: 'After an hour, the two teams ___ a compromise.', options: ['did', 'reached'], answer: 1, why: 'You reach a compromise. Nobody says "do a compromise".' },
             review: [
               {
                 t: 'fix',
@@ -1522,7 +1537,7 @@
           ],
           points: [
             'Some verbs take the -ing form after them: enjoy, avoid, finish, suggest, consider, keep and mind. "I enjoyed reading this." "Avoid loading all the pins."',
-            'Others take "to" and the plain verb: want, need, plan, decide, hope, agree, manage and learn. "I want to learn this library."',
+            'Others take "to" and the plain verb: want, need, plan, decide, hope, agree, manage and learn. "I want to learn this library." A few take both: like, love, prefer and start. "I like working here" and "I like to work here" are both right.',
             '"worth" takes the -ing form too: "Is it worth adding a loading circle?" Never "worth to add".',
             'After "suggest", never put "you to". Say "I suggest using it", or "I suggest you use it".',
             'After "want", the person comes before "to": "I want you to check it", never "I want that you check it".',
@@ -1579,7 +1594,7 @@
               k: 'k05',
               t: 'fix',
               wrong: 'I suggest you to restart the build agent.',
-              answers: ['I suggest restarting the build agent.', 'I suggest you restart the build agent.', 'I suggest that you restart the build agent.'],
+              answers: ['I suggest restarting the build agent.', 'I suggest you restart the build agent.', 'I suggest that you restart the build agent.', 'I suggest we restart the build agent.', 'I would suggest restarting the build agent.', "I'd suggest restarting the build agent.", 'I suggest that you should restart the build agent.', 'I suggest you should restart the build agent.'],
               why: '"suggest" never takes "you to". Say "I suggest restarting" or "I suggest you restart".',
             },
             {
@@ -1603,7 +1618,7 @@
               k: 'k09',
               t: 'fix',
               wrong: 'Kavita wants that we update the docs by Friday.',
-              answers: ['Kavita wants us to update the docs by Friday.'],
+              answers: ['Kavita wants us to update the docs by Friday.', 'Kavita wants the docs updated by Friday.', 'Kavita would like us to update the docs by Friday.', 'Kavita wants the docs to be updated by Friday.'],
               why: 'After "want", the person comes first and then "to": wants us to update. Note "us", not "we".',
             },
             {
@@ -1674,7 +1689,7 @@
             quiz: {
               t: 'fix',
               wrong: 'Kavita suggested me to write more tests.',
-              answers: ['Kavita suggested writing more tests.', 'Kavita suggested that I write more tests.', 'Kavita suggested I write more tests.', 'Kavita suggested that I should write more tests.'],
+              answers: ['Kavita suggested writing more tests.', 'Kavita suggested that I write more tests.', 'Kavita suggested I write more tests.', 'Kavita suggested that I should write more tests.', 'Kavita suggested I should write more tests.', 'Kavita advised me to write more tests.', 'Kavita told me to write more tests.'],
               why: '"suggest" never takes "me to". Say "suggested writing" or "suggested that I write".',
             },
             review: [
@@ -1699,7 +1714,7 @@
             },
             quiz: { t: 'choose', q: 'Which one sounds natural?', options: ['I will do refactoring of this module.', 'I will refactor this module.'], answer: 1, why: '"refactor" takes the code straight after it: refactor this module.' },
             review: [
-              { t: 'fix', wrong: 'Rohan did refactoring of the payment code yesterday.', answers: ['Rohan refactored the payment code yesterday.'], why: 'Use the verb itself: refactored the payment code.' },
+              { t: 'fix', wrong: 'Rohan did refactoring of the payment code yesterday.', answers: ['Rohan refactored the payment code yesterday.', 'Rohan did some refactoring of the payment code yesterday.', 'Rohan did some refactoring on the payment code yesterday.'], why: 'Use the verb itself: refactored the payment code.' },
               { t: 'stress', w: 'refactor', syl: ['re', 'fac', 'tor'], answer: 1 },
             ],
           },
@@ -1712,7 +1727,7 @@
             means: 'Good enough to deserve the time, money or effort.',
             ex: ['Is it worth adding a loading circle?', 'The extra test took an hour, but it was worth it.'],
             with: ['worth trying', 'worth it', 'worth the time'],
-            trap: { wrong: 'It is worth to try a smaller photo.', right: 'It is worth trying a smaller photo.', note: '"worth" takes the -ing form: worth trying, worth adding. One beat, with the er of "work", not "warth".' },
+            trap: { wrong: 'It is worth to try a smaller photo.', right: 'It is worth trying a smaller photo.', note: '"worth" takes the -ing form: worth trying, worth adding. One part, with the UR of "work": WURTH.' },
             quiz: { t: 'choose', q: 'Is it worth ___ a cache for one small page?', options: ['adding', 'to add'], answer: 0, why: '"worth" takes the -ing form: worth adding.' },
             review: [
               { t: 'fill', q: 'The fix took a whole day, but it was ___ it.', answers: ['worth'], why: '"It was worth it" means the result paid for the effort.' },
@@ -1746,8 +1761,8 @@
           ask: "You are reviewing a colleague's code. Write four or five sentences: one thing you enjoyed, one thing they avoided, one suggestion, and one thing you want or plan to do next.",
           min: 4,
           need: [
-            { label: 'A verb with -ing after it (enjoy, avoid, suggest, consider, keep, finish, worth)', re: '\\b(enjoy|enjoyed|avoid|avoided|suggest|suggested|consider|considered|keep|finish|finished|worth) [a-z]+ing\\b' },
-            { label: 'A verb with "to" after it (want, need, plan, hope, decide, agree)', re: '\\b(want|wants|need|needs|plan|planning|hope|decide|decided|agree|agreed) to [a-z]+' },
+            { label: 'A verb with -ing after it (enjoy, avoid, suggest, consider, keep, finish, worth)', re: '\\b(enjoy|enjoys|enjoyed|avoid|avoids|avoided|suggest|suggests|suggested|consider|considered|keep|keeps|kept|finish|finished|worth) [a-z]+ing\\b' },
+            { label: 'A verb with "to" after it (want, need, plan, hope, decide, agree, would like)', re: '\\b(want|wants|wanted|need|needs|needed|plan|plans|planned|planning|hope|hopes|hoped|hoping|decide|decided|agree|agreed|would like|manage|managed) to [a-z]+' },
           ],
           avoid: [
             { label: 'No "to" after enjoy, avoid, consider or worth', any: ['enjoy to', 'enjoyed to', 'avoid to', 'avoided to', 'consider to', 'worth to'] },
@@ -1784,13 +1799,13 @@
             need: [
               {
                 label: 'Ask politely: "Would you mind waiting...?"',
-                any: ['would you mind waiting', 'would you mind if', 'could you wait', 'is it ok if', 'is that ok'],
+                any: ['would you mind waiting', 'would you mind if', 'do you mind waiting', 'do you mind if', 'could you wait', 'can you wait', 'is it ok if', 'is that ok', 'would it be ok', 'would that be ok', 'would monday be ok', 'is monday ok', 'would monday work', 'does monday work', 'could i send', 'can i send', 'could i get', 'can i get', 'could i share', 'can i share', 'could i give', 'can i give'],
               },
               { label: 'Give the new day: Monday', any: ['monday'] },
             ],
             avoid: [
               { label: '"Would you mind" takes -ing: "mind waiting"', any: ['mind to wait', 'mind wait '] },
-              { label: '"Please adjust" is an Indian habit: ask, and say sorry for the change', any: ['adjust', 'kindly'] },
+              { label: '"Please adjust" is an Indian habit: ask, and say sorry for the change', any: ['adjust'] },
             ],
             bad: ['Would you mind to wait until Monday for the colours?', 'Please adjust: the colours will come on Monday.', 'Would you mind waiting?'],
             why: 'You are changing your own promise, so ask: "Would you mind waiting?" with the -ing form. A short sorry helps.',
@@ -1805,7 +1820,7 @@
                 they: 'The map is fast now. The bottleneck is the hotel query. What will you work on next?',
                 ask: 'Say you will stop working on the pins and start on the query.',
                 need: [
-                  { label: 'Say what ends: stop working on the pins', any: ['stop working', 'stop work on', 'finish working', 'stop'] },
+                  { label: 'Say what ends: stop working on the pins', any: ['stop', 'pause', 'park', 'leave the pins', 'move on', 'move from', 'move off', 'switch', 'finish', 'finished', 'wrap up', 'done with', 'close the pin'] },
                   { label: 'Say what starts: the query', any: ['query'] },
                 ],
                 avoid: [{ label: 'To end an action, "stop" takes -ing: "stop working"', any: ['stop to work', 'stopped to work', 'stop to working'] }],
@@ -1818,7 +1833,7 @@
                 need: [
                   {
                     label: 'Suggest: how about, why don\'t we, let\'s or I suggest',
-                    any: ['how about', 'why do not we', 'why not', 'let us', 'shall we', 'i suggest', 'could we', 'we could', 'what about', 'maybe we'],
+                    any: ['how about', 'why do not we', 'why not', 'let us', 'shall we', 'should we', 'i suggest', 'i would suggest', "i'd suggest", 'could we', 'can we', 'we could', 'what about', 'what if', 'maybe we', 'worth', 'i think we should', 'i would like to', "i'd like to"],
                   },
                   { label: 'Name the idea: a cache', any: ['cache', 'caching'] },
                 ],
@@ -1835,16 +1850,16 @@
                 they: 'Maybe. Would you mind sending me the numbers before the review?',
                 ask: 'Say you do not mind at all, and promise to send them on Tuesday.',
                 need: [
-                  { label: 'Agree: "Not at all" or "Of course"', any: ['not at all', 'of course', 'sure', 'no problem', 'happy to', 'yes'] },
+                  { label: 'Agree: "Not at all" or "Of course"', any: ['not at all', 'of course', 'sure', 'no problem', 'no worries', 'happy to', 'glad to', 'certainly', 'i do not mind', 'will do', 'yes of course', 'yes sure', 'no i do not'] },
                   { label: 'Give the day: Tuesday', any: ['tuesday'] },
                 ],
-                avoid: [{ label: '"Yes, I mind" would mean no', any: ['i mind', 'i would mind'] }],
+                avoid: [{ label: '"Yes, I mind" would mean no', any: ['i mind', 'i would mind', 'yes i do'] }],
                 model: 'Not at all. I\'ll send them on Tuesday.',
                 bad: ['Yes, I mind. I send on Tuesday.', 'Not at all.'],
               },
             ],
             end: 'Thanks. Remember: options, not one answer.',
-            why: 'A short plan with the boss: what you stop, what you start, one suggestion, and a polite yes to "Would you mind".',
+            why: 'A short plan with the architect: what you stop, what you start, one suggestion, and a polite yes to "Would you mind".',
           },
         ],
         story: {
@@ -1890,7 +1905,7 @@
             'He remembers feeling the same',
           ],
           points: [
-            '"Would you mind" is a polite way to ask, and the -ing form follows it: "Would you mind waiting until Monday?" To agree, answer "Not at all".',
+            '"Would you mind" is a polite way to ask, and the -ing form follows it: "Would you mind waiting until Monday?" To agree, say "Not at all". A bare "Yes" can sound as if you do mind.',
             '"stop" with the -ing form ends an action, as in "I stopped using the old library". "stop" with "to" is a pause in order to do something, as in "She stops to read".',
             '"Remember" and "forget" with "to" look ahead, at a job still to do: "Remember to bring options." With -ing they look back: "I remember promising it."',
             "\"Look forward to\" ends in \"to\", but the -ing form follows it: \"I'm looking forward to seeing it.\"",
@@ -1951,7 +1966,7 @@
               answer: 0,
               why: '"remember" with -ing looks back at something that happened. For a job still to do, say "remember to send".',
             },
-            { k: 'k05', t: 'fix', wrong: 'Would you mind to check my merge request?', answers: ['Would you mind checking my merge request?'], why: '"Would you mind" takes the -ing form, never "to": mind checking.' },
+            { k: 'k05', t: 'fix', wrong: 'Would you mind to check my merge request?', answers: ['Would you mind checking my merge request?', 'Do you mind checking my merge request?', 'Could you check my merge request?', 'Would you check my merge request?'], why: '"Would you mind" takes the -ing form, never "to": mind checking.' },
             {
               k: 'k06',
               t: 'order',
@@ -1967,12 +1982,12 @@
               answers: ['The old logger was too slow, so Priya stopped using it last month.'],
               why: 'She gave it up for good, so it is "stopped using". "stopped to use it" means a pause in order to use it.',
             },
-            { k: 'k09', t: 'fix', wrong: "I'm looking forward to work with your team.", answers: ["I'm looking forward to working with your team."], why: 'The "to" in "look forward to" takes the -ing form: to working.' },
+            { k: 'k09', t: 'fix', wrong: "I'm looking forward to work with your team.", answers: ["I'm looking forward to working with your team.", 'I look forward to working with your team.'], why: 'The "to" in "look forward to" takes the -ing form: to working.' },
             {
               k: 'k10',
               t: 'fix',
               wrong: 'I forgot sending the numbers yesterday. Would you mind to look at them today?',
-              answers: ['I forgot to send the numbers yesterday. Would you mind looking at them today?'],
+              answers: ['I forgot to send the numbers yesterday. Would you mind looking at them today?', 'I forgot to send the numbers yesterday. Do you mind looking at them today?', 'I forgot to send the numbers yesterday. Could you look at them today?'],
               why: 'Two fixes. The numbers were never sent, so it is "forgot to send". And "Would you mind" takes the -ing form: mind looking.',
             },
           ],
@@ -1982,7 +1997,7 @@
             id: 'stop',
             w: 'stop',
             forms: ['stops', 'stopped', 'stopping'],
-            pos: 'verb and noun',
+            pos: 'verb',
             syl: ['stop'],
             stress: 0,
             means: 'To end something you are doing, or to pause in order to do something else.',
@@ -2001,7 +2016,7 @@
               why: 'You paused on the way in order to buy it: "stopped to buy". "stopped buying coffee" means you buy no coffee now.',
             },
             review: [
-              { t: 'fix', wrong: 'Please stop to push directly to main.', answers: ['Please stop pushing directly to main.'], why: 'The pushing should end, so it is "stop pushing".' },
+              { t: 'fix', wrong: 'Please stop to push directly to main.', answers: ['Please stop pushing directly to main.', 'Please do not push directly to main.'], why: 'The pushing should end, so it is "stop pushing".' },
               { t: 'fill', q: 'Halfway through the deploy, Joseph stopped for a minute ___ the logs. (check)', answers: ['to check'], why: 'He paused in order to check them, so it is "stopped to check".' },
             ],
           },
@@ -2043,7 +2058,7 @@
             quiz: {
               t: 'fix',
               wrong: 'The demo was very much helpful for the new team.',
-              answers: ['The demo was very helpful for the new team.', 'The demo was really helpful for the new team.'],
+              answers: ['The demo was very helpful for the new team.', 'The demo was really helpful for the new team.', 'The demo was very helpful to the new team.', 'The demo was really helpful to the new team.', 'The demo was helpful for the new team.', 'The demo was extremely helpful for the new team.', 'The demo helped the new team very much.', 'The demo helped the new team a lot.'],
               why: 'Before "helpful", say "very" or "really", not "very much".',
             },
             review: [
@@ -2119,7 +2134,7 @@
           min: 4,
           need: [
             { label: '"Would you mind" + a word in -ing', re: '\\bwould you mind [a-z]+ing\\b' },
-            { label: 'stop, remember or forget with -ing or with to', re: '\\b(stop|stopped|remember|remembered|forget|forgot) ([a-z]+ing|to [a-z]+)\\b' },
+            { label: 'stop, remember or forget with -ing or with to', re: '\\b(stop|stops|stopped|remember|remembers|remembered|forget|forgets|forgot|forgotten) ([a-z]+ing|to [a-z]+)\\b' },
           ],
           avoid: [
             { label: 'No "to" after "Would you mind"', any: ['would you mind to'] },
@@ -2143,7 +2158,7 @@
       },
     ],
     check: {
-      title: 'Week 12 checkpoint',
+      title: 'Unit 12 test',
       piece: {
         title: "Comments on a colleague's code",
         ask: "A colleague's page is slow, and you are reviewing the code. Write eight sentences or more to them. Give one guess with might, may or could, and one cause it might not be or can't be. Make two suggestions: one with \"How about ___ing?\" and one with \"Why don't we\" or \"Why don't you\". Use one verb with -ing after it (avoid, suggest, consider, keep, worth) and one with \"to\" (want, need, plan, decide, hope). Ask one thing with \"Would you mind ___ing?\", and end with a thank-you.",
@@ -2154,7 +2169,7 @@
           { label: '"How about" + a word in -ing', re: '\\bhow about \\w+ing\\b' },
           { label: "\"Why don't we\" or \"Why don't you\"", any: ['why do not we', 'why do not you'] },
           { label: 'avoid, suggest, consider, keep or worth + a word in -ing', re: '\\b(avoid|avoided|avoiding|suggest|suggested|consider|considered|considering|keep|kept|worth) \\w+ing\\b' },
-          { label: 'want, need, plan, decide or hope + to', re: '\\b(want|wants|need|needs|plan|plans|planning|decide|decided|hope|hoping) to \\w+' },
+          { label: 'want, need, plan, decide or hope + to', re: '\\b(want|wants|wanted|need|needs|needed|plan|plans|planned|planning|decide|decided|hope|hopes|hoping|would like) to \\w+' },
           { label: '"Would you mind" + a word in -ing', re: '\\bwould you mind \\w+ing\\b' },
           { label: 'A thank-you', any: ['thanks', 'thank you'] },
         ],
@@ -2165,7 +2180,7 @@
           { label: "\"Why don't we\", never \"Why not we\" or \"Why you don't\"", any: ['why not we', 'why not you'] },
           { label: "\"Why don't we\", never \"Why not we\" or \"Why you don't\"", begins: ['why you do not'] },
           { label: "\"Let's\" + the plain verb", any: ['let us to', 'let us we'] },
-          { label: '-ing after how about, avoid, consider, enjoy, mind and worth', any: ['how about to', 'avoid to', 'enjoy to', 'consider to', 'mind to', 'worth to', 'keep to test'] },
+          { label: '-ing after how about, avoid, consider, enjoy, mind and worth', any: ['how about to', 'avoid to', 'enjoy to', 'consider to', 'you mind to', 'worth to'] },
           { label: '"I suggest using" or "I suggest you use", never "suggest you to"', any: ['suggest you to', 'suggest to use'] },
           { label: '"take a photo", "make a guess"', any: ['click a photo', 'do a guess'] },
         ],

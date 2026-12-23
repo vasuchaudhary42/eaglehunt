@@ -37,7 +37,8 @@
   function norm(s) {
     return String(s == null ? '' : s).toLowerCase().replace(/[‘’ʼ`]/g, "'")
       .replace(/\b(he|she|it|that|there|who|what|where|how|everyone|nobody)'s (been|got|had)\b/g, '$1 has $2')   // "'s" is "has" before been, got, had
-      .replace(/(\d)\s*%/g, '$1 percent')                                                                    // 12% = 12 percent
+      .replace(/(\d)\s*%/g, '$1 percent').replace(/\bper cent\b/g, 'percent')                                // 12% = 12 percent = 12 per cent
+      .replace(/\be-mail/g, 'email')                                                                          // e-mail = email
       .replace(/[^a-z0-9' ]+/g, ' ').split(/\s+/)
       .map(w => w.replace(/^'+|'+$/g, '')).filter(Boolean)
       .map(w => SHORT[w] || (/^\d+$/.test(w) && NUM[Number(w)]) || w).join(' ')
@@ -76,12 +77,58 @@
   // order items: the tiles are lower case (except "I" and names); the built sentence gets its capital and end mark here.
   const orderText = (it, tiles) => cap(tiles.join(' ')) + (it.end || '.');
 
+  /* Two clauses that may stand in either order. "If it rains, I will stay at home." is also right as "I will stay at home
+     if it rains", and the other way round, so a tile answer in the other order is accepted (and so is the same order with
+     the tiles of a fix or upgrade item). Only the plain cases: one joining word (if, when, because...), no second clause,
+     and never after a verb of knowing or asking, where "if" and "when" start a reported question and cannot move.
+     Returns the other orders, already through norm(). */
+  const SUBS = ['even though', 'even if', 'as soon as', 'if', 'unless', 'because', 'although', 'though', 'when', 'whenever', 'while', 'before', 'after', 'until', 'once', 'since'];
+  const SUBJECT = ['i', 'you', 'we', 'he', 'she', 'it', 'they', 'there', 'this', 'that', 'everyone', 'someone', 'nobody'];
+  const NO_SWAP_WORD = /^(and|but|or|so|that|which|who|whom|whose|whether|what|why|how|where|than|then)$/;
+  const NO_SWAP_BEFORE = /^(know|knows|knew|known|ask|asks|asked|asking|wonder|wonders|wondered|wondering|sure|certain|check|checks|checked|see|sees|decide|decides|decided|remember|remembers|remembered|say|says|said|out|understand|understands|understood|confirm|confirms|confirmed|matter|matters|idea|clear|day|days|week|weeks|month|months|year|years|night|morning|evening|minute|minutes|hour|hours|time|times|moment|one|just|only|even|right|long|soon|shortly|ever|as|not|except|especially|like|on|to|of|about|at|up|the|a|an|is|was|are|were|am|be|been|look|looks|looked|looking|named|go|goes|went|run|runs|ran|take|takes|took|come|comes|came|[a-z]+ly)$/;
+  const subAt = (w, p) => SUBS.find(c => { const cw = c.split(' '); return cw.every((x, k) => w[p + k] === x); }) || null;
+  function clauseSwaps(answer) {
+    const raw = String(answer || '').trim(), body = raw.replace(/[.?!]+$/, ''), parts = body.split(','), out = [];
+    if (parts.length === 2) {                                   // the if-part first, with its comma
+      const sub = norm(parts[0]).split(' ').filter(Boolean), main = norm(parts[1]).split(' ').filter(Boolean);
+      if (subAt(sub, 0) && sub.length >= 2 && main.length >= 2 && !NO_SWAP_WORD.test(main[0])
+        && !(['he', 'she', 'they'].includes(main[0]) && !SUBJECT.includes(sub[subAt(sub, 0).split(' ').length]))) out.push(main.concat(sub).join(' '));
+    } else if (parts.length === 1 && !/\?$/.test(raw)) {       // the if-part last, in a statement
+      const w = norm(body).split(' ').filter(Boolean), at = [];
+      for (let p = 0; p < w.length; p++) { const c = subAt(w, p); if (c) { at.push(p); p += c.split(' ').length - 1; } }
+      if (at.length === 1 && at[0] >= 2 && !w.some(x => NO_SWAP_WORD.test(x))) {
+        const p = at[0], c = subAt(w, p).split(' ').length, sub = w.slice(p), prev = w[p - 1];
+        const blocked = NO_SWAP_BEFORE.test(prev) || (/^(me|us|him|her|them|you)$/.test(prev) && /^(ask|asks|asked|asking)$/.test(w[p - 2] || ''));
+        if (!blocked && sub.length >= c + 2 && SUBJECT.concat(['the', 'my', 'our', 'your', 'his', 'her', 'their']).includes(sub[c])) out.push(sub.concat(w.slice(0, p)).join(' '));
+      }
+    }
+    return out;
+  }
+  const orderSwaps = it => (it.answers || []).concat(it.also || []).flatMap(clauseSwaps);
+  /* Word tiles for a fix or an upgrade item, so that a phone needs no typing: the words of the first answer, and up to
+     four words of the sentence it started from that the answer does not use (the wrong forms). Null when the answer is
+     not one short sentence. The built sentence is checked exactly as a typed one is. */
+  const LOWER_FIRST = /^(the|a|an|he|she|it|we|they|you|my|our|his|her|their|your|this|that|these|those|there|here|what|why|when|where|who|how|which|is|are|was|were|am|do|does|did|can|could|will|would|should|shall|may|might|must|have|has|had|if|unless|yesterday|today|tomorrow|please|kindly|every|all|some|many|much|no|not|one|in|on|at|for|from|to|by|with|after|before|since|until|last|next|sorry|thanks|thank|yes|so|and|but|because|although|though|while|once|as|each|both|most|more|any|nobody|everyone|someone|something|nothing|everything|let|just|also|then|now|never|always|sometimes|usually|actually|maybe|hi|hello|dear)$/i;
+  const tileWords = s => { const w = String(s || '').replace(/[“”"]/g, '').split(/\s+/).map(x => x.replace(/^[(\[]+|[.,!?;:)\]]+$/g, '')).filter(Boolean); if (w.length && LOWER_FIRST.test(w[0].replace(/'.*$/, '')) && !/^I('|$)/.test(w[0])) w[0] = w[0].toLowerCase(); return w; };
+  function wordTiles(it) {
+    if (!it || (it.t !== 'fix' && it.t !== 'upgrade')) return null;
+    const ans = (it.answers || [])[0], from = it.t === 'fix' ? it.wrong : it.plain;
+    if (typeof ans !== 'string' || sentencesOf(ans).length !== 1 || /[:;()\u2013\u2014/]/.test(ans)) return null;
+    const tiles = tileWords(ans);
+    if (tiles.length < 3 || tiles.length > 14 || !same(tiles.join(' '), ans)) return null;
+    const left = tiles.map(x => x.toLowerCase()), extra = [];
+    for (const x of tileWords(from)) { const k = left.indexOf(x.toLowerCase()); if (k >= 0) left.splice(k, 1); else if (extra.length < 4 && !extra.some(y => y.toLowerCase() === x.toLowerCase())) extra.push(x); }
+    const all = tiles.concat(extra);
+    if (!check(it, tiles.join(' '))) return null;
+    return { tiles: all, end: (/[.?!]$/.exec(ans.trim()) || ['.'])[0] };
+  }
+
   function check(it, a) {
     switch (it.t) {
       case 'choose': case 'hear': case 'stress': return a === it.answer;
       case 'fill': case 'dictate': return accepted(it).some(x => same(x, a));
       case 'fix': return !same(it.wrong, a) && it.answers.some(x => same(x, a));
-      case 'order': return it.answers.some(x => same(x, Array.isArray(a) ? a.join(' ') : a));
+      case 'order': { const t = Array.isArray(a) ? a.join(' ') : a; return it.answers.concat(it.also || []).some(x => same(x, t)) || orderSwaps(it).some(x => x === norm(t)); }
       case 'place': return Boolean(a) && a.gap === it.gap && a.word === it.word;
       case 'match': return Array.isArray(a) && a.length === it.left.length && a.every((r, i) => r === i);
       case 'say': case 'recall': return a === true;
@@ -100,12 +147,28 @@
   const stepBefore = (it, k) => (k === 0 ? it.start : it.steps[k - 1].answers[0]);
   const checkStep = (it, k, a) => { const st = it.steps[k]; return Boolean(st) && typeof a === 'string' && !same(a, stepBefore(it, k)) && st.answers.some(x => same(x, a)); };
   const wordsIn = t => norm(t).split(' ').filter(Boolean).length;
+  // An avoid phrase is looked for inside one stretch of a sentence, never across a full stop, a question mark or a comma:
+  // "No, any developer can merge." does not hold the habit "no any". A phrase that itself has a comma is looked for in
+  // whole sentences.
+  const stretches = (text, re) => String(text || '').split(re).map(x => ' ' + norm(x) + ' ').filter(x => x.trim());
+  function avoidHit(text, list) {
+    const parts = stretches(text, /[.!?,;:]+(?=\s|$)|\s[\u2013\u2014-]\s/), sents = stretches(text, /[.!?]+(?=\s|$)/);
+    return (list || []).some(p => (/,/.test(p) ? sents : parts).some(x => x.includes(' ' + norm(p) + ' ')));
+  }
+  // One avoid entry against a text: true when the text holds the habit. `begins` looks at how a sentence starts, `any`
+  // anywhere inside a stretch. With q: true only sentences that end with a question mark are looked at, read before
+  // the punctuation is dropped: "How to fix it?" is the slip, "I know how to fix it." is not.
+  function avoidFails(text, c) {
+    const all = sentencesOf(text), sents = c.q ? all.filter(x => /\?["')\]]*$/.test(x)) : all;
+    if (c.begins) return sents.some(x => c.begins.some(p => (norm(x) + ' ').startsWith(norm(p) + ' ')));
+    return avoidHit(c.q ? sents.join(' ') : text, c.any || []);
+  }
   function ruleChecks(text, need, avoid) {
     const n = ' ' + norm(text) + ' ', sents = sentencesOf(text);
     const hasAny = list => list.some(p => n.includes(' ' + norm(p) + ' '));
     const begins = list => sents.some(s => list.some(p => (norm(s) + ' ').startsWith(norm(p) + ' ')));
     return (need || []).map(c => ({ ok: c.re ? new RegExp(c.re).test(n.trim()) : c.begins ? begins(c.begins) : hasAny(c.any || []), text: c.label }))
-      .concat((avoid || []).map(c => ({ ok: !(c.begins ? begins(c.begins) : hasAny(c.any || [])), text: c.label, avoid: true })));
+      .concat((avoid || []).map(c => ({ ok: !avoidFails(text, c), text: c.label, avoid: true })));
   }
   // spec: an upgrade item or a role turn. Returns { ok, exact, checks: [{ ok, text }] } so the page can say what is missing.
   function checkLine(spec, a) {
@@ -181,7 +244,8 @@
       else if (!list(it.answers)) p.push('no answers');
       else {
         const tiles = sortedWords(it.tiles.join(' '));
-        it.answers.forEach(a => { if (sortedWords(a) !== tiles) p.push(`the tiles cannot build "${a}"`); });
+        it.answers.concat(Array.isArray(it.also) ? it.also : []).forEach(a => { if (sortedWords(a) !== tiles) p.push(`the tiles cannot build "${a}"`); });
+        if (it.also !== undefined && !list(it.also)) p.push('also: a list of other right orders, or leave it out');
         if (!same(orderText(it, norm(it.answers[0]).split(' ')), it.answers[0])) p.push('answer and tiles disagree');
       }
     }
@@ -357,7 +421,7 @@
       out.push({ ok: hit, text: c.label });
     }
     const begins = list => sents.some(s => list.some(p => (norm(s) + ' ').startsWith(norm(p) + ' ')));
-    for (const c of task.avoid || []) out.push({ ok: !(c.begins ? begins(c.begins) : hasAny(c.any)), text: c.label });
+    for (const c of task.avoid || []) out.push({ ok: !avoidFails(text, c), text: c.label });
     return { sentences: sents.length, words: norm(text).split(' ').filter(Boolean).length, checks: out, ok: out.every(x => x.ok) };
   }
   // Seconds per step of a day, and the total with a warm-up of `warm` items.
@@ -489,6 +553,20 @@
   // The word bank (js/bank.js): lists of sets of words, apart from the day lessons. A set's page shows every word; a word
   // the learner starts is the unit w.<id>, the same as a lesson word, so it returns in the warm-up after 1, 3, 7, 14, 30 days.
   // Its two review items are made here from the entry itself: pick the meaning, then use the word.
+  // The word classes a word may carry, and what each means in plain words (the page shows it on a tap).
+  const POS = ['noun', 'verb', 'adjective', 'adverb', 'preposition', 'conjunction', 'phrase', 'phrasal verb'];
+  const POS_HELP = {
+    noun: 'A noun names a thing, a person, a place or an idea: bug, manager, office, delay.',
+    verb: 'A verb is the action or state: fix, ship, know, is.',
+    adjective: 'An adjective describes a noun: a critical bug, a clear answer.',
+    adverb: 'An adverb says how, when or how much: quickly, already, very.',
+    preposition: 'A preposition is a small word before a noun that shows place, time or link: in, on, at, by, with.',
+    conjunction: 'A conjunction joins two words or two parts of a sentence: and, but, because, although.',
+    phrase: 'A phrase is a group of words used together as one unit: by the way, as soon as possible.',
+    'phrasal verb': 'A phrasal verb is a verb plus a small word, with its own meaning: set up, look into, roll back.',
+    pronoun: 'A pronoun stands in place of a noun: I, you, it, they, this, someone.',
+    number: 'A number word says how many, or which one in order: two, twenty, first.',
+  };
   const BANK_LISTS = ['phrases', 'work', 'global', 'people', 'strong', 'life', 'reading', 'slang'];
   const bankSlug = w => w.toLowerCase().replace(/['’.,?!…()]/g, '').replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
   const escRe = x => x.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
@@ -505,7 +583,7 @@
       const at = `${s(w.w) ? w.w : '#' + (i + 1)}:`;
       if (!s(w.w)) { p.push(`${at} no word`); return; }
       if (seenW.has(bankSlug(w.w))) p.push(`${at} twice in the set`); seenW.add(bankSlug(w.w));
-      if (!['noun', 'verb', 'adjective', 'adverb', 'phrase'].includes(w.pos)) p.push(`${at} pos must be noun, verb, adjective, adverb or phrase`);
+      if (!POS.includes(w.pos)) p.push(`${at} pos must be one of: ${POS.join(', ')}`);
       if (!s(w.m) || wc(w.m) > 16) p.push(`${at} meaning: 1 to 16 words`);
       else { if (seenM.has(norm(w.m))) p.push(`${at} same meaning as another word of the set`); seenM.add(norm(w.m)); if (gapRe(w.w).test(w.m) && wc(w.w) === 1) p.push(`${at} the meaning uses the word itself`); }
       if (!Array.isArray(w.ex) || w.ex.length !== 2 || !w.ex.every(s)) { p.push(`${at} needs exactly 2 example sentences`); return; }
@@ -521,21 +599,27 @@
     });
     return p;
   }
-  // The two review items of a bank word. `others` are the other words of its set, in order.
+  // The two review items of a bank word. The wrong options of the first question are the word's own (`opts`: two or
+  // three lines written for it) when it has them; otherwise two other words of its set, the ones most like it (the same
+  // word class, then the nearest length), so that the right option is not the only one that fits the question.
+  // A tile item also accepts the other right orders the word lists (`orders`, or sentences in `also`).
   function bankItems(set, w) {
-    const k = set.words.indexOf(w), n = set.words.length, pick = d => set.words[(k + d) % n];
-    const a = pick(1 + (k % 2)), b = pick(3 + (k % 2));
-    const at = k % 3, f = w.f || w.w;
-    if (set.list === 'global') {
-      const opts = [a.say, b.say]; opts.splice(at, 0, w.say);
-      return [{ t: 'choose', q: `Outside India, "${w.w}" may not be understood. What do you say instead?`, options: opts, answer: at, why: w.m },
+    const k = set.words.indexOf(w), n = set.words.length, at = k % 3, f = w.f || w.w, glob = set.list === 'global';
+    const val = x => (glob ? x.say : x.m), mine = val(w);
+    const own = Array.isArray(w.opts) ? w.opts.filter(x => typeof x === 'string' && x.trim() && !same(x, mine)) : [];
+    const near = set.words.map((x, j) => ({ x, d: (j - k + n) % n })).filter(o => o.d && val(o.x) && !same(val(o.x), mine))
+      .sort((a, b) => (a.x.pos === w.pos ? 0 : 1) - (b.x.pos === w.pos ? 0 : 1) || Math.abs(val(a.x).length - mine.length) - Math.abs(val(b.x).length - mine.length) || a.d - b.d);
+    const wrong = own.slice(0, 3); for (const o of near) { if (wrong.length >= 2) break; if (!wrong.some(x => same(x, val(o.x)))) wrong.push(val(o.x)); }
+    const opts = wrong.slice(); opts.splice(Math.min(at, opts.length), 0, mine);
+    if (glob) {
+      return [{ t: 'choose', q: `Outside India, "${w.w}" may sound odd or be misread. What do you say instead?`, options: opts, answer: opts.indexOf(mine), why: w.m },
         { t: 'fix', wrong: w.wrong, answers: [w.ex[0]].concat(w.alt || []), why: `Say "${w.say}". ${w.m}` }];
     }
-    const opts = [a.m, b.m]; opts.splice(at, 0, w.m);
-    const first = { t: 'choose', q: `What does "${w.w}" mean?`, options: opts, answer: at, why: `"${w.w}": ${w.m}. ${w.ex[1]}` };
-    const words = w.ex[0].replace(/[.?!,;:"]/g, ' ').split(/\s+/).filter(Boolean);
+    const first = { t: 'choose', q: `What does "${w.w}" mean?`, options: opts, answer: opts.indexOf(mine), why: `"${w.w}": ${w.m}. ${w.ex[1]}` };
+    const words = w.ex[0].replace(/[.?!,;:"]/g, ' ').split(/\s+/).filter(Boolean), sw = sortedWords(words.join(' '));
+    const others = (w.orders || []).concat(w.also || []).filter(a => typeof a === 'string' && sortedWords(a) === sw && !same(a, w.ex[0]));
     const use = norm(f).split(' ').length > 2 && words.length >= 4 && words.length <= 12
-      ? { t: 'order', tiles: words, answers: [w.ex[0]], why: `"${w.w}": ${w.m}.` }
+      ? Object.assign({ t: 'order', tiles: words, answers: [w.ex[0]], why: `"${w.w}": ${w.m}.` }, others.length ? { also: others } : {})
       : { t: 'fill', q: `${w.ex[0].replace(gapRe(f), '$1___')} (${w.m})`, answers: [f].concat(w.also || []), why: `"${f}": ${w.m}.` };
     return [first, use];
   }
@@ -607,11 +691,27 @@
       });
     });
     if (n < 12) p.push('a list needs 12 or more rows');
-    if (l.quiz) { const q = l.quiz; if (!Number.isInteger(q.show) || !Number.isInteger(q.ask) || q.show === q.ask || q.show >= l.cols.length || q.ask >= l.cols.length || !s(q.q) || !q.q.includes('{0}')) p.push('quiz: { show, ask, q with {0} }'); }
+    if (l.quiz) { const q = l.quiz; if (!Number.isInteger(q.show) || !Number.isInteger(q.ask) || q.show === q.ask || q.show >= l.cols.length || q.ask >= l.cols.length || !s(q.q) || !q.q.includes('{0}')) p.push('quiz: { show, ask, q with {0} }');
+      const col = v => v === undefined || (Number.isInteger(v) && v >= 0 && v < l.cols.length);
+      if (!col(q.gap) || !col(q.with) || (q.with !== undefined && (!s(q.q2) || !q.q2.includes('{0}')))) p.push('quiz: gap and with are column numbers; with needs q2 with {0}'); }
     return p;
   }
   const listRows = l => l.groups.flatMap(g => g.rows);
-  function listItem(l, row) { const q = l.quiz; return { t: 'fill', q: `${q.q.replace('{0}', row[q.show])} ___`, answers: row[q.ask].split(' / ').map(x => x.replace(/\(.*?\)/g, '').trim()).filter(Boolean), why: row.join(' · ') }; }
+  // quiz.with + q2: two cells in one answer ("went gone"). quiz.gap: the cell that holds an example; the asked word is
+  // taken out of it and the sentence follows the question, when the word stands in it exactly once.
+  function listItem(l, row) {
+    const q = l.quiz, alts = c => row[c].split(' / ').map(x => x.replace(/\(.*?\)/g, '').trim()).filter(Boolean);
+    let answers = alts(q.ask), text = `${q.q.replace('{0}', row[q.show])} ___`;
+    if (Number.isInteger(q.with) && q.q2) {
+      answers = alts(q.with).flatMap(a => answers.map(b => `${a} ${b}`));
+      text = `${q.q2.replace('{0}', row[q.show])} ___`;
+    } else if (Number.isInteger(q.gap) && row[q.gap]) {
+      const ex = row[q.gap], re = a => new RegExp(`(^|[^A-Za-z'])${escRe(a)}(?![A-Za-z'])`, 'gi');
+      const hits = answers.filter(a => re(a).test(ex)), longest = hits.sort((a, b) => b.length - a.length)[0];
+      if (longest && ex.match(re(longest)).length === 1 && hits.every(a => longest.toLowerCase().includes(a.toLowerCase()))) text = `${q.q.replace('{0}', row[q.show])} ${ex.replace(re(longest), '$1___')}`;
+    }
+    return { t: 'fill', q: text, answers, why: row.join(' · ') };
+  }
   // Read-aloud passages (js/passages.js): long paragraphs for the Read tab, apart from the day stories.
   // passage = { id, title, focus, tip, text: [paragraphs], hard: [{ w, pr }] }
   function checkPassage(x) {
@@ -808,7 +908,7 @@
   return {
     TOTAL_DAYS, SECONDS, TYPES, BANK_GAPS, review: R,
     norm, same, esc, cap, parseStory,
-    check, answerText, orderText, placeText, accepted, validate, shuffle, itemSecs, checkLine, checkStep, stepBefore, patternDays, knownDays,
+    check, answerText, orderText, placeText, accepted, validate, shuffle, clauseSwaps, orderSwaps, wordTiles, POS, POS_HELP, itemSecs, checkLine, checkStep, stepBefore, avoidHit, avoidFails, patternDays, knownDays,
     WEEKS, DAYS, WORDS, INDEX, dayId, addWeek, addItems, addBank, BANK, BANK_LISTS, bankSlug, checkBankSet, bankItems, checkAnim, checkList, listRows, listItem, checkPassage, BOOK_IDS, BLOCK_KINDS, MOUTH_IDS, checkUnit, unitItems, checkItems, checkKey, topicKey, checkTopic, checkWriting, dayTime, day: n => DAYS[n] || null, item: id => INDEX[id] || null, word: id => WORDS[id] || null,
     align, scoreReading, pace, voiced, pausesAtMarks,
     dayKey, isDayDone, currentDay, finishDay, bankAdd, bankResult, bankDrop, wordResult, warmup, counts, streak,

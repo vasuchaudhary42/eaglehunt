@@ -52,7 +52,7 @@
             ],
             avoid: [{ label: '"Myself Vikram" is an Indian habit: say "I am Vikram"', any: ['myself vikram', 'myself is'] }],
             bad: ['Myself Vikram. I am web developer.', 'I am Vikram. I am web developer.', 'Myself Vikram Verma, a web developer.'],
-            why: '"Myself Vikram" is understood in India, but it confuses people outside. "I am Vikram" is short and right, and a job needs "a".',
+            why: '"Myself Vikram" is a common habit in India, and people there understand it. Elsewhere it sounds odd. "I am Vikram" is short and standard, and a job needs "a".',
           },
           {
             t: 'build',
@@ -127,12 +127,12 @@
             { k: 'k02', t: 'choose', q: 'The developers on my team ___ very friendly.', options: ['is', 'are', 'am'], answer: 1, why: 'The sentence is about "the developers", more than one, so: are. The word "team" is not who it is about.' },
             { k: 'k03', t: 'place', words: ['I', 'am', 'developer', 'at', 'a', 'small', 'company.'], gap: 2, word: 'a', options: ['a', 'an'], why: 'One person and a job: "a developer". "developer" starts with a d sound, so it is "a", not "an".' },
             { k: 'k04', t: 'place', words: ['She', 'is', 'engineer', 'at', 'a', 'travel', 'company.'], gap: 2, word: 'an', options: ['a', 'an'], why: '"engineer" starts with a vowel sound, so: an engineer.' },
-            { k: 'k05', t: 'fix', wrong: 'Myself Rohan.', answers: ["I'm Rohan.", 'My name is Rohan.'], why: 'Start with "I\'m" or "My name is". "Myself" is not a way to begin.' },
-            { k: 'k06', t: 'fill', q: 'Rohan and I ___ on the same team.', answers: ['are', 'work'], why: '"Rohan and I" means "we", so: are.' },
+            { k: 'k05', t: 'fix', wrong: 'Myself Rohan.', answers: ["I'm Rohan.", 'My name is Rohan.'], why: '"Myself Rohan" is a common habit in India. Standard English starts with "I\'m" or "My name is".' },
+            { k: 'k06', t: 'fill', q: 'Rohan and I ___ on the same team.', answers: ['are', 'work', 'sit'], why: '"Rohan and I" means "we", so: are. "work" fits too, with no -s.' },
             { k: 'k07', t: 'order', tiles: ["I'm", 'a', 'backend', 'developer'], answers: ["I'm a backend developer."], why: 'The order is: who, am, a, what kind, job.' },
             { k: 'k08', t: 'dictate', say: "She's our new manager.", why: 'In speech "She is" becomes "She\'s". Both spellings are right.' },
             { k: 'k09', t: 'fix', wrong: 'We are developer.', answers: ['We are developers.'], why: 'More than one person: the job gets -s.' },
-            { k: 'k10', t: 'fix', wrong: 'Myself Neha and I am tester.', answers: ["I'm Neha, and I'm a tester.", "I'm Neha. I'm a tester.", "My name is Neha, and I'm a tester.", "My name is Neha. I'm a tester."], why: 'Two fixes: "I\'m" in place of "Myself", and "a" before the job.' },
+            { k: 'k10', t: 'fix', wrong: 'Myself Neha and I am tester.', answers: ["I'm Neha, and I'm a tester.", "I'm Neha. I'm a tester.", "My name is Neha, and I'm a tester.", "My name is Neha. I'm a tester.", "I'm Neha, a tester.", "My name is Neha, and I work as a tester.", "I'm Neha, and I work as a tester."], why: 'Two fixes: "I\'m" in place of "Myself", and "a" before the job.' },
           ],
         },
         words: [
@@ -141,7 +141,7 @@
             means: 'A person who writes software.',
             ex: ["I'm a web developer at a small company.", 'We need one more developer on the team.'],
             with: ['a web developer', 'a senior developer', 'a team of developers'],
-            trap: { wrong: 'I am developer.', right: 'I am a developer.', note: 'Say four parts, and make the second one strong: de-VEL-o-per.' },
+            trap: { wrong: 'I am developer.', right: 'I am a developer.', note: 'One person and a job: the job needs "a" before it. This small word is the one most often dropped in an introduction, and an interviewer hears it at once.' },
             quiz: { t: 'stress', w: 'developer', syl: ['de', 'vel', 'o', 'per'], answer: 1 },
             review: [
               { t: 'fix', wrong: 'He is senior developer in our team.', answers: ['He is a senior developer in our team.', 'He is a senior developer on our team.'], why: 'One person and a job: "a senior developer".' },
@@ -165,8 +165,8 @@
             means: 'A careful look at some work, to check it and make it better.',
             ex: ['Every Wednesday we have a review.', 'Can you review my code today?'],
             with: ['a code review', 'a review meeting', 'review the design'],
-            trap: { wrong: 'Please do the review of my code.', right: 'Please review my code.', note: 'Use "review" as the verb. It is shorter and more natural.' },
-            quiz: { t: 'choose', q: 'Which one sounds more natural?', options: ['Please do the review of my code.', 'Please review my code.'], answer: 1, why: 'Use "review" as the verb: review my code.' },
+            trap: { wrong: 'My code is under reviewing.', right: 'My code is under review.', note: 'The fixed phrase is "under review", with no -ing. When you ask for one, use "review" as the verb: "Please review my code" is shorter than "Please do a review of my code".' },
+            quiz: { t: 'choose', q: 'You want a colleague to check your code. Which line is shorter and more natural?', options: ['Please do the review of my code.', 'Please review my code.'], answer: 1, why: 'Both are understood. "review" as the verb is what people say at work: review my code.' },
             review: [
               { t: 'stress', w: 'review', syl: ['re', 'view'], answer: 1 },
               { t: 'order', tiles: ['we', 'have', 'a', 'code', 'review', 'every', 'Friday'], answers: ['We have a code review every Friday.', 'Every Friday we have a code review.'], why: 'The order is: who, have, what, when.' },
@@ -177,10 +177,10 @@
             means: 'What you tell someone they should do.',
             ex: ['My manager gave me good advice about the review.', 'Can I ask for your advice?'],
             with: ['give advice', 'ask for advice', 'a piece of advice'],
-            trap: { wrong: 'He gave me many advices.', right: 'He gave me a lot of advice.', note: 'The verb is "advise", with a z sound: "I advise you to test it."' },
+            trap: { wrong: 'He gave me many advices.', right: 'He gave me a lot of advice.', note: '"advice" has no plural and takes no "an": some advice, a lot of advice, a piece of advice. The verb is spelt "advise" and ends in a z sound: "I advise you to test it."' },
             quiz: { t: 'choose', q: 'Which one is right?', options: ['Can you give me an advice?', 'Can you give me some advice?'], answer: 1, why: '"advice" takes no "an" and no -s. Say: some advice, or a piece of advice.' },
             review: [
-              { t: 'fix', wrong: 'He gave me many advices.', answers: ['He gave me a lot of advice.', 'He gave me lots of advice.', 'He gave me some advice.', 'He gave me a lot of good advice.'], why: '"advice" has no plural: a lot of advice.' },
+              { t: 'fix', wrong: 'He gave me many advices.', answers: ['He gave me a lot of advice.', 'He gave me lots of advice.', 'He gave me some advice.', 'He gave me a lot of good advice.', 'He gave me plenty of advice.', 'He gave me much advice.', 'He gave me many pieces of advice.'], why: '"advice" has no plural: a lot of advice.' },
               { t: 'choose', q: 'I ___ you to test it first.', options: ['advice', 'advise'], answer: 1, why: 'The verb is "advise", with a z sound. "advice" is the noun.' },
             ],
           },
@@ -272,10 +272,10 @@
                 bad: ['Yes. Myself Vikram.', 'Yes.'],
               },
               {
-                they: 'Welcome! I\'m Vidya. I\'m a tester, so we are colleagues now. Is this your first job?',
+                they: 'Welcome! I\'m Vidya, the tester on your team. Is this your first job?',
                 ask: 'Say no, it is not. It is your second job.',
                 need: [{ label: 'Say no', any: ['no'] }, { label: 'Say it is your second job', any: ['second'] }],
-                avoid: [{ label: 'Say "it isn\'t" or "it is not", never "it not"', any: ['it not', 'this not'] }],
+                avoid: [{ label: 'Say "it isn\'t" or "it is not", never "it not"', any: ['no, it not', 'no it not', 'no, this not', 'no this not', 'it not my', 'it not first', 'this not my', 'this not first'] }],
                 model: 'No, it isn\'t. It\'s my second job.',
                 bad: ['No, it not. Second job.', 'No.'],
               },
@@ -283,8 +283,8 @@
                 they: 'Good. Any questions for me?',
                 ask: 'Ask if Vivian, your manager, is available today.',
                 need: [
-                  { label: 'Start the question with "Is Vivian"', begins: ['is vivian', 'yes is vivian', 'one question is vivian'] },
-                  { label: 'Say what you want to know: is she available', any: ['available', 'free', 'here', 'in the office', 'in office'] },
+                  { label: 'Ask with "Is Vivian"', any: ['is vivian', 'if vivian is', 'whether vivian is'] },
+                  { label: 'Say what you want to know: is she available', any: ['available', 'free', 'here', 'in the office', 'in office', 'in today', 'around', 'at her desk'] },
                 ],
                 avoid: [{ label: '"Is Vivian...?", not "Vivian is...?"', begins: ['vivian is', 'yes vivian is'] }],
                 model: 'Yes. Is Vivian available today?',
@@ -304,9 +304,9 @@
             '"Are you the *new web developer?" | she asks.',
             '"Yes, | I *am," | says Vikram.',
             '"*Welcome! | Let me *introduce myself.',
-            "I'm *Vidya.",
+            "I'm *Vidya, | one of your new *colleagues.",
             "I'm *not a developer.",
-            'I\'m a *tester, | so we are *colleagues now."',
+            'I\'m the *tester | who checks your *work."',
             '"Is Vivian *available today?" | asks Vikram.',
             '"No, | she *isn\'t.',
             'She is with a *client | in *Vizag.',
@@ -314,7 +314,7 @@
             '"No, | I\'m *not," | he says, | and they *both laugh.',
           ],
           questions: [
-            { q: "What is Vidya's job?", options: ['She is a developer.', 'She is a tester.', 'She is a manager.'], answer: 1, why: 'She says: "I\'m not a developer. I\'m a tester."' },
+            { q: "What is Vidya's job?", options: ['She is a developer.', 'She is a tester.', 'She is a manager.'], answer: 1, why: 'She says: "I\'m not a developer. I\'m the tester who checks your work."' },
             { q: 'Where is Vivian today?', options: ['With a client in Vizag', 'At her desk', 'At home'], answer: 0, why: 'Vidya says: "She is with a client in Vizag."' },
           ],
         },
@@ -349,7 +349,7 @@
             { k: 'k03', t: 'choose', q: '"Are you from Pune?" "Yes, ___."', options: ["I'm", 'I am', 'I are'], answer: 1, why: 'A short answer with "yes" uses the full form: "Yes, I am."' },
             { k: 'k04', t: 'fix', wrong: 'Where she is from?', answers: ['Where is she from?'], why: 'After the question word, "is" comes before "she".' },
             { k: 'k05', t: 'fill', q: 'Vikram and Vidya ___ managers. They are a developer and a tester.', answers: ["aren't", "are not"], why: 'Two people, and "not": they aren\'t.' },
-            { k: 'k06', t: 'fix', wrong: 'You are available tomorrow?', answers: ['Are you available tomorrow?'], why: 'A question starts with "are": Are you...?' },
+            { k: 'k06', t: 'fix', wrong: 'You are available tomorrow?', answers: ['Are you available tomorrow?'], why: 'In speech, a rising voice can turn this into a question. In writing and in an interview, start with "are": Are you...?' },
             { k: 'k07', t: 'order', tiles: ['who', 'is', 'your', 'manager'], end: '?', answers: ['Who is your manager?'], why: 'Question word first, then "is".' },
             { k: 'k08', t: 'dictate', say: 'Is the client in the office today?', why: 'Listen for "is" at the very start: that is how you hear a question.' },
             { k: 'k09', t: 'fix', wrong: 'I not a tester.', answers: ["I'm not a tester."], why: '"not" needs "am" before it: I am not, I\'m not.' },
@@ -384,9 +384,9 @@
           {
             id: 'colleague', w: 'colleague', forms: ['colleagues'], pos: 'noun', syl: ['col', 'league'], stress: 0,
             means: 'A person you work with.',
-            ex: ["I'm a tester, so we are colleagues now.", 'A colleague from the backend team helped me.'],
+            ex: ["I'm Vidya, one of your new colleagues.", 'A colleague from the backend team helped me.'],
             with: ['a colleague of mine', 'a senior colleague', 'my colleagues'],
-            trap: { wrong: 'She is one of my colleague.', right: 'She is one of my colleagues.', note: 'After "one of my", the word takes -s: one of my colleagues. Say the word in two parts: COL-league, like "KOL-eeg".' },
+            trap: { wrong: 'She is one of my colleague.', right: 'She is one of my colleagues.', note: 'After "one of my", the word takes -s: one of my colleagues. Say the word in two parts, the first one strong: KOL-eeg.' },
             quiz: { t: 'stress', w: 'colleague', syl: ['col', 'league'], answer: 0 },
             review: [
               { t: 'choose', q: 'Which one is right?', options: ['Vidya is one of my colleague.', 'Vidya is one of my colleagues.'], answer: 1, why: '"one of" picks one from many, so the word after it takes -s: one of my colleagues.' },
@@ -410,7 +410,7 @@
             means: 'A person or company that pays your company for its work.',
             ex: ['She is with a client in Vizag.', 'The client wants the report by Friday.'],
             with: ['a client call', 'meet a client', "the client's feedback"],
-            trap: { wrong: 'The client side people are asking for it.', right: 'The client is asking for it.', note: 'Just say "the client" or "the client\'s team". Two clear parts: CLI-ent.' },
+            trap: { wrong: 'The client side people are asking for it.', right: 'The client is asking for it.', note: '"client side people" is an office habit in India. The standard form is "the client" or "the client\'s team". Say two clear parts: KLY-uhnt.' },
             quiz: { t: 'choose', q: 'Which one is more natural?', options: ['The client side people want a demo.', 'The client wants a demo.'], answer: 1, why: 'Say "the client". It can mean the whole company.' },
             review: [
               { t: 'stress', w: 'client', syl: ['cli', 'ent'], answer: 0 },
@@ -420,8 +420,8 @@
         ],
         sound: {
           id: 'v-w', part: 2,
-          tip: 'Yesterday you trained your ear. Today both sounds meet in one sentence.',
-          inText: ["Vikram's", 'week', 'woman', 'walks', 'over', 'web', 'developer', 'Welcome', 'Vidya', 'we', 'Vivian', 'available', 'with', 'Vizag', 'Why', 'worried'],
+          tip: 'Last lesson you trained your ear. Now both sounds meet in one sentence.',
+          inText: ["Vikram's", 'week', 'woman', 'walks', 'over', 'web', 'developer', 'Welcome', 'Vidya', 'work', 'Vivian', 'available', 'with', 'Vizag', 'Why', 'worried'],
           pairs: [
             { t: 'hear', say: 'wary', options: ['vary', 'wary'], answer: 1 },
             { t: 'hear', say: 'veal', options: ['veal', 'wheel'], answer: 0 },
@@ -548,11 +548,11 @@
             means: 'A person who decides how a product looks and works.',
             ex: ['We have a designer on the team.', 'The designer sent three new screens.'],
             with: ['a web designer', 'a product designer', 'ask the designer'],
-            trap: { wrong: 'He is designer in our team.', right: 'He is a designer on our team.', note: 'Three parts, the second one strong: de-SIGN-er. The "g" is silent.' },
+            trap: { wrong: 'He is designer in our team.', right: 'He is a designer in our team.', note: 'One person and a job: "a designer". Say three parts, the second one strong: di-ZY-nuh. The "g" is silent.' },
             quiz: { t: 'stress', w: 'designer', syl: ['de', 'sign', 'er'], answer: 1 },
             review: [
               { t: 'fix', wrong: 'She is designer.', answers: ['She is a designer.'], why: 'One person and a job: a designer.' },
-              { t: 'choose', q: 'Which letter in "designer" is silent?', options: ['d', 'g', 'n'], answer: 1, why: 'The "g" is silent: de-SIGN-er sounds like "di-ZY-ner".' },
+              { t: 'choose', q: 'Which letter in "designer" is silent?', options: ['d', 'g', 'n'], answer: 1, why: 'The "g" is silent. The word sounds like di-ZY-nuh.' },
             ],
           },
           {
@@ -560,8 +560,8 @@
             means: 'In software: the person who plans how the parts of a system fit together.',
             ex: ['The architect is Varsha.', 'Ask an architect before you change the database.'],
             with: ['a software architect', 'the lead architect', 'ask the architect'],
-            trap: { wrong: 'She is a architect.', right: 'She is an architect.', note: 'The "ch" sounds like "k": AR-ki-tect. The first part is strong.' },
-            quiz: { t: 'choose', q: 'How does the "ch" in "architect" sound?', options: ['like "ch" in "chair"', 'like "k" in "key"'], answer: 1, why: 'It is AR-ki-tect, with a k sound.' },
+            trap: { wrong: 'She is a architect.', right: 'She is an architect.', note: 'A vowel sound comes first, so it is "an". The "ch" sounds like "k", and the first part is strong: AH-ki-tekt.' },
+            quiz: { t: 'choose', q: 'How does the "ch" in "architect" sound?', options: ['like "ch" in "chair"', 'like "k" in "key"'], answer: 1, why: 'It is AH-ki-tekt, with a k sound.' },
             review: [
               { t: 'stress', w: 'architect', syl: ['ar', 'chi', 'tect'], answer: 0 },
               { t: 'fill', q: 'Varsha is ___ architect.', answers: ['an'], why: 'A vowel sound comes next, so: an architect.' },
@@ -606,7 +606,7 @@
         ],
         sound: {
           id: 'v-w', part: 3,
-          tip: 'The last day for v and w. Now they come at full speed, inside longer sentences.',
+          tip: 'The last lesson on v and w. Now they come at full speed, inside longer sentences.',
           inText: ['Wednesday', 'Vidya', 'Vikram', 'We', 'have', 'vendor', 'Vienna', 'Waseem', 'web', 'Varsha', 'server', 'very', 'always', 'within'],
           pairs: [
             { t: 'hear', say: 'wail', options: ['veil', 'wail'], answer: 1 },
@@ -665,7 +665,7 @@
             avoid: [
               {
                 label: '"I have a doubt" is an Indian habit: say "I have a question"',
-                any: ['a doubt', 'one doubt', 'small doubt', 'doubt in', 'doubt on', 'doubt about'],
+                any: ['a doubt', 'one doubt', 'small doubt', 'my doubt', 'some doubts', 'i have doubts'],
               },
             ],
             bad: [
@@ -712,7 +712,7 @@
             'I have a *question | about the *payment page."',
             'Kavita *replies | in a *minute.',
             '"*Good question! | The *answer | is in the *project document.',
-            'I am in the *office | until *seven."',
+            'I am in the *office | until *seven | if you need me."',
           ],
           questions: [
             { q: 'Who is Kavita?', options: ['The lead of the backend team', 'A new developer', 'The client'], answer: 0, why: 'Vidya says: "She is the lead of the backend team."' },
@@ -752,7 +752,7 @@
             { k: 'k06', t: 'fix', wrong: 'The Kavita is my lead.', answers: ['Kavita is my lead.'], why: 'No "the" before the name of a person.' },
             { k: 'k07', t: 'order', tiles: ['I', 'have', 'a', 'question', 'about', 'the', 'login', 'page'], answers: ['I have a question about the login page.'], why: 'A new question: "a". The one login page: "the".' },
             { k: 'k08', t: 'dictate', say: 'Who is the owner of this page?', why: 'A page has one owner: the owner.' },
-            { k: 'k09', t: 'fix', wrong: 'She is the my manager.', answers: ['She is my manager.'], why: 'Use "the" or "my", never both.' },
+            { k: 'k09', t: 'fix', wrong: 'She is the my manager.', answers: ['She is my manager.', 'She is the manager.'], why: 'Use "the" or "my", never both.' },
             { k: 'k10', t: 'fix', wrong: 'I am new developer in search team.', answers: ['I am the new developer in the search team.', 'I am the new developer on the search team.', 'I am a new developer in the search team.', 'I am a new developer on the search team.'], why: 'Two small words are missing: one before "new developer", and "the" before "search team".' },
           ],
         },
@@ -762,10 +762,10 @@
             means: 'Something that is wrong and needs a fix.',
             ex: ['There is a problem with the payment page.', 'I found the problem in ten minutes.'],
             with: ['a problem with the login', 'solve a problem', 'the main problem'],
-            trap: { wrong: 'There is problem in the payment page.', right: 'There is a problem with the payment page.', note: 'It is "a problem with" something. The first part is strong: PROB-lem.' },
+            trap: { wrong: 'There is problem in the payment page.', right: 'There is a problem with the payment page.', note: 'One problem needs "a": a problem. The usual phrase is "a problem with" something. The first part is strong: PROB-lem.' },
             quiz: { t: 'fill', q: 'There is a problem ___ the payment page.', answers: ['with', 'on', 'in'], why: 'The usual phrase is "a problem with" something.' },
             review: [
-              { t: 'fix', wrong: 'We have problem with the server.', answers: ['We have a problem with the server.'], why: 'One problem: a problem.' },
+              { t: 'fix', wrong: 'We have problem with the server.', answers: ['We have a problem with the server.', 'We have problems with the server.', 'We have a problem on the server.'], why: 'One problem: a problem.' },
               { t: 'stress', w: 'problem', syl: ['prob', 'lem'], answer: 0 },
             ],
           },
@@ -798,10 +798,10 @@
             means: 'To answer a message or an email.',
             ex: ['Kavita replies in a minute.', 'Please reply to this email by Friday.'],
             with: ['reply to an email', 'a quick reply', 'reply by Friday'],
-            trap: { wrong: 'Please revert back to me.', right: 'Please reply to me.', note: '"revert" means to go back to an older state. For an answer, say "reply". The second part is strong: re-PLY.' },
+            trap: { wrong: 'Please revert back to me.', right: 'Please reply to me.', note: '"revert" for "reply" is a habit of Indian office email. Elsewhere "revert" means to go back to an older state, as in "revert the commit". For an answer, say "reply". The second part is strong: re-PLY.' },
             quiz: { t: 'fill', q: 'She did not reply ___ my message.', answers: ['to'], why: 'It is "reply to" a message or a person.' },
             review: [
-              { t: 'choose', q: 'You want an answer to your email. What do you write?', options: ['Please revert back.', 'Please reply.'], answer: 1, why: 'For an answer, say "reply".' },
+              { t: 'choose', q: 'You want an answer to your email. What do you write?', options: ['Please revert back.', 'Please reply.'], answer: 1, why: 'For an answer, say "reply". "revert back" is an Indian office habit, and readers abroad may not follow it.' },
               { t: 'stress', w: 'reply', syl: ['re', 'ply'], answer: 1 },
             ],
           },
@@ -843,7 +843,7 @@
           ask: 'Write a short message to a team lead you have not met. Say who you are and what your question is about.',
           min: 3,
           need: [{ label: '"the" before a team or a page', any: ['the'] }, { label: 'The word "question"', any: ['question', 'questions'] }],
-          avoid: [{ label: 'No "doubt": when you want to ask, it is a "question"', any: ['a doubt', 'one doubt', 'my doubt', 'small doubt', 'some doubts', 'i have doubts'] }],
+          avoid: [{ label: '"I have a doubt" is an Indian habit: when you want to ask, say "question"', any: ['a doubt', 'one doubt', 'my doubt', 'small doubt', 'some doubts', 'i have doubts'] }],
           model: 'Hello Kavita. I am the new developer on the search page. I have a question about the payment page. Are you available today?',
         },
         speak: {
@@ -868,7 +868,7 @@
           {
             t: 'build',
             start: 'Vidya tests the app.',
-            why: 'After one name or "she", the action takes -s: Vidya tests, she reports. "Every day" goes at the start or the end, never between "Vidya" and "tests".',
+            why: 'After one name or "she", the action takes -s: Vidya tests, she reports. "Every day" does not go between "Vidya" and "tests".',
             steps: [
               {
                 add: 'reports every bug',
@@ -967,7 +967,7 @@
             means: 'How far a piece of work is right now.',
             ex: ['He updates the status of his tasks.', 'What is the status of the release?'],
             with: ['the status of the task', 'a status update', 'check the status'],
-            trap: { wrong: 'What is status?', right: 'What is the status of the release?', note: 'Say "the status of" something. The first part is strong: STA-tus.' },
+            trap: { wrong: 'What is status?', right: 'What is the status of the release?', note: 'Say "the status of" something. The first part is strong: STAY-tuhs.' },
             quiz: { t: 'fill', q: 'What is the status ___ the release?', answers: ['of'], why: 'It is "the status of" something.' },
             review: [
               { t: 'fix', wrong: 'What is status of the bug?', answers: ['What is the status of the bug?'], why: 'A bug has one status right now: the status.' },
@@ -980,7 +980,7 @@
             ex: ['Vidya reports every bug.', 'I report to Kavita.'],
             with: ['report a bug', 'report to a manager', 'a weekly report'],
             trap: { wrong: 'She reported about the bug.', right: 'She reported the bug.', note: 'No "about" after "report". The second part is strong: re-PORT.' },
-            quiz: { t: 'fix', wrong: 'He reported about the problem.', answers: ['He reported the problem.'], why: 'No "about" after "report".' },
+            quiz: { t: 'fix', wrong: 'He reported about the problem.', answers: ['He reported the problem.', 'He reported on the problem.'], why: 'No "about" after "report".' },
             review: [
               { t: 'stress', w: 'report', syl: ['re', 'port'], answer: 1 },
               { t: 'fill', q: 'Vidya ___ every bug she finds. (report)', answers: ['reports'], why: 'One name: report becomes reports.' },
@@ -1003,7 +1003,7 @@
             means: 'To like doing something.',
             ex: ['He enjoys the work.', 'I enjoy working with this team.'],
             with: ['enjoy the work', 'enjoy working here', 'enjoy it a lot'],
-            trap: { wrong: 'I enjoyed a lot.', right: 'I enjoyed it a lot.', note: '"enjoy" always needs a thing after it: enjoy it, enjoy the work. The second part is strong: en-JOY.' },
+            trap: { wrong: 'I enjoyed a lot.', right: 'I enjoyed it a lot.', note: 'In a sentence, "enjoy" needs a thing after it: enjoy it, enjoy the work. The second part is strong: en-JOY.' },
             quiz: { t: 'fix', wrong: 'We enjoyed a lot at the team lunch.', answers: ['We enjoyed it a lot at the team lunch.', 'We enjoyed the team lunch a lot.', 'We enjoyed ourselves a lot at the team lunch.'], why: '"enjoy" needs a thing after it: enjoyed it.' },
             review: [
               { t: 'stress', w: 'enjoy', syl: ['en', 'joy'], answer: 1 },
@@ -1020,7 +1020,7 @@
             { t: 'stress', w: 'evening', syl: ['eve', 'ning'], answer: 0 },
             { t: 'stress', w: 'design', syl: ['de', 'sign'], answer: 1 },
             { t: 'stress', w: 'early', syl: ['ear', 'ly'], answer: 0 },
-            { t: 'stress', w: 'developers', syl: ['de', 'vel', 'o', 'pers'], answer: 1 },
+            { t: 'stress', w: 'enjoys', syl: ['en', 'joys'], answer: 1 },
             { t: 'stress', w: 'something', syl: ['some', 'thing'], answer: 0 },
             { t: 'stress', w: 'manages', syl: ['man', 'a', 'ges'], answer: 0 },
             { t: 'stress', w: 'Friday', syl: ['Fri', 'day'], answer: 0 },
@@ -1036,7 +1036,7 @@
           ask: 'Write four sentences: one about what you do every day, and three about what other people on your team do.',
           min: 4,
           need: [{ label: 'A sentence with "he" or "she" and a verb that ends in -s', re: '\\b(he|she)\\s+(\\w+\\s+)?\\w+s\\b' }],
-          avoid: [{ label: 'No "he have" or "she have": it is "has"', any: ['he have', 'she have'] }],
+          avoid: [{ label: 'No "He have" or "She have" in a statement: it is "has"', begins: ['he have', 'she have'] }, { label: 'After "but" too: "but she has"', any: ['but he have', 'but she have'] }],
           model: 'I write the code for the login page. Asha designs the screens. She works very fast. Rohan tests the app, and he reports every bug.',
         },
         speak: {
@@ -1070,7 +1070,7 @@
             need: [
               {
                 label: 'Say "I agree", with no "am"',
-                any: ['i agree', 'i fully agree', 'i completely agree', 'i totally agree', 'i really agree', 'i also agree', 'i agree too'],
+                any: ['i agree', 'i fully agree', 'i completely agree', 'i totally agree', 'i really agree', 'i also agree', 'i do agree', 'i quite agree', 'i agree too'],
               },
               { label: 'Say something about Vidya', any: ['vidya'] },
             ],
@@ -1134,7 +1134,7 @@
             { k: 'k07', t: 'dictate', say: 'She carries a laptop to every meeting.', why: 'carry becomes carries.' },
             { k: 'k08', t: 'fix', wrong: 'He is work in the backend team.', answers: ['He works in the backend team.', 'He works on the backend team.', 'He is working in the backend team.', 'He is working on the backend team.'], why: 'No "is" before the action. The verb takes -s: He works.' },
             { k: 'k09', t: 'fill', q: 'Kavita ___ a code review every Friday. (do)', answers: ['does'], why: 'do becomes does.' },
-            { k: 'k10', t: 'fix', wrong: 'She go to office and she have a laptop.', answers: ['She goes to the office and she has a laptop.', 'She goes to office and she has a laptop.'], why: 'Two verbs to fix: goes and has. "the office" is better too.' },
+            { k: 'k10', t: 'fix', wrong: 'She go to office and she have a laptop.', answers: ['She goes to the office and she has a laptop.', 'She goes to the office and has a laptop.', 'She goes to office and she has a laptop.'], why: 'Two verbs to fix: goes and has. "go to office" is a habit in India; the standard form is "the office".' },
           ],
         },
         words: [
@@ -1155,7 +1155,7 @@
             means: 'One thing that a product can do.',
             ex: ['Vidya tries every new feature.', 'Search is the main feature of the app.'],
             with: ['a new feature', 'build a feature', 'the main feature'],
-            trap: { wrong: 'We added new feature in the app.', right: 'We added a new feature to the app.', note: 'One feature: "a new feature". You add it "to" the app. Say FEE-cher.' },
+            trap: { wrong: 'We added new feature in the app.', right: 'We added a new feature to the app.', note: 'One feature: "a new feature". You add it "to" the app. Say FEE-chuh.' },
             quiz: { t: 'choose', q: 'Which one is right?', options: ['We added new feature.', 'We added a new feature.'], answer: 1, why: 'One feature needs "a": a new feature.' },
             review: [
               { t: 'fill', q: 'We added a new feature ___ the app.', answers: ['to'], why: 'You add something "to" the app.' },
@@ -1170,7 +1170,7 @@
             trap: { wrong: 'I am agree with you.', right: 'I agree with you.', note: 'No "am". To say no: "I do not agree", or more softly, "I see it differently."' },
             quiz: { t: 'choose', q: 'Which one is right?', options: ['I am agree with you.', 'I agree with you.', 'I am agreeing you.'], answer: 1, why: 'No "am" before "agree", and it is "agree with" a person.' },
             review: [
-              { t: 'fix', wrong: 'She is agree with the plan.', answers: ['She agrees with the plan.'], why: 'No "is". After she, the verb takes -s: agrees.' },
+              { t: 'fix', wrong: 'She is agree with the plan.', answers: ['She agrees with the plan.', 'She agrees to the plan.'], why: 'No "is". After she, the verb takes -s: agrees.' },
               { t: 'fill', q: 'I agree ___ Kavita.', answers: ['with'], why: 'You "agree with" a person.' },
             ],
           },
@@ -1206,10 +1206,10 @@
           pairs: [
             { t: 'stress', w: 'relaxes', syl: ['re', 'lax', 'es'], answer: 1 },
             { t: 'stress', w: 'everybody', syl: ['ev', 'ery', 'bod', 'y'], answer: 0 },
-            { t: 'stress', w: 'developer', syl: ['de', 'vel', 'o', 'per'], answer: 1 },
+            { t: 'stress', w: 'describes', syl: ['de', 'scribes'], answer: 1 },
             { t: 'stress', w: 'Monday', syl: ['Mon', 'day'], answer: 0 },
             { t: 'stress', w: 'normal', syl: ['nor', 'mal'], answer: 0 },
-            { t: 'stress', w: 'Tuesday', syl: ['Tues', 'day'], answer: 0 },
+            { t: 'stress', w: 'agree', syl: ['a', 'gree'], answer: 1 },
             { t: 'stress', w: 'second', syl: ['sec', 'ond'], answer: 0 },
             { t: 'stress', w: 'meeting', syl: ['meet', 'ing'], answer: 0 },
           ],
@@ -1244,7 +1244,7 @@
     // Day 7: the checkpoint. The test is built from the week's own drills and words (EN.checkItems); the paragraph
     // of the week's first day is read again; and there is one longer piece of writing.
     check: {
-      title: 'Week 1 checkpoint',
+      title: 'Unit 1 test',
       piece: {
         title: 'Introduce yourself and your team to a new client',
         ask: 'A new client joins the project. Write a short message, six sentences or more: who you are, your job, who is on your team, and what each person does.',
@@ -1254,10 +1254,10 @@
           { label: '"the" for the one lead, manager or team', any: ['the'] },
           { label: 'A sentence with "he" or "she" and a verb that ends in -s', re: '\\b(he|she)\\s+(\\w+\\s+)?\\w+s\\b' },
         ],
-        avoid: [{ label: 'No "Myself" at the start', begins: ['myself'] }, { label: 'No "am agree", no "she have"', any: ['am agree', 'she have', 'he have'] }],
+        avoid: [{ label: 'No "Myself" at the start', begins: ['myself'] }, { label: 'No "am agree"', any: ['am agree', 'is agree'] }, { label: 'No "She have" or "He have" in a statement: it is "has"', begins: ['she have', 'he have'] }],
         model: "Hello. I'm Vikram Verma, and I'm a web developer on the search team. Kavita is the lead of the backend team. She plans our work and reviews the code. Waseem is the designer. He designs every screen of the app. Vidya is our tester, and she reports every bug to me. We are a small team, and we are happy to work with you.",
       },
-      mission: 'This week, introduce yourself in English to one person at work or on a call. Use three sentences from My lines.',
+      mission: 'Introduce yourself in English to one person at work or on a call. Use three sentences from My lines.',
     },
   };
   if (typeof module !== 'undefined') module.exports = W; else root.EN.addWeek(1, W);

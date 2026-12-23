@@ -86,13 +86,13 @@
             '"By the *window. | He is the one | with the *headphones."',
             '"Is he *busy now? | *When is he *free?"',
             '"He is *always busy. | Ask him *after lunch."',
-            '"*Why is everyone *afraid of him? | He is so *senior."',
-            "Vidya *laughs. | \"He *isn't angry. | He is only *quiet.\"",
+            '"*Why is everyone *afraid of him?"',
+            "Vidya *laughs. | \"Because he is so *senior. | He *isn't angry. | He is only *quiet.\"",
             '"*Ask him | a *clear question. | I *doubt he *minds."',
           ],
           questions: [
             { q: "Where is Tarun's desk?", options: ['By the window', 'Next to Vidya', 'In the meeting room'], answer: 0, why: 'Vidya says: "By the window. He is the one with the headphones."' },
-            { q: 'What does Vidya say about Tarun?', options: ['He is angry with new people.', 'He is only quiet.', 'He is never busy.'], answer: 1, why: "Vidya laughs and says: \"He isn't angry. He is only quiet.\"" },
+            { q: 'What does Vidya say about Tarun?', options: ['He is angry with new people.', 'He is only quiet.', 'He is never busy.'], answer: 1, why: "Vidya laughs and says: \"He isn't angry. He is only quiet.\" People are afraid only because he is so senior." },
           ],
         },
         pattern: {
@@ -111,7 +111,7 @@
           ],
           anim: {
             kind: 'frames',
-            labels: { ask: 'question word', small: 'is, are, can', who: 'who', verb: 'action', what: 'what' },
+            labels: { ask: 'question word', small: 'is, are, can', who: 'person or thing', verb: 'action', what: 'what' },
             frames: [
               { tab: 'Say it', blocks: [['who', 'you'], ['small', 'are'], ['what', 'late']], end: '.', say: 'You are late.', note: 'A statement: the person first, then "are".' },
               { tab: 'Yes or no', blocks: [['small', 'are'], ['who', 'you'], ['what', 'late']], end: '?', say: 'Are you late?', note: 'A yes-or-no question: "are" jumps in front of "you".' },
@@ -184,23 +184,23 @@
             ex: ['Ask him a clear question. I doubt he minds.', 'I doubt the bug is in the frontend.'],
             with: ['I doubt it', 'no doubt', 'have doubts about the plan'],
             trap: {
-              wrong: 'I have a doubt about the login flow.',
-              right: 'I have a question about the login flow.',
-              note: '"I have a doubt" is an Indian habit. In international English a "doubt" means you think something is not true. When you want to ask, say "I have a question". One part, and the b is silent: it rhymes with "out".',
+              wrong: 'I have a doubt. Where is the config file?',
+              right: 'I have a question. Where is the config file?',
+              note: 'Using "I have a doubt" to mean "I want to ask something" is an Indian habit. Elsewhere a "doubt" means you think something is not true or will not work, so a listener abroad may think you do not trust the plan. When you want to ask, say "I have a question". One part, and the b is silent: it rhymes with "out".',
             },
             quiz: {
               t: 'choose',
               q: 'You want Kavita to explain the deploy steps. What do you say?',
               options: ['Kavita, I have a question about the deploy steps.', 'Kavita, I have a doubt about the deploy steps.'],
               answer: 0,
-              why: 'You want to ask, so it is a question. "A doubt" says you think the steps are wrong.',
+              why: 'You want to ask, so it is a question. Outside India, "a doubt" says you think the steps are wrong.',
             },
             review: [
               {
                 t: 'fix',
                 wrong: 'I have one doubt in this function.',
-                answers: ['I have a question about this function.', 'I have one question about this function.'],
-                why: 'To ask, say "a question", and a question is "about" a thing.',
+                answers: ['I have a question about this function.', 'I have one question about this function.', 'I have a question on this function.', 'I have one question on this function.', 'I have a question regarding this function.'],
+                why: 'This speaker wants to ask something. For that, the standard word is "a question", and a question is "about" a thing.',
               },
               {
                 t: 'choose',
@@ -221,7 +221,7 @@
             ex: ['On Tuesday Vikram is still stuck on the third bug.', 'I am stuck on one test: it fails only on the server.'],
             with: ['stuck on a bug', 'get stuck', 'stuck in traffic'],
             trap: { wrong: 'I am struck with this bug.', right: 'I am stuck on this bug.', note: '"struck" means hit, as by lightning. You are "stuck on" a problem, with no r. One part: the u is short, as in "bus".' },
-            quiz: { t: 'fix', wrong: 'I am struck in the payment bug.', answers: ['I am stuck on the payment bug.'], why: 'No r: "stuck". And you are stuck "on" a problem.' },
+            quiz: { t: 'fix', wrong: 'I am struck in the payment bug.', answers: ['I am stuck on the payment bug.', 'I am stuck with the payment bug.'], why: 'No r: "stuck". And you are stuck "on" a problem.' },
             review: [
               { t: 'fill', q: 'I am stuck ___ the last step of the setup.', answers: ['on', 'at'], why: 'You are stuck "on" a problem, or "at" a point or a step.' },
               { t: 'choose', q: 'Which one is right?', options: ['The build is stuck at step four.', 'The build is struck at step four.'], answer: 0, why: '"stuck" means it cannot move on. "struck" means hit.' },
@@ -236,7 +236,7 @@
             means: 'Having a lot to do, so you have no free time now.',
             ex: ['Is he busy now?', 'Kavita is busy with the release today.'],
             with: ['busy with work', 'a busy day', 'busy all morning'],
-            trap: { wrong: 'He is busy in work today.', right: 'He is busy with work today.', note: 'You are busy "with" a thing, or just busy. Say BIZ-zy: the first part is strong and has a z sound.' },
+            trap: { wrong: 'He is busy in work today.', right: 'He is busy with work today.', note: 'You are busy "with" a thing, or just busy. Say BIZ-ee: the first part is strong and has a z sound.' },
             quiz: { t: 'choose', q: 'Asha is busy ___ the release notes.', options: ['in', 'with', 'for'], answer: 1, why: 'You are busy "with" a piece of work.' },
             review: [
               { t: 'fix', wrong: 'Rohan is busy in testing today.', answers: ['Rohan is busy with testing today.', 'Rohan is busy testing today.'], why: 'Say "busy with" a thing, or "busy" and the -ing form. Not "busy in".' },
@@ -250,12 +250,12 @@
             syl: ['sen', 'ior'],
             stress: 0,
             means: 'Higher in rank, or with more years of experience than others in the team.',
-            ex: ['Tarun is so senior.', 'Meera is senior to me, but she is easy to talk to.'],
+            ex: ['Because he is so senior.', 'Meera is senior to me, but she is easy to talk to.'],
             with: ['a senior developer', 'senior to me', 'a senior colleague'],
             trap: {
               wrong: 'He is senior than me.',
               right: 'He is senior to me.',
-              note: '"senior" takes "to", not "than". For a person above you, "a senior colleague" sounds better than "my senior". The first part is strong: SEE-nior.',
+              note: '"senior" takes "to", not "than". For a person above you, "a senior colleague" sounds better than "my senior". The first part is strong: SEEN-yuh.',
             },
             quiz: { t: 'fill', q: 'Priya is two levels senior ___ me.', answers: ['to'], why: '"senior" takes "to": senior to me.' },
             review: [
@@ -272,7 +272,7 @@
             means: "Feeling fear. Also a polite way to give bad news: \"I'm afraid I can't.\"",
             ex: ['Why is everyone afraid of him?', "I'm afraid I can't join the call today."],
             with: ['afraid of', 'afraid to ask', "I'm afraid not"],
-            trap: { wrong: 'Why are you afraid from him?', right: 'Why are you afraid of him?', note: 'You are afraid "of" something, never "from". The second part is strong: a-FRAID.' },
+            trap: { wrong: 'Why are you afraid from him?', right: 'Why are you afraid of him?', note: 'You are afraid "of" something, never "from". The second part is strong: uh-FRAYD.' },
             quiz: { t: 'choose', q: 'New developers are often afraid ___ the production server.', options: ['from', 'of', 'by'], answer: 1, why: 'It is always "afraid of".' },
             review: [
               {
@@ -294,10 +294,10 @@
           pairs: [
             { t: 'choose', q: 'The usual tune at the end: up or down? "Is the build green?"', options: ['up', 'down'], answer: 0, why: 'You can answer it with yes or no, so the voice usually climbs.' },
             { t: 'choose', q: 'The usual tune at the end: up or down? "Where are the release notes?"', options: ['up', 'down'], answer: 1, why: 'It starts with "where", so the voice usually comes down.' },
-            { t: 'choose', q: 'The usual tune at the end: up or down? "Are you on the call?"', options: ['up', 'down'], answer: 0, why: 'A yes-or-no question: the voice usually climbs on "call".' },
+            { t: 'choose', q: 'Which of these questions usually climbs at the end?', options: ['Are you on the call?', 'Who is on the call?', 'When is the call?'], answer: 0, why: '"Are you on the call?" can be answered with yes or no, so it usually climbs. The other two start with a question word and usually come down.' },
             { t: 'choose', q: 'The usual tune at the end: up or down? "What is the error code?"', options: ['up', 'down'], answer: 1, why: 'It starts with "what", so the voice usually comes down on "code".' },
             { t: 'choose', q: 'The usual tune at the end: up or down? "Can I take this ticket?"', options: ['up', 'down'], answer: 0, why: 'The answer is yes or no, so the voice usually climbs on "ticket".' },
-            { t: 'choose', q: 'The usual tune at the end: up or down? "When is the review?"', options: ['up', 'down'], answer: 1, why: 'It starts with "when", so the voice usually comes down on "review".' },
+            { t: 'choose', q: 'Someone asks "Is he busy now?" in a flat voice, with no climb on "now". How can it sound?', options: ['Cold or bored', 'Warm and friendly'], answer: 0, why: 'The climb is what makes a yes-or-no question sound friendly. Said flat, it can sound cold or bored.' },
           ],
           say: [{ t: 'say', text: 'Are you free after lunch?' }, { t: 'say', text: 'Is the test server up again?' }, { t: 'say', text: 'Can I ask you something?' }],
         },
@@ -312,9 +312,9 @@
           avoid: [
             {
               label: 'is, are or can comes before the person',
-              begins: ['why you are', 'why he is', 'why she is', 'where i can', 'where you are', 'where he is', 'where she is', 'what you are', 'when you are', 'when he is', 'when she is', 'who he is', 'who she is'],
+              begins: ['why you are', 'why he is', 'why she is', 'why i am', 'where i can', 'how i can'],
             },
-            { label: 'Not "I have a doubt" when you mean a question', any: ['i have a doubt', 'i have one doubt'] },
+            { label: '"I have a doubt" for a question is an Indian habit: say "I have a question"', any: ['i have a doubt', 'i have one doubt'] },
           ],
           model: 'Who is the owner of the auth service? Where is his desk? When is he free today? Can I message him first?',
         },
@@ -403,7 +403,7 @@
           points: [
             "With \"not\", the short form goes in front as one piece: \"Why isn't the page loading?\" Never \"Why the page is not loading?\"",
             'When the thing you ask about has many words, all of them stay together after "is" or "are": "Where are the logs for the auth service?"',
-            "With a verb like work, run or expire, use do or does, as in week 2: \"Why doesn't it work?\" \"Why does the session expire?\"",
+            "With a verb like work, run or expire, use do or does, as in unit 2: \"Why doesn't it work?\" \"Why does the session expire?\"",
             '"is" and "are" go with words like valid, free or ready, and with the -ing form. "does" goes with a verb. Never "Why is it not work?"',
             "\"Why is the token not valid?\" is correct too. \"Why isn't the token valid?\" is shorter and more usual in speech.",
           ],
@@ -512,7 +512,7 @@
             means: 'To stop someone in the middle of their work, usually with a question or a noise.',
             ex: ['Sorry to disturb you. Are you free for a moment?', 'Please do not disturb Tarun before ten.'],
             with: ['sorry to disturb you', 'disturb someone at work', 'do not disturb'],
-            trap: { wrong: 'Sorry to disturb to you.', right: 'Sorry to disturb you.', note: 'Nothing comes between "disturb" and the person: disturb you, disturb Kavita. The second part is strong: dis-TURB.' },
+            trap: { wrong: 'Sorry to disturb to you.', right: 'Sorry to disturb you.', note: 'Nothing comes between "disturb" and the person: disturb you, disturb Kavita. The second part is strong: dis-TURB, with the vowel of "work".' },
             quiz: { t: 'fix', wrong: "I don't want to disturb to Kavita now.", answers: ["I don't want to disturb Kavita now."], why: 'The person comes right after "disturb", with no "to".' },
             review: [
               { t: 'choose', q: 'You walk up to a busy senior. What do you say first?', options: ['Sorry to disturb to you.', 'Sorry to disturb you.'], answer: 1, why: 'No "to" before the person: disturb you.' },
@@ -528,7 +528,7 @@
             means: 'A very short time. "At the moment" means now.',
             ex: ['Are you free for a moment?', 'Tarun is busy at the moment.'],
             with: ['for a moment', 'at the moment', 'in a moment'],
-            trap: { wrong: 'I am in a meeting in the moment.', right: 'I am in a meeting at the moment.', note: '"at the moment" means now; "in a moment" means very soon. The first part is strong: MO-ment.' },
+            trap: { wrong: 'I am in a meeting in the moment.', right: 'I am in a meeting at the moment.', note: '"at the moment" means now; "in a moment" means very soon. The first part is strong: MOH-muhnt.' },
             quiz: { t: 'choose', q: 'Vidya is on a call ___, so ask her later.', options: ['in a moment', 'at the moment'], answer: 1, why: 'She is on the call now, and "at the moment" means now.' },
             review: [
               { t: 'fill', q: 'Do you have a ___? I have a quick question.', answers: ['moment', 'minute', 'second'], why: '"Do you have a moment?" is the polite way to ask for a little time.' },
@@ -567,10 +567,10 @@
             trap: {
               wrong: 'The access link is valid upto Friday.',
               right: 'The access link is valid until Friday.',
-              note: '"upto" is not a word. Say "until Friday" for a time, and "up to five users" for a number. The first part is strong: VAL-id.',
+              note: 'Writing "upto" as one word is an Indian habit; the standard spelling is two words, "up to". For a time, "until Friday" is the usual choice; keep "up to" for a number: up to five users. The first part is strong: VAL-id.',
             },
-            quiz: { t: 'fix', wrong: 'This password is valid upto Monday.', answers: ['This password is valid until Monday.', 'This password is valid till Monday.'], why: 'For a time, say "until Monday".' },
-            review: [{ t: 'fill', q: 'The test licence is valid ___ the end of March.', answers: ['until', 'till'], why: 'For a time, it is "valid until".' }, { t: 'stress', w: 'valid', syl: ['val', 'id'], answer: 0 }],
+            quiz: { t: 'fix', wrong: 'This password is valid upto Monday.', answers: ['This password is valid until Monday.', 'This password is valid till Monday.', 'This password is valid up to Monday.', 'This password is valid through Monday.'], why: 'For a time, say "until Monday". "up to" is always two words.' },
+            review: [{ t: 'fill', q: 'The test licence is valid ___ the end of March.', answers: ['until', 'till', 'to', 'through'], why: 'For a time, the usual phrase is "valid until".' }, { t: 'stress', w: 'valid', syl: ['val', 'id'], answer: 0 }],
           },
           {
             id: 'expire',
@@ -585,7 +585,7 @@
             trap: {
               wrong: 'The session gets expire after ten minutes.',
               right: 'The session expires after ten minutes.',
-              note: '"expire" is the verb itself, so it needs no "gets": the session expires. The second part is strong: ex-PIRE.',
+              note: '"expire" is the verb itself, so it needs no "gets": the session expires. The second part is strong: ik-SPY-uh.',
             },
             quiz: { t: 'fix', wrong: 'My password gets expire every month.', answers: ['My password expires every month.'], why: '"expire" needs no "gets". After "my password" it takes the -s: expires.' },
             review: [
@@ -608,19 +608,19 @@
           pairs: [
             { t: 'choose', q: "The usual tune at the end: up or down? \"Why isn't the build green?\"", options: ['up', 'down'], answer: 1, why: 'It starts with "why", so the voice usually comes down, even with "not" in it.' },
             { t: 'choose', q: 'The usual tune at the end: up or down? "Are the logs on the server?"', options: ['up', 'down'], answer: 0, why: 'A yes-or-no question: the voice usually climbs on "server".' },
-            { t: 'choose', q: 'The usual tune at the end: up or down? "Where is the staging link?"', options: ['up', 'down'], answer: 1, why: 'It starts with "where", so the voice usually comes down on "link".' },
+            { t: 'choose', q: 'Which of these questions usually comes down at the end?', options: ['Is the staging link ready?', 'Where is the staging link?', 'Can you see the staging link?'], answer: 1, why: '"Where is the staging link?" starts with a question word, so it usually comes down on "link". The other two are yes-or-no questions and usually climb.' },
             { t: 'choose', q: 'The usual tune at the end: up or down? "Is the token valid?"', options: ['up', 'down'], answer: 0, why: 'The answer is yes or no, so the voice usually climbs on "valid".' },
-            { t: 'choose', q: 'The usual tune at the end: up or down? "Which branch are you on?"', options: ['up', 'down'], answer: 1, why: '"which" is a question word, so the voice usually comes down at the end.' },
+            { t: 'choose', q: 'A colleague asks "Which branch are you on?" and her voice climbs at the end. What can that mean?', options: ['She is sure of herself, and she is asking for the first time.', 'She is unsure, or she is asking the same thing a second time.'], answer: 1, why: 'A question with "which" usually comes down. With a climb it can sound unsure, or like a question asked again because the answer was not heard.' },
             { t: 'choose', q: 'The usual tune at the end: up or down? "Can I see your screen?"', options: ['up', 'down'], answer: 0, why: 'A yes-or-no question: the voice usually climbs on "screen".' },
           ],
           say: [{ t: 'say', text: "Why isn't the export working?" }, { t: 'say', text: 'Where is the error log for the login page?' }, { t: 'say', text: 'When is the review today?' }],
         },
         write: {
           title: 'Ask why it does not work',
-          ask: 'Think of something that does not work at your job this week. Write four questions to the person who knows it: two with "why" and "not", one about where something is, and one more.',
+          ask: 'Think of something that does not work at your job right now. Write four questions to the person who knows it: two with "why" and "not", one about where something is, and one more.',
           min: 4,
           need: [
-            { label: "A question with why isn't, why aren't, why don't or why doesn't", re: '\\bwhy (is|are|do|does) not\\b' },
+            { label: "A question with why and not: why isn't, why aren't, why don't or why doesn't", re: '\\bwhy (is|are|do|does)( \\w+){0,6} not\\b' },
             { label: 'A question word, then is, are or can', re: '\\b(where|when|what|which|who|how)\\s+(is|are|can)\\b' },
           ],
           avoid: [
@@ -628,7 +628,7 @@
               label: "\"isn't\" or \"doesn't\" goes in front of the thing",
               begins: ['why it is not', 'why it does not', 'why the page is not', 'why the app is not', 'why the build is not', 'why you are not', 'why is it not work', 'why it not'],
             },
-            { label: 'No "gets expire"', any: ['gets expire', 'get expire', 'is expire', 'got expire'] },
+            { label: 'Not "gets expire": the verb is "expires"', any: ['gets expire', 'get expire', 'is expire', 'got expire'] },
           ],
           model: "Why isn't the export button working on the test server? Why doesn't the report show the new orders? Where are the logs for the report service? Which environment is right for this test?",
         },
@@ -698,21 +698,21 @@
           name: 'Could you send it, please?',
           short: 'Can you / Could you + the plain verb, with no "to" and no -s',
           from: 'Could you look at this log with me tomorrow?',
-          wrong: 'Give me the file. Please do the needful. Could you to check? Can you checks it?',
-          right: 'Could you send me the file, please? Could you check it? Can I ask you something?',
+          wrong: 'Could you to check it? Can you sends me the file? You can share your screen?',
+          right: 'Could you check it? Can you send me the file? Can you share your screen?',
           inText: ['Could you look at this log with me tomorrow', 'Can I share my screen', 'Could you do me a favour', 'Can you help me'],
           points: [
-            'An order such as "Give me the file" sounds rude at work, even with "please". Turn it into a question: "Could you send me the file, please?"',
+            'An order such as "Give me the file" is correct English, but at work it can sound rude, even with "please". Turn it into a question: "Could you send me the file, please?"',
             'After "can you" or "could you" comes the plain verb, with no "to" and no -s: "Could you check it?" Never "Could you to check?"',
             '"Could you" is a little softer than "can you". Use it with a senior, or for a bigger favour: "Could you look at my code today?"',
             'To ask for something for yourself, start with "Can I" or "Could I": "Can I share my screen?"',
-            '"Please do the needful" tells the reader nothing. Name the exact action: "Could you clear the cache on the test server, please?"',
+            '"Please do the needful" is an Indian office habit, and it does not say what you need. Name the exact action: "Could you clear the cache on the test server, please?"',
           ],
           anim: {
             kind: 'frames',
             labels: { small: 'can, could', who: 'who does it', verb: 'action', what: 'what', ask: 'polite word' },
             frames: [
-              { tab: 'Order', blocks: [['verb', 'send'], ['what', 'me the file']], end: '.', say: 'Send me the file.', note: 'An order: only the action. To a senior it sounds rude.' },
+              { tab: 'Order', blocks: [['verb', 'send'], ['what', 'me the file']], end: '.', say: 'Send me the file.', note: 'An order: only the action. It is correct, but to a senior it can sound rude.' },
               {
                 tab: 'Ask',
                 blocks: [['small', 'could'], ['who', 'you'], ['verb', 'send'], ['what', 'me the file']],
@@ -764,9 +764,9 @@
               k: 'k08',
               t: 'choose',
               q: 'Your VPN password does not work. Which email to the support team says what you need?',
-              options: ['Kindly do the needful at the earliest.', 'Could you reset my VPN password?', 'Please do the needful.'],
+              options: ['My VPN is not working. Kindly do the needful.', 'Could you reset my VPN password, please?', 'VPN issue is there. Please look into it at the earliest.'],
               answer: 1,
-              why: '"Do the needful" does not say what you need. A request with "could you" names the exact action.',
+              why: 'Only the request with "could you" names the exact action: reset my VPN password. "Do the needful" and "look into it" leave the reader to guess what you need.',
             },
             {
               k: 'k09',
@@ -806,14 +806,14 @@
             trap: {
               wrong: 'Can you help me in fixing this bug?',
               right: 'Can you help me fix this bug?',
-              note: 'After "help me" comes the plain action ("help me fix it") or "with" and a thing ("help me with the bug"). Never "help me in fixing". "help" is one short part.',
+              note: 'After "help me" comes the plain action: help me fix it. "Help me to fix it" is fine too. Or use "with" and a thing: help me with the bug. Standard English does not say "help me in fixing". "help" is one short part.',
             },
             quiz: { t: 'choose', q: 'Could you help me ___ the build?', options: ['in fixing', 'fix'], answer: 1, why: 'After "help me" comes the plain action: help me fix the build.' },
             review: [
               {
                 t: 'fix',
                 wrong: 'Could you help me in setting up the database?',
-                answers: ['Could you help me set up the database?', 'Could you help me to set up the database?', 'Could you help me with the database setup?'],
+                answers: ['Could you help me set up the database?', 'Could you help me to set up the database?', 'Could you help me with the database setup?', 'Could you help me with setting up the database?', 'Could you help me with the setup of the database?'],
                 why: 'No "in" after "help me". Use the plain action: help me set up the database.',
               },
               { t: 'choose', q: 'Which one is right?', options: ['Meera helps me in testing.', 'Meera helps me with testing.'], answer: 1, why: 'You help someone "with" a thing: help me with testing.' },
@@ -828,7 +828,7 @@
             means: 'Something kind that you ask someone to do for you.',
             ex: ['Could you do me a favour and send me the config file, please?', 'Can I ask you a small favour?'],
             with: ['do me a favour', 'ask a favour', 'a small favour'],
-            trap: { wrong: 'Can you make me a favour?', right: 'Can you do me a favour?', note: 'You "do" a favour, never "make" one. British spelling is favour. The first part is strong: FA-vour.' },
+            trap: { wrong: 'Can you make me a favour?', right: 'Can you do me a favour?', note: 'You "do" a favour, never "make" one. British spelling is favour; American is favor. The first part is strong: FAY-vuh.' },
             quiz: { t: 'choose', q: 'Could you ___ me a favour?', options: ['make', 'give', 'do'], answer: 2, why: 'The fixed phrase is "do me a favour".' },
             review: [
               { t: 'fix', wrong: 'Priya, can you make me a small favour?', answers: ['Priya, can you do me a small favour?', 'Priya, could you do me a small favour?'], why: 'You "do" someone a favour: do me a small favour.' },
@@ -872,7 +872,7 @@
             trap: {
               wrong: 'Can you do a quickly check?',
               right: 'Can you do a quick check?',
-              note: 'Before a thing, say "quick": a quick check, a quick call. To describe an action, say "quickly": check it quickly. One part; "qu" sounds like kw.',
+              note: 'Before a noun (a thing), say "quick": a quick check, a quick call. To describe an action, use the adverb "quickly": check it quickly. One part; "qu" sounds like kw.',
             },
             quiz: { t: 'choose', q: 'Could you ___ check the logs?', options: ['quick', 'quickly'], answer: 1, why: 'It describes the action "check", so it is "quickly".' },
             review: [
@@ -905,15 +905,15 @@
           pairs: [
             {
               t: 'choose',
-              q: 'The usual tune at the end: up or down? "Could you check the build, please?"',
-              options: ['up', 'down'],
+              q: 'Someone says "Could you check the build, please?" in a flat voice that falls at the end. How can it sound?',
+              options: ['Like an order', 'Like a friendly request'],
               answer: 0,
-              why: 'A request: usually a small climb on "please". Flat and falling, it can sound like an order.',
+              why: 'A friendly request usually has a small climb at the end, often on "please". Flat and falling, the same words can sound like an order.',
             },
             { t: 'choose', q: 'The usual tune at the end: up or down? "Where is the release branch?"', options: ['up', 'down'], answer: 1, why: 'It starts with "where", so the voice usually comes down at the end.' },
             { t: 'choose', q: 'The usual tune at the end: up or down? "Can I record this call?"', options: ['up', 'down'], answer: 0, why: 'You can answer it with yes or no, so the voice usually climbs on "call".' },
             { t: 'choose', q: 'The usual tune at the end: up or down? "Why does the job fail at night?"', options: ['up', 'down'], answer: 1, why: 'It starts with "why", so the voice usually comes down on "night".' },
-            { t: 'choose', q: 'The usual tune at the end: up or down? "Could you send me the logs?"', options: ['up', 'down'], answer: 0, why: 'A request usually climbs a little at the end, here on "logs".' },
+            { t: 'choose', q: 'Which of these usually ends with a small climb?', options: ['Could you send me the logs?', 'Where does the service keep its logs?', 'Why are the logs empty?'], answer: 0, why: '"Could you send me the logs?" is a request, so it usually climbs a little on "logs". The other two start with a question word and usually come down.' },
             { t: 'choose', q: 'The usual tune at the end: up or down? "What time is the review?"', options: ['up', 'down'], answer: 1, why: 'A question word starts it, so the voice usually comes down on "review".' },
             { t: 'choose', q: 'The usual tune at the end: up or down? "How do I get access?"', options: ['up', 'down'], answer: 1, why: 'It starts with "how", so the voice usually comes down on "access".' },
             { t: 'choose', q: 'The usual tune at the end: up or down? "Is Varsha in the office today?"', options: ['up', 'down'], answer: 0, why: 'A yes-or-no question: the voice usually climbs on "today".' },
@@ -930,7 +930,7 @@
               label: 'No "to" and no -s after "could you" or "can you"',
               any: ['could you to', 'can you to', 'could you sends', 'can you sends', 'could you checks', 'can you checks', 'could you looks', 'can you looks', 'could you shares', 'can you shares', 'could you gives', 'can you gives'],
             },
-            { label: 'No "do the needful"', any: ['do the needful'] },
+            { label: '"Do the needful" is an Indian habit: name the exact action', any: ['do the needful', 'do needful'] },
           ],
           model: 'I am stuck on a login bug in the payment form. Could you look at the error logs with me tomorrow? Can I share my screen for ten minutes? Could you do me a favour and send me the test data, please?',
         },
@@ -983,7 +983,7 @@
                 need: [
                   {
                     label: 'Say why: you do not have it',
-                    any: ['do not have it', 'do not have the password', 'dont have it', 'do not know it', 'do not know the password'],
+                    any: ['do not have it', 'do not have the password', 'do not have that', 'do not have access', 'have not got it', 'have not got the password', 'do not know it', 'do not know the password', 'was not given', 'nobody gave me', 'no one gave me'],
                   },
                   { label: 'Ask him to type it', any: ['could you', 'can you', 'would you'] },
                 ],
@@ -994,10 +994,10 @@
               {
                 they: 'There. Is it clear now?',
                 ask: 'Say not yet, and ask him to explain the last part to you.',
-                need: [{ label: 'Ask him to explain', any: ['explain'] }, { label: 'Say "explain it to me", with "to me"', any: ['to me'] }],
+                need: [{ label: 'Say it is not clear yet', any: ['not yet', 'not really', 'not quite', 'not fully', 'not clear', 'not sure', 'sorry', 'do not understand', 'do not follow', 'lost'] }, { label: 'Ask him to explain', any: ['explain', 'go over', 'go through', 'walk me through'] }],
                 avoid: [{ label: 'Not "explain me": say "explain it to me"', any: ['explain me'] }],
                 model: 'Not yet. Could you explain the last part to me?',
-                bad: ['Not yet. Could you explain me the last part?', 'No.'],
+                bad: ['Not yet. Could you explain me the last part?', 'No.', 'Explain the last part.'],
               },
             ],
             end: 'Sure. Look at this line. It sets the time for every token.',
@@ -1036,7 +1036,7 @@
           inText: ['Could you tell me the path', 'Could you explain the last part to me', "I can't type it", 'Can you type the password'],
           points: [
             'After tell, send, show and give, the person comes straight next, with no "to": "Could you tell me the path?" "Can you send me the link?"',
-            'explain, describe and say work the other way: first the thing, then "to" and the person. "Could you explain this to me?" Never "explain me this" or "say me".',
+            'explain, describe and say work the other way: first the thing, then "to" and the person. "Could you explain this to me?" Standard English does not say "explain me this" or "say me".',
             '"I can do it" already means you are able. "I can able to do it" joins two phrases into one: drop "able to".',
             "\"can't\" also takes the plain verb: \"I can't open it.\" And it mixes with a question word: \"Why can't I open the dashboard?\"",
             "Answer a request in a word or two first: \"Sure.\" or \"Sorry, I can't right now.\" Then give the detail. A plain \"No\" sounds cold.",
@@ -1118,8 +1118,18 @@
               k: 'k10',
               t: 'fix',
               wrong: 'Could you say me the password of the server?',
-              answers: ['Could you tell me the password for the server?', 'Can you tell me the password for the server?', 'Could you send me the password for the server?', 'Could you give me the password for the server?'],
-              why: 'Two changes: "say me" becomes "tell me", and a password is "for" the server it opens.',
+              answers: [
+                'Could you tell me the password for the server?',
+                'Can you tell me the password for the server?',
+                'Could you send me the password for the server?',
+                'Could you give me the password for the server?',
+                'Could you tell me the password of the server?',
+                'Could you tell me the password to the server?',
+                'Could you tell me the server password?',
+                'Could you send me the server password?',
+                'Could you give me the server password?',
+              ],
+              why: '"say me" becomes "tell me": the person comes straight after "tell". The usual phrase is "the password for the server".',
             },
           ],
         },
@@ -1157,7 +1167,7 @@
             trap: {
               wrong: 'Can you repeat once?',
               right: 'Can you repeat that, please?',
-              note: '"once" at the end of a request is an Indian habit, and "repeat" needs a thing after it: repeat that. You will hear "repeat that again" too; it is fine, only longer. Ask "Could you repeat that, please?" rather than the casual "Come again?". The second part is strong: re-PEAT.',
+              note: '"once" at the end of a request is an Indian habit, and "repeat" needs a thing after it: repeat that. You will hear "repeat that again" too; it is fine, only longer. Ask "Could you repeat that, please?" rather than the casual "Come again?". The second part is strong: ri-PEET.',
             },
             quiz: {
               t: 'fix',
@@ -1168,10 +1178,10 @@
             review: [
               {
                 t: 'choose',
-                q: 'Asha speaks fast on the call. What do you say?',
+                q: 'Asha, a senior colleague, speaks fast on the call. Which line is the best one?',
                 options: ['Come again, please?', 'Could you repeat that?', 'Please repeat it again.'],
                 answer: 1,
-                why: '"Could you repeat that?" is clear and polite. "Come again?" is too casual for a senior, and "repeat it again" says "again" twice.',
+                why: '"Could you repeat that?" is clear and polite. "Come again?" is casual, so keep it for friends. "Repeat it again" is an order, and it says "again" twice.',
               },
               { t: 'stress', w: 'repeat', syl: ['re', 'peat'], answer: 1 },
             ],
@@ -1189,15 +1199,15 @@
             trap: {
               wrong: 'Please keep me in copy on that email.',
               right: 'Please copy me in on that email.',
-              note: 'On an email, say "copy me in" (or "cc me"), not "keep me in copy". In writing, "copy and paste it" is the safe form. The first part is strong: COP-y.',
+              note: '"Keep me in copy" is a habit of Indian office email. The standard phrases are "copy me in", "copy me" or "cc me". The first part is strong: KOP-ee.',
             },
             quiz: {
               t: 'fix',
               wrong: 'Please keep me in copy on the release email.',
               answers: ['Please copy me in on the release email.', 'Please cc me on the release email.', 'Please copy me on the release email.'],
-              why: 'On an email, the natural phrase is "copy me in" or "cc me".',
+              why: 'On an email, the standard phrase is "copy me in", "copy me" or "cc me".',
             },
-            review: [{ t: 'fill', q: 'Could you copy me ___ on your email to the client?', answers: ['in'], why: 'The phrase is "copy me in": then you get the email too.' }, { t: 'stress', w: 'copy', syl: ['cop', 'y'], answer: 0 }],
+            review: [{ t: 'fill', q: 'Could you copy me ___ on your email to the client?', answers: ['in'], why: 'The phrase is "copy me in on an email": then you get the email too.' }, { t: 'stress', w: 'copy', syl: ['cop', 'y'], answer: 0 }],
           },
           {
             id: 'password',
@@ -1208,14 +1218,14 @@
             means: 'The secret word or set of characters that lets you log in.',
             ex: ["Can you type the password? I don't have it.", 'What is the password for the test database?'],
             with: ['the password for the server', 'reset a password', 'change my password'],
-            trap: { wrong: 'What is the password of the server?', right: 'What is the password for the server?', note: 'A password is "for" the thing it opens: the password for the server. The first part is strong: PASS-word.' },
-            quiz: { t: 'choose', q: 'Where is the password ___ the staging server?', options: ['for', 'of'], answer: 0, why: 'A password is "for" what it opens.' },
+            trap: { wrong: 'I cannot login with this password.', right: 'I cannot log in with this password.', note: 'The action is two words: log in. "login" as one word is the noun: my login, the login page. A password is usually "for" the thing it opens: the password for the server. The first part is strong: PAHS-wurd.' },
+            quiz: { t: 'choose', q: 'Which sentence is written correctly?', options: ['Please login with your new password.', 'Please log in with your new password.', 'Please log-in with your new password.'], answer: 1, why: 'The verb is two words, "log in". One word, "login", is the noun: the login page.' },
             review: [
               {
                 t: 'fix',
-                wrong: 'Joseph, can you send me the password of the VPN?',
-                answers: ['Joseph, can you send me the password for the VPN?', 'Joseph, could you send me the password for the VPN?'],
-                why: 'A password is "for" the thing it opens: the password for the VPN.',
+                wrong: 'Joseph, I cannot login to the VPN with this password.',
+                answers: ['Joseph, I cannot log in to the VPN with this password.', 'Joseph, I cannot log into the VPN with this password.', 'Joseph, I cannot log on to the VPN with this password.', 'Joseph, I cannot sign in to the VPN with this password.', 'Joseph, I am not able to log in to the VPN with this password.'],
+                why: 'The verb is two words: log in. "login" is the noun: my login, the login page.',
               },
               { t: 'stress', w: 'password', syl: ['pass', 'word'], answer: 0 },
             ],
@@ -1232,16 +1242,16 @@
             trap: {
               wrong: 'I am not clear with this part.',
               right: 'This part is not clear to me.',
-              note: 'The thing is clear "to" you: it is not clear to me. "I am not clear with" is an Indian habit; "I am not clear about it" is fine. One part; start it with a puff of air on the k.',
+              note: 'The thing is clear "to" you: it is not clear to me. "I am not clear with" is an Indian habit; the standard forms are "I am not clear about it" or "it is not clear to me". One part; start it with a puff of air on the k sound.',
             },
             quiz: {
               t: 'fix',
               wrong: 'I am not clear with the new flow.',
-              answers: ['The new flow is not clear to me.', "I don't understand the new flow.", 'I am not clear about the new flow.'],
+              answers: ['The new flow is not clear to me.', "I don't understand the new flow.", 'I am not clear about the new flow.', 'I am not clear on the new flow.', 'I am not sure about the new flow.', 'I am unclear about the new flow.'],
               why: "Say the thing is not clear \"to me\", or say \"I don't understand\".",
             },
             review: [
-              { t: 'choose', q: 'Which one is right?', options: ['Are you clear with it?', 'Is it clear to you?'], answer: 1, why: 'The thing is clear "to" a person: is it clear to you?' },
+              { t: 'choose', q: 'You end a call with a client abroad. Which check is the standard one?', options: ['Are you clear with it?', 'Is it clear to you?'], answer: 1, why: 'The thing is clear "to" a person: is it clear to you? "Clear with it" is an Indian habit.' },
               { t: 'fill', q: 'The last step is not clear ___ me.', answers: ['to'], why: 'Something is clear "to" a person.' },
             ],
           },
@@ -1273,9 +1283,8 @@
             { label: "One \"can't\" with a plain verb", any: ['cannot'] },
           ],
           avoid: [
-            { label: 'No "explain me", "describe me", "tell to me" or "say me"', any: ['explain me', 'describe me', 'tell to me', 'say me'] },
-            { label: 'No "can able"', any: ['can able', 'cannot able'] },
-            { label: 'No "repeat once"', any: ['repeat once'] },
+            { label: 'Not "explain me", "tell to me" or "say me": explain it to me, tell me', any: ['explain me', 'tell to me', 'say me the', 'say me that', 'say me what', 'say me how', 'say me your', 'say me where', 'say me when'] },
+            { label: 'Not "can able": say "can" or "am able to"', any: ['can able', 'cannot able'] },
           ],
           model: "Could you tell me the path to the repository? I can't clone it because I don't have access. Could you send me the access link, please? Could you explain the build steps to me?",
         },
@@ -1479,7 +1488,7 @@
             trap: {
               wrong: 'What means this error?',
               right: 'What does this error mean?',
-              note: '"What means this?" is not English: "does" comes after "what". "What is the meaning of this?" is correct but stiff, like a dictionary. At work, ask "What does it mean?" One long part: meen.',
+              note: '"What means this?" is a common slip: "does" must come after "what". "What is the meaning of this?" is correct but stiff, like a dictionary. At work, ask "What does it mean?" One long part: MEEN.',
             },
             quiz: {
               t: 'fix',
@@ -1511,7 +1520,7 @@
             trap: {
               wrong: 'This error is happen on every slow phone.',
               right: 'This error happens on every slow phone.',
-              note: 'Never "is happen". Say "it happens" for a usual result, or "it is happening" for right now. The first part is strong: HAP-pen.',
+              note: 'Never "is happen". Say "it happens" for a usual result, or "it is happening" for right now. The first part is strong: HAP-uhn.',
             },
             quiz: {
               t: 'fix',
@@ -1533,7 +1542,7 @@
             means: 'The value or choice a system uses when nobody sets another one.',
             ex: ['By default, a token lives for five minutes on the test server.', 'The page shows ten results by default.'],
             with: ['by default', 'the default value', 'the default settings'],
-            trap: { wrong: 'In default, the cache is off.', right: 'By default, the cache is off.', note: 'It is always "by default", never "in default". In British English the second part is strong: de-FAULT; many Americans say DEE-fault.' },
+            trap: { wrong: 'In default, the cache is off.', right: 'By default, the cache is off.', note: 'It is always "by default", never "in default". The second part is usually strong: di-FAWLT; many Americans also say DEE-fawlt.' },
             quiz: { t: 'fill', q: 'The timeout is thirty seconds ___ default.', answers: ['by'], why: 'The fixed phrase is "by default".' },
             review: [
               { t: 'stress', w: 'default', syl: ['de', 'fault'], answer: 1 },
@@ -1574,7 +1583,7 @@
             trap: {
               wrong: 'Could you explain it in details?',
               right: 'Could you explain it in detail?',
-              note: '"in detail" has no -s. But the facts themselves are "the details": "Send me the details." In British English the first part is strong: DEE-tail; many Americans say de-TAIL.',
+              note: '"in detail" has no -s. But the facts themselves are "the details": "Send me the details." In British English the first part is strong: DEE-tayl; many Americans say di-TAYL.',
             },
             quiz: { t: 'fix', wrong: 'Kavita checks every change in details.', answers: ['Kavita checks every change in detail.'], why: 'The fixed phrase "in detail" has no -s.' },
             review: [
@@ -1605,9 +1614,9 @@
           min: 4,
           need: [{ label: 'A question "What does ... mean?"', re: '\\bwhat (do|does)( \\w+){1,4} mean\\b' }, { label: 'A question with how (or how long, how often), then do or does', re: '\\bhow( long| often)? (do|does)\\b' }],
           avoid: [
-            { label: 'No "what means", no "is happen", no "how to" question', any: ['is happen'] },
-            { label: 'No "what means", no "is happen", no "how to" question', begins: ['what means', 'how to run', 'how to fix', 'how to do', 'how to change', 'how to use'] },
-            { label: 'No -s on the verb after "does"', any: ['does it works', 'does it means', 'does it takes', 'does this means', 'does it happens', 'does it runs', 'does it counts'] },
+            { label: 'Not "is happen": say "happens" or "is happening"', any: ['is happen', 'are happen'] },
+            { label: 'Not "What means...?": ask "What does ... mean?"', begins: ['what means', 'what mean'] },
+            { label: 'No -s on the verb after "does"', any: ['does it works', 'does it means', 'does it takes', 'does this means', 'does that means', 'does it happens', 'does it runs', 'does it counts', 'does this works'] },
           ],
           model: 'What does TTL mean in this config? How does the service count the time? How do I change the value on the test server? How long does a full deploy take?',
         },
@@ -1641,7 +1650,7 @@
               },
             ],
             avoid: [
-              { label: '"Whom to contact" is a habit: ask "Who owns it?"', any: ['whom to'] },
+              { label: '"Whom to contact?" as a question is an Indian habit: ask "Who owns it?"', begins: ['whom to', 'who to'] },
               { label: 'When "who" does the action, no "does": "Who owns...?"', any: ['who does own', 'who does approve', 'who do approve'] },
             ],
             bad: ['Whom to contact for the config change?', 'Who does own the auth config? Who does approve a change?', 'Who owns the auth config?'],
@@ -1754,7 +1763,14 @@
               k: 'k10',
               t: 'fix',
               wrong: 'Who does own this service, and who I ask for access?',
-              answers: ['Who owns this service, and who do I ask for access?', 'Who owns this service, and who can I ask for access?'],
+              answers: [
+                'Who owns this service, and who do I ask for access?',
+                'Who owns this service, and who can I ask for access?',
+                'Who owns this service, and who should I ask for access?',
+                'Who owns this service, and whom do I ask for access?',
+                'Who owns this service, and whom can I ask for access?',
+                'Who owns this service, and whom should I ask for access?',
+              ],
               why: 'In the first question "who" is the owner: no "does". In the second, "I" asks, so "do" comes back: who do I ask.',
             },
           ],
@@ -1770,8 +1786,8 @@
             means: 'The thing that makes something happen, often a problem.',
             ex: ['On Friday the cause is clear.', 'The cause of the crash is a missing value.'],
             with: ['the cause of', 'find the cause', 'the main cause'],
-            trap: { wrong: 'What is the cause for this bug?', right: 'What is the cause of this bug?', note: 'It is "the cause of" a problem, but "the reason for" it. "cause" is one long part, with a puff on the k: kawz.' },
-            quiz: { t: 'fill', q: 'We know the cause ___ the slow page.', answers: ['of'], why: 'It is always "the cause of" something.' },
+            trap: { wrong: 'What is the cause for this bug?', right: 'What is the cause of this bug?', note: 'It is "the cause of" a problem, but "the reason for" it. ("cause for" lives only in set phrases such as "cause for concern".) "cause" is one long part, with a puff on the k sound: KAWZ.' },
+            quiz: { t: 'fill', q: 'We know the cause ___ the slow page.', answers: ['of'], why: 'A problem has a cause: "the cause of" the slow page.' },
             review: [
               { t: 'choose', q: 'What is the reason ___ the delay?', options: ['of', 'for'], answer: 1, why: '"reason" takes "for", while "cause" takes "of".' },
               { t: 'fix', wrong: 'The cause for the crash is a null value.', answers: ['The cause of the crash is a null value.'], why: 'It is "the cause of" a problem.' },
@@ -1787,7 +1803,7 @@
             means: 'To say yes to a plan, a change or a request.',
             ex: ['I own it, and Kavita approves.', 'Who approves a pull request in your team?'],
             with: ['approve a change', 'approve a request', 'approve the design'],
-            trap: { wrong: 'Can you approve for my leave?', right: 'Can you approve my leave?', note: 'No "for" after "approve": approve the change. The second part is strong: ap-PROVE.' },
+            trap: { wrong: 'Can you approve for my leave?', right: 'Can you approve my leave?', note: 'No "for" after "approve": approve the change. The second part is strong: uh-PROOV.' },
             quiz: { t: 'fix', wrong: 'Varsha approves for every design change.', answers: ['Varsha approves every design change.'], why: 'No "for" after "approve": approve the change.' },
             review: [
               { t: 'stress', w: 'approve', syl: ['ap', 'prove'], answer: 1 },
@@ -1821,7 +1837,7 @@
             means: 'To choose one thing after you think about it.',
             ex: ['Kavita decides on Monday.', 'We decide on the release date after the demo.'],
             with: ['decide on a date', 'decide to wait', 'decide quickly'],
-            trap: { wrong: 'Who does the decision for the release date?', right: 'Who decides the release date?', note: 'You never "do" a decision. Say "Who decides?" or "Who makes the decision?" The second part is strong: de-CIDE.' },
+            trap: { wrong: 'Who does the decision for the release date?', right: 'Who decides the release date?', note: 'You never "do" a decision. Say "Who decides?" or "Who makes the decision?" The second part is strong: di-SIDE.' },
             quiz: {
               t: 'fix',
               wrong: 'Who does the decision on the demo date?',
@@ -1847,20 +1863,20 @@
             means: 'Correct or true; also the best one for a job.',
             ex: ['You ask the right people the right questions.', 'You are right: the token expires too early.'],
             with: ['the right person', 'You are right', 'Am I right?'],
-            trap: { wrong: 'You are correct only.', right: 'You are right.', note: '"only" at the end is an Indian habit that listeners from outside India misread. To check an idea, ask "Am I right?" in place of "right, no?" One part: stop the t cleanly.' },
+            trap: { wrong: 'You are correct only.', right: 'You are right.', note: '"only" at the end to make a point stronger is an Indian habit. Abroad it may sound odd or be misread, because there "only" means "nothing more". To check an idea, "Am I right?" or "Is that right?" is clear to everyone. One part: stop the t cleanly.' },
             quiz: {
               t: 'choose',
-              q: 'You want to check your idea. You say:',
+              q: 'You want to check your idea on a call with a client abroad. Which line is clear to everyone?',
               options: ['The token is the cause, right no?', 'The token is the cause. Am I right?'],
               answer: 1,
-              why: '"right, no?" is an Indian habit that puzzles listeners abroad. "Am I right?" or "Is that right?" is clear to everyone.',
+              why: 'The double tag "right, no?" is an Indian habit that may sound odd abroad. "Am I right?" or "Is that right?" is clear to everyone.',
             },
             review: [
               {
                 t: 'fix',
-                wrong: 'He is correct only, the cache is the problem.',
-                answers: ['He is right, the cache is the problem.', 'He is correct, the cache is the problem.'],
-                why: '"only" adds nothing at the end. Say "He is right."',
+                wrong: 'He is correct only. The cache is the problem.',
+                answers: ['He is right. The cache is the problem.', 'He is correct. The cache is the problem.', 'He is absolutely right. The cache is the problem.', 'He is quite right. The cache is the problem.'],
+                why: '"only" at the end is an Indian habit for making a point stronger. The standard form is simply "He is right."',
               },
               { t: 'order', tiles: ['am', 'I', 'right'], end: '?', answers: ['Am I right?'], why: 'A question with "am": "am" goes before "I".' },
             ],
@@ -1911,7 +1927,7 @@
       },
     ],
     check: {
-      title: 'Week 3 checkpoint',
+      title: 'Unit 3 test',
       piece: {
         title: 'A message to a senior colleague you do not know',
         ask: 'You are stuck, and the one person who can help is a senior colleague you have never spoken to. Write them a message of seven sentences or more. Say who you are and what you are stuck on. Ask one question with why, where or when and is, are or can. Ask what something means or how you do something. Make one request with "could". Ask who owns or approves something. Then thank the person.',
@@ -1923,15 +1939,15 @@
           { label: 'Who, What or Which as the doer, with the -s and no "does" ("Who owns...?", "Who approves...?")', re: '\\b(who|what|which \\w+) (?!does\\b|do\\b|is\\b|was\\b|this\\b|its\\b|us\\b)\\w+s\\b' },
         ],
         avoid: [
-          { label: 'is, are or can comes before the person: not "Why you are...?" or "Where I can...?"', begins: ['why you are', 'why it is not', 'where i can', 'where you are', 'what you are'] },
-          { label: 'Ask "What does it mean?" and "How do I fix it?", not "What means" or "How to fix"', begins: ['what means', 'how to run', 'how to fix', 'how to do', 'how to change'] },
-          { label: 'No "explain me", "tell to me" or "say me"', any: ['explain me', 'tell to me', 'say me'] },
-          { label: 'No "do the needful" or "I have a doubt"', any: ['do the needful', 'i have a doubt'] },
+          { label: 'is, are or can comes before the person: not "Why you are...?" or "Where I can...?"', begins: ['why you are', 'why it is not', 'where i can', 'how i can'] },
+          { label: 'Ask "What does it mean?", not "What means...?"', begins: ['what means', 'what mean'] },
+          { label: 'Not "explain me", "tell to me" or "say me": explain it to me, tell me', any: ['explain me', 'tell to me', 'say me the', 'say me that', 'say me what', 'say me how', 'say me your', 'say me where', 'say me when'] },
+          { label: '"Do the needful" and "I have a doubt" (for a question) are Indian habits: name the action, and say "I have a question"', any: ['do the needful', 'i have a doubt'] },
           { label: 'No "does" when who does the action', any: ['who does own', 'who does approve', 'who does decide', 'who does know'] },
         ],
         model: 'Hi Arjun, I am Priya, a new developer on the mobile team. I am stuck on a crash in the offline mode of our app. Where can I find the crash reports for the beta build? What does the retry limit in the sync config mean? Could you look at the logs with me for ten minutes tomorrow, please? Who approves a change to that config? Thank you for your time.',
       },
-      mission: 'This week, ask one colleague for help in English with three sentences: what you are stuck on, one exact question, and one request with "could".',
+      mission: 'Ask one colleague for help in English with three sentences: what you are stuck on, one exact question, and one request with "could".',
     },
   };
   if (typeof module !== 'undefined') module.exports = W; else root.EN.addWeek(3, W);

@@ -10,8 +10,8 @@
         kind: 'stress',
         name: 'weak syllables',
         lead: 'The weak parts of a word are short and soft',
-        how: 'Unit 1 found the strong part of a word. Now look at the other parts: in a weak part the vowel shrinks to a small, lazy "uh". In "about" the first part is only "uh": uh-BOUT.',
-        feel: "Say \"support\" with almost no first vowel: s'PORT. If you say SUP-PORT with two full parts, the word sounds heavy, and the strong part is hard to find.",
+        how: 'Unit 1 found the strong part of a word. Now look at the other parts: in a weak part the vowel shrinks to a small, lazy "uh". In "about" the first part is only "uh": uh-BOWT.',
+        feel: "Say \"support\" with almost no first vowel: suh-PAWT. If you say SUP-PORT with two full parts, the word sounds heavy, and the strong part is hard to find.",
         words: [
           { w: 'about', syl: ['a', 'bout'], stress: 1 },
           { w: 'support', syl: ['sup', 'port'], stress: 1 },
@@ -79,7 +79,7 @@
             'Vikram puts his *notes | on her *desk. | "*Sorry, | they are a *mess."',
             '"Here is some *information | about the payment *page. | I have *feedback | from Sam *Menon | on the Pay *button."',
             '"The new *code | is in *one branch, | and the *software runs | on the test *server."',
-            '"Did you make *progress | on the *form?"',
+            '"Did you make *progress | on the *form?" | she asks.',
             '"*Yes. | It is *complete, | and Vidya *confirmed it."',
             'Stuti *reads every line | in *silence.',
             '"This is *useful information," | she says at *last.',
@@ -103,7 +103,7 @@
             '"help" works the same way: "I need some help", never "some helps". Only a person or a thing that helps is "a help": "You were a big help."',
             'Put "some" or "the" in front, or nothing at all: "I wrote some code." "The feedback is clear." "We made progress."',
             'For one part of it, say "a piece of": "a piece of code", "a piece of advice". "a code" is a short code to type in, like a discount code or a login code.',
-            'A describing word in front does not change this: "good software", "useful information". Never "a good software".',
+            'An adjective (a word like "good" or "useful") in front does not change this: "good software", "useful information". Never "a good software".',
           ],
           anim: {
             kind: 'frames',
@@ -132,7 +132,7 @@
           drills: [
             { k: 'k01', t: 'choose', q: 'I need ___ about the new API.', options: ['an information', 'some information', 'some informations'], answer: 1, why: '"information" takes no "an" and no -s: some information.' },
             { k: 'k02', t: 'choose', q: 'Asha wrote ___ for the login page yesterday.', options: ['a code', 'some code', 'codes'], answer: 1, why: 'Code for a program takes no "a" and no -s. "a code" is a short code to type in, like a discount code.' },
-            { k: 'k03', t: 'fill', q: 'Here is one more ___ of information for you.', answers: ['piece', 'bit'], why: 'For one part of information, say "a piece of" or "a bit of".' },
+            { k: 'k03', t: 'fill', q: 'Here is one more ___ of information for you.', answers: ['piece', 'bit', 'item'], why: 'For one part of information, say "a piece of" or "a bit of".' },
             {
               k: 'k04',
               t: 'order',
@@ -185,7 +185,7 @@
             trap: {
               wrong: 'Can you share an information about the release?',
               right: 'Can you share some information about the release?',
-              note: '"information" takes no "an" and no -s. For one fact, say "a piece of information". The third part is strong: in-for-MA-tion.',
+              note: '"information" takes no "an" and no -s. For one fact, say "a piece of information". The third part is strong: in-fuh-MAY-shuhn.',
             },
             quiz: {
               t: 'fix',
@@ -230,7 +230,7 @@
             trap: {
               wrong: 'I wrote a code for the login page.',
               right: 'I wrote some code for the login page.',
-              note: 'Code for a program takes no "a" and no -s. "a code" is a short code to type in, like a discount code or an error code. One part, with a long o: "kohd".',
+              note: 'Code for a program takes no "a" and no -s. "a code" is a short code to type in, like a discount code or an error code. One part, with the long o of "road".',
             },
             quiz: { t: 'choose', q: 'Which one is right?', options: ['I pushed a code to the branch.', 'I pushed some code to the branch.'], answer: 1, why: 'Program code takes no "a": some code.' },
             review: [
@@ -253,8 +253,8 @@
             means: 'Movement forward in a piece of work.',
             ex: ['Did you make progress on the form?', 'We made good progress on the search page.'],
             with: ['make progress', 'good progress', 'progress on the task'],
-            trap: { wrong: 'We did a good progress on the form.', right: 'We made good progress on the form.', note: 'You "make" progress, with no "a". The thing has the strong part first: PRO-gress.' },
-            quiz: { t: 'choose', q: 'We ___ good progress this week.', options: ['did', 'made', 'had'], answer: 1, why: 'You "make" progress: we made good progress.' },
+            trap: { wrong: 'We did a good progress on the form.', right: 'We made good progress on the form.', note: 'You "make" progress, with no "a". As a noun it has the strong part first: PRO-gress.' },
+            quiz: { t: 'choose', q: 'We ___ good progress this week.', options: ['did', 'made', 'gave'], answer: 1, why: 'You "make" progress: we made good progress.' },
             review: [
               { t: 'fix', wrong: 'Rohan did a lot of progress on the API.', answers: ['Rohan made a lot of progress on the API.'], why: 'You "make" progress, not "do" it.' },
               { t: 'stress', w: 'progress', syl: ['pro', 'gress'], answer: 0 },
@@ -285,7 +285,7 @@
         sound: {
           id: 'weak',
           part: 1,
-          tip: 'Start with the first part. In about, support, complete, confirm and today the first part is only a quick "uh": uh-BOUT, suh-PORT, cuhm-PLETE.',
+          tip: 'Start with the first part. In about, support, complete, confirm and today the first part is only a quick "uh": uh-BOWT, suh-PAWT, cuhm-PLEET.',
           inText: ['about', 'information', 'payment', 'Menon', 'button', 'server', 'complete', 'confirmed', 'useful', 'sorry', 'silence', 'Monday'],
           pairs: [
             { t: 'stress', w: 'about', syl: ['a', 'bout'], answer: 1 },
@@ -294,18 +294,18 @@
             { t: 'stress', w: 'complete', syl: ['com', 'plete'], answer: 1 },
             { t: 'stress', w: 'software', syl: ['soft', 'ware'], answer: 0 },
             { t: 'stress', w: 'confirmed', syl: ['con', 'firmed'], answer: 1 },
-            { t: 'choose', q: 'Which part of "support" is only a quick "uh"?', options: ['sup', 'port'], answer: 0, why: 'The strong part is PORT. The first part is only "suh": suh-PORT.' },
+            { t: 'choose', q: 'Which part of "support" is only a quick "uh"?', options: ['sup', 'port'], answer: 0, why: 'The strong part is PORT. The first part is only "suh": suh-PAWT.' },
             { t: 'choose', q: 'Which part of "today" is only a quick "uh"?', options: ['day', 'to'], answer: 1, why: 'The strong part is DAY. The first part is only "tuh": tuh-DAY.' },
           ],
           say: [{ t: 'say', text: 'about the support ticket' }, { t: 'say', text: 'Can you complete it today?' }, { t: 'say', text: 'I confirmed the information again.' }],
         },
         write: {
           title: 'Hand over your notes',
-          ask: 'A colleague takes over one of your tasks tomorrow. Write four sentences for them: what information you have, what feedback you got, where the code is, and what progress you made.',
+          ask: 'A colleague is taking over one of your tasks. Write four sentences for them: what information you have, what feedback you got, where the code is, and what progress you made.',
           min: 4,
           need: [
             {
-              label: 'information, feedback, code or software after some, the, this or a describing word, with no "a"',
+              label: 'information, feedback, code or software after some, the, this or an adjective like "useful", with no "a"',
               re: '\\b(some|the|this|good|useful|new|my|our|your|his|her|clear)\\s+(information|feedback|code|software|progress)\\b',
             },
             { label: '"make progress" or "made progress"', re: '\\b(make|made|making)\\s+(some\\s+|good\\s+|real\\s+)?progress\\b' },
@@ -313,7 +313,7 @@
           avoid: [
             {
               label: 'No "a" and no -s on information, feedback, software, progress',
-              any: ['informations', 'feedbacks', 'softwares', 'an information', 'a feedback on', 'a feedback from', 'a feedback about', 'a software for', 'a new software', 'a very good software', 'a progress on', 'did progress', 'did a progress', 'do progress', 'did good progress', 'a good feedback', 'a good software', 'a good progress'],
+              any: ['informations', 'feedbacks', 'softwares', 'an information', 'a feedback on', 'a feedback from', 'a feedback about', 'a software for', 'a software to', 'a software that', 'a new software for', 'a new software to', 'a new software that', 'a good software for', 'a good software to', 'a good software that', 'a very good software for', 'is a good software and', 'a progress on', 'did a progress', 'did good progress', 'did some progress', 'did a good progress', 'did a lot of progress', 'a good feedback on', 'a good feedback from', 'a good feedback about', 'a good progress on', 'a good progress in'],
             },
           ],
           model: 'Here is some information about the search filters. I have feedback from the client on the date picker. The new code is in one branch on the test server. We made good progress on the filters, and the tests pass.',
@@ -511,7 +511,7 @@
             trap: {
               wrong: 'Please update the documentations.',
               right: 'Please update the documentation.',
-              note: '"documentation" has no -s. To count, say "documents" or "pages": two documents. Five parts, the fourth strong: doc-u-men-TA-tion.',
+              note: '"documentation" has no -s. To count, say "documents" or "pages": two documents. Five parts, the fourth strong: dok-yuh-men-TAY-shuhn.',
             },
             quiz: { t: 'choose', q: 'The ___ for this API is old.', options: ['documentations', 'documentation'], answer: 1, why: '"documentation" never takes -s.' },
             review: [
@@ -536,7 +536,7 @@
             trap: {
               wrong: 'These datas are from production.',
               right: 'This data is from production.',
-              note: '"data" has no -s: this data, the data. In work talk it takes "is" ("the data are" is correct too, but rare). The first part is strong: DAY-tuh in Britain and India, DAH-tuh for many others. Both are right.',
+              note: '"data" has no -s: this data, the data. In work talk it takes "is" ("the data are" is correct too, but rare). The first part is strong. Most people in Britain and America say DAY-tuh; DAH-tuh is common in India. Both are understood.',
             },
             quiz: { t: 'fix', wrong: 'Where are the datas for the report?', answers: ['Where is the data for the report?', 'Where are the data for the report?'], why: '"data" never takes -s. In work talk: "Where is the data?"' },
             review: [
@@ -565,7 +565,7 @@
               {
                 t: 'fix',
                 wrong: 'Rohan gave a feedback on the ticket.',
-                answers: ['Rohan gave a comment on the ticket.', 'Rohan left a comment on the ticket.', 'Rohan gave feedback on the ticket.', 'Rohan gave some feedback on the ticket.'],
+                answers: ['Rohan left a comment on the ticket.', 'Rohan gave a comment on the ticket.', 'Rohan gave feedback on the ticket.', 'Rohan gave some feedback on the ticket.', 'Rohan left feedback on the ticket.', 'Rohan left some feedback on the ticket.', 'Rohan made a comment on the ticket.'],
                 why: '"feedback" takes no "a". Say "some feedback", or count it as "a comment".',
               },
             ],
@@ -579,25 +579,25 @@
             means: 'What you know about a subject.',
             ex: ['You have good knowledge of this page now.', 'Meera has deep knowledge of the payment service.'],
             with: ['knowledge of', 'good knowledge', 'share your knowledge'],
-            trap: { wrong: 'She has good knowledge on payments.', right: 'She has good knowledge of payments.', note: 'It is knowledge "of" a thing, with no -s. The k is silent and the end is "ij": NOL-ij. The first part is strong.' },
-            quiz: { t: 'choose', q: 'He has deep knowledge ___ this code.', options: ['on', 'of'], answer: 1, why: 'It is knowledge "of" a thing.' },
+            trap: { wrong: 'She has good knowledges of payments.', right: 'She has good knowledge of payments.', note: 'No -s, ever. The word after it is "of": knowledge of payments ("a good knowledge of" is right too). The k is silent and the end is "ij": NOL-ij. The first part is strong.' },
+            quiz: { t: 'choose', q: 'He has deep knowledge ___ this code.', options: ['on', 'of'], answer: 1, why: 'The word that goes with knowledge is "of": knowledge of this code.' },
             review: [{ t: 'fix', wrong: 'Arjun has good knowledges of React.', answers: ['Arjun has good knowledge of React.'], why: '"knowledge" never takes -s.' }, { t: 'stress', w: 'knowledge', syl: ['knowl', 'edge'], answer: 0 }],
           },
           {
             id: 'up-to-date',
             w: 'up to date',
-            pos: 'describing phrase',
+            pos: 'phrase',
             syl: ['up', 'to', 'date'],
             stress: 2,
-            means: 'Holding the facts of today, with nothing old in it.',
+            means: 'Showing the latest facts, with nothing old in it.',
             ex: ['Is the documentation up to date?', 'The hotel prices in the app are up to date.'],
             with: ['keep it up to date', 'up to date with main', 'an up-to-date list'],
             trap: {
               wrong: 'Keep the release notes upto date.',
               right: 'Keep the release notes up to date.',
-              note: '"upto" is not a word: up to date is three words. Before a thing, join them: an up-to-date list. "updated" only says someone changed it. The last word is strong: up to DATE.',
+              note: 'Writing "upto" as one word is a common habit in India; standard English writes "up to", so this is three words. Before a noun, join them: an up-to-date list. "updated" only says someone changed it. The last word is strong: up to DATE.',
             },
-            quiz: { t: 'fix', wrong: 'Is the test plan upto date?', answers: ['Is the test plan up to date?'], why: '"upto" is not a word: up to date.' },
+            quiz: { t: 'fix', wrong: 'Is the test plan upto date?', answers: ['Is the test plan up to date?'], why: 'Standard English writes "up to" as two words: up to date.' },
             review: [
               { t: 'fill', q: 'Is your branch up ___ date with main?', answers: ['to'], why: 'The phrase is "up to date".' },
               {
@@ -605,7 +605,7 @@
                 q: 'Which one says that nothing in the wiki is old?',
                 options: ['The wiki is updated.', 'The wiki is up to date.'],
                 answer: 1,
-                why: '"up to date" says it holds the facts of today. "updated" only says someone changed it.',
+                why: '"up to date" says it shows the latest facts. "updated" only says someone changed it.',
               },
             ],
           },
@@ -613,7 +613,7 @@
         sound: {
           id: 'weak',
           part: 2,
-          tip: 'Now the end of a word. -tion is a quick "shun", -ment is "muhnt" in payment and document, and -age or -edge is "ij" in message and knowledge, never "ayj".',
+          tip: 'Now the end of a word. -tion is a quick "shuhn", -ment is "muhnt" in payment and document, and -age or -edge is "ij" in message and knowledge, never "ayj".',
           inText: ['documentation', 'documents', 'questions', 'payment', 'environment', 'message', 'knowledge', 'data', 'opens', 'after', 'Vikram'],
           pairs: [
             { t: 'stress', w: 'documentation', syl: ['doc', 'u', 'men', 'ta', 'tion'], answer: 3 },
@@ -637,7 +637,7 @@
           avoid: [
             {
               label: 'No -s on documentation, data, feedback, information, knowledge, software',
-              any: ['documentations', 'datas', 'feedbacks', 'informations', 'knowledges', 'softwares', 'a feedback on', 'a feedback from', 'an information', 'information are', 'documentation are', 'feedback are'],
+              any: ['documentations', 'datas', 'feedbacks', 'informations', 'knowledges', 'softwares', 'a feedback on', 'a feedback from', 'an information'],
             },
           ],
           model: 'The documentation for the search page is up to date. Two documents about the filters are old. Our test data is on the shared drive. I have three comments from the tester on the results list.',
@@ -651,7 +651,7 @@
             ['I have ', { slot: 'proj-comments', ph: 'two open comments from my lead', w: 28 }, '.'],
           ],
           secs: 30,
-          checklist: ['I said "the documentation is" and "the data is", with no -s', 'The end of "documentation" was a quick "shun", and the end of "message" was a short "ij"', 'I said each line in one breath, with a pause between lines'],
+          checklist: ['I said "the documentation is" and "the data is", with no -s', 'The end of "documentation" was a quick "shuhn", and the end of "message" was a short "ij"', 'I said each line in one breath, with a pause between lines'],
           model: 'The documentation for the login module is up to date. Our test data comes from a script on the test server. I have two open comments from my lead.',
         },
       },
@@ -711,7 +711,7 @@
             },
             {
               q: 'What does Vikram ask for?',
-              options: ['More test cases', 'A new test list', 'Some help with the remaining cases'],
+              options: ['More test cases for the card form', 'A new test list from Vidya', 'Some help with the remaining cases'],
               answer: 2,
               why: 'He asks for "some help with the remaining cases", because he does not have enough time this week.',
             },
@@ -811,7 +811,7 @@
               k: 'k10',
               t: 'fix',
               wrong: "I have no any idea, and I don't have some logs.",
-              answers: ["I have no idea, and I don't have any logs.", 'I have no idea, and I have no logs.'],
+              answers: ["I have no idea, and I don't have any logs.", 'I have no idea, and I have no logs.', "I don't have any idea, and I don't have any logs.", "I don't have any idea, and I have no logs."],
               why: 'Two fixes: "no" never takes "any" after it, and after "not" it is "any logs".',
             },
           ],
@@ -820,7 +820,7 @@
           {
             id: 'pending',
             w: 'pending',
-            pos: 'describing word',
+            pos: 'adjective',
             syl: ['pend', 'ing'],
             stress: 0,
             means: 'Still waiting to be done, decided or answered.',
@@ -841,7 +841,7 @@
           {
             id: 'remaining',
             w: 'remaining',
-            pos: 'describing word',
+            pos: 'adjective',
             syl: ['re', 'main', 'ing'],
             stress: 1,
             means: 'Still there after the rest is finished or used.',
@@ -850,7 +850,7 @@
             trap: {
               wrong: 'I can finish the balance work tomorrow.',
               right: 'I can finish the remaining work tomorrow.',
-              note: '"balance work" and "balance tasks" are an Indian habit that listeners abroad do not follow. Say "the remaining work" or "the rest of the work". The middle part is strong: re-MAIN-ing.',
+              note: '"balance work" and "balance tasks" are an Indian habit that listeners abroad do not follow. Say "the remaining work" or "the rest of the work". The middle part is strong: ri-MAYN-ing.',
             },
             quiz: { t: 'fix', wrong: 'Who takes the balance tasks?', answers: ['Who takes the remaining tasks?', 'Who takes the rest of the tasks?'], why: 'Tasks that are left are "the remaining tasks" or "the rest of the tasks". "balance tasks" is a habit.' },
             review: [
@@ -861,7 +861,7 @@
           {
             id: 'enough',
             w: 'enough',
-            pos: 'amount word',
+            pos: 'adjective and adverb',
             syl: ['e', 'nough'],
             stress: 1,
             means: 'As much or as many as you need.',
@@ -870,11 +870,11 @@
             trap: {
               wrong: 'This test data is enough good.',
               right: 'This test data is good enough.',
-              note: 'Before a thing, "enough" comes first: enough time. After a describing word, it comes last: good enough. Say i-NUF: the second part is strong.',
+              note: 'Before a noun, "enough" comes first: enough time. After an adjective like "good", it comes last: good enough. Say i-NUF: the second part is strong.',
             },
-            quiz: { t: 'choose', q: 'Which one is right?', options: ["We don't have enough time.", "We don't have time enough."], answer: 0, why: 'Before a thing, "enough" comes first: enough time.' },
+            quiz: { t: 'choose', q: 'Which one is right?', options: ["We don't have enough time.", "We don't have enough of time."], answer: 0, why: 'Before a noun, "enough" comes first, with no "of": enough time.' },
             review: [
-              { t: 'order', tiles: ['the', 'fix', 'is', 'not', 'good', 'enough'], answers: ['The fix is not good enough.'], why: 'After a describing word, "enough" comes last: good enough.' },
+              { t: 'order', tiles: ['the', 'fix', 'is', 'not', 'good', 'enough'], answers: ['The fix is not good enough.'], why: 'After an adjective like "good", "enough" comes last: good enough.' },
               { t: 'stress', w: 'enough', syl: ['e', 'nough'], answer: 1 },
             ],
           },
@@ -887,7 +887,7 @@
             means: 'A thought or a plan in your head; "no idea" means you do not know.',
             ex: ['I have no idea about the second one.', 'Priya has an idea for the slow query.'],
             with: ['no idea', 'a good idea', 'an idea for'],
-            trap: { wrong: 'I have no any idea.', right: 'I have no idea.', note: '"no" already means "not any". And it is "an idea", because the word starts with a vowel sound. The second part is strong: i-DEA, not I-dea.' },
+            trap: { wrong: 'I have no any idea.', right: 'I have no idea.', note: '"no" already means "not any". And it is "an idea", because the word starts with a vowel sound. The second part is strong: eye-DEE-uh, not EYE-dee-uh.' },
             quiz: { t: 'fix', wrong: 'Sorry, I have no any idea about this log.', answers: ['Sorry, I have no idea about this log.', "Sorry, I don't have any idea about this log."], why: '"no" already means "not any": I have no idea.' },
             review: [
               { t: 'place', words: ['I', 'have', 'idea', 'for', 'the', 'filter', 'bug.'], gap: 2, word: 'an', options: ['a', 'an'], why: '"idea" starts with a vowel sound, so it is "an idea".' },
@@ -897,7 +897,7 @@
           {
             id: 'else',
             w: 'else',
-            pos: 'word after anything, someone, what',
+            pos: 'adverb',
             syl: ['else'],
             stress: 0,
             means: 'More, or different, after the thing or person you named.',
@@ -914,7 +914,7 @@
         sound: {
           id: 'weak',
           part: 3,
-          tip: 'Long words now. A long word has one strong part, and all the others are weak and quick: re-MAIN-ing, i-DEA, in-for-MA-tion. Find the strong part first, then let the rest fall around it.',
+          tip: 'Long words now. A long word has one strong part, and all the others are weak and quick: ri-MAYN-ing, eye-DEE-uh, in-fuh-MAY-shuhn. Find the strong part first, then let the rest fall around it.',
           inText: ['Tuesday', 'cases', 'pending', 'idea', 'about', 'second', 'anything', 'remaining', 'enough', 'today'],
           pairs: [
             { t: 'stress', w: 'remaining', syl: ['re', 'main', 'ing'], answer: 1 },
@@ -924,13 +924,13 @@
             { t: 'stress', w: 'enough', syl: ['e', 'nough'], answer: 1 },
             { t: 'stress', w: 'second', syl: ['sec', 'ond'], answer: 0 },
             { t: 'stress', w: 'today', syl: ['to', 'day'], answer: 1 },
-            { t: 'choose', q: 'Which part of "remaining" is only a quick "ri"?', options: ['re', 'main'], answer: 0, why: 'MAIN is strong. The first part is only a quick "ri": ri-MAIN-ing.' },
+            { t: 'choose', q: 'Which part of "remaining" is only a quick "ri"?', options: ['re', 'main'], answer: 0, why: 'MAIN is strong. The first part is only a quick "ri": ri-MAYN-ing.' },
           ],
           say: [{ t: 'say', text: 'I have no idea about the remaining cases.' }, { t: 'say', text: 'Do you need any information about the pending bugs?' }, { t: 'say', text: 'We have enough time today.' }],
         },
         write: {
           title: 'What you have and what you lack',
-          ask: 'A colleague takes over one of your tasks tomorrow. Write four sentences: what you have for it, what you do not have, and one thing you have no idea about. End with a question with "any" that starts with Do or Did.',
+          ask: 'You are going on leave, and a colleague covers your work. Write four sentences for them: what you have ready, what you do not have, and one thing you have no idea about. End with a question with "any" that starts with Do or Did.',
           min: 4,
           need: [{ label: '"some" in a plain sentence', any: ['some'] }, { label: '"any" after "not"', re: '\\bnot\\s+(\\w+\\s+){0,2}any' }, { label: 'A question that starts with Do or Did', start: ['do', 'did'], n: 1 }],
           avoid: [{ label: 'Never "no any"', any: ['no any'] }],
@@ -973,11 +973,11 @@
               { label: '"Very less" is a habit: say "not much" or "a little"', any: ['very less'] },
               {
                 label: '"Much" for time and work, "many" for things you count',
-                any: ['many time', 'many work', 'much tasks', 'much screens', 'much bugs'],
+                any: ['many time is', 'many time to', 'need many time', 'many work is', 'many work left', 'many works', 'much tasks', 'much screens', 'much bugs'],
               },
             ],
             bad: ['Very less work is pending. I need three days.', 'Not much work is left. Some days more.', 'Many work is left, and I need many time.'],
-            why: 'Your lead wants numbers. "Very less" is a habit outside India: say "not much" or "a few", and give the days.',
+            why: 'Your lead wants numbers. "Very less" is a common habit in India that sounds wrong elsewhere: say "not much" or "a few", and give the days.',
           },
         ],
         story: {
@@ -1084,6 +1084,8 @@
                 "We don't have a lot of feedback, but we have a lot of bugs.",
                 "We don't have much feedback, but we have lots of bugs.",
                 "We don't have much feedback, but we have many bugs.",
+                "We don't have a lot of feedback, but we have lots of bugs.",
+                "We don't have a lot of feedback, but we have many bugs.",
               ],
               why: '"feedback" takes no -s and cannot be counted: not much feedback. Bugs can be counted, so never "much bugs": "a lot of bugs" is the natural choice, and "many bugs" is correct too.',
             },
@@ -1093,7 +1095,7 @@
           {
             id: 'a-few',
             w: 'a few',
-            pos: 'amount words',
+            pos: 'phrase',
             syl: ['a', 'few'],
             stress: 1,
             means: 'A small number of things you can count, more than one.',
@@ -1128,9 +1130,9 @@
             trap: {
               wrong: 'Please share the estimation for this task.',
               right: 'Please share the estimate for this task.',
-              note: 'The number you send is "an estimate", not "an estimation". As a thing it ends in "mit": ES-ti-mit; as an action it ends in "mate". The first part is strong.',
+              note: 'The number you send is "an estimate". "Estimation" is the act of working it out: "Estimation takes an hour." The first part is strong. The noun ends weak: ES-ti-muht. The verb ends in "mate": ES-ti-mayt.',
             },
-            quiz: { t: 'choose', q: 'Which one sounds natural?', options: ['Can you give me an estimation for the fix?', 'Can you give me an estimate for the fix?'], answer: 1, why: 'The number you give is "an estimate".' },
+            quiz: { t: 'choose', q: 'Which one sounds natural?', options: ['Can you give me an estimation for the fix?', 'Can you give me an estimate for the fix?'], answer: 1, why: 'The number you give is "an estimate". "Estimation" is the act of working it out.' },
             review: [
               { t: 'fix', wrong: 'I sent the estimation to Vivian yesterday.', answers: ['I sent the estimate to Vivian yesterday.'], why: 'The number you send is "the estimate", not "the estimation".' },
               { t: 'stress', w: 'estimate', syl: ['es', 'ti', 'mate'], answer: 0 },
@@ -1159,7 +1161,7 @@
           {
             id: 'still',
             w: 'still',
-            pos: 'time word',
+            pos: 'adverb',
             syl: ['still'],
             stress: 0,
             means: 'Not finished or not changed yet: it goes on now.',
@@ -1187,9 +1189,9 @@
             ex: ['Stuti and I can spend a day on the test script.', 'I spent two hours on this bug yesterday.'],
             with: ['spend time on', 'spend a day', 'spend money on'],
             trap: {
-              wrong: 'I spend a lot of time in testing.',
-              right: 'I spend a lot of time on testing.',
-              note: 'You spend time "on" a thing, or straight on the -ing form: "spend time testing". Not "in", and not "to test". One part: start on the s.',
+              wrong: 'I spent two hours to fix this bug.',
+              right: 'I spent two hours fixing this bug.',
+              note: 'After "spend time" comes the -ing form, or "on" and a thing: "spend time testing", "spend time on tests". Not "to test". ("in" is for a place: "I spend a lot of time in meetings.") One part: start on the s.',
             },
             quiz: { t: 'choose', q: 'We spent two days ___ the payment form.', options: ['in', 'on', 'for'], answer: 1, why: 'You spend time "on" a thing.' },
             review: [
@@ -1215,7 +1217,7 @@
             { t: 'hear', say: 'support', options: ['sport', 'support'], answer: 1 },
             { t: 'hear', say: 'stray', options: ['stray', 'astray'], answer: 0 },
             { t: 'choose', q: 'How many parts do you say? school', options: ['one', 'two'], answer: 0, why: '"school" is one part. It starts on the s, with nothing before it: not "e-school".' },
-            { t: 'choose', q: 'How many parts do you say? support', options: ['one', 'two'], answer: 1, why: "\"support\" has two parts: a quick \"s'\" and then PORT. \"sport\" has one." },
+            { t: 'choose', q: 'How many parts do you say? support', options: ['one', 'two'], answer: 1, why: "\"support\" has two parts: a quick \"suh\" and then PORT. \"sport\" has one." },
           ],
           say: [{ t: 'say', text: 'state, estate. sport, support.' }, { t: 'say', text: 'Stuti and I can spend a day on the test script.' }, { t: 'say', text: 'The small screen is still out of scope.' }],
         },
@@ -1231,7 +1233,7 @@
           avoid: [
             {
               label: '"many" with things you count, "much" with things you cannot',
-              any: ['much bugs', 'much tasks', 'much tickets', 'much screens', 'much changes', 'much tests', 'how many time', 'many time', 'much works', 'many works', 'many feedbacks', 'much feedbacks'],
+              any: ['much bugs', 'much tasks', 'much tickets', 'much screens', 'much changes', 'much tests', 'how many time do', 'how many time does', 'how many time is', 'how many time you', 'how many time will', 'many time to', 'need many time', 'much works', 'many works', 'many feedbacks', 'much feedbacks'],
             },
           ],
           model: "A few small tasks are left on the filter screen. They don't need much time: about two days. We have a lot of feedback from the client. How many tickets do you want in the next sprint?",
@@ -1323,7 +1325,7 @@
           right: 'There are two bugs on the page. There are five screens in my project. There is a problem.',
           inText: ['There are four screens', 'There is a search form', 'there is a results list', 'There is a separate screen for the filters', 'there is a small script for the test data', 'there is no space on the results screen'],
           points: [
-            'To say that something exists, start with "there is" or "there are": "There is a problem." Not "A problem is there."',
+            'To say that something exists, start with "there is" or "there are": "There is a problem." "A problem is there" is a common habit in India. To other listeners it sounds like pointing at a place.',
             '"there" at the end of a sentence means "in that place": "Your file is there, on the desk." To bring in a new thing, "there" goes first.',
             '"there is" goes with one thing, and with words you cannot count: "There is some test data." "there are" goes with two or more: "There are four screens."',
             'The place goes at the end, or at the start: "There are five screens in my project." Never "In my project five screens are there."',
@@ -1393,7 +1395,7 @@
               answers: ['There are five screens in my project.', 'In my project there are five screens.'],
               why: '"there are" goes before the screens, not after them. The place can stay at the end.',
             },
-            { k: 'k09', t: 'fix', wrong: 'Some feedback is there from the client.', answers: ['There is some feedback from the client.'], why: '"There is" opens the sentence. Feedback cannot be counted, so it takes "is".' },
+            { k: 'k09', t: 'fix', wrong: 'Some feedback is there from the client.', answers: ['There is some feedback from the client.', 'There is feedback from the client.', 'We have some feedback from the client.'], why: '"There is" opens the sentence. Feedback cannot be counted, so it takes "is".' },
             {
               k: 'k10',
               t: 'fix',
@@ -1463,7 +1465,7 @@
             trap: {
               wrong: 'Can you explain me the structure of the project?',
               right: 'Can you explain the structure of the project to me?',
-              note: 'You explain a thing "to" a person: never "explain me". And it is the structure "of" a thing. The first part is strong, and the end is a short "chuh": STRUC-chuh, not struc-TYOOR.',
+              note: 'You explain a thing "to" a person: never "explain me". And it is the structure "of" a thing. The first part is strong, and the end is a short "chuh": STRUK-chuh, not struk-CHOOR.',
             },
             quiz: { t: 'fix', wrong: 'Please explain me the folder structure.', answers: ['Please explain the folder structure to me.'], why: 'You explain a thing "to" a person: explain the folder structure to me.' },
             review: [
@@ -1480,7 +1482,7 @@
           {
             id: 'separate',
             w: 'separate',
-            pos: 'describing word and verb',
+            pos: 'adjective and verb',
             syl: ['sep', 'a', 'rate'],
             stress: 0,
             means: 'Not joined to the others; on its own.',
@@ -1489,7 +1491,7 @@
             trap: {
               wrong: 'Keep the test config seperate than the live one.',
               right: 'Keep the test config separate from the live one.',
-              note: 'Spell it with "par" in the middle, and say "separate from", not "than". The first part is strong: SEP-rit, in two quick parts. The verb ends in "rate".',
+              note: 'Spell it with "par" in the middle, and say "separate from", not "than". The first part is strong. The adjective is two quick parts: SEP-ruht. The verb has three and ends in "rate": SEP-uh-rayt.',
             },
             quiz: { t: 'fill', q: 'Keep the logs separate ___ the code.', answers: ['from'], why: 'It is "separate from", never "separate than".' },
             review: [
@@ -1541,7 +1543,7 @@
           min: 4,
           need: [{ label: '"There are" for more than one', any: ['there are'] }, { label: '"There is" for one thing', any: ['there is'] }],
           avoid: [
-            { label: '"there are" for more than one', any: ['there is two', 'there is three', 'there is four', 'there is five', 'there is six', 'there is many', 'there is some bugs', 'there is a few'] },
+            { label: '"there are" for more than one', any: ['there is two screens', 'there is two pages', 'there is two services', 'there is two bugs', 'there is three', 'there is four', 'there is five', 'there is six', 'there is many', 'there is some bugs', 'there is a few screens', 'there is a few pages', 'there is a few bugs'] },
             { label: 'Never "no any"', any: ['no any'] },
           ],
           model: 'There are six screens in our admin app. There is a separate service for the reports. There are three open bugs on the orders screen. There is no space on the dashboard for a new chart.',
@@ -1576,7 +1578,7 @@
                   { label: 'Say the number: "There are four"', any: ['there are four', 'four screens', 'we have four', 'four of them'] },
                   { label: 'Say how many are complete', any: ['three are', 'three of them', 'three screens are'] },
                 ],
-                avoid: [{ label: '"There are four", not "four are there"', any: ['screens are there', 'four are there', 'four is there'] }],
+                avoid: [{ label: '"There are four", not "four are there"', begins: ['four screens are there', 'four are there', 'four is there', 'yes four screens are there', 'yes four are there'] }],
                 model: 'There are four, and three are complete. The fourth is almost complete.',
                 bad: ['Four screens are there, three are complete.', 'Four.'],
               },
@@ -1587,7 +1589,7 @@
                   { label: 'Name one risk', any: ['one risk', 'the risk is', 'the only risk', 'a risk', 'one small risk'] },
                   { label: 'Say what it is: the speed on slow phones', any: ['speed', 'slow'] },
                 ],
-                avoid: [{ label: '"There is one risk", not "there have" or "it has"', any: ['there have one', 'there has one', 'it has one risk'] }],
+                avoid: [{ label: '"There is one risk", not "there have one risk"', any: ['there have one', 'there has one', 'there have a', 'there has a'] }],
                 model: 'There is one risk: the speed on slow phones.',
                 bad: ['There have one risk: speed.', 'Yes, little bit.'],
               },
@@ -1642,7 +1644,7 @@
           points: [
             'To ask, swap the two words: "Is there a problem?" "Are there any bugs?" The thing after them decides: one thing "is", more than one "are".',
             'With "how many", the thing comes first and then "are there", in question order: "How many screens are there?" Not "How many screens there are?"',
-            "For \"not\", say \"there isn't\" or \"there aren't any\": \"There aren't any open questions.\" \"there\" never takes \"have\": not \"There have a problem.\"",
+            "For \"not\", say \"there isn't\" or \"there aren't any\": \"There aren't any open questions.\" To say something exists, never \"there have\": not \"There have a problem.\"",
             '"there is" brings in a new thing; once it is named, say "it": "There is one risk. It is the speed on slow phones."',
             'For the past, "there was" for one and "there were" for more: "Last week there were five open bugs."',
           ],
@@ -1703,7 +1705,7 @@
               q: '___ any open pull requests for this repo?',
               options: ['Is there', 'Have there', 'Are there'],
               answer: 2,
-              why: 'Pull requests are more than one, so "Are there". "there" never takes "have".',
+              why: 'Pull requests are more than one, so "Are there". "Have there" cannot ask if something exists.',
             },
             { k: 'k03', t: 'fill', q: "There ___ any test data for refunds. (isn't / aren't)", answers: ["isn't"], why: "You cannot count data, so it takes \"isn't\", as one thing does." },
             {
@@ -1734,8 +1736,8 @@
               k: 'k08',
               t: 'fix',
               wrong: 'There have a problem with the payment API.',
-              answers: ['There is a problem with the payment API.', 'The payment API has a problem.'],
-              why: '"there" goes with "is" or "are", never with "have".',
+              answers: ['There is a problem with the payment API.', 'The payment API has a problem.', 'We have a problem with the payment API.'],
+              why: 'To say something exists, "there" goes with "is" or "are", not with "have".',
             },
             {
               k: 'k09',
@@ -1779,7 +1781,7 @@
           {
             id: 'complete',
             w: 'complete',
-            pos: 'describing word and verb',
+            pos: 'adjective and verb',
             syl: ['com', 'plete'],
             stress: 1,
             means: 'Finished, with every part done.',
@@ -1788,7 +1790,7 @@
             trap: {
               wrong: 'I am completed with the filters.',
               right: 'The filters are complete.',
-              note: 'The work "is complete", or "I completed it". "I am completed" talks about you, not the work. The second part is strong: com-PLETE.',
+              note: 'The work "is complete", or "I completed it". "I am completed" talks about you, not the work. The second part is strong: cuhm-PLEET.',
             },
             quiz: {
               t: 'fix',
@@ -1804,7 +1806,7 @@
           {
             id: 'almost',
             w: 'almost',
-            pos: 'word that limits',
+            pos: 'adverb',
             syl: ['al', 'most'],
             stress: 0,
             means: 'Very nearly, but not fully.',
@@ -1814,7 +1816,7 @@
             quiz: {
               t: 'fix',
               wrong: 'Almost of the tests pass.',
-              answers: ['Almost all the tests pass.', 'Almost all of the tests pass.', 'Almost all tests pass.'],
+              answers: ['Almost all the tests pass.', 'Almost all of the tests pass.', 'Almost all tests pass.', 'Most of the tests pass.', 'Almost every test passes.'],
               why: '"almost" needs "all" before "of" or the thing: almost all the tests.',
             },
             review: [{ t: 'place', words: ['The', 'fix', 'is', 'ready.'], gap: 3, word: 'almost', why: '"almost" goes right before the word it limits: almost ready.' }, { t: 'stress', w: 'almost', syl: ['al', 'most'], answer: 0 }],
@@ -1866,10 +1868,10 @@
           pairs: [
             { t: 'hear', say: 'cool', options: ['school', 'cool'], answer: 1 },
             { t: 'hear', say: 'start', options: ['start', 'tart'], answer: 0 },
-            { t: 'hear', say: 'can', options: ['scan', 'can'], answer: 1 },
+            { t: 'hear', say: 'can', options: ['can', 'scan'], answer: 0 },
             { t: 'hear', say: 'speak', options: ['speak', 'peak'], answer: 0 },
             { t: 'hear', say: 'tore', options: ['store', 'tore'], answer: 1 },
-            { t: 'hear', say: 'desk', options: ['desk', 'decks'], answer: 0 },
+            { t: 'hear', say: 'desk', options: ['decks', 'desk'], answer: 1 },
             { t: 'hear', say: 'bricks', options: ['brisk', 'bricks'], answer: 1 },
             { t: 'hear', say: 'scope', options: ['scope', 'cope'], answer: 0 },
           ],
@@ -1906,7 +1908,7 @@
       title: 'Week 5 checkpoint',
       piece: {
         title: 'A handover note for a colleague',
-        ask: 'A colleague takes over your project tomorrow. Write a handover note of eight sentences or more. Say what is in the project, and what information, feedback, code or documentation there is. Then say how many tasks are left, how much time they need, and one risk. End with one question with "any".',
+        ask: 'A colleague is taking over your project. Write a handover note of eight sentences or more. Say what is in the project, and what information, feedback, code or documentation there is. Then say how many tasks are left, how much time they need, and one risk. End with one question with "any".',
         min: 8,
         need: [
           { label: '"there is" or "there are" for what is in the project', any: ['there is', 'there are'] },
@@ -1919,9 +1921,9 @@
         ],
         avoid: [
           { label: 'No -s on information, feedback, software, data, advice, knowledge or documentation', any: ['informations', 'feedbacks', 'softwares', 'datas', 'advices', 'knowledges', 'documentations'] },
-          { label: 'No "a" or "an" before feedback, information or software', any: ['a feedback on', 'a feedback from', 'a feedback about', 'an information', 'a software for', 'a new software', 'a good software', 'a good feedback'] },
+          { label: 'No "a" or "an" before feedback, information or software', any: ['a feedback on', 'a feedback from', 'a feedback about', 'an information', 'a software for', 'a software to', 'a software that', 'a new software for', 'a new software to', 'a new software that', 'a good software for', 'a good software to', 'a good software that', 'a good feedback on', 'a good feedback from', 'a good feedback about'] },
           { label: 'Never "no any"', any: ['no any'] },
-          { label: '"how many" with things you count, "how much" with time', any: ['how much bugs', 'how much tasks', 'how much tickets', 'how many time', 'much bugs'] },
+          { label: '"how many" with things you count, "how much" with time', any: ['how much bugs', 'how much tasks', 'how much tickets', 'how many time do', 'how many time does', 'how many time is', 'how many time you', 'how many time will', 'much bugs'] },
         ],
         model: "Here is my handover note for the payment page. There are four screens in it, and there is a separate script for the test data. The documentation for the card form is up to date, but two documents about refunds are old. I have some feedback from the client on the Pay button. The new code is in one branch, and Vidya left three comments on it. There are a few small tasks left, and they don't need much time: about two days. There is one risk: there aren't any test cases for refunds yet. Do you have any questions about the notes?",
       },

@@ -13,7 +13,7 @@
           key: 'can',
           label: 'can in "I can come"',
           mouth: 'uh',
-          how: 'Inside a sentence, "can" is quick and weak: kn, with a tiny uh or no vowel at all. The beat goes on the verb after it: I kn COME.',
+          how: 'Inside a sentence, "can" is quick and weak: kuhn, with only a tiny uh. The beat goes on the verb after it: I kuhn COME.',
           feel: 'You hardly hear "can". The strong word is the next one. Only in a short answer is it full: "Yes, I can."',
           words: ['I can come', 'we can merge', 'you can push', 'it can wait'],
         },
@@ -21,8 +21,8 @@
           key: "can't",
           label: "can't in \"I can't come\"",
           mouth: 'ah',
-          how: "\"Can't\" is strong, with a long open ah in British English: kahnt. Both \"can't\" and the verb after it carry a beat. The t is often only a short stop.",
-          feel: "Your jaw drops on \"can't\", and the word is longer than \"can\". If you say both the same, people hear \"can\".",
+          how: "\"Can't\" is strong and never goes weak. British speakers say a long open ah: KAHNT. American speakers keep the a of \"cat\": KANT. Both are right. Both \"can't\" and the verb after it carry a beat. The t is often only a short stop.",
+          feel: "Your jaw drops on \"can't\", and the word is longer than \"can\". Listeners tell the two apart by strength and length more than by the t. If you say both the same, people hear \"can\".",
           words: ["I can't come", "we can't merge", "you can't push", "it can't wait"],
         },
       },
@@ -33,7 +33,7 @@
           key: 'with',
           label: 'the full ending, as in tests',
           mouth: 't',
-          how: 'Say every sound at the end of the word: test-s, ask-t, nek-s-t. Touch the top of your mouth with your tongue for each t, however short.',
+          how: 'Say every sound at the end of the word: test-s, ask-t, nek-s-t. For each t, touch your tongue to the ridge behind your top teeth, however short.',
           feel: 'You can feel two or three small movements at the end, one after another. Do not add a vowel after them: "tests", never "testes".',
           words: ['tests', 'asked', 'texts', 'next'],
         },
@@ -69,7 +69,7 @@
                   'You\'ll be able to merge your own requests after your first month.',
                   'After your first month, you\'ll be able to merge your own requests.',
                 ],
-                bad: ['You will can merge your own requests after your first month.', 'You\'ll be able to merge your own request after your first month.'],
+                bad: ['You will can merge your own requests after your first month.', 'You\'ll be able to merging your own requests after your first month.'],
               },
             ],
           },
@@ -78,7 +78,7 @@
           title: 'The rules arrive',
           names: ['Kavita', 'Neha', 'Vikram', 'Tarun'],
           text: [
-            "On *Monday at *nine | Kavita's *rules *arrive | in the team *mail.",
+            "On *Monday at *nine | Kavita's *rules *arrive | in the team *email.",
             'Neha *reads them *twice, | then *comes to *Vikram.',
             '"*Can I merge my *change | into the main *branch | *today?"',
             "\"You can *open a merge *request. | You *can't merge it *yourself: | you don't have *admin rights | *yet.\"",
@@ -182,12 +182,12 @@
               answers: ['I will be able to merge next month.', 'Next month I will be able to merge.'],
               why: 'For later: "will be able to", then the plain verb.',
             },
-            { k: 'k07', t: 'dictate', say: "Farhan can't join the stand-up today, but he can join tomorrow.", why: "\"can't\" is long and strong; \"can\" is quick and weak. Listen for the t and the long ah." },
+            { k: 'k07', t: 'dictate', say: "Farhan can't join the stand-up today, but he can join tomorrow.", why: "\"can't\" is long and strong; \"can\" is quick and weak. Listen for the length and the stop of the t." },
             {
               k: 'k08',
               t: 'fix',
               wrong: 'I am not able to understanding this error.',
-              answers: ['I am not able to understand this error.', "I can't understand this error."],
+              answers: ['I am not able to understand this error.', "I can't understand this error.", 'I am unable to understand this error.', "I don't understand this error."],
               why: 'After "able to" the verb stays plain: "able to understand".',
             },
             {
@@ -227,7 +227,7 @@
             trap: {
               wrong: 'I merged my branch in main.',
               right: 'I merged my branch into main.',
-              note: 'You merge one thing "into" another, or "with" it: "merge my branch into main", "merge my branch with main". Never "in". One part: it rhymes with "urge".',
+              note: 'You merge one thing "into" another, or "with" it: "merge my branch into main", "merge my branch with main". Never "in". One part, with the vowel of "work": MURJ.',
             },
             quiz: { t: 'choose', q: 'Can you merge the fix ___ the main branch?', options: ['in', 'into'], answer: 1, why: 'The change moves from one branch into another, so it is "into".' },
             review: [
@@ -247,7 +247,7 @@
             trap: {
               wrong: 'I pushed the code in my branch.',
               right: 'I pushed the code to my branch.',
-              note: 'You push "to" a branch and work "on" it. Say "the main branch", with "the". One part, with a long ah in British English: brahnch.',
+              note: 'You push "to" a branch and work "on" it. Say "the main branch", with "the". One part: BRAHNCH in British English, BRANCH with the a of "cat" in American.',
             },
             quiz: { t: 'choose', q: 'Push the fix ___ your own branch first.', options: ['in', 'to'], answer: 1, why: 'Code moves to a place when you push it, so it is "to".' },
             review: [
@@ -314,7 +314,7 @@
           {
             id: 'yourself',
             w: 'yourself',
-            pos: 'word for a person',
+            pos: 'pronoun',
             syl: ['your', 'self'],
             stress: 1,
             means: 'You and nobody else: used when "you" is already in the sentence, or to say "with no help".',
@@ -323,7 +323,7 @@
             trap: {
               wrong: 'As discussed with yourself, I will send the file today.',
               right: 'As we discussed, I will send the file today.',
-              note: 'Use "yourself" when "you" is already in the sentence: "You can merge it yourself." Some offices use it as a polite "you". It sounds stiff, and many listeners hear it as a mistake. Strong part: your-SELF.',
+              note: 'Use "yourself" when "you" is already in the sentence: "You can merge it yourself." Using it as a polite "you" is an office habit. Plain "you" is already polite, and many listeners hear "yourself" there as a mistake. Strong part: your-SELF.',
             },
             quiz: { t: 'choose', q: 'I will send the notes to ___ tonight.', options: ['you', 'yourself'], answer: 0, why: 'There is no "you" earlier in the sentence, so plain "you" is right.' },
             review: [
@@ -335,7 +335,7 @@
         sound: {
           id: 'can-cant',
           part: 1,
-          tip: "Train the ear first. Inside a sentence \"can\" is quick and weak, almost \"kn\", and the verb after it takes the beat; \"can't\" is long and strong, with an open ah: kahnt.",
+          tip: "Train the ear first. Inside a sentence \"can\" is quick and weak, almost \"kuhn\", and the verb after it takes the beat; \"can't\" is long and strong: KAHNT in British English, KANT in American.",
           inText: ['Can I merge', 'You can open', "can't merge it yourself", 'you can push', 'Can you merge it', 'Yes, I can', 'so can Tarun', 'Only Kavita can release', "I can't do anything", 'You can write code'],
           pairs: [
             { t: 'hear', say: 'I can come', options: ['I can come', "I can't come"], answer: 0 },
@@ -344,13 +344,13 @@
             { t: 'hear', say: "she can't see it", options: ['she can see it', "she can't see it"], answer: 1 },
             { t: 'hear', say: 'they can log in', options: ['they can log in', "they can't log in"], answer: 0 },
             { t: 'hear', say: "he can't wait", options: ['he can wait', "he can't wait"], answer: 1 },
-            { t: 'choose', q: 'In "I can merge it", is "can" strong or weak?', options: ['strong', 'weak'], answer: 1, why: 'Inside a sentence "can" is quick, almost "kn". The beat goes on "merge".' },
+            { t: 'choose', q: 'In "I can merge it", is "can" strong or weak?', options: ['strong', 'weak'], answer: 1, why: 'Inside a sentence "can" is quick, almost "kuhn". The beat goes on "merge".' },
             {
               t: 'choose',
-              q: "Neha means \"I can't come\", but she says it fast and short: \"I kn COME\". What does Vikram hear?",
+              q: "Neha means \"I can't come\", but she says it fast and short: \"I kuhn COME\". What does Vikram hear?",
               options: ['"I can come"', "\"I can't come\""],
               answer: 0,
-              why: 'A short, weak kn is "can". People hear the "no" only in a long ah and the stop of the t: kahnt.',
+              why: 'A short, weak kuhn is "can". People hear the "no" only when the word is long and strong, with the stop of the t: KAHNT.',
             },
           ],
           say: [{ t: 'say', text: "I can come at ten, but I can't come at nine." }, { t: 'say', text: "You can open a merge request, but you can't merge it." }, { t: 'say', text: "We can push today. We can't release yet." }],
@@ -361,8 +361,8 @@
           min: 4,
           need: [
             { label: 'Something you can do now, with "can"', re: '\\bcan \\w+' },
-            { label: "Something you cannot do, with \"can't\" or \"cannot\"", any: ['cannot'] },
-            { label: 'Something for later, with "will be able to"', any: ['will be able to'] },
+            { label: "Something you cannot do, with \"can't\" or \"cannot\"", any: ['cannot', 'am not able to', 'are not able to'] },
+            { label: 'Something for later, with "will be able to"', any: ['will be able to', "i'll be able to", "we'll be able to", "you'll be able to", "they'll be able to"] },
           ],
           avoid: [
             { label: 'No "will can" and no "can able to"', any: ['will can', 'can able', 'could able', 'be able to can'] },
@@ -379,7 +379,7 @@
             ['In a few months I will be able to ', { slot: 'rule-will-be-able', ph: 'deploy to production', w: 20 }, '.'],
           ],
           secs: 35,
-          checklist: ['I said "will be able to" for later, never "will can"', "\"can\" was quick and weak, and \"can't\" was long, with an open ah", 'I said each line in one go, then stopped before the next'],
+          checklist: ['I said "will be able to" for later, never "will can"', "\"can\" was quick and weak, and \"can't\" was long and strong", 'I said each line in one go, then stopped before the next'],
           model: "In my team I can open merge requests and review code. I can't release the app yet. In a few months I will be able to deploy to production.",
         },
       },
@@ -402,7 +402,7 @@
                 any: ['could not', 'was not able to', 'was unable to', 'did not manage to', 'could not get', 'was not able'],
               },
               { label: 'Name the cause: the VPN', any: ['vpn'] },
-              { label: 'Say what is late: the merge request', any: ['request', 'merge'] },
+              { label: 'Say what is late: the merge request', any: ['request', 'merge', 'mr', 'pr'] },
             ],
             avoid: [
               {
@@ -468,7 +468,7 @@
           points: [
             "For the past, \"can\" becomes \"could\", and \"can't\" becomes \"couldn't\": \"Yesterday I couldn't log in.\"",
             "\"was able to\" and \"wasn't able to\" say the same. After \"to\" the verb stays plain: \"able to open\", never \"able to opened\".",
-            'For one success that took effort, say "managed to" or "was able to": "I managed to log in at ten". Keep "could" for skills in general, and for see and hear.',
+            'For one thing you did on one day, say "managed to" or "was able to": "I managed to log in at ten". Keep "could" for skills in general, and for see and hear. The "no" is free: "I couldn\'t log in" is right for one day too.',
             'To ask, put "were" or "was" first: "Were you able to run it?" Never "Did you able to": "did" needs an action word, and "able" is not one.',
             "In a short answer, \"can\" and \"could\" are full and strong: \"Yes, I can.\" \"No, I couldn't.\"",
           ],
@@ -526,7 +526,7 @@
               k: 'k05',
               t: 'fix',
               wrong: 'Did you able to run the tests?',
-              answers: ['Were you able to run the tests?', 'Did you manage to run the tests?', 'Could you run the tests?'],
+              answers: ['Were you able to run the tests?', 'Did you manage to run the tests?', 'Could you run the tests?', 'Have you been able to run the tests?', 'Did you run the tests?'],
               why: '"did" needs an action word, and "able" is not one. Ask with "were": "Were you able to...?"',
             },
             { k: 'k06', t: 'order', tiles: ['to', 'able', 'was', 'I', 'not', 'connect', 'the', 'to', 'vpn'], answers: ['I was not able to connect to the VPN.'], why: '"was not able to", then the plain verb, then "to the VPN".' },
@@ -535,10 +535,10 @@
               k: 'k08',
               t: 'fix',
               wrong: "Yesterday I can't log in to the server.",
-              answers: ["Yesterday I couldn't log in to the server.", "Yesterday I wasn't able to log in to the server.", "I couldn't log in to the server yesterday.", "I wasn't able to log in to the server yesterday."],
+              answers: ["Yesterday I couldn't log in to the server.", "Yesterday I wasn't able to log in to the server.", "I couldn't log in to the server yesterday.", "I wasn't able to log in to the server yesterday.", 'Yesterday I was unable to log in to the server.', 'I was unable to log in to the server yesterday.'],
               why: "\"yesterday\" is past, so \"can't\" becomes \"couldn't\" or \"wasn't able to\".",
             },
-            { k: 'k09', t: 'fix', wrong: 'I was not able to opened the report.', answers: ['I was not able to open the report.'], why: '"was" already says it is past. After "able to" the verb stays plain: "open".' },
+            { k: 'k09', t: 'fix', wrong: 'I was not able to opened the report.', answers: ['I was not able to open the report.', 'I could not open the report.', 'I was unable to open the report.'], why: '"was" already says it is past. After "able to" the verb stays plain: "open".' },
             {
               k: 'k10',
               t: 'fix',
@@ -548,8 +548,15 @@
                 "Yesterday I couldn't run the tests, but this morning I was able to fix the VPN.",
                 "Yesterday I wasn't able to run the tests, but this morning I managed to fix the VPN.",
                 "Yesterday I wasn't able to run the tests, but this morning I was able to fix the VPN.",
+                "Yesterday I couldn't run the tests, but this morning I fixed the VPN.",
+                "Yesterday I wasn't able to run the tests, but this morning I fixed the VPN.",
+                "I couldn't run the tests yesterday, but this morning I managed to fix the VPN.",
+                "I couldn't run the tests yesterday, but this morning I was able to fix the VPN.",
+                "I couldn't run the tests yesterday, but this morning I fixed the VPN.",
+                "I wasn't able to run the tests yesterday, but this morning I managed to fix the VPN.",
+                "I wasn't able to run the tests yesterday, but this morning I was able to fix the VPN.",
               ],
-              why: "\"yesterday\" needs \"couldn't\". And one success that took effort is \"managed to\" or \"was able to\", not \"could\".",
+              why: "\"yesterday\" needs \"couldn't\". And one thing you did on one day is \"managed to\", \"was able to\" or just \"fixed\", not \"could\".",
             },
           ],
         },
@@ -567,14 +574,14 @@
             trap: {
               wrong: 'After an hour I could fix the build.',
               right: 'After an hour I managed to fix the build.',
-              note: 'For one hard success in the past, say "managed to" or "was able to". "could" is for what you were able to do in general: "I could code at school." Strong part: MAN-age.',
+              note: 'For one hard success in the past, say "managed to" or "was able to". Keep "could" for a skill you had in general, as in "I could code at school". The "no" is free, so "I couldn\'t fix it" is right for one time. Strong part: MAN-ij.',
             },
             quiz: {
               t: 'choose',
               q: 'The VPN kept failing, but in the end I ___ connect.',
               options: ['could', 'managed to'],
               answer: 1,
-              why: 'One success that took effort is "managed to". "could" says you had the skill in general, not that you did it once.',
+              why: 'One success that took effort is "managed to". "could" says you had the skill in general. It does not say that you did it that one time.',
             },
             review: [
               { t: 'fill', q: 'It was hard, but we ___ to fix it before the demo. (manage)', answers: ['managed'], why: 'One success that took effort, in the past: "managed to".' },
@@ -593,14 +600,14 @@
             trap: {
               wrong: 'The meeting room is small today, please adjust.',
               right: 'The meeting room is small today. Could you work with this for now?',
-              note: 'You adjust a thing: a plan, a setting, a time. "Please adjust" alone, meaning "put up with it", is an Indian habit that listeners abroad do not follow. Strong part: ad-JUST.',
+              note: 'You adjust a thing: a plan, a setting, a time. "Please adjust" alone, meaning "put up with it", is an Indian habit that listeners abroad may not follow. Strong part: uh-JUST.',
             },
             quiz: {
               t: 'choose',
               q: 'Which one is natural English?',
               options: ['Can you adjust the font size on the form?', 'Only one screen is free, please adjust.'],
               answer: 0,
-              why: 'You adjust a thing, like a font size. "please adjust" with nothing after it is an Indian habit, not standard English.',
+              why: 'You adjust a thing, like a font size. "please adjust" with nothing after it is an Indian habit. People abroad may not follow it.',
             },
             review: [
               { t: 'stress', w: 'adjust', syl: ['ad', 'just'], answer: 1 },
@@ -611,7 +618,7 @@
             id: 'log-in',
             w: 'log in',
             forms: ['logged in'],
-            pos: 'verb (two words)',
+            pos: 'phrasal verb',
             syl: ['log', 'in'],
             stress: 1,
             means: 'To enter your name and password to start using a system.',
@@ -620,7 +627,7 @@
             trap: {
               wrong: 'I could not login to the test server.',
               right: 'I could not log in to the test server.',
-              note: 'The action is two words: "log in". The thing is one word: "the login page", "your login details". The beat is on "in": log IN.',
+              note: 'The action is two words: "log in". The thing is one word: "the login page", "your login details". Many people type "login" for both, but careful writers keep them apart. The beat is on "in": log IN.',
             },
             quiz: { t: 'choose', q: 'Which one is right?', options: ['I could not login to Jira.', 'I could not log in to Jira.'], answer: 1, why: 'The action is two words, "log in". "login" is the thing, as in "the login page".' },
             review: [
@@ -637,15 +644,15 @@
             means: 'On your own computer, not on a shared server.',
             ex: ['Only locally. They pass on my laptop.', 'Can you run the app locally?'],
             with: ['run it locally', 'test locally', 'works locally'],
-            trap: { wrong: 'The tests pass in local.', right: 'The tests pass locally.', note: '"in local" is Indian team talk; elsewhere it sounds broken. Say "locally", "on my machine" or "in my local setup". Strong part: LO-cal-ly.' },
+            trap: { wrong: 'The tests pass in local.', right: 'The tests pass locally.', note: '"in local" is an Indian team habit; elsewhere it sounds unfinished: local what? Say "locally", "on my machine" or "in my local setup". Strong part: LOH-kuh-lee.' },
             quiz: {
               t: 'fix',
               wrong: 'It works in local but not on the server.',
-              answers: ['It works locally but not on the server.', 'It works on my machine but not on the server.'],
-              why: '"in local" is not English. Say "locally" or "on my machine".',
+              answers: ['It works locally but not on the server.', 'It works on my machine but not on the server.', 'It works on my laptop but not on the server.', 'It works in my local setup but not on the server.'],
+              why: '"in local" is a team habit: "local" needs a thing after it. Say "locally" or "on my machine".',
             },
             review: [
-              { t: 'choose', q: 'The build fails on the server, but ___.', options: ['it passes in local', 'it passes locally'], answer: 1, why: '"locally" is one word. "in local" is not English.' },
+              { t: 'choose', q: 'The build fails on the server, but ___.', options: ['it passes in local', 'it passes locally'], answer: 1, why: '"locally" is one word. "in local" is a team habit that leaves the listener waiting: local what?' },
               { t: 'stress', w: 'locally', syl: ['lo', 'cal', 'ly'], answer: 0 },
             ],
           },
@@ -670,7 +677,7 @@
         sound: {
           id: 'can-cant',
           part: 2,
-          tip: "In a short answer \"can\" is full, with a clear flat a: \"Yes, I can.\" Against it, \"can't\" has a long ah and a stop. At the start of a question \"can\" goes short again, so a long ah there means \"Can't you...?\"",
+          tip: "In a short answer \"can\" is full, with the clear a of \"cat\": \"Yes, I can.\" Against it, \"can't\" ends in a stop, and in British English it has a long ah. At the start of a question \"can\" goes weak again, so a long, strong word there means \"Can't you...?\"",
           inText: ["I couldn't use", "I couldn't log in", 'Tarun could see', 'Can you show me', 'Yes, I can', 'you can open the request', 'I can adjust', "I couldn't do anything", 'And she can', "you can't see it yet"],
           pairs: [
             { t: 'hear', say: 'I can.', options: ['I can.', "I can't."], answer: 0 },
@@ -679,22 +686,22 @@
             { t: 'hear', say: "They can't.", options: ['They can.', "They can't."], answer: 1 },
             {
               t: 'choose',
-              q: 'At the start of a question you hear "kahnt you see it?": a long ah, then a small stop before "you". Which question is it?',
+              q: 'At the start of a question you hear "KAHNT you see it?": a long ah, then a small stop before "you". Which question is it?',
               options: ['Can you see it?', "Can't you see it?"],
               answer: 1,
-              why: "The long ah and the stop belong to \"can't\". In \"Can you see it?\" the \"can\" is short: kn you SEE it.",
+              why: "The long ah and the stop belong to \"can't\". In \"Can you see it?\" the \"can\" is short: kuhn you SEE it.",
             },
             {
               t: 'choose',
-              q: 'You hear "kn we MERGE?": quick at the start, with the beat on "merge". Which question is it?',
+              q: 'You hear "kuhn we MERGE?": quick at the start, with the beat on "merge". Which question is it?',
               options: ['Can we merge?', "Can't we merge?"],
               answer: 0,
-              why: "A quick kn with the beat on the verb is \"can\". \"Can't we merge?\" starts long and strong: KAHNT we merge?",
+              why: "A quick kuhn with the beat on the verb is \"can\". \"Can't we merge?\" starts long and strong: KAHNT we MERGE?",
             },
             {
               t: 'choose',
               q: 'In the short answer "Yes, I can.", how do you say "can"?',
-              options: ['full and strong, with a clear a', 'quick and weak, almost "kn"'],
+              options: ['full and strong, with a clear a', 'quick and weak, almost "kuhn"'],
               answer: 0,
               why: 'At the end of a short answer "can" carries the message, so it is full. Only inside a sentence does it go weak.',
             },
@@ -764,7 +771,7 @@
           text: [
             'At the *Wednesday review | Kavita *goes through the *rules.',
             "\"Another developer *must approve | every merge request, | and the tests *must pass. | You can *open a request | on a *red build, | but you *can't *merge it.\"",
-            "Waseem *sighs. | \"Do I *have to read | all *eight? | I *can't read *long *mails.\"",
+            "Waseem *sighs. | \"Do I *have to read | all *eight? | I *can't read *long *emails.\"",
             '"You *should. | You can *read them | in *two *minutes."',
             'Varsha *asks, | "*Should we test | on a *slow network?"',
             "\"*Yes, | every *time. | Last week | we *couldn't *see our own bug: | the *client *saw it *first.\"",
@@ -802,7 +809,7 @@
           points: [
             'After "must" and "should", put the plain verb with no "to": "You must test it." "You should tell me."',
             '"have to" always keeps its "to", and it changes with the person: "We have to test it." "She has to test it."',
-            '"must" is for a rule you make or believe in: "Every change must have a review". "have to" is for a rule from outside: "We have to use their VPN".',
+            '"must" often comes from the speaker or from a written rule: "Every change must have a review". "have to" often comes from outside: "We have to use their VPN". In daily talk "have to" is the common one, and it is never wrong for a rule.',
             '"should" is advice, not a rule: "You should test on a slow network." The other person still has a choice.',
             'To ask, put "should" first: "Should we test it on an old phone?" A short answer keeps it: "Yes, you should."',
           ],
@@ -817,7 +824,7 @@
                 blocks: [['who', 'you'], ['small', 'have to'], ['verb', 'test'], ['what', 'it']],
                 end: '.',
                 say: 'You have to test it.',
-                note: 'Same place, but "have to" keeps its "to". Use it when the rule comes from someone else.',
+                note: 'Same place, but "have to" keeps its "to". It is the everyday way to say a rule, above all one from outside.',
               },
               {
                 tab: 'Advice',
@@ -862,7 +869,7 @@
               q: 'The client asks for a new password every month. Rohan says: "I ___ change my password every month."',
               options: ['have to', 'should'],
               answer: 0,
-              why: 'The rule comes from outside and Rohan has no choice, so it is "have to". "should" is only advice.',
+              why: 'Rohan has no choice: it is a rule from the client, so it is "have to". "should" is only advice.',
             },
             { k: 'k07', t: 'dictate', say: 'You should check the build on a slow network.', why: '"should" is advice, followed by the plain action "check".' },
             { k: 'k08', t: 'fix', wrong: 'We have test it on an old phone.', answers: ['We have to test it on an old phone.'], why: 'For a need, "have" always takes "to": "have to test".' },
@@ -888,16 +895,16 @@
             ex: ['At the Wednesday review Kavita goes through the rules.', 'The rule says another developer must approve it.'],
             with: ['follow the rules', 'against the rules', 'the rule says'],
             trap: {
-              wrong: 'Pushing straight to main is against the rule.',
+              wrong: 'Pushing straight to main is not as per rule.',
               right: 'Pushing straight to main is against the rules.',
-              note: 'For "not allowed" English says "against the rules", with -s: the whole set. To point at one rule, name it: "against rule one". "rule" is one part, with a long oo, like "tool" with an r.',
+              note: 'For "not allowed", English says "against the rules", with -s: the whole set. "not as per rule" is an office habit. To point at one rule, name it: "against rule one". "rule" is one part, with a long oo: ROOL.',
             },
             quiz: {
               t: 'choose',
-              q: 'Merging after four on a Friday is against the ___.',
-              options: ['rule', 'rules'],
-              answer: 1,
-              why: '"against the rules", with -s, means "not allowed". For one rule, give its number: "against rule five".',
+              q: 'A colleague wants to merge at five on a Friday. Which reply is natural?',
+              options: ['Sorry, that is against the rules.', 'Sorry, that is not as per rule.'],
+              answer: 0,
+              why: '"against the rules", with -s, is how English says "not allowed". For one rule, give its number: "against rule five".',
             },
             review: [
               { t: 'fill', q: 'Rule five ___ no merges after four on a Friday.', answers: ['says'], why: 'A rule "says" something: "the rule says".' },
@@ -916,14 +923,14 @@
             trap: {
               wrong: 'As per process, I opened a merge request.',
               right: 'I followed the process and opened a merge request.',
-              note: '"as per process" is office shorthand and sounds stiff abroad. Say "I followed the process" or "in our process". The first part is strong: PROH-sess in British English.',
+              note: '"as per process" is an office habit: it drops "the" and sounds stiff abroad. Say "I followed the process" or "in our process". The first part is strong: PROH-ses in British English, PRAH-ses in American.',
             },
             quiz: {
               t: 'choose',
               q: 'Which one is natural?',
               options: ['As per process, Vidya checks the build.', 'In our process, Vidya checks the build.'],
               answer: 1,
-              why: '"as per process" is stiff shorthand. "In our process" is plain and clear.',
+              why: '"as per process" is a stiff office habit. "In our process" is plain and clear.',
             },
             review: [
               { t: 'stress', w: 'process', syl: ['pro', 'cess'], answer: 0 },
@@ -943,7 +950,7 @@
             trap: {
               wrong: "It is already passed four, so we can't merge.",
               right: "It is already past four, so we can't merge.",
-              note: '"passed" is what a test did. "past" is for time: "past four", "half past four". The two sound the same: one part, with a long ah in British English.',
+              note: '"passed" is what a test did. "past" is for time: "past four", "half past four". The two sound the same: PAHST in British English, PAST with the a of "cat" in American.',
             },
             quiz: { t: 'choose', q: 'The build is green: all the tests ___.', options: ['past', 'passed'], answer: 1, why: 'The tests did something, so it is the action: "passed". "past" is for time.' },
             review: [{ t: 'fill', q: 'It is ten ___ four, so no more merges today.', answers: ['past'], why: 'For the time it is "past": "ten past four".' }, { t: 'dictate', say: 'All the tests passed on the second run.' }],
@@ -975,7 +982,7 @@
                 q: 'Which one is right?',
                 options: ['Code review is compulsory for every change.', 'Code review is compulsorily for every change.'],
                 answer: 0,
-                why: 'After "is" you need the describing word "compulsory", not "compulsorily".',
+                why: 'After "is" you need the adjective "compulsory". "compulsorily" is the adverb: it tells how something is done.',
               },
             ],
           },
@@ -1003,7 +1010,7 @@
         sound: {
           id: 'can-cant',
           part: 3,
-          tip: "Inside a rule said at speed, \"can\" almost disappears and \"can't\" stays long and strong: you kn OPEN it, but you KAHNT MERGE it. If your two words sound the same, people hear \"can\", and the rule changes.",
+          tip: "Inside a rule said at speed, \"can\" almost disappears and \"can't\" stays long and strong: you kuhn OPEN it, but you KAHNT MERGE it. If your two words sound the same, people hear \"can\", and the rule changes.",
           inText: ['can open', "can't merge", "can't read", 'can read them', "couldn't see", 'can add', 'can explain', "can't make"],
           pairs: [
             { t: 'hear', say: "you can't test it", options: ['you can test it', "you can't test it"], answer: 1 },
@@ -1017,14 +1024,14 @@
               q: "In \"You can open it, but you can't merge it\", which of the two words is longer and stronger?",
               options: ['"can"', "\"can't\""],
               answer: 1,
-              why: "\"can't\" keeps its long ah and carries a beat. \"can\" is quick and weak: kn.",
+              why: "\"can't\" stays long and carries a beat. \"can\" is quick and weak: kuhn.",
             },
             {
               t: 'choose',
-              q: 'Kavita reads a rule fast and you hear "you kn OPEN it", with the beat on "open". Which word did she say?',
+              q: 'Kavita reads a rule fast and you hear "you kuhn OPEN it", with the beat on "open". Which word did she say?',
               options: ['can', "can't"],
               answer: 0,
-              why: "A weak kn with the beat on the next word is \"can\". \"can't\" is always long and strong.",
+              why: "A weak kuhn with the beat on the next word is \"can\". \"can't\" is always long and strong.",
             },
           ],
           say: [{ t: 'say', text: "You can open it, but you can't merge it." }, { t: 'say', text: "We can test it today, but we can't release it." }, { t: 'say', text: "She can see the build, but she can't approve it." }],
@@ -1036,8 +1043,8 @@
           need: [{ label: 'A rule with "must", "have to" or "has to"', re: '\\b(must|have to|has to) [a-z]+' }, { label: 'A piece of advice with "should"', any: ['should'] }],
           avoid: [
             { label: 'No "to" after must or should', any: ['must to', 'should to'] },
-            { label: '"the rule says" or "our process", not "as per"', any: ['as per the rule', 'as per rule', 'as per process', 'as per the process'] },
-            { label: '"strict about" a rule, not "strict for"', any: ['strict for'] },
+            { label: '"the rule says" or "in our process", not "as per rule" or "as per process"', any: ['as per rule', 'as per process'] },
+            { label: '"strict about" a rule, not "strict for"', any: ['strict for the', 'strict for rules', 'strict for our', 'strict for every'] },
           ],
           model: 'In my team, another developer must review every change. We have to run the full tests before a merge. You should test on a slow phone too. Our lead is strict about the process, but she explains every rule.',
         },
@@ -1190,7 +1197,7 @@
               why: '"does" already carries the -s, so the verb after it is plain: "Does Priya have to...?" "must" never follows "does".',
             },
             { k: 'k04', t: 'order', tiles: ['should', 'I', 'ask', 'Kavita', 'first'], end: '?', answers: ['Should I ask Kavita first?'], why: 'For advice, "should" goes first, then the person, then the plain action.' },
-            { k: 'k05', t: 'fix', wrong: 'Yesterday I must stay late for the release.', answers: ['Yesterday I had to stay late for the release.'], why: '"must" has no past. For yesterday, say "had to".' },
+            { k: 'k05', t: 'fix', wrong: 'Yesterday I must stay late for the release.', answers: ['Yesterday I had to stay late for the release.', 'I had to stay late for the release yesterday.'], why: '"must" has no past. For yesterday, say "had to".' },
             { k: 'k06', t: 'fix', wrong: 'You should not to merge on a red build.', answers: ['You should not merge on a red build.'], why: 'After "should not" the action is plain, with no "to".' },
             { k: 'k07', t: 'dictate', say: 'Does Anita have to test it on an old phone?', why: 'With "does" in front, the action after it is plain: "does Anita have to", not "has to".' },
             {
@@ -1267,7 +1274,7 @@
             trap: {
               wrong: 'Yesterday I stayed back in office till nine.',
               right: 'Yesterday I stayed late at the office till nine.',
-              note: '"stay back" is an Indian habit; abroad it sounds like "stay behind". For extra hours at work, say "stay late". The place needs "the": "at the office". One part, like "day" with st in front.',
+              note: '"stay back" is an Indian habit; abroad people may hear "keep away". For extra hours at work, say "stay late". The place needs "the": "at the office". One part, like "day" with st in front.',
             },
             quiz: {
               t: 'choose',
@@ -1277,7 +1284,7 @@
               why: 'Extra hours are "stay late", and the place is "at the office", with "the".',
             },
             review: [
-              { t: 'fix', wrong: 'Rohan stayed back in office for the release.', answers: ['Rohan stayed late at the office for the release.', 'Rohan stayed late in the office for the release.'], why: 'Say "stayed late", and "at the office" with "the".' },
+              { t: 'fix', wrong: 'Rohan stayed back in office for the release.', answers: ['Rohan stayed late at the office for the release.', 'Rohan stayed late in the office for the release.', 'Rohan stayed late for the release.', 'Rohan stayed late at work for the release.'], why: 'Say "stayed late", and "at the office" with "the".' },
               { t: 'dictate', say: 'Someone has to stay online until the build is green.' },
             ],
           },
@@ -1315,7 +1322,7 @@
               right: 'I will check it at the weekend.',
               note: 'It needs "the" (or "this", "next"). British English says "at the weekend", American "on the weekend": both are right. British speakers put the beat on END, Americans on WEEK.',
             },
-            quiz: { t: 'fill', q: 'Nobody works ___ the weekend here.', answers: ['at', 'on', 'over'], why: '"at the weekend" is British, "on the weekend" American. Both need "the".' },
+            quiz: { t: 'fill', q: 'Nobody works ___ the weekend here.', answers: ['at', 'on', 'over', 'during'], why: '"at the weekend" is British, "on the weekend" American. Both need "the".' },
             review: [
               {
                 t: 'fix',
@@ -1396,9 +1403,9 @@
             avoid: [
               {
                 label: '"mustn\'t" means it is not allowed; here there is only no need',
-                any: ['must not', 'not allowed', 'are not allowed', 'should not'],
+                any: ['must not', 'not allowed to add'],
               },
-              { label: '"It\'s your wish" is an Indian habit: say "it\'s your choice" or "it\'s up to you"', any: ['your wish', 'as you wish'] },
+              { label: '"It\'s your wish" is an Indian habit: say "it\'s your choice" or "it\'s up to you"', any: ['your wish'] },
               { label: '"no need" cannot follow "you": "You don\'t need to"', any: ['you no need'] },
             ],
             bad: ['No, you mustn\'t add them. They\'re optional.', 'You don\'t have to add them. It\'s your wish.', 'You no need to add screenshots.'],
@@ -1448,11 +1455,11 @@
           right: "You don't have to come on Saturday; it is your choice. You mustn't push to main: it is against the rules.",
           inText: ["We mustn't merge after four on a Friday", "We don't have to wait for her", 'Am I allowed to push to my own branch', "You needn't ask about your own branch", "You don't need to", "Don't have to means no need"],
           points: [
-            "\"mustn't\" says no: the thing is against the rules, and you cannot choose. \"You mustn't merge after four on a Friday.\"",
+            "\"mustn't\" says no: the thing is against the rules, and you cannot choose. \"You mustn't merge after four on a Friday.\" In daily talk \"can't\" often does the same job.",
             "\"don't have to\" says there is no need. You can do it if you like, but nobody asks you to: \"You don't have to come on Saturday.\"",
             "\"don't need to\" and \"needn't\" mean the same as \"don't have to\". After \"needn't\" comes the plain verb, with no \"to\": \"You needn't ask.\"",
             "\"You aren't allowed to\" says the same as \"mustn't\". Use it to quote a rule that someone else made: \"We aren't allowed to push to main.\"",
-            "In \"mustn't\" the first t is silent: say \"musn't\", with two parts.",
+            "In \"mustn't\" the first t is silent. It has two parts, with the first one strong: MUS-uhnt.",
           ],
           anim: {
             kind: 'frames',
@@ -1513,8 +1520,8 @@
               k: 'k04',
               t: 'fill',
               q: 'Rohan, you ___ share your password with anyone, not even with me. (it is against the rules)',
-              answers: ["mustn't", "aren't allowed to", "can't"],
-              why: "Sharing it is not allowed, so it is \"mustn't\", or \"aren't allowed to\".",
+              answers: ["mustn't", "aren't allowed to", "can't", 'must never', "shouldn't", 'should never'],
+              why: "Sharing it is not allowed, so it is \"mustn't\", or \"aren't allowed to\". In daily talk many people say \"can't\" here.",
             },
             {
               k: 'k05',
@@ -1580,14 +1587,14 @@
             trap: {
               wrong: "The rules don't allow to merge on a Friday evening.",
               right: "The rules don't allow us to merge on a Friday evening.",
-              note: "\"allow\" needs a person after it: \"allow us to merge\". Or turn it round: \"We aren't allowed to merge.\" It rhymes with \"now\", and the second part is strong: al-LOW.",
+              note: "Before \"to\", \"allow\" needs a person: \"allow us to merge\". Or turn it round: \"We aren't allowed to merge.\" It rhymes with \"now\", and the second part is strong: uh-LOW.",
             },
             quiz: { t: 'choose', q: 'Which one is right?', options: ['Kavita allowed to merge my change.', 'Kavita allowed me to merge my change.'], answer: 1, why: '"allow" needs the person: "allowed me to merge".' },
             review: [
               {
                 t: 'fix',
                 wrong: 'Our IT team does not allow to install anything on the laptops.',
-                answers: ['Our IT team does not allow us to install anything on the laptops.', 'Our IT team does not allow anyone to install anything on the laptops.', 'We are not allowed to install anything on the laptops.'],
+                answers: ['Our IT team does not allow us to install anything on the laptops.', 'Our IT team does not allow anyone to install anything on the laptops.', 'We are not allowed to install anything on the laptops.', 'Our IT team does not allow people to install anything on the laptops.', 'Our IT team does not let us install anything on the laptops.'],
                 why: '"allow" needs a person after it: "allow us to install". Or say "We are not allowed to install".',
               },
               { t: 'stress', w: 'allow', syl: ['al', 'low'], answer: 1 },
@@ -1605,14 +1612,14 @@
             trap: {
               wrong: "It's not compulsory, it's your wish.",
               right: "It's optional.",
-              note: "\"It's your wish\" sounds strange at work. Say \"It's optional\", \"It's up to you\" or \"It's your choice\". The first part is strong: OP-tion-al.",
+              note: "\"It's your wish\" is an Indian habit; elsewhere it can sound cold, like \"do what you like\". Say \"It's optional\", \"It's up to you\" or \"It's your choice\". The first part is strong: OP-shuh-nuhl.",
             },
             quiz: {
               t: 'choose',
               q: 'Is the Saturday training compulsory? Which reply is natural?',
               options: ["No, it's your wish.", "No, it's optional."],
               answer: 1,
-              why: "\"optional\" is the word for \"come if you like\". \"It's your wish\" sounds odd at work.",
+              why: "\"optional\" is the word for \"come if you like\". \"It's your wish\" is an Indian habit that can sound cold elsewhere.",
             },
             review: [
               { t: 'fill', q: 'The phone number is ___ in the form: users can leave it empty.', answers: ['optional'], why: 'A field that users can leave empty is optional.' },
@@ -1632,7 +1639,7 @@
             trap: {
               wrong: 'Use any editor as per your choice.',
               right: "Use any editor. It's your choice.",
-              note: "\"as per your choice\" is office Indian English. Say \"It's your choice\" or \"It's up to you\". \"choice\" is the thing; \"choose\" is the action. One part; it rhymes with \"voice\".",
+              note: "\"as per your choice\" is an Indian office habit. Say \"It's your choice\" or \"It's up to you\". \"choice\" is the thing; \"choose\" is the action. One part; it rhymes with \"voice\".",
             },
             quiz: {
               t: 'choose',
@@ -1663,16 +1670,16 @@
           {
             id: 'neednt',
             w: "needn't",
-            pos: 'short form of "need not"',
+            pos: 'verb',
             syl: ['need', 'nt'],
             stress: 0,
-            means: 'There is no need to; you can, but nobody asks you to.',
+            means: 'The short form of "need not": there is no need to; you can, but nobody asks you to.',
             ex: ["You needn't ask about your own branch.", "You needn't wait for me: start the call."],
             with: ["needn't worry", "needn't wait", "needn't ask"],
             trap: {
               wrong: "You needn't to come on Saturday.",
               right: "You needn't come on Saturday.",
-              note: "\"needn't\" takes the plain verb, with no \"to\". With \"to\", use the longer form: \"You don't need to come.\" The first part is strong: NEED-n't.",
+              note: "\"needn't\" takes the plain verb, with no \"to\". With \"to\", use the longer form: \"You don't need to come.\" It is the short form of \"need not\", and mostly British: American speakers say \"don't need to\". The first part is strong: NEED-uhnt.",
             },
             quiz: {
               t: 'fix',
@@ -1682,7 +1689,7 @@
             },
             review: [
               { t: 'choose', q: 'The tests passed an hour ago, so you ___ run them again.', options: ["needn't", "mustn't"], answer: 0, why: "There is no need, and it is not against any rule: \"needn't\"." },
-              { t: 'fill', q: 'You ___ to book a room: the call is online. (need)', answers: ["don't need"], why: "With \"to\" after it, say \"don't need to\"." },
+              { t: 'fill', q: 'You ___ to book a room: the call is online. (need)', answers: ["don't need", "won't need"], why: "With \"to\" after it, say \"don't need to\"." },
             ],
           },
         ],
@@ -1764,9 +1771,9 @@
                 need: [
                   {
                     label: 'Say there is no need: "You don\'t have to"',
-                    any: ['do not have to', 'do not need to', 'no need to', 'there is no need', 'need not', 'no need'],
+                    any: ['do not have to', 'do not need to', 'no need to', 'there is no need', 'need not', 'no need', 'you do not', 'not necessary'],
                   },
-                  { label: 'Say what is enough: one approval', any: ['approval', 'approve', 'review'] },
+                  { label: 'Say what is enough: one approval', any: ['approval', 'approve', 'approves', 'approved', 'review', 'reviewer'] },
                 ],
                 avoid: [
                   { label: 'Not "you no need" or "no need of": say "You don\'t need to"', any: ['you no need', 'no need of'] },
@@ -1834,7 +1841,7 @@
           inText: ['Nobody pushes straight to main', "You mustn't", 'You have to open a merge request', "You don't have to wait for Kavita", 'you should read rule eight', "there's no need to worry", "I can't do anything"],
           points: [
             "\"no need\" cannot follow \"you\" on its own: it has no verb. Say \"You don't need to come\" or \"There's no need to come.\"",
-            "After \"no need\" comes \"to\" and the plain verb, never \"of\" and the -ing form: \"There's no need to test it.\"",
+            "After \"no need\" comes \"to\" and the plain verb: \"There's no need to test it.\" \"No need of testing it\" is an Indian habit.",
             '"Nobody" already holds the "not", so keep only one: "Nobody should push to main." The same goes for "nothing" and "never".',
             "With \"not\", say \"anything\": \"I can't do anything.\" Without \"not\", say \"nothing\": \"I can do nothing.\" Both are right.",
             "In a set of rules, each word has its own strength. \"must\" and \"have to\" are rules, \"should\" is advice, \"mustn't\" is no, \"don't have to\" is no need.",
@@ -1902,7 +1909,7 @@
                 "You needn't test the text change.",
                 "We needn't test the text change.",
               ],
-              why: 'After "no need" comes "to" and the plain verb: "no need to test", never "no need of testing".',
+              why: 'After "no need" comes "to" and the plain verb: "no need to test". "no need of testing" is an Indian habit.',
             },
             {
               k: 'k06',
@@ -1917,7 +1924,7 @@
               k: 'k09',
               t: 'fix',
               wrong: 'Can I able to merge my branch today?',
-              answers: ['Can I merge my branch today?', 'Am I able to merge my branch today?', 'Am I allowed to merge my branch today?', 'Will I be able to merge my branch today?'],
+              answers: ['Can I merge my branch today?', 'Am I able to merge my branch today?', 'Am I allowed to merge my branch today?', 'Will I be able to merge my branch today?', 'Could I merge my branch today?', 'May I merge my branch today?'],
               why: '"can" and "able" say the same thing. Use one: "Can I merge" or "Am I able to merge".',
             },
             {
@@ -1929,6 +1936,7 @@
                 "You don't have to ask Kavita, but nobody should push to main.",
                 "You needn't ask Kavita, but nobody should push to main.",
                 "There's no need to ask Kavita, but nobody should push to main.",
+                'No need to ask Kavita, but nobody should push to main.',
               ],
               why: "Two changes. \"You no need\" has no verb: \"You don't need to\". And \"nobody\" already says no, so the \"not\" goes.",
             },
@@ -1938,7 +1946,7 @@
           {
             id: 'anything',
             w: 'anything',
-            pos: 'word for any thing',
+            pos: 'pronoun',
             syl: ['an', 'y', 'thing'],
             stress: 0,
             means: 'Any thing at all; used after "not" and in questions.',
@@ -1947,7 +1955,7 @@
             trap: {
               wrong: "I didn't change nothing.",
               right: "I didn't change anything.",
-              note: "English keeps one \"not\" in a sentence. After \"didn't\" or \"can't\", say \"anything\"; or say \"I changed nothing\". The first part is strong: AN-y-thing.",
+              note: "English keeps one \"not\" in a sentence. After \"didn't\" or \"can't\", say \"anything\"; or say \"I changed nothing\". The first part is strong: EN-ee-thing.",
             },
             quiz: { t: 'choose', q: "The logs are clean. I can't see ___ wrong.", options: ['nothing', 'anything'], answer: 1, why: "\"can't\" already says no, so it is \"anything\"." },
             review: [
@@ -1968,7 +1976,7 @@
             trap: {
               wrong: 'I am confusing about the two rules.',
               right: "I'm confused about the two rules.",
-              note: 'The thing that is hard to follow is "confusing". The person who does not understand is "confused". The middle part is strong: con-FU-sing.',
+              note: 'The thing that is hard to follow is "confusing". The person who does not understand is "confused". The middle part is strong: kuhn-FYOO-zing.',
             },
             quiz: { t: 'choose', q: 'After the long call, Asha was ___ about the plan.', options: ['confusing', 'confused'], answer: 1, why: 'Asha is the person who does not understand, so she is "confused".' },
             review: [
@@ -1979,7 +1987,7 @@
           {
             id: 'nobody',
             w: 'nobody',
-            pos: 'word for no person',
+            pos: 'pronoun',
             syl: ['no', 'bod', 'y'],
             stress: 0,
             means: 'No person. It already holds the "not".',
@@ -1988,9 +1996,9 @@
             trap: {
               wrong: 'Nobody should not push to main.',
               right: 'Nobody should push to main.',
-              note: '"nobody" already means "not anybody", so a second "not" turns the rule upside down. It takes "has" and "is", like one person. The first part is strong: NO-bod-y.',
+              note: '"nobody" already means "not anybody", so a second "not" turns the rule upside down. It takes "has" and "is", like one person. The first part is strong: NOH-buh-dee.',
             },
-            quiz: { t: 'fix', wrong: "Nobody didn't reply to my message.", answers: ['Nobody replied to my message.'], why: "\"Nobody\" already says no, so \"didn't\" goes: \"Nobody replied\"." },
+            quiz: { t: 'fix', wrong: "Nobody didn't reply to my message.", answers: ['Nobody replied to my message.', 'Nobody has replied to my message.'], why: "\"Nobody\" already says no, so \"didn't\" goes: \"Nobody replied\"." },
             review: [
               { t: 'choose', q: 'Nobody ___ access to the production database.', options: ['have', 'has'], answer: 1, why: '"Nobody" takes "has", like one person.' },
               { t: 'dictate', say: 'Nobody has to reply after six in the evening.' },
@@ -2006,7 +2014,7 @@
             means: 'A mobile phone; at work, often the one we test the app on.',
             ex: ['The map takes six seconds on my phone.', 'Vidya tests every build on six phones.'],
             with: ['on my phone', 'an old phone', 'test on a phone'],
-            trap: { wrong: 'It works fine in my phone.', right: 'It works fine on my phone.', note: 'An app runs "on" a phone, just as it runs "on" a laptop or "on" the server. One part, with a long o: "fone".' },
+            trap: { wrong: 'It works fine in my phone.', right: 'It works fine on my phone.', note: 'An app runs "on" a phone, just as it runs "on" a laptop or "on" the server. One part, with a long o: FOHN.' },
             quiz: { t: 'choose', q: 'The bug shows up only ___ Android phones.', options: ['in', 'on'], answer: 1, why: 'An app runs "on" a phone.' },
             review: [
               { t: 'fill', q: "The page is slow ___ Sam's old phone.", answers: ['on'], why: 'An app runs "on" a phone.' },
@@ -2021,12 +2029,12 @@
             syl: ['fol', 'low'],
             stress: 0,
             means: 'To do what a rule or a plan says; also to come after something.',
-            ex: ["Follow the rules, and there's no need to ask anyone.", 'We follow the same steps for every release.'],
+            ex: ["Follow the rules, and there's no need to worry.", 'We follow the same steps for every release.'],
             with: ['follow the rules', 'follow the steps', 'easy to follow'],
             trap: {
               wrong: 'PFB the rules for merging.',
               right: 'Here are the rules for merging.',
-              note: '"PFB" (please find below) and "Following are..." come from old office letters. Say "Here are the rules", or "The rules are as follows". The first part is strong: FOL-low.',
+              note: '"PFB" (please find below) and "Following are..." come from old office letters. Say "Here are the rules", or "The rules are as follows". The first part is strong: FOL-oh.',
             },
             quiz: {
               t: 'choose',
@@ -2096,7 +2104,7 @@
       },
     ],
     check: {
-      title: 'Week 11 checkpoint',
+      title: 'Unit 11 test',
       piece: {
         title: 'The rules of your team, for a new joiner',
         ask: "Someone new joins your team on Monday. Write the rules of your team for them, in eight sentences or more. Give two rules with \"must\" or \"have to\", one piece of advice with \"should\", one thing they don't have to do, and one thing they mustn't do. Say one thing new people can do and one thing they can't do yet, then what they will be able to do later. End with something you had to do, or couldn't do, when you were new.",
@@ -2116,7 +2124,7 @@
           { label: 'One "not" only after "nobody"', any: ['nobody should not', 'nobody must not', 'nobody cannot', 'nobody does not'] },
           { label: '"allow us to", never "allow to"', any: ['allow to', 'allows to'] },
           { label: "\"I'm confused\", never \"I am confusing\"", any: ['i am confusing'] },
-          { label: '"stayed late at the office", "merge into main", "the process says"', any: ['stayed back in', 'merge in main', 'as per process', 'as per the process', 'as per the rule'] },
+          { label: '"stayed late at the office" and "the process says", not "stayed back in office" or "as per process"', any: ['stayed back in', 'as per process', 'as per rule'] },
           { label: 'Ask with "Do I have to" or "Were you able to"', begins: ['did you able', 'did i able', 'do we must', 'do i must', 'does he must', 'does she must'] },
         ],
         model: "Welcome to the team. Here are our rules. Every change must go through a merge request, and another developer has to approve it. In the request you have to list your tests and your test phone. You mustn't merge a red build, and you aren't allowed to push straight to the main branch. You don't have to wait for the lead for a small text change: one approval is enough. You should test on a slow network too, because our users often have one. New people can open merge requests from the first day, but they can't merge them. You will be able to merge after your first month. In my first week I had to ask about every rule, so ask me anything.",

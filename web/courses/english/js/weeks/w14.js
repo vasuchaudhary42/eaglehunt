@@ -211,7 +211,7 @@
             trap: {
               wrong: 'I worked at IT services company in Surat.',
               right: 'I worked at an IT services company in Surat.',
-              note: 'One company needs "an". Also, "service-based company" is an Indian label: clear at home, puzzling to a client abroad, so say "an IT services company". The first part is strong, SER-vice, with the "er" of week 9.',
+              note: 'One company needs "an". Also, "service-based company" is an Indian label: clear at home, puzzling to a client abroad, so say "an IT services company". The first part is strong, SER-vice, with the vowel of "work" from unit 9: SUR-vis.',
             },
             quiz: {
               t: 'choose',
@@ -237,7 +237,7 @@
             trap: {
               wrong: 'We store it in database.',
               right: 'We store it in the database.',
-              note: 'Your team has one database that everyone knows, so it takes "the". Engineers often say "the DB" to each other; with a client, say the whole word. The first part is strong: DA-ta-base. Both DAY-ta and DAH-ta are right.',
+              note: 'Your team has one database that everyone knows, so it takes "the". Engineers often say "the DB" to each other; with a client, say the whole word. The first part is strong: DA-ta-base. Both DAY-tuh and DAH-tuh are right.',
             },
             quiz: { t: 'fix', wrong: 'The old prices are still in DB.', answers: ['The old prices are still in the database.', 'The old prices are still in the DB.'], why: 'The one database you both know takes "the": "in the database" (or, between engineers, "in the DB").' },
             review: [
@@ -264,7 +264,7 @@
             trap: {
               wrong: 'The data stores in the cache.',
               right: 'The data is stored in the cache.',
-              note: 'Data does not store anything: something stores it. Say "is stored", or name who does it: "We store the data in the cache." One part, with a long "aw": STORE.',
+              note: 'Data does not store anything: something stores it. Say "is stored", or name who does it: "We store the data in the cache." One part, with a long "aw": STAW.',
             },
             quiz: { t: 'choose', q: 'The session ___ in Redis.', options: ['stores', 'is stored'], answer: 1, why: 'The session does not store anything. It is stored.' },
             review: [
@@ -284,7 +284,7 @@
             trap: {
               wrong: 'The cache is a layer in between of the API and the database.',
               right: 'The cache is a layer between the API and the database.',
-              note: '"between" never takes "of". ("in between" alone is fine in speech: "the cache sits in between".) The first part is strong: LAY-er, often run together until it sounds close to "lair".',
+              note: '"between" never takes "of". ("in between" alone is fine in speech: "the cache sits in between".) The first part is strong: LAY-uh, often run together until it sounds close to "lair".',
             },
             quiz: { t: 'choose', q: 'The cache sits ___ the API and the database.', options: ['in between of', 'between'], answer: 1, why: '"between" takes the two things straight after it, with no "of".' },
             review: [
@@ -362,9 +362,9 @@
                 'are store',
                 'is sended',
                 'are sended',
-                'stores in the database',
-                'stores in the cache',
-                'checks in the api',
+                'data stores in',
+                'data is store',
+                'token checks in the',
               ],
             },
           ],
@@ -408,11 +408,34 @@
               { label: 'Give the day: Thursday', any: ['thursday'] },
             ],
             avoid: [
-              { label: 'The cache did not deploy itself: "the cache was deployed"', any: ['cache deployed', 'it deployed'] },
+              { label: 'The cache did not deploy itself: "the cache was deployed"', any: ['cache deployed to', 'cache deployed on', 'cache deployed test'] },
               { label: 'After "was", the third form: "was deployed", "was put"', any: ['was deploy', 'was test', 'was add'] },
             ],
             bad: ['Cache deployed to test server on Thursday.', 'The cache was deploy on Thursday.', 'It was deployed.'],
             why: 'A thing that something was done to takes "was" and the third form. A day makes the answer useful without a second question.',
+          },
+          {
+            t: 'upgrade',
+            ask: 'To a new engineer, in a design review. He asks about the old search service. Say what has been done to it, and what is being done to it now.',
+            plain: 'Old search service moved to cloud, now rewriting.',
+            answers: [
+              'The old search service has been moved to the cloud, and it is being rewritten now.',
+              'The old search service has been moved to the cloud. It is being rewritten.',
+              'It has been moved to the cloud, and now it is being rewritten.',
+            ],
+            need: [
+              {
+                label: 'What is finished: "has been" + the third form',
+                any: ['has been moved', 'has been migrated', 'has already been moved', 'has already been migrated', 'has now been moved', 'was moved', 'was migrated'],
+              },
+              {
+                label: 'What is going on now: "is being" + the third form',
+                any: ['is being rewritten', 'is now being rewritten', 'is currently being rewritten', 'is being rebuilt', 'is now being rebuilt', 'is being written again', 'are rewriting it', 'is rewriting it'],
+              },
+            ],
+            avoid: [{ label: 'After "been" and "being", the third form: "moved", "rewritten"', any: ['been move', 'been migrate', 'being rewrite', 'being rewrote', 'being rebuild'] }],
+            bad: ['Old search service moved to cloud, now rewriting.', 'The old search service has been move to the cloud, and it is being rewrite.', 'It has been moved.'],
+            why: 'A senior engineer talks about work that is finished and work that is going on. "has been moved" is finished; "is being rewritten" is going on now. Both keep the third form.',
           },
         ],
         story: {
@@ -469,7 +492,7 @@
             "Add \"by\" and a person only when the person matters: \"It was written by Tarun's team.\" Most of the time, leave it out: \"It was tested on Wednesday.\"",
             'For a question, put "was", "were", "is" or "are" before the thing: "When was it deployed?" "Are the logs encrypted?" Never "When it was deployed?"',
             "For \"not\", put it after \"is\", \"are\" or \"was\", and keep the third form: \"Prices are not cached.\" \"It wasn't tested.\"",
-            'A third form that differs from the past stays different here: "It was written", not "It was wrote"; "It was chosen", not "It was chose".',
+            'Use the third form, not the past form: "It was written", not "It was wrote". The same third form follows "has been", "is being" and "can be": "It has been moved." "It is being rewritten." "It can be scaled."',
           ],
           anim: {
             kind: 'frames',
@@ -520,7 +543,7 @@
             },
             { k: 'k02', t: 'choose', q: 'When ___ deployed?', options: ['the fix was', 'did the fix', 'was the fix'], answer: 2, why: 'In a question, "was" comes before the thing: "When was the fix deployed?"' },
             { k: 'k03', t: 'fill', q: 'The bug ___ by Vidya on Tuesday. (find)', answers: ['was found'], why: 'One bug in the past takes "was". The third form of "find" is "found".' },
-            { k: 'k04', t: 'fill', q: 'The prices are not ___. They come live every time. (cache)', answers: ['cached'], why: 'After "are not" the third form stays: "cached", never "cache".' },
+            { k: 'k04', t: 'fill', q: 'The old login page is being ___ in React. (rewrite)', answers: ['rewritten'], why: 'After "is being" comes the third form, as after "is" or "was": "rewritten", never "rewrite" or "rewrote".' },
             { k: 'k05', t: 'fix', wrong: 'The login page tested yesterday.', answers: ['The login page was tested yesterday.', 'We tested the login page yesterday.'], why: 'A page cannot test anything. It was tested: "was" and the third form.' },
             {
               k: 'k06',
@@ -577,9 +600,9 @@
             trap: {
               wrong: 'The prices are fetch live from the price service.',
               right: 'The prices are fetched live from the price service.',
-              note: 'After "are", the third form: "fetched". The -ed is easy to drop because it is quiet: say it as one part with a t at the end, FETCHT, never fetch-ED. The same holds for "checked" (CHECKT) and "pushed" (PUSHT).',
+              note: 'After "are", the third form: "fetched". The -ed is easy to drop because it is quiet: say it as one part with a t at the end, FECHT, never fetch-ED. The same holds for "checked" (CHEKT) and "pushed" (PUUSHT, with the vowel of "book").',
             },
-            quiz: { t: 'choose', q: 'How many parts do you say in "fetched"?', options: ['two', 'one'], answer: 1, why: 'After the "ch" sound, "-ed" is only a t: FETCHT, one part.' },
+            quiz: { t: 'choose', q: 'How many parts do you say in "fetched"?', options: ['two', 'one'], answer: 1, why: 'After the "ch" sound, "-ed" is only a t: FECHT, one part.' },
             review: [
               { t: 'fill', q: 'The prices are ___ from the price service every time. (fetch)', answers: ['fetched'], why: 'After "are" comes the third form: "fetched".' },
               { t: 'dictate', say: 'The hotels are fetched again when the map moves.' },
@@ -598,7 +621,7 @@
             trap: {
               wrong: 'We encoded the card numbers, so nobody can read them.',
               right: 'We encrypted the card numbers, so nobody can read them.',
-              note: 'Encoded data, such as Base64, can be read by anyone: it is not secret. Only encrypted data needs a key. The second part is strong: en-CRYPT, and "encrypted" is en-CRIP-tid.',
+              note: 'Encoded data, such as Base64, can be read by anyone: it is not secret. Only encrypted data needs a key. The second part is strong: en-CRYPT, and "encrypted" is en-KRIP-tid.',
             },
             quiz: { t: 'choose', q: 'Base64 data is ___.', options: ['only encoded', 'encrypted'], answer: 0, why: 'Anyone can turn Base64 back into the data. It has no key, so it is only encoded.' },
             review: [
@@ -616,7 +639,7 @@
             means: 'To start something, such as a build, a job or an alert.',
             ex: ['A change to a hotel triggers a cache clear.', 'A merge to main triggers the build.'],
             with: ['trigger a build', 'trigger the job', 'trigger an alert'],
-            trap: { wrong: 'Please trigger to the job.', right: 'Please trigger the job.', note: '"trigger" takes the thing straight after it, with no "to". The first part is strong: TRIG-ger.' },
+            trap: { wrong: 'Please trigger to the job.', right: 'Please trigger the job.', note: '"trigger" takes the thing straight after it, with no "to". The first part is strong: TRIG-uh.' },
             quiz: { t: 'fix', wrong: 'Can you trigger to the deploy?', answers: ['Can you trigger the deploy?'], why: 'No "to" after "trigger": the thing comes straight after it.' },
             review: [
               { t: 'stress', w: 'trigger', syl: ['trig', 'ger'], answer: 0 },
@@ -669,18 +692,17 @@
         },
         write: {
           title: 'The history of one part',
-          ask: 'Pick one part of your system and write four sentences about it. Give its start: a date, and a team with "by". Then add one later change, and one thing never done to it, such as "Prices are not cached."',
+          ask: 'Pick one part of your system and write four sentences about it. Give its start: a date, and a team with "by". Then add one later change, and one thing never done to it, such as "Prices are not cached" or "Passwords are never logged".',
           min: 4,
           need: [
-            { label: '"was" or "were" + a third form + "by"', re: '\\b(was|were) (\\w+ed|built|written|made|done|chosen|run|set|given|taken|begun|found|put) by\\b' },
-            { label: '"not" with is, are, was or were + a third form', re: '\\b(is|are|was|were) not (\\w+ed|built|written|sent|kept|done|run|shown|made|given|taken|put|set)\\b' },
+            { label: '"was" or "were" + a third form + "by"', re: '\\b(was|were) (\\w+ )?(\\w+ed|built|written|made|done|chosen|run|set|given|taken|begun|found|put|sent|kept|drawn)( \\w+){0,4} by\\b' },
+            { label: '"not" or "never" with is, are, was or were + a third form', re: '\\b(is|are|was|were) (not|never) (\\w+ed|built|written|sent|kept|done|run|shown|made|given|taken|put|set|held|read|seen)\\b' },
           ],
           avoid: [
             {
               label: 'No plain verb or past form after "was", "is" or "are"',
               any: ['was wrote', 'were wrote', 'was send', 'were send', 'is send', 'are send', 'was sended', 'was build', 'were build', 'was write', 'was chose', 'is not cache', 'are not cache', 'was not test'],
             },
-            { label: 'A question starts with "was", "is" or a question word and "was"', begins: ['why it was', 'why it is', 'why they were', 'why the'] },
           ],
           model: 'Our payment service was built in 2022. It was written by a team in Bengaluru. Last year a retry was added for failed payments. Card numbers are not stored in our database.',
         },
@@ -761,7 +783,7 @@
             {
               t: 'choose',
               q: 'Who owns the price service?',
-              options: ['Tarun', 'The backend team', 'Vikram'],
+              options: ["Tarun's auth team", 'The backend team', "Sam's new engineer"],
               answer: 1,
               why: 'The note says: "The price service, which the backend team owns, sends live prices." Tarun owns the auth service.',
             },
@@ -961,7 +983,7 @@
             trap: {
               wrong: 'The map module is having two functions.',
               right: 'The map module has two functions.',
-              note: '"has" here is about what the module holds, not an action going on, so no "is having". Say it MOD-yool or MOJ-ool, strong first, never mo-DULE.',
+              note: '"has" here is about what the module holds, not an action going on, so no "is having". Say it MOD-yool or MOJ-ool, strong first, never mod-YOOL.',
             },
             quiz: { t: 'choose', q: 'The search module ___ three files.', options: ['is having', 'has'], answer: 1, why: 'The module holds three files; nothing is going on now. Say "has".' },
             review: [
@@ -1143,7 +1165,7 @@
             {
               t: 'choose',
               q: 'How does Vikram explain the database today?',
-              options: ['At a whiteboard', 'On a call, with words only', 'In a one-page note'],
+              options: ['At a whiteboard, box by box', 'On a call, with words only', 'In a one-page note for Sam'],
               answer: 1,
               why: "There is no whiteboard today, only words: it is a call with Sam's new engineer.",
             },
@@ -1300,9 +1322,9 @@
             trap: {
               wrong: 'Add a colum for the price.',
               right: 'Add a column for the price.',
-              note: 'Written with an n at the end, but the n is silent: KOL-um. Some write "colum" because of the sound; others say the n because of the spelling. The first part is strong.',
+              note: 'Written with an n at the end, but the n is silent: KOL-uhm. Some write "colum" because of the sound; others say the n because of the spelling. The first part is strong.',
             },
-            quiz: { t: 'choose', q: 'How do you say "column"?', options: ['KOL-um, with no n sound', 'KOL-umn, with an n at the end'], answer: 0, why: 'The n of "column" is written but never said, as in "autumn".' },
+            quiz: { t: 'choose', q: 'How do you say "column"?', options: ['KOL-uhm, with no n sound', 'KOL-uhmn, with an n at the end'], answer: 0, why: 'The n of "column" is written but never said, as in "autumn".' },
             review: [
               { t: 'stress', w: 'column', syl: ['col', 'umn'], answer: 0 },
               { t: 'fill', q: 'Sort the report by the date ___. (the part that runs from top to bottom)', answers: ['column'], why: 'A column runs down a table and holds one kind of detail. Spell it with the silent n.' },
@@ -1455,25 +1477,42 @@
         use: [
           {
             t: 'build',
-            start: 'We build it.',
-            why: 'Each step gets one order word and its own full action: "First", then "then", then "finally". "then after" and "at last" do not fit a list.',
+            start: 'First, we build it.',
+            why: 'Each step gets one order word and its own full action: "First" (or "Firstly"), then "then", then "after that", then "finally". Doubling them ("then after", "after that then") adds nothing, and "at last" is for a long wait.',
             steps: [
-              { add: 'First', answers: ['First, we build it.', 'First we build it.'], bad: ['At first, we build it.', 'Firstly first, we build it.'] },
               {
                 add: 'then we test it',
-                answers: ['First, we build it, then we test it.', 'First, we build it, and then we test it.'],
+                answers: ['First, we build it, then we test it.', 'First, we build it, and then we test it.', 'Firstly, we build it, then we test it.', 'Firstly, we build it, and then we test it.'],
                 bad: ['First, we build it, then after we test it.', 'First, we build it, then after test.'],
               },
               {
-                add: 'finally we deploy it',
+                add: 'after that we deploy it',
                 answers: [
-                  'First, we build it, then we test it, and finally we deploy it.',
-                  'First, we build it, then we test it, finally we deploy it.',
-                  'First, we build it, and then we test it, and finally we deploy it.',
+                  'First, we build it, then we test it, and after that we deploy it.',
+                  'First, we build it, then we test it, after that we deploy it.',
+                  'First, we build it, and then we test it, and after that we deploy it.',
+                  'First, we build it, and then we test it, after that we deploy it.',
+                  'Firstly, we build it, then we test it, and after that we deploy it.',
+                  'Firstly, we build it, then we test it, after that we deploy it.',
+                ],
+                bad: ['First, we build it, then we test it, after that then we deploy it.', 'First, we build it, then we test it, then after that we deploy.'],
+              },
+              {
+                add: 'finally we tell the client',
+                answers: [
+                  'First, we build it, then we test it, after that we deploy it, and finally we tell the client.',
+                  'First, we build it, then we test it, after that we deploy it, finally we tell the client.',
+                  'First, we build it, then we test it, and after that we deploy it, and finally we tell the client.',
+                  'First, we build it, then we test it, and after that we deploy it, finally we tell the client.',
+                  'First, we build it, and then we test it, and after that we deploy it, and finally we tell the client.',
+                  'First, we build it, and then we test it, after that we deploy it, and finally we tell the client.',
+                  'First, we build it, and then we test it, after that we deploy it, finally we tell the client.',
+                  'Firstly, we build it, then we test it, after that we deploy it, and finally we tell the client.',
+                  'Firstly, we build it, then we test it, and after that we deploy it, and finally we tell the client.',
                 ],
                 bad: [
-                  'First, we build it, then we test it, at last we deploy it.',
-                  'First, we build it, then we test it, then after finally we deploy it.',
+                  'First, we build it, then we test it, after that we deploy it, at last we tell the client.',
+                  'First, we build it, then we test it, after that we deploy it, and finally we tell to the client.',
                 ],
               },
             ],
@@ -1518,7 +1557,7 @@
         pattern: {
           id: 'first-then',
           name: 'First, then, after that, finally',
-          short: 'one order word for each step: first, then, after that, next, finally',
+          short: 'one order word for each step: first (or firstly), then, after that, next, finally',
           from: 'After that, the search service looks in the cache.',
           wrong: 'First we will build then after test. After that then we deploy. At last we close the ticket.',
           right: 'First we build it, then we test it. After that we deploy it. Finally we close the ticket.',
@@ -1530,11 +1569,11 @@
             'Afterwards, the app draws only the pins on the screen',
           ],
           points: [
-            'Give each step one order word: "First", "Then", "After that", "Next", "Finally". One is enough: "then after" says the same thing twice.',
+            'Give each step one order word: "First", "Then", "After that", "Next", "Finally". One is enough: "then after" and "after that then" say the same thing twice.',
             '"Finally" (or "Lastly") starts the last step of a list. "At last" means "after a long wait": "At last, the build is green."',
             '"Afterwards" stands alone, at the start or at the end: "We deploy it afterwards." Before a thing, use "after": "after the review".',
             'Say each step as a full sentence with its own action: "First we build it, then we test it." Not "First build then after test."',
-            'Before a step, "next" needs "the": "in the next step". Or start the sentence with it: "Next, the API checks the token."',
+            '"First" and "Firstly" are both right for the first step; "First" is shorter and more usual in speech. "At first" is different. It means "in the beginning, before a change": "At first the build failed."',
           ],
           anim: {
             kind: 'frames',
@@ -1588,24 +1627,24 @@
             {
               k: 'k02',
               t: 'choose',
-              q: 'Priya lists the release steps. Which is the last one?',
-              options: ['At last, we close the ticket.', 'Finally, we close the ticket.'],
-              answer: 1,
-              why: '"Finally" starts the last step of a list. "At last" means "after a long wait".',
+              q: 'Priya lists the release steps. Which opening does not fit the first step?',
+              options: ['At first, we pull the latest code.', 'Firstly, we pull the latest code.', 'First, we pull the latest code.'],
+              answer: 0,
+              why: '"First" and "Firstly" both start a list. "At first" means "in the beginning, before a change": "At first the build failed; now it passes."',
             },
             { k: 'k03', t: 'fill', q: 'First, Asha writes the test. ___ that, she writes the code.', answers: ['After'], why: '"After that" is one order word for the next step.' },
             {
               k: 'k04',
               t: 'order',
               tiles: ['then', 'first', 'we', 'build', 'it', 'test', 'it', 'we'],
-              answers: ['First we build it, then we test it.', 'First we test it, then we build it.'],
+              answers: ['First we build it, then we test it.', 'First we test it, then we build it.', 'We build it first, then we test it.', 'We test it first, then we build it.'],
               why: 'Each step is a full sentence with its own action, and each step has one order word.',
             },
             {
               k: 'k05',
               t: 'fix',
               wrong: 'After that then we send the build to Vidya.',
-              answers: ['After that, we send the build to Vidya.', 'Then we send the build to Vidya.'],
+              answers: ['After that, we send the build to Vidya.', 'Then we send the build to Vidya.', 'Next, we send the build to Vidya.', 'Afterwards, we send the build to Vidya.', 'We then send the build to Vidya.'],
               why: '"After that" and "then" mean the same here. Keep one of them.',
             },
             {
@@ -1635,6 +1674,12 @@
                 'First we run the tests, and then we merge the branch.',
                 'First we run the tests. After that, we merge the branch.',
                 'First we run the tests, and after that we merge the branch.',
+                'First we run the tests, and afterwards we merge the branch.',
+                'First we run the tests, afterwards we merge the branch.',
+                'Firstly we run the tests, then we merge the branch.',
+                'Firstly we run the tests, and then we merge the branch.',
+                'We run the tests first, then we merge the branch.',
+                'We run the tests first, and then we merge the branch.',
               ],
               why: '"then after" says the same thing twice. Keep "then", or use "after that".',
             },
@@ -1642,7 +1687,7 @@
               k: 'k10',
               t: 'fix',
               wrong: 'In last step, the result is send back to the app.',
-              answers: ['In the last step, the result is sent back to the app.', 'Finally, the result is sent back to the app.'],
+              answers: ['In the last step, the result is sent back to the app.', 'Finally, the result is sent back to the app.', 'In the final step, the result is sent back to the app.', 'Lastly, the result is sent back to the app.', 'In the last step, the result is sent to the app.', 'In the last step, the result is returned to the app.'],
               why: 'A step in a list needs "the": "in the last step". And after "is", the action takes its third form: "is sent".',
             },
           ],
@@ -1685,7 +1730,7 @@
             trap: {
               wrong: 'Afterwards the review, we merge the branch.',
               right: 'After the review, we merge the branch.',
-              note: '"After" goes before a thing: "after the review". "Afterwards" stands alone, at the start or the end. Strong on the first part: AF-ter-wards.',
+              note: '"After" goes before a thing: "after the review". "Afterwards" stands alone, at the start or the end (American English also says "afterward"). Strong on the first part: AF-tuh-wuhdz.',
             },
             quiz: {
               t: 'choose',
@@ -1727,10 +1772,10 @@
           {
             id: 'next',
             w: 'next',
-            pos: 'adjective',
+            pos: 'adjective and adverb',
             syl: ['next'],
             stress: 0,
-            means: 'Coming straight after this one: the next step, the next build.',
+            means: 'Coming straight after this one: the next step, the next build. Alone, it means "after this": "What happens next?"',
             ex: ['What happens next?', 'In the next step, the API checks the token.'],
             with: ['the next step', 'what happens next', 'next week'],
             trap: {
@@ -1767,7 +1812,7 @@
             trap: {
               wrong: 'The jobs run sequence wise.',
               right: 'The jobs run in sequence.',
-              note: '"wise" after a word is an Indian habit. Say "in sequence" or "in order"; "in a sequential manner" is correct, but long and stiff. Strong on the first part: SE-quence, said SEE-kwens.',
+              note: '"wise" after a word is an Indian habit. Say "in sequence" or "in order"; "in a sequential manner" is correct, but long and stiff. Strong on the first part: SE-quence, said SEE-kwuhns.',
             },
             quiz: { t: 'choose', q: 'Which sounds natural in a stand-up?', options: ['The jobs run in a sequential manner.', 'The jobs run in sequence.'], answer: 1, why: '"in sequence" says the same thing in two words.' },
             review: [
@@ -1804,12 +1849,12 @@
         },
         write: {
           title: 'From your laptop to the test server',
-          ask: 'Take a change from your laptop to the test server in your team, step by step, in four or five sentences. Use "First", "Then" or "After that", and "Finally".',
+          ask: 'Take a change from your laptop to the test server in your team, step by step, in four or five sentences. Use "First" (or "Firstly"), "Then" or "After that", and "Finally".',
           min: 4,
           need: [
-            { label: 'Start the first step with "First"', any: ['first'] },
+            { label: 'Start the first step with "First" or "Firstly"', any: ['first', 'firstly'] },
             { label: '"Then", "Next" or "After that" for a middle step', re: '\\b(then|next|after that)\\b' },
-            { label: '"Finally" for the last step', any: ['finally'] },
+            { label: '"Finally" or "Lastly" for the last step', any: ['finally', 'lastly'] },
           ],
           avoid: [
             { label: 'One order word per step: not "after that then"', any: ['after that then'] },
@@ -1874,7 +1919,7 @@
               'As soon as a hotel will change, its results are cleared.',
               'Results are cleared.',
             ],
-            why: 'The moment word takes the present, even for tomorrow, and the half after it needs no "then". The results are cleared by the system.',
+            why: 'The moment word takes the present, even for a step still to come, and the half after it needs no "then". The results are cleared by the system.',
           },
           {
             t: 'role',
@@ -1914,7 +1959,7 @@
                   },
                   { label: 'Say where it goes next: the search service', any: ['search service'] },
                 ],
-                avoid: [{ label: '"is checked", not "is check"; a token does not check itself', any: ['is check', 'token checks'] }],
+                avoid: [{ label: '"is checked", not "is check"; a token does not check itself', any: ['token is check', 'is check in', 'token checks in'] }],
                 model: 'Once it reaches the API, the token is checked. Then the request is passed to the search service.',
                 bad: ['Token is check, then search.', 'The token checks in the API and the search service gets it.'],
               },
@@ -1928,7 +1973,7 @@
                   },
                   { label: 'Name the live prices', any: ['price', 'prices'] },
                 ],
-                avoid: [{ label: '"before we send it" or "before sending it", never "before to send"', any: ['before to'] }],
+                avoid: [{ label: '"before we send it" or "before sending it", never "before to send"', any: ['before to send', 'before to return', 'before to go', 'before to give', 'before to show', 'before to pass', 'before to reply'] }],
                 model: 'Before the result is sent back, the hotels are combined with the live prices.',
                 bad: ['Before to send, we add prices.', 'The hotels go back to the app.'],
               },
@@ -1953,7 +1998,7 @@
             'After the *call, | Vikram *turns to *Neha.',
             "\"Two *weeks ago, | I *couldn't say *any of that.\"",
             '*Kavita *stops at their *desk.',
-            '"*Next week | is *release week. | On *Tuesday evening, | *ten percent of users | get the *map."',
+            '"*Next week | is *release week. | On *Tuesday evening, | *ten per cent of users | get the *map."',
           ],
           questions: [
             {
@@ -1965,10 +2010,10 @@
             },
             {
               t: 'choose',
-              q: 'When do ten percent of users get the map?',
+              q: 'When do ten per cent of users get the map?',
               options: ['On Monday morning', 'On Tuesday evening', 'On Friday at noon'],
               answer: 1,
-              why: 'Kavita says: "On Tuesday evening, ten percent of users get the map."',
+              why: 'Kavita says: "On Tuesday evening, ten per cent of users get the map."',
             },
           ],
         },
@@ -1987,7 +2032,7 @@
           ],
           points: [
             '"Once" and "as soon as" join two steps: the second starts when the first is done. "Once the build is green, we merge it."',
-            'After once, as soon as, before and after, say the step in the present, even for tomorrow: "as soon as it reaches the API", never "will reach".',
+            'After once, as soon as, before and after, the step stays in the present, even when it is still to come. Say "as soon as it reaches the API", never "will reach".',
             'When "before" or "after" starts a full sentence, the other half needs no "then": "After the token is checked, the request is sent."',
             '"Before to send" is never right. Say "before we send it", or use the -ing form: "before sending it".',
             'Either half can be "is ___ed": "Once the request is checked, it is passed to the search service."',
@@ -2053,7 +2098,7 @@
               k: 'k05',
               t: 'fix',
               wrong: 'Before to deploy, we take a backup of the database.',
-              answers: ['Before we deploy, we take a backup of the database.', 'Before deploying, we take a backup of the database.', 'Before we deploy it, we take a backup of the database.'],
+              answers: ['Before we deploy, we take a backup of the database.', 'Before deploying, we take a backup of the database.', 'Before we deploy it, we take a backup of the database.', 'Before deploying it, we take a backup of the database.', 'Before a deploy, we take a backup of the database.', 'Before deployment, we take a backup of the database.', 'Before the deployment, we take a backup of the database.', 'We take a backup of the database before we deploy.', 'We take a backup of the database before deploying.'],
               why: '"Before to" is never right. Use a full sentence ("before we deploy") or the -ing form ("before deploying").',
             },
             {
@@ -2077,14 +2122,14 @@
               k: 'k09',
               t: 'fix',
               wrong: 'After the build finishes, then we deploy it.',
-              answers: ['After the build finishes, we deploy it.', 'After the build has finished, we deploy it.', 'After the build finishes, we will deploy it.'],
+              answers: ['After the build finishes, we deploy it.', 'After the build has finished, we deploy it.', 'After the build finishes, we will deploy it.', 'After the build is finished, we deploy it.', 'Once the build finishes, we deploy it.', 'The build finishes, then we deploy it.', 'We deploy it after the build finishes.'],
               why: '"After" already gives the order. A "then" in the other half says it twice.',
             },
             {
               k: 'k10',
               t: 'fix',
               wrong: 'Once the API will check the token, then the request is pass to the search service.',
-              answers: ['Once the API checks the token, the request is passed to the search service.', 'Once the API has checked the token, the request is passed to the search service.'],
+              answers: ['Once the API checks the token, the request is passed to the search service.', 'Once the API has checked the token, the request is passed to the search service.', 'Once the API checks the token, the request passes to the search service.', 'The request is passed to the search service once the API checks the token.', 'The request is passed to the search service once the API has checked the token.'],
               why: 'Three things: no "will" after "once", no "then" in the other half, and "is passed", with the third form.',
             },
           ],
@@ -2093,23 +2138,23 @@
           {
             id: 'once',
             w: 'once',
-            pos: 'adverb',
+            pos: 'adverb and conjunction',
             syl: ['once'],
             stress: 0,
             means: 'One time; or, at the start of a sentence, as soon as: "Once the request reaches the API..."',
             ex: ['Once the request reaches the API, the token is checked.', 'We run the full tests once a day.'],
             with: ['once a day', 'only once', 'once it is done'],
             trap: {
-              wrong: 'Please check the logs once.',
-              right: 'Could you check the logs, please?',
-              note: '"Check it once" is an Indian habit for a soft request. Outside India "once" means one time, so it sounds like "check it only one time". For a polite request, use "Could you ..., please?" One part, said "wuns".',
+              wrong: 'Once the build will finish, we merge it.',
+              right: 'Once the build finishes, we merge it.',
+              note: 'No "will" after "once". A second point: "Please check it once" is an Indian habit for a soft request. It is understood in India, but abroad "once" means one time only, so it can be misread. For a soft request, say "Could you check it, please?" One part, said WUNS.',
             },
             quiz: {
               t: 'choose',
-              q: 'Asha wants Rohan to look at her merge request. What does she say?',
+              q: 'Asha asks a colleague in London to look at her merge request. Which line can he not misread?',
               options: ['Please see my merge request once.', 'Could you look at my merge request, please?'],
               answer: 1,
-              why: '"once" means one time. A polite request takes "Could you ..., please?"',
+              why: '"Please see it once" is an Indian habit for a soft request. Abroad, "once" means one time only. "Could you ..., please?" is clear everywhere.',
             },
             review: [
               { t: 'choose', q: 'Once the build ___ green, we merge it.', options: ['will turn', 'turns'], answer: 1, why: 'After "once", the step takes the present, never "will".' },
@@ -2216,13 +2261,13 @@
           id: 'noun-verb',
           part: 3,
           tip: 'Now both forms meet in one sentence. Move the beat as the job of the word changes: "We exPORT them every night, and the EXport holds every request."',
-          inText: ['export', 'reaches', 'request', 'result', 'combined', 'receives', 'displays', 'explanation', 'results', 'release', 'percent', 'Tuesday'],
+          inText: ['export', 'reaches', 'request', 'result', 'combined', 'receives', 'displays', 'explanation', 'results', 'release', 'per cent', 'Tuesday'],
           pairs: [
             { t: 'stress', w: 'explanation', syl: ['ex', 'pla', 'na', 'tion'], answer: 2 },
             { t: 'stress', w: 'receives', syl: ['re', 'ceives'], answer: 1 },
             { t: 'stress', w: 'displays', syl: ['dis', 'plays'], answer: 1 },
             { t: 'stress', w: 'combined', syl: ['com', 'bined'], answer: 1 },
-            { t: 'stress', w: 'percent', syl: ['per', 'cent'], answer: 1 },
+            { t: 'stress', w: 'per cent', syl: ['per', 'cent'], answer: 1 },
             { t: 'stress', w: 'request', syl: ['re', 'quest'], answer: 1 },
             {
               t: 'choose',
@@ -2251,7 +2296,7 @@
               label: 'No "will" straight after once, as soon as, before or after',
               any: ['once it will', 'once we will', 'once the user will', 'as soon as it will', 'as soon as we will', 'before it will', 'before we will', 'after it will', 'after we will'],
             },
-            { label: '"before to" is never right', any: ['before to'] },
+            { label: '"before to send" is never right: "before we send it" or "before sending it"', any: ['before to send', 'before to deploy', 'before to release', 'before to merge', 'before to start', 'before to push', 'before to check', 'before to test', 'before to save', 'before to run', 'before to show', 'before to return'] },
             { label: '"explanation" has no i after the a', any: ['explaination'] },
           ],
           model: 'Once a user taps Pay, the order is saved in the database. As soon as the payment service answers, the order status is updated. Before we send the receipt, the amount is checked again. After the receipt is sent, the user sees a thank-you page.',
@@ -2275,25 +2320,25 @@
       },
     ],
     check: {
-      title: 'Week 14 checkpoint',
+      title: 'Unit 14 test',
       piece: {
         title: 'How your system works',
-        ask: 'A new engineer joins the team that uses your system. Explain how it works, in eight sentences or more. Name the parts and the job of each: two of them with "that", "which" or "who". Give three steps with "is" or "are" and the third form ("is sent", "are stored"). Add one piece of history with "was" or "were" and "by" ("It was built by..."). Put the steps in order with "First", "Then" and "Finally".',
+        ask: 'A new engineer joins the team that uses your system. Explain how it works, in eight sentences or more. Name the parts and the job of each: two of them with "that", "which" or "who". Give three steps with "is" or "are" and the third form ("is sent", "are stored"). Add one piece of history with "was" or "were" and "by" ("It was built by..."). Put the steps in order with "First" (or "Firstly"), "Then" and "Finally".',
         min: 8,
         need: [
           { label: '"is" or "are" + a third form, three times', re: '(\\b(is|are) ((not|never|only|then|also|first|always) )?(\\w+ed|sent|kept|written|run|built|done|shown|given|taken|put|read|found|held|split)\\b.*){3}' },
-          { label: '"was" or "were" + a third form + "by"', re: '\\b(was|were) (\\w+ed|built|written|made|done|chosen|run|set|given|taken|begun|found|put|sent|kept|drawn) by\\b' },
+          { label: '"was" or "were" + a third form + "by"', re: '\\b(was|were) (\\w+ )?(\\w+ed|built|written|made|done|chosen|run|set|given|taken|begun|found|put|sent|kept|drawn)( \\w+){0,4} by\\b' },
           { label: 'Two parts or people with "that", "which" or "who" and an action', re: '(\\b\\w+ (that|which|who) \\w+s\\b.*){2}' },
-          { label: '"First" for the first step', any: ['first'] },
-          { label: '"Then" or "After that" for a middle step', any: ['then', 'after that'] },
-          { label: '"Finally" for the last step', any: ['finally'] },
+          { label: '"First" or "Firstly" for the first step', any: ['first', 'firstly'] },
+          { label: '"Then", "Next" or "After that" for a middle step', any: ['then', 'next', 'after that'] },
+          { label: '"Finally" or "Lastly" for the last step', any: ['finally', 'lastly'] },
         ],
         avoid: [
           {
             label: 'The third form after is, are, was or were: "is sent", "was written"',
             any: ['is send', 'are send', 'is store', 'are store', 'is write', 'was wrote', 'were wrote', 'was send', 'were send', 'is sended', 'was sended', 'was build', 'were build'],
           },
-          { label: 'Data does not store itself: "is stored in the database"', any: ['stores in the database', 'stores in the cache'] },
+          { label: 'Data does not store itself: "is stored in the database"', any: ['data stores in', 'data is store'] },
           {
             label: '"who" for people, "that" or "which" for things',
             any: ['the service who', 'the server who', 'the app who', 'the system who', 'the module who', 'the developer which', 'the engineer which', 'the person which', 'the tester which'],

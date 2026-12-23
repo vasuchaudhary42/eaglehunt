@@ -7,32 +7,50 @@
   const T = {
     // Week 1, day 5: present simple
     'he-works': { kind: 'time', frames: [
-      { tab: 'Every day', say: 'Vikram fixes two or three bugs a day.', note: 'A habit: it happens again and again, before now, now and after now. After he or she, the verb takes -s: fixes.', marks: [{ k: 'many', from: -4, to: 4, label: 'every day' }] },
+      { tab: 'Every day', say: 'He fixes two or three bugs a day.', note: 'A habit: it happens again and again, before now, now and after now. After he or she, the verb takes -s: fixes.', marks: [{ k: 'many', from: -4, to: 4, label: 'every day' }] },
       { tab: 'Always true', say: 'Kavita manages the backend team.', note: 'A fact about her job. It was true last month and it is true next month: manages.', marks: [{ k: 'span', from: -4, to: 4, label: 'true for a long time' }] },
       { tab: 'Evenings', say: 'Every evening he updates the status of his tasks.', note: 'Words like "every evening" say it is a habit. The plain verb fits, with -s for he: updates.', marks: [{ k: 'many', from: -3, to: 3, label: 'every evening' }] },
     ] },
     // Week 2, day 11: "I work" or "I'm working"
     'now-or-always': { kind: 'time', frames: [
       { tab: 'Usually', say: 'Vikram usually works on the search page.', note: 'His normal job, true week after week. The dots are his usual days: works.', marks: [{ k: 'many', from: -4, to: 4, label: 'usually' }] },
-      { tab: 'This week', say: 'This week he is working on the payment page.', note: 'Going on around now, for a short time, and then it stops: is working.', marks: [{ k: 'span', from: -1, to: 1, label: 'this week only' }] },
-      { tab: 'Both', say: 'He usually works on search, but now he is working on payments.', note: 'The dots are his normal weeks; the bar is this week. One sentence can hold both.', marks: [{ k: 'many', from: -4, to: 4 }, { k: 'span', from: -1, to: 1, label: 'right now' }] },
+      { tab: 'This week', say: 'Currently he is working on the payment page with Kavita.', note: 'Going on around now, for a short time, and then it stops: is working.', marks: [{ k: 'span', from: -1, to: 1, label: 'this week only' }] },
+      { tab: 'Both', say: 'He usually works on search. Currently he is working on the payment page.', note: 'The dots are his normal weeks; the bar is this week. The two forms sit side by side.', marks: [{ k: 'many', from: -4, to: 4 }, { k: 'span', from: -1, to: 1, label: 'right now' }] },
     ] },
     // Week 2, day 12: know, need, want
     'know-not-ing': { kind: 'time', frames: [
-      { tab: 'Doing', say: 'I am fixing the payment form this week.', note: 'An action going on now: am fixing. It has a start and an end.', marks: [{ k: 'span', from: -1, to: 1, label: 'fixing it' }] },
-      { tab: 'Knowing', say: 'I know the reason for two of the bugs.', note: 'know is a state, not an action. Even right now, say "I know", never "I am knowing".', marks: [{ k: 'span', from: -2, to: 3, label: 'I know' }] },
+      { tab: 'Doing', say: "This week I'm working on the payment form with Kavita.", note: 'An action going on now: am working. It has a start and an end.', marks: [{ k: 'span', from: -1, to: 1, label: 'working on it' }] },
+      { tab: 'Knowing', say: 'I know the reason for two of them.', note: 'know is a state, not an action. Even right now, say "I know", never "I am knowing".', marks: [{ k: 'span', from: -2, to: 3, label: 'I know' }] },
       { tab: 'Needing', say: 'I need thirty minutes with Varsha.', note: 'need, want, have and understand work the same way: the plain verb, even about now.', marks: [{ k: 'span', from: -1, to: 2, label: 'I need it' }] },
     ] },
     // Week 4, day 19: the past with -ed
     'past-ed': { kind: 'time', frames: [
       { tab: 'Yesterday', say: 'Yesterday Tarun changed the value in the config file.', note: 'A finished action at a past time. It is over, and the time is over: changed.', marks: [{ k: 'point', at: -2, label: 'yesterday' }] },
       { tab: 'Afternoon', say: 'I tested the payment page the whole afternoon.', note: 'A past action can take time too. It still ended before now, so the verb takes -ed.', marks: [{ k: 'span', from: -3, to: -2, label: 'the whole afternoon' }] },
-      { tab: 'In order', say: 'We deployed the fix, and I closed the third bug.', note: 'Two finished actions, one after the other. Tell them in the order they happened.', marks: [{ k: 'point', at: -3, label: 'deployed' }, { k: 'point', at: -2, label: 'closed' }] },
+      { tab: 'In order', say: 'We deployed the fix to the test server at five.', note: 'A finished action with a clock time. Then: "I closed the third bug." Tell finished actions in the order they happened.', marks: [{ k: 'point', at: -3, label: 'deployed at five' }, { k: 'point', at: -2, label: 'closed the bug' }] },
+    ] },
+    // Week 4, day 20: was, were
+    'was-were': { kind: 'time', frames: [
+      { tab: 'Was', say: 'The reason was only a wrong value in a config file.', note: 'How something was at a past time. Tarun changed the value, so this is over: was.', marks: [{ k: 'span', from: -4, to: -2, label: 'until Monday' }] },
+      { tab: 'Were', say: 'Were you worried?', note: 'A feeling at a past time, over now. "you" takes were, and it comes first to ask.', marks: [{ k: 'span', from: -3, to: -2, label: 'before the fix' }] },
+      { tab: 'Then, now', say: 'The fix was small.', note: 'Looking back from the review: was. The same thing about now takes is: "The fix is small."', marks: [{ k: 'point', at: -2, label: 'Monday' }] },
     ] },
     // Week 4, day 21: went, found, sent
     'past-forms-1': { kind: 'time', frames: [
       { tab: 'Went', say: "Last Wednesday I went to Tarun's desk.", note: 'The same finished point on the line. Only the form is new: go becomes went.', marks: [{ k: 'point', at: -3, label: 'last Wednesday' }] },
       { tab: 'Found', say: 'We read the config together and found the cause.', note: 'Two finished actions: read, then found. Each verb has its own past form, so learn them in pairs.', marks: [{ k: 'point', at: -2, label: 'read' }, { k: 'point', at: -1, label: 'found' }] },
+    ] },
+    // Week 4, day 23: didn't + the plain verb
+    'did-not': { kind: 'time', frames: [
+      { tab: 'Did', say: 'I changed the Pay button on Thursday evening.', note: 'A finished action at a finished time. The verb shows the past: changed.', marks: [{ k: 'point', at: -2, label: 'Thursday evening' }] },
+      { tab: "Didn't", say: "I didn't run the full tests.", note: 'The same evening, but no test run: the bar is empty. "didn\'t" shows the past, so the verb is plain: run.', marks: [{ k: 'span', from: -2, to: -1, label: 'no tests' }] },
+      { tab: 'Both', say: 'Then I left at seven.', note: 'What happened takes the past form: changed, left. What did not happen takes "didn\'t" and the plain verb.', marks: [{ k: 'point', at: -3, label: 'changed' }, { k: 'point', at: -1, label: 'left at seven' }] },
+    ] },
+    // Week 4, day 24: did-questions
+    'did-ask': { kind: 'time', frames: [
+      { tab: 'Did...?', say: 'Did anyone review it?', note: 'Asking if something happened in a finished time. "Did" comes first, and the verb is plain: review.', marks: [{ k: 'span', from: -3, to: -1, label: 'before the demo' }] },
+      { tab: 'When...?', say: 'When did you push it?', note: 'Asking for the point on the line. Question word, then did, then you, then the plain verb: push.', marks: [{ k: 'point', at: -2, label: 'when?' }] },
+      { tab: 'What...?', say: 'What did Sam see?', note: 'Asking what happened at a point we know. The answer brings the past form back: he saw a blank page.', marks: [{ k: 'point', at: -1, label: 'the demo' }] },
     ] },
     // Week 7, day 37: will or going to
     'will-going': { kind: 'time', frames: [

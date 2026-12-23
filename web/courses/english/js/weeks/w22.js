@@ -23,12 +23,12 @@
         kind: 'line',
         name: 'sounding sure',
         lead: 'End your sentences down, and drop the fillers',
-        how: 'A statement that climbs at the end sounds unsure, as if you were asking for permission. Let a statement fall. Cut fillers such as "basically", "actually" and "like": a short silence does their job better. In "should have" and "would have", "have" is weak: "should-uv", "would-uv". Pause after the if-half of a long sentence, then finish with a fall.',
-        feel: 'Say "I should have tested it" with "have" as a tiny "uv". Then say one fact about your work and check that your voice goes down on the last word, not up.',
+        how: 'A statement that climbs at the end sounds unsure, as if you were asking for permission. Let a statement fall. Cut fillers such as "basically", "actually" and "like": a short silence does their job better. In "should have" and "would have", "have" is weak: "should-uhv", "would-uhv". Pause after the if-half of a long sentence, then finish with a fall.',
+        feel: 'Say "I should have tested it" with "have" as a tiny "uhv". Then say one fact about your work and check that your voice goes down on the last word, not up.',
         lines: [
-          { text: 'I *should ~have *tested it | with an *example.', end: 'down', note: '"should have" sounds like "should-uv". The fall comes on "example".' },
-          { text: "We *shouldn't ~have *promised *Friday.", end: 'down', note: "\"shouldn't have\": SHUD-nt-uv." },
-          { text: 'If we had said *yes, | we would ~have *shipped a *broken *feature.', end: 'down', note: 'Pause after the if-half. "would have" is "would-uv".' },
+          { text: 'I *should ~have *tested it | with an *example.', end: 'down', note: '"should have" sounds like "should-uhv". The fall comes on "example".' },
+          { text: "We *shouldn't ~have *promised *Friday.", end: 'down', note: "\"have\" is the same tiny \"uhv\" after \"shouldn't\"." },
+          { text: 'If we had said *yes, | we would ~have *shipped a *broken *feature.', end: 'down', note: 'Pause after the if-half. "would have" is "would-uhv".' },
           { text: 'The *date is *Wednesday.', end: 'down', note: 'A fact: down at the end. A rise here sounds like "Is that all right?"' },
           { text: '*Thank you. | *That is *useful.', end: 'down', note: 'Taking feedback: two short, sure lines, no "but actually".' },
         ],
@@ -77,7 +77,7 @@
             ],
             avoid: [
               { label: '"cannot able" says the no twice: "I can\'t" or "I\'m not able to"', any: ['cannot able', 'not able to able'] },
-              { label: 'A deadline takes "by", a day takes "on": never "in Friday"', any: ['in friday', 'in wednesday'] },
+              { label: 'A deadline takes "by", a day takes "on": never "in Friday"', any: ['do it in friday', 'finish it in friday', 'send it in friday', 'ready in friday', 'done in friday', 'possible in friday', 'version in friday', 'do it in wednesday', 'finish it in wednesday', 'send it in wednesday', 'ready in wednesday', 'done in wednesday', 'possible in wednesday', 'version in wednesday'] },
             ],
             bad: ['No, not possible. I cannot able to do it by Friday.', 'I can\'t do it by Friday.', 'Not possible in Friday, sorry.'],
             why: 'A bare "not possible" ends the talk. A clear no with an offer and a date keeps the client working with you.',
@@ -89,7 +89,7 @@
           text: [
             'On *Monday | the *queue goes *live, | and double *bookings *drop to *zero.',
             'At *two, | *Sam *calls: | "We have a *campaign on *Friday, | and I *need price *alerts by *then."',
-            'Price alerts need an *hourly *check, | *e-mails and *tests: | *two *weeks.',
+            'Price alerts need an *hourly *check, | *emails and *tests: | *two *weeks.',
             'Vikram *feels the old *pull | to say *yes.',
             '"Sam, | I *understand the *campaign *matters.',
             "But I *can't finish price alerts by *Friday | and *test them *properly.",
@@ -99,7 +99,7 @@
             "It's a *realistic date | and a *firm *commitment.\"",
             'Sam is *silent. | "That *misses my *campaign."',
             '"It *misses the *first *day. | A *broken alert on *Friday | would miss *all of it."',
-            "After a *long *pause: | \"*Put it in an *e-mail. | I'll *think about it.\"",
+            "After a *long *pause: | \"*Put it in an *email. | I'll *think about it.\"",
             'Vikram *notices | that his *hands are *steady.',
           ],
           questions: [
@@ -237,7 +237,7 @@
               q: 'A client in London asks if the report will be ready by Friday. Which reply sounds clear and natural to them?',
               options: ['I will try my level best to complete it by Friday itself.', "I can't promise Friday. It will be ready on Monday."],
               answer: 1,
-              why: '"level best" is understood in India and sounds odd elsewhere, and "try" gives no date. A clear no and a firm date let the client plan.',
+              why: '"I will try" promises effort, not a date, so the client still cannot plan. "By Friday itself" is an Indian habit: say "by Friday". A clear no and a firm date help more.',
             },
             {
               k: 'k10',
@@ -345,9 +345,9 @@
             trap: {
               wrong: 'The sales campain starts on Friday.',
               right: 'The sales campaign starts on Friday.',
-              note: 'It is spelt with a g and said without it: kam-PAIN, like "pain". Do not say a g sound at the end. The second part is strong: cam-PAIGN.',
+              note: 'It is spelt with a g and said without it: kam-PAYN, like "pain". Do not say a g sound at the end. The second part is strong: cam-PAIGN.',
             },
-            quiz: { t: 'choose', q: 'How do you say "campaign"?', options: ['cam-PAIN, with no g sound', 'cam-PAIG-un, with a g sound'], answer: 0, why: 'The g is silent, as in "sign" and "foreign". The word ends like "pain".' },
+            quiz: { t: 'choose', q: 'How do you say "campaign"?', options: ['kam-PAYN, with no g sound', 'kam-PAYG-uhn, with a g sound'], answer: 0, why: 'The g is silent, as in "sign" and "foreign". The word ends like "pain".' },
             review: [
               { t: 'choose', q: 'Which spelling is right?', options: ['campain', 'campaing', 'campaign'], answer: 2, why: 'The silent g comes before the n: cam-paign.' },
               { t: 'stress', w: 'campaign', syl: ['cam', 'paign'], answer: 1 },
@@ -374,8 +374,8 @@
               answer: 0,
               why: "Friday is already in Sam's question. The news is the no, so \"can't\" carries the beat.",
             },
-            { t: 'choose', q: 'Up or down at the end of "The date is Wednesday."?', options: ['up', 'down'], answer: 1, why: 'It is a fact you are sure of, so the voice falls. A climb would sound like "Is that all right?"' },
-            { t: 'choose', q: 'Up or down at the end of "Could we keep it to Vizag?"', options: ['up', 'down'], answer: 0, why: 'A yes-or-no question climbs a little at the end, and it sounds open, not pushy.' },
+            { t: 'choose', q: 'You have decided the date, and you tell Sam: "The date is Wednesday." Where does your voice go on "Wednesday"?', options: ['Up, as if you were checking with him', 'Down, because it is settled'], answer: 1, why: 'It is a fact you are sure of, so the voice falls. A climb would sound like "Is that all right?"' },
+            { t: 'choose', q: 'You offer another way as a real question: "Could we keep it to Vizag?" Where does your voice go at the end?', options: ['Up a little, so it sounds open', 'Down hard, like an order'], answer: 0, why: 'A yes-or-no question climbs a little at the end, and it sounds open, not pushy.' },
             {
               t: 'choose',
               q: 'Which no sounds like an apology that people can push on?',
@@ -383,7 +383,7 @@
               answer: 1,
               why: 'The climb and the "maybe" ask for permission to say no. The short line with a fall is a decision.',
             },
-            { t: 'stress', w: 'a first version', syl: ['a', 'first', 'version'], answer: 1 },
+            { t: 'choose', q: 'Vikram offers "a first version by Wednesday, and the full one in August". Which two words carry the contrast, so they are the strongest?', options: ['"first" and "full"', '"version" and "one"'], answer: 0, why: 'The two offers differ in "first" and "full", so those words take the beat. "version" and "one" name the same thing twice.' },
             { t: 'stress', w: 'What I can do', syl: ['What', 'I', 'can', 'do'], answer: 2 },
           ],
           say: [{ t: 'say', text: 'I understand the deadline matters to you.' }, { t: 'say', text: "I can't merge it today, but I can merge it tomorrow morning." }, { t: 'say', text: 'What I can do is a smaller version by Thursday.' }],
@@ -398,7 +398,7 @@
           ],
           avoid: [
             { label: '"cannot able" says the no twice', any: ['cannot able'] },
-            { label: 'A day takes "on" or "by", never "in"', any: ['in monday', 'in tuesday', 'in wednesday', 'in thursday', 'in friday', 'in saturday', 'in sunday'] },
+            { label: 'A day takes "on" or "by", never "in"', any: ['do it in monday', 'finish it in monday', 'send it in monday', 'ready in monday', 'done in monday', 'possible in monday', 'version in monday', 'do it in tuesday', 'finish it in tuesday', 'send it in tuesday', 'ready in tuesday', 'done in tuesday', 'possible in tuesday', 'version in tuesday', 'do it in wednesday', 'finish it in wednesday', 'send it in wednesday', 'ready in wednesday', 'done in wednesday', 'possible in wednesday', 'version in wednesday', 'do it in thursday', 'finish it in thursday', 'send it in thursday', 'ready in thursday', 'done in thursday', 'possible in thursday', 'version in thursday', 'do it in friday', 'finish it in friday', 'send it in friday', 'ready in friday', 'done in friday', 'possible in friday', 'version in friday', 'do it in saturday', 'finish it in saturday', 'send it in saturday', 'ready in saturday', 'done in saturday', 'possible in saturday', 'version in saturday', 'do it in sunday', 'finish it in sunday', 'send it in sunday', 'ready in sunday', 'done in sunday', 'possible in sunday', 'version in sunday'] },
             { label: '"No, not possible" shuts the door with no offer', any: ['no not possible'] },
           ],
           model: "Asha, I understand the report matters for the client meeting. I'm afraid I can't finish all five pages by Thursday and check the numbers properly. What I can do is the summary page by Thursday and the full report on Monday. Would that work for you?",
@@ -447,7 +447,7 @@
             t: 'role',
             title: 'The campaign is on Friday',
             who: 'Sam, the client',
-            scene: 'Monday, two o\'clock. Sam calls about price alerts. They need an hourly check, e-mails and tests: two weeks of work.',
+            scene: 'Monday, two o\'clock. Sam calls about price alerts. They need an hourly check, emails and tests: two weeks of work.',
             turns: [
               {
                 they: 'We have a campaign on Friday, and I need price alerts by then.',
@@ -458,7 +458,7 @@
                 ],
                 avoid: [
                   { label: '"cannot able" says the no twice', any: ['cannot able'] },
-                  { label: 'Never "in Friday": "by Friday"', any: ['in friday', 'in wednesday'] },
+                  { label: 'Never "in Friday": "by Friday"', any: ['do it in friday', 'finish it in friday', 'send it in friday', 'ready in friday', 'done in friday', 'possible in friday', 'version in friday', 'do it in wednesday', 'finish it in wednesday', 'send it in wednesday', 'ready in wednesday', 'done in wednesday', 'possible in wednesday', 'version in wednesday'] },
                 ],
                 model: 'I understand the campaign matters, but I can\'t finish price alerts by Friday. What I can do is a first version by Wednesday.',
                 bad: ['No, not possible.', 'Sorry Sam, I cannot able to do it in Friday.'],
@@ -482,14 +482,14 @@
                   { label: 'Say what moves: the release date', any: ['tuesday', 'release', 'date', 'phase two', 'later'] },
                 ],
                 avoid: [
-                  { label: 'No "will" in the "if" part', any: ['if we will'] },
-                  { label: '"unless" already means "if not": no "don\'t" after it', any: ['unless we do not', 'unless you do not'] },
+                  { label: 'No "will" in the "if" part', any: ['photos if we will', 'them if we will', 'if we will move', 'if we will change', 'if we will shift', 'if we will push'] },
+                  { label: '"unless" already means "if not": no "don\'t" after it', any: ['unless we do not move', 'unless we do not reduce', 'unless we do not cut', 'unless we do not drop', 'unless we do not add', 'unless we do not get', 'unless we do not change', 'unless you do not move', 'unless you do not add', 'unless you do not send', 'unless you do not approve', 'unless you do not give'] },
                 ],
                 model: 'We can add photos if we move the full release to Tuesday the twelfth.',
                 bad: ['Yes, we will add them.', 'We can add photos if we will move the date.'],
               },
             ],
-            end: 'All right. Put both options in an e-mail, and I\'ll think about it.',
+            end: 'All right. Put both options in an email, and I\'ll think about it.',
             why: 'Pushback that keeps the client: a clear no, an offer with a date, and a yes that names its price.',
           },
         ],
@@ -606,7 +606,7 @@
               k: 'k03',
               t: 'fill',
               q: 'We can keep Friday ___ we drop the export button.',
-              answers: ['if', 'as long as', 'provided', 'provided that', 'only if'],
+              answers: ['if', 'as long as', 'so long as', 'provided', 'provided that', 'providing', 'only if'],
               why: 'Friday holds on one condition: dropping the button. "if" or "as long as" sets it.',
             },
             {
@@ -716,10 +716,10 @@
             means: 'To make something smaller or less.',
             ex: ["Unless we reduce something else, photos won't fit by the eighth.", 'The cache reduced the load on the database.'],
             with: ['reduce the scope', 'reduce the load', 'reduce the risk'],
-            trap: { wrong: 'We must reduce down the scope.', right: 'We must reduce the scope.', note: '"reduce" already means make smaller, so "down" adds nothing. The second part is strong: re-DUCE.' },
-            quiz: { t: 'fix', wrong: 'We can reduce down the page size.', answers: ['We can reduce the page size.'], why: '"reduce" already means make smaller: no "down".' },
+            trap: { wrong: 'The cache reduced the load time for forty per cent.', right: 'The cache reduced the load time by forty per cent.', note: 'The amount takes "by": reduce it by forty per cent, by half, by two days. And "reduce" already means make smaller, so careful writers add no "down". The second part is strong: re-DUCE.' },
+            quiz: { t: 'choose', q: 'Phase two reduces the work for this release ___ a third.', options: ['for', 'by', 'with'], answer: 1, why: 'The amount takes "by": reduce something by a third, by half, by forty per cent.' },
             review: [
-              { t: 'choose', q: "Unless we ___ the scope, it won't fit by Friday.", options: ['reduce down', 'reduce', 'reduce off'], answer: 1, why: '"reduce" works alone. Nothing follows it before the thing you make smaller.' },
+              { t: 'fill', q: "Splitting the release reduced the risk ___ half.", answers: ['by'], why: 'How much smaller? The amount takes "by": reduced by half.' },
               { t: 'stress', w: 'reduce', syl: ['re', 'duce'], answer: 1 },
             ],
           },
@@ -775,7 +775,7 @@
         sound: {
           id: 'tone-firm',
           part: 2,
-          tip: 'Yesterday the no fell at the end. Today give the condition word its own weight: "if", "unless" and "as long as" said clearly, with a short pause after the condition, so the cost is heard and not hidden.',
+          tip: 'In the last lesson the no fell at the end. Now give the condition word its own weight: "if", "unless" and "as long as" said clearly, with a short pause after the condition, so the cost is heard and not hidden.',
           inText: ['if we move the full release', 'Unless we reduce something else', "photos won't fit by the eighth", 'Could we keep phase one', "I'm not flexible on testing", 'As long as every alert is tested'],
           pairs: [
             {
@@ -792,8 +792,8 @@
               answer: 0,
               why: 'Pause where the condition ends, after "else". Then say the cost.',
             },
-            { t: 'choose', q: 'Up or down at the end of "Could we add photos in phase two?"', options: ['down', 'up'], answer: 1, why: 'A yes-or-no question climbs a little, and the offer sounds open.' },
-            { t: 'choose', q: 'Up or down at the end of "That keeps the full release on the eighth."?', options: ['down', 'up'], answer: 0, why: 'It is a plain fact, so the voice falls and sounds sure.' },
+            { t: 'choose', q: '"Could we add photos in phase two?" is an offer Sam can say no to. Which ending fits it?', options: ['A fall, as in "Put it in phase two."', 'A small climb on "phase two"'], answer: 1, why: 'A yes-or-no question climbs a little, and the offer sounds open. With a fall it sounds like a decision already made.' },
+            { t: 'choose', q: 'Vikram says "That keeps the full release on the eighth." with a climb at the end. What does Sam hear?', options: ['A man who is not sure of his own date', 'A firm date'], answer: 0, why: 'A climb on a fact sounds like a question, and the date sounds open again. Let it fall on "eighth".' },
             {
               t: 'choose',
               q: 'Which way of saying it sounds firm on the condition?',
@@ -812,10 +812,9 @@
           min: 3,
           need: [{ label: 'A condition with "if we", "if you" or "as long as"', any: ['if we', 'if you', 'as long as'] }, { label: '"Unless" or "Could we ...?"', any: ['unless', 'could we'] }],
           avoid: [
-            { label: 'No "will" right after "if" at the start of a line', begins: ['if we will', 'if you will'] },
+            { label: 'No "will" right after "if" at the start of a line', begins: ['if we will', 'if you will move', 'if you will send', 'if you will give', 'if you will add', 'if you will approve'] },
             { label: 'No "will" right after "unless"', any: ['unless we will', 'unless you will', 'can do it if we will', 'can do it if you will'] },
-            { label: '"Unless" already means "if not"', any: ['unless we do not', 'unless you do not', 'unless they do not', 'unless he does not', 'unless she does not'] },
-            { label: '"reduce" needs no "down"', any: ['reduce down'] },
+            { label: '"Unless" already means "if not"', any: ['unless we do not move', 'unless we do not reduce', 'unless we do not cut', 'unless we do not drop', 'unless we do not add', 'unless we do not get', 'unless we do not change', 'unless you do not move', 'unless you do not add', 'unless you do not send', 'unless you do not approve', 'unless you do not give'] },
           ],
           model: "Hi Meera, thanks for the new screen design. We can add it to this release if we move the release to Friday. Unless we drop the export button, the new screen won't fit by Wednesday. Could we add it in phase two instead? I'm flexible on the order, as long as every screen is tested.",
         },
@@ -874,7 +873,7 @@
               },
             ],
             avoid: [
-              { label: 'Talk about the code, and never call it "bad"', any: ['is bad', 'code is bad'] },
+              { label: 'Talk about the code, and never call it "bad"', any: ['your code is bad', 'this code is bad'] },
               { label: '"Do like this only" is an order and a habit', any: ['like this only', 'do like this'] },
             ],
             bad: ['Your code is bad. Split it.', 'The code is bad, could we split it?', 'Do like this only: split it into three.'],
@@ -930,7 +929,7 @@
             "Say the change softly: \"One thing I'd change is the name of this function.\" \"Could we split it into two?\"",
             '"It might be clearer if..." and "Have you thought about adding...?" leave the choice with the writer. After "about", use the -ing form.',
             'Talk about the code, not the person: "This function is hard to read", never "You write bad code".',
-            'To show a way, say "Try it like this" or "Do it this way". "Do like this only" is an Indian habit: elsewhere it sounds wrong, because English needs "it" and "only" adds nothing.',
+            'To show a way, say "Try it like this" or "Do it this way". "Do like this only" is an Indian habit. The standard form needs "it", and "only" adds nothing: "Do it like this."',
           ],
           anim: {
             kind: 'frames',
@@ -1112,9 +1111,9 @@
             trap: {
               wrong: 'His comments on my code were so much harsh.',
               right: 'His comments on my code were so harsh.',
-              note: 'Before a describing word, say "so", "very" or "too", never "so much": "so harsh", "much too harsh". You are harsh "on" a person. "rude" is stronger: it means bad manners. One part; in British English the r is not said: "hahsh".',
+              note: 'Before an adjective, say "so", "very" or "too", never "so much": "so harsh", "much too harsh". You are harsh "on" a person. "rude" is stronger: it means bad manners. One part; in British English the r is not said: HAHSH.',
             },
-            quiz: { t: 'choose', q: "Don't be ___ harsh on Neha; it is her first big job.", options: ['so much', 'too'], answer: 1, why: '"too harsh" or "so harsh". "so much" does not go before a describing word.' },
+            quiz: { t: 'choose', q: "Don't be ___ harsh on Neha; it is her first big job.", options: ['so much', 'too'], answer: 1, why: '"too harsh" or "so harsh". "so much" does not go before an adjective.' },
             review: [
               { t: 'choose', q: 'Which word means bad manners, not only a hard tone?', options: ['harsh', 'rude'], answer: 1, why: '"rude" is stronger. Harsh feedback can be polite but too hard; rude feedback has bad manners.' },
               { t: 'dictate', say: 'The point was fair, but the tone was too harsh.' },
@@ -1153,8 +1152,8 @@
           tip: 'Now the softer side of a firm voice. A suggestion such as "Could we split it?" climbs a little at the end, and the praise before it stays level and warm, said as if you mean it, not rushed to reach the change.',
           inText: ['What worked well was the logic', "One thing I'd change is the size", 'Could we split it into three', 'It might be easier to test', "That's fair"],
           pairs: [
-            { t: 'choose', q: 'Up or down at the end of "Could we split it?"', options: ['up', 'down'], answer: 0, why: 'A soft yes-or-no question: the voice climbs a little on "split it".' },
-            { t: 'choose', q: 'Up or down at the end of "The logs are clear."', options: ['up', 'down'], answer: 1, why: 'Praise is a statement. It comes down, so it sounds meant, not doubtful.' },
+            { t: 'choose', q: 'You want "Could we split it?" to sound like a suggestion, not an order. Where does your voice go at the end?', options: ['Up a little', 'Down hard'], answer: 0, why: 'A soft yes-or-no question: the voice climbs a little on "split it". A hard fall turns it into "Split it."' },
+            { t: 'choose', q: 'You say "The logs are clear." with a climb on "clear". How does the praise sound?', options: ['Warm and meant', 'Doubtful, as if you were asking'], answer: 1, why: 'Praise is a statement. Let it come down, so it sounds meant. A climb makes it sound like "Are they clear?"' },
             {
               t: 'choose',
               q: 'Which sounds like real praise?',
@@ -1162,8 +1161,8 @@
               answer: 1,
               why: 'Praise rushed into "but" sounds like a step before the bad news. A calm pace and a short stop let it land.',
             },
-            { t: 'choose', q: 'Up or down at the end of "Have you thought about adding a test?"', options: ['up', 'down'], answer: 0, why: 'A yes-or-no question used as a suggestion: the voice climbs at the end.' },
-            { t: 'choose', q: "Up or down at the end of \"One thing I'd change is the size.\"", options: ['up', 'down'], answer: 1, why: 'The change itself is a calm statement: a fall at the end, with no apology tune.' },
+            { t: 'choose', q: '"Have you thought about adding a test?" is a suggestion in the shape of a yes-or-no question. Which ending keeps it soft?', options: ['A climb on "test"', 'A fall on "test"'], answer: 0, why: 'A yes-or-no question used as a suggestion climbs at the end. With a fall it sounds like "You forgot the test."' },
+            { t: 'choose', q: "\"One thing I'd change is the size.\" You mean it, and you are not sorry for it. Which ending fits?", options: ['A climb, as if you were asking leave', 'A calm fall on "size"'], answer: 1, why: 'The change itself is a calm statement: a fall at the end, with no apology tune.' },
             {
               t: 'choose',
               q: 'In "Your names are better than mine were", which word carries the praise?',
@@ -1189,7 +1188,7 @@
           ],
           avoid: [
             { label: 'Talk about the code, not the person, and say "do it like this"', any: ['do like this only', 'do it like this only', 'your code is bad', 'change this immediately'] },
-            { label: 'After "thought about", the -ing form', any: ['thought about add', 'thought about split', 'thought about write', 'thought about to'] },
+            { label: 'After "thought about", the -ing form', any: ['thought about add a', 'thought about add the', 'thought about split it', 'thought about split the', 'thought about split this', 'thought about write a', 'thought about write the', 'thought about to'] },
           ],
           model: "What worked well was the retry logic: it is short and easy to follow. One thing I'd change is the name of the main function, because it says very little. Could we call it checkPrices? It might also be safer if we add a test for an empty list.",
         },
@@ -1233,7 +1232,7 @@
           },
           {
             t: 'upgrade',
-            ask: 'To Grace, by e-mail, after her report says you went quiet for a minute and did not test with an example',
+            ask: 'To Grace, by email, after her report says you went quiet for a minute and did not test with an example',
             plain: 'Thanks for the feedbacks. I will improve from next time.',
             answers: [
               'Thank you for the feedback. You\'re right about the minute: I stopped talking when I was unsure. Next time, I\'ll say what I\'m checking.',
@@ -1394,7 +1393,7 @@
             trap: {
               wrong: 'I appreciate for your quick reply.',
               right: 'I appreciate your quick reply.',
-              note: 'You appreciate something, with no "for"; it is "Thank you for" that takes "for". Said a-PREE-shee-ate: the second part is strong.',
+              note: 'You appreciate something, with no "for"; it is "Thank you for" that takes "for". Said uh-PREE-shee-ayt: the second part is strong.',
             },
             quiz: { t: 'fix', wrong: 'I appreciate for the detailed review.', answers: ['I appreciate the detailed review.'], why: '"appreciate" takes the thing directly, with no "for".' },
             review: [
@@ -1404,7 +1403,7 @@
                 q: 'Which one is the standard form for a written request?',
                 options: ['I would appreciate if you could reply today.', 'I would appreciate it if you could reply today.'],
                 answer: 1,
-                why: 'Careful writers put "it" before "if": I would appreciate it if... You hear the other in speech, but in a mail it looks like a slip.',
+                why: 'Careful writers put "it" before "if": I would appreciate it if... You hear the other in speech, but in an email it looks like a slip.',
               },
             ],
           },
@@ -1478,7 +1477,7 @@
             trap: {
               wrong: 'From next time, I will add the test cases.',
               right: 'Next time, I will add the test cases.',
-              note: '"From next time" and "next time onwards" are Indian habits that sound wrong elsewhere. "Next time" is the next occasion; for every time after today, say "from now on". "time" is the strong word, as in "next week"; "next" is strong only in a contrast.',
+              note: '"From next time" and "next time onwards" are Indian habits that sound odd elsewhere. "Next time" is the next occasion; for every time after today, say "from now on". "time" is the strong word, as in "next week"; "next" is strong only in a contrast.',
             },
             quiz: {
               t: 'fix',
@@ -1504,7 +1503,7 @@
           inText: ['Thank you for the feedback', 'I appreciate the detail', "You're right about the minute", 'I stopped talking when I was unsure', "Next time, I'll say what I'm checking"],
           pairs: [
             { t: 'choose', q: 'Which line sounds sure?', options: ['Thank you for the feedback.', 'Thank you for the feedback, so, yeah.'], answer: 0, why: 'The thanks ends with a fall and stops. "so, yeah" makes it trail away.' },
-            { t: 'choose', q: 'Up or down at the end of "I appreciate the detail."', options: ['up', 'down'], answer: 1, why: 'A statement of thanks falls at the end. A rise would sound like a question.' },
+            { t: 'choose', q: 'Two ways to say "I appreciate the detail." Which one sounds as if you mean it?', options: ['A climb on "detail", then "so..."', 'A fall on "detail", then a stop'], answer: 1, why: 'A statement of thanks falls at the end and stops. A rise would sound like a question.' },
             {
               t: 'choose',
               q: 'Which reply sounds sure?',
@@ -1513,7 +1512,7 @@
               why: 'Agree, fall and stop. "but actually" turns the thanks into a defence.',
             },
             { t: 'choose', q: 'After "Thank you. That is useful.", what sounds more sure?', options: ['A short silence', '"So, yeah."'], answer: 0, why: "A short silence does the filler's job and sounds calm." },
-            { t: 'choose', q: "Up or down at the end of \"Next time, I'll say what I'm checking.\"", options: ['up', 'down'], answer: 1, why: 'A promise is a statement: down on "checking", so it sounds meant.' },
+            { t: 'choose', q: "\"Next time, I'll say what I'm checking.\" You say it with a climb on \"checking\". What does Grace hear?", options: ['A promise', 'A man asking if that is enough'], answer: 1, why: 'A promise is a statement: bring it down on "checking", so it sounds meant. A climb asks for permission.' },
             { t: 'choose', q: 'Which line sounds sure?', options: ["That's useful.", "That's useful, like, basically."], answer: 0, why: 'Two words and a fall. Fillers after it make it sound unsure.' },
             { t: 'stress', w: 'when I was unsure', syl: ['when', 'I', 'was', 'unsure'], answer: 3 },
           ],
@@ -1530,7 +1529,7 @@
           need: [
             { label: 'Thank them for the feedback', any: ['thank you for the feedback', 'thanks for the feedback', 'thank you for your feedback', 'thanks for your feedback'] },
             { label: 'Say what they are right about', any: ['you are right about', 'you are right that'] },
-            { label: 'Say what you will do next time', any: ['next time i will'] },
+            { label: 'Say what you will do next time', any: ['next time i will', 'next time we will', 'from now on i will', 'from now on we will'] },
           ],
           avoid: [
             { label: '"feedback" takes no -s', any: ['feedbacks'] },
@@ -1601,11 +1600,11 @@
             avoid: [
               {
                 label: 'No blame: not "my fault", and not a name',
-                any: ['not my fault', 'his fault', 'her fault', 'tarun changed', 'because of tarun', 'tarun should'],
+                any: ['not my fault', 'his fault', 'her fault', 'because of tarun', 'tarun should'],
               },
               {
                 label: 'After "should have", the third form: "should have tested"',
-                any: ['should have test', 'should have change', 'should have ask', 'could have ask'],
+                any: ['should have test it', 'should have test the', 'should have change it', 'should have change the', 'should have ask', 'could have ask'],
               },
             ],
             bad: ['It is not my fault, Tarun changed the retry count.', 'We should tested the worker.', 'Tarun should have not changed it.'],
@@ -1617,7 +1616,7 @@
           names: ['Kavita', 'Vikram', 'Tarun', 'Neha', 'Grace'],
           text: [
             'On *Friday afternoon | the team meets | for a *retrospective | on the *queue.',
-            'On *Monday evening | the e-mail provider was *slow, | and some e-mails | arrived *late.',
+            'On *Monday evening | the email provider was *slow, | and some emails | arrived *late.',
             '*Kavita opens it. | "What *should we have done *better?"',
             'Vikram goes *first. | "We should have *tested the *worker | with a *slow provider.',
             'We were *careful with the *page, | and not with the *worker. | I *regret that."',
@@ -1626,16 +1625,16 @@
             '*Neha looks at the *table. | "And I *could have *asked about it. | I *saw the change, | and I stayed *silent."',
             '"*Good," | says Kavita. | "*Nobody is to *blame. | Write each one *down | as a *rule."',
             'After the meeting, | Neha *stops at his *desk.',
-            "\"I've *never heard a *senior | say 'I regret that' | in a *meeting.\"",
+            "\"I've *never heard anyone *senior | say 'I regret that' | in a *meeting.\"",
             "\"*Grace taught me that, | in her *report,\" | he says. | \"It's *easier to *say | than you *think.\"",
           ],
           questions: [
             {
               t: 'choose',
               q: 'What went wrong on Monday evening?',
-              options: ['Some users booked twice.', 'Some e-mails arrived late.', 'The search page went down.'],
+              options: ['Some users booked twice.', 'Some emails arrived late.', 'The search page went down.'],
               answer: 1,
-              why: 'The provider was slow, "and some e-mails arrived late". Double bookings were the old problem the queue solved.',
+              why: 'The provider was slow, "and some emails arrived late". Double bookings were the old problem the queue solved.',
             },
             {
               t: 'choose',
@@ -1665,7 +1664,7 @@
             kind: 'frames',
             labels: { who: 'who', small: 'should or could', verb: 'the action', what: 'what' },
             frames: [
-              { tab: 'Advice now', blocks: [['who', 'we'], ['small', 'should'], ['verb', 'test'], ['what', 'the worker']], end: '.', say: 'We should test the worker.', note: 'Advice for today: "should" and the plain verb.' },
+              { tab: 'Advice now', blocks: [['who', 'we'], ['small', 'should'], ['verb', 'test'], ['what', 'the worker']], end: '.', say: 'We should test the worker.', note: 'Advice for now: "should" and the plain verb.' },
               {
                 tab: 'Looking back',
                 blocks: [['who', 'we'], ['small', 'should have'], ['verb', 'tested'], ['what', 'the worker']],
@@ -1691,7 +1690,7 @@
           },
           predict: {
             t: 'choose',
-            q: 'Nobody tested the worker, and e-mails were late. Looking back, what do you say?',
+            q: 'Nobody tested the worker, and emails were late. Looking back, what do you say?',
             options: ['We should test the worker.', 'We should have tested the worker.', 'We should tested the worker.'],
             answer: 1,
             show: 1,
@@ -1727,7 +1726,7 @@
               k: 'k05',
               t: 'fix',
               wrong: 'We should tested the payment flow on a real phone.',
-              answers: ['We should have tested the payment flow on a real phone.'],
+              answers: ['We should have tested the payment flow on a real phone.', "We should've tested the payment flow on a real phone."],
               why: 'For the past, "should" needs "have" before the third form: "should have tested".',
             },
             {
@@ -1737,7 +1736,7 @@
               answers: ['I could have asked Rohan for help earlier.', 'I could have asked Rohan earlier for help.', 'Earlier I could have asked Rohan for help.'],
               why: 'The person, then "could have", then the third form "asked", then who and what.',
             },
-            { k: 'k07', t: 'dictate', say: 'We should have written the test before the fix.', why: '"should have" is said fast, like "should-uv", but it is written in full.' },
+            { k: 'k07', t: 'dictate', say: 'We should have written the test before the fix.', why: '"should have" is said fast, like "should-uhv", but it is written in full.' },
             { k: 'k08', t: 'fix', wrong: 'What we should have done differently?', answers: ['What should we have done differently?'], why: 'In a question, "should" moves before the person: "What should we have done?"' },
             {
               k: 'k09',
@@ -1809,7 +1808,7 @@
             },
             quiz: {
               t: 'choose',
-              q: 'We will talk about the late e-mails in the ___ on Friday.',
+              q: 'We will talk about the late emails in the ___ on Friday.',
               options: ['retrospect', 'retro'],
               answer: 1,
               why: 'The meeting is a retrospective, "a retro" for short. "retrospect" is used only in "in retrospect".',
@@ -1884,9 +1883,9 @@
             {
               t: 'choose',
               q: 'How is "should have" said in fast speech? "We should have tested it."',
-              options: ['should-uv', 'should-hev'],
+              options: ['should-uhv', 'should-HAV'],
               answer: 0,
-              why: '"have" is weak and short here: "should-uv". A full "have" makes the line slow and heavy.',
+              why: '"have" is weak and short here: "should-uhv". A full "have" makes the line slow and heavy.',
             },
             {
               t: 'choose',
@@ -1902,8 +1901,8 @@
               answer: 0,
               why: 'The fall comes on the last strong word, "asked". "about it" is weak and follows it quietly.',
             },
-            { t: 'choose', q: 'Up or down at the end of "Nobody is to blame."?', options: ['down', 'up'], answer: 0, why: 'It is a sure statement, so the voice falls on "blame".' },
-            { t: 'choose', q: 'Up or down at the end of "I regret that."?', options: ['up', 'down'], answer: 1, why: 'A sure line falls. A rise would sound like "Is that all right?"' },
+            { t: 'choose', q: 'Kavita wants the team to believe "Nobody is to blame." How does she end it?', options: ['With a fall on "blame"', 'With a climb on "blame"'], answer: 0, why: 'It is a sure statement, so the voice falls on "blame". With a climb it would sound like "or is somebody?"' },
+            { t: 'choose', q: '"I regret that." is three words. What makes it sound strong, not weak?', options: ['A climb, and "so, yeah" after it', 'A fall on "regret that", then silence'], answer: 1, why: 'A sure line falls and stops. A rise would sound like "Is that all right?"' },
             {
               t: 'choose',
               q: 'Kavita asks what you should have done. Which answer ends sure?',
@@ -1916,7 +1915,7 @@
               q: "In \"We shouldn't have changed it\", which word is weak and short?",
               options: ['have', "shouldn't"],
               answer: 0,
-              why: "\"have\" shrinks to \"uv\". \"shouldn't\" carries the meaning, so it stays strong.",
+              why: "\"have\" shrinks to \"uhv\". \"shouldn't\" carries the meaning, so it stays strong.",
             },
           ],
           say: [{ t: 'say', text: 'We should have tested it | with a slow provider.' }, { t: 'say', text: 'I could have asked earlier. | I regret that.' }, { t: 'say', text: "Nobody is to blame. | Let's write it down | as a rule." }],
@@ -1968,7 +1967,7 @@
           {
             t: 'build',
             start: 'We would have launched a broken feature.',
-            why: 'A past that did not happen: "if" with "had" and the third form, then "would have". Never "would" in the "if" part.',
+            why: 'A past that did not happen: "if" with "had" and the third form, then "would have". Standard English keeps "would" out of the "if" part.',
             steps: [
               {
                 add: 'if we had said yes',
@@ -2016,7 +2015,7 @@
               { label: 'Say what would have happened: "would have"', any: ['would have', 'would not have'] },
             ],
             avoid: [
-              { label: 'No "would" in the "if" part', any: ['if we would'] },
+              { label: 'No "would" in the "if" part', any: ['if we would have not', 'if we would not have', 'if we would have had', 'if we would have run', 'if we would have done', 'if we would have skipped'] },
               {
                 label: 'After "would have", the third form: "would have found"',
                 any: ['would have find', 'would not have find', 'would have launch the', 'would have ship'],
@@ -2033,7 +2032,7 @@
             'On *Monday morning, | Vikram *reads the *numbers | from the *pilot.',
             'On *Wednesday, | price alerts went out | to *two thousand users | in *Vizag.',
             '*One bug turned up | in the *first *hour, | and by *evening | it was *fixed.',
-            "Sam's *campaign *started on *Friday, | and the *full launch | is on the *eighth of *August.",
+            "Sam's *campaign had *started | the *Friday before, | and the *full launch | is on the *eighth of *August.",
             'At *four, | *Sam calls.',
             '"If you had said *yes to *Friday," | he says, | "we would have *launched a *broken feature | in the *middle of my *campaign.',
             "You said *no to me, | and I'm *glad you did.\"",
@@ -2063,8 +2062,8 @@
           right: 'If we had tested it, we would have found it. If you had said yes, we would have launched it.',
           inText: ['If you had said yes to Friday', 'we would have launched a broken feature', "If we hadn't had it", "we wouldn't have found the bug", 'If you had promised me Friday', 'I would have planned the whole campaign around it'],
           points: [
-            'To imagine a past that never happened, use "if" with "had", then "would have": "If we had tested it, we would have found it."',
-            '"would" never goes in the if-half. "If we would have tested it" is wrong: say "If we had tested it".',
+            'To imagine a past that never happened, use "if" with "had", then "would have". Say: "If we had tested it, we would have found it." In speech both shrink. You hear: "If we\'d tested it, we\'d have found it."',
+            'Standard English keeps "would" out of the if-half. You may hear "If we would have tested it" in casual speech, mostly American. In an interview or an email, say "If we had tested it".',
             "Both halves can take \"not\": \"If we hadn't had the pilot, we wouldn't have found the bug.\"",
             'Less sure of the result? Use "might have" or "could have": "If we had waited, we might have missed the campaign."',
             'The halves can swap places: "We would have shipped a broken feature if we had said yes." Then there is no comma.',
@@ -2104,7 +2103,7 @@
             answer: 2,
             show: 2,
             yes: 'Yes: "had said" in the if-half, "would have launched" in the other.',
-            no: 'It is a past that did not happen: "if" + "had said", then "would have launched". "would" never goes in the if-half.',
+            no: 'It is a past that did not happen: "if" + "had said", then "would have launched". Standard English keeps "would" out of the if-half.',
           },
           drills: [
             {
@@ -2129,8 +2128,8 @@
               k: 'k05',
               t: 'fix',
               wrong: 'If we would have tested it on Android, we would have found the bug.',
-              answers: ['If we had tested it on Android, we would have found the bug.'],
-              why: '"would" never goes in the if-half. It takes "had": "If we had tested it".',
+              answers: ['If we had tested it on Android, we would have found the bug.', "If we'd tested it on Android, we would have found the bug.", "If we'd tested it on Android, we'd have found the bug.", "If we had tested it on Android, we'd have found the bug."],
+              why: 'In standard English the if-half takes "had", not "would have": "If we had tested it".',
             },
             {
               k: 'k06',
@@ -2152,15 +2151,15 @@
               k: 'k09',
               t: 'fix',
               wrong: 'If you had said yes, we would launched it on Friday.',
-              answers: ['If you had said yes, we would have launched it on Friday.'],
+              answers: ['If you had said yes, we would have launched it on Friday.', "If you had said yes, we'd have launched it on Friday.", "If you'd said yes, we would have launched it on Friday.", "If you'd said yes, we'd have launched it on Friday."],
               why: 'The result half needs "have" between "would" and the third form: "would have launched".',
             },
             {
               k: 'k10',
               t: 'fix',
               wrong: "If Meera wouldn't have checked the config, the release would fail.",
-              answers: ["If Meera hadn't checked the config, the release would have failed."],
-              why: "Two mistakes: the if-half takes \"hadn't checked\", never \"wouldn't have\"; and the past result is \"would have failed\".",
+              answers: ["If Meera hadn't checked the config, the release would have failed.", "If Meera hadn't checked the config, the release would've failed."],
+              why: "Two mistakes: the if-half takes \"hadn't checked\", not \"wouldn't have\"; and the past result is \"would have failed\".",
             },
           ],
         },
@@ -2178,7 +2177,7 @@
             trap: {
               wrong: 'The launching date is Friday.',
               right: 'The launch date is Friday.',
-              note: '"launch" is also the noun: "the launch", "the launch date". It sounds like "lawnch", with the vowel of "law", not like "lunch". One part.',
+              note: '"launch" is also the noun: "the launch", "the launch date". It is said LAWNCH, with the vowel of "law", not like "lunch". One part.',
             },
             quiz: { t: 'hear', say: 'launch', options: ['launch', 'lunch'], answer: 0 },
             review: [
@@ -2266,7 +2265,7 @@
         sound: {
           id: 'sound-sure',
           part: 3,
-          tip: 'Now the long line: say the if-half, pause, then let the would-half fall to its last strong word. Keep "had" and "have" tiny in both halves: "would-uv", so the strong words stand out.',
+          tip: 'Now the long line: say the if-half, pause, then let the would-half fall to its last strong word. Keep "had" and "have" tiny in both halves: "would-uhv", so the strong words stand out.',
           inText: ['If you had said yes to Friday', 'we would have launched a broken feature', "If we hadn't had it", "we wouldn't have found the bug", 'I would have planned the whole campaign', "I'm glad you did"],
           pairs: [
             { t: 'stress', w: 'if you had said yes', syl: ['if', 'you', 'had', 'said', 'yes'], answer: 4 },
@@ -2281,7 +2280,7 @@
             {
               t: 'choose',
               q: 'How is "would have" said in "we would have launched it"?',
-              options: ['would-hav, every part full', 'would-uv, with a tiny "have"'],
+              options: ['would-HAV, every part full', 'would-uhv, with a tiny "have"'],
               answer: 1,
               why: '"have" is weak and short, so the strong word "launched" stands out.',
             },
@@ -2292,7 +2291,7 @@
               answer: 1,
               why: 'The voice falls on "feature" and stops. "basically" after it takes the fall away.',
             },
-            { t: 'choose', q: 'Up or down at the end of "I would have planned the whole campaign around it."?', options: ['up', 'down'], answer: 1, why: 'A statement falls: down on "campaign", and "around it" stays low.' },
+            { t: 'choose', q: 'In "I would have planned the whole campaign around it.", where does the voice fall?', options: ['On "it", the last word', 'On "campaign", and "around it" stays low'], answer: 1, why: 'A statement falls on its last strong word: down on "campaign". "around it" follows quietly.' },
             { t: 'choose', q: 'In "If you had said yes", is "had" strong or weak?', options: ['weak', 'strong'], answer: 0, why: '"had" only joins the words, so it is short. "yes" carries the meaning.' },
           ],
           say: [
@@ -2305,9 +2304,10 @@
           title: 'The other way it could have gone',
           ask: 'Think of a decision at work that turned out well or badly. Write four sentences: say what happened, then two lines about how it would have gone the other way, with "if ... had" and "would have". End with what you are glad about.',
           min: 4,
-          need: [{ label: '"if" with "had" and the third form', re: '\\bif (we|i|you|they|he|she|the \\w+) had (not )?\\w+' }, { label: "\"would have\" or \"wouldn't have\" in the other half", re: '\\bwould (not )?have \\w+' }],
+          need: [{ label: '"if" with "had" and the third form', re: '\\bif (\\w+ ){1,4}had (not )?\\w+' }, { label: "\"would have\" or \"wouldn't have\" in the other half", re: '\\bwould (not )?have \\w+' }],
           avoid: [
-            { label: 'No "would" in the if-half', any: ['if we would have', 'if i would have', 'if you would have', 'if they would have', 'if he would have', 'if she would have'] },
+            { label: 'No "would" in the if-half', begins: ['if we would have', 'if i would have', 'if you would have', 'if they would have', 'if he would have', 'if she would have'] },
+            { label: 'The if-half takes "had": "if we had tested"', any: ['if we would have had', 'if we would have tested', 'if we would have said', 'if we would have known', 'if we would have waited', 'if we would have released', 'if i would have known', 'if i would have asked', 'if i would have said', 'if you would have told', 'if you would have said', 'if they would have told', 'if we would not have', 'if i would not have'] },
             { label: '"would have" and the third form', any: ['would launched', 'would missed', 'would lost', 'would have launch', 'would have miss', 'would have find'] },
           ],
           model: "Last year our team moved a release by one week to test the payment flow again. If we had released on the first date, we would have charged some users twice. If we hadn't waited, we wouldn't have found the bug before the launch. I am glad we said no to the first date.",
@@ -2337,23 +2337,23 @@
           { label: 'An offer: "but I can", "What I can do is" or "instead"', any: ['but i can', 'what i can do', 'instead'] },
           { label: 'A condition with "if we", "unless" or "as long as"', any: ['if we', 'if you', 'unless', 'as long as'] },
           { label: '"should have" or "could have" for the past', any: ['should have', 'should not have', 'could have'] },
-          { label: '"If ... had" for a past that did not happen', re: '\\bif (we|i|you|they|he|she) had\\b' },
+          { label: '"If ... had" for a past that did not happen', re: '\\bif (\\w+ ){1,4}had\\b' },
           { label: '"would have" in the other half', any: ['would have', 'would not have', 'might have'] },
         ],
         avoid: [
           { label: 'Never stop at "No, not possible": give the offer', any: ['no not possible'] },
           { label: '"cannot able" says the no twice', any: ['cannot able'] },
-          { label: 'A day takes "on" or "by", never "in"', any: ['in monday', 'in tuesday', 'in wednesday', 'in thursday', 'in friday'] },
-          { label: 'No "will" after "if" or "unless"', begins: ['if we will', 'if you will'] },
-          { label: 'No "will" after "unless", and no "not" either: "unless" already means "if not"', any: ['unless we will', 'unless you will', 'unless we do not', 'unless you do not'] },
+          { label: 'A day takes "on" or "by", never "in"', any: ['do it in monday', 'finish it in monday', 'send it in monday', 'ready in monday', 'done in monday', 'possible in monday', 'version in monday', 'do it in tuesday', 'finish it in tuesday', 'send it in tuesday', 'ready in tuesday', 'done in tuesday', 'possible in tuesday', 'version in tuesday', 'do it in wednesday', 'finish it in wednesday', 'send it in wednesday', 'ready in wednesday', 'done in wednesday', 'possible in wednesday', 'version in wednesday', 'do it in thursday', 'finish it in thursday', 'send it in thursday', 'ready in thursday', 'done in thursday', 'possible in thursday', 'version in thursday', 'do it in friday', 'finish it in friday', 'send it in friday', 'ready in friday', 'done in friday', 'possible in friday', 'version in friday'] },
+          { label: 'No "will" after "if" or "unless"', begins: ['if we will', 'if you will move', 'if you will send', 'if you will give', 'if you will add', 'if you will approve'] },
+          { label: 'No "will" after "unless", and no "not" either: "unless" already means "if not"', any: ['unless we will', 'unless you will', 'unless we do not move', 'unless we do not get', 'unless we do not cut', 'unless you do not send', 'unless you do not give'] },
           { label: '"should have" and "could have" take the third form', any: ['should tested', 'should have test it', 'should have test the', 'could have ask', 'could asked'] },
-          { label: 'No "would" in the if-half, and "would have" before the third form', any: ['if we would have', 'if i would have', 'if you would have', 'would launched', 'would missed'] },
+          { label: 'No "would" in the if-half, and "would have" before the third form', any: ['if we would have had', 'if we would have tested', 'if we would have said', 'if we would have known', 'if we would have asked', 'if i would have known', 'if i would have asked', 'if you would have told', 'would launched', 'would missed'] },
           { label: '"feedback" takes no -s; "next time" takes no "from"', any: ['feedbacks', 'from next time'] },
           { label: '"Could you give me an example?", "Do it like this"', any: ['give me example', 'do like this only'] },
         ],
         model: "Hi Anita, thank you for sending the dashboard plan so quickly. I understand the sales team needs it before the conference. I'm afraid I can't finish all six reports by Monday and test them properly, because the data export alone takes three days. What I can do is the two main reports by Monday and the other four by Friday the twelfth. We can keep those dates if we get access to the sales database by tomorrow. Unless we get it, even the two reports won't be ready. Could you ask the data team for access today? Thanks again, and I'm happy to talk it through on a call. Last quarter we said yes to a date like this, and we should have said no. If we had asked for one more week, we wouldn't have shipped a report with the wrong totals.",
       },
-      mission: "Say no to one request this week, kindly, with something you can offer instead: \"I can't ... by ..., but I can ...\".",
+      mission: "Say no to one real request at work, kindly, with something you can offer instead: \"I can't ... by ..., but I can ...\".",
     },
   };
   if (typeof module !== 'undefined') module.exports = W; else root.EN.addWeek(22, W);

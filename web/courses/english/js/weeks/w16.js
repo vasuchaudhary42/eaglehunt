@@ -53,7 +53,7 @@
             avoid: [
               {
                 label: 'Inside the question the thing comes first: "when the panel is"',
-                any: ['when is the panel', 'when is the interview', 'when are the interviews'],
+                any: ['tell me when is', 'know when is', 'tell me when are', 'know when are', 'tell me when will', 'know when will'],
               },
             ],
             bad: ['Can you tell me when is the panel?', 'When is the panel? Tell me.', 'Do you know when is the interview?'],
@@ -178,7 +178,7 @@
               answers: ['Can you tell me where the release notes are?', 'Could you tell me where the release notes are?', 'Do you know where the release notes are?'],
               why: 'After "Can you tell me where", "the release notes" comes before "are".',
             },
-            { k: 'k06', t: 'fix', wrong: 'Do you know what does this function return?', answers: ['Do you know what this function returns?'], why: '"does" disappears inside the sentence, and the action takes the -s: "returns".' },
+            { k: 'k06', t: 'fix', wrong: 'Do you know what does this function return?', answers: ['Do you know what this function returns?', 'Do you know what this function will return?'], why: '"does" disappears inside the sentence, and the action takes the -s: "returns".' },
             { k: 'k07', t: 'dictate', say: 'I wonder why the build failed last night.', why: '"Why did it fail?" becomes "why the build failed": "did" goes, and the action takes -ed.' },
             {
               k: 'k08',
@@ -200,7 +200,7 @@
               k: 'k10',
               t: 'fix',
               wrong: 'Could you tell me what did the client say and when is the next call?',
-              answers: ['Could you tell me what the client said and when the next call is?'],
+              answers: ['Could you tell me what the client said and when the next call is?', 'Could you tell me what the client said and when the next call will be?', 'Can you tell me what the client said and when the next call is?'],
               why: 'Both parts sit inside one polite start. "did" goes and "say" becomes "said"; "the next call" comes before "is".',
             },
           ],
@@ -219,7 +219,7 @@
             trap: {
               wrong: 'I wonder that they will ask about the cache.',
               right: 'I wonder what they will ask about the cache.',
-              note: 'After "I wonder" comes a question word such as what, why or how, never "that". Say it like "one": WUN-der, not like "wander". The first part is strong.',
+              note: 'After "I wonder" comes a question word (what, why, how) or "if", never "that". Say WUN-duh, with the vowel of "cup", not like "wander". The first part is strong.',
             },
             quiz: { t: 'choose', q: 'I wonder ___ the tests are so slow today.', options: ['that', 'why'], answer: 1, why: 'You are asking yourself a question, so a question word follows: "I wonder why".' },
             review: [
@@ -236,7 +236,7 @@
             means: 'Wanting to know more about something.',
             ex: ['Vikram is quiet, then curious.', 'I am curious about the new booking app.'],
             with: ['curious about', 'curious to know', 'just curious'],
-            trap: { wrong: 'I am curious for the new role.', right: 'I am curious about the new role.', note: 'You are curious "about" a thing, or "curious to know" something. Three parts, and the first is strong: CURE-ee-us.' },
+            trap: { wrong: 'I am curious for the new role.', right: 'I am curious about the new role.', note: 'You are curious "about" a thing, or "curious to know" something. Three parts, and the first is strong: KYOO-ri-uhs.' },
             quiz: { t: 'choose', q: "I'm curious ___ the new search API.", options: ['for', 'about'], answer: 1, why: 'You are curious "about" a thing.' },
             review: [
               { t: 'fill', q: "I'm just curious ___ know who owns this service.", answers: ['to'], why: 'Before an action it is "curious to": "curious to know".' },
@@ -293,11 +293,11 @@
             trap: {
               wrong: 'You deserve for this role.',
               right: 'You deserve this role.',
-              note: 'Nothing comes between "deserve" and the thing: "deserve it", "deserve a break". The second part is strong, de-SERVE, with the long er sound of week 9.',
+              note: 'Nothing comes between "deserve" and the thing: "deserve it", "deserve a break". The second part is strong, and the s is a z sound: di-ZURV, with the vowel of "work" from unit 9.',
             },
             quiz: { t: 'fix', wrong: 'Neha deserves for a good review.', answers: ['Neha deserves a good review.'], why: 'No small word after "deserve": the thing follows it directly.' },
             review: [
-              { t: 'choose', q: 'After that long night, Kavita ___ a day off.', options: ['deserves for', 'deserves', 'is deserving'], answer: 1, why: '"deserve" takes the thing directly, and it is not used with -ing for now.' },
+              { t: 'choose', q: 'After that long night, Kavita ___ a day off.', options: ['deserves for', 'deserves', 'is deserving'], answer: 1, why: '"deserve" takes the thing directly. Like "know" and "need", it names a state, so it does not take -ing here.' },
               { t: 'stress', w: 'deserve', syl: ['de', 'serve'], answer: 1 },
             ],
           },
@@ -371,19 +371,25 @@
                 'could you tell me where is',
                 'could you tell me when is',
                 'could you tell me why is',
-                'could you tell me what does',
+                'could you tell me what does the',
+                'could you tell me what does this',
+                'could you tell me what does it',
                 'could you tell me what do',
                 'could you tell me what did',
                 'could you tell me when does',
                 'could you tell me how does',
                 'can you tell me where is',
                 'can you tell me when is',
-                'can you tell me what does',
+                'can you tell me what does the',
+                'can you tell me what does this',
+                'can you tell me what does it',
                 'can you tell me what did',
                 'do you know where is',
                 'do you know when is',
                 'do you know why is',
-                'do you know what does',
+                'do you know what does the',
+                'do you know what does this',
+                'do you know what does it',
                 'do you know what did',
                 'do you know when does',
                 'do you know how does',
@@ -461,7 +467,7 @@
             {
               t: 'choose',
               q: "What is Varsha's tip?",
-              options: ['Ask Vivian who else applied.', 'Draw the system twice before the eleventh.', 'Read the walk-through from slides.'],
+              options: ['Ask Vivian who else she has spoken to.', 'Draw the system twice before the eleventh.', 'Put the whole system on two slides.'],
               answer: 1,
               why: 'Her tip is: "Draw the system twice before the eleventh."',
             },
@@ -595,7 +601,7 @@
           {
             id: 'whether',
             w: 'whether',
-            pos: 'joining word',
+            pos: 'conjunction',
             syl: ['wheth', 'er'],
             stress: 0,
             means: 'Like "if", before a yes-or-no question inside a sentence, often with "or not".',
@@ -604,7 +610,7 @@
             trap: {
               wrong: 'I am not sure weather the fix works.',
               right: 'I am not sure whether the fix works.',
-              note: '"whether" sounds exactly like "weather", but "weather" is rain and sun. In a message or a review comment, spell it with "wh". The first part is strong: WETH-er.',
+              note: '"whether" sounds exactly like "weather", but "weather" is rain and sun. In a message or a review comment, spell it with "wh". The first part is strong: WEDH-uh.',
             },
             quiz: { t: 'choose', q: 'Let me check ___ the job ran last night.', options: ['weather', 'whether'], answer: 1, why: 'A yes-or-no question inside the sentence takes "whether". "weather" is rain and sun.' },
             review: [
@@ -624,14 +630,14 @@
             trap: {
               wrong: 'As per rumours, the office is moving.',
               right: "There's a rumour that the office is moving.",
-              note: "\"as per\" belongs to rules and contracts: \"as per the contract\". For talk that people pass on, say \"there's a rumour\", \"I heard a rumour\" or \"according to rumours\". \"as per rumours\" sounds like a newspaper in India and odd elsewhere. British spelling ends in -our; American is \"rumor\". The first part is strong: ROO-mer.",
+              note: "\"as per\" belongs to rules and contracts: \"as per the contract\". For talk that people pass on, say \"there's a rumour\", \"I heard a rumour\" or \"according to rumours\". \"As per rumours\" is a habit of Indian English; listeners elsewhere find it odd. British spelling ends in -our; American is \"rumor\". The first part is strong: ROO-muh.",
             },
             quiz: {
               t: 'choose',
               q: 'Which one is natural?',
               options: ['As per rumours, the release is late.', 'I heard a rumour that the release is late.'],
               answer: 1,
-              why: 'At work you "hear a rumour". "as per" is for rules and contracts, not for talk.',
+              why: 'You "hear a rumour". "as per" is for rules and contracts; "as per rumours" is an Indian English habit.',
             },
             review: [
               { t: 'fill', q: "It's just a ___. Nothing is decided yet.", answers: ['rumour', 'rumor'], why: 'A story people pass on that may not be true is a rumour.' },
@@ -669,7 +675,7 @@
             means: 'To stop for a moment before you do or say something, because you are not sure.',
             ex: ["Don't hesitate.", "Don't hesitate to ask if the setup fails."],
             with: ['hesitate to ask', "don't hesitate", 'hesitate for a moment'],
-            trap: { wrong: 'Do not hesitate in asking questions.', right: 'Do not hesitate to ask questions.', note: 'After "hesitate" comes "to" and the plain action. The first part is strong: HEZ-i-tate, with a z sound.' },
+            trap: { wrong: 'Do not hesitate in asking questions.', right: 'Do not hesitate to ask questions.', note: 'After "hesitate" comes "to" and the plain action. The first part is strong: HEZ-i-tayt, with a z sound.' },
             quiz: { t: 'choose', q: "Please don't hesitate ___ me.", options: ['to call', 'in calling'], answer: 0, why: '"hesitate" takes "to" and the plain action: "hesitate to call".' },
             review: [{ t: 'fill', q: 'Neha hesitated ___ merge on a Friday evening.', answers: ['to'], why: '"hesitate" is followed by "to" and the plain action.' }, { t: 'stress', w: 'hesitate', syl: ['hes', 'i', 'tate'], answer: 0 }],
           },
@@ -744,7 +750,7 @@
               answer: 1,
               why: 'A pause inside a group breaks the meaning, and the listener has to put it back together.',
             },
-            { t: 'stress', w: 'if you understand the system', syl: ['if', 'you', 'understand', 'the', 'system'], answer: 4 },
+            { t: 'stress', w: 'before the eleventh', syl: ['before', 'the', 'eleventh'], answer: 2 },
             { t: 'stress', w: 'by the coffee machine', syl: ['by', 'the', 'coffee', 'machine'], answer: 2 },
           ],
           say: [
@@ -1051,7 +1057,7 @@
             trap: {
               wrong: 'My manager encouraged to apply for the role.',
               right: 'My manager encouraged me to apply for the role.',
-              note: 'Name the person: encourage someone to do something. Say en-KUR-ij: the strong part sounds like the start of "courage".',
+              note: 'Name the person: encourage someone to do something. Say in-KU-rij: the strong part has the vowel of "cup", like the start of "courage".',
             },
             quiz: {
               t: 'fix',
@@ -1198,7 +1204,7 @@
               why: 'One steady pace from start to end. The part you care about most needs the most time, not the least.',
             },
             { t: 'choose', q: 'The read-aloud tool says 180 words a minute. Which band is that?', options: ['too fast', 'clear', 'slow'], answer: 0, why: 'Over 170 is too fast to follow. The clear band is 120 to 150.' },
-            { t: 'stress', w: 'more or less', syl: ['more', 'or', 'less'], answer: 2 },
+            { t: 'stress', w: 'for an hour', syl: ['for', 'an', 'hour'], answer: 2 },
             { t: 'stress', w: 'for a moment', syl: ['for', 'a', 'moment'], answer: 2 },
           ],
           say: [
@@ -1212,19 +1218,19 @@
           ask: 'Think of a meeting or a chat at work last week. Write four sentences that report what people said: use "said" with the words after it, and "told" with a person after it.',
           min: 4,
           need: [
-            { label: '"said" with the words after it', any: ['said that', 'said the', 'said it', 'said he', 'said she', 'said they', 'said we', 'said i', 'said our', 'said my', 'said this'] },
+            { label: '"said" with the words after it', any: ['said that', 'said the', 'said it', 'said he', 'said she', 'said they', 'said we', 'said i', 'said our', 'said my', 'said this', 'said there', 'said you', 'said his', 'said her', 'said a', 'said an', 'said no', 'said yes', 'said nothing', 'said some', 'said one', 'said two', 'said all', 'said everything'] },
             { label: '"told" with a person after it', any: ['told me', 'told us', 'told him', 'told her', 'told them', 'told the'] },
+            { label: '"told" needs a person: "told me that", not "told that he"', re: '^(?!.*(?<!\\b(was|were|been|being|am|is|are|be|got|get) (\\w+ )?)told that (he|she|they|it|we|i|there|my|our|the|his|her)\\b)' },
           ],
           avoid: [
             { label: '"told me", not "said me"', any: ['said me'] },
             { label: 'no "to" between "told" and the person', any: ['told to me', 'told to us', 'told to him', 'told to her'] },
-            { label: '"told" needs a person: "told me that"', any: ['he told that', 'she told that', 'they told that', 'we told that'] },
           ],
           model: 'On Monday our lead said that the release was on Friday. She told us that the client wanted one more test. Rohan said the build was green, but the tester told me that one screen was still slow. According to the tester, it takes roughly four seconds on an old phone.',
         },
         speak: {
           title: 'What people said about your work',
-          intro: 'Neha asked Vikram what Vivian said, and he reported it. Now report three things people said about your work this month: your lead, a colleague, and one more voice.',
+          intro: 'Neha asked Vikram what Vivian said, and he reported it. Now report three things people have said about your work: your lead, a colleague, and one more voice.',
           frames: [
             ['My lead said that ', { slot: 'walk-said', ph: 'the release was on Friday', w: 24 }, '.'],
             ['A colleague told me that ', { slot: 'walk-told-me', ph: 'my notes were very clear', w: 24 }, '.'],
@@ -1440,7 +1446,7 @@
             trap: {
               wrong: 'The build shows warning about an old library.',
               right: 'The build shows a warning about an old library.',
-              note: 'One warning takes "a": "a warning", or say "it warned us". "warn" sounds like "worn", with the "or" of "walk": WARN-ing.',
+              note: 'One warning takes "a": "a warning", or say "it warned us". "warn" sounds like "worn", with the vowel of "walk": WAW-ning.',
             },
             quiz: {
               t: 'fix',
@@ -1517,9 +1523,9 @@
             trap: {
               wrong: "Don't exagerate your part in the project.",
               right: "Don't exaggerate your part in the project.",
-              note: 'Two g\'s in the spelling, said as one j sound: ig-ZAJ-er-ate, strong on the second part. You will hear "over-exaggerate", but "exaggerate" already means "too much", so careful speakers drop the "over-".',
+              note: 'Two g\'s in the spelling, said as one j sound: ig-ZAJ-uh-rayt, strong on the second part. You will hear "over-exaggerate", but "exaggerate" already means "too much", so careful speakers drop the "over-".',
             },
-            quiz: { t: 'fix', wrong: "Please don't exagerate the risk in the review.", answers: ["Please don't exaggerate the risk in the review."], why: 'The spelling has two g\'s: exaggerate. It is said with one j sound, ig-ZAJ-er-ate.' },
+            quiz: { t: 'fix', wrong: "Please don't exagerate the risk in the review.", answers: ["Please don't exaggerate the risk in the review."], why: 'The spelling has two g\'s: exaggerate. It is said with one j sound: ig-ZAJ-uh-rayt.' },
             review: [
               { t: 'stress', w: 'exaggerate', syl: ['ex', 'ag', 'ger', 'ate'], answer: 1 },
               {
@@ -1596,7 +1602,7 @@
               why: 'The pause comes at the comma, between the two reports. "not to read" is one group.',
             },
             { t: 'stress', w: 'without notes', syl: ['without', 'notes'], answer: 1 },
-            { t: 'stress', w: 'short instructions', syl: ['short', 'instructions'], answer: 1 },
+            { t: 'stress', w: 'from a screen', syl: ['from', 'a', 'screen'], answer: 2 },
           ],
           say: [
             { t: 'say', text: 'My lead asked me to bring one real number to the review.' },
@@ -1614,7 +1620,7 @@
             { label: 'a question: "asked if", or "asked me" with what, which, when, where or why', re: '\\basked (me |us |him |her |them )?(if|whether|what|which|when|where|why|how|who)\\b' },
           ],
           avoid: [
-            { label: "\"told me not to\", not \"told me to don't\"", any: ['to do not', 'to does not'] },
+            { label: "\"told me not to\", not \"told me to don't\"", any: ['me to do not', 'us to do not', 'him to do not', 'her to do not', 'them to do not', 'team to do not'] },
             { label: '"asked if", not "asked that"', any: ['asked that are', 'asked that is', 'asked that can', 'asked that did', 'asked that do'] },
             {
               label: 'the plain order after the question word: "what I was doing"',
@@ -1627,13 +1633,13 @@
           title: 'Who asked what',
           intro: 'Vidya asked Vikram how his chat with Varsha went, and he reported it. Answer three questions about your own week, each with the yes frame or the no frame, whichever is true. Shadow the model once before you record.',
           ask: [
-            { q: 'Did your lead say anything about your work last week?', yes: 'Yes. She said that ___.', no: "No, she didn't. She only asked me to ___." },
+            { q: 'Did your lead say anything about your work last week?', yes: 'Yes. My lead said that ___.', no: 'Not really. My lead only asked me to ___.' },
             { q: 'Did anyone ask you for help yesterday?', yes: 'Yes. ___ asked me to ___.', no: 'No. But I asked ___ to ___.' },
             { q: 'Did the client tell you what they wanted?', yes: 'Yes. They told us that ___.', no: 'Not clearly. They asked if ___.' },
           ],
           secs: 45,
           checklist: ['After "asked me" and "told me" I used "to" and the action, or "not to"', 'I shadowed the model once first, copying its strong words and pauses', 'I left a short silence between my three answers'],
-          model: '"Did your lead say anything about your work last week?" "Yes. She said that my release notes were very clear." "Did anyone ask you for help yesterday?" "Yes. Asha asked me to review her pull request." "Did the client tell you what they wanted?" "Not clearly. They asked if we could make the page faster."',
+          model: '"Did your lead say anything about your work last week?" "Yes. My lead said that my release notes were very clear." "Did anyone ask you for help yesterday?" "Yes. Asha asked me to review her pull request." "Did the client tell you what they wanted?" "Not clearly. They asked if we could make the page faster."',
         },
       },
       {
@@ -1642,31 +1648,31 @@
         use: [
           {
             t: 'upgrade',
-            ask: 'In a practice walk-through with Vidya. She asks how long you have been on the map view, and when the cache came in.',
+            ask: 'In a practice walk-through with Vidya. She asks how long you have been on the map view, and when the cache came in. (You started in April; the cache came last month.)',
             plain: 'I am working on the map view since April and cache is added in last month.',
             answers: [
-              'I\'ve been working on the map view since April, and the cache was added in May.',
-              'I have been building the map view since April. The cache was added in May.',
-              'I\'ve worked on the map view since April, and we added the cache in May.',
+              'I\'ve been working on the map view since April, and the cache was added last month.',
+              'I have been building the map view since April. The cache was added last month.',
+              'I\'ve worked on the map view since April, and we added the cache last month.',
             ],
             need: [
               { label: 'Up to now takes "have": "I\'ve been working since April"', any: ['i have been', 'i have worked', 'i have built', 'we have been', 'we have worked', 'we have built'] },
               { label: 'Say since when: April', any: ['april'] },
-              { label: 'Say when the cache came: in May, or last month', any: ['may', 'last month'] },
+              { label: 'Say when the cache came: last month', any: ['last month', 'in may', 'a month ago'] },
             ],
             avoid: [
               {
                 label: 'Not "I am working since": up to now takes "have"',
                 any: ['am working on the map view since', 'am building the map view since', 'am working on it since'],
               },
-              { label: 'A finished time takes the past: "was added in May"', any: ['cache is added', 'in last month'] },
+              { label: 'A finished time takes the past, and "last month" has no "in": "was added last month"', any: ['cache is added', 'in last month', 'cache has been added last', 'have added the cache last'] },
             ],
             bad: [
               'I am working on the map view since April and cache is added in last month.',
-              'I have been working on the map view since April and the cache is added in May.',
+              'I have been working on the map view since April and the cache is added last month.',
               'Since April.',
             ],
-            why: 'Find the time word first: "since April" asks for "I\'ve been working"; "in May" is finished, so the cache "was added".',
+            why: 'Find the time word first: "since April" asks for "I\'ve been working"; "last month" is finished, so the cache "was added".',
           },
         ],
         story: {
@@ -1770,21 +1776,21 @@
               q: 'Priya ___ the team three months ago.',
               options: ['has joined', 'joined', 'is joining'],
               answer: 1,
-              why: 'Week 9: "ago" names a finished time, so the past: joined. "has joined" never stands with "ago".',
+              why: 'Unit 9: "ago" names a finished time, so the past: joined. "has joined" never stands with "ago".',
             },
             {
               k: 'k02',
               t: 'fix',
               wrong: 'I have joined this company in 2022.',
               answers: ['I joined this company in 2022.'],
-              why: 'Week 9: "in 2022" is a finished time, so the past: I joined. "have" is for up to now, with no finished time.',
+              why: 'Unit 9: "in 2022" is a finished time, so the past: I joined. "have" is for up to now, with no finished time.',
             },
             {
               k: 'k03',
               t: 'fill',
               q: 'Rohan has been working on the payments API ___ March.',
               answers: ['since'],
-              why: 'Week 9: "since" comes before a starting point, such as March. "for" comes before a length, such as two months.',
+              why: 'Unit 9: "since" comes before a starting point, such as March. "for" comes before a length, such as two months.',
             },
             {
               k: 'k04',
@@ -1792,21 +1798,21 @@
               q: 'While Meera ___ the release notes, the build failed.',
               options: ['is writing', 'was writing', 'has written'],
               answer: 1,
-              why: 'Week 10: the background of a story, after "while", takes "was writing". The sudden event takes the past: failed.',
+              why: 'Unit 10: the background of a story, after "while", takes "was writing". The sudden event takes the past: failed.',
             },
             {
               k: 'k05',
               t: 'fix',
               wrong: 'The server was crashed at midnight.',
               answers: ['The server crashed at midnight.'],
-              why: 'Week 10: a crash just happens to the server, so the past alone: it crashed. "was" with a third form is for something a person does to it.',
+              why: 'Unit 10: a crash just happens to the server, so the past alone: it crashed. "was" with a third form is for something a person does to it.',
             },
             {
               k: 'k06',
               t: 'order',
               tiles: ['the', 'index', 'was', 'added', 'two', 'weeks', 'ago'],
               answers: ['The index was added two weeks ago.', 'Two weeks ago the index was added.'],
-              why: 'Week 14: the thing first, then "was" and the third form. "ago" marks a finished time, so "was", not "has been".',
+              why: 'Unit 14: the thing first, then "was" and the third form. "ago" marks a finished time, so "was", not "has been".',
             },
             {
               k: 'k07',
@@ -1815,22 +1821,22 @@
               gap: 7,
               word: 'for',
               options: ['for', 'since', 'from'],
-              why: 'Week 9: "three days" is a length of time, so "for". "since" needs a starting point, such as Monday.',
+              why: 'Unit 9: "three days" is a length of time, so "for". "since" needs a starting point, such as Monday.',
             },
-            { k: 'k08', t: 'dictate', say: 'I joined in April, and I have built four screens so far.', why: 'Week 9: a finished time takes "joined". "so far" means up to now, so it takes "have built".' },
+            { k: 'k08', t: 'dictate', say: 'I joined in April, and I have built four screens so far.', why: 'Unit 9: a finished time takes "joined". "so far" means up to now, so it takes "have built".' },
             {
               k: 'k09',
               t: 'fix',
               wrong: 'I am working on this project since January.',
               answers: ['I have been working on this project since January.', 'I have worked on this project since January.'],
-              why: 'Week 9: "since January" runs up to now, so it takes "have": I have been working. "I am working" has no start.',
+              why: 'Unit 9: "since January" runs up to now, so it takes "have": I have been working. "I am working" has no start.',
             },
             {
               k: 'k10',
               t: 'fix',
               wrong: 'The new logger is added last week, and we are testing it since Monday.',
               answers: ['The new logger was added last week, and we have been testing it since Monday.', 'The new logger was added last week, and we have tested it since Monday.'],
-              why: 'Week 14: "last week" is finished, so "was added". Week 9: "since Monday" runs up to now, so "have been testing".',
+              why: 'Unit 14: "last week" is finished, so "was added". Unit 9: "since Monday" runs up to now, so "have been testing".',
             },
           ],
         },
@@ -1912,7 +1918,7 @@
             trap: {
               wrong: 'The journey till Mumbai takes three hours.',
               right: 'The journey to Mumbai takes three hours.',
-              note: 'A journey goes "to" a place; "till" is for time. In a work answer, "my journey" sounds like a speech: say "my time here", and keep "journey" for travel. JOUR-ney, with the "er" of week 9.',
+              note: 'A journey goes "to" a place; "till" is for time. In a work answer, "my journey" sounds like a speech: say "my time here", and keep "journey" for travel. Say JUR-nee, with the vowel of "work" from unit 9.',
             },
             quiz: {
               t: 'choose',
@@ -1939,7 +1945,7 @@
             trap: {
               wrong: 'I did rehearsal of the demo yesterday.',
               right: 'I rehearsed the demo yesterday.',
-              note: 'The action is "rehearse", and the talk comes straight after it. The thing is "a rehearsal": "We had a rehearsal". re-HEARSE: the second part is strong, with the "er" of week 9.',
+              note: 'The action is "rehearse", and the talk comes straight after it. The thing is "a rehearsal": "We had a rehearsal". The second part is strong: ri-HURS, with the vowel of "work" from unit 9.',
             },
             quiz: {
               t: 'fix',
@@ -2006,14 +2012,14 @@
           avoid: [
             {
               label: 'No "have" with a finished time, no "am working ... since", no "was crashed"',
-              any: ['have joined in', 'has joined in', 'am working here since', 'am working on it since', 'was crashed', 'was happened', 'is happened'],
+              any: ['have joined this company in', 'have joined the company in', 'have joined my company in', 'have joined the team in', 'have joined this team in', 'have joined here in', 'have joined in january', 'have joined in february', 'have joined in march', 'have joined in april', 'have joined in may', 'have joined in june', 'have joined in july', 'have joined in august', 'have joined in september', 'have joined in october', 'have joined in november', 'have joined in december', 'am working here since', 'am working on it since', 'am working on this project since', 'was crashed', 'was happened', 'is happened'],
             },
           ],
           model: 'I joined my company in 2022. I have been working on the billing service since last March. While I was testing a refund last month, the service crashed. We found the cause the same day, and the fix was released two days later. So far I have built three screens for the billing team.',
         },
         speak: {
           title: 'Your walk-through: the start and the choice',
-          intro: 'Today you build the first part of your walk-through: the project, your part with its times, one story and one choice. Shadow the model one line at a time, then say your own lines alone.',
+          intro: 'Now you build the first part of your walk-through: the project, your part with its times, one story and one choice. Shadow the model one line at a time, then say your own lines alone.',
           frames: [
             ['I work on ', { slot: 'proj-on', ph: 'the payments app', w: 14 }, ". It's ", { slot: 'walk-what', ph: 'a mobile app', w: 14 }, ' for ', { slot: 'walk-for-whom', ph: 'small shop owners', w: 14 }, '.'],
             [
@@ -2089,7 +2095,7 @@
                 need: [
                   { label: 'Give the choice: a cache', any: ['cache'] },
                   { label: 'Give the reason: "because", "so" or "as long as"', any: ['because', 'as long as', 'since', 'so', 'that is why'] },
-                  { label: 'One joining word: "because" or "so", not both', re: '^(?!.*\\bbecause\\b.*\\bso\\b)' },
+                  { label: 'Not "Because ..., so ...": one link takes one joining word', re: '^(?!because\\b.*\\bso\\b)' },
                 ],
                 model: 'We chose a cache because it took two days, not two weeks, and prices stayed live.',
                 bad: ['Because the rewrite was expensive, so we did the cache.', 'Cache was there.'],
@@ -2194,29 +2200,29 @@
             no: 'One link takes one joining word. "although" is already there, so drop "but".',
           },
           drills: [
-            { k: 'k01', t: 'choose', q: 'The API was slow, ___ we added a timeout.', options: ['because', 'so', 'although'], answer: 1, why: 'Week 10: the reason comes first here, so "so" leads to the result.' },
+            { k: 'k01', t: 'choose', q: 'The API was slow, ___ we added a timeout.', options: ['because', 'so', 'although'], answer: 1, why: 'Unit 10: the reason comes first here, so "so" leads to the result.' },
             {
               k: 'k02',
               t: 'fix',
               wrong: 'Although the tests passed, but the build failed.',
-              answers: ['Although the tests passed, the build failed.', 'The tests passed, but the build failed.'],
-              why: 'Week 10: one link takes one joining word. Keep "although" or "but", never both.',
+              answers: ['Although the tests passed, the build failed.', 'The tests passed, but the build failed.', 'The build failed, although the tests passed.', 'Though the tests passed, the build failed.', 'Even though the tests passed, the build failed.'],
+              why: 'Unit 10: one link takes one joining word. Keep "although" or "but", never both.',
             },
-            { k: 'k03', t: 'fill', q: 'The release goes out on Friday ___ the tests fail.', answers: ['unless'], why: 'Week 13: "unless" means "if not": the release goes out, except when the tests fail.' },
+            { k: 'k03', t: 'fill', q: 'The release goes out on Friday ___ the tests fail.', answers: ['unless'], why: 'Unit 13: "unless" means "if not": the release goes out, except when the tests fail.' },
             {
               k: 'k04',
               t: 'choose',
               q: 'This is the service ___ checks the login token.',
               options: ['who', 'which', 'where'],
               answer: 1,
-              why: 'Week 14: a service is a thing, so "which" or "that". "who" is for people, "where" for places.',
+              why: 'Unit 14: a service is a thing, so "which" or "that". "who" is for people, "where" for places.',
             },
             {
               k: 'k05',
               t: 'fix',
               wrong: 'If suppose the cache fails, we will read from the database.',
-              answers: ['If the cache fails, we will read from the database.'],
-              why: 'Week 13: "if" already opens the what-if. "suppose" beside it is one word too many.',
+              answers: ['If the cache fails, we will read from the database.', 'Suppose the cache fails. We will read from the database.', 'We will read from the database if the cache fails.'],
+              why: 'Unit 13: "if" already opens the what-if. "suppose" beside it is one word too many.',
             },
             {
               k: 'k06',
@@ -2228,7 +2234,7 @@
                 'First we found the cause, then we turned the feature off.',
                 'First we found the cause, then we turned off the feature.',
               ],
-              why: 'Weeks 14 and 15: "first" for the first step and "then" for the next, with no "after". "turn the feature off" is a week 15 phrase.',
+              why: 'Units 14 and 15: "first" for the first step and "then" for the next, with no "after". "turn the feature off" is a unit 15 phrase.',
             },
             {
               k: 'k07',
@@ -2237,15 +2243,15 @@
               gap: 6,
               word: 'long',
               options: ['long', 'well', 'far'],
-              why: 'Week 13: "as long as" sets a condition: you can merge on Friday, but only if the build is green.',
+              why: 'Unit 13: "as long as" sets a condition: you can merge on Friday, but only if the build is green.',
             },
-            { k: 'k08', t: 'dictate', say: 'The query, which runs every night, takes two hours.', why: 'Week 14: "which runs every night" adds a detail to "the query" without a new sentence.' },
+            { k: 'k08', t: 'dictate', say: 'The query, which runs every night, takes two hours.', why: 'Unit 14: "which runs every night" adds a detail to "the query" without a new sentence.' },
             {
               k: 'k09',
               t: 'fix',
               wrong: 'Because the page was slow, so we cut the photo size.',
-              answers: ['Because the page was slow, we cut the photo size.', 'The page was slow, so we cut the photo size.'],
-              why: 'Week 10: "because" and "so" mark the same link. Use one of them.',
+              answers: ['Because the page was slow, we cut the photo size.', 'The page was slow, so we cut the photo size.', 'We cut the photo size because the page was slow.'],
+              why: 'Unit 10: "because" and "so" mark the same link. Use one of them.',
             },
             {
               k: 'k10',
@@ -2267,7 +2273,7 @@
                 'If the tests pass, we will merge it, then after that we will deploy it.',
                 'Unless the tests fail, we will merge it, then after that we will deploy it.',
               ],
-              why: 'Week 13: "unless" already holds the "not": say "if the tests pass" or "unless the tests fail". Week 14: "then" or "after that", not "then after" with nothing after it.',
+              why: 'Unit 13: "unless" already holds the "not": say "if the tests pass" or "unless the tests fail". Unit 14: "then" or "after that", not "then after" with nothing after it.',
             },
           ],
         },
@@ -2276,7 +2282,7 @@
             id: 'walk-through',
             w: 'walk-through',
             forms: ['walk through'],
-            pos: 'noun (the action is "walk someone through")',
+            pos: 'noun',
             syl: ['walk', 'through'],
             stress: 0,
             means: 'A talk that takes listeners through a project or a system step by step.',
@@ -2426,7 +2432,7 @@
               answer: 1,
               why: 'The words are yours already. Shadowing copies the shape: where the beats fall and where you breathe.',
             },
-            { t: 'stress', w: 'on an old phone', syl: ['on', 'an', 'old', 'phone'], answer: 3 },
+            { t: 'stress', w: 'from the map', syl: ['from', 'the', 'map'], answer: 2 },
           ],
           say: [
             { t: 'say', text: "I work on the map view of our travel app, | and I've been building it | since April." },
@@ -2454,7 +2460,7 @@
         },
         speak: {
           title: 'Walk me through your project: your two minutes',
-          intro: 'This is your whole walk-through: seven blocks, built from your lines of the last eight weeks. Check each line, say it all once, and record it. Then play your best take and speak over it at the same pace.',
+          intro: 'This is your whole walk-through: seven blocks, built from your lines of the last eight units. Check each line, say it all once, and record it. Then play your best take and speak over it at the same pace.',
           frames: [
             ['I work on ', { slot: 'proj-on', ph: 'the payments app', w: 14 }, ". It's ", { slot: 'walk-what', ph: 'a mobile app', w: 14 }, ' for ', { slot: 'walk-for-whom', ph: 'small shop owners', w: 14 }, '.'],
             [
@@ -2511,7 +2517,7 @@
       },
     ],
     check: {
-      title: 'Week 16 checkpoint: Stage 2',
+      title: 'Unit 16 test: Stage 2',
       piece: {
         title: 'Walk me through your project, written',
         ask: 'Write your own walk-through of your project in twelve sentences or more, with the seven blocks in order. The project: what it is and who it is for. Your part: what you have been working on, since when, and what you have built. How it works: first, then, the part that does the main job, finally. A problem: what you were doing when it happened, and why. A choice: the two options, what you chose, and when it stays safe, with "as long as" or "unless". The outcome. What you learned, and what you are going to do next.',
@@ -2535,9 +2541,10 @@
           { label: 'The last step: "finally"', any: ['finally'] },
           { label: 'A condition: "if", "as long as" or "unless"', any: ['if', 'as long as', 'unless'] },
           { label: 'What comes next: "going to"', any: ['going to'] },
+          { label: '"told" needs a person: "told me that", not "told that he"', re: '^(?!.*(?<!\\b(was|were|been|being|am|is|are|be|got|get) (\\w+ )?)told that (he|she|they|it|we|i|there|my|our|the|his|her)\\b)' },
         ],
         avoid: [
-          { label: 'A finished time takes the past: "I joined in January", never "have joined in"', any: ['have joined in', 'has joined in'] },
+          { label: 'A finished time takes the past: "I joined in January", never "have joined in January"', any: ['have joined this company in', 'have joined the company in', 'have joined my company in', 'have joined the team in', 'have joined this team in', 'have joined here in', 'have joined in january', 'have joined in february', 'have joined in march', 'have joined in april', 'have joined in may', 'have joined in june', 'have joined in july', 'have joined in august', 'have joined in september', 'have joined in october', 'have joined in november', 'have joined in december'] },
           { label: 'Up to now with since: "I have been working here since", never "am working here since"', any: ['am working here since', 'am working on it since', 'am working on this since'] },
           { label: '"for two years", never "since two years"', any: ['since two years', 'since three years', 'since four years', 'since five years', 'since six months'] },
           { label: 'Things that just happen: "it crashed", "it happened", never "was crashed" or "is happened"', any: ['was crashed', 'was happened', 'is happened', 'was occurred', 'is occurred'] },
@@ -2545,16 +2552,16 @@
             label: 'One joining word: "despite the bug", "if the cache fails", "unless we test it"',
             any: ['despite of', 'if suppose', 'suppose if', 'unless you do not', 'unless we do not', 'unless they do not', 'unless it does not', 'after that then'],
           },
-          { label: '"discuss it", "explain it to me", never "discuss about" or "explain me"', any: ['discussed about', 'discuss about', 'discussing about', 'explain me', 'explained me'] },
+          { label: '"discuss it", "explain it to me", never "discuss about" or "explain me"', any: ['discussed about', 'discuss about', 'discussing about', 'explain me the', 'explain me how', 'explain me what', 'explain me why', 'explain me about', 'explained me the', 'explained me how', 'explained me what', 'explained me why', 'explained me about'] },
           { label: 'The third form after is and was: "is sent", "was written"', any: ['is send', 'are send', 'was wrote', 'were wrote', 'was send'] },
           {
-            label: 'Report with "said that" or "told me that": never "said me", "told that he", "told to me"',
-            any: ['said me', 'he told that', 'she told that', 'they told that', 'lead told that', 'manager told that', 'she told to me', 'he told to me', 'they told to me'],
+            label: 'Report with "said that" or "told me that": never "said me" or "told to me"',
+            any: ['said me', 'told to me', 'told to us'],
           },
           { label: '"In my view" or "I think", never "according to me"', any: ['according to me'] },
-          { label: 'Inside a sentence, plain order: "tell me where the file is", "know when the panel is"', any: ['tell me where is', 'tell me what does', 'know where is', 'know when is', 'know what does'] },
+          { label: 'Inside a sentence, plain order: "tell me where the file is", "know when the panel is"', any: ['tell me where is', 'tell me when is', 'know where is the', 'know when is the', 'know what does the team', 'know what does this', 'know what does it'] },
           { label: 'Inside a sentence, plain order', begins: ['can you tell me where is', 'could you tell me where is', 'do you know when is', 'do you know where is'] },
-          { label: '"my time here", never "my journey" in a work answer; "unique", never "very unique"', any: ['my journey', 'very unique'] },
+          { label: 'Plain words in a work answer: "my time here", not "my journey"', any: ['my journey in', 'my journey at', 'my journey so far', 'my journey here', 'my journey with', 'my journey as'] },
           { label: "\"Why don't we\", \"I suggest we\": never \"why not we\" or \"suggest you to\"", any: ['why not we', 'suggest you to', 'suggested you to', 'suggest to use', 'suggested to use'] },
         ],
         model: "I work on the booking app of a bus company in Bengaluru. It's an Android app for people who travel between cities. I've been working on the seat map since February, and so far I've built the seat picker and the offline tickets. Here's how it works. First, the app asks the server for the seats on one bus. Then the seat service checks the bookings, and the cache, which keeps each answer for one minute, sends the list back. The payment service is the part that holds a seat for ten minutes. Finally, the app draws the free seats in green. Once, I was testing on a slow network when two people booked the same seat. It happened because the app held the seat after the payment, so we moved the hold to the start. We had two options: lock the seat in the database, or hold it in the cache. We chose the cache, which is safe as long as a hold lasts only ten minutes. The fix was released in March. The outcome: no double bookings in three months, and a faster seat map. I learned that a race needs a test, not a guess. Next, I'm going to add the seat prices to the map.",

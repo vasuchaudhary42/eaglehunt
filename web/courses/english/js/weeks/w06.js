@@ -102,14 +102,14 @@
           title: 'The schedule from Vizag',
           names: ['Zoya', 'Joshi', 'Vivian', 'Vizag', 'Kavita', "Vikram's"],
           text: [
-            'On *Monday morning | Vivian *reads the *plan | from Zoya Joshi | *aloud.',
+            'On *Monday morning | Vivian *reads out the *plan | from Zoya *Joshi.',
             '"The *visit is in *March, | on *Thursday the *thirteenth.',
             'The *demo is at *ten thirty | in the *morning.',
             'Our *flight | is on *Wednesday | at *six fifty, | and Zoya *meets us | at the hotel | in the *evening."',
             '"Is there an *agenda?" | asks Kavita.',
-            '"*Three items. | *Search is the *first."',
+            '"*Three items. | *Search is *first."',
             'Kavita *books a cab | for *five fifteen | on Wednesday *morning.',
-            "Vikram's *hands | are *cold.",
+            "*Search is Vikram's. | His *hands | are *cold.",
             'At *night | he *calls his *mother.',
             '"I am *packing | for Vizag *tonight," | he says.',
             '"Vizag in *March?" | she *laughs.',
@@ -266,7 +266,7 @@
             trap: {
               wrong: 'What is in the agenda for the review?',
               right: 'What is on the agenda for the review?',
-              note: 'Items are "on" the agenda, like things on a list. Say a-JEN-da: the g sounds like j, and the middle part is strong.',
+              note: 'Items are "on" the agenda, like things on a list. Say uh-JEN-duh: the g sounds like j, and the middle part is strong.',
             },
             quiz: { t: 'fill', q: 'Search is the first item ___ the agenda.', answers: ['on'], why: 'Items are "on" an agenda, as they are on a list.' },
             review: [{ t: 'fix', wrong: 'Is the payment bug in the agenda?', answers: ['Is the payment bug on the agenda?'], why: 'A point is "on" the agenda.' }, { t: 'stress', w: 'agenda', syl: ['a', 'gen', 'da'], answer: 1 }],
@@ -274,15 +274,15 @@
           {
             id: 'tonight',
             w: 'tonight',
-            pos: 'time word',
+            pos: 'adverb',
             syl: ['to', 'night'],
             stress: 1,
             means: 'This evening or this night.',
             ex: ['"I am packing for Vizag tonight," he says.', 'I can send you the report tonight.'],
             with: ['tonight at nine', 'leave tonight', 'the deploy tonight'],
-            trap: { wrong: 'Is the deploy today night?', right: 'Is the deploy tonight?', note: 'Say "tonight", never "today night". In the same way it is "this evening", never "today evening". The second part is strong: to-NIGHT.' },
-            quiz: { t: 'choose', q: 'The server upgrade is ___ at eleven.', options: ['today night', 'tonight'], answer: 1, why: 'There is no "today night" in English: it is "tonight".' },
-            review: [{ t: 'fix', wrong: 'We test the fix today night.', answers: ['We test the fix tonight.'], why: 'It is "tonight", one word, never "today night".' }, { t: 'stress', w: 'tonight', syl: ['to', 'night'], answer: 1 }],
+            trap: { wrong: 'Is the deploy today night?', right: 'Is the deploy tonight?', note: '"today night" is a common habit in India; the standard word is "tonight". In the same way, say "this evening", not "today evening". The second part is strong: tuh-NIGHT.' },
+            quiz: { t: 'choose', q: 'The server upgrade is ___ at eleven.', options: ['today night', 'tonight'], answer: 1, why: 'The standard word is "tonight". "today night" is a habit that sounds odd abroad.' },
+            review: [{ t: 'fix', wrong: 'We test the fix today night.', answers: ['We test the fix tonight.'], why: 'The standard word is "tonight", one word. "today night" is a habit.' }, { t: 'stress', w: 'tonight', syl: ['to', 'night'], answer: 1 }],
           },
           {
             id: 'book',
@@ -297,7 +297,7 @@
             trap: {
               wrong: 'Please do the booking of a cab for Wednesday.',
               right: 'Please book a cab for Wednesday.',
-              note: 'Use the short action: book a cab, book a room. "Do the booking of" is long and not natural. One part, with the short vowel of "look".',
+              note: 'Use the short action: book a cab, book a room. "Do the booking of" is long and not natural. One part, with the short vowel of "look": do not stretch it.',
             },
             quiz: { t: 'fix', wrong: 'Rohan does the booking of the meeting room.', answers: ['Rohan books the meeting room.'], why: 'Use the action itself: Rohan books the room.' },
             review: [
@@ -334,8 +334,8 @@
           ],
           avoid: [
             {
-              label: 'No "in Monday", "on March", "at the morning" or "today night"',
-              any: ['in monday', 'in tuesday', 'in wednesday', 'in thursday', 'in friday', 'at the morning', 'at the afternoon', 'at the evening', 'today morning', 'today evening', 'today night'],
+              label: 'No "in Monday"; and "this morning", "tonight" in place of the habits "today morning", "today night"',
+              any: ['in monday', 'in tuesday', 'in wednesday', 'in thursday', 'in friday', 'in saturday', 'in sunday', 'today morning', 'today evening', 'today night'],
             },
           ],
           model: 'Our stand-up is at nine thirty every day. On Tuesday I have a design review at three. On Wednesday afternoon I meet the client at four thirty. Our release is in April, and I usually test the build in the evening.',
@@ -375,9 +375,9 @@
               { label: 'Say earlier, or move it', any: ['earlier', 'move', 'forward', 'change', 'shift'] },
               { label: 'Give the new time: three', any: ['three'] },
             ],
-            avoid: [{ label: '"Prepone" is an Indian word: say "move it earlier" or "bring it forward"', any: ['prepone', 'preponed'] }],
+            avoid: [{ label: '"Prepone" is an Indian English word: say "move it earlier" or "bring it forward"', any: ['prepone', 'preponed'] }],
             bad: ['Can we prepone the slide review to three?', 'Can we move the slide review?', 'Prepone the review to three, please.'],
-            why: '"Prepone" is understood in India, but not outside it. Ask to "move it earlier" or "bring it forward", and give the new time.',
+            why: '"Prepone" is good Indian English, but many listeners abroad do not know it. Ask to "move it earlier" or "bring it forward", and give the new time.',
           },
           {
             t: 'role',
@@ -395,7 +395,7 @@
                 avoid: [
                   {
                     label: '"What time is the demo?", not "at what time the demo is"',
-                    begins: ['at what time the', 'what time the demo is', 'when the demo is', 'yes at what time the', 'hi zoya at what time the'],
+                    begins: ['at what time the', 'what time the demo is', 'yes at what time the', 'hi zoya at what time the'],
                   },
                 ],
                 model: 'Hi Zoya. What time is the demo on Thursday?',
@@ -413,7 +413,7 @@
                 avoid: [
                   {
                     label: '"What time does Sam join?", not "what time Sam joins"',
-                    begins: ['what time sam', 'when sam', 'at what time sam', 'ok what time sam', 'and what time sam'],
+                    begins: ['what time sam', 'at what time sam', 'ok what time sam', 'and what time sam'],
                   },
                 ],
                 model: 'OK. And what time does Sam join?',
@@ -428,8 +428,8 @@
                   { label: 'The deadline with "by": by Wednesday', any: ['by wednesday'] },
                 ],
                 avoid: [
-                  { label: 'A deadline takes "by", not "till" or "until"', any: ['till wednesday', 'until wednesday'] },
-                  { label: '"This Thursday" takes no "on"', any: ['on this thursday', 'on next'] },
+                  { label: 'A deadline takes "by", not "till" or "until"', any: ['slides till wednesday', 'slides until wednesday', 'them till wednesday', 'them until wednesday', 'it till wednesday', 'it until wednesday', 'send till wednesday', 'send until wednesday'] },
+                  { label: '"This Thursday" takes no "on"', any: ['on this thursday', 'on next thursday'] },
                 ],
                 model: 'Sure. So, to confirm: Thursday at ten thirty, and the slides by Wednesday.',
                 bad: ['Sure. Thursday at ten thirty, and the slides till Wednesday.', 'OK, sure.'],
@@ -463,17 +463,17 @@
         pattern: {
           id: 'time-mix',
           name: 'What time is the demo?',
-          short: 'no small word before next, this or every; until for how long, by for a deadline',
+          short: 'no "on" or "in" before next, this or every; until for how long, by for a deadline',
           from: 'What time does Sam join?',
           wrong: "We meet on next Monday in 10 o'clock. At what time the demo is? I finish it till Friday.",
           right: "We meet next Monday at 10 o'clock. What time is the demo? I finish it by Friday.",
           inText: ['Is the demo on Thursday morning', 'What time does Sam join', 'until ten fifteen', 'free next Monday too', 'not here next week', 'the slides by Wednesday'],
           points: [
-            'No small word before next, this, every or tomorrow: "next Monday", "this evening", "every Friday". Never "on next Monday".',
+            'No "on", "in" or "at" before next, this, every or tomorrow: "next Monday", "this evening", "every Friday". Not "on next Monday".',
             'Ask about a time with "What time", then the usual question order: "What time is the demo?" "What time does Sam join?"',
             'People say "What time is the demo?" "At what time...?" is correct, but formal. Keep the question order: never "What time the demo is?"',
             '"until" means up to that moment, and then it stops: "He is busy until ten fifteen."',
-            '"by" means not later than: "Send the slides by Wednesday." For a deadline, never say "till Wednesday".',
+            '"by" means not later than: "Send the slides by Wednesday." "Send it till Wednesday" is a common habit; abroad it is misread, so use "by" for a deadline.',
           ],
           anim: {
             kind: 'frames',
@@ -513,7 +513,7 @@
             no: 'After "what time" the order is the question order: "What time is the demo?"',
           },
           drills: [
-            { k: 'k01', t: 'choose', q: 'We have a retro ___ Friday afternoon.', options: ['on every', 'every', 'in every'], answer: 1, why: 'No small word before "every": every Friday afternoon.' },
+            { k: 'k01', t: 'choose', q: 'We have a retro ___ Friday afternoon.', options: ['on every', 'every', 'in every'], answer: 1, why: '"every" takes no "on" or "in" before it: every Friday afternoon.' },
             {
               k: 'k02',
               t: 'choose',
@@ -531,9 +531,9 @@
               answers: ['What time does the sprint review start?'],
               why: '"what time" first, then does, then what it is about, then the action with no -s.',
             },
-            { k: 'k05', t: 'fix', wrong: 'We release the fix on next Tuesday.', answers: ['We release the fix next Tuesday.', 'We release the fix on Tuesday next week.'], why: 'No small word before "next": next Tuesday.' },
+            { k: 'k05', t: 'fix', wrong: 'We release the fix on next Tuesday.', answers: ['We release the fix next Tuesday.', 'We release the fix on Tuesday next week.'], why: '"next" takes no "on" before it: next Tuesday.' },
             { k: 'k06', t: 'dictate', say: 'Meera is on leave until Wednesday.', why: 'She is away up to Wednesday, and then she is back: until.' },
-            { k: 'k07', t: 'place', words: ['Is', 'the', 'call', 'on', 'Friday', 'four?'], gap: 5, word: 'at', options: ['in', 'on', 'at'], why: 'In a question the small words stay: on Friday, at four.' },
+            { k: 'k07', t: 'place', words: ['Is', 'the', 'call', 'on', 'Friday', 'four?'], gap: 5, word: 'at', options: ['in', 'on', 'at'], why: 'In a question "on" and "at" stay: on Friday, at four.' },
             {
               k: 'k08',
               t: 'fix',
@@ -570,14 +570,14 @@
             trap: {
               wrong: 'Can we prepone the call to ten?',
               right: 'Can we bring the call forward to ten?',
-              note: '"prepone" is an Indian English word; most listeners outside India do not know it. Say "bring forward" or "move it earlier". "postpone" is strong at the end: post-PONE.',
+              note: '"prepone" is an Indian English word; most listeners outside India do not know it. Say "bring forward" or "move it earlier". "postpone" is strong at the end: pohst-POHN.',
             },
             quiz: {
               t: 'choose',
               q: 'The client wants the demo at two, not at four. Which request is clear to everyone?',
               options: ['Can we bring the demo forward to two?', 'Can we prepone the demo to two?'],
               answer: 0,
-              why: '"prepone" is Indian English only. Everyone understands "bring forward".',
+              why: '"prepone" is used mainly in India. Everyone understands "bring forward".',
             },
             review: [
               { t: 'fill', q: 'The tests fail, so we postpone the release ___ Monday.', answers: ['to', 'until', 'till'], why: 'You postpone a thing "to" a new day, or "until" that day.' },
@@ -587,7 +587,7 @@
           {
             id: 'until',
             w: 'until',
-            pos: 'small word',
+            pos: 'preposition and conjunction',
             syl: ['un', 'til'],
             stress: 1,
             means: 'Up to a moment, and then it stops.',
@@ -596,7 +596,7 @@
             trap: {
               wrong: 'Can you close the ticket until Friday?',
               right: 'Can you close the ticket by Friday?',
-              note: '"until" is for something that goes on up to a moment: "The test server is busy until noon." A deadline takes "by". Write one l, and make the second part strong: un-TIL.',
+              note: '"until" is for something that goes on up to a moment: "The test server is busy until noon." A deadline takes "by". Write one l, and make the second part strong: uhn-TIL.',
             },
             quiz: { t: 'choose', q: 'The test server is busy ___ noon. After that you can use it.', options: ['until', 'by'], answer: 0, why: 'It stays busy up to noon and then stops: until noon.' },
             review: [{ t: 'fix', wrong: 'Send me the logs until tonight.', answers: ['Send me the logs by tonight.'], why: 'A deadline takes "by": not later than tonight.' }, { t: 'stress', w: 'until', syl: ['un', 'til'], answer: 1 }],
@@ -604,7 +604,7 @@
           {
             id: 'sharp',
             w: 'sharp',
-            pos: 'time word',
+            pos: 'adverb',
             syl: ['sharp'],
             stress: 0,
             means: 'Exactly at that time, not a minute later.',
@@ -634,7 +634,7 @@
             trap: {
               wrong: 'Please confirm me the time.',
               right: 'Please confirm the time.',
-              note: '"confirm" takes the thing, never the person: confirm the time. To ask a person, say "Please let me know." The second part is strong: con-FIRM.',
+              note: '"confirm" takes the thing, never the person: confirm the time. To ask a person, say "Please let me know." The second part is strong: kuhn-FURM.',
             },
             quiz: {
               t: 'fix',
@@ -650,7 +650,7 @@
           {
             id: 'sure',
             w: 'sure',
-            pos: 'describing word',
+            pos: 'adjective',
             syl: ['sure'],
             stress: 0,
             means: 'Certain, with no question in your mind. "Sure" alone also means "yes, of course".',
@@ -692,12 +692,12 @@
           need: [
             { label: 'A question with "What time"', re: '\\bwhat time\\b' },
             { label: '"until" or "by" with a time or a day', re: '\\b(until|by) (monday|tuesday|wednesday|thursday|friday|one|two|three|four|five|six|seven|eight|nine|ten|eleven|twelve|noon|tonight|tomorrow)\\b' },
-            { label: '"next", "this" or "every" with no small word before it', re: '\\b(next|this|every) (monday|tuesday|wednesday|thursday|friday|week|morning|afternoon|evening)\\b' },
+            { label: '"next", "this" or "every" with no "on" or "in" before it', re: '\\b(next|this|every) (monday|tuesday|wednesday|thursday|friday|week|morning|afternoon|evening)\\b' },
           ],
           avoid: [
             {
               label: 'No "on next", "on this Monday" or "prepone"',
-              any: ['on next monday', 'on next tuesday', 'on next wednesday', 'on next thursday', 'on next friday', 'on next week', 'in next week', 'on this monday', 'on this tuesday', 'on this wednesday', 'on this thursday', 'on this friday', 'on this week', 'prepone', 'confirm me', 'today night', 'today evening'],
+              any: ['on next monday', 'on next tuesday', 'on next wednesday', 'on next thursday', 'on next friday', 'is on next week', 'are on next week', 'meet on next week', 'call on next week', 'demo on next week', 'free on next week', 'it on next week', 'release on next week', 'visit on next week', 'in next week', 'on this monday', 'on this tuesday', 'on this wednesday', 'on this thursday', 'on this friday', 'prepone', 'preponed', 'confirm me the', 'confirm me by', 'confirm me when', 'confirm me if', 'confirm me that', 'confirm me your', 'confirm me about', 'confirm me once', 'today night', 'today evening'],
             },
             { label: 'A "What time" question keeps the question order: "What time is the...?"', begins: ['what time the'] },
           ],
@@ -777,16 +777,16 @@
           points: [
             '"at" is for a point on your way: "at the airport", "at the hotel", "at home", "at work". "in" is for a space you are inside: "in the cab", "in Vizag".',
             '"on" is for a surface or a line: "on the screen", "on the flight", "on the train". You sit on a plane, but in a car or a cab.',
-            'You arrive at a building and arrive in a city: "We arrive at the hotel." "We arrive in Vizag." Never "arrive to".',
+            'You arrive at a building and arrive in a city: "We arrive at the hotel." "We arrive in Vizag." Never "arrive to" a place.',
             '"reach" and "enter" take the place right after them: "I reach the office at nine." "He enters the room." No "to", no "into".',
             'You go to a place, but "home" takes no "to": "I go home at six." Never "go to home".',
           ],
           anim: {
             kind: 'frames',
-            labels: { who: 'who', verb: 'action', small: 'small word', what: 'place' },
+            labels: { who: 'who', verb: 'action', small: 'to, at, in', what: 'place' },
             frames: [
               { tab: 'Go', blocks: [['who', 'we'], ['verb', 'go'], ['small', 'to'], ['what', 'the hotel']], end: '.', say: 'We go to the hotel.', note: 'With "go" the place needs "to" in front of it.' },
-              { tab: 'Reach', blocks: [['who', 'we'], ['verb', 'reach'], ['what', 'the hotel']], end: '.', say: 'We reach the hotel.', note: '"reach" takes the place at once. The small word is gone.' },
+              { tab: 'Reach', blocks: [['who', 'we'], ['verb', 'reach'], ['what', 'the hotel']], end: '.', say: 'We reach the hotel.', note: '"reach" takes the place at once. The "to" is gone.' },
               { tab: 'Arrive', blocks: [['who', 'we'], ['verb', 'arrive'], ['small', 'at'], ['what', 'the hotel']], end: '.', say: 'We arrive at the hotel.', note: '"arrive" takes "at" for a building or a point. Never "to".' },
               { tab: 'A city', blocks: [['who', 'we'], ['verb', 'arrive'], ['small', 'in'], ['what', 'Vizag']], end: '.', say: 'We arrive in Vizag.', note: 'For a city or a country, "at" changes to "in".' },
               { tab: 'Home', blocks: [['who', 'we'], ['verb', 'go'], ['what', 'home']], end: '.', say: 'We go home.', note: '"home" never takes "to". Compare the first frame: go to the hotel, but go home.' },
@@ -817,7 +817,7 @@
               t: 'fix',
               wrong: 'We arrived to Hyderabad at noon.',
               answers: ['We arrived in Hyderabad at noon.', 'We reached Hyderabad at noon.', 'We got to Hyderabad at noon.'],
-              why: '"arrive" never takes "to". For a city it is "arrive in".',
+              why: '"arrive" never takes "to" before a place. For a city it is "arrive in".',
             },
             { k: 'k06', t: 'dictate', say: 'Anita goes home at six and checks her email at nine.', why: '"home" takes no "to": goes home.' },
             {
@@ -856,7 +856,7 @@
             stress: 0,
             means: 'To get to a place at the end of a journey.',
             ex: ['Vikram reaches the airport at six.', 'Message me when you reach the office.'],
-            with: ['reach the office', 'reach home', 'reach on time'],
+            with: ['reach the office', 'reach home', 'reach the airport on time'],
             trap: { wrong: 'We reached to the airport at six.', right: 'We reached the airport at six.', note: 'No "to" after "reach": reach the airport, reach the office. "reach" is one strong part: say the ch at the end clearly.' },
             quiz: {
               t: 'fix',
@@ -870,9 +870,9 @@
                 q: 'Which one is right?',
                 options: ['I reach to home at seven.', 'I reach home at seven.', 'I reach at home at seven.'],
                 answer: 1,
-                why: '"reach" takes no small word, and "home" takes none either: reach home.',
+                why: '"reach" takes no "to" or "at", and "home" takes none either: reach home.',
               },
-              { t: 'fill', q: 'The client team ___ the airport at eight. (reach)', answers: ['reaches', 'reached'], why: 'One team, so "reaches" today, or "reached" for yesterday. No "to" after it.' },
+              { t: 'fill', q: 'The client team ___ the airport at eight. (reach)', answers: ['reaches', 'reached', 'reach'], why: 'One team, so "reaches" for a habit, or "reached" for the past. No "to" after it.' },
             ],
           },
           {
@@ -885,10 +885,10 @@
             means: 'To come to the place you were going to.',
             ex: ['The flight arrives in Vizag before noon.', 'The client arrives at our office at ten.'],
             with: ['arrive at the office', 'arrive in Mumbai', 'arrive on time'],
-            trap: { wrong: 'Our team arrived to Delhi on Sunday.', right: 'Our team arrived in Delhi on Sunday.', note: '"at" for a building or a point, "in" for a city or a country; never "to". The second part is strong: ar-RIVE.' },
+            trap: { wrong: 'Our team arrived to Delhi on Sunday.', right: 'Our team arrived in Delhi on Sunday.', note: '"at" for a building or a point, "in" for a city or a country; never "to". The second part is strong: uh-RYV.' },
             quiz: { t: 'choose', q: 'Sam arrives ___ the airport at nine.', options: ['to', 'at', 'in'], answer: 1, why: 'An airport is a point on your way, so it is "arrive at".' },
             review: [
-              { t: 'fix', wrong: 'Our new laptops arrived to the office on Monday.', answers: ['Our new laptops arrived at the office on Monday.'], why: '"arrive" never takes "to". A building takes "at".' },
+              { t: 'fix', wrong: 'Our new laptops arrived to the office on Monday.', answers: ['Our new laptops arrived at the office on Monday.'], why: '"arrive" never takes "to" before a place. A building takes "at".' },
               { t: 'stress', w: 'arrive', syl: ['ar', 'rive'], answer: 1 },
             ],
           },
@@ -934,8 +934,8 @@
               {
                 t: 'fix',
                 wrong: 'The office is close, so I come by walk.',
-                answers: ['The office is close, so I come on foot.', 'The office is close, so I walk.', 'The office is close, so I walk to work.'],
-                why: 'Say "on foot", or simply "I walk". "by walk" is not used.',
+                answers: ['The office is close, so I come on foot.', 'The office is close, so I walk.', 'The office is close, so I walk to work.', 'The office is close, so I come by foot.', 'The office is close, so I walk to the office.', 'The office is close, so I walk there.'],
+                why: 'Say "on foot", or simply "I walk". "by walk" is a habit; abroad it sounds odd.',
               },
             ],
           },
@@ -950,11 +950,11 @@
             ex: ['In the evening Zoya Joshi is at the hotel, near the door.', 'Our hotel is ten minutes from the client office.'],
             with: ['stay at a hotel', 'book a hotel', 'check in at the hotel'],
             trap: {
-              wrong: "Let's eat at that hotel near the office.",
-              right: "Let's eat at that restaurant near the office.",
-              note: 'In India "hotel" often means a place to eat; abroad a hotel is a place to stay, and a place to eat is a restaurant. The second part is strong: ho-TEL, not HO-tel.',
+              wrong: 'I am staying in hotel near the airport.',
+              right: 'I am staying at a hotel near the airport.',
+              note: 'One hotel needs "a" or "the": at a hotel. In India "hotel" often means a place to eat; abroad a hotel is a place to stay, and a place to eat is a restaurant. The second part is strong: hoh-TEL, not HOH-tel.',
             },
-            quiz: { t: 'choose', q: 'We have lunch at a small ___ near the office.', options: ['hotel', 'restaurant'], answer: 1, why: 'A place where you only eat is a restaurant. A hotel is where you sleep.' },
+            quiz: { t: 'choose', q: 'A client from London asks where to get lunch. The place serves food and has no rooms to stay in. You say: "There is a good ___ near the office."', options: ['hotel', 'restaurant'], answer: 1, why: 'Abroad, a place where you only eat is a restaurant. A hotel is where you stay the night.' },
             review: [{ t: 'stress', w: 'hotel', syl: ['ho', 'tel'], answer: 1 }, { t: 'fill', q: 'We stay ___ a hotel near the airport.', answers: ['at', 'in'], why: 'You stay "at" a hotel, or "in" it. Both are right.' }],
           },
         ],
@@ -985,10 +985,10 @@
           avoid: [
             {
               label: 'No "to" after reach, arrive or home',
-              any: ['reach to', 'reaches to', 'reached to', 'arrive to', 'arrives to', 'arrived to', 'go to home', 'goes to home', 'went to home', 'come to home', 'comes to home', 'came to home'],
+              any: ['reach to', 'reaches to', 'reached to', 'arrive to the', 'arrives to the', 'arrived to the', 'arrive to office', 'arrives to office', 'arrived to office', 'arrive to my', 'arrives to my', 'arrived to my', 'arrive to our', 'arrived to our', 'go to home', 'goes to home', 'went to home', 'come to home', 'comes to home', 'came to home'],
             },
-            { label: 'No "into" after enter', any: ['enter into', 'enters into', 'entered into'] },
-            { label: 'Say "by cab" and "on foot"', any: ['by a cab', 'by the cab', 'by walk'] },
+            { label: 'No "into" after enter: "enter the room"', any: ['enter into the room', 'enters into the room', 'entered into the room', 'enter into the office', 'enters into the office', 'entered into the office', 'enter into the building', 'entered into the building'] },
+            { label: 'Say "by cab" and "on foot"', any: ['by a cab', 'by a bus', 'by a train', 'by walk'] },
           ],
           model: 'I go to work by bus. I reach the office at nine and sit at my desk near the window. On Thursdays I visit a client in Gandhinagar and arrive at their office at eleven. I go home at six.',
         },
@@ -1008,7 +1008,7 @@
           {
             t: 'build',
             start: 'Sam is in a meeting.',
-            why: 'In a meeting, but on a call and on a floor: "on the fourth floor".',
+            why: 'In a meeting, but usually on a call, and always on a floor: "on the fourth floor".',
             steps: [
               {
                 add: 'on the fourth floor',
@@ -1055,19 +1055,19 @@
           name: 'Which floor is it on?',
           short: 'ask "where" with is or are first; on a floor, on a call, in a meeting',
           from: 'Which floor is the demo room on?',
-          wrong: 'Where you are sitting? The room is in fourth floor. He is in a call. He sits besides me. It is opposite to the lift.',
-          right: 'Where are you sitting? The room is on the fourth floor. He is on a call. He sits beside me. It is opposite the lift.',
+          wrong: 'Where you are sitting? The room is in fourth floor. He sits besides me. It is opposite to the lift.',
+          right: 'Where are you sitting? The room is on the fourth floor. He sits beside me. It is opposite the lift.',
           inText: ['Which floor is the demo room on', 'On the fourth floor', 'opposite the lift', 'between the kitchen and room thirteen', 'Zoya is on a call', 'in a meeting', 'beside Kavita', 'Where is your laptop', 'next to the screen'],
           points: [
             'To ask about a place, put "is" or "are" before who or what: "Where is the meeting room?" "Where are you sitting?" Never "Where you are sitting?"',
             'A floor takes "on": "on the fourth floor". To ask, put "on" at the end: "Which floor is it on?"',
-            'People are "on a call" but "in a meeting", and a visitor waits "at reception". Never "in a call".',
-            'Some place words take the thing straight after them: "opposite the lift", "next to the door", "in front of the screen". Say "between the kitchen and the lift", with "and", never "to".',
+            'People are "in a meeting" and usually "on a call", and a visitor waits "at reception". Chat tools also show "in a call", but in speech "on a call" is the usual phrase.',
+            'Words like "opposite" and "next to" take the thing straight after them: "opposite the lift", "next to the door", "in front of the screen". Say "between the kitchen and the lift", with "and", never "to".',
             "\"not\" goes after is or are: \"The room isn't on this floor.\" With other verbs it is \"doesn't\": \"He doesn't sit here.\"",
           ],
           anim: {
             kind: 'frames',
-            labels: { ask: 'question word', who: 'who or what', verb: 'is, are', neg: 'not', small: 'small word', what: 'place' },
+            labels: { ask: 'question word', who: 'who or what', verb: 'is, are', neg: 'not', small: 'on', what: 'place' },
             frames: [
               {
                 tab: 'Say it',
@@ -1108,9 +1108,9 @@
             no: 'It is "Which floor is the room on?" "is" comes before "the room", and "on" waits at the end.',
           },
           drills: [
-            { k: 'k01', t: 'choose', q: 'Kavita is ___ a call. Please wait five minutes.', options: ['in', 'on', 'at'], answer: 1, why: 'You are "on" a call, on the phone or on video. You are "in" a meeting.' },
+            { k: 'k01', t: 'choose', q: 'Kavita is ___ a call. Please wait five minutes.', options: ['in', 'on', 'at'], answer: 1, why: 'The usual phrase is "on a call", on the phone or on video. You are "in" a meeting. "at a call" is never right.' },
             { k: 'k02', t: 'choose', q: 'Where ___ you sitting today?', options: ['do', 'are', 'is'], answer: 1, why: '"sitting" needs "are" with "you", and in a question "are" comes before "you".' },
-            { k: 'k03', t: 'fill', q: 'The printer is ___ the lift, on the other side of the corridor.', answers: ['opposite', 'across from'], why: 'On the other side, facing it: opposite the lift, with no "to".' },
+            { k: 'k03', t: 'fill', q: 'The printer is ___ the lift, on the other side of the corridor.', answers: ['opposite', 'across from', 'facing'], why: 'On the other side, facing it: opposite the lift, with no "to".' },
             {
               k: 'k04',
               t: 'order',
@@ -1130,7 +1130,7 @@
               options: ['and', 'to', 'or'],
               why: '"between" goes with "and": between the lift and the stairs.',
             },
-            { k: 'k08', t: 'fix', wrong: 'The meeting room is opposite to the pantry.', answers: ['The meeting room is opposite the pantry.'], why: '"opposite" takes the place right after it, with no "to".' },
+            { k: 'k08', t: 'fix', wrong: 'The meeting room is opposite to the pantry.', answers: ['The meeting room is opposite the pantry.'], why: 'In standard use "opposite" takes the place right after it. "opposite to" is a common habit: drop the "to".' },
             {
               k: 'k09',
               t: 'order',
@@ -1178,13 +1178,13 @@
           {
             id: 'opposite',
             w: 'opposite',
-            pos: 'place word',
+            pos: 'preposition',
             syl: ['op', 'po', 'site'],
             stress: 0,
             means: 'Facing something, on the other side of a space.',
             ex: ['It is opposite the lift.', 'The pantry is opposite our meeting room.'],
             with: ['opposite the lift', 'directly opposite', 'sit opposite'],
-            trap: { wrong: 'The room is opposite to the lift.', right: 'The room is opposite the lift.', note: 'No "to" after "opposite": opposite the lift. The first part is strong and the end sounds like "zit": OP-po-zit.' },
+            trap: { wrong: 'The room is opposite to the lift.', right: 'The room is opposite the lift.', note: 'For a place, the standard form has no "to": opposite the lift. "opposite to the lift" is a common habit. The first part is strong and the end sounds like "zit": OP-uh-zit.' },
             quiz: { t: 'fix', wrong: 'The coffee machine is opposite to my desk.', answers: ['The coffee machine is opposite my desk.'], why: '"opposite" takes the place right after it, with no "to".' },
             review: [
               { t: 'stress', w: 'opposite', syl: ['op', 'po', 'site'], answer: 0 },
@@ -1194,13 +1194,13 @@
           {
             id: 'beside',
             w: 'beside',
-            pos: 'place word',
+            pos: 'preposition',
             syl: ['be', 'side'],
             stress: 1,
             means: 'Next to; at the side of someone or something.',
             ex: ['Vikram sits beside Kavita.', 'Can I sit beside you in the review?'],
             with: ['sit beside', 'right beside', 'beside the door'],
-            trap: { wrong: 'He sits besides me.', right: 'He sits beside me.', note: '"beside" means next to; "besides" means "also" or "apart from". The second part is strong: be-SIDE.' },
+            trap: { wrong: 'He sits besides me.', right: 'He sits beside me.', note: '"beside" means next to; "besides" means "also" or "apart from". The second part is strong: bi-SIDE.' },
             quiz: { t: 'choose', q: 'Priya sits ___ me in the stand-up.', options: ['besides', 'beside'], answer: 1, why: 'Next to someone is "beside", with no -s.' },
             review: [
               { t: 'stress', w: 'beside', syl: ['be', 'side'], answer: 1 },
@@ -1210,13 +1210,13 @@
           {
             id: 'between',
             w: 'between',
-            pos: 'place word',
+            pos: 'preposition',
             syl: ['be', 'tween'],
             stress: 1,
             means: 'In the space with one thing on each side; or in the time from one point to another.',
             ex: ['It is between the kitchen and room thirteen.', 'I am free between two and four.'],
             with: ['between the lift and the stairs', 'in between', 'between two and four'],
-            trap: { wrong: 'The call is between 10 to 11.', right: 'The call is between 10 and 11.', note: '"between" goes with "and": between ten and eleven. With "to", say "from ten to eleven". The second part is strong: be-TWEEN.' },
+            trap: { wrong: 'The call is between 10 to 11.', right: 'The call is between 10 and 11.', note: '"between" goes with "and": between ten and eleven. With "to", say "from ten to eleven". The second part is strong: bi-TWEEN.' },
             quiz: { t: 'fill', q: 'I am free between three ___ five.', answers: ['and'], why: '"between" always goes with "and".' },
             review: [
               { t: 'fix', wrong: 'Please call me between 2 to 4.', answers: ['Please call me between 2 and 4.', 'Please call me from 2 to 4.'], why: '"between" goes with "and"; "from" goes with "to".' },
@@ -1226,13 +1226,13 @@
           {
             id: 'early',
             w: 'early',
-            pos: 'describing word',
+            pos: 'adverb and adjective',
             syl: ['ear', 'ly'],
             stress: 0,
             means: 'Before the usual or the planned time.',
             ex: ['They are at reception fifteen minutes early.', 'I come in early on release days.'],
             with: ['ten minutes early', 'early in the morning', 'come in early'],
-            trap: { wrong: 'We reached early by ten minutes.', right: 'We reached ten minutes early.', note: 'The amount of time comes before "early": ten minutes early. The first part is strong: EAR-ly.' },
+            trap: { wrong: 'We reached early by ten minutes.', right: 'We reached ten minutes early.', note: 'The amount of time comes before "early": ten minutes early. The first part is strong, with the vowel of "work": UR-lee.' },
             quiz: { t: 'choose', q: 'The cab came ___.', options: ['early by five minutes', 'five minutes early'], answer: 1, why: 'The amount of time comes first: five minutes early.' },
             review: [
               { t: 'fix', wrong: 'Rohan logged in early by ten minutes.', answers: ['Rohan logged in ten minutes early.'], why: 'The amount of time comes before "early": ten minutes early.' },
@@ -1258,11 +1258,11 @@
         },
         write: {
           title: 'Where things are at your office',
-          ask: 'A new colleague joins your team tomorrow. Write four sentences that tell them where things are: your floor, where you sit, and two places near you.',
+          ask: 'A new colleague is joining your team. Write four sentences that tell them where things are: your floor, where you sit, and two places near you.',
           min: 4,
           need: [
             { label: 'A floor with "on"', re: '\\bon the (ground|first|second|third|fourth|fifth|sixth|seventh|eighth|ninth|tenth|top|\\w+th) floor\\b' },
-            { label: 'A place word: opposite, between, next to, beside, in front of or behind', any: ['opposite', 'between', 'next to', 'beside', 'in front of', 'behind'] },
+            { label: 'A word that places it: opposite, between, next to, beside, in front of or behind', any: ['opposite', 'between', 'next to', 'beside', 'in front of', 'behind'] },
           ],
           avoid: [
             {
@@ -1281,8 +1281,7 @@
                 'in third floor',
               ],
             },
-            { label: 'No "opposite to"', any: ['opposite to'] },
-            { label: '"on a call", not "in a call"', any: ['in a call'] },
+            { label: 'Drop the "to": "opposite the lift"', any: ['opposite to the', 'opposite to my', 'opposite to our'] },
           ],
           model: 'Our team sits on the third floor. My desk is next to the window, opposite the lift. The meeting room is between the kitchen and the stairs. Ask for me at reception on the ground floor.',
         },
@@ -1319,7 +1318,7 @@
               { label: '"Only" at the end adds nothing here', any: ['ago only', 'back only', 'months only', 'january only'] },
             ],
             bad: ['Before two months, in January.', 'I joined two months ago only.', 'I joined two months.'],
-            why: '"Before two months" is understood in India, but it confuses people outside. Count back from now with "ago": two months ago.',
+            why: '"Before two months" is understood in India, but abroad it is misread. Count back from now with "ago": two months ago.',
           },
         ],
         story: {
@@ -1356,11 +1355,11 @@
           right: 'I joined two years ago. I came last night. This morning I tested it.',
           inText: ['Two months ago', 'I joined in twenty nineteen', 'Sam joined ten years ago', 'We began the new search a month ago', 'This morning we tested it again'],
           points: [
-            'To count back from now, say the amount of time first and "ago" after it: "two years ago", "ten minutes ago". Never "before two years".',
-            'For a part of today, say "this": "this morning", "this afternoon". For the night that just ended, say "last night", never "yesterday night".',
-            '"last" takes no small word in front: "last week", "last month", "last Friday". Never "in last week" or "on last Friday".',
-            '"two years back" is casual. At work and with clients, "ago" is the standard word: "I joined two years ago."',
-            'A fixed point keeps the small words of lesson 31: "in 2019", "in January", "on the sixth of January". With "ago" and "last" there is none.',
+            'To count back from now, say the amount of time first and "ago" after it: "two years ago", "ten minutes ago". "before two years" is a common habit; abroad it is misread.',
+            'For a part of today, say "this": "this morning", "this afternoon". For the night that just ended, say "last night"; "yesterday night" and "today morning" are habits.',
+            '"last" takes no "in" or "on" in front: "last week", "last month", "last Friday". Not "in last week" or "on last Friday".',
+            '"two years back" is correct but casual. In an interview or an email, "ago" is the safe word: "I joined two years ago."',
+            'A fixed point keeps the "in", "on" and "at" of lesson 31: "in 2019", "in January", "on the sixth of January". With "ago" and "last" there is none.',
           ],
           anim: {
             kind: 'frames',
@@ -1371,21 +1370,21 @@
                 blocks: [['who', 'I'], ['verb', 'joined'], ['what', 'the team'], ['when', 'in January']],
                 end: '.',
                 say: 'I joined the team in January.',
-                note: 'A point on the calendar keeps its small word: in January, on the sixth.',
+                note: 'A point on the calendar keeps its "in" or "on": in January, on the sixth.',
               },
               {
                 tab: 'Count back',
                 blocks: [['who', 'I'], ['verb', 'joined'], ['what', 'the team'], ['when', 'two months ago']],
                 end: '.',
                 say: 'I joined the team two months ago.',
-                note: 'Counting back from now: the amount first, then "ago". No small word in front.',
+                note: 'Counting back from now: the amount first, then "ago". No "in" or "before" in front.',
               },
               {
                 tab: 'Today',
                 blocks: [['who', 'we'], ['verb', 'tested'], ['what', 'it'], ['when', 'this morning']],
                 end: '.',
                 say: 'We tested it this morning.',
-                note: 'For a part of today it is "this": this morning. Never "today morning".',
+                note: 'For a part of today it is "this": this morning. "today morning" is a habit.',
               },
               {
                 tab: 'Time first',
@@ -1420,7 +1419,7 @@
               answer: 0,
               why: 'Counting back from now, the amount comes first and "ago" after it. "before" needs a time after it: before lunch.',
             },
-            { k: 'k02', t: 'choose', q: 'Asha found the bug ___.', options: ['yesterday night', 'last night'], answer: 1, why: 'The night that just ended is "last night". Good speakers do not say "yesterday night".' },
+            { k: 'k02', t: 'choose', q: 'Asha found the bug ___.', options: ['yesterday night', 'last night'], answer: 1, why: 'The night that just ended is "last night". "yesterday night" is a habit, not the standard form.' },
             { k: 'k03', t: 'fill', q: 'The client called us three days ___.', answers: ['ago'], why: 'An amount of time, then "ago": three days ago.' },
             { k: 'k04', t: 'fix', wrong: 'Today morning I restarted the server.', answers: ['This morning I restarted the server.', 'I restarted the server this morning.'], why: 'For a part of today, say "this": this morning.' },
             {
@@ -1428,17 +1427,17 @@
               t: 'fix',
               wrong: 'Meera joined our team before two years.',
               answers: ['Meera joined our team two years ago.', 'Two years ago Meera joined our team.'],
-              why: 'Counting back from now: the amount first, then "ago". Never "before two years".',
+              why: 'Counting back from now: the amount first, then "ago". "before" needs a time after it: before the release.',
             },
             {
               k: 'k06',
               t: 'order',
               tiles: ['Farhan', 'moved', 'to', 'the', 'backend', 'team', 'last', 'month'],
               answers: ['Farhan moved to the backend team last month.', 'Last month Farhan moved to the backend team.'],
-              why: '"last month" takes no small word, and it goes at the end or at the start.',
+              why: '"last month" takes no "in" before it, and it goes at the end or at the start.',
             },
             { k: 'k07', t: 'dictate', say: 'Priya sent the report to the client an hour ago.', why: '"an hour ago": the amount, then "ago". "hour" starts with a vowel sound, so it is "an".' },
-            { k: 'k08', t: 'place', words: ['We', 'updated', 'the', 'library', 'week.'], gap: 4, word: 'last', options: ['last', 'in last', 'on last'], why: '"last week" takes no small word in front.' },
+            { k: 'k08', t: 'place', words: ['We', 'updated', 'the', 'library', 'week.'], gap: 4, word: 'last', options: ['last', 'in last', 'on last'], why: '"last week" takes no "in" or "on" in front.' },
             { k: 'k09', t: 'fix', wrong: 'Did you test the login flow yesterday night?', answers: ['Did you test the login flow last night?'], why: 'The night that just ended is "last night".' },
             {
               k: 'k10',
@@ -1474,7 +1473,7 @@
           {
             id: 'recently',
             w: 'recently',
-            pos: 'time word',
+            pos: 'adverb',
             syl: ['re', 'cent', 'ly'],
             stress: 0,
             means: 'Not long ago: a few days, weeks or months ago.',
@@ -1483,7 +1482,7 @@
             trap: {
               wrong: 'In recent times I moved to Pune.',
               right: 'I moved to Pune recently.',
-              note: '"recently" goes at the end or just before the action: "I recently moved". "in recent times" sounds like a news report. The first part is strong: RE-cent-ly.',
+              note: '"recently" goes at the end or just before the action: "I recently moved". "in recent times" sounds like a news report. The first part is strong: REE-suhnt-lee.',
             },
             quiz: { t: 'choose', q: 'Which one sounds natural at work?', options: ['I joined in recent times.', 'I joined recently.'], answer: 1, why: 'One word does the job: "recently", at the end.' },
             review: [
@@ -1499,7 +1498,7 @@
           {
             id: 'previous',
             w: 'previous',
-            pos: 'describing word',
+            pos: 'adjective',
             syl: ['pre', 'vi', 'ous'],
             stress: 0,
             means: 'The one just before this one.',
@@ -1508,7 +1507,7 @@
             trap: {
               wrong: 'In my ex-company we used Java.',
               right: 'In my previous company we used Java.',
-              note: '"ex-company" is a habit. "ex-" goes with people, as in an ex-colleague. For a job, say "my previous company" or "my last job". The first part is strong: PRE-vi-ous.',
+              note: '"ex-company" is a habit. "ex-" goes with people, as in an ex-colleague. For a job, say "my previous company" or "my last job". The first part is strong: PREE-vee-uhs.',
             },
             quiz: { t: 'fix', wrong: 'My ex-company was in Pune.', answers: ['My previous company was in Pune.', 'My last company was in Pune.'], why: 'For a job, say "my previous company". "ex-" goes with people.' },
             review: [
@@ -1524,7 +1523,7 @@
           {
             id: 'during',
             w: 'during',
-            pos: 'small word',
+            pos: 'preposition',
             syl: ['dur', 'ing'],
             stress: 0,
             means: 'All through a period of time, or at some point inside it.',
@@ -1533,7 +1532,7 @@
             trap: {
               wrong: 'During we tested it, the server crashed.',
               right: 'During the test, the server crashed.',
-              note: '"during" takes a thing after it: during the test, during lunch. Before a person and an action, use "while". The first part is strong: DUR-ing.',
+              note: '"during" takes a thing after it: during the test, during lunch. Before a person and an action, use "while". The first part is strong: DYOO-ring.',
             },
             quiz: { t: 'choose', q: 'The app crashed ___ the demo.', options: ['while', 'during'], answer: 1, why: '"the demo" is a thing, so it is "during".' },
             review: [
@@ -1567,7 +1566,7 @@
         sound: {
           id: 'numbers',
           part: 2,
-          tip: 'Now dates. Say them as "the sixth of January", with -th, and a year in two halves, "twenty nineteen"; each month keeps its own strong part: JAN-u-ar-y, Ju-LY, Sep-TEM-ber.',
+          tip: 'Now dates. Say them as "the sixth of January", with -th, and a year in two halves, "twenty nineteen"; each month keeps its own strong part: JAN-yoo-uh-ree, joo-LY, sep-TEM-buh.',
           inText: ['twenty', 'months', 'sixth', 'January', 'nineteen', 'ten', 'years', 'month', 'yesterday', 'morning', 'recently', 'breakfast'],
           pairs: [
             { t: 'stress', w: 'January', syl: ['Jan', 'u', 'ar', 'y'], answer: 0 },
@@ -1607,7 +1606,7 @@
                 'before three days',
               ],
             },
-            { label: 'No "today morning" or "yesterday night"; and in writing at work, "ago", not the casual "back"', any: ['today morning', 'today evening', 'today night', 'yesterday night', 'years back', 'months back', 'days back', 'in last week', 'on last week', 'on last monday', 'on last tuesday', 'on last wednesday', 'on last thursday', 'on last friday'] },
+            { label: '"this morning" and "last night" in place of the habits "today morning" and "yesterday night"; no "in" or "on" before "last"', any: ['today morning', 'today evening', 'today night', 'yesterday night', 'in last week', 'on last week', 'on last monday', 'on last tuesday', 'on last wednesday', 'on last thursday', 'on last friday'] },
           ],
           model: 'I joined this company two years ago, on the fourth of March. Last month I moved to the payments team. This morning I fixed a small bug in the refund form. My previous company was a bank in Pune.',
         },
@@ -1697,10 +1696,10 @@
           right: 'I went to the office yesterday. I sent it three days ago. How long ago did you join?',
           inText: ['We tested the new one at the hotel this morning', 'How long ago did you start', 'A month ago', 'two days before the flight', 'searched on the app yesterday'],
           points: [
-            'Keep the place close to the action and put the time last: "I went to the office yesterday", never "I went yesterday to the office".',
-            'To ask for the amount of time, say "How long ago did you...?": "How long ago did you join?" Never "How long before".',
+            'Keep the place close to the action and put the time last: "I went to the office yesterday", not "I went yesterday to the office".',
+            'To ask for the amount of time back from now, start with "How long ago". "How long ago did you join?" is right. "How long before did you join?" is not.',
             '"ago" counts back from now: "three days ago". "before" counts back from another time, and that time comes after it: "three days before the demo".',
-            "Two days back from today is \"the day before yesterday\". With \"last\" and \"yesterday\" there is still no small word: \"I didn't see him last week.\"",
+            "Two days back from today is \"the day before yesterday\". With \"last\" and \"yesterday\" there is still no \"on\" or \"in\": \"I didn't see him last week.\"",
           ],
           anim: {
             kind: 'frames',
@@ -1744,12 +1743,12 @@
             ],
           },
           predict: {
-            q: 'The demo was on Thursday. The team arrived on Wednesday. Which sentence is right?',
-            options: ['We arrived one day ago the demo.', 'We arrived the day before the demo.'],
+            q: 'The demo was on Thursday, and the team arrived on Wednesday. Now it is the next Monday. Which sentence is true?',
+            options: ['We arrived a day ago.', 'We arrived the day before the demo.'],
             answer: 1,
             show: 1,
             yes: 'Yes. "before" counts back from the demo, and the demo comes after it.',
-            no: '"ago" counts back only from now. From another time, use "before": the day before the demo.',
+            no: '"ago" counts back only from now, and now is Monday. To count back from the demo, use "before": the day before the demo.',
           },
           drills: [
             {
@@ -1781,7 +1780,7 @@
               k: 'k06',
               t: 'order',
               tiles: ['Anita', 'reached', 'the', 'office', 'at', 'nine', 'yesterday'],
-              answers: ['Anita reached the office at nine yesterday.', 'Yesterday Anita reached the office at nine.', 'Anita reached the office yesterday at nine.'],
+              answers: ['Anita reached the office at nine yesterday.', 'Yesterday Anita reached the office at nine.', 'Anita reached the office yesterday at nine.', 'At nine yesterday Anita reached the office.', 'Yesterday at nine Anita reached the office.'],
               why: '"reach" takes the place with no "to", and the place stays next to it. The time goes at the end or at the start.',
             },
             { k: 'k07', t: 'dictate', say: "We reached the client's office two hours before the demo.", why: '"before the demo": the count starts from the demo, not from now.' },
@@ -1818,7 +1817,7 @@
             means: 'The number 1,000.',
             ex: ['Three thousand people searched on the app yesterday.', 'The app lists thousands of hotels.'],
             with: ['three thousand users', 'thousands of users', 'a hundred thousand'],
-            trap: { wrong: 'We have three thousands users.', right: 'We have three thousand users.', note: 'After a number, "thousand" takes no -s: three thousand. Only "thousands of" takes it. The first part is strong: THOU-sand.' },
+            trap: { wrong: 'We have three thousands users.', right: 'We have three thousand users.', note: 'After a number, "thousand" takes no -s: three thousand. Only "thousands of" takes it. The first part is strong: THOW-zuhnd.' },
             quiz: { t: 'choose', q: 'The app has ___ users in Gujarat.', options: ['five thousands', 'five thousand'], answer: 1, why: 'After a number, no -s: five thousand.' },
             review: [
               {
@@ -1843,7 +1842,7 @@
             trap: {
               wrong: 'Ten per cents of the users left.',
               right: 'Ten per cent of the users left.',
-              note: '"per cent" takes no -s after a number. With no number, say "percentage": a high percentage. The second part is strong: per-CENT.',
+              note: '"per cent" takes no -s after a number. With no number, say "percentage": a high percentage. The second part is strong: puh-SENT.',
             },
             quiz: { t: 'fix', wrong: 'Twenty per cents of the calls failed.', answers: ['Twenty per cent of the calls failed.', 'Twenty percent of the calls failed.'], why: 'No -s on "per cent" after a number.' },
             review: [
@@ -1861,10 +1860,10 @@
             means: 'What you get at the end of a test, a change or a piece of work.',
             ex: ['Sam read the result and closed his laptop.', 'What is the result of the load test?'],
             with: ['the result of the test', 'a good result', 'as a result'],
-            trap: { wrong: 'What is the result for the test?', right: 'What is the result of the test?', note: 'It is the result "of" something. The s sounds like z, and the second part is strong: re-ZULT.' },
-            quiz: { t: 'fill', q: 'Can you send me the result ___ the load test?', answers: ['of'], why: 'It is the result "of" a test.' },
+            trap: { wrong: 'As result, the page loads faster.', right: 'As a result, the page loads faster.', note: 'The phrase is "as a result", with "a". A result is usually the result "of" something: the result of the test. The s sounds like z, and the second part is strong: ri-ZULT.' },
+            quiz: { t: 'fill', q: 'Can you send me the result ___ the load test?', answers: ['of', 'from', 'for'], why: 'The usual word is "of": the result of a test. "from" and "for" are also said.' },
             review: [
-              { t: 'fix', wrong: 'The result for the survey was good.', answers: ['The result of the survey was good.', 'The results of the survey were good.'], why: 'It is the result "of" something.' },
+              { t: 'fix', wrong: 'We added a cache. As result, the page loads faster.', answers: ['We added a cache. As a result, the page loads faster.', 'We added a cache, and as a result, the page loads faster.', 'We added a cache, and as a result the page loads faster.', 'We added a cache. As a result the page loads faster.'], why: 'The phrase is "as a result", with "a".' },
               { t: 'stress', w: 'result', syl: ['re', 'sult'], answer: 1 },
             ],
           },
@@ -1881,15 +1880,15 @@
             trap: {
               wrong: 'We did a lot of improvement in the page speed.',
               right: 'We improved the page speed a lot.',
-              note: 'Use the action: "we improved it". With the thing, it is "make improvements to": never "do improvement in". The second part is strong: im-PROVE.',
+              note: 'Use the action: "we improved it". With the thing, it is "make improvements to": not "do improvement in". The second part is strong: im-PROOV.',
             },
-            quiz: { t: 'choose', q: 'Which one is natural in a status update?', options: ['We did improvement in the load time.', 'We improved the load time.'], answer: 1, why: 'Use the action: "we improved it". "do improvement" is not English.' },
+            quiz: { t: 'choose', q: 'Which one is natural in a status update?', options: ['We did improvement in the load time.', 'We improved the load time.'], answer: 1, why: 'Use the action: "we improved it". "do improvement" is a habit; the standard phrase is "make improvements".' },
             review: [{ t: 'fill', q: 'The new cache ___ the load time a lot last month. (improve)', answers: ['improved'], why: 'Last month is past: improved.' }, { t: 'stress', w: 'improve', syl: ['im', 'prove'], answer: 1 }],
           },
           {
             id: 'average',
             w: 'average',
-            pos: 'noun and describing word',
+            pos: 'noun and adjective',
             syl: ['av', 'er', 'age'],
             stress: 0,
             means: 'The usual amount: add the numbers and divide by how many there are.',
@@ -1937,10 +1936,10 @@
           ],
           avoid: [
             {
-              label: 'No "before" + an amount, no "How long before", no "on last"',
+              label: 'No "before" + an amount, and no "in" or "on" before "last"',
               any: ['before two days', 'before three days', 'before a week', 'before one week', 'before two weeks', 'before a month', 'before two months', 'in last week', 'on last week', 'on last monday', 'on last tuesday', 'on last wednesday', 'on last thursday', 'on last friday'],
             },
-            { label: 'No time between the action and the place, no "reached to"', any: ['went yesterday to', 'came yesterday to', 'went last week to', 'arrived yesterday in', 'arrived yesterday at', 'reached to'] },
+            { label: 'No time between the action and the place, no "reached to"', any: ['went yesterday to', 'came yesterday to', 'went last week to', 'reached to'] },
           ],
           model: 'I went to Pune for a client visit three weeks ago. We met the client at his office on Tuesday. The demo went well, but the login page was slow. We fixed it at the hotel that night.',
         },
@@ -1953,7 +1952,7 @@
             ['We started this work ', { slot: 'wk-ago', ph: 'a month', w: 14 }, ' ago.'],
           ],
           secs: 40,
-          checklist: ['I said "this morning" and "a month ago" with no small word in front of them', 'I said my number with its strong part and no extra -s: THOU-sand, per-CENT', 'I said one number twice, the second time digit by digit'],
+          checklist: ['I said "this morning" and "a month ago" with no "in" or "before" in front of them', 'I said my number with its strong part and no extra -s: THOW-zuhnd, puh-SENT', 'I said one number twice, the second time digit by digit'],
           model: 'This morning I tested the search page at home. The page now loads in one point five seconds: one, point, five. We started this work a month ago.',
         },
       },
@@ -1975,14 +1974,13 @@
             re: '\\bin ((january|february|march|april|may|june|july|august|september|october|november|december)|\\d{4}|twenty \\w+|the (morning|afternoon|evening))\\b',
           },
           { label: 'An amount of time and then "ago"', any: ['ago'] },
-          { label: '"last" with no small word before it: "last week", "last Friday"', re: '\\blast (week|month|night|year|monday|tuesday|wednesday|thursday|friday|saturday|sunday)\\b' },
+          { label: '"last" with no "in" or "on" before it: "last week", "last Friday"', re: '\\blast (week|month|night|year|monday|tuesday|wednesday|thursday|friday|saturday|sunday)\\b' },
         ],
         avoid: [
-          { label: 'No "to" after reach or arrive, and "go home" with no "to"', any: ['reached to', 'reach to', 'arrived to', 'arrive to', 'going to home', 'went to home', 'go to home', 'came to home'] },
-          { label: '"this morning" and "last night", never "today morning" or "yesterday night"', any: ['today morning', 'today evening', 'today night', 'yesterday night'] },
-          { label: 'No small word before next or last', any: ['on next week', 'on last week', 'in last week', 'in next week', 'on next monday', 'on last monday', 'on next tuesday', 'on last tuesday', 'on next wednesday', 'on last wednesday', 'on next thursday', 'on last thursday', 'on next friday', 'on last friday'] },
-          { label: '"ago" at work, not "back"', any: ['years back', 'months back', 'days back'] },
-          { label: 'No "entered into", "return back", "opposite to" or "prepone"', any: ['entered into', 'return back', 'opposite to', 'prepone'] },
+          { label: 'No "to" after reach or arrive, and "go home" with no "to"', any: ['reached to', 'reach to', 'arrived to the', 'arrive to the', 'arrived to office', 'arrive to office', 'arrived to my', 'arrived to our', 'going to home', 'went to home', 'go to home', 'came to home'] },
+          { label: '"this morning" and "last night" in place of the habits "today morning" and "yesterday night"', any: ['today morning', 'today evening', 'today night', 'yesterday night'] },
+          { label: 'No "on" or "in" before next or last', any: ['is on next week', 'are on next week', 'meet on next week', 'call on next week', 'demo on next week', 'free on next week', 'it on next week', 'release on next week', 'visit on next week', 'on last week', 'in last week', 'in next week', 'on next monday', 'on last monday', 'on next tuesday', 'on last tuesday', 'on next wednesday', 'on last wednesday', 'on next thursday', 'on last thursday', 'on next friday', 'on last friday'] },
+          { label: 'No "entered into the room", "return back", "opposite to the" or "prepone"', any: ['entered into the room', 'entered into the office', 'entered into the building', 'return back', 'returned back', 'opposite to the', 'prepone'] },
         ],
         model: 'Our client visit in Pune is next week. The meeting is on Thursday at eleven in the morning, in their office near the station. Our train leaves on Wednesday at six fifteen in the evening, and we go to the hotel by cab. The meeting room is on the third floor, opposite the lift. My last visit there was in January. We arrived in Pune on a Monday night and reached the office at nine the next morning. I sat beside their architect, and the demo went well. That was two months ago, and last week the client sent us three new requests.',
       },

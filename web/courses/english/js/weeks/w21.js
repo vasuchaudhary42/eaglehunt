@@ -82,7 +82,7 @@
             ],
             avoid: [
               { label: '"let me" takes the plain verb, with no "to"', any: ['let me to'] },
-              { label: 'Not "I will tell after": say it now', any: ['tell after', 'tell you after', 'tell you later'] },
+              { label: 'Not "I will tell after": say it now', any: ['tell after', 'will tell later'] },
             ],
             bad: ['Wait, I am writing the code, I will tell you after.', 'Let me to start with the brute force.'],
             why: 'In a coding round the interviewer marks only what she hears. Say the first step aloud before you type it.',
@@ -321,7 +321,7 @@
             trap: {
               wrong: 'We completed the target for this sprint.',
               right: 'We met the target for this sprint.',
-              note: 'You meet, hit, reach or achieve a target; you complete a task. The first part is strong and the e is weak: TAR-get, almost "TAR-git".',
+              note: 'You meet, hit, reach or achieve a target; you complete a task. The first part is strong and the e is weak: TAH-git.',
             },
             quiz: { t: 'choose', q: 'We ___ our target of one second per search.', options: ['completed', 'met'], answer: 1, why: 'A target is "met", "hit", "reached" or "achieved". You complete a task, not a target.' },
             review: [
@@ -441,9 +441,8 @@
               { label: 'Give the new plan: a set', any: ['set', 'hash map'] },
             ],
             avoid: [
-              { label: '"thinking of" takes -ing: "thinking of using"', any: ['thinking to'] },
+              { label: '"thinking of" takes -ing: "thinking of using"', any: ['thinking to sort', 'thinking to use', 'thinking to keep', 'thinking to do', 'thinking to try', 'thinking to make'] },
               { label: 'After "let me" comes "not", never "don\'t"', any: ['let me do not'] },
-              { label: 'Not "no no": say "Actually"', any: ['no no'] },
             ],
             bad: ['I am thinking to sort it. No no, I will use a set.', 'Let me don\'t sort it, I\'ll use a set.'],
             why: 'Changing your mind is fine in an interview, if you say it: drop the old idea with "Actually", then give the new plan and the reason.',
@@ -583,17 +582,17 @@
             trap: {
               wrong: 'There is a duplicacy in the booking ids.',
               right: 'There is a duplicate in the booking ids.',
-              note: '"duplicacy" is not an English word. Say "a duplicate" for the copy and "duplication" for the problem. DU-pli-cate: the thing ends like "kit", the verb like "Kate".',
+              note: '"duplicacy" is an Indian English word that people abroad do not know. Say "a duplicate" for the copy and "duplication" for the problem. DU-pli-cate: the thing ends like "kit", the verb like "Kate".',
             },
             quiz: {
               t: 'fix',
               wrong: 'We found duplicacy in the data.',
               answers: ['We found duplicates in the data.', 'We found duplication in the data.', 'We found a duplicate in the data.'],
-              why: '"duplicacy" is not a word. Use "duplicates" for the copies or "duplication" for the problem.',
+              why: '"duplicacy" is heard in India, but not abroad. Use "duplicates" for the copies or "duplication" for the problem.',
             },
             review: [
               { t: 'stress', w: 'duplicate', syl: ['du', 'pli', 'cate'], answer: 0 },
-              { t: 'choose', q: 'The script removes ___ rows before the import.', options: ['duplicacy', 'duplicate'], answer: 1, why: '"duplicate rows" are rows that appear twice. "duplicacy" is not an English word.' },
+              { t: 'choose', q: 'The script removes ___ rows before the import.', options: ['duplicacy', 'duplicate'], answer: 1, why: '"duplicate rows" are rows that appear twice. "duplicacy" is an Indian English word; people abroad do not know it.' },
             ],
           },
           {
@@ -665,11 +664,11 @@
             means: 'Doing the job without wasting time or memory.',
             ex: ['Is a set efficient enough?', 'The hash map is more efficient than two loops.'],
             with: ['more efficient than', 'efficient enough', 'an efficient solution'],
-            trap: { wrong: 'A set is efficient than a list here.', right: 'A set is more efficient than a list here.', note: '"efficient" is a long word, so it needs "more" before "than". Said i-FISH-unt: the middle part is strong.' },
+            trap: { wrong: 'A set is efficient than a list here.', right: 'A set is more efficient than a list here.', note: '"efficient" is a long word, so it needs "more" before "than". Said i-FISH-uhnt: the middle part is strong.' },
             quiz: { t: 'fix', wrong: 'This query is efficient than the old one.', answers: ['This query is more efficient than the old one.'], why: 'A long word compares with "more": "more efficient than".' },
             review: [
               { t: 'stress', w: 'efficient', syl: ['ef', 'fi', 'cient'], answer: 1 },
-              { t: 'choose', q: 'Is this ___ for a million rows?', options: ['enough efficient', 'efficient enough'], answer: 1, why: '"enough" comes after a describing word: "efficient enough", "fast enough".' },
+              { t: 'choose', q: 'Is this ___ for a million rows?', options: ['enough efficient', 'efficient enough'], answer: 1, why: '"enough" comes after an adjective: "efficient enough", "fast enough".' },
             ],
           },
         ],
@@ -700,7 +699,7 @@
               q: 'How do you say ids[i - 1]?',
               options: ['ids of i minus one', 'ids bracket i minus one bracket'],
               answer: 0,
-              why: 'Square brackets with a position are said "of". The numbers inside are said as they are.',
+              why: 'Square brackets with a position are said "of". Say "i minus one" as one quick group, so nobody hears "ids of i", minus one. If it matters, say "ids at position i minus one".',
             },
             {
               t: 'choose',
@@ -774,12 +773,11 @@
               },
             ],
             avoid: [
-              { label: '"What should I return?": the helper comes before the person', begins: ['what i should', 'how i should', 'where i should'] },
-              { label: 'Not "I did not understand": ask about the exact point', any: ['i did not understand'] },
+              { label: '"What should I return?": the helper comes before the person', begins: ['what i should return', 'what i should do', 'what i should give', 'how i should', 'where i should'] },
               { label: 'One helper is enough: "Can the input be empty?"', any: ['does the input can', 'does it can'] },
             ],
             bad: ['I did not understand. What I should return?', 'Does the input can be empty? What I should return?'],
-            why: '"I did not understand" stops the interview. A clear question about one point shows that you plan before you type.',
+            why: 'A bare "I did not understand" gives the interviewer nothing to answer. A clear question about one point shows that you plan before you type.',
           },
         ],
         story: {
@@ -823,8 +821,8 @@
           name: 'Ask before you type',
           short: 'questions before you start, with the helper first: "Can the input be empty?", "Can I assume...?", "Do you mean...?"',
           from: 'Can the input be empty?',
-          wrong: 'I did not understand. Does the input can be empty? Can I assume the list is sorted or not? What I should return?',
-          right: 'Could I clarify a few things? Can the input be empty? Can I assume the list is sorted? What should I return?',
+          wrong: 'Does the input can be empty? Can I assume the list is sorted or not? What I should return?',
+          right: 'Can the input be empty? Can I assume the list is sorted? What should I return?',
           inText: ['Can the input be empty', 'Should I return the positions or the prices', "Can I assume there's exactly one answer", 'Do you mean from low to high', 'is a hash map allowed'],
           points: [
             'Ask before you type. A question costs ten seconds; a wrong guess costs ten minutes, and the interviewer hears that you plan.',
@@ -1112,7 +1110,7 @@
         },
         write: {
           title: 'Questions before you code',
-          ask: 'Take a task from your work this week, or a practice problem. Write four or more questions you would ask before you start. Use "Can I assume", and start at least three questions with a helper such as can, should, is or do.',
+          ask: 'Take a task from your own work, or a practice problem. Write four or more questions you would ask before you start. Use "Can I assume", and start at least three questions with a helper such as can, should, is or do.',
           min: 4,
           need: [
             { label: 'Three questions that start with a helper: can, should, is, are, do, does, will, could', start: ['can', 'should', 'is', 'are', 'do', 'does', 'will', 'could'], n: 3 },
@@ -1120,7 +1118,7 @@
           ],
           avoid: [
             { label: 'One helper in a question: "Can the input...", not "Does the input can..."', any: ['does the input can', 'does it can', 'does the list can', 'is the input can', 'does the user can'] },
-            { label: 'After what, where or how, the helper comes before "I"', begins: ['what i should', 'where i should', 'how i should', 'when i should'] },
+            { label: 'After what, where or how, the helper comes before "I"', begins: ['what i should return', 'what i should do', 'what i should use', 'where i should', 'how i should', 'when i should'] },
             { label: '"Can I assume" checks one guess: no "or not"', any: ['assume the input is sorted or not', 'assume the list is sorted or not', 'assume it is sorted or not'] },
           ],
           model: 'I have to add a filter for hotel ratings to the search page. Can a user pick more than one rating? Should the filter stay on when the user goes back to the list? Can I assume the ratings are whole numbers from one to five? Do you mean the map view needs the filter too?',
@@ -1185,7 +1183,7 @@
             avoid: [
               {
                 label: 'After "could you tell me", keep the plain order: "whether two hotels can"',
-                any: ['tell me can', 'tell me are', 'tell me is', 'tell me do', 'tell me will'],
+                any: ['you tell me can', 'you tell me are', 'you tell me is', 'you tell me do', 'you tell me will'],
               },
               { label: 'Not "having": say "have"', any: ['having same', 'having the same'] },
             ],
@@ -1241,7 +1239,7 @@
             'It is "correctly", with -ly, because it says how you understand. "If I understood correctly" is fine too; "If I understood correct" is not.',
             'After "Could you tell me", the question turns back into a plain line: "Could you tell me whether the prices are sorted?" not "...are the prices sorted?"',
             'A yes-or-no question takes "whether" or "if" there. With what, where or how, keep that word: "Could you tell me what I should return?"',
-            'Count before "there is". One pair: "there is a pair". Two or more: "there are two pairs". With a number above one, it is always "there are".',
+            'Count before "there is". One pair: "there is a pair". Two or more: "there are two pairs". In fast speech you will hear "there\'s two"; in an interview, say "there are".',
           ],
           anim: {
             kind: 'frames',
@@ -1498,7 +1496,7 @@
         },
         write: {
           title: 'Say it back',
-          ask: 'Take a task you got this week, or a practice problem. Write it back as you would say it before you start. Begin with "So, if I understand correctly," then use "there are" once and ask one question with "Could you tell me whether".',
+          ask: 'Take a task you got recently, or a practice problem. Write it back as you would say it before you start. Begin with "So, if I understand correctly," then use "there are" once and ask one question with "Could you tell me whether".',
           min: 4,
           need: [
             { label: '"If I understand correctly" or "If I understood correctly"', any: ['if i understand correctly', 'if i understood correctly'] },
@@ -1551,11 +1549,11 @@
                 bad: ['I didn\'t use Kafka ever, but I\'ve built a simple queue.', 'I haven\'t used Kafka, but I have build a simple queue.'],
               },
               {
-                add: 'for our booking e-mails',
-                answers: ['I haven\'t used Kafka, but I\'ve built a simple queue for our booking e-mails.'],
+                add: 'for our booking emails',
+                answers: ['I haven\'t used Kafka, but I\'ve built a simple queue for our booking emails.'],
                 bad: [
-                  'I haven\'t used Kafka, but I have build a simple queue for our booking e-mails.',
-                  'I didn\'t use Kafka ever, but I\'ve built a simple queue for our booking e-mails.',
+                  'I haven\'t used Kafka, but I have build a simple queue for our booking emails.',
+                  'I didn\'t use Kafka ever, but I\'ve built a simple queue for our booking emails.',
                 ],
               },
             ],
@@ -1573,7 +1571,7 @@
               { label: 'Say honestly that you are not sure', any: ['not sure', 'do not know', 'not certain', 'cannot say'] },
               { label: 'Give a way forward: check, find out or test it', any: ['check', 'find out', 'test', 'look it up', 'try it', 'on purpose'] },
             ],
-            avoid: [{ label: '"I am not having any idea" is not English: say "I\'m not sure"', any: ['not having any idea', 'not having idea'] }],
+            avoid: [{ label: '"I am not having any idea" is an Indian habit: say "I\'m not sure"', any: ['am not having any idea', 'am not having idea', 'am not having an idea'] }],
             bad: ['I am not having any idea about it.', 'I don\'t know.', 'I think it goes to some list only.'],
             why: 'Never guess to fill a silence. "I\'m not sure" with a way to find out is an honest, strong answer, and interviewers notice it.',
           },
@@ -1585,7 +1583,7 @@
             'At minute *forty, | the code *works | on the *example.',
             'Then *Grace asks: | "Have you had any *exposure | to *Kafka?"',
             "\"*No, | I *haven't used it,\" | says *Vikram.",
-            "\"I've *never worked with *Kafka, | but I've *built a simple *queue | for our booking *e-mails.\"",
+            "\"I've *never worked with *Kafka, | but I've *built a simple *queue | for our booking *emails.\"",
             "\"So I'm *familiar with the *idea. | I just have no *hands-on experience, | so I *can't tell you | how it works *inside.\"",
             "\"If I *needed it, | I'd *explore it | with a *small test project.\"",
             'Grace *nods. | "In *your queue, | what *happens to a *message | that *fails three *times?"',
@@ -1601,9 +1599,9 @@
             {
               t: 'choose',
               q: 'What has Vikram built that helps him answer the Kafka question?',
-              options: ['A queue for the booking e-mails', 'A cache for the search page', 'A small Kafka test project'],
+              options: ['A queue for the booking emails', 'A cache for the search page', 'A small Kafka test project'],
               answer: 0,
-              why: "He says: \"I've built a simple queue for our booking e-mails.\" The Kafka test project is only what he would do.",
+              why: "He says: \"I've built a simple queue for our booking emails.\" The Kafka test project is only what he would do.",
             },
             {
               t: 'choose',
@@ -1624,7 +1622,7 @@
           inText: ["I haven't used it", "I've never worked with Kafka, but I've built a simple queue", "I'm not sure", "I'd have to check", "Here's how I'd find out"],
           points: [
             "For your whole life up to now, say \"I've never used it\" or \"I haven't used it\". \"I didn't use it ever\" is not what people say.",
-            "\"I am not having any idea\" is not English either. Say \"I'm not sure\", or \"I don't know it well\".",
+            "\"I am not having any idea\" is an Indian habit: \"have\" for what you know takes no -ing. Say \"I'm not sure\", or \"I don't know it well\".",
             "A bare \"I don't know\" ends the answer. Add a \"but\" and what you do know: \"I haven't used Kafka, but I've built a simple queue.\"",
             "Then give a way forward: \"I'd have to check.\" or \"Here's how I would find out: ...\"",
             "Never guess to fill a silence. \"I don't want to guess\" is a strong, honest line in an interview.",
@@ -1902,12 +1900,12 @@
           min: 4,
           need: [
             { label: "An honest \"I haven't used\" or \"I've never used\"", any: ['i have not used', 'i have never used', 'i have not worked', 'i have never worked'] },
-            { label: 'What you do know, after "but"', any: ['but i have', 'but i know', 'but i am', 'but i use'] },
+            { label: 'What you do know, after "but"', any: ['but i have', 'but i know', 'but i am', 'but i use', 'but i used', 'but i built', 'but i worked', 'but i understand', 'but i did', 'but we use', 'but we have'] },
             { label: "How you would find out, with \"would\" or \"I'd\"", re: "\\b(i would|i'd)\\b" },
           ],
           avoid: [
             { label: "Say \"I've never used it\", not \"I didn't use it ever\"", any: ['did not use it ever', 'did not work with it ever', 'did not use this ever'] },
-            { label: '"have" for what you know takes no -ing', any: ['am not having any', 'am having idea', 'am having knowledge', 'not having any idea'] },
+            { label: '"have" for what you know takes no -ing', any: ['am not having any idea', 'am not having idea', 'am not having any knowledge', 'am not having any experience', 'am having idea', 'am having knowledge'] },
             { label: 'It is "exposure to", never "exposure in"', any: ['have exposure in', 'some exposure in', 'good exposure in'] },
           ],
           model: "I haven't used Kubernetes in a real project. I've never set it up myself, but I have used Docker every day for two years. So I'm familiar with containers. Honestly, I'm not sure how Kubernetes restarts a failed service, so I would have to check. Here is how I would find out: I'd follow the official tutorial and build a small test cluster.",
@@ -1917,12 +1915,12 @@
           intro: 'Grace asked about a tool Vikram had not used. Pick a tool you have not used, and answer the same way: the no, what you do know, and what you would check.',
           frames: [
             ["I haven't used ", { slot: 'tech-havent-used', ph: 'Kafka', w: 14 }, ' in a real project.'],
-            ['But I have used ', { slot: 'tech-but-i', ph: 'a simple queue for our e-mails', w: 24 }, ', so I know the idea.'],
+            ['But I have used ', { slot: 'tech-but-i', ph: 'a simple queue for our emails', w: 24 }, ', so I know the idea.'],
             ["Honestly, I'm not sure. I'd have to check ", { slot: 'tech-would-check', ph: 'how it retries a message', w: 22 }, '.'],
           ],
           secs: 40,
           checklist: ["I said \"I haven't used\" and went straight on to the \"but\" line", "The t of \"haven't\" and \"I'm not sure\" were clear, even when I went fast", 'I did not fill the pauses with "umm"'],
-          model: "I haven't used Kafka in a real project. But I have used a simple queue for our e-mails, so I know the idea. Honestly, I'm not sure. I'd have to check how it retries a message.",
+          model: "I haven't used Kafka in a real project. But I have used a simple queue for our emails, so I know the idea. Honestly, I'm not sure. I'd have to check how it retries a message.",
         },
       },
       {
@@ -1948,10 +1946,10 @@
                 avoid: [
                   {
                     label: 'Say "I haven\'t used it", not "I didn\'t use it ever"',
-                    any: ['did not use it ever', 'did not use kafka ever', 'am not having', 'not having any idea'],
+                    any: ['did not use it ever', 'did not use kafka ever', 'am not having any idea', 'am not having idea', 'am not having any experience', 'am not having experience'],
                   },
                 ],
-                model: 'No, I haven\'t used it. But I\'ve built a simple queue for our booking e-mails, so I know the idea.',
+                model: 'No, I haven\'t used it. But I\'ve built a simple queue for our booking emails, so I know the idea.',
                 bad: ['No, I didn\'t use it ever.', 'I don\'t know Kafka.'],
               },
               {
@@ -1979,7 +1977,7 @@
                   { label: 'Say who you would go to', any: ['tarun', 'someone', 'a colleague', 'the team', 'pair', 'ask'] },
                 ],
                 avoid: [{ label: 'After "would", the plain verb', any: ['would asked', 'would paired', 'would went'] }],
-                model: 'If I got stuck, I\'d pair with someone who has used it. I\'d probably ask Tarun first, because he runs our e-mail service.',
+                model: 'If I got stuck, I\'d pair with someone who has used it. I\'d probably ask Tarun first, because he runs our email service.',
                 bad: ['I will manage.', 'I would asked my senior.'],
               },
             ],
@@ -1996,7 +1994,7 @@
             'Then she *leans in. | "If you *joined the new team | and *needed Kafka | next *month, | what *would you do?"',
             "\"*First, | I'd go through the *official *tutorial, | like a *beginner.\"",
             "\"Then I'd *learn the *fundamentals: | *topics, | *partitions, | and how a message is *retried.\"",
-            "\"I'd *ask *Tarun | to *review my first *design, | because he *runs our e-mail *service.\"",
+            "\"I'd *ask *Tarun | to *review my first *design, | because he *runs our email *service.\"",
             "\"If I got *stuck, | I'd *pair with someone | who has *used it.\"",
             '"You sound *keen," | says Grace. | "Any *questions for me?"',
             '"*Yes. | What does a *good first *month | look like | on the *new team?"',
@@ -2006,7 +2004,7 @@
             "\"I said *I'm not *sure | *once,\" | he says, | \"and I *think | it was my *best *line.\"",
           ],
           questions: [
-            { t: 'choose', q: 'Who would Vikram ask to review his first design?', options: ['Tarun', 'Neha', 'Grace'], answer: 0, why: 'He says he would ask Tarun, because Tarun runs the e-mail service.' },
+            { t: 'choose', q: 'Who would Vikram ask to review his first design?', options: ['Tarun', 'Neha', 'Grace'], answer: 0, why: 'He says he would ask Tarun, because Tarun runs the email service.' },
             {
               t: 'choose',
               q: 'Which line does Vikram think was his best?',
@@ -2073,7 +2071,7 @@
             answer: 1,
             show: 2,
             yes: 'Yes. With "would" in the other half, the if-line takes the past form: "If I needed Kafka".',
-            no: '"will" never goes in the if-line. With "would", the if-line takes the past form: "If I needed Kafka".',
+            no: 'In a what-if, "will" does not go in the if-line. With "would", the if-line takes the past form: "If I needed Kafka".',
           },
           drills: [
             { k: 'k01', t: 'choose', q: 'If I joined your team, I ___ with the code review guide.', options: ['would start', 'would started', 'will started'], answer: 0, why: 'After "would" comes the plain verb: "would start".' },
@@ -2097,7 +2095,7 @@
               t: 'fix',
               wrong: 'If I will get stuck, I would ask Tarun.',
               answers: ['If I got stuck, I would ask Tarun.', "If I got stuck, I'd ask Tarun.", 'If I get stuck, I will ask Tarun.'],
-              why: '"will" never goes in the if-line. With "would", the if-line takes the past form: "If I got stuck".',
+              why: 'In a what-if, "will" does not go in the if-line. With "would", the if-line takes the past form: "If I got stuck".',
             },
             {
               k: 'k06',
@@ -2149,7 +2147,7 @@
             means: 'Made or given by the people who own or run something, not by someone else.',
             ex: ["First, I'd go through the official tutorial.", 'The official docs say the limit is ten requests a second.'],
             with: ['the official docs', 'an official guide', 'an official release'],
-            trap: { wrong: 'Read the offical guide first.', right: 'Read the official guide first.', note: 'Spelt with two fs and an i before -cial: of-fi-cial. The middle is strong, with a "sh" sound: of-FI-cial.' },
+            trap: { wrong: 'Read the offical guide first.', right: 'Read the official guide first.', note: 'Spelt with two fs and an i before -cial: of-fi-cial. The middle is strong, with a "sh" sound: uh-FISH-uhl.' },
             quiz: { t: 'fill', q: 'Check the ___ docs before you ask. (made by the people who own the tool)', answers: ['official'], why: 'Two fs and an i before -cial: official.' },
             review: [{ t: 'choose', q: 'Which spelling is right?', options: ['offical', 'official', 'oficial'], answer: 1, why: 'Two fs, then -icial: of-fi-cial.' }, { t: 'stress', w: 'official', syl: ['of', 'fi', 'cial'], answer: 1 }],
           },
@@ -2233,9 +2231,9 @@
             review: [
               {
                 t: 'fix',
-                wrong: 'He is a expert in Docker.',
-                answers: ['He is an expert in Docker.', 'He is an expert on Docker.', 'He is an expert at Docker.', 'He is an expert with Docker.'],
-                why: '"expert" starts with a vowel sound, so it takes "an": "an expert".',
+                wrong: 'I learnt Git from a YouTube tuition.',
+                answers: ['I learnt Git from a YouTube tutorial.', 'I learned Git from a YouTube tutorial.', 'I learnt Git from YouTube tutorials.', 'I learned Git from YouTube tutorials.'],
+                why: 'A lesson you follow step by step is a "tutorial". "Tuition" is teaching you pay for, and in India coaching classes.',
               },
               { t: 'stress', w: 'tutorial', syl: ['tu', 'tor', 'i', 'al'], answer: 1 },
             ],
@@ -2293,7 +2291,7 @@
           min: 4,
           need: [
             { label: "Your steps with \"would\" or \"I'd\", at least twice", re: "(\\b(i would|i'd)\\b.*){2}" },
-            { label: 'An if-line in the past form, such as "If I needed it"', re: '\\bif (i|we) (\\w+ed|had|got|joined|went|took|knew|began)\\b' },
+            { label: 'An if-line in the past form, such as "If I needed it"', re: '\\bif (i|we|you|it|they|he|she|(the|my|our|a|an|this|that) \\w+) (\\w+ed|had|got|went|took|knew|began|were|was|broke|came|found|ran|could)\\b' },
           ],
           avoid: [
             {
@@ -2336,16 +2334,16 @@
           { label: "No \"to\" after \"let me\", and \"let me not\", never \"let me don't\"", any: ['let me to', 'let me do not'] },
           { label: 'The plain verb after "going to", never -ing', any: ['going to doing', 'going to writing', 'going to using', 'going to checking', 'going to sorting', 'going to keeping'] },
           { label: '"thinking of" + -ing, never "thinking to"', any: ['thinking to use', 'thinking to sort', 'thinking to keep', 'thinking to write', 'thinking to try', 'thinking to add', 'thinking to make', 'thinking to do'] },
-          { label: 'The "if" part stays in the present or the past form, never "will"', any: ['if the list will be', 'if the input will be', 'if the array will be', 'if i will need', 'if i will get'] },
+          { label: 'The "if" part stays in the present or the past form, never "will"', any: ['if the list will be empty', 'if the input will be empty', 'if the array will be empty', 'if i will need', 'if i will get'] },
           { label: 'One helper in a question, and the helper before "I" after what or where', any: ['does the input can', 'does the list can'] },
-          { label: 'One helper in a question, and the helper before "I" after what or where', begins: ['what i should', 'where i should', 'how i should'] },
-          { label: "\"I've never used it\", and \"I'm not sure\", never \"I am not having any idea\"", any: ['did not use it ever', 'am not having any idea', 'not having any idea'] },
+          { label: 'One helper in a question, and the helper before "I" after what or where', begins: ['what i should return', 'what i should do', 'what i should use', 'where i should', 'how i should'] },
+          { label: "\"I've never used it\", and \"I'm not sure\", never \"I am not having any idea\"", any: ['did not use it ever', 'am not having any idea', 'am not having idea'] },
           { label: '"understood correctly", "there are two", "would" + the plain verb', any: ['understood correct', 'understand correct', 'there is two', 'would learned', 'would asked'] },
           { label: 'Symbols in words: "O of n squared", never "n square" or "equal equal"', any: ['n square', 'equal equal'] },
         ],
         model: "Before I start, could I clarify two things? Can the list be empty? Should I return the duplicate or its position? So, if I understand correctly, I return the first duplicate I find, or null if there is none. Let me start with the brute force: for each id, I loop over the rest and look for the same id. That is two loops, so the complexity is O of n squared. I'm thinking of sorting the list first. Actually, I'm not going to do that, because sorting changes the input. Instead, I'll keep a set of the ids I've seen. If an id is already in the set, I return it. If the list is empty, I return null. That's O of n in time and O of n in memory. I haven't used sets in Go before, so I'm not sure which type is best, but I'd check the official docs.",
       },
-      mission: 'Solve one small problem this week out loud, alone, with your phone recording. Play it back: count the seconds of silence.',
+      mission: 'Solve one small problem out loud, alone, with your phone recording. Play it back and count the seconds of silence.',
     },
   };
   if (typeof module !== 'undefined') module.exports = W; else root.EN.addWeek(21, W);

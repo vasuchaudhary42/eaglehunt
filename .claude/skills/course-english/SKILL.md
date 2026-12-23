@@ -18,7 +18,7 @@ The rule: every page clear and not cluttered, one thing to do next, nothing date
 - **Library** (reference only, no day plans, no "today" buttons): search, then the parts as tiles (`CATS()`): Lessons `#path`, Grammar, Words, the three books, Read aloud, Lists. A "Why this" box is one line (`why1()`: first sentence, the rest behind "More").
 - **Lessons** `#path`: 24 units as folding rows inside three stages; each unit lists its six lessons and its end (test, diary, talk, mission). `#day/<n>` is the whole lesson on one page with numbered sections, drill answers hidden behind "Show answers", and "Go deeper" links from `PLAN.RELATED` (pattern id to `t:<grammar topic> l:<list> u:<book unit>`; sound id to a Sounds unit). `check.js` proves every link leads somewhere.
 - **Progress** (`progressHead()`): honest tiles (lessons done, units done = lessons and test, words started, review answers, diary takes, interview questions), the last four weeks as a Monday-first 7-column calendar from the log minutes, a bar per part, badges actually earned. No points, levels or daily goal.
-- **Settings** (`viewSettings`, header gear): voice (novelty macOS voices filtered in `audio.js` `NOVELTY`), word check, My facts, dark mode, a link to all courses.
+- **Settings** (`viewSettings`, header gear): voice (novelty macOS voices filtered in `audio.js` `NOVELTY`), word check, answer sound, vibration and word tiles (`sfx`, `haptic`, `tiles`; see The expert review), My facts, dark mode, a link to all courses.
 - **Removed**: `#write` with no number (redirects to `#path`), the day plans of grammar, words and reading (redirect), "open" pills, the header day number, XP.
 
 ## Who it is for, and what it promises
@@ -38,7 +38,7 @@ The rule: every page clear and not cluttered, one thing to do next, nothing date
 | `js/plan.js` | `STAGES`, the 24 `WEEKS` (situation, 3 patterns, sounds, talk opener, `ready` = days written), `TALKS`, `dayOf`, `weekOf` |
 | `js/weeks/wNN.js` | One week of lessons. Calls `EN.addWeek(n, W)` |
 | `js/diag.js` | The first check ("day 0"): 22 pattern items tagged `p: [week, index]`, 6 word items, 8 sound pairs with a `name`, 6 stress items, one paragraph. Never reorder a list: ids `g0.e01`... are saved |
-| `js/grammar.js` | The grammar handbook: the 40-topic syllabus in 8 groups, each topic with a form table, rules, common mistakes and 12 practice items |
+| `js/grammar.js` | The grammar handbook: the 45-topic syllabus in 8 groups (40 at first; five added in the 2026-12-22 expert review), each topic with a form table, rules, common mistakes and 12 practice items |
 | `js/audio.js` | Browser voices, recording, takes in IndexedDB, loudness analysis, the word check, the camera mirror |
 | `js/anim.js` | The sentence-block animation, the mouth picture, the word-stress beats |
 | `js/app.js` | The views and the session |
@@ -86,11 +86,11 @@ speak   = { title, intro, frames | ask, secs, checklist[3], model }
 |---|---|---|
 | `choose` | `q` (may hold `___`), `options[2-4]`, `answer` | index |
 | `hear` | `say`, `options[2]`, `answer` | index; the spoken word must be the answer option |
-| `stress` | `w`, `syl[]`, `answer` | index; the syllables must spell the word |
+| `stress` | `w`, `syl[]`, `answer`, `q?` | index; the syllables must spell the word (spaces are ignored, so `per cent` is `['per', 'cent']`). `q` is a line shown above the item: use it when the answer depends on a contrast the learner must be told |
 | `fill` | `q` with one `___`, `answers[]` | text compare |
 | `dictate` | `say` (12 words at most), `answers?` | text compare |
-| `fix` | `wrong`, `answers[]` | text compare; the wrong sentence is never accepted |
-| `order` | `tiles[]` (lower case except I and names), `end?`, `answers[]` | text compare |
+| `fix` | `wrong`, `answers[]`, `err?` | text compare; the wrong sentence is never accepted. The heading is "Write it the standard way"; `err: true` makes it "Fix this sentence" (for a real error, not a habit) |
+| `order` | `tiles[]` (lower case except I and names), `end?`, `answers[]`, `also?[]` | text compare; `also` lists other right orders, and a clause-swapped order ("If it rains, I stay" / "I stay if it rains") is accepted by `EN.clauseSwaps` |
 | `place` | `words[]`, `gap`, `word`, `options?` | gap and word |
 | `match` | `left[]`, `right[]` (pair i with i) | pairs |
 | `say`, `recall` | `text`; `said`, `better`, `kind` | the learner's own judgement |
@@ -219,7 +219,7 @@ Owner's rules for all content (2026-12-19): fix the baseline first, then fill it
 - **Wide screens.** From 960 px the six tabs become a side bar, the page widens to 920 px and `.lst.days` and `.bwl` run in two columns (the media query at the end of the page's style block).
 - New log kinds: `words`, `list`, `game`.
 - **Sources of the generated files.** `grammar.js`, `bank.js`, `lists.js` and `passages.js` were assembled by the scripts kept in `build/` from per-author part files that lived in a session scratch folder and are gone. The served files are now the source: edit them directly, and use the scripts only as a record of the order and the editor's fixes.
-- **Counts on 2026-12-19:** 40 grammar topics (480 questions, 40 animations), 1,241 bank words in 56 sets, 21 lists (2,545 rows, 1,256 of them quizzed), 60 passages. Every part was rated by a reviewer and raised to 9 or above.
+- **Counts on 2026-12-19 (the current counts are under "The expert review" at the end):** 40 grammar topics (480 questions, 40 animations), 1,241 bank words in 56 sets, 21 lists (2,545 rows, 1,256 of them quizzed), 60 passages. Every part was rated by a reviewer and raised to 9 or above.
 
 ## Added 2026-12-20: the app shell, points, the books, the second audit, Stage 1 tooling
 
@@ -231,7 +231,7 @@ Owner's request (2026-12-19): the content must feel like a paid course, every it
 - (Removed 2026-12-21; `english.xp` is left on devices but nothing reads or writes it.) **Points** were device-only, in `localStorage['english.xp']` `{ total, days: { date: points }, goal }`: `XP_FOR` per log kind (a day 100, a unit 60...), 10 a right answer and 3 a wrong one; a level is `LEVEL` = 600 points; the daily goal (100 to 400) is changed on Progress. Seeded from the log on a new device. Progress shows the level, the four-week map, a bar per part and 12 badges (`progressHead()`).
 - **Answer options are shuffled**, in a fixed order per question (`EN.shuffle(options, id)` in the Runner). So a `why` must never name an option by its place ("the third option"): quote its words.
 
-**The books** (`js/books.js`, `EN.BOOKS`): Sounds (34 units), Speaking (44), Writing (29). `book = { id, name, tag, about, parts: [{ name, note, units }] }`; `unit = { id, title, why, goal, blocks, practice, task }`. Block kinds `p, tip, say, pairs, fix, talk, frame, steps, mouth, mail, words`; practice types `choose, fill, fix, order, place, hear, stress, dictate`; task `{ kind: 'speak' | 'write', ask, secs | min, checklist[3], model }`. All limits are in `EN.checkUnit` (engine.js); check.js runs it on every unit and proves every practice item accepts its own answer.
+**The books** (`js/books.js`, `EN.BOOKS`): Sounds (34 units), Speaking (49; 44 before the expert review), Writing (29): 112 units, 971 practice items. `book = { id, name, tag, about, parts: [{ name, note, units }] }`; `unit = { id, title, why, goal, blocks, practice, task }`. Block kinds `p, tip, say, pairs, fix, talk, frame, steps, mouth, mail, words`; practice types `choose, fill, fix, order, place, hear, stress, dictate`; task `{ kind: 'speak' | 'write', ask, secs | min, checklist[3], model }`. All limits are in `EN.checkUnit` (engine.js); check.js runs it on every unit and proves every practice item accepts its own answer.
 - Saved: a unit's practice as `b.<unit id>` in `english.p` (`k: [best, of]`); its items `bk.<unit id>.NN` (by position: add items at the end only, never change a unit id); a written task as note `u.<unit id>`. Log kinds `unit` and `write`.
 - Text the device voice reads when tapped (say lines, talk lines, pairs, the middle column of fix rows) must be ordinary spelling: no capitals or stars inside a word. Stress goes in a `words` block or a `stress` item.
 - Made by nine authors from `author-brief-books.md`, each part then rated and raised by an independent reviewer (all units 9 or above). The served `books.js` is now the source; `build/build-books.js` shows how the parts were joined (`BOOKS=sounds,speaking` to build only some). `build/trybook.js` checks one part file.
@@ -266,8 +266,48 @@ The plan's "Confidence, trained" section, built on branch `feat/english-confiden
 
 - **Diary.** The same one-minute talk ("Tell me about yourself and your work"), 60 s ring, auto stop at 90 s. A point opens when its week's checkpoint is done or its last day is done; `v0` is always open. Pace needs words: from the machine's transcript, or from text the learner types. "Understood" is honest only one way: the learner corrects the transcript into what he said, and `EN.scoreReading` compares; until then it shows "-". Long pauses are pauses of a second or more (`EN.voiced`). Another device shows the numbers without the sound.
 - **Missions.** 24, one per week, tied to the week's situation and patterns: `{ week, title, task, lines[2-3], why, easier, ph }`. They replace the old one-line `W.check.mission` on the checkpoint screen (the week files keep theirs as a fallback).
-- **Mock interview.** 44 questions in 4 groups (`hr` 12, `star` 12, `tech` 11, `offer` 9): `{ id, g, q, aim, follow[1-2 of { q, model }], frame[2-4 with ___], pat[[week, index]], lines?[My lines slots], model, check[3-4], secs }`. One follow-up is picked at random. Every model answer is spoken by one persona, Neha Kulkarni (backend developer, Pune fintech since 2023, services company 2021 to 2023, CTC fourteen lakhs, sixty days' notice, seven stories): keep her facts consistent when adding questions. `pat` links to the first lesson of that pattern (`#day/<n>`). `lines` shows the learner's own saved My lines as hints.
+- **Mock interview.** 56 questions in 5 groups (`hr` 12, `star` 12, `tech` 11, `design` 7, `offer` 14; 44 in 4 groups before the 2026-12-22 expert review): `{ id, g, q, aim, follow[1-2 of { q, model }], frame[2-4 with ___], pat[[week, index]], lines?[My lines slots], model, check[3-4], secs }`. One follow-up is picked at random. Every model answer is spoken by one persona, Neha Kulkarni (backend developer with over five years of experience, Pune fintech since 2023, services company 2021 to 2023, CTC twenty-four lakhs = twenty-one fixed and three variable, asking thirty-two to thirty-six fixed, seven stories): keep her facts consistent when adding questions. `pat` links to the first lesson of that pattern (`#day/<n>`). `lines` shows the learner's own saved My lines as hints.
 - **Shadow and record** (read-aloud step and every `#read` page): records while the device voice says one line, keeps recording a moment after, then plays the voice's line and the learner's take one after the other. Earphones keep the voice out of the take.
 - **check.js** checks the file: the four diary points, 24 missions in week order, 40 or more questions with 6 or more a group, word limits, unique ids, real plan patterns, known My lines slots (read from the week files), no Devanagari, no em or en dash, a list of American spellings, and the Indian English habits the course corrects.
 - Written by five authors from one brief (missions; hr; star; tech; offer), each rated 9 or above by its author, then an independent reviewer rated and raised every item. The brief and part files lived in a session scratch folder; the served `confidence.js` is now the source.
 - Gotcha found while building: a view that keeps `mine = alive` for later async checks must take it as `alive + 1` when it is set before `paint()` (paint bumps `alive`), or the first draw is skipped.
+
+## The expert review (2026-12-22 and 23, branch `feat/english-expert-review`)
+
+Owner's bar: best-in-industry content, or he takes a paid course. Ten reviewers (four-unit blocks of lessons, grammar and lists, books and passages, interview and words, the app) worked in two rounds, the second blind to the first, then one integration pass closed the cross-file items. What the course holds now, and the decisions that bind every later edit:
+
+**Counts (from `node tools/check.js`).** 144 lessons, 6,277 exercise items, 720 lesson words, the longest session about 30 minutes. Handbook 45 topics, 540 items, 45 animations. Word bank 1,288 words in 57 sets. Lists 21 with 2,554 rows (14 lists quizzed). Passages 62 (the interviews collection has 12). Books 112 units: Sounds 34, Speaking 49, Writing 29; 971 practice items. Interview 56 questions in 5 groups (hr 12, star 12, tech 11, design 7, offer 14). Go deeper 262 links.
+
+**One respelling key, everywhere** (lessons, lists, bank, books, passages; shown by `PR_KEY` in `app.js`). CAPITALS = the strong part. `uh` = the weak vowel of "about". `UR` = the vowel of "work". `U` = the vowel of "cup". `uu` = the vowel of "good". `dh` = the buzzing th of "this"; `th` = the quiet th of "think". No r after a vowel (FAY-vuh, DASH-bawd, KAH); `EER` and `AIR` are the vowels of "here" and "care", and an r before a vowel is a real r (KWEER-ee, tuh-MOR-oh). A weak ending always shows its vowel: `-shuhn`, `-zhuhn`, `-buhl`, `-kuhl`, `-suhn`, `-uhnt`, never `-shn`, `-bl`, `-kl`. The last sound of "happy" is `-ee` (JUR-nee), a short i inside a word is `i`, never `ih`. An American or a wrong form quoted on purpose may break the key ("American: YOO-zerz", "not IN-for-may-shun"). Two demonstrations stay as they are because their point is the missing vowel: WOOD-nt and SAM-n-VIDya. A word card's "de-VEL-op" style (real spelling cut into parts, the strong one in capitals) is a different thing and is fine.
+
+**Spelling decisions.** "per cent", two words, in everything the learner reads (British); `EN.norm` reads "percent", "per cent" and "12%" as the same, so `any` lists and answers may keep either. "percentage" for the word with no number. "email", never "mail" or "e-mail", for the message (`EN.norm` reads "e-mail" as "email"); "mail" stays only where an item teaches the habit ("trail mail", the `mail (for email)` word, weak example emails in the Writing book).
+
+**Word classes** (`EN.POS`, explained on a tap by `EN.POS_HELP`): noun, verb, adjective, adverb, preposition, conjunction, phrase, phrasal verb. No other label ("describing word", "time word").
+
+**Engine fields added in the review.**
+- A bank word: `opts` (two or three wrong options of its own for the first question; without it the wrong options are neighbours' meanings, which is guessable when the neighbours are off topic: every word of the `global` list now has its own), `orders` and `also` (other right orders of a tile item, other right words of a gap).
+- An `order` item: `also`; clause-swapped orders are accepted automatically.
+- An `avoid` entry: `q: true` looks only at sentences that end with a question mark ("How to fix it?" is the slip, "I know how to fix it." is not); `begins` still looks only at how a sentence starts.
+- A `stress` item: `q`. A `fix` item: `err: true`.
+- The global-list question reads: Outside India, "X" may sound odd or be misread. What do you say instead?
+
+**Settings added** (`english.set`, this device only): `sfx` (a soft sound on a right or wrong answer, default on, never while recording), `haptic` (a vibration on a wrong answer where the phone allows it), `tiles` (tap word tiles in place of typing wherever a fix or upgrade answer can be built from tiles; default on for a phone).
+
+**Content added.** Grammar topics `ought-need`, `if-mixed`, `get-done`, `report-verbs`, `try-stop`, linked from the lessons that use them in `PLAN.RELATED`. Speaking units for "Why should we hire you?", five years, a leadership story, the system design round and the senior job-switch offer (`sp-offer-senior`). Interview groups: `design` (7) and the senior offer questions. Bank set `work-offers` (fixed pay, joining bonus, competing offer, counter-offer, notice buyout, vest, vesting, cliff) and the words rage bait, crash out, glazing, structured output, chunking. Review shorthand (nit, non-blocking, LGTM, PTAL, WIP, ack) is a words block in `wr-review`, linked from unit 12's "how about" lessons.
+
+**Pay facts, one set per persona. Check them before writing any new offer item.**
+- Vikram Verma (the lesson story, unit 24): CTC eleven lakhs, offered thirteen (eleven and a half fixed, one and a half variable), hoped for fifteen, accepted fourteen with a pay review after six months.
+- Tarun, and "you" in unit 24's job-switch items: current thirty (twenty-six fixed, four variable), looking for around forty, offered thirty-eight by a product company in Bengaluru (twenty-eight fixed, six variable, four a year in stock = sixteen over four years), a competing offer at forty, ninety days' notice, joining bonus three.
+- Neha (`confidence.js`): twenty-four (twenty-one fixed, three variable), asks thirty-two to thirty-six fixed, offered thirty-two (twenty-eight fixed, four variable), joining bonus three, RSUs sixteen over four years, a competing offer at thirty-three fixed.
+- Joseph (`sp-salary`, and its frame and task model): thirty-two (twenty-eight fixed, four variable), looking at forty to forty-five fixed in Bengaluru, sixty days' notice (resign 1 October, last day 29 November).
+- Rohit (`sp-offer-senior`; he was renamed from Vikram so that the lesson hero does not earn two salaries) and the speaker of passage `iv-12`: offered forty-eight fixed, a written offer at fifty-two, joining bonus three to seven, stock twenty over four years with a one-year cliff, ninety days' notice. Passage `iv-10` asks forty-five to fifty fixed.
+- `wr-offer`: the Emma thread is thirty-eight offered, forty-four competing, forty-three asked and accepted; Arjun's task is thirty-two to thirty-six.
+
+**The review method, to repeat on any new content.**
+- Test every `avoid` list and every "wrong" check against a corpus of about 200 correct, natural work sentences on the same topic. Any refusal of correct English is a bug. This one technique found more faults than any other.
+- Read the item as the learner: can the right option be picked by length, by holding a number, or by being the only grammatical one? Then rebalance.
+- A second reviewer who has not seen the first one's report or rating.
+- Never mark as wrong what educated speakers say; an Indian habit that is understood is called a habit, with the standard form beside it.
+- No dated pressure ("this week", "today") outside a story scene.
+- After a sweep that touches story text, run the check: a paragraph has a word range and a point a sentence limit, and both moved when "percent" became "per cent".
+

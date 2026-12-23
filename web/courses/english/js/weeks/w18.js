@@ -10,21 +10,21 @@
         kind: 'line',
         name: 'letters, versions and links aloud',
         lead: 'Say letters, links and versions so nobody has to ask twice',
-        how: 'In a short form said as letters, such as API, URL or HR, the last letter is the strongest: ay-pee-EYE. Say "an" before a letter that starts with a vowel sound (an API, an HR team, an SMS) and "a" before one that starts with a consonant sound (a URL, a UI). On a call, spell a hard word letter by letter, with a tiny stop after each one, and say "double s" for ss. In a link, say "dot", "slash", "hyphen" and "underscore". In a version, read each number whole: 2.10 is "two point ten".',
+        how: 'In a short form said as letters, such as API, URL or HR, the last letter is the strongest: ay-pee-EYE. Say "an" before a letter that starts with a vowel sound (an API, an HR team, an SMS) and "a" before one that starts with a consonant sound (a URL, a UI). On a call, spell a hard word letter by letter, with a tiny stop after each one, and say "double s" for ss. In a link, say "dot", "slash", "hyphen" (many people say "dash") and "underscore". In a version, read each number whole: 2.10 is "two point ten", because it comes after 2.9. A measurement is different: 2.10 seconds is "two point one zero".',
         feel: 'Tap the table once for each letter of A, P, I, and tap hardest on the last one. Then read a link aloud in small groups, with a tiny stop at each "dot" and "slash". If you run it together, it sounds like one long word.',
         lines: [
           { text: 'We *need an A P *I | ~for *saved *searches.', note: 'Three letters, and the last is the strongest. "an", because A starts with a vowel sound.' },
           { text: 'Please *send it to an H *R | *person.', note: '"an", because H is said "aitch". The last letter, R, is strong.' },
           { text: 'That is *Menon: | M | E | N | O | *N.', end: 'down', note: 'Spell with a small stop after each letter. M and N sound alike on a call: close your lips for M.' },
           { text: 'The *link is *docs | dot *travel | dot *com | slash *search.', note: 'A link in groups. "dot" and "slash" are quick; the names are strong.' },
-          { text: "We're on *version | two point *ten.", end: 'down', note: '2.10 is "two point ten", not "two point one zero".' },
+          { text: "We're on *version | two point *ten.", end: 'down', note: 'A version is read number by number: 2.10 is "two point ten", the one after 2.9.' },
         ],
       },
       "num-mail": {
         kind: 'line',
-        name: 'numbers in mails and on calls',
+        name: 'numbers in emails and on calls',
         lead: 'Group the numbers, and say dates in full',
-        how: 'In a mail, write a date as "Thursday 3 July", never "03/07": a reader in another country may read it as the seventh of March. On a call, say "Thursday, the third of July". Read a long number in small groups with a short pause between them: a phone number as five and five, an amount as lakhs and thousands. Say each group in one breath, and let the last group fall.',
+        how: 'In an email, write a date as "Thursday 3 July", never "03/07": a reader in another country may read it as the seventh of March. On a call, say "Thursday, the third of July". Read a long number in small groups with a short pause between them: a phone number as five and five, an amount as lakhs and thousands. Say each group in one breath, and let the last group fall.',
         feel: 'Say your own phone number in two groups of five, with a breath between them. Then say it once as one long run: you will hear how hard it is to follow, and why people ask you to repeat it.',
         lines: [
           { text: 'The *new date is *Thursday, | the *third of *July.', end: 'down', note: 'The day first, then the date, with a short pause between them.' },
@@ -54,13 +54,13 @@
               { label: 'Name the action: the session change', any: ['session'] },
               {
                 label: 'Give a time, not "urgent"',
-                any: ['today', 'four', 'noon', 'tonight', 'this afternoon', 'this morning', 'by three', 'by five', 'before lunch'],
+                any: ['today', 'four', 'noon', 'tonight', 'this afternoon', 'this morning', 'by three', 'by five', 'before five', 'before lunch', 'end of day', 'end of the day', 'eod', '4pm', '4 pm'],
               },
             ],
             avoid: [
               { label: '"Kindly do the needful" does not say what you need: name the action', any: ['do the needful'] },
-              { label: '"kindly" is understood in India, but abroad it sounds stiff: a clear question is polite enough', any: ['kindly'] },
-              { label: 'A time tells him how soon far better than "urgent"', any: ['urgent', 'urgently', 'asap'] },
+              { label: 'A request that opens with "kindly" is an Indian habit that sounds stiff abroad: a clear question is polite enough', any: ['kindly look', 'kindly check', 'kindly do', 'kindly see', 'kindly review', 'kindly take', 'kindly help', 'kindly go', 'kindly have', 'kindly fix', 'kindly update', 'kindly reply', 'kindly respond', 'kindly share', 'kindly send', 'kindly confirm', 'kindly let', 'kindly prioritise', 'kindly prioritize', 'kindly expedite'] },
+              { label: 'For this message, let the time do the work: no "urgently", "ASAP" or "at the earliest"', any: ['urgently', 'asap', 'on urgent basis', 'on an urgent basis', 'at the earliest'] },
               { label: 'After "please", the plain verb: "please look"', any: ['please to', 'please looks', 'please checks'] },
             ],
             bad: ['Kindly do the needful urgently.', 'Kindly look at the session change urgently.', 'Please to check the session change today.'],
@@ -164,7 +164,7 @@
               t: 'order',
               tiles: ['could', 'you', 'please', 'update', 'the', 'ticket', 'today'],
               end: '?',
-              answers: ['Could you please update the ticket today?', 'Today could you please update the ticket?'],
+              answers: ['Could you please update the ticket today?', 'Today could you please update the ticket?', 'Could you update the ticket today please?', 'Could you update the ticket please today?'],
               why: '"Could you please", the plain verb, the thing, then the time.',
             },
             {
@@ -217,7 +217,7 @@
             review: [
               {
                 t: 'choose',
-                q: 'Which line sounds warm, not stiff, in a mail to Sam?',
+                q: 'Which line sounds warm, not stiff, in an email to Sam?',
                 options: ['Kindly share the numbers at the earliest.', 'Could you please share the numbers?'],
                 answer: 1,
                 why: 'A question with "could you please" is the normal polite request. A request that opens with "Kindly" can sound like an order.',
@@ -232,21 +232,21 @@
             pos: 'verb',
             syl: ['at', 'tach'],
             stress: 1,
-            means: 'To add a file to a mail, a ticket or a message.',
+            means: 'To add a file to an email, a ticket or a message.',
             ex: ['The API logs are attached.', "I've attached the test report to the ticket."],
             with: ['attach a file', 'attach the logs', 'attached to the ticket'],
             trap: {
-              wrong: 'Please find attached herewith the logs.',
-              right: "I've attached the logs.",
-              note: "\"Please find attached herewith\" and \"PFA\" are old letter habits: write \"I've attached...\" or \"The logs are attached.\" And no \"with this mail\" after it. The second part is strong: at-TACH.",
+              wrong: 'The logs are attached with this email.',
+              right: 'The logs are attached to this email.',
+              note: "A file is attached \"to\" an email, not \"with\" it. Most of the time \"I've attached the logs\" is enough. \"Please find attached\" is still normal in a formal email; \"PFA\" and \"herewith\" are old letter habits that read stiff abroad. The second part is strong: at-TACH.",
             },
             quiz: {
               t: 'fix',
-              wrong: 'I have attached with this mail the logs.',
-              answers: ['I have attached the logs.', 'I have attached the logs to this mail.'],
-              why: 'A file is attached, or attached to a mail. "attached with this mail" adds nothing.',
+              wrong: 'I have attached with this email the logs.',
+              answers: ['I have attached the logs.', 'I have attached the logs to this email.', 'I have attached the logs to this mail.', 'I have attached the logs to the email.', 'The logs are attached.', 'The logs are attached to this email.'],
+              why: 'The thing comes straight after "attached", and a file is attached "to" an email, not "with" it. "I have attached the logs" is enough.',
             },
-            review: [{ t: 'fill', q: 'The screenshots are ___ to the ticket.', answers: ['attached'], why: 'A file is "attached to" a ticket or a mail.' }, { t: 'stress', w: 'attach', syl: ['at', 'tach'], answer: 1 }],
+            review: [{ t: 'fill', q: 'The screenshots are ___ to the ticket.', answers: ['attached'], why: 'A file is "attached to" a ticket or an email.' }, { t: 'stress', w: 'attach', syl: ['at', 'tach'], answer: 1 }],
           },
           {
             id: 'regards',
@@ -254,16 +254,16 @@
             pos: 'noun',
             syl: ['re', 'gards'],
             stress: 1,
-            means: 'Good wishes; "Best regards" and "Kind regards" close a work mail.',
-            ex: ['He closes his mail to Zoya with "Best regards".', 'Please give my regards to the team in Vizag.'],
+            means: 'Good wishes; "Best regards" and "Kind regards" close a work email.',
+            ex: ['He closes his email to Zoya with "Best regards".', 'Please give my regards to the team in Vizag.'],
             with: ['best regards', 'kind regards', 'give my regards to'],
             trap: {
-              wrong: 'Regarding to your mail, the demo has moved.',
-              right: 'Regarding your mail, the demo has moved.',
-              note: '"regarding" takes no "to". "with regard to" is the formal form, and "about" is shorter than both. To close a mail, "Best regards". The second part is strong: re-GARDS.',
+              wrong: 'Regarding to your email, the demo has moved.',
+              right: 'Regarding your email, the demo has moved.',
+              note: '"regarding" takes no "to". "with regard to" is the formal form, and "about" is shorter than both. To close an email, "Best regards". The second part is strong: re-GARDS.',
             },
-            quiz: { t: 'choose', q: 'How do you close a mail to Zoya?', options: ['Best regard,', 'Best regards,'], answer: 1, why: 'The closing always takes -s: "Best regards" or "Kind regards".' },
-            review: [{ t: 'fill', q: 'Kind ___, Zoya', answers: ['regards'], why: 'A mail closes with "Kind regards" or "Best regards", always with -s.' }, { t: 'stress', w: 'regards', syl: ['re', 'gards'], answer: 1 }],
+            quiz: { t: 'choose', q: 'How do you close an email to Zoya?', options: ['Best regard,', 'Best regards,'], answer: 1, why: 'The closing always takes -s: "Best regards" or "Kind regards".' },
+            review: [{ t: 'fill', q: 'Kind ___, Zoya', answers: ['regards'], why: 'An email closes with "Kind regards" or "Best regards", always with -s.' }, { t: 'stress', w: 'regards', syl: ['re', 'gards'], answer: 1 }],
           },
           {
             id: 'subject',
@@ -271,20 +271,20 @@
             pos: 'noun',
             syl: ['sub', 'ject'],
             stress: 0,
-            means: 'The line at the top of a mail that says what it is about.',
+            means: 'The line at the top of an email that says what it is about.',
             ex: ['His subject says the news: "Saved searches: an iOS bug".', 'Put the new date in the subject, so Zoya sees it in her inbox.'],
             with: ['the subject line', 'in the subject', 'change the subject'],
             trap: {
               wrong: 'Subject: Regarding about saved searches',
               right: 'Subject: Saved searches: new date 3 July',
-              note: '"regarding" already means "about", so never both. And "Urgent" or "Regarding" in the subject tells the reader nothing. Write the news itself, so it is read before the mail is opened. The first part is strong: SUB-ject.',
+              note: '"regarding" already means "about", so never both. And "Urgent" or "Regarding" in the subject tells the reader nothing. Write the news itself, so it is read before the email is opened. The first part is strong: SUB-ject.',
             },
             quiz: {
               t: 'choose',
               q: 'Which subject line helps Zoya most?',
-              options: ['Regarding the saved searches', 'Saved searches: new date 3 July', 'Very urgent: please read today'],
+              options: ['Regarding the saved searches', 'Saved searches: new date 3 July', 'Urgent: please read before 5 pm'],
               answer: 1,
-              why: 'It gives the news and the date before she opens the mail. The other two make her open it to find out.',
+              why: 'It gives the news and the date before she opens the email. The other two make her open it to find out.',
             },
             review: [
               { t: 'fill', q: 'Put the release date in the ___ line.', answers: ['subject'], why: 'The subject line is the first thing the reader sees, so the news goes there.' },
@@ -328,16 +328,16 @@
             { t: 'stress', w: 'QA', syl: ['Q', 'A'], answer: 1 },
             { t: 'stress', w: 'UI', syl: ['U', 'I'], answer: 1 },
             { t: 'stress', w: 'iOS', syl: ['i', 'O', 'S'], answer: 2 },
-            { t: 'choose', q: 'a or an? "Please send me ___ URL for the test server."', options: ['a', 'an'], answer: 0, why: 'URL is said "you-ar-el". "you" starts with a consonant sound, so "a URL".' },
-            { t: 'choose', q: 'a or an? "The mail goes to ___ HR team in Pune."', options: ['a', 'an'], answer: 1, why: 'H is said "aitch", which starts with a vowel sound, so "an HR team".' },
+            { t: 'choose', q: 'a or an? "Please send me ___ URL for the test server."', options: ['a', 'an'], answer: 0, why: 'URL is said "yoo-ah-EL". "yoo" starts with a consonant sound, so "a URL".' },
+            { t: 'choose', q: 'a or an? "The email goes to ___ HR team in Pune."', options: ['a', 'an'], answer: 1, why: 'H is said "aitch", which starts with a vowel sound, so "an HR team".' },
             { t: 'choose', q: 'a or an? "We need ___ API for saved searches."', options: ['a', 'an'], answer: 1, why: 'A is said "ay", a vowel sound, so "an API".' },
-            { t: 'choose', q: 'a or an? "It is ___ UI change, not a backend one."', options: ['a', 'an'], answer: 0, why: 'U is said "you", which starts with a consonant sound, so "a UI change".' },
+            { t: 'choose', q: 'a or an? "It is ___ UI change, not a backend one."', options: ['a', 'an'], answer: 0, why: 'U is said "yoo", which starts with a consonant sound, so "a UI change".' },
           ],
           say: [{ t: 'say', text: 'The API logs are attached to the QA ticket.' }, { t: 'say', text: 'Is it a UI bug or an API bug?' }, { t: 'say', text: 'Please send the URL to an HR person and to the QA team.' }],
         },
         write: {
           title: 'A request with a time',
-          ask: 'Write a short mail or chat message to a colleague who must do something for you today. Ask for one or two things, give each one a time, and say thanks. Write three to five sentences.',
+          ask: 'Write a short email or chat message to a colleague who must do something for you today. Ask for one or two things, give each one a time, and say thanks. Write three to five sentences.',
           min: 3,
           need: [
             {
@@ -346,7 +346,7 @@
             },
             {
               label: 'A time for the request ("by four", "by Friday", "before noon")',
-              re: '\\b(by|before) (noon|today|tomorrow|monday|tuesday|wednesday|thursday|friday|one|two|three|four|five|six|seven|eight|nine|ten|eleven|twelve|the end)\\b',
+              re: '\\b(by|before|until|till) (noon|lunch|today|tonight|tomorrow|this evening|this afternoon|monday|tuesday|wednesday|thursday|friday|saturday|sunday|next week|one|two|three|four|five|six|seven|eight|nine|ten|eleven|twelve|\\d|eod|end of|the end|the morning|the evening)',
             },
           ],
           avoid: [
@@ -410,14 +410,14 @@
             "By *three, | *Zoya has not *replied about the *demo, | and Tarun's \"*Sure\" | came with *no time.",
             'Vikram *writes | two *follow-ups.',
             'To *Tarun, | on *chat: | "Just *checking in on the *session change. | Could you let me know | *when it will be *ready?"',
-            'To *Zoya, | by *mail: | "A *quick *reminder about the *demo. | Could you let me know | *whether *Sam can see it | on *Thursday *instead?"',
+            'To *Zoya, | by *email: | "A *quick *reminder about the *demo. | Could you let me know | *whether *Sam can see it | on *Thursday *instead?"',
             "\"Isn't that *pushing?\" | asks *Neha. | \"Or is it a *nudge?\"",
             '"Asking *once, | with a *time, | is *not pushing," | says *Kavita, | *passing.',
             '"Asking *ten times | with *no time | *is."',
             '"So *when do you *chase?" | "When the *time | has *passed."',
             '"Do you know | *whether he has *read it?"',
             '"He *has: | *two blue *ticks. | You\'ll *get a *response | *soon."',
-            'Neha *adds Tarun | to her *mail. | "Can you tell me | *how he *spells *Kapoor? | K, | A, | P, | U, | R?"',
+            'Neha *adds Tarun | to her *email. | "Can you tell me | *how he *spells *Kapoor? | K, | A, | P, | U, | R?"',
             '"*No," | says Vikram, | *slowly. | "K, | A, | P, | *double O, | R."',
             "At *four, | Tarun *writes: | \"*Five o'clock.\"",
             'Zoya *replies: | "Thursday is *fine, | if *possible at *eleven. | Thanks for the *reminder."',
@@ -448,7 +448,7 @@
           right: 'Could you let me know when it will be ready? Please let me know whether it is possible. Can you tell me what time the call starts?',
           inText: ['Could you let me know when it will be ready', 'Could you let me know whether Sam can see it on Thursday instead', 'Do you know whether he has read it', 'Can you tell me how he spells Kapoor'],
           points: [
-            'Inside a request, the question part keeps the plain order: "Could you let me know when it will be ready?" Not "when will it be ready".',
+            'Inside a request, the question part keeps the plain order: "Could you let me know when it will be ready?" Not "when will it be ready". The other order is a common habit in Indian speech; in an email it reads as a slip.',
             'A yes-or-no question inside takes "whether" or "if": "Please let me know whether it is possible." Not "let me know is it possible".',
             'Inside, there is no extra "do", "does" or "did": "Can you tell me what time the call starts?", "Do you know where Tarun keeps the logs?"',
             'The outside part decides the end mark: "Could you let me know...?" ends with a question mark, "Please let me know..." with a full stop.',
@@ -557,14 +557,14 @@
             trap: {
               wrong: 'I will give reminder to Tarun.',
               right: 'I will send Tarun a reminder.',
-              note: 'It is "a reminder": it needs "a". "A gentle reminder" is common in Indian mail but can sound a little cross elsewhere; "a quick reminder" sounds friendlier. The middle part is strong: re-MIND-er.',
+              note: 'It is "a reminder": it needs "a". "A gentle reminder" is common in Indian email but can sound a little cross elsewhere; "a quick reminder" sounds friendlier. The middle part is strong: re-MIND-er.',
             },
             quiz: {
               t: 'choose',
-              q: 'Which opening sounds friendly in a mail to Sam?',
+              q: 'Which opening sounds friendly in an email to Sam?',
               options: ['Just a quick reminder about Thursday.', 'This is a gentle reminder regarding Thursday.'],
               answer: 0,
-              why: '"Just a quick reminder about" is short and warm. "a gentle reminder regarding" is a stiff Indian mail habit and can sound cross.',
+              why: '"Just a quick reminder about" is short and warm. "regarding" is heavier, and to many readers abroad "a gentle reminder" sounds like a quiet complaint.',
             },
             review: [
               {
@@ -624,14 +624,14 @@
             syl: ['re', 'sponse'],
             stress: 1,
             means: 'A reply or an answer.',
-            ex: ['A response will come.', 'Thanks for the quick response to my mail.'],
+            ex: ['A response will come.', 'Thanks for the quick response to my email.'],
             with: ['a quick response', 'a response to', 'no response'],
             trap: {
-              wrong: 'I am waiting for response for my mail.',
-              right: 'I am waiting for a response to my mail.',
-              note: 'A response is "to" something, and one response needs "a": "a response to my mail". The second part is strong: re-SPONSE.',
+              wrong: 'I am waiting for response for my email.',
+              right: 'I am waiting for a response to my email.',
+              note: 'A response is "to" something, and one response needs "a": "a response to my email". The second part is strong: re-SPONSE.',
             },
-            quiz: { t: 'fix', wrong: 'There is no response for my mail yet.', answers: ['There is no response to my mail yet.'], why: 'A response is "to" a mail, not "for" it.' },
+            quiz: { t: 'fix', wrong: 'There is no response for my email yet.', answers: ['There is no response to my email yet.', 'There is no reply to my email yet.', 'There has been no response to my email yet.'], why: 'A response is "to" an email, not "for" it.' },
             review: [
               { t: 'choose', q: 'We are still waiting for ___ from the vendor.', options: ['response', 'a response'], answer: 1, why: 'One reply is "a response". It needs "a".' },
               { t: 'stress', w: 'response', syl: ['re', 'sponse'], answer: 1 },
@@ -650,7 +650,7 @@
             trap: {
               wrong: 'I will chase to Tarun for the review.',
               right: "I'll chase Tarun for the review.",
-              note: 'You chase a person, with no "to": "chase Tarun". "chase it up" means keep asking until it is done. One part, with a long "ay" and an s at the end.',
+              note: 'You chase a person, with no "to": "chase Tarun". "chase it up" means keep asking until it is done. "chase" is British and Indian office English; an American says "follow up with Tarun". One part, with a long "ay" and an s at the end.',
             },
             quiz: { t: 'choose', q: 'Which one is right?', options: ['Can you chase the vendor for the logs?', 'Can you chase to the vendor for the logs?'], answer: 0, why: 'You chase a person straight, with no "to".' },
             review: [
@@ -710,7 +710,7 @@
             },
             {
               t: 'choose',
-              q: 'You spell the mail id "anna.rao" on a call. How do you say the first word?',
+              q: 'You spell the email address "anna.rao" on a call. How do you say the first word?',
               options: ['"A, double N, A"', '"A, N, A"'],
               answer: 0,
               why: 'Two of the same letter together are "double N". "A, N, A" spells "ana", one n short.',
@@ -785,17 +785,17 @@
             avoid: [
               {
                 label: '"Respected", "ma\'am" with a first name and "Greetings of the day" are Indian letter habits',
-                any: ['respected', 'ma\'am', 'maam', 'madam', 'greetings of the day'],
+                any: ['respected zoya', 'respected madam', 'respected ma\'am', 'respected maam', 'respected sir', 'zoya ma\'am', 'zoya maam', 'zoya madam', 'dear madam', 'dear ma\'am', 'greetings of the day'],
               },
               { label: '"inform" needs a person: "inform you that"', any: ['inform that', 'to inform that'] },
-              { label: '"Thanks and regards" mixes two closings: pick one', any: ['thanks and regards', 'thanks regards'] },
+              { label: '"Thanks and regards" is common in Indian email. For a client abroad, pick one closing: "Best regards"', any: ['thanks and regards', 'thanks regards', 'thanks & regards'] },
             ],
             bad: [
               'Respected Zoya ma\'am, Greetings of the day. This is to inform that the release is postponed to Thursday. Thanks and regards.',
               'Dear Zoya, this is to inform that the release is moved to Thursday. Regards.',
               'Hi Zoya, the release is late. Thanks.',
             ],
-            why: 'A client gets a formal mail in one tone: "Dear", one line of news with the new date, one line of sorry, "Best regards".',
+            why: 'A client gets a formal email in one tone: "Dear", one line of news with the new date, one line of sorry, "Best regards".',
           },
         ],
         story: {
@@ -816,13 +816,13 @@
             '"Only if you *want her | to *laugh. | On *chat, | *Hi is *enough."',
           ],
           questions: [
-            { t: 'choose', q: 'Who gets the news on chat?', options: ['Zoya', 'Kavita', 'Sam'], answer: 1, why: 'Neha writes to Kavita on chat. Vikram writes the formal mail to Zoya, the client.' },
+            { t: 'choose', q: 'Who gets the news on chat?', options: ['Zoya', 'Kavita', 'Sam'], answer: 1, why: 'Neha writes to Kavita on chat. Vikram writes the formal email to Zoya, the client.' },
             {
               t: 'choose',
               q: 'Which word sounds more human to Vikram than "inconvenience"?',
               options: ['trouble', 'delay', 'problem'],
               answer: 0,
-              why: "His mail says \"I'm sorry for the trouble this causes your team\", and he says \"trouble\" sounds more human than \"inconvenience\".",
+              why: "His email says \"I'm sorry for the trouble this causes your team\", and he says \"trouble\" sounds more human than \"inconvenience\".",
             },
           ],
         },
@@ -841,8 +841,8 @@
             'On chat, Hi is enough',
           ],
           points: [
-            "The reader picks the tone. A client, a senior person or a first mail gets formal: \"Dear Zoya, I'm writing to let you know that...\"",
-            'Most mail to people you work with is neutral: "Hi Zoya, just to let you know...". Team chat can be casual: "FYI: the build is green."',
+            "The reader picks the tone. A client, a senior person or a first email gets formal: \"Dear Zoya, I'm writing to let you know that...\"",
+            'Most email to people you work with is neutral: "Hi Zoya, just to let you know...". Team chat can be casual: "FYI: the build is green."',
             'The opening and the closing match the greeting. "Dear Zoya" ends with "Best regards"; "Hi Zoya" ends with "Thanks"; a chat line needs neither.',
             '"inform" always has a person after it: "I am writing to inform you that...". Never "inform that". "let you know" is warmer and just as correct.',
             "\"Respected\", \"ma'am\" with a first name and \"Greetings of the day\" are Indian letter habits. They are understood in India and sound odd to a reader abroad.",
@@ -855,7 +855,7 @@
                 tab: 'Formal',
                 blocks: [['who', 'Dear Zoya,'], ['verb', 'I am writing to let you know that'], ['what', 'the release will move to Thursday.'], ['small', 'Best regards.']],
                 say: 'Dear Zoya, I am writing to let you know that the release will move to Thursday. Best regards.',
-                note: 'For a client or a first mail. "Dear" and the name, a full opening, and a closing in the same tone.',
+                note: 'For a client or a first email. "Dear" and the name, a full opening, and a closing in the same tone.',
               },
               {
                 tab: 'Neutral',
@@ -873,26 +873,26 @@
           },
           predict: {
             t: 'choose',
-            q: 'Vikram sends the same news to Zoya, but as a quick everyday mail, not a formal one. How does it start?',
+            q: 'Vikram sends the same news to Zoya, but as a quick everyday email, not a formal one. How does it start?',
             options: ['Hi Zoya, just to let you know,', 'Respected Zoya, greetings of the day.', 'FYI: release Thursday, bug.'],
             answer: 0,
             show: 1,
             yes: 'Yes: "Hi" and a light opening. The greeting and the opening drop a step together.',
-            no: 'An everyday mail is neutral: "Hi Zoya, just to let you know,". "Respected" belongs to old Indian letters, and a bare "FYI" is for your own team.',
+            no: 'An everyday email is neutral: "Hi Zoya, just to let you know,". "Respected" belongs to old Indian letters, and a bare "FYI" is for your own team.',
           },
           drills: [
             {
               k: 'k01',
               t: 'choose',
-              q: 'Your first mail to a client you have never met, Ms Joshi. Which greeting fits?',
+              q: 'Your first email to a client you have never met, Ms Joshi. Which greeting fits?',
               options: ['Hey there!', 'Dear Ms Joshi,', 'Respected madam,'],
               answer: 1,
-              why: 'A first mail is formal: "Dear" and the name. "Hey" is for friends, and "Respected madam" is an Indian letter habit that sounds odd abroad.',
+              why: 'A first email is formal: "Dear" and the name. "Hey" is for friends, and "Respected madam" is an Indian letter habit that sounds odd abroad.',
             },
             {
               k: 'k02',
               t: 'choose',
-              q: 'A mail starts "Dear Mr Menon,". Which closing matches it?',
+              q: 'An email starts "Dear Mr Menon,". Which closing matches it?',
               options: ['Cheers, Rohan', 'Best regards, Rohan', 'Thx, Rohan'],
               answer: 1,
               why: 'A formal opening needs a formal closing. "Cheers" and "Thx" are for friends and team chat.',
@@ -912,7 +912,7 @@
               answers: ['I am writing to inform you that the release will move to Thursday.', 'I am writing to let you know that the release will move to Thursday.', 'I am writing to tell you that the release will move to Thursday.'],
               why: '"inform" needs a person after it: "inform you that". Or use the warmer "let you know that".',
             },
-            { k: 'k06', t: 'dictate', say: 'Hi Asha, just to let you know, the build is green.', why: 'A neutral mail: "Hi", the name, and "just to let you know".' },
+            { k: 'k06', t: 'dictate', say: 'Hi Asha, just to let you know, the build is green.', why: 'A neutral email: "Hi", the name, and "just to let you know".' },
             {
               k: 'k07',
               t: 'choose',
@@ -933,7 +933,7 @@
               k: 'k09',
               t: 'fix',
               wrong: 'We would like to inform about a change in the release date.',
-              answers: ['We would like to inform you about a change in the release date.', 'We would like to let you know about a change in the release date.', 'We would like to tell you about a change in the release date.'],
+              answers: ['We would like to inform you about a change in the release date.', 'We would like to inform you of a change in the release date.', 'We would like to let you know about a change in the release date.', 'We would like to tell you about a change in the release date.'],
               why: '"inform" needs a person after it: "inform you about". "let you know about" says the same thing more warmly.',
             },
             {
@@ -958,8 +958,8 @@
             syl: ['for', 'mal'],
             stress: 0,
             means: 'Careful and correct in tone, for a reader you do not know well or must show respect to.',
-            ex: ["Neha's first draft to Zoya is far too formal.", 'A first mail to a new client can be formal and still short.'],
-            with: ['a formal mail', 'too formal', 'formal and polite'],
+            ex: ["Neha's first draft to Zoya is far too formal.", 'A first email to a new client can be formal and still short.'],
+            with: ['a formal email', 'too formal', 'formal and polite'],
             trap: {
               wrong: 'Farhan was formally a tester at an agency.',
               right: 'Farhan was formerly a tester at an agency.',
@@ -967,7 +967,7 @@
             },
             quiz: { t: 'choose', q: 'Rohan was ___ on the payments team; now he works on search.', options: ['formally', 'formerly'], answer: 1, why: 'This is about before, so it is "formerly". "formally" means in a formal way.' },
             review: [
-              { t: 'fill', q: 'A first mail to a new client is usually ___, not casual.', answers: ['formal'], why: 'For someone you do not know yet, the careful tone is "formal".' },
+              { t: 'fill', q: 'A first email to a new client is usually ___, not casual.', answers: ['formal'], why: 'For someone you do not know yet, the careful tone is "formal".' },
               { t: 'stress', w: 'formal', syl: ['for', 'mal'], answer: 0 },
             ],
           },
@@ -983,13 +983,13 @@
             trap: {
               wrong: 'Keep the team chat causal.',
               right: 'Keep the team chat casual.',
-              note: '"causal" (about a cause) is another word and a common typo. "casual" is not rude: it is the right tone for team chat. Said KAZH-oo-ul, the first part strong.',
+              note: '"causal" (about a cause) is another word and a common typo. "casual" is not rude: it is the right tone for team chat. Said KAZH-oo-uhl, the first part strong.',
             },
             quiz: { t: 'fix', wrong: 'On chat with the team, a causal tone is fine.', answers: ['On chat with the team, a casual tone is fine.'], why: '"causal" is about a cause. The relaxed tone is "casual": a, then s.' },
             review: [
               {
                 t: 'choose',
-                q: 'Mail to a client you have never met. Which tone?',
+                q: 'An email to a client you have never met. Which tone?',
                 options: ['casual', 'formal'],
                 answer: 1,
                 why: 'A reader you do not know yet gets the careful tone. "casual" is for people you work with every day.',
@@ -1000,10 +1000,10 @@
           {
             id: 'dear',
             w: 'dear',
-            pos: 'word before a name',
+            pos: 'adjective',
             syl: ['dear'],
             stress: 0,
-            means: 'The word before a name at the start of a formal mail.',
+            means: 'The word before a name at the start of a formal email.',
             ex: ["\"Dear Zoya, I'm writing to let you know that the release will move.\"", 'Dear all, the stand-up moves to ten tomorrow.'],
             with: ['Dear Zoya', 'Dear all', 'Dear Mr Menon'],
             trap: {
@@ -1013,7 +1013,7 @@
             },
             quiz: {
               t: 'choose',
-              q: 'You know the client is Sam Menon. How do you open a formal mail?',
+              q: 'You know the client is Sam Menon. How do you open a formal email?',
               options: ['Dear Sir,', 'Dear Mr Menon,'],
               answer: 1,
               why: 'When you know the name, use it. "Dear Sir" is for a reader whose name you do not know.',
@@ -1021,10 +1021,10 @@
             review: [
               {
                 t: 'choose',
-                q: 'Which opening fits a mail to your whole team?',
+                q: 'Which opening fits an email to your whole team?',
                 options: ['Hi dear,', 'Dear all,', 'Dear sir and madam,'],
                 answer: 1,
-                why: '"Dear all" is a normal, friendly way to open a mail to a group. "dear" alone is for family.',
+                why: '"Dear all" is a normal, friendly way to open an email to a group. "dear" alone is for family.',
               },
               { t: 'dictate', say: 'Dear Mr Menon, thank you for your quick reply.' },
             ],
@@ -1062,7 +1062,7 @@
             trap: {
               wrong: 'Sorry for the inconvinience.',
               right: 'Sorry for the inconvenience.',
-              note: 'Spelt with "ven" in the middle, like "convenient". "Sorry for the inconvenience caused" is correct but stiff; "sorry for the trouble" sounds human. Strong part: in-con-VEE-nience.',
+              note: 'Spelt with "ven" in the middle, like "convenient". "Sorry for the inconvenience caused" is correct but stiff; "sorry for the trouble" sounds human. Said in-kuhn-VEE-nyuhns: the third part is strong.',
             },
             quiz: { t: 'choose', q: 'Which spelling is right?', options: ['inconvinience', 'inconveniance', 'inconvenience'], answer: 2, why: 'It is "con-ven-ience", the same as in "convenient": e after v, and -ence at the end.' },
             review: [
@@ -1090,13 +1090,13 @@
               answer: 1,
               why: 'In a version each number is read whole. 2.10 comes after 2.9, so it is "two point ten".',
             },
-            { t: 'choose', q: 'How do you say @ in an e-mail address?', options: ['at', 'at the rate'], answer: 0, why: '"at" is said everywhere. "at the rate" is an Indian habit that a listener abroad will not follow.' },
+            { t: 'choose', q: 'How do you say @ in an email address?', options: ['at', 'at the rate'], answer: 0, why: '"at" is said everywhere. "at the rate" is an Indian habit that a listener abroad will not follow.' },
             {
               t: 'choose',
               q: 'How do you say _ in "qa_team"?',
               options: ['underscore', 'dash'],
               answer: 0,
-              why: 'The low line is "underscore". "dash" is the short line in the middle, and it would send your mail to the wrong address.',
+              why: 'The low line is "underscore". "dash" is the short line in the middle, and it would send your email to the wrong address.',
             },
             {
               t: 'choose',
@@ -1113,7 +1113,13 @@
               why: 'The names carry the link, so they are strong. "dot" is small and quick, with a tiny stop around it.',
             },
             { t: 'stress', w: 'SR', syl: ['S', 'R'], answer: 1 },
-            { t: 'stress', w: 'version two point ten', syl: ['version', 'two', 'point', 'ten'], answer: 3 },
+            {
+              t: 'choose',
+              q: 'Kavita asks: "Are we still on two point nine?" You answer: "No, version two point ten." Which word do you make strongest?',
+              options: ['"version"', '"point"', '"ten"'],
+              answer: 2,
+              why: 'She has "version two point" right already. Only the last number is new, so "ten" gets the weight. The word that corrects is the strong one.',
+            },
           ],
           say: [
             { t: 'say', text: 'The link is docs dot travel dot com slash search.' },
@@ -1123,7 +1129,7 @@
         },
         write: {
           title: 'One piece of news, two tones',
-          ask: 'A date in your work has moved. Write it twice: first a formal mail to a client (a greeting, the news, a short apology, a closing), then one casual chat line to your team. Five sentences or more in all.',
+          ask: 'A date in your work has moved. Write it twice: first a formal email to a client (a greeting, the news, a short apology, a closing), then one casual chat line to your team. Five sentences or more in all.',
           min: 5,
           need: [
             { label: 'A formal greeting: "Dear" and a name', re: '\\bdear [a-z]+' },
@@ -1139,7 +1145,7 @@
         },
         speak: {
           title: 'The formal version',
-          intro: 'Vikram wrote the new date to Zoya in a formal mail. Say your own formal mail aloud: the greeting, one line of news, the closing.',
+          intro: 'Vikram wrote the new date to Zoya in a formal email. Say your own formal email aloud: the greeting, one line of news, the closing.',
           frames: [
             ['Dear ', { slot: 'mail-greet', ph: 'Zoya', w: 14 }, ','],
             ["I'm writing to let you know that ", { slot: 'mail-writing-to', ph: 'version two point ten will reach your test server on Monday', w: 40 }, '.'],
@@ -1169,7 +1175,7 @@
             ],
             avoid: [
               { label: 'To a client, write the words out: no "pls", "chk" or "asap"', any: ['pls', 'plz', 'chk', 'asap'] },
-              { label: 'To a developer "revert" means undo: say "let me know"', any: ['revert'] },
+              { label: '"revert" for "reply" is an Indian office habit, and to a developer it means undo: say "let me know"', any: ['revert back', 'and revert', 'please revert', 'kindly revert', 'revert asap', 'revert to me', 'revert to us', 'revert by', 'revert on', 'revert with', 'revert at the earliest', 'revert soon'] },
             ],
             bad: ['Pls chk with team and revert asap.', 'Please check the date with your team and revert back.', 'Pls check the date.'],
             why: 'Short is fine on chat, but a client reads every word: write them out, say what to check, and give a time instead of "asap".',
@@ -1215,7 +1221,7 @@
                 ask: 'Give the new date with its day, and say when you will confirm it.',
                 need: [
                   { label: 'Give the day: Thursday the third', any: ['thursday'] },
-                  { label: 'Say when you will confirm it: a real time', any: ['friday', 'by five', 'tomorrow', 'today', 'four'] },
+                  { label: 'Say when you will confirm it: a real time', any: ['friday', 'five', 'tomorrow', 'today', 'four', 'noon', 'monday', 'end of day', 'end of the day', 'this evening', 'tonight', '5 pm', '5pm'] },
                 ],
                 avoid: [
                   { label: 'Give a time, not "asap"', any: ['asap'] },
@@ -1338,7 +1344,7 @@
               k: 'k05',
               t: 'fix',
               wrong: 'I will revert back to you by five.',
-              answers: ["I'll get back to you by five.", "I'll reply to you by five.", "I'll reply by five.", "I'll write back to you by five.", "I'll write back by five."],
+              answers: ["I'll get back to you by five.", "I'll reply to you by five.", "I'll reply by five.", "I'll write back to you by five.", "I'll write back by five.", "I'll respond by five.", "I'll respond to you by five.", "I'll let you know by five.", "I'll come back to you by five."],
               why: '"revert" means undo to a developer, and "back" repeats it. "get back to you" or "reply" says what you mean.',
             },
             { k: 'k06', t: 'dictate', say: 'We found the cause this morning, and the fix is in.', why: 'Two short facts, joined by "and": what you found, and where the fix is.' },
@@ -1381,6 +1387,9 @@
                 'Hi Sam, please check the new date and let me know by five.',
                 'Hi Sam, could you please check the new date and let me know by five?',
                 'Hi Sam, could you check the new date and let me know by five?',
+                'Hi Sam, please check the new date and respond by five.',
+                'Hi Sam, could you please check the new date and respond by five?',
+                'Hi Sam, please check the new date and write back by five.',
               ],
               why: 'To a developer "revert" means undo a commit, and "revert back" says back twice. Ask him to "get back to me", "reply" or "let me know".',
             },
@@ -1421,11 +1430,11 @@
             pos: 'verb',
             syl: ['C', 'C'],
             stress: 1,
-            means: 'To send a copy of a mail to someone who should see it but need not act.',
+            means: 'To send a copy of an email to someone who should see it but need not act.',
             ex: ['And cc Zoya: this thread is hers too.', "I've cc'd Kavita, because she owns the release."],
-            with: ['cc Zoya', "cc'd on the mail", 'copy me in'],
+            with: ['cc Zoya', "cc'd on the email", 'copy me in'],
             trap: { wrong: 'Please cc to Zoya.', right: 'Please cc Zoya.', note: '"cc" takes the person straight after it, with no "to". "Copy me in" is the British way to ask. Said as two letters, the second strong: see-SEE.' },
-            quiz: { t: 'fix', wrong: 'Can you cc to Kavita on this mail?', answers: ['Can you cc Kavita on this mail?', 'Could you cc Kavita on this mail?'], why: 'No "to" after "cc": the person comes straight after it.' },
+            quiz: { t: 'fix', wrong: 'Can you cc to Kavita on this email?', answers: ['Can you cc Kavita on this email?', 'Could you cc Kavita on this email?', 'Can you copy Kavita on this email?', 'Can you copy Kavita in on this email?', 'Can you cc Kavita in on this email?'], why: 'No "to" after "cc": the person comes straight after it.' },
             review: [
               { t: 'choose', q: 'Which one is right?', options: ['I have cc to Tarun.', "I've cc'd Tarun."], answer: 1, why: "The person comes straight after \"cc\", and the past is \"cc'd\"." },
               { t: 'stress', w: 'CC', syl: ['C', 'C'], answer: 1 },
@@ -1437,13 +1446,13 @@
             pos: 'noun',
             syl: ['thread'],
             stress: 0,
-            means: 'A chain of messages on one subject, in mail or on chat.',
-            ex: ['This thread is hers too.', 'Please reply in this thread, not in a new mail.'],
-            with: ['the mail thread', 'in this thread', 'reply in the thread'],
+            means: 'A chain of messages on one subject, in email or on chat.',
+            ex: ['This thread is hers too.', 'Please reply in this thread, not in a new email.'],
+            with: ['the email thread', 'in this thread', 'reply in the thread'],
             trap: {
               wrong: 'Please see the trail mail.',
-              right: 'Please see the mail thread below.',
-              note: '"trail mail" is heard only in Indian offices; say "the thread" or "the mail below". The th is the one in "three": tongue between the teeth. One part.',
+              right: 'Please see the email thread below.',
+              note: '"trail mail" is heard only in Indian offices; say "the thread" or "the email below". The th is the one in "three": tongue between the teeth. One part.',
             },
             quiz: {
               t: 'choose',
@@ -1460,16 +1469,16 @@
           {
             id: 'fyi',
             w: 'FYI',
-            pos: 'short form',
+            pos: 'phrase',
             syl: ['F', 'Y', 'I'],
             stress: 2,
             means: '"For your information": a note that needs no action from the reader.',
             ex: ['FYI, Tarun is free after lunch.', 'FYI: the staging server restarts at six.'],
             with: ['just an FYI', 'FYI only', 'for your information'],
             trap: {
-              wrong: 'FYI.',
-              right: 'FYI: the new numbers are on page two. No action needed.',
-              note: '"FYI" alone on a forward to a client reads cold. Add one line on why it matters. Said as letters, the last one strong: ef-why-EYE.',
+              wrong: 'Just a FYI: the new numbers are on page two.',
+              right: 'Just an FYI: the new numbers are on page two.',
+              note: 'It takes "an", because F is said "ef". A bare "FYI" on a forward is fine for your team, but to a client it reads cold: add one line on why it matters. Said as letters, the last one strong: ef-why-EYE.',
             },
             quiz: { t: 'choose', q: 'Just ___ FYI: the build is green.', options: ['a', 'an'], answer: 1, why: '"FYI" is said "ef-why-eye", and "ef" starts with a vowel sound, so it takes "an".' },
             review: [
@@ -1519,14 +1528,14 @@
             {
               t: 'choose',
               q: 'How do you write the new date in a message to Zoya?',
-              options: ['Thursday 3 July', '03/07'],
+              options: ['Thursday 3 July', 'Thursday 03/07'],
               answer: 0,
               why: 'The day and the month in words leave no doubt. Numbers with slashes are read in different orders in different countries.',
             },
-            { t: 'choose', q: 'How do you say 3 July on a call?', options: ['three July', 'the third of July'], answer: 1, why: 'Aloud, a date is "the third", "the tenth", "the twenty-first", with "of" before the month.' },
+            { t: 'choose', q: 'How do you say 3 July on a call?', options: ['three July', 'the third of July'], answer: 1, why: 'Aloud, a date is "the third", "the tenth", "the twenty-first". British and Indian speakers say "the third of July"; an American says "July third". Nobody says "three July".' },
             {
               t: 'choose',
-              q: 'Why is "03/07" risky in a mail?',
+              q: 'Why is "03/07" risky in an email?',
               options: ['It looks too formal for a short chat', 'Abroad it can mean the seventh of March'],
               answer: 1,
               why: 'In some countries the month comes first, so 03/07 is March. "Thursday 3 July" cannot be misread.',
@@ -1620,7 +1629,7 @@
           title: 'The little marks',
           names: ['Neha', 'Vikram', "Zoya's", 'Zoya'],
           text: [
-            "On *Friday morning | Neha shows *Vikram | her *first mail to Zoya's *team: | the *test plan.",
+            "On *Friday morning | Neha shows *Vikram | her *first email to Zoya's *team: | the *test plan.",
             'The *plan is good: | *eight phones, | *two rounds, | and two to three *hours a round.',
             'The small *marks | need some *work.',
             'Zoya is written | *without a *capital, | and after one *comma | there is no *space.',
@@ -1637,7 +1646,7 @@
             {
               t: 'choose',
               q: "What does Vikram tell Neha to do when she is not sure about \"it's\"?",
-              options: ['Never use the short form in a client mail.', 'Say "it is" and see if the line still makes sense.', 'Ask Zoya which one she prefers.'],
+              options: ['Never use the short form in a client email.', 'Say "it is" and see if the line still makes sense.', 'Ask Zoya which one she prefers.'],
               answer: 1,
               why: 'He says: "Say it is. If it still makes sense, it needs the apostrophe."',
             },
@@ -1698,7 +1707,7 @@
             {
               k: 'k04',
               t: 'choose',
-              q: 'Which opening of a mail is written correctly?',
+              q: 'Which opening of an email is written correctly?',
               options: ['Hi zoya the test plan is attached.', 'Hi Zoya, the test plan is attached.', 'hi Zoya,the test plan is attached.'],
               answer: 1,
               why: 'A capital for the name and for the first word, a comma after the greeting, and a space after the comma.',
@@ -1745,12 +1754,12 @@
             syl: ['a', 'pos', 'tro', 'phe'],
             stress: 1,
             means: "The small mark (') that shows a missing letter, as in it's, or an owner, as in Zoya's.",
-            ex: ['If it still makes sense, it needs the apostrophe.', "Asha took the apostrophe out of \"two PR's\" before she sent the mail."],
+            ex: ['If it still makes sense, it needs the apostrophe.', "Asha took the apostrophe out of \"two PR's\" before she sent the email."],
             with: ['add an apostrophe', 'leave out the apostrophe', "an apostrophe in it's"],
             trap: {
               wrong: "We merged two PR's today.",
               right: 'We merged two PRs today.',
-              note: "More than one takes a plain s, with no apostrophe: two PRs, three APIs. The mark is only for a missing letter (it's) or an owner (Zoya's). Said a-POS-truh-fee: four parts, the second strong.",
+              note: "More than one takes a plain s, with no apostrophe: two PRs, three APIs. The mark is only for a missing letter (it's) or an owner (Zoya's). Said uh-POS-truh-fee: four parts, the second strong.",
             },
             quiz: { t: 'choose', q: 'Which is right?', options: ["All three API's are slow.", 'All three APIs are slow.'], answer: 1, why: 'More than one API: a plain s, with no apostrophe.' },
             review: [
@@ -1837,14 +1846,14 @@
             syl: ['proof', 'read'],
             stress: 0,
             means: 'To read a text slowly to find its mistakes before you send it.',
-            ex: ['She proofreads it once more, slower than the first time.', 'I always proofread a client mail before I send it.'],
-            with: ['proofread a mail', 'proofread it twice', 'careful proofreading'],
+            ex: ['She proofreads it once more, slower than the first time.', 'I always proofread a client email before I send it.'],
+            with: ['proofread an email', 'proofread it twice', 'careful proofreading'],
             trap: {
-              wrong: 'I will proof read the mail before lunch.',
-              right: 'I will proofread the mail before lunch.',
+              wrong: 'I will proof read the email before lunch.',
+              right: 'I will proofread the email before lunch.',
               note: 'One word: proofread, proofreading. The past is also proofread, but said "proof-red". PROOF-read, the first part strong.',
             },
-            quiz: { t: 'fix', wrong: 'Can you proof read my mail before I send it?', answers: ['Can you proofread my mail before I send it?'], why: '"proofread" is one word, with no space.' },
+            quiz: { t: 'fix', wrong: 'Can you proof read my email before I send it?', answers: ['Can you proofread my email before I send it?'], why: '"proofread" is one word, with no space.' },
             review: [
               { t: 'choose', q: 'Yesterday I ___ the release notes twice.', options: ['proofreaded', 'proofread'], answer: 1, why: 'The past is the same word, proofread, said "proof-red". There is no "proofreaded".' },
               { t: 'stress', w: 'proofread', syl: ['proof', 'read'], answer: 0 },
@@ -1865,7 +1874,7 @@
               answer: 1,
               why: 'Lakhs are clear in India and unknown to many readers abroad. Outside India, count in thousands.',
             },
-            { t: 'choose', q: 'How do you say 40%?', options: ['forty percent', 'forty percentage'], answer: 0, why: 'With a number, say "percent". "percentage" is the word without a number: "a small percentage of users".' },
+            { t: 'choose', q: 'How do you say 40%?', options: ['forty per cent', 'forty percentage'], answer: 0, why: 'With a number, say "per cent" (American spelling: "percent"). "percentage" is the word without a number: "a small percentage of users".' },
             {
               t: 'choose',
               q: 'Where do you pause? "It costs about one lakh twenty thousand rupees."',
@@ -1892,7 +1901,7 @@
           say: [
             { t: 'say', text: 'The retest takes | two to three hours | on each phone.' },
             { t: 'say', text: 'It costs about | one lakh | twenty thousand rupees a month.' },
-            { t: 'say', text: 'Forty percent of our users | search on a phone | after nine at night.' },
+            { t: 'say', text: 'Forty per cent of our users | search on a phone | after nine at night.' },
           ],
         },
         write: {
@@ -1908,15 +1917,15 @@
             { label: "it's = it is, its = of it: say the long form to test", any: ['its ready', 'its done', 'its working', 'its fine', 'its not'] },
             { label: "who's = who is, whose = of whom", any: ['whose joining', 'whose testing', 'whose free'] },
             { label: 'their notes, not there notes', begins: ['there notes', 'there tests', 'there team'] },
-            { label: 'than compares: faster than, more than', any: ['faster then', 'more then', 'less then', 'better then', 'slower then'] },
+            { label: 'than compares: faster than, more than', any: ['faster then the', 'faster then before', 'faster then last', 'slower then the', 'slower then before', 'slower then last', 'better then the', 'better then before', 'more then one', 'more then two', 'more then three', 'more then a', 'more then an', 'more then half', 'less then one', 'less then two', 'less then a', 'less then an', 'less then half'] },
           ],
           model: "Hi Priya, the test plan for the new checkout is attached. It's ready for your team from Monday at ten. Each round takes two to three hours on six phones. Their notes from the last round are in the ticket. Please let me know who's joining the first round.",
         },
         speak: {
-          title: 'Check my mail before I send it',
-          intro: 'Before a mail goes to a client, a colleague reads it, and you read theirs. Answer three chat questions aloud, with the yes frame or the no frame, whichever is true for you today.',
+          title: 'Check my email before I send it',
+          intro: 'Before an email goes to a client, a colleague reads it, and you read theirs. Answer three chat questions aloud, with the yes frame or the no frame, whichever is true for you.',
           ask: [
-            { q: 'Can you look at my mail before I send it?', yes: 'Sure. Send it to me by ___.', no: "Sorry, I can't right now. Could you ask ___?" },
+            { q: 'Can you look at my email before I send it?', yes: 'Sure. Send it to me by ___.', no: "Sorry, I can't right now. Could you ask ___?" },
             { q: 'Did you attach the file?', yes: "Yes, I did. It's the ___ file.", no: "No, I didn't. I'll attach ___ now." },
             { q: 'Is the date in the first line?', yes: "Yes, it is. It's ___.", no: "No, it isn't. I'll move ___ to the first line." },
           ],
@@ -1926,7 +1935,7 @@
             'I said a time or a range in one group, with a quick "to", as in "two to three hours"',
             'Each answer was short and calm, like a chat reply said aloud',
           ],
-          model: "\"Can you look at my mail before I send it?\" \"Sure. Send it to me by four.\" \"Did you attach the file?\" \"No, I didn't. I'll attach the test report now.\" \"Is the date in the first line?\" \"Yes, it is. It's Thursday, the tenth of July.\"",
+          model: "\"Can you look at my email before I send it?\" \"Sure. Send it to me by four.\" \"Did you attach the file?\" \"No, I didn't. I'll attach the test report now.\" \"Is the date in the first line?\" \"Yes, it is. It's Thursday, the tenth of July.\"",
         },
       },
       {
@@ -1935,7 +1944,7 @@
         use: [
           {
             t: 'upgrade',
-            ask: 'In the release mail to Zoya and Sam. Tell them their team needs nothing new, and iPhone users will keep their saved searches.',
+            ask: 'In the release email to Zoya and Sam. Tell them their team needs nothing new, and iPhone users will keep their saved searches.',
             plain: 'Your team need not setup anything. Users will not loose there saved searches.',
             answers: [
               'Your team does not need to set up anything new, and users will no longer lose their saved searches.',
@@ -1944,8 +1953,8 @@
             ],
             need: [
               { label: 'The action is two words: "set up"', any: ['set up', 'nothing new', 'no setup', 'no new setup', 'any new setup'] },
-              { label: '"lose", with one o: users will not lose their searches', any: ['lose', 'lost', 'losing'] },
-              { label: '"their" for the owner of the searches', any: ['their', 'saved searches'] },
+              { label: '"lose", with one o: users will not lose their searches (or say they keep them)', any: ['lose', 'lost', 'losing', 'keep', 'keeps'] },
+              { label: '"their" for the owner of the searches', any: ['their', 'saved searches', 'saved search'] },
             ],
             avoid: [
               { label: '"setup" is the thing; the action is "set up"', any: ['to setup', 'setup anything', 'not setup'] },
@@ -1964,7 +1973,7 @@
           title: 'Read twice, then send',
           names: ['Vikram', 'Neha', 'Zoya', 'Sam', 'Vivian', 'Rahul Iyer'],
           text: [
-            'On *Friday afternoon | the fix *passes every test, | and Vikram writes the *last mail | of the week.',
+            'On *Friday afternoon | the fix *passes every test, | and Vikram writes the *last email | of the week.',
             'He reads it *twice, | once *aloud | to *Neha.',
             '"Hi Zoya, | hi *Sam. | The fix for ticket S *R | ten *forty-two | has passed *all our tests | on every phone we *support.',
             'We will *release on *Thursday, | the third of *July, | at *nine in the morning.',
@@ -1975,13 +1984,13 @@
             '"*Yesterday," | says Neha, | "you spelled *received wrong."',
             "\"And *today | I *didn't.\"",
             'Zoya *answers: | "Thank you for telling us on *Tuesday, | not on *release day."',
-            'Then *Vivian forwards a line | from Rahul *Iyer: | a short *design note | on the booking *e-mails, | before the *panel.',
+            'Then *Vivian forwards a line | from Rahul *Iyer: | a short *design note | on the booking *emails, | before the *panel.',
           ],
           questions: [
             {
               t: 'choose',
               q: 'Why does Neha mention the word "received"?',
-              options: ['It is in the subject line of the mail.', 'Vikram spelled it wrong the day before.', 'Zoya did not receive the mail.'],
+              options: ['It is in the subject line of the email.', 'Vikram spelled it wrong the day before.', 'Zoya did not receive the email.'],
               answer: 1,
               why: "She says: \"Yesterday you spelled received wrong.\" He answers: \"And today I didn't.\"",
             },
@@ -1997,13 +2006,13 @@
         pattern: {
           id: 'spell-trap',
           name: 'Log in, then open the login page',
-          short: 'the action is two words, the thing one: log in, set up, back up, every day; and the spellings that trip work mail',
+          short: 'the action is two words, the thing one: log in, set up, back up, every day; and the spellings that trip work email',
           from: 'Users who log in on an iPhone will no longer lose their saved searches, and no other phone is affected.',
           wrong: 'Please login and setup your account. I recieved it. It occured everyday.',
-          right: 'Please log in and set up your account. I received it. It happened every day.',
+          right: 'Please log in and set up your account. I received it. It occurred every day.',
           inText: ['Users who log in on an iPhone', 'to set up anything new', 'since the beginning of the week', 'you spelled received wrong'],
           points: [
-            'The action is two words, and the thing is one: "Log in with your e-mail" but "the login page"; "Set up the server" but "the setup".',
+            'The action is two words, and the thing is one: "Log in with your email" but "the login page"; "Set up the server" but "the setup".',
             '"back up" and "every day" work the same way: "We back up the database every day" but "the nightly backup" and "my everyday laptop".',
             'i before e, except after c: "receive", "received", but "believe" and "piece". The rule has exceptions, such as "their" and "weird": learn those by sight.',
             'When the strong part is at the end, the last letter doubles: ocCURRED, beGINNING. When it is not, it stays single: VISited, OPENed. British spelling also doubles a final l: cancelled, travelled.',
@@ -2028,7 +2037,7 @@
           },
           predict: {
             t: 'choose',
-            q: 'A mail to users: "Please ___ again after the update." Before you see it, which is right?',
+            q: 'An email to users: "Please ___ again after the update." Before you see it, which is right?',
             options: ['login', 'log in'],
             answer: 1,
             show: 0,
@@ -2044,7 +2053,7 @@
               k: 'k05',
               t: 'fix',
               wrong: 'Users cannot login on the new build.',
-              answers: ['Users cannot log in on the new build.', 'Users cannot sign in on the new build.'],
+              answers: ['Users cannot log in on the new build.', 'Users cannot sign in on the new build.', 'Users cannot log in to the new build.', 'Users cannot log into the new build.', 'Users cannot sign in to the new build.'],
               why: 'It is what the users do, so two words: log in. "login" is the thing: the login page.',
             },
             { k: 'k06', t: 'dictate', say: 'We will keep the old version until the beginning of July.', why: '"until" has one l, and "beginning" doubles its n.' },
@@ -2077,7 +2086,7 @@
               t: 'fix',
               wrong: "Its definately fixed. Please login and setup you're account.",
               answers: ["It's definitely fixed. Please log in and set up your account.", "It's definitely fixed. Please sign in and set up your account."],
-              why: "Day 107: it is, so it's; the account is yours, so your. Today: definitely has no a, and the actions are two words.",
+              why: "From lesson 107: it is, so it's; the account is yours, so your. New here: definitely has no a, and the actions are two words.",
             },
           ],
         },
@@ -2091,11 +2100,11 @@
             stress: 1,
             means: 'To get something that someone sends or gives you.',
             ex: ['"Yesterday you spelled received wrong."', 'Did you receive the test report from Vidya?'],
-            with: ['receive a mail', 'receive a reply', 'receive an update'],
+            with: ['receive an email', 'receive a reply', 'receive an update'],
             trap: { wrong: 'I have not recieved the invoice yet.', right: 'I have not received the invoice yet.', note: 'i before e, except after c: r-e-c-e-i-v-e. The second part is strong: ri-SEEV.' },
             quiz: { t: 'choose', q: 'Which spelling is right?', options: ['recieve', 'receive'], answer: 1, why: 'After c, the e comes first: receive.' },
             review: [
-              { t: 'fix', wrong: 'Did you recieve my mail about the release?', answers: ['Did you receive my mail about the release?'], why: 'i before e, except after c: receive.' },
+              { t: 'fix', wrong: 'Did you recieve my email about the release?', answers: ['Did you receive my email about the release?'], why: 'i before e, except after c: receive.' },
               { t: 'stress', w: 'receive', syl: ['re', 'ceive'], answer: 1 },
             ],
           },
@@ -2132,8 +2141,8 @@
             },
             quiz: {
               t: 'fix',
-              wrong: 'The begining of the mail is too long.',
-              answers: ['The beginning of the mail is too long.', 'The start of the mail is too long.'],
+              wrong: 'The begining of the email is too long.',
+              answers: ['The beginning of the email is too long.', 'The start of the email is too long.'],
               why: 'Double n: beginning. The strong part "gin" ends the word "begin", so its n doubles.',
             },
             review: [
@@ -2211,10 +2220,10 @@
             { t: 'choose', q: 'A ticket is QA-2307. Which is clear on a call?', options: ['Q A | twenty-three oh seven', 'Q | A twenty-three | oh seven'], answer: 0, why: 'The letters together, then the number in two pairs.' },
             {
               t: 'choose',
-              q: 'Your number has 77 in it. What can you say?',
-              options: ['only "double seven": "seven seven" is wrong', '"double seven" or "seven seven"'],
+              q: 'Your number has 77 in it. You say "double seven", and a client in the US asks you to repeat it. What do you say this time?',
+              options: ['"double seven", louder', '"seven, seven"', '"seventy-seven"'],
               answer: 1,
-              why: 'Both are clear and both are common. Pick one and keep it the same each time.',
+              why: '"double seven" is normal in India and Britain, but many Americans say each digit: "seven, seven". Both are right. "seventy-seven" sounds like one number, not two digits.',
             },
             {
               t: 'choose',
@@ -2231,7 +2240,7 @@
           ],
         },
         write: {
-          title: 'The release mail, spelled right',
+          title: 'The release email, spelled right',
           ask: 'Write 3 to 5 sentences to a client: a fix has passed its tests, and here is the release date. Use "log in", "set up", "back up" or "every day" as an action, give a day and a date, and read it twice before you finish.',
           min: 3,
           need: [
@@ -2266,8 +2275,8 @@
     check: {
       title: 'Week 18 checkpoint',
       piece: {
-        title: 'The late-release mail',
-        ask: 'Write a mail to a client, eight sentences or more, that says a release will be late. Start with a greeting that fits, such as "Dear Sam" or "Hi Zoya". Give the news in the first two sentences. Then say why, and give the new date with a day and a date, such as "Thursday 3 July". Say what you are doing now. Ask for one thing with "Could you please" or "Could you let me know". Say sorry once, briefly, and close with "Best regards" or "Thanks".',
+        title: 'The late-release email',
+        ask: 'Write an email to a client, eight sentences or more, that says a release will be late. Start with a greeting that fits, such as "Dear Sam" or "Hi Zoya". Give the news in the first two sentences. Then say why, and give the new date with a day and a date, such as "Thursday 3 July". Say what you are doing now. Ask for one thing with "Could you please" or "Could you let me know". Say sorry once, briefly, and close with "Best regards" or "Thanks".',
         min: 8,
         need: [
           { label: 'A greeting with a name: "Dear Sam", "Hi Zoya" or "Hello Sam"', re: '^(dear|hi|hello) \\w+' },
@@ -2283,10 +2292,10 @@
           { label: 'A closing: "Best regards", "Regards", "Thanks" or "Thank you"', any: ['regards', 'thanks', 'thank you'] },
         ],
         avoid: [
-          { label: '"Could you please update the ticket?", never "do the needful"', any: ['do the needful'] },
-          { label: "\"I'll get back to you\", never \"revert back\" or \"kindly revert\"", any: ['revert back', 'kindly revert'] },
-          { label: "\"I've attached\", never \"PFA\" or \"please find attached herewith\"", any: ['please find attached herewith', 'pfa'] },
-          { label: '"Dear Zoya", never "Respected" or "Greetings of the day"', any: ['respected', 'greetings of the day'] },
+          { label: 'Name the action ("Could you please update the ticket?"), not "do the needful"', any: ['do the needful'] },
+          { label: "\"I'll get back to you\", not \"revert back\" or \"kindly revert\"", any: ['revert back', 'kindly revert', 'please revert'] },
+          { label: "\"I've attached\" or \"Please find attached\", not \"PFA\" or \"herewith\"", any: ['herewith', 'pfa'] },
+          { label: 'For a client abroad: "Dear Zoya", not "Respected" or "Greetings of the day"', any: ['respected sir', 'respected madam', 'respected ma\'am', 'respected maam', 'respected sam', 'respected zoya', 'respected mr', 'respected ms', 'respected team', 'respected all', 'dear respected', 'greetings of the day'] },
           { label: '"inform you that", never "inform that"', any: ['inform that'] },
           { label: 'The plain order after "let me know": "when it will be", "whether it is"', any: ['let me know when will', 'let me know whether is', 'let me know when is it'] },
           { label: '"Please send", "Could you please send": the plain verb', any: ['please to', 'could you please sends'] },
@@ -2295,7 +2304,7 @@
         ],
         model: "Hi Zoya, I'm writing to let you know that the saved searches release will be late. It will move from Monday 30 June to Thursday 3 July. On Tuesday our tester found a bug: after a user logs in on an iPhone, the saved searches are gone. The fix needs a small change in the login service and a full retest. Tarun has made the change, and Vidya is testing it on every phone we support. I'm sorry for the trouble this causes your team. Could you let me know whether your team can retest on Wednesday 2 July? I'll confirm the new date by Friday at five. Best regards, Vikram.",
       },
-      mission: 'Send one real work message this week that gives bad news early: what, why, the new date, and what you are doing about it.',
+      mission: 'The next time something at work will be late, say so early in one real message: what is late, why, the new date, and what you are doing about it.',
     },
   };
   if (typeof module !== 'undefined') module.exports = W; else root.EN.addWeek(18, W);

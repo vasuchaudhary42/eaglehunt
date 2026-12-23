@@ -3,6 +3,20 @@
 // progress, the mistake bank and sync all save them.
 (function (root) {
   'use strict';
+  // "will" right after if or when, where the sentence starts with it. Each entry names the action too, because
+  // "If it will help, I can join" and "When it will be ready is not clear" are correct English.
+  const IF_WILL = [
+    'if it will fail', 'if it will pass', 'if it will not', 'if it will break', 'if it will be ready', 'if it will work',
+    'if i will get', 'if i will finish', 'if i will find', 'if i will see', 'if i will miss',
+    'if we will get', 'if we will finish', 'if we will find', 'if we will miss', 'if we will pass',
+    'if you will send', 'if you will approve', 'if you will find', 'if you will get', 'if you will reply',
+    'if they will approve', 'if they will send', 'if they will find', 'if they will reply',
+    'if he will approve', 'if he will send', 'if he will reply', 'if she will approve', 'if she will send', 'if she will reply',
+    'if the build will', 'if the tests will', 'if the test will', 'if the fix will', 'if the client will', 'if a test will', 'if anything will', 'if something will',
+    'when i will reach', 'when i will get', 'when i will finish', 'when i will have', 'when we will get', 'when we will finish', 'when we will release',
+    'when it will pass', 'when it will finish', 'when it will be done', 'when you will reach', 'when you will finish', 'when they will approve', 'when they will reply',
+    'when the client will', 'when the build will', 'when the tests will',
+  ];
   const W = {
     n: 7,
     sounds: {
@@ -15,7 +29,7 @@
         lines: [
           { text: "~I'll *check and *tell you.", note: "\"I will\" becomes \"I'll\": one beat, said like \"aisle\". Do not drop the l, or it turns into \"I check\"." },
           { text: "~I'm *sending it *now.", note: "\"I am\" becomes \"I'm\". Close your lips for the m." },
-          { text: "~We're *going ~to *test it.", note: "\"We are\" becomes \"we're\", close to \"weer\"." },
+          { text: "~We're *going ~to *test it.", note: "\"We are\" becomes \"we're\": one beat that starts like \"we\", close to WEE-uh said fast." },
           { text: "I *don't *know *yet.", note: "\"don't\" is strong, because it carries the \"no\". Long \"oh\", and a t at the end." },
           { text: "It *won't *take *long.", note: "\"won't\" has the long \"oh\" of \"don't\". With a short o it turns into \"want\"." },
         ],
@@ -209,7 +223,7 @@
               options: ['to', 'will', 'for'],
               why: '"going to" is one piece, and the plain action comes after it: going to fix.',
             },
-            { k: 'k08', t: 'fix', wrong: 'I am going to fixing the login bug today.', answers: ['I am going to fix the login bug today.'], why: 'After "going to" the action stays plain, with no -ing: going to fix.' },
+            { k: 'k08', t: 'fix', wrong: 'I am going to fixing the login bug today.', answers: ['I am going to fix the login bug today.', 'I am fixing the login bug today.', 'I will fix the login bug today.'], why: 'After "going to" the action stays plain, with no -ing: going to fix.' },
             {
               k: 'k09',
               t: 'fix',
@@ -265,7 +279,7 @@
             trap: {
               wrong: 'I did a promise to the client.',
               right: 'I made a promise to the client.',
-              note: 'You make a promise, then you keep it or break it. You never "do" one. Say PROM-iss: the first part is strong and the end is short, not "prom-ize".',
+              note: 'You make a promise, then you keep it or break it. You never "do" one. Say PROM-is: the first part is strong and the end is short, not "prom-ize".',
             },
             quiz: { t: 'choose', q: 'You gave a date and you met it. You ___ your promise.', options: ['did', 'kept', 'made'], answer: 1, why: 'You make a promise first. When you do what you said, you keep it.' },
             review: [
@@ -297,7 +311,7 @@
           {
             id: 'definitely',
             w: 'definitely',
-            pos: 'word for how sure you are',
+            pos: 'adverb',
             syl: ['def', 'i', 'nite', 'ly'],
             stress: 0,
             means: 'Surely, with no doubt at all.',
@@ -306,7 +320,7 @@
             trap: {
               wrong: "I'll definately send it today.",
               right: "I'll definitely send it today.",
-              note: 'It is spelt with "nite" in the middle, never "nate". Say it only when you are sure, because people hold you to it. The first part is strong: DEF-i-nite-ly.',
+              note: 'It is spelt with "nite" in the middle, never "nate". Say it only when you are sure, because people hold you to it. The first part is strong and the rest is weak: DEF-uh-nuht-lee.',
             },
             quiz: { t: 'choose', q: 'Which spelling is right?', options: ['definately', 'definitely', 'definitly'], answer: 1, why: 'The middle is "nite", as in "finite": definitely.' },
             review: [
@@ -317,7 +331,7 @@
           {
             id: 'soon',
             w: 'soon',
-            pos: 'time word',
+            pos: 'adverb',
             syl: ['soon'],
             stress: 0,
             means: 'In a short time from now.',
@@ -326,7 +340,7 @@
             trap: {
               wrong: 'Please share the build at the earliest.',
               right: 'Please share the build as soon as possible.',
-              note: '"At the earliest" means "not before": "Friday at the earliest" is the first day it can happen. For "quickly, please", say "as soon as possible". One long "oo" beat.',
+              note: 'In India "at the earliest" is a common habit for "quickly, please". Elsewhere it means "not before": "Friday at the earliest" is the first day it can happen. To ask for speed, say "as soon as possible". One long "oo" beat.',
             },
             quiz: {
               t: 'choose',
@@ -336,7 +350,7 @@
               why: '"As soon as possible" asks for it quickly. "At the earliest" only says when it can start.',
             },
             review: [
-              { t: 'fix', wrong: 'I need your reply at the earliest.', answers: ['I need your reply as soon as possible.', 'I need your reply soon.'], why: 'To ask for it quickly, say "as soon as possible".' },
+              { t: 'fix', wrong: 'I need your reply at the earliest.', answers: ['I need your reply as soon as possible.', 'I need your reply soon.', 'I need your reply as soon as you can.', 'I need your reply quickly.'], why: 'To ask for it quickly, say "as soon as possible". "At the earliest" for this is an Indian habit.' },
               {
                 t: 'choose',
                 q: 'Zoya writes: "The build can reach us on Friday at the earliest." When can it come?',
@@ -355,7 +369,7 @@
           pairs: [
             { t: 'hear', say: 'we send', options: ['we send', "we'll send"], answer: 0 },
             { t: 'hear', say: "they'll call", options: ['they call', "they'll call"], answer: 1 },
-            { t: 'hear', say: 'you see', options: ['you see', "you'll see"], answer: 0 },
+            { t: 'hear', say: "you'll see", options: ['you see', "you'll see"], answer: 1 },
             { t: 'hear', say: 'we test', options: ['we test', "we'll test"], answer: 0 },
             { t: 'choose', q: "How many beats do you say in \"I'll\"?", options: ['one', 'two'], answer: 0, why: "\"I'll\" is one beat, said like \"aisle\". Two beats is the full form \"I will\"." },
             {
@@ -381,7 +395,7 @@
           min: 4,
           need: [{ label: 'A plan with am, is or are + "going to"', re: '\\b(am|is|are) going to [a-z]+' }, { label: "A promise or an offer with \"I'll\" or \"we'll\"", any: ['i will', 'we will'] }],
           avoid: [
-            { label: 'No "will going to" and no "to" after will', any: ['will going', 'i will to', 'we will to'] },
+            { label: 'No "will going to" and no "to" after will', any: ['will going', 'will to send', 'will to fix', 'will to check', 'will to add', 'will to share', 'will to call', 'will to write', 'will to reply'] },
             { label: 'Keep am, is or are before "going to"', begins: ['i going to', 'we going to', 'he going to', 'she going to', 'they going to'] },
             { label: 'No -ing after "going to"', any: ['going to fixing', 'going to sending', 'going to adding', 'going to checking', 'going to doing'] },
           ],
@@ -524,7 +538,7 @@
               k: 'k04',
               t: 'order',
               tiles: ['I', "don't", 'think', "I'll", 'finish', 'it', 'today'],
-              answers: ["I don't think I'll finish it today."],
+              answers: ["I don't think I'll finish it today.", "Today I don't think I'll finish it."],
               why: "The \"not\" goes on \"think\": I don't think, then \"I'll\" and the plain action.",
             },
             {
@@ -558,6 +572,7 @@
                 'I am not going to finish it this week, so I will tell the client today.',
                 'I am not going to finish it this week, so I am going to tell the client today.',
                 "I won't finish it this week, so I'll tell the client today.",
+                "I won't finish it this week, so I am going to tell the client today.",
               ],
               why: "Two fixes. \"going\" needs \"to\": not going to finish. And \"will going to\" is never right: say \"I'll tell\".",
             },
@@ -579,7 +594,7 @@
               right: 'We plan to do the release on Friday.',
               note: 'After the verb "plan" comes "to" and the action: plan to release. The noun takes "for" and a thing: a plan for the release. One short beat.',
             },
-            quiz: { t: 'fix', wrong: 'Everything went as per plan.', answers: ['Everything went as planned.', 'Everything went to plan.', 'Everything went according to plan.'], why: 'Say "as planned" or "to plan". "As per plan" sounds like an old office form.' },
+            quiz: { t: 'fix', wrong: 'Everything went as per plan.', answers: ['Everything went as planned.', 'Everything went to plan.', 'Everything went according to plan.', 'Everything went according to the plan.'], why: '"As per plan" is an office habit, and it sounds like an old form. In speech and email say "as planned" or "to plan".' },
             review: [
               { t: 'choose', q: 'We ___ the new filters in April.', options: ['plan for adding', 'plan to add'], answer: 1, why: 'The verb "plan" takes "to" and the action: plan to add.' },
               { t: 'fill', q: 'Kavita has a clear plan ___ the release.', answers: ['for'], why: 'The noun takes "for" and a thing: a plan for the release.' },
@@ -619,12 +634,12 @@
             trap: {
               wrong: 'I expect that he comes on time tomorrow.',
               right: 'I expect him to come on time tomorrow.',
-              note: 'After "expect" put the person, then "to" and the action, or say "I expect he will come". And you expect a reply, but you wait for it: two different things. The second part is strong: ex-PECT.',
+              note: 'After "expect" put the person, then "to" and the action, or say "I expect he will come". And you expect a reply, but you wait for it: two different things. The second part is strong: ik-SPEKT.',
             },
             quiz: {
               t: 'fix',
               wrong: 'We expect that the client sends the data today.',
-              answers: ['We expect the client to send the data today.', 'We expect that the client will send the data today.', 'We expect the data today.'],
+              answers: ['We expect the client to send the data today.', 'We expect that the client will send the data today.', 'We expect the client will send the data today.', 'We are expecting the client to send the data today.', 'We expect the data today.', 'We expect the data from the client today.'],
               why: 'Put the person after "expect", then "to" and the action: expect the client to send.',
             },
             review: [
@@ -651,7 +666,7 @@
             trap: {
               wrong: 'There is a delay of the release.',
               right: 'There is a delay in the release.',
-              note: 'A delay is "in" a thing: a delay in the release. "Of" gives only the length: a delay of two days. The second part is strong: de-LAY.',
+              note: 'A delay is "in" a thing: a delay in the release ("a delay to the release" is fine too). "Of" gives only the length: a delay of two days. The second part is strong: di-LAY.',
             },
             quiz: { t: 'choose', q: 'Sorry for the delay ___ my reply.', options: ['of', 'in'], answer: 1, why: 'A delay is "in" a thing: the delay in my reply.' },
             review: [{ t: 'fill', q: 'We have a delay ___ two days.', answers: ['of'], why: '"Of" gives the length of the delay: a delay of two days.' }, { t: 'stress', w: 'delay', syl: ['de', 'lay'], answer: 1 }],
@@ -672,7 +687,7 @@
             },
             quiz: { t: 'choose', q: "Kavita doesn't mind ___ questions.", options: ['to answer', 'answering'], answer: 1, why: 'After "mind" the action takes -ing: answering.' },
             review: [
-              { t: 'fix', wrong: 'Do you mind to share your screen?', answers: ['Do you mind sharing your screen?'], why: 'After "mind" the action takes -ing: sharing.' },
+              { t: 'fix', wrong: 'Do you mind to share your screen?', answers: ['Do you mind sharing your screen?', 'Would you mind sharing your screen?'], why: 'After "mind" the action takes -ing: sharing.' },
               {
                 t: 'choose',
                 q: 'Vidya: "Sorry, wrong file." Rohan: "___ I have the right one."',
@@ -713,12 +728,12 @@
           ask: 'You promised something too fast. Write four sentences to your lead or client. Say what you are not going to finish and why. Then say how long it is going to take, and what you will do now.',
           min: 4,
           need: [{ label: "\"won't\", \"will not\" or \"not going to\"", any: ['will not', 'not going to'] }, { label: "\"It's going to take\" or \"I don't think I'll\"", re: '\\b(it is going to take|i do not think (i|we) will)\\b' }],
-          avoid: [{ label: "No \"will going to\", no \"won't to\", and \"to\" after \"going\"", any: ['will going', 'will not to', 'not going finish', 'not going fix', 'not going test', 'not going release'] }],
+          avoid: [{ label: "No \"will going to\", no \"won't to\", and \"to\" after \"going\"", any: ['will going', 'will not to finish', 'will not to wait', 'will not to release', 'will not to come', 'will not to send', 'will not to promise', 'not going finish', 'not going fix', 'not going test', 'not going release'] }],
           model: "I'm sorry, but I'm not going to finish the export page this week. It needs a change in the payment service, and Stuti is busy until Thursday. It's going to take five more days. I won't wait for the date: I'll tell the client today.",
         },
         speak: {
           title: 'Say no to a date, kindly',
-          intro: 'Vikram counted the tasks and said no to his own promise. Now say three honest things you are not going to do this week.',
+          intro: 'Vikram counted the tasks and said no to his own promise. Now say three honest things you are not going to do.',
           frames: [
             ["I'm not going to ", { slot: 'plan-not', ph: 'finish the export page this week', w: 30 }, '.'],
             ["I won't ", { slot: 'plan-wont', ph: 'promise a new date before the tests', w: 30 }, '.'],
@@ -891,8 +906,8 @@
               k: 'k04',
               t: 'fill',
               q: 'Meera ___ the demo on Thursday at three. It is in the team calendar. (give)',
-              answers: ['is giving', 'is going to give', 'will give'],
-              why: 'A plan already in the calendar: "is" and the -ing form, "is giving".',
+              answers: ['is giving', 'is going to give', 'will give', 'gives', 'will be giving'],
+              why: 'A plan already in the calendar: "is" and the -ing form, "is giving". Other future forms are possible, but this is the one people use for a fixed plan.',
             },
             {
               k: 'k05',
@@ -957,7 +972,7 @@
             means: 'The page or app with all the days on it, and your meetings and plans.',
             ex: ['Is it in the team calendar?', 'I share my calendar with the whole team.'],
             with: ['put it in the calendar', 'a calendar invite', 'check your calendar'],
-            trap: { wrong: 'Please check my calender.', right: 'Please check my calendar.', note: 'It ends in -dar, not -der. Say three parts, and only the first is strong: CAL-en-dar, not ca-LEN-dar.' },
+            trap: { wrong: 'Please check my calender.', right: 'Please check my calendar.', note: 'It ends in -dar, not -der. Say three parts, and only the first is strong: KAL-uhn-duh, not kuh-LEN-duh.' },
             quiz: { t: 'choose', q: 'Which spelling is right?', options: ['calender', 'calendar'], answer: 1, why: 'It ends in -dar: calendar.' },
             review: [
               { t: 'stress', w: 'calendar', syl: ['cal', 'en', 'dar'], answer: 0 },
@@ -977,7 +992,7 @@
             trap: {
               wrong: 'I took an appointment with the doctor.',
               right: 'I made an appointment with the doctor.',
-              note: 'You make or book an appointment; "take an appointment" is a habit. A call with your team is a meeting, not an appointment. Say ap-POINT-ment.',
+              note: 'You make or book an appointment; "take an appointment" is an Indian habit. A call with your team is a meeting, not an appointment. The middle part is strong: uh-POYNT-muhnt.',
             },
             quiz: { t: 'choose', q: 'Which one is right?', options: ['I made an appointment with the bank.', 'I took an appointment with the bank.'], answer: 0, why: 'You "make" an appointment, or "book" one. You do not "take" it.' },
             review: [{ t: 'stress', w: 'appointment', syl: ['ap', 'point', 'ment'], answer: 1 }, { t: 'fill', q: 'I have an appointment ___ the dentist at four.', answers: ['with'], why: 'An appointment is "with" a person.' }],
@@ -986,7 +1001,7 @@
             id: 'invite',
             w: 'invite',
             forms: ['inviting', 'invites', 'invited'],
-            pos: 'verb (and, in speech, a noun)',
+            pos: 'verb and noun',
             syl: ['in', 'vite'],
             stress: 1,
             means: 'To ask someone to come to a meeting or an event.',
@@ -1027,7 +1042,7 @@
           {
             id: 'tomorrow',
             w: 'tomorrow',
-            pos: 'time word',
+            pos: 'adverb and noun',
             syl: ['to', 'mor', 'row'],
             stress: 1,
             means: 'The day after today.',
@@ -1036,7 +1051,7 @@
             trap: {
               wrong: 'I am meeting him on tomorrow.',
               right: 'I am meeting him tomorrow.',
-              note: 'No "on" before tomorrow, today or yesterday. Say "the day after tomorrow", with "the". One m, two r, and the middle part is strong: to-MOR-row.',
+              note: 'No "on" before tomorrow, today or yesterday. Say "the day after tomorrow", with "the". One m, two r, and the middle part is strong: tuh-MOR-oh.',
             },
             quiz: { t: 'fix', wrong: 'The demo is on day after tomorrow.', answers: ['The demo is the day after tomorrow.', 'The demo is on the day after tomorrow.'], why: 'It is always "the day after tomorrow", with "the".' },
             review: [
@@ -1074,39 +1089,25 @@
               q: "In \"Vidya isn't free today\", how many beats is \"isn't\"?",
               options: ['two', 'one'],
               answer: 0,
-              why: "\"isn't\" keeps two beats, IZ-nt, and so does \"doesn't\". \"aren't\", \"don't\" and \"won't\" are one beat each.",
+              why: "\"isn't\" keeps two beats, IZ-uhnt, and so does \"doesn't\". \"aren't\", \"don't\" and \"won't\" are one beat each.",
             },
           ],
           say: [{ t: 'say', text: "Yes, I will. No, it isn't." }, { t: 'say', text: "Vidya isn't free on Thursday, and Tarun doesn't know yet." }, { t: 'say', text: "The invite isn't in my calendar, and I don't know the time." }],
         },
         write: {
           title: 'Your week in the calendar',
-          ask: 'Write four sentences about the fixed plans of your next week at work: who you are meeting and when, and one thing your team is testing or releasing. Give a day or a time in every sentence.',
+          ask: 'Write four sentences about plans that are already fixed in your work calendar: who you are meeting and when, and one thing your team is testing or releasing. Give a day or a time in every sentence.',
           min: 4,
           need: [
             { label: 'A fixed plan with am, is or are, the -ing form and a day or a time', re: '\\b(am|is|are)\\s+\\w+ing\\b(\\s+\\w+){0,6}\\s+(on|at|tomorrow|next|this)\\b' },
             {
-              label: 'A plan of your own, with "I am" or "we are"',
-              any: [
-                'i am meeting',
-                'i am calling',
-                'i am pairing',
-                'i am taking',
-                'i am giving',
-                'i am joining',
-                'we are meeting',
-                'we are releasing',
-                'we are testing',
-                'we are deploying',
-                'we are pairing',
-                'we are calling',
-                'we are starting',
-              ],
+              label: 'A plan of your own, with "I am" or "we are" and the -ing form',
+              re: '\\b(i am|we are)\\s+(not\\s+)?\\w+ing\\b',
             },
           ],
           avoid: [
             { label: 'No "I meeting" with no "am"', begins: ['i meeting', 'we meeting', 'i calling', 'we calling', 'we releasing', 'tomorrow i meeting'] },
-            { label: 'No "am meet" with no -ing', any: ['am meet', 'is meet', 'are meet', 'am call', 'are release'] },
+            { label: 'No "am meet" with no -ing', any: ['i am meet', 'is meet the', 'are meet the', 'i am call', 'we are release'] },
             { label: 'No "going to" joined to the -ing form', any: ['am going to meeting', 'is going to meeting', 'are going to meeting', 'going to calling', 'going to releasing'] },
           ],
           model: "On Monday I'm meeting the product team at ten. Arjun and I are pairing on the cart page on Tuesday afternoon. Our tester is checking the new build on Wednesday. We're releasing the fix to production on Friday at six.",
@@ -1147,10 +1148,10 @@
               { label: 'Say what it is about: the test plan', any: ['test plan', 'tests', 'testing', 'test days'] },
             ],
             avoid: [
-              { label: '"I have a doubt" is an Indian habit: outside India say "I have a question"', any: ['a doubt', 'one doubt', 'small doubt', 'some doubts', 'few doubts', 'my doubt', 'my doubts', 'doubt in', 'doubts in', 'doubt about the test', 'doubts about the test', 'doubt on'] },
+              { label: '"I have a doubt" is an Indian habit: outside India say "I have a question"', any: ['have a doubt', 'had a doubt', 'got a doubt', 'one doubt', 'small doubt', 'some doubts', 'few doubts', 'my doubt', 'my doubts', 'doubt in', 'doubts in', 'doubt about the test', 'doubts about the test', 'doubt on'] },
               {
                 label: 'In a question, "are" comes before "you": "What are you doing?"',
-                begins: ['what you are', 'hi vidya what you are', 'vidya what you are', 'you are free', 'hi vidya you are free'],
+                begins: ['what you are doing on', 'what you are doing thursday', 'what you are doing this', 'hi vidya what you are doing', 'vidya what you are doing', 'you are free on', 'you are free thursday', 'hi vidya you are free'],
               },
             ],
             bad: [
@@ -1163,9 +1164,9 @@
         ],
         story: {
           title: 'Saturday in Valsad',
-          names: ['Vidya', 'Valsad', 'Stuti'],
+          names: ['Vidya', 'Vikram', 'Valsad', 'Stuti'],
           text: [
-            'On *Tuesday | Vidya *plans | the test days.',
+            'On *Tuesday | Vidya *plans the test days | with *Vikram.',
             '"Are you *working | on *Saturday?"',
             "\"*No, | I'm not coming *in. | It's my *day off.",
             "I'm taking the *train | to *Valsad | to see my *parents.\"",
@@ -1268,7 +1269,7 @@
             means: 'A day away from work, for rest or for something of your own.',
             ex: ["It's my day off.", 'I am taking a day off on Friday.'],
             with: ['take a day off', 'my day off', 'a day off work'],
-            trap: { wrong: 'I have an off tomorrow.', right: 'I have a day off tomorrow.', note: "\"an off\" is not a thing in English. Say \"a day off\", or simply \"I'm off tomorrow\". The second word is strong: day OFF." },
+            trap: { wrong: 'I have an off tomorrow.', right: 'I have a day off tomorrow.', note: "\"an off\" is an Indian office habit. Elsewhere people say \"a day off\", or simply \"I'm off tomorrow\". The second word is strong: day OFF." },
             quiz: {
               t: 'fix',
               wrong: 'Tomorrow I have an off.',
@@ -1290,7 +1291,7 @@
             means: 'To pay attention to what someone says, or to a sound.',
             ex: ['You talk, and I listen.', 'Listen to the recording before the call.'],
             with: ['listen to me', 'listen carefully', 'listen to the call'],
-            trap: { wrong: 'Please listen me for one minute.', right: 'Please listen to me for one minute.', note: 'A person or a thing after "listen" needs "to": listen to me. The t is silent, and the first part is strong: LIS-en.' },
+            trap: { wrong: 'Please listen me for one minute.', right: 'Please listen to me for one minute.', note: 'A person or a thing after "listen" needs "to": listen to me. The t is silent, and the first part is strong: LIS-uhn.' },
             quiz: { t: 'choose', q: 'Which one is right?', options: ['Listen the client first.', 'Listen to the client first.'], answer: 1, why: '"listen" needs "to" before a person: listen to the client.' },
             review: [
               { t: 'stress', w: 'listen', syl: ['lis', 'ten'], answer: 0 },
@@ -1307,7 +1308,7 @@
             means: 'To choose one thing over another, because you like it.',
             ex: ['Do you prefer a call to a long email?', 'Our clients prefer short updates.'],
             with: ['prefer A to B', 'prefer a call', 'prefer to wait'],
-            trap: { wrong: 'I prefer calls than emails.', right: 'I prefer calls to emails.', note: 'After "prefer", the second thing takes "to", not "than". The second part is strong: pre-FER.' },
+            trap: { wrong: 'I prefer calls than emails.', right: 'I prefer calls to emails.', note: 'After "prefer", the second thing takes "to", not "than". The second part is strong: pri-FUR.' },
             quiz: { t: 'fill', q: 'I prefer a short call ___ a long email.', answers: ['to', 'rather than', 'over'], why: 'The second thing takes "to": prefer a call to an email. "over" is also common.' },
             review: [
               { t: 'stress', w: 'prefer', syl: ['pre', 'fer'], answer: 1 },
@@ -1331,18 +1332,18 @@
             trap: {
               wrong: 'I look forward to meet you.',
               right: 'I look forward to meeting you.',
-              note: 'After "look forward to" comes a thing or an -ing word: to the call, to meeting you. Never "to meet". The strong part: look FOR-ward.',
+              note: 'After "look forward to" comes a thing or an -ing word: to the call, to meeting you. Never "to meet". The strong part: look FAW-wuhd.',
             },
             quiz: { t: 'choose', q: 'Which one is right?', options: ['I look forward to hearing from you.', 'I look forward to hear from you.'], answer: 0, why: 'After "look forward to" the action takes -ing: hearing.' },
             review: [
-              { t: 'fix', wrong: 'We look forward to work with your team.', answers: ['We look forward to working with your team.'], why: 'After "look forward to" the action takes -ing: working.' },
+              { t: 'fix', wrong: 'We look forward to work with your team.', answers: ['We look forward to working with your team.', 'We are looking forward to working with your team.'], why: 'After "look forward to" the action takes -ing: working.' },
               { t: 'fill', q: 'I look forward ___ the demo on Thursday.', answers: ['to'], why: 'It is always "look forward to".' },
             ],
           },
           {
             id: 'free',
             w: 'free',
-            pos: 'describing word',
+            pos: 'adjective',
             syl: ['free'],
             stress: 0,
             means: 'Not busy, so you have time. Also: costing no money.',
@@ -1391,7 +1392,7 @@
             { label: 'A plan with "not": I am not coming', re: '\\b(am|is|are)\\s+not\\s+\\w+ing\\b' },
           ],
           avoid: [
-            { label: 'In a question, are or is comes before who', begins: ['what you are', 'when you are', 'where you are', 'what time you are', 'when he is', 'when she is', 'when sam is'] },
+            { label: 'In a question, are or is comes before who', begins: ['what you are doing on', 'what you are doing tomorrow', 'what you are doing next', 'what you are doing this', 'what time you are', 'where you are going on', 'where you are going next', 'when you are coming', 'when he is coming', 'when she is coming', 'when sam is coming'] },
             { label: 'The -ing form after are, am and not', any: ['are you come', 'are you join', 'am not come', 'am not work', 'is not come'] },
             { label: 'No -ing for need, want or know', any: ['am needing', 'is needing', 'are needing', 'am wanting', 'am knowing'] },
           ],
@@ -1468,12 +1469,12 @@
             avoid: [
               { label: 'Not "kindly": ask with "could you"', any: ['kindly'] },
               {
-                label: 'Not "if any issue comes": say "if you find a problem"',
-                any: ['issue comes', 'issues come', 'issue will come', 'issues will come', 'problem comes', 'problem will come'],
+                label: 'Not "if any issue will come": say "if you find a problem" or "if a problem comes up"',
+                any: ['issue will come', 'issues will come', 'problem will come', 'problems will come'],
               },
               {
                 label: 'The "if" half stays in the present: "if your team finds"',
-                any: ['if your team will', 'if you will find', 'if you will see', 'if anyone will', 'if they will', 'if it will', 'if there will'],
+                any: ['if your team will', 'if you will find', 'if you will see', 'if anyone will find', 'if anyone will see', 'if they will find', 'if they will see', 'if there will'],
               },
             ],
             bad: [
@@ -1519,14 +1520,14 @@
           name: "If it fails, I'll tell you",
           short: 'after if and when the verb stays in the present; will goes in the other half',
           from: "If one fails, I'll inform you the same day.",
-          wrong: 'If it will fail, I will tell you. When I will reach, I will call you.',
-          right: "If it fails, I'll tell you. When I reach, I'll call you.",
+          wrong: 'If it will fail, I will tell you. When I will reach the office, I will call you.',
+          right: "If it fails, I'll tell you. When I reach the office, I'll call you.",
           inText: ["If the tests pass on Wednesday, we'll deploy the next day", "When Sam approves it, we'll release", "If one fails, I'll inform you the same day", "I'll send it as soon as we finish"],
           points: [
             "A promise with \"if\" has two halves: what may happen, and what you will do then. \"If it fails, I'll tell you.\"",
             'In the "if" half the verb stays in the present, even when it is about tomorrow: "If it fails tomorrow", never "If it will fail".',
             "\"will\" or \"'ll\" goes only in the other half. One \"will\" in the sentence is enough.",
-            "The same rule holds after when, as soon as, before, after and until: \"When I reach, I'll call you.\" \"As soon as I get it, I'll send it.\"",
+            "The same rule holds after when, as soon as, before, after and until. \"When I reach the office, I'll call you.\" \"As soon as I get it, I'll send it.\"",
             "After he, she, it or one name the present verb keeps its -s: \"When Sam approves it, we'll release.\"",
           ],
           anim: {
@@ -1550,9 +1551,9 @@
               },
               {
                 tab: 'When',
-                blocks: [['ask', 'when'], ['what', 'I reach'], ['who', 'I'], ['small', 'will'], ['verb', 'call you']],
+                blocks: [['ask', 'when'], ['what', 'I get home'], ['who', 'I'], ['small', 'will'], ['verb', 'call you']],
                 end: '.',
-                say: "When I reach, I'll call you.",
+                say: "When I get home, I'll call you.",
                 note: 'After when, as soon as, before and until it is the same: the present in that half, will in the other.',
               },
             ],
@@ -1654,7 +1655,7 @@
             means: 'To not work, or to not pass a test or a check.',
             ex: ["If one fails, I'll inform you the same day.", 'Two tests failed on the build server last night.'],
             with: ['a test fails', 'fail to load', 'fail the check'],
-            trap: { wrong: 'Rohan failed in the coding test.', right: 'Rohan failed the coding test.', note: 'You fail a test or an exam, with no "in". A test itself can fail too: "The test fails." One part, with a long "ay".' },
+            trap: { wrong: 'Rohan failed in the coding test.', right: 'Rohan failed the coding test.', note: 'You fail a test or an exam, with no "in", just as you pass it; "failed in the test" is a common habit. A test itself can fail too: "The test fails." One part, with a long "ay".' },
             quiz: { t: 'choose', q: 'Which one is right?', options: ['Two candidates failed in the test.', 'Two candidates failed the test.'], answer: 1, why: 'You fail a test, with no "in".' },
             review: [
               { t: 'fill', q: 'The page fails ___ load on slow phones.', answers: ['to'], why: 'It is "fail to" do something: fail to load.' },
@@ -1678,7 +1679,7 @@
             quiz: {
               t: 'fix',
               wrong: 'In case if the server is down, restart it.',
-              answers: ['If the server is down, restart it.', 'Restart it if the server is down.'],
+              answers: ['If the server is down, restart it.', 'Restart it if the server is down.', 'Restart the server if it is down.'],
               why: '"in case" and "if" never go together. For what you do after it happens, "if" is enough.',
             },
             review: [
@@ -1698,9 +1699,9 @@
             trap: {
               wrong: 'Please inform to Kavita about the delay.',
               right: 'Please inform Kavita about the delay.',
-              note: 'No "to" after "inform": inform Kavita. "Please intimate me" is an Indian habit that sounds odd abroad: say "let me know" or "inform me". Strong part: in-FORM.',
+              note: 'No "to" after "inform": inform Kavita. "Please intimate me" is an Indian habit that sounds odd abroad: say "let me know" or "inform me". Strong part: in-FAWM.',
             },
-            quiz: { t: 'fix', wrong: 'I will inform to the team today.', answers: ['I will inform the team today.', 'I will tell the team today.'], why: 'No "to" after "inform": inform the team.' },
+            quiz: { t: 'fix', wrong: 'I will inform to the team today.', answers: ['I will inform the team today.', 'I will tell the team today.', 'I will let the team know today.'], why: 'No "to" after "inform": inform the team.' },
             review: [
               { t: 'choose', q: 'Please ___ when the build is ready.', options: ['intimate me', 'let me know'], answer: 1, why: '"intimate" for "tell" is an Indian habit that sounds odd abroad. Say "let me know" or "inform me".' },
               { t: 'stress', w: 'inform', syl: ['in', 'form'], answer: 1 },
@@ -1709,7 +1710,7 @@
           {
             id: 'otherwise',
             w: 'otherwise',
-            pos: 'word that links two ideas',
+            pos: 'adverb',
             syl: ['oth', 'er', 'wise'],
             stress: 0,
             means: 'If not; if that does not happen.',
@@ -1718,7 +1719,7 @@
             trap: {
               wrong: "Merge it today, or else otherwise we'll miss the date.",
               right: "Merge it today. Otherwise, we'll miss the date.",
-              note: '"otherwise" already means "if not", so it needs no "or else" in front. Use one of them. Strong part: OTH-er-wise.',
+              note: '"otherwise" already means "if not", so it needs no "or else" in front. Use one of them. Strong part: UDH-uh-wyz.',
             },
             quiz: {
               t: 'choose',
@@ -1759,31 +1760,15 @@
           ask: 'A task of yours depends on something: a test, an approval, a reply. Write four sentences to your lead. Say what you will do if it goes well, and what you will do if something fails. Then say what you will do as soon as you know.',
           min: 4,
           need: [
-            { label: "A sentence with \"if\", then will or 'll in the other half", re: '\\bif\\b(\\s+\\w+){1,6}\\s+will\\b' },
+            { label: "A sentence with \"if\", and will or 'll in the other half", re: '\\bif\\b(\\s+\\w+){1,6}\\s+will\\b|\\bwill\\b(\\s+\\w+){1,8}\\s+if\\b' },
             { label: 'A sentence with when, as soon as, before or until', any: ['when', 'as soon as', 'before', 'until'] },
           ],
           avoid: [
             {
               label: 'No "will" right after if or when at the start of a sentence',
-              begins: [
-                'if it will',
-                'if we will',
-                'if i will',
-                'if you will',
-                'if they will',
-                'if he will',
-                'if she will',
-                'if the build will',
-                'if the tests will',
-                'if the test will',
-                'when i will',
-                'when we will',
-                'when it will',
-                'when you will',
-                'when they will',
-              ],
+              begins: IF_WILL,
             },
-            { label: 'No "will" after as soon as, before or until', any: ['as soon as i will', 'as soon as we will', 'as soon as it will', 'before i will', 'before we will', 'until it will', 'until we will'] },
+            { label: 'No "will" after as soon as, before or until', any: ['as soon as i will', 'as soon as we will', 'as soon as it will', 'as soon as she will', 'as soon as he will', 'as soon as they will', 'before i will merge', 'before we will merge', 'before we will release', 'until it will', 'until we will', 'until the build will'] },
           ],
           model: "If the tests pass on Wednesday, we will deploy to the test server on Thursday. When the client approves it, we'll release to production. If a test fails, I'll inform you the same day. I'll send you the test report as soon as I get it.",
         },
@@ -1834,7 +1819,7 @@
                   },
                   { label: 'Promise a new date', any: ['new date'] },
                 ],
-                avoid: [{ label: 'The "if" half stays in the present: "if it isn\'t ready"', any: ['if it will', 'if the fix will', 'if it would'] }],
+                avoid: [{ label: 'The "if" half stays in the present: "if it isn\'t ready"', any: ['if it will not', 'if the fix will not', 'if it will be late', 'if the fix will be late'] }],
                 model: 'If it isn\'t ready, we\'ll release the rest, and I\'ll commit to a new date.',
                 bad: ['If it won\'t be ready, we\'ll release the rest and I\'ll give a new date.', 'We will release the rest.'],
               },
@@ -1849,7 +1834,7 @@
                 avoid: [
                   {
                     label: 'After "as soon as" or "when", the verb stays in the present: "as soon as she finishes"',
-                    any: ['she will finish', 'vidya will finish', 'she will be done', 'vidya will be done', 'will have finished'],
+                    any: ['as soon as she will', 'as soon as vidya will', 'when she will', 'when vidya will', 'once she will', 'once vidya will', 'after she will', 'after vidya will'],
                   },
                 ],
                 model: 'Yes. As soon as Vidya finishes, I\'ll write to him, by Thursday at the latest.',
@@ -1864,7 +1849,7 @@
           title: 'Three lines for Vivian',
           names: ['Vikram', 'Vivian', 'Sam', 'Vidya'],
           text: [
-            'On *Friday | Vikram *sends *Vivian his *plan | in *three lines.',
+            'On *Friday | Vikram *takes his *plan to *Vivian: | *three lines on *one page.',
             "\"What will you *do | if the fix *isn't *ready by Wednesday?\"",
             "\"If it *isn't ready, | we'll *release the *rest, | and I'll *commit to a *new date.\"",
             '"Will you *remind *Sam?"',
@@ -1980,15 +1965,15 @@
               k: 'k08',
               t: 'fix',
               wrong: 'If I will get time, I am going to test it tonight.',
-              answers: ['If I get time, I am going to test it tonight.', 'If I get time, I will test it tonight.'],
+              answers: ['If I get time, I am going to test it tonight.', 'If I get time, I will test it tonight.', 'I am going to test it tonight if I get time.', 'I will test it tonight if I get time.'],
               why: 'The "if" half stays in the present: if I get time. "going to" in the other half is fine.',
             },
-            { k: 'k09', t: 'fix', wrong: "We won't deploy if the tests will fail.", answers: ["We won't deploy if the tests fail."], why: 'The "if" half stays in the present, even when it comes second: if the tests fail.' },
+            { k: 'k09', t: 'fix', wrong: "We won't deploy if the tests will fail.", answers: ["We won't deploy if the tests fail.", "If the tests fail, we won't deploy."], why: 'The "if" half stays in the present, even when it comes second: if the tests fail.' },
             {
               k: 'k10',
               t: 'fix',
               wrong: 'If Priya will not send the file by noon, what you will do?',
-              answers: ["If Priya doesn't send the file by noon, what will you do?", "What will you do if Priya doesn't send the file by noon?", "If Priya doesn't send the file by noon, what are you going to do?"],
+              answers: ["If Priya doesn't send the file by noon, what will you do?", "What will you do if Priya doesn't send the file by noon?", "If Priya doesn't send the file by noon, what are you going to do?", "What are you going to do if Priya doesn't send the file by noon?"],
               why: "Two changes. In the \"if\" half \"not\" takes doesn't: if Priya doesn't send. In the question \"will\" comes before who: what will you do.",
             },
           ],
@@ -2020,7 +2005,7 @@
             means: 'To promise firmly to do something or to keep a date. Developers also commit code.',
             ex: ["I'll commit to a new date.", 'I can commit to Friday, but not to Thursday.'],
             with: ['commit to a date', 'commit to a plan', 'commit the code'],
-            trap: { wrong: 'I can commit for Friday.', right: 'I can commit to Friday.', note: 'You commit "to" a date or a plan, never "for". Strong part: com-MIT, as in the git command.' },
+            trap: { wrong: 'I can commit for Friday.', right: 'I can commit to Friday.', note: 'You commit "to" a date or a plan, never "for". The first part is weak and the second strong: kuh-MIT, as in the git command.' },
             quiz: { t: 'fill', q: 'Can you commit ___ the twenty-eighth?', answers: ['to'], why: 'You commit "to" a date.' },
             review: [{ t: 'choose', q: "Don't commit ___ a date you can't meet.", options: ['for', 'to', 'on'], answer: 1, why: 'You commit "to" a date or a plan.' }, { t: 'stress', w: 'commit', syl: ['com', 'mit'], answer: 1 }],
           },
@@ -2037,9 +2022,9 @@
             trap: {
               wrong: 'I will do it on priority.',
               right: 'I will make it a priority.',
-              note: "\"on priority\" is not used by good speakers. Say \"make it a priority\", \"it is a high priority\" or \"I'll do it first\". Strong part: pri-OR-i-ty.",
+              note: "\"on priority\" is an Indian office habit that sounds odd abroad. Say \"make it a priority\", \"it is a high priority\" or \"I'll do it first\". Strong part: pry-OR-uh-tee.",
             },
-            quiz: { t: 'choose', q: 'Which one is right?', options: ['Please take this ticket on priority.', 'Please make this ticket a priority.'], answer: 1, why: 'Say "make it a priority". "on priority" is not standard English.' },
+            quiz: { t: 'choose', q: 'Which one is right?', options: ['Please take this ticket on priority.', 'Please make this ticket a priority.'], answer: 1, why: 'Say "make it a priority". "On priority" is an Indian office habit that sounds odd abroad.' },
             review: [{ t: 'stress', w: 'priority', syl: ['pri', 'or', 'i', 'ty'], answer: 1 }, { t: 'fill', q: 'The login bug is our top ___ this week.', answers: ['priority'], why: 'The thing that comes first is your "top priority".' }],
           },
           {
@@ -2062,13 +2047,13 @@
           {
             id: 'latest',
             w: 'latest',
-            pos: 'word in "at the latest"',
+            pos: 'adjective',
             syl: ['lat', 'est'],
             stress: 0,
             means: '"at the latest" sets the last possible time: "by Thursday at the latest" means on Thursday or before.',
             ex: ["I'll write to him by Thursday at the latest.", 'Send me the file by six at the latest.'],
             with: ['at the latest', 'by Friday at the latest', 'the latest build'],
-            trap: { wrong: 'Send it latest by Friday.', right: 'Send it by Friday at the latest.', note: '"at the latest" goes after the time, with "at the" in front. Strong part: LAT-est.' },
+            trap: { wrong: 'Send it latest by Friday.', right: 'Send it by Friday at the latest.', note: '"latest by Friday" is an Indian habit. "At the latest" goes after the time, with "at the" in front: by Friday at the latest. Long "ay" in the strong part: LAY-tist.' },
             quiz: { t: 'fix', wrong: 'I will reply latest by tomorrow.', answers: ['I will reply by tomorrow at the latest.', 'I will reply tomorrow at the latest.'], why: 'The time comes first, then "at the latest".' },
             review: [
               { t: 'order', tiles: ['send', 'it', 'by', 'Monday', 'at', 'the', 'latest'], answers: ['Send it by Monday at the latest.'], why: 'First the time with "by", then "at the latest" at the end.' },
@@ -2087,14 +2072,14 @@
             { t: 'stress', w: 'for the release', syl: ['for', 'the', 'release'], answer: 2 },
             { t: 'choose', q: 'Full or weak? "What are you waiting for?"', options: ['weak: fuh', 'full: for'], answer: 1, why: '"for" is the last word of the question, so it is full.' },
             { t: 'choose', q: 'Full or weak? "Send it to Sam and Vidya."', options: ['weak: n', 'full: and'], answer: 0, why: '"and" sits between two names, so it shrinks to a quick "n": SAM-n-VIDya.' },
-            { t: 'choose', q: 'Full or weak? "The data comes from the auth service."', options: ['weak: frum', 'full: from'], answer: 0, why: '"from" sits inside the sentence, so it is a quick "frum".' },
-            { t: 'choose', q: 'Full or weak? "Which service is the data from?"', options: ['weak: frum', 'full: from'], answer: 1, why: '"from" ends the question, so it is full.' },
+            { t: 'choose', q: 'Full or weak? "The data comes from the auth service."', options: ['weak: fruhm', 'full: from'], answer: 0, why: '"from" sits inside the sentence, so it is a quick "fruhm".' },
+            { t: 'choose', q: 'Full or weak? "Which service is the data from?"', options: ['weak: fruhm', 'full: from'], answer: 1, why: '"from" ends the question, so it is full.' },
           ],
           say: [{ t: 'say', text: "I'll write to him by Thursday at the latest." }, { t: 'say', text: 'Send the plan to Sam and Zoya at five.' }, { t: 'say', text: 'One of the fixes is ready for a review.' }],
         },
         write: {
           title: 'A plan with dates and conditions',
-          ask: 'Write your lead a short plan for one task this month. Say what you are going to do, give one date with "by", and say what happens if something is not ready. End with one question for your lead with "will" and "if".',
+          ask: 'Write your lead a short plan for one task you are working on. Say what you are going to do, give one date with "by", and say what happens if something is not ready. End with one question for your lead with "will" and "if".',
           min: 4,
           need: [
             { label: "\"not\" in a sentence with if or when (doesn't, isn't, won't)", re: '\\b(if|when)\\b(\\s+\\w+){0,8}\\s+not\\b' },
@@ -2104,10 +2089,10 @@
           avoid: [
             {
               label: 'No "will" right after if or when at the start of a sentence',
-              begins: ['if it will', 'if we will', 'if i will', 'if you will', 'if they will', 'if he will', 'if she will', 'if the build will', 'if the tests will', 'if the fix will', 'when i will', 'when we will', 'when it will'],
+              begins: IF_WILL,
             },
             { label: 'No "will" after as soon as', any: ['as soon as i will', 'as soon as we will', 'as soon as it will'] },
-            { label: 'No "What you will...": will comes before who', begins: ['what you will', 'what we will', 'when you will', 'how you will'] },
+            { label: 'No "What you will...": will comes before who', begins: ['what you will do if', 'what we will do if', 'what you will need if', 'what you will do when', 'when you will send', 'when you will tell'] },
           ],
           model: "I'm going to finish the filter fix by Wednesday. If the tests don't pass, we won't release it on the twenty-eighth. In that case I'll commit to a new date by Thursday at the latest. What will you need from me if the client asks for a demo?",
         },
@@ -2146,9 +2131,9 @@
         avoid: [
           { label: 'Never "will going to"', any: ['will going'] },
           { label: 'The plain action after "going to"', any: ['am going to going', 'going to fixing', 'going to sending', 'going to releasing'] },
-          { label: 'No "will" right after if or when at the start of a sentence', begins: ['if it will', 'if we will', 'if i will', 'if you will', 'when i will', 'when we will', 'when it will'] },
+          { label: 'No "will" right after if or when at the start of a sentence', begins: IF_WILL },
           { label: 'No "will" after as soon as', any: ['as soon as i will', 'as soon as we will', 'as soon as it will'] },
-          { label: "No \"to\" after will or won't", any: ['will to send', 'will to fix', 'will to write', 'will to release', 'will to share', 'will not to'] },
+          { label: "No \"to\" after will or won't", any: ['will to send', 'will to fix', 'will to write', 'will to release', 'will to share', 'will to call', 'will to check', 'will not to release', 'will not to wait', 'will not to send', 'will not to change', 'will not to miss'] },
           { label: '"look forward to" takes -ing: to meeting, to hearing', any: ['look forward to meet', 'look forward to hear'] },
         ],
         model: "Dear Zoya, here is our plan for the next two weeks. We're going to add the map view in April, as planned. I'm calling Sam on Tuesday at eleven to show him the new filters. Vidya is testing the filter fix on Wednesday. If the tests pass, we'll release it on Friday the twenty-eighth. If a test fails, we won't release on that day, and I'll write to you the same evening. When the release is live, I'll send you a short note. You'll get the full test report by Thursday at the latest.",

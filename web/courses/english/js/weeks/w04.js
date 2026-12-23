@@ -13,7 +13,7 @@
           key: 'ed-1',
           label: '-ed with no new part: fixed, called',
           mouth: 't',
-          how: 'Add only a t or a d sound to the end of the verb. The word keeps the same number of parts: "fix" is one part, and "fixed" is one part too.',
+          how: 'Add only a t or a d sound to the end of the verb. The word keeps the same number of parts: "fix" is one part, and "fixed" is one part too. After a quiet sound such as k, p, s, sh or ch it is a t: worked, pushed. After other sounds it is a d: called, changed.',
           feel: 'Clap the parts. "worked" gets one clap. If you clap twice, you said "work-ed".',
           words: ['fixed', 'worked', 'called', 'changed'],
         },
@@ -240,9 +240,9 @@
             trap: {
               wrong: 'I deployed the fix yesterday night.',
               right: 'I deployed the fix last night.',
-              note: 'Say "yesterday morning", "yesterday afternoon" and "yesterday evening", but "last night". And never "on yesterday". The first part is strong: YES-ter-day.',
+              note: 'Say "yesterday morning", "yesterday afternoon" and "yesterday evening", but "last night". "Yesterday night" is a common habit in India; "last night" is the standard form. No "on" before it. The first part is strong: YES-tuh-day.',
             },
-            quiz: { t: 'choose', q: 'Rohan pushed the change ___.', options: ['yesterday night', 'last night'], answer: 1, why: 'Good speakers say "last night", not "yesterday night".' },
+            quiz: { t: 'choose', q: 'Which is the standard form? Rohan pushed the change ___.', options: ['yesterday night', 'last night'], answer: 1, why: '"Yesterday night" is a habit in India, and people understand it. The standard form everywhere is "last night".' },
             review: [
               { t: 'fix', wrong: 'We tested the app on yesterday.', answers: ['We tested the app yesterday.', 'Yesterday we tested the app.'], why: '"yesterday" takes no "on" in front of it.' },
               { t: 'stress', w: 'yesterday', syl: ['yes', 'ter', 'day'], answer: 0 },
@@ -261,7 +261,7 @@
             trap: {
               wrong: 'We deployed the fix in the test server.',
               right: 'We deployed the fix to the test server.',
-              note: 'Code goes "to" a server or "to" production, and then it runs "on" the server. Not "in the server", which sounds like inside the machine. The second part is strong: de-PLOY, never DEE-ploy.',
+              note: 'Code goes "to" a server or "to" production, and then it runs "on" the server. Not "in the server", which sounds like inside the machine. The second part is strong: di-PLOY, never DEE-ploy.',
             },
             quiz: { t: 'fill', q: 'Can you deploy the build ___ the test server?', answers: ['to', 'on'], why: 'The build moves to the server, so "deploy to" is best; "deploy on" is also heard. Never "in the server".' },
             review: [
@@ -303,9 +303,9 @@
             trap: {
               wrong: 'Can you close the AC in the meeting room?',
               right: 'Can you switch off the AC in the meeting room?',
-              note: 'You close a door, a tab or a ticket. A light, a fan or the AC is switched off. The verb ends in a z sound; "close to the office" (near) ends in s.',
+              note: 'You close a door, a tab or a ticket. A light, a fan or the AC is switched off or turned off; "close the AC" is a habit in India. The verb ends in a z sound; "close to the office" (near) ends in s.',
             },
-            quiz: { t: 'choose', q: 'It is late. Please ___ the lights in the lab.', options: ['close', 'switch off'], answer: 1, why: 'Lights, fans and the AC are switched off. You close a door or a ticket.' },
+            quiz: { t: 'choose', q: 'It is late. Please ___ the lights in the lab.', options: ['close', 'switch off'], answer: 1, why: 'Lights, fans and the AC are switched off or turned off. You close a door or a ticket.' },
             review: [
               {
                 t: 'choose',
@@ -331,10 +331,10 @@
               right: 'I tested the page the whole day.',
               note: '"whole" needs "the" or a word like "my" before it: the whole day, my whole week. Or say "all day". The w is silent: it sounds like "hole".',
             },
-            quiz: { t: 'fix', wrong: 'Whole team attended the review.', answers: ['The whole team attended the review.', 'All the team attended the review.'], why: '"whole" needs "the" before it: the whole team.' },
+            quiz: { t: 'fix', wrong: 'Whole team attended the review.', answers: ['The whole team attended the review.', 'All the team attended the review.', 'All of the team attended the review.', 'The entire team attended the review.'], why: '"whole" needs "the" before it: the whole team.' },
             review: [
               { t: 'choose', q: 'Which one is right?', options: ['I checked the logs the whole morning.', 'I checked the logs whole morning.'], answer: 0, why: '"whole" needs "the" before it: the whole morning.' },
-              { t: 'fill', q: 'Rohan fixed small bugs ___ whole week.', answers: ['the', 'his', 'this', 'that'], why: '"whole" never stands alone before a time: the whole week.' },
+              { t: 'fill', q: 'Rohan fixed small bugs ___ whole week.', answers: ['the', 'his', 'this', 'that', 'a'], why: '"whole" never stands alone before a time: the whole week.' },
             ],
           },
         ],
@@ -351,17 +351,18 @@
             { t: 'hear', say: 'pushed', options: ['push', 'pushed'], answer: 1 },
             { t: 'hear', say: 'plan', options: ['plan', 'planned'], answer: 0 },
             { t: 'choose', q: 'How many parts do you say? fixed', options: ['one', 'two'], answer: 0, why: '"fixed" is said "fikst": one part with a t at the end.' },
-            { t: 'choose', q: 'How many parts do you say? tested', options: ['one', 'two'], answer: 1, why: 'After a t the ending is a new part: test-ed. Tomorrow is about this rule.' },
+            { t: 'choose', q: 'How many parts do you say? tested', options: ['one', 'two'], answer: 1, why: 'After a t the ending is a new part: test-ed. The next lesson is about this rule.' },
           ],
           say: [{ t: 'say', text: 'fix, fixed. work, worked. call, called.' }, { t: 'say', text: 'I changed the value and pushed the fix.' }, { t: 'say', text: 'Yesterday we called the client and closed the ticket.' }],
         },
         write: {
           title: 'Yesterday at work',
-          ask: "Write four sentences for tomorrow's stand-up about what you did yesterday. Use verbs that take -ed, such as worked, fixed, tested, called or deployed.",
+          ask: "Write four sentences for your next stand-up about what you did yesterday. Use verbs that take -ed, such as worked, fixed, tested, called or deployed.",
           min: 4,
           need: [{ label: 'Three verbs that end in -ed', re: '(\\b\\w+ed\\b.*){3}' }, { label: 'The word "yesterday"', any: ['yesterday'] }],
           avoid: [
-            { label: 'No -s on a past verb, no "yesterday night", no "on yesterday"', any: ['fixeds', 'testeds', 'workeds', 'yesterday night', 'on yesterday'] },
+            { label: 'No -s on a past verb, and no "on" before "yesterday"', any: ['fixeds', 'testeds', 'workeds', 'on yesterday'] },
+            { label: '"Yesterday night" is a habit: the standard form is "last night"', any: ['yesterday night'] },
             { label: 'A finished time needs -ed', any: ['yesterday i fix', 'yesterday i test', 'yesterday i work', 'yesterday i deploy', 'yesterday we fix', 'yesterday we test', 'yesterday she test', 'yesterday he fix'] },
           ],
           model: 'Yesterday I worked on the search filters. I fixed two small bugs in the results list. Then I tested the page on my phone. In the evening I deployed the fix to the test server.',
@@ -397,11 +398,12 @@
               { label: 'Name the reason: the config', any: ['config', 'configuration'] },
             ],
             avoid: [
-              { label: '"Issue only" is a habit: say "It was only..."', any: ['issue only', 'problem only', 'config only'] },
-              { label: '"It was", never "it were"', any: ['it were', 'reason were'] },
+              { label: '"Config issue only" is a habit: say "It was only..."', any: ['config issue only', 'configuration issue only', 'config problem only'] },
+              { label: '"It was", not "it were"', begins: ['it were', 'no it were'] },
+              { label: '"The reason was", not "the reason were"', any: ['reason were'] },
             ],
             bad: ['No, it is a config issue only.', 'No, it were a wrong value in the config.', 'No. Config.'],
-            why: '"Only" at the end is an Indian habit that puzzles listeners abroad. Put it before what it limits, and answer a "was" question with "was".',
+            why: '"Only" at the end for stress is an Indian habit that listeners abroad can misread. Put it before what it limits, and answer a "was" question with "was".',
           },
         ],
         story: {
@@ -508,7 +510,7 @@
             means: 'What makes something happen; the "why" of it.',
             ex: ['The reason for the bug was a wrong value in a config file.', 'Do you know the reason for the error?'],
             with: ['the reason for', 'the main reason', 'a good reason'],
-            trap: { wrong: 'What is the reason of the bug?', right: 'What is the reason for the bug?', note: 'It is "the reason for" a thing. Say REE-zn: the first part is strong, and the s sounds like z.' },
+            trap: { wrong: 'What is the reason of the bug?', right: 'What is the reason for the bug?', note: 'It is "the reason for" a thing. Say REE-zuhn: the first part is strong, and the s sounds like z.' },
             quiz: { t: 'fill', q: 'The reason ___ the crash was a missing file.', answers: ['for'], why: 'It is "the reason for" a thing.' },
             review: [
               { t: 'fix', wrong: 'Nobody knows the reason of the timeout.', answers: ['Nobody knows the reason for the timeout.'], why: 'It is "the reason for" a thing, not "of".' },
@@ -524,8 +526,8 @@
             means: 'Finished and prepared, so that it can be used or start now.',
             ex: ["The third fix wasn't ready.", 'Is the build ready for testing?'],
             with: ['ready for review', 'ready to deploy', 'get ready'],
-            trap: { wrong: 'The build is ready for deploy.', right: 'The build is ready to deploy.', note: 'Ready "for" a thing (ready for review) or ready "to" do something (ready to deploy). "I am ready with the slides" is fine too. The first part is strong and sounds like "red": RED-y.' },
-            quiz: { t: 'choose', q: 'Is the fix ready ___ go live?', options: ['to', 'for'], answer: 0, why: 'Before an action word, ready takes "to": ready to go live. "ready for" takes a thing: ready for release.' },
+            trap: { wrong: 'We are ready for start the demo.', right: 'We are ready to start the demo.', note: 'Ready "for" a thing (ready for review, ready for the demo) or ready "to" do something (ready to start, ready to deploy). "I am ready with the slides" is fine too. The first part is strong and sounds like "red": RED-y.' },
+            quiz: { t: 'choose', q: 'Is the fix ready ___ go live?', options: ['to', 'for'], answer: 0, why: 'Before a verb, ready takes "to": ready to go live. "ready for" takes a thing: ready for release.' },
             review: [{ t: 'fill', q: 'Is the page ready ___ the client call?', answers: ['for'], why: 'You are ready "for" an event, and ready "to" do something.' }, { t: 'stress', w: 'ready', syl: ['rea', 'dy'], answer: 0 }],
           },
           {
@@ -540,7 +542,7 @@
             trap: {
               wrong: 'I was worried for the demo.',
               right: 'I was worried about the demo.',
-              note: 'You are worried "about" a thing. "worried for" goes only with a person you fear for: "I was worried for Asha." The first part is strong and sounds like the start of "hurry": WUH-rid.',
+              note: 'You are worried "about" a thing. "worried for" goes only with a person you fear for: "I was worried for Asha." The first part is strong and sounds like the start of "hurry": WU-rid.',
             },
             quiz: { t: 'fill', q: 'Vidya was worried ___ the test results.', answers: ['about'], why: 'You are worried "about" a thing.' },
             review: [
@@ -560,7 +562,7 @@
             trap: {
               wrong: 'I will send it now only.',
               right: 'I will send it right now.',
-              note: 'In India "now only" means "right now". Outside India it sounds like "now and never again". For a limit, put "only" just before the part it limits: only a config value. The first part is strong: OHN-ly.',
+              note: 'In India "now only" means "right now". Outside India it sounds like "now and never again". For a limit, put "only" just before the part it limits: only a config value. The first part is strong: OHN-lee.',
             },
             quiz: { t: 'choose', q: 'Which one is clearest for a listener abroad?', options: ['We need two minutes only.', 'We only need two minutes.'], answer: 1, why: 'Both are English, but "only" just before the part it limits is the usual place, and the easiest to catch: only need two minutes.' },
             review: [
@@ -815,11 +817,11 @@
             ex: ['At first I thought he was angry.', 'At first the bug looked small, but it took two days.'],
             with: ['at first I thought', 'at first it looked', 'at first, but then'],
             trap: {
-              wrong: 'First I thought he was angry, but he was only quiet.',
-              right: 'At first I thought he was angry, but he was only quiet.',
-              note: '"At first" means it changed later. "First" alone gives the first step: "First open the file, then run it." Say at FIRST: the second word is strong.',
+              wrong: 'At first open the file, then run it.',
+              right: 'First open the file, then run it.',
+              note: '"At first" means it changed later: "At first I thought he was angry, but he was only quiet." Steps in order start with "First", never "At first". Say at FURST: the second word is strong.',
             },
-            quiz: { t: 'choose', q: '___ the test passed, but then it failed on the server.', options: ['At first', 'First'], answer: 0, why: 'The story changed later, so it is "at first". "First" alone starts a list of steps.' },
+            quiz: { t: 'choose', q: '___ the new editor felt slow to me, but after a week I liked it.', options: ['At first', 'At the first', 'Firstly'], answer: 0, why: 'My view changed later, so it is "at first", with no "the". "Firstly" starts a list of points.' },
             review: [
               { t: 'fill', q: 'At ___ I thought the API was slow, but the problem was the network.', answers: ['first'], why: '"At first" means: in the beginning, before I learned more.' },
               {
@@ -861,10 +863,10 @@
             means: 'The table where you work in an office.',
             ex: ["On Wednesday I went to Tarun's desk.", 'Kavita is not at her desk now.'],
             with: ['at my desk', 'come to my desk', 'away from my desk'],
-            trap: { wrong: 'He is not on his seat.', right: 'He is not at his desk.', note: 'At work you are "at" your desk. "on his seat" is an Indian habit. Say the s and the k clearly: desk, not "des".' },
+            trap: { wrong: 'He is not on his seat.', right: 'He is not at his desk.', note: 'At work you are "at" your desk. "on his seat" is an Indian habit; the standard forms are "at his desk" and "in his seat". Say the s and the k clearly: desk, not "des".' },
             quiz: { t: 'fill', q: 'Vidya is not ___ her desk. She is in a meeting.', answers: ['at'], why: 'You are "at" your desk.' },
             review: [
-              { t: 'fix', wrong: 'Rohan is not on his seat right now.', answers: ['Rohan is not at his desk right now.', 'Rohan is away from his desk right now.'], why: 'At work you are "at" your desk, not "on your seat".' },
+              { t: 'fix', wrong: 'Rohan is not on his seat right now.', answers: ['Rohan is not at his desk right now.', 'Rohan is away from his desk right now.', 'Rohan is not in his seat right now.', 'Rohan is not at his seat right now.'], why: 'At work you are "at" your desk. "On his seat" is a habit in India; "at his desk" is the standard form.' },
               { t: 'choose', q: 'Can you come ___ my desk for five minutes?', options: ['on', 'to', 'at'], answer: 1, why: 'You come "to" a place, and then you are "at" it.' },
             ],
           },
@@ -908,7 +910,7 @@
               label: 'No -ed on a verb with its own past form',
               any: ['sended', 'taked', 'goed', 'telled', 'finded', 'thinked', 'writed', 'maked', 'gived', 'comed', 'knowed', 'runned', 'meeted', 'putted', 'readed', 'getted', 'haved', 'sayed'],
             },
-            { label: '"told me", not "said me"', any: ['he said me', 'she said me', 'i said me', 'said me the', 'said me that', 'say me the', 'say me that'] },
+            { label: '"told me", not "said me"', any: ['said me the', 'said me that', 'said me to', 'said me about', 'say me the', 'say me that'] },
           ],
           model: 'Last month one test failed on the build server every night. At first I thought the test was wrong. Then I read the logs and found the real cause: the server clock was in a different time zone. I wrote a short note and sent it to my lead. She told me, "Good catch."',
         },
@@ -946,7 +948,7 @@
               },
             ],
             avoid: [
-              { label: '"Some issue came" says nothing: name what happened', any: ['issue came', 'some issue'] },
+              { label: '"Some issue came" is a habit and says nothing: name what happened', any: ['some issue came in', 'some issue came on', 'some issue came during', 'issue came in the demo', 'issue came in demo'] },
               { label: 'Use the past forms: paid, chose, broke, lost', any: ['payed', 'choosed', 'breaked', 'losted', 'loosed'] },
             ],
             bad: [
@@ -1003,7 +1005,7 @@
             'Many end in a t and sound alike: keep, kept; feel, felt; leave, left; spend, spent; build, built.',
             '"paid" is spelled like "said": "He paid by card." "payed" is a spelling mistake.',
             'A real story mixes them with -ed verbs and with was: "He chose a hotel, tapped Pay, and the page was blank."',
-            'Never put "was" before these forms: "I left at seven", not "I was left at seven". "was" goes with words like blank, ready or late.',
+            'Do not add "was" to make the past: "I left at seven", not "I was left at seven". The form is the past already. "was" goes with words like blank, ready or late.',
           ],
           anim: {
             kind: 'frames',
@@ -1082,7 +1084,7 @@
             trap: {
               wrong: 'I took a demo of the search page for the client.',
               right: 'I gave a demo of the search page to the client.',
-              note: '"take a demo" is an Indian habit, and abroad it sounds as if you watched one. The one who shows it "gives" a demo; the client "sees" it. Say DEM-o: the first part is strong, with the e of "bed".',
+              note: '"take a demo" is an Indian habit, and abroad it sounds as if you watched one. The one who shows it "gives" a demo; the client "sees" it. Say DEM-oh: the first part is strong, with the e of "bed".',
             },
             quiz: { t: 'choose', q: 'Every Friday Asha ___ a demo of the new work to the client.', options: ['gives', 'takes'], answer: 0, why: 'Asha shows the new work, so she "gives" a demo.' },
             review: [
@@ -1108,7 +1110,7 @@
             trap: {
               wrong: 'I forgot running the tests.',
               right: 'I forgot to run the tests.',
-              note: 'For a task you missed, say "forgot to" and the plain verb: forgot to run. With a place, "I left my laptop at home" is the usual way. The second part is strong: for-GET.',
+              note: 'For a task you missed, say "forgot to" and the plain verb: forgot to run. With a place, "I left my laptop at home" is the usual way. The second part is strong: fuh-GET.',
             },
             quiz: { t: 'choose', q: 'Sorry, I ___ to send the invite.', options: ['forgot', 'left'], answer: 0, why: 'A task you missed is "forgot to" and the plain verb. "left" goes with a thing and a place: I left my ID card at home.' },
             review: [
@@ -1131,8 +1133,8 @@
             means: 'To go away from a place, or to let a thing stay somewhere.',
             ex: ['He left at seven.', 'Please leave the old branch as it is.'],
             with: ['leave the office', 'leave for home', 'leave early'],
-            trap: { wrong: 'I left from the office at six.', right: 'I left the office at six.', note: 'No "from" after "leave": leave the office. For where you are going, use "for": "I left for home." One part, with a long ee.' },
-            quiz: { t: 'fix', wrong: 'Kavita left from the office early today.', answers: ['Kavita left the office early today.'], why: 'No "from" after "leave": left the office.' },
+            trap: { wrong: 'I left to home at six.', right: 'I left for home at six.', note: 'Where you are going takes "for": I left for home. The place you go away from comes straight after the verb: I left the office at six. One part, with a long ee.' },
+            quiz: { t: 'fix', wrong: 'Kavita left to home early today.', answers: ['Kavita left for home early today.', 'Kavita went home early today.', 'Kavita left early today.'], why: 'Where you are going takes "for" after "leave": left for home. "went home" is right too.' },
             review: [
               { t: 'choose', q: 'Yesterday Farhan ___ for the airport at five.', options: ['leaved', 'was left', 'left'], answer: 2, why: 'The past of "leave" is "left", with nothing before it. "for" shows where he went.' },
               { t: 'fill', q: 'I ___ my phone on the desk and went to the meeting. (leave)', answers: ['left'], why: 'To let a thing stay somewhere is "leave", and its past is "left".' },
@@ -1148,11 +1150,11 @@
             ex: ['The page went blank.', 'After the update the screen stays blank.'],
             with: ['a blank page', 'go blank', 'leave it blank'],
             trap: {
-              wrong: 'If you have no middle name, keep that field blank.',
-              right: 'If you have no middle name, leave that field blank.',
-              note: 'You "leave" a field or a line blank: you do not fill it. "keep it blank" is an Indian habit. A screen with nothing on it "goes blank". One part, with the a of "bad".',
+              wrong: 'My cart is blank. I have no items in it.',
+              right: 'My cart is empty. I have no items in it.',
+              note: 'A page, a screen or a field with no text is "blank". A cart, a folder or a list with nothing in it is "empty". You "leave" a field blank ("keep it blank" is a habit in India), and a screen "goes blank". One part, with the a of "bad".',
             },
-            quiz: { t: 'choose', q: 'The comment box is optional. You can ___ it blank.', options: ['leave', 'keep'], answer: 0, why: 'You "leave" a field blank when you do not fill it. "keep it blank" is an Indian habit.' },
+            quiz: { t: 'choose', q: 'Which verb is the usual one? The comment box is optional. You can ___ it blank.', options: ['leave', 'keep'], answer: 0, why: 'The usual verb is "leave": you leave a field blank when you do not fill it. "Keep it blank" is a habit in India.' },
             review: [
               { t: 'fix', wrong: 'The screen was went blank after the update.', answers: ['The screen went blank after the update.'], why: '"went" is already the past. No "was" before it.' },
               { t: 'choose', q: 'My cart is ___. I have no items in it.', options: ['blank', 'empty'], answer: 1, why: 'A cart, a list or a folder with nothing in it is "empty". A page or a field with no text on it is "blank".' },
@@ -1216,10 +1218,6 @@
                 'were went',
                 'was chose',
                 'was spent the',
-                'i was left the',
-                'i was left at',
-                'he was left at',
-                'she was left at',
                 'i was lost the',
                 'we were lost the',
                 'i was felt',
@@ -1383,7 +1381,7 @@
               why: "Who, then \"didn't\", then the plain verb, then the thing: Meera didn't merge the branch.",
             },
             { k: 'k07', t: 'choose', q: 'The fix ___ ready on Thursday.', options: ["wasn't", "didn't"], answer: 0, why: "\"ready\" is not an action. With was, add only \"not\": it wasn't ready." },
-            { k: 'k08', t: 'fix', wrong: 'I not tested it on a phone.', answers: ["I didn't test it on a phone."], why: "\"not\" alone cannot stand before a verb. It needs \"did\", and the verb loses -ed: I didn't test." },
+            { k: 'k08', t: 'fix', wrong: 'I not tested it on a phone.', answers: ["I didn't test it on a phone.", "I haven't tested it on a phone.", 'I never tested it on a phone.'], why: "\"not\" alone cannot stand before a verb. It needs \"did\", and the verb loses -ed: I didn't test." },
             {
               k: 'k09',
               t: 'fix',
@@ -1411,7 +1409,7 @@
             means: 'Something done in the wrong way, or a wrong choice.',
             ex: ['"I made a mistake, and it was my fault," he says.', 'I sent the email to the wrong team by mistake.'],
             with: ['make a mistake', 'by mistake', 'a small mistake'],
-            trap: { wrong: 'I did a mistake in the config.', right: 'I made a mistake in the config.', note: 'You "make" a mistake, never "do" one. And "by mistake" takes no -ly. The second part is strong: mis-TAKE.' },
+            trap: { wrong: 'I did a mistake in the config.', right: 'I made a mistake in the config.', note: 'You "make" a mistake, never "do" one. And "by mistake" takes no -ly. The second part is strong: mi-STAYK.' },
             quiz: { t: 'choose', q: 'Sorry, I ___ a mistake in the query.', options: ['made', 'did'], answer: 0, why: 'You make a mistake: I made a mistake.' },
             review: [
               { t: 'fix', wrong: 'I deleted the branch by mistakely.', answers: ['I deleted the branch by mistake.'], why: '"by mistake" is the whole phrase. There is no word "mistakely".' },
@@ -1428,9 +1426,9 @@
             ex: ['"I made a mistake, and it was my fault."', "The crash wasn't Asha's fault: the server ran out of memory."],
             with: ['my fault', 'whose fault', 'not your fault'],
             trap: {
-              wrong: 'It was my mistake only.',
-              right: 'It was my fault.',
-              note: 'A mistake is the wrong action; "my fault" says who is responsible. "only" at the end, to make it stronger, is an Indian habit that listeners from outside India misread: drop it. One strong part, said like "folt".',
+              wrong: 'It was my fault only.',
+              right: 'It was entirely my fault.',
+              note: 'A mistake is the wrong action; "my fault" says who is responsible. "only" at the end, to make it stronger, is an Indian habit that listeners abroad can misread: drop it, or say "entirely my fault". One strong part, said like "folt".',
             },
             quiz: {
               t: 'choose',
@@ -1440,7 +1438,7 @@
               why: "A crash at night is no person's action, so it cannot be anyone's mistake. \"nobody's fault\" says that nobody is responsible.",
             },
             review: [
-              { t: 'fix', wrong: 'The delay was my mistake only.', answers: ['The delay was my fault.', 'The delay was my mistake.'], why: 'To a listener outside India, "only" at the end adds nothing. To say you are responsible, say "my fault".' },
+              { t: 'fix', wrong: 'The delay was my mistake only.', answers: ['The delay was my fault.', 'The delay was my mistake.', 'The delay was entirely my fault.', 'The delay was entirely my mistake.', 'The delay was all my fault.'], why: '"Only" at the end for stress is a habit in India; abroad it can be misread. To say you are responsible, say "my fault".' },
               { t: 'fill', q: "It wasn't Rohan's ___: the server was down.", answers: ['fault'], why: "\"Rohan's fault\" says he is not the one responsible." },
             ],
           },
@@ -1454,7 +1452,7 @@
             means: 'To say sorry in a formal way.',
             ex: ['I apologise to you and to the team.', 'I apologise for the late reply.'],
             with: ['apologise for the delay', 'apologise to the client', 'I apologise'],
-            trap: { wrong: 'I apologise you for the delay.', right: 'I apologise to you for the delay.', note: 'You apologise "to" a person "for" a thing. The second part is strong: a-POL-o-gise.' },
+            trap: { wrong: 'I apologise you for the delay.', right: 'I apologise to you for the delay.', note: 'You apologise "to" a person "for" a thing. The second part is strong, and the end sounds like "size": uh-POL-uh-jyz.' },
             quiz: { t: 'fill', q: 'I apologise ___ the late reply.', answers: ['for'], why: 'You apologise "for" the thing you did.' },
             review: [
               {
@@ -1478,7 +1476,7 @@
             trap: {
               wrong: "I didn't test the form proper.",
               right: "I didn't test the form properly.",
-              note: '"proper" describes a thing: a proper test. How you do an action takes "properly", usually at the end: test it properly. The first part is strong: PROP-er-ly.',
+              note: '"proper" describes a thing: a proper test. How you do an action takes "properly", usually at the end: test it properly. The first part is strong: PROP-uh-lee.',
             },
             quiz: { t: 'choose', q: "The page doesn't load ___ on Safari.", options: ['proper', 'properly'], answer: 1, why: 'How it loads is about an action, so it takes "properly". "proper" goes before a thing: a proper fix.' },
             review: [
@@ -1497,7 +1495,7 @@
             pos: 'pronoun',
             syl: ['an', 'y', 'one'],
             stress: 0,
-            means: 'Any person at all. Used after "not" and in questions.',
+            means: 'Any person at all. Often used after "not" and in questions.',
             ex: ["I didn't tell anyone.", 'Is anyone free to review my code?'],
             with: ['tell anyone', 'ask anyone', 'anyone else'],
             trap: { wrong: "I didn't tell no one.", right: "I didn't tell anyone.", note: "After \"didn't\", say \"anyone\", not \"no one\": one \"not\" is enough. It is one word, said EN-ee-wun: the first part is strong." },
@@ -1590,7 +1588,7 @@
                   { label: 'Name the thing: the Pay button', any: ['button'] },
                   { label: 'Say when: Thursday', any: ['thursday'] },
                 ],
-                avoid: [{ label: 'For a finished time, "changed", not "change"', any: ['i change the'] }],
+                avoid: [{ label: 'For a finished time, "changed", not "change"', any: ['i change the pay', 'i change the button', 'i change pay'] }],
                 model: 'I changed the Pay button, and I pushed it on Thursday evening.',
                 bad: ['I change the Pay button on Thursday.', 'Thursday evening.'],
               },
@@ -1747,10 +1745,11 @@
             quiz: { t: 'choose', q: 'Kavita ___ me how to read the logs.', options: ['taught', 'learned'], answer: 0, why: 'The person who shows you teaches: Kavita taught me.' },
             review: [
               {
-                t: 'fix',
-                wrong: 'My learnings from this project are two.',
-                answers: ['I learned two things from this project.', 'I learned two things on this project.', 'I learnt two things from this project.'],
-                why: 'Say what you learned with the verb: I learned two things.',
+                t: 'choose',
+                q: 'Which one is plainer for a listener outside your office?',
+                options: ['I had two learnings from this project.', 'I learned two things from this project.'],
+                answer: 1,
+                why: '"Learnings" is office jargon. People understand it, but the verb is plainer: I learned two things.',
               },
               { t: 'fill', q: 'Farhan ___ me Git in my first week. (teach)', answers: ['taught'], why: 'The past of "teach" is "taught". Farhan taught; you learned.' },
             ],
@@ -1768,7 +1767,7 @@
             trap: {
               wrong: 'I left a notice for Stuti about the button.',
               right: 'I left a note for Stuti about the button.',
-              note: 'A note is a short message for a colleague or for yourself. A notice is a sign for everyone, on a wall or a board. As a verb it takes no "about": notice the error. NO-tice.',
+              note: 'A note is a short message for a colleague or for yourself. A notice is a sign for everyone, on a wall or a board. As a verb it takes no "about": notice the error. NOH-tis.',
             },
             quiz: { t: 'choose', q: "I left a short ___ on Stuti's desk with the steps.", options: ['notice', 'note'], answer: 1, why: 'A short message for a colleague is a note. A notice is a sign for everyone.' },
             review: [
@@ -1786,15 +1785,16 @@
             ex: ['By six the button works again.', 'Could you say that again, please?'],
             with: ['once again', 'try again', 'never again'],
             trap: {
-              wrong: 'I rechecked the logs again.',
-              right: 'I checked the logs again.',
-              note: '"re-" in recheck, redo and repeat already means "again", so say it once: "checked it again" or "rechecked it". Say a-GEN, with the e of "bed" (a-GAIN is also heard): the second part is strong.',
+              wrong: 'He did the same mistake again.',
+              right: 'He made the same mistake again.',
+              note: 'You "make" a mistake, so you "make the same mistake again". And "re-" in recheck and redo already means "again", so "check it again" or "recheck it" is tidier than both together. Say uh-GEN (uh-GAYN is also heard): the second part is strong.',
             },
             quiz: {
-              t: 'fix',
-              wrong: 'Please redo the test again on a phone.',
-              answers: ['Please redo the test on a phone.', 'Please do the test again on a phone.', 'Please run the test again on a phone.'],
-              why: '"redo" already means "do again". Say "again" once: redo the test, or do the test again.',
+              t: 'choose',
+              q: 'Which one says "one more time" once, with no extra word?',
+              options: ['Please redo the test again on a phone.', 'Please run the test again on a phone.'],
+              answer: 1,
+              why: '"redo" already means "do again", so "redo it again" says it twice. People do say it, but once is tidier: run it again.',
             },
             review: [{ t: 'fill', q: 'The test failed, so I ran it ___.', answers: ['again'], why: 'One more time: I ran it again.' }, { t: 'stress', w: 'again', syl: ['a', 'gain'], answer: 1 }],
           },
@@ -1808,7 +1808,7 @@
             means: 'To say something briefly, without many details.',
             ex: ['Write her honest notes, and mention the button.', 'Asha mentioned the bug in the stand-up.'],
             with: ['mention it to Kavita', 'mention the bug', 'as I mentioned'],
-            trap: { wrong: 'He mentioned about the bug.', right: 'He mentioned the bug.', note: 'No "about": you mention a thing. The person takes "to": mention it to Kavita. The first part is strong: MEN-tion.' },
+            trap: { wrong: 'He mentioned about the bug.', right: 'He mentioned the bug.', note: 'No "about": you mention a thing. The person takes "to": mention it to Kavita. The first part is strong: MEN-shuhn.' },
             quiz: { t: 'fix', wrong: 'Did you mention about the delay to the client?', answers: ['Did you mention the delay to the client?'], why: 'The thing comes right after "mention", with no "about".' },
             review: [
               { t: 'order', tiles: ['she', 'mentioned', 'the', 'risk', 'to', 'Kavita'], answers: ['She mentioned the risk to Kavita.'], why: 'First the thing, then "to" and the person: mentioned the risk to Kavita.' },
@@ -1824,7 +1824,7 @@
             means: 'Telling the truth and hiding nothing.',
             ex: ['Write her honest notes.', 'Thank you for an honest answer.'],
             with: ['an honest answer', 'to be honest', 'honest feedback'],
-            trap: { wrong: 'It was a honest mistake.', right: 'It was an honest mistake.', note: 'The h is silent, so the word starts with a vowel sound and takes "an": an honest answer. The first part is strong: HON-est.' },
+            trap: { wrong: 'It was a honest mistake.', right: 'It was an honest mistake.', note: 'The h is silent, so the word starts with a vowel sound and takes "an": an honest answer. The first part is strong, and the h is not said: ON-ist.' },
             quiz: { t: 'choose', q: 'Thank you for ___ answer.', options: ['a honest', 'an honest'], answer: 1, why: 'The h is silent, so it is "an": an honest answer.' },
             review: [
               { t: 'place', words: ['That', 'was', 'honest', 'mistake.'], gap: 2, word: 'an', options: ['a', 'an'], why: '"honest" starts with a vowel sound, because the h is silent: an honest mistake.' },
@@ -1853,7 +1853,7 @@
           title: 'Questions after a problem',
           ask: 'A colleague tells you that a release went wrong yesterday. Write four questions to find out what happened: two that start with "Did", and two with a question word and "did".',
           min: 4,
-          need: [{ label: 'Two questions that start with Did', start: ['did'], n: 2 }, { label: 'A question word, then "did"', re: '\\b(what|when|where|why|which|how)\\b(\\s+\\w+){0,2}\\s+did\\b' }],
+          need: [{ label: 'Two questions that start with Did', start: ['did'], n: 2 }, { label: 'Two questions with a question word, then "did": "What did you change?", not "What you changed?"', re: '\\b(what|when|where|why|which|how)\\b(\\s+\\w+){0,2}\\s+did\\b.*\\b(what|when|where|why|which|how)\\b(\\s+\\w+){0,2}\\s+did\\b' }],
           avoid: [
             {
               label: 'After "did", the plain verb',
@@ -1877,7 +1877,6 @@
                 'did anyone noticed',
               ],
             },
-            { label: 'A question word needs "did": "What did you change?"', begins: ['what you changed', 'when it started', 'why it failed', 'where it broke', 'when you pushed', 'what you saw', 'when it failed'] },
             { label: '"who" as the doer needs no "did": "Who changed it?"', any: ['who did changed', 'who did pushed'] },
           ],
           model: 'Did you get an alert? Did anyone check the logs? What did the users see? When did the error start?',
@@ -1897,7 +1896,7 @@
       },
     ],
     check: {
-      title: 'Week 4 checkpoint',
+      title: 'Unit 4 test',
       piece: {
         title: 'The story of one problem at work',
         ask: 'Tell the story of one real problem at work, in the past, in eight sentences or more. Say what happened and what you did: three verbs with -ed. Say how it was, with was or were, and what you found. Say one thing you did not do. End with one question with "did" for your lead.',
@@ -1920,7 +1919,7 @@
           { label: 'No -ed on a verb with its own past form', any: ['sended', 'taked', 'goed', 'writed', 'finded', 'telled', 'thinked', 'forgetted', 'leaved'] },
           { label: '"we were", "they were", "you were"', any: ['we was', 'they was'] },
           { label: '"You were", not "You was"', begins: ['you was'] },
-          { label: '"last night", not "yesterday night"', any: ['yesterday night'] },
+          { label: '"Yesterday night" is a habit: the standard form is "last night"', any: ['yesterday night'] },
         ],
         model: "Last month our login page broke on the test server. Users tapped Sign in, and nothing happened. At first I thought the API was down, but it was fine. I checked the logs and found a wrong URL in the config file. The mistake was mine: I changed that file on Monday, and I didn't test the login after it. I fixed the URL in ten minutes and tested the page on two phones. Then I told the team and added a test for the login. Did we lose any users that morning?",
       },

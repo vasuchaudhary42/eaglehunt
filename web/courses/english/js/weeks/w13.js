@@ -42,7 +42,7 @@
           {
             t: 'build',
             start: 'The search will be faster.',
-            why: 'The "if" half takes the present, even about tomorrow; "will" stays in the other half.',
+            why: 'The "if" half takes the present, even about the future; "will" stays in the other half.',
             steps: [
               {
                 add: 'if we add a cache',
@@ -118,7 +118,7 @@
             'what if the cache is empty',
           ],
           points: [
-            'After "if", use the present, even about tomorrow. "will" goes in the other half: "If we cache it, it will be stale."',
+            'After "if", use the present, even about the future. "will" goes in the other half: "If we cache it, it will be stale."',
             'The other half can also take "might" or "can": "If we rewrite the query, every search might get faster."',
             '"What if" starts a question about a worry, and it takes the present too: "What if the price changes?", not "What if the price will change?"',
             '"Suppose" sets up a case to think through: "Suppose the cache fails. What then?" Use "suppose" or "if", never both: "if suppose" is a common Indian habit that sounds wrong abroad.',
@@ -183,7 +183,7 @@
               k: 'k05',
               t: 'fix',
               wrong: 'If suppose the payment fails, what will the user see?',
-              answers: ['If the payment fails, what will the user see?', 'Suppose the payment fails. What will the user see?', 'What will the user see if the payment fails?'],
+              answers: ['If the payment fails, what will the user see?', 'Suppose the payment fails. What will the user see?', 'What will the user see if the payment fails?', 'If the payment fails, what does the user see?', 'Suppose the payment fails. What does the user see?', 'What does the user see if the payment fails?', 'What if the payment fails? What will the user see?'],
               why: '"if" and "suppose" do the same job. Keep one of them.',
             },
             {
@@ -354,7 +354,7 @@
               answer: 1,
               why: '"two" is the same on both sides, so it is weak. The beat goes on "days" and "weeks".',
             },
-            { t: 'choose', q: 'Which word is strong? "We cache hotels, not prices."', options: ['we', 'not', 'hotels'], answer: 2, why: '"hotels" is set against "prices", so both carry a beat. "we" and "not" are quick.' },
+            { t: 'choose', q: 'Which word carries the main beat? "We cache hotels, not prices."', options: ['cache', 'not', 'hotels'], answer: 2, why: '"hotels" is set against "prices", so both carry the main beats. "cache" is the action for both sides, so it is lighter, and "not" is quick.' },
             {
               t: 'choose',
               q: 'Vikram says, "I was counting milliseconds; you were looking for holes." Which word is stronger?',
@@ -383,7 +383,7 @@
             { label: 'No "suppose if" at the start', begins: ['suppose if'] },
             {
               label: 'No "will" in the if-half',
-              begins: ['if we will', 'if it will', 'if you will', 'if they will', 'if i will', 'what if it will', 'what if we will', 'what if they will', 'what if the price will', 'what if the server will'],
+              begins: ['if we will', 'if it will', 'if they will', 'if i will', 'what if it will', 'what if we will', 'what if they will', 'what if the price will', 'what if the server will'],
             },
           ],
           model: 'We have two options for our image uploads: a queue or a bigger server. If we add a queue, the upload page will answer at once. If we buy a bigger server, it might cost twice as much. What if the queue gets stuck at night? Suppose it stops: the uploads will wait until someone restarts it.',
@@ -422,9 +422,9 @@
               { label: 'Say how long: five minutes', any: ['five minutes', 'five mins'] },
             ],
             avoid: [
-              { label: 'Not "no downside": every choice has one', any: ['no downside', 'no downsides'] },
+              { label: 'Not "no downside": every choice has one', begins: ['no downside', 'no downsides'] },
               { label: '"only" at the end is a habit; say it plainly', any: ['best only'] },
-              { label: 'After "if", use the present: "if a hotel changes"', any: ['if a hotel will', 'if the hotel will', 'if we will'] },
+              { label: 'After "if", use the present: "if a hotel changes"', any: ['if a hotel will', 'if the hotel will'] },
             ],
             bad: ['No downside, the cache is the best.', 'If a hotel will change, the old result will stay.', 'Old results.'],
             why: 'A lead trusts a plan that names its own cost. Say what goes wrong and for how long, with "if" and the present.',
@@ -559,7 +559,7 @@
               t: 'fix',
               wrong: 'Even if we add more servers, but the query will be slow.',
               answers: ['Even if we add more servers, the query will be slow.', 'Even if we add more servers, the query will still be slow.'],
-              why: '"Even if" already joins the two halves. "but" after it is one joining word too many.',
+              why: '"Even if" already joins the two halves. "but" after it is one linking word too many.',
             },
             {
               k: 'k06',
@@ -626,7 +626,7 @@
             w: 'pros and cons',
             pos: 'phrase',
             syl: ['pros', 'and', 'cons'],
-            stress: 0,
+            stress: 2,
             means: 'The good points and the bad points of a choice.',
             ex: ["You've thought about the pros and cons.", "Let's write the pros and cons of both libraries."],
             with: ['weigh the pros and cons', 'the pros and cons of', 'list the pros and cons'],
@@ -656,10 +656,10 @@
             means: 'Worse than all the others: bad, worse, worst.',
             ex: ['And the worst case?', 'In the worst case, we lose speed, not data.'],
             with: ['the worst case', 'worst of all', 'the worst part'],
-            trap: { wrong: 'In worst case, we will roll back.', right: 'In the worst case, we will roll back.', note: '"worst" needs "the" in front: "the worst case". It is one part, with the er sound of "word".' },
+            trap: { wrong: 'In worst case, we will roll back.', right: 'In the worst case, we will roll back.', note: '"worst" needs "the" in front: "the worst case". It is one part, with the vowel of "work": WURST.' },
             quiz: { t: 'fix', wrong: 'In worst case, the user sees the old list.', answers: ['In the worst case, the user sees the old list.'], why: '"worst" picks one out of many, so it takes "the": "in the worst case".' },
             review: [
-              { t: 'choose', q: 'This is the ___ bug of the month.', options: ['worse', 'worst'], answer: 1, why: 'Out of all the bugs of the month, the most bad one is "the worst". "worse" compares two things.' },
+              { t: 'choose', q: 'This is the ___ bug of the month.', options: ['worse', 'worst'], answer: 1, why: 'Out of all the bugs of the month, the one that is worse than all the rest is "the worst". "worse" compares only two things.' },
               { t: 'fill', q: 'In the ___ case, the job runs again at midnight.', answers: ['worst'], why: 'The fixed phrase is "in the worst case".' },
             ],
           },
@@ -692,11 +692,11 @@
             trap: {
               wrong: "Neha doesn't like it also.",
               right: "Neha doesn't like it either.",
-              note: 'With "not", English ends with "either", not "also". Say EI-ther, like "eye", or EE-ther: both are right, and the first part is strong.',
+              note: 'With "not", English ends with "either", not "also". Say EYE-dhuh or EE-dhuh: both are right, and the first part is strong. The "th" is the buzzing one of "this".',
             },
             quiz: { t: 'choose', q: "The test server isn't ready, and staging isn't ready ___.", options: ['also', 'either'], answer: 1, why: 'After "not", the word for "also" is "either", at the end.' },
             review: [
-              { t: 'fix', wrong: "Rohan can't join the call also.", answers: ["Rohan can't join the call either."], why: "With \"not\" (\"can't\"), use \"either\" at the end, not \"also\"." },
+              { t: 'fix', wrong: "Rohan can't join the call also.", answers: ["Rohan can't join the call either.", "Rohan also can't join the call.", "Rohan can't join the call, either."], why: "With \"not\" (\"can't\"), use \"either\" at the end, not \"also\"." },
               {
                 t: 'choose',
                 q: "Kavita: \"I don't like long meetings.\" Vidya: \"I don't ___.\"",
@@ -762,7 +762,7 @@
           min: 4,
           need: [{ label: "The other side: \"If we don't\" (or \"If it doesn't\")", re: '\\bif (we|you|they|i|it|he|she) (do|does) not\\b' }, { label: 'One "even if"', any: ['even if'] }],
           avoid: [
-            { label: 'No "will" in the if-half', begins: ['if we will', 'if it will', 'if you will', 'if they will', 'even if we will', 'even if it will', 'what will happen if it will'] },
+            { label: 'No "will" in the if-half', begins: ['if we will', 'if it will', 'if they will', 'even if we will', 'even if it will', 'what will happen if it will'] },
             { label: 'After "will", the plain verb', any: ['will be wait', 'will be load', 'will be show', 'will be lose', 'will be take', 'will be need'] },
             { label: 'No "but" after an "even if" half', any: ['even if we add it but', 'even if we do it but'] },
           ],
@@ -966,7 +966,7 @@
               k: 'k09',
               t: 'fix',
               wrong: 'If I were you, I will ask Tarun first.',
-              answers: ['If I were you, I would ask Tarun first.', "If I were you, I'd ask Tarun first.", 'If I was you, I would ask Tarun first.'],
+              answers: ['If I were you, I would ask Tarun first.', "If I were you, I'd ask Tarun first.", 'If I was you, I would ask Tarun first.', "If I was you, I'd ask Tarun first.", 'I would ask Tarun first if I were you.', "I'd ask Tarun first if I were you."],
               why: 'Advice with "If I were you" is not real, so the other half takes "would", not "will".',
             },
             {
@@ -1052,7 +1052,7 @@
           {
             id: 'rush',
             w: 'rush',
-            pos: 'noun and verb',
+            pos: 'noun, verb',
             syl: ['rush'],
             stress: 0,
             means: 'A hurry: doing something too fast, without enough care.',
@@ -1061,7 +1061,7 @@
             trap: { wrong: 'Do not do it in rush.', right: 'Do not do it in a rush.', note: '"in a rush" needs "a". Or use the verb: "Do not rush it." It is one part, with the u of "bus".' },
             quiz: { t: 'choose', q: 'We fixed it ___, and it broke again.', options: ['in rush', 'in a rush'], answer: 1, why: 'The phrase is "in a rush", always with "a".' },
             review: [
-              { t: 'fix', wrong: 'Please do not merge it in rush.', answers: ['Please do not merge it in a rush.', 'Please do not rush the merge.'], why: '"in a rush" needs "a". The verb works too: "do not rush the merge".' },
+              { t: 'fix', wrong: 'Please do not merge it in rush.', answers: ['Please do not merge it in a rush.', 'Please do not rush the merge.', 'Please do not rush it.'], why: '"in a rush" needs "a". The verb works too: "do not rush the merge".' },
               { t: 'choose', q: 'Which one is right?', options: ['I am in rush today.', 'I am in a rush today.'], answer: 1, why: '"in a rush" always takes "a".' },
             ],
           },
@@ -1143,7 +1143,7 @@
           min: 4,
           need: [{ label: '"if" with the past form: had, were or knew', re: '\\bif (i|we|you|they|it|he|she) (had|were|knew)\\b' }, { label: '"would", written in full once', any: ['would'] }],
           avoid: [
-            { label: 'No "would" right after "if"', any: ['if i would', 'if we would'] },
+            { label: 'No "would" in the if-half at the start of a sentence', begins: ['if i would', 'if we would'] },
             { label: '"If I were you" takes would, not will', any: ['were you i will', 'was you i will'] },
             { label: '"I wish" takes the past form', any: ['i wish i have', 'i wish we have', 'i wish i know'] },
           ],
@@ -1181,7 +1181,7 @@
               { label: 'Say the cost: slower', any: ['slow', 'slower', 'longer', 'wait', 'speed'] },
             ],
             avoid: [
-              { label: 'Not "not possible": say what it would cost', any: ['not possible', 'impossible'] },
+              { label: 'Not "not possible": say what it would cost', any: ['not possible', 'is impossible'] },
               { label: '"would rather" takes the plain verb, with no "to"', any: ['rather to'] },
             ],
             bad: ['Not possible, it will be very slow.', 'It will be slow only.', 'I would rather to send them live, it is not possible.'],
@@ -1214,7 +1214,7 @@
               answer: 1,
               why: "He says: \"I wouldn't cache the prices at all. I'd rather send them live with each search.\"",
             },
-            { t: 'choose', q: 'Who was listening from the next desk?', options: ['Kavita', 'Varsha', 'Neha'], answer: 2, why: 'The story says: "Neha was listening from the next desk."' },
+            { t: 'choose', q: 'What would Vikram do if he had no answer for Tarun?', options: ['Give his best guess, so that he sounds sure', 'Say he does not know yet, then find the answer', 'Ask Sam the same question on a call'], answer: 1, why: "He says: \"I'd say I don't know yet, and then I'd find the answer.\" Tarun would rather hear that than a guess." },
           ],
         },
         pattern: {
@@ -1313,7 +1313,7 @@
             {
               k: 'k06',
               t: 'choose',
-              q: "\"Would you work on the weekend for the release?\" \"No, I ___. I'd rather finish it on Friday.\"",
+              q: "\"Would you work this weekend for the release?\" \"No, I ___. I'd rather finish it on Friday.\"",
               options: ["wouldn't", "don't", "didn't"],
               answer: 0,
               why: "A short answer keeps the word the question used: \"Would you...?\" \"No, I wouldn't.\"",
@@ -1354,7 +1354,7 @@
           {
             id: 'rather',
             w: 'rather',
-            pos: 'word for a choice',
+            pos: 'adverb',
             syl: ['ra', 'ther'],
             stress: 0,
             means: "Used in \"I'd rather\" to give your choice between two things.",
@@ -1363,7 +1363,7 @@
             trap: {
               wrong: 'I would rather to wait for the tests.',
               right: "I'd rather wait for the tests.",
-              note: "After \"I'd rather\" comes the plain verb, with no \"to\". To say no: \"I'd rather not\". The first part is strong, RA-ther: British speakers use the \"a\" of \"father\", Americans the \"a\" of \"cat\".",
+              note: "After \"I'd rather\" comes the plain verb, with no \"to\". To say no: \"I'd rather not\". The first part is strong: RAH-dhuh, with the buzzing \"th\" of \"this\". British speakers use the \"a\" of \"father\", Americans the \"a\" of \"cat\".",
             },
             quiz: {
               t: 'fix',
@@ -1401,7 +1401,7 @@
               {
                 t: 'fix',
                 wrong: 'The payment page is live from last week.',
-                answers: ['The payment page has been live since last week.', 'The payment page went live last week.'],
+                answers: ['The payment page has been live since last week.', 'The payment page went live last week.', 'The payment page has been live for a week.'],
                 why: 'From a past point to now takes "has been ... since". Or say when it happened: "went live last week".',
               },
               { t: 'choose', q: 'Kavita: "The new search goes ___ on Tuesday."', options: ['live', 'alive'], answer: 0, why: '"go live" means real users start to use it. "alive" is for people and animals.' },
@@ -1513,7 +1513,7 @@
           need: [{ label: 'A question with "would" before the person', re: '\\bwould (you|it|we|they|he|she|the)\\b' }, { label: '"rather" for your choice', any: ['rather'] }],
           avoid: [
             { label: 'In a question, "would" comes before the person', begins: ['what you would', 'how you would', 'where you would', 'why you would', 'when you would'] },
-            { label: 'No "would" right after "if"', any: ['if i would', 'if we would'] },
+            { label: 'No "would" in the if-half at the start of a sentence', begins: ['if i would', 'if we would'] },
             { label: '"rather" takes the plain verb, with no "to"', any: ['rather to'] },
           ],
           model: "Would it be fine to add the change in the next release? If it had to be in this one, I would add it but keep it off for most users. I would also ask Vidya for one extra day of tests. I'd rather move the release by two days than ship it with no tests.",
@@ -1679,7 +1679,7 @@
               k: 'k05',
               t: 'fix',
               wrong: "Unless you don't run the migration, the app will crash.",
-              answers: ['Unless you run the migration, the app will crash.', "If you don't run the migration, the app will crash."],
+              answers: ['Unless you run the migration, the app will crash.', "If you don't run the migration, the app will crash.", 'The app will crash unless you run the migration.', "The app will crash if you don't run the migration."],
               why: '"unless" already means "if not". A second "not" turns the sentence round: the app would crash because you ran it.',
             },
             {
@@ -1719,7 +1719,7 @@
           {
             id: 'unless',
             w: 'unless',
-            pos: 'joining word',
+            pos: 'conjunction',
             syl: ['un', 'less'],
             stress: 1,
             means: 'If not; except when.',
@@ -1735,7 +1735,7 @@
               {
                 t: 'fix',
                 wrong: 'Unless the build does not fail, we can deploy tonight.',
-                answers: ['Unless the build fails, we can deploy tonight.', 'If the build does not fail, we can deploy tonight.'],
+                answers: ['Unless the build fails, we can deploy tonight.', 'If the build does not fail, we can deploy tonight.', 'We can deploy tonight unless the build fails.', 'We can deploy tonight if the build does not fail.'],
                 why: 'Keep one "not" only: "unless the build fails", or "if the build does not fail".',
               },
               { t: 'stress', w: 'unless', syl: ['un', 'less'], answer: 1 },
@@ -1815,7 +1815,7 @@
             trap: {
               wrong: 'All the builds passed accept the last one.',
               right: 'All the builds passed except the last one.',
-              note: '"except" means "not including". "accept" means to say yes to something: "accept the invite". They sound close, so listen to the start: ik-SEPT and uk-SEPT. Both are strong on the second part.',
+              note: '"except" means "not including". "accept" means to say yes to something: "accept the invite". They sound close, so listen to the start: ik-SEPT for "except", uhk-SEPT for "accept". Both are strong on the second part.',
             },
             quiz: { t: 'choose', q: 'Everyone ___ Tarun joined the call.', options: ['except', 'accept'], answer: 0, why: 'Tarun is the one person not on the call, so "except".' },
             review: [
@@ -2090,14 +2090,14 @@
               k: 'k05',
               t: 'fix',
               wrong: 'Take a backup in case the migration will fail.',
-              answers: ['Take a backup in case the migration fails.'],
+              answers: ['Take a backup in case the migration fails.', 'Take a backup in case the migration should fail.'],
               why: '"in case" takes the present, like every condition word: "in case the migration fails". You take the backup now, before anything fails.',
             },
             {
               k: 'k06',
               t: 'fix',
               wrong: "We won't go live unless the load test doesn't pass.",
-              answers: ["We won't go live unless the load test passes.", "We won't go live if the load test doesn't pass."],
+              answers: ["We won't go live unless the load test passes.", "We won't go live if the load test doesn't pass.", "Unless the load test passes, we won't go live.", "If the load test doesn't pass, we won't go live."],
               why: '"unless" already means "if not". With a second "not", you go live only when the test fails.',
             },
             { k: 'k07', t: 'dictate', say: "Unless it's urgent, we'll revisit it after the release.", why: "\"unless\" with the present \"it's\", and \"we'll\" in the other half." },
@@ -2114,14 +2114,14 @@
               k: 'k09',
               t: 'fix',
               wrong: 'If I would have the logs, I would know the cause.',
-              answers: ['If I had the logs, I would know the cause.', "If I had the logs, I'd know the cause."],
+              answers: ['If I had the logs, I would know the cause.', "If I had the logs, I'd know the cause.", 'I would know the cause if I had the logs.', "I'd know the cause if I had the logs."],
               why: '"would" never goes after "if". The past "had" goes there, and "would" stays in the other half.',
             },
             {
               k: 'k10',
               t: 'fix',
               wrong: 'What you would do if the cache will fail during the release?',
-              answers: ['What would you do if the cache failed during the release?', 'What will you do if the cache fails during the release?'],
+              answers: ['What would you do if the cache failed during the release?', 'What will you do if the cache fails during the release?', 'What would you do if the cache fails during the release?'],
               why: 'In a question, "would" comes before "you". After "if", no "will": "failed" with "would", or "fails" with "will".',
             },
           ],
@@ -2130,7 +2130,7 @@
           {
             id: 'long-term',
             w: 'long-term',
-            pos: 'describing word',
+            pos: 'adjective',
             syl: ['long', 'term'],
             stress: 1,
             means: 'Planned for, or lasting, a long time into the future.',
@@ -2164,7 +2164,7 @@
             quiz: {
               t: 'fix',
               wrong: 'Let us revert back to this point next week.',
-              answers: ['Let us revisit this point next week.', 'Let us come back to this point next week.'],
+              answers: ['Let us revisit this point next week.', 'Let us come back to this point next week.', 'Let us return to this point next week.', 'Let us get back to this point next week.'],
               why: 'To look at a point again later is to "revisit" it, or "come back to" it. "revert" means undo, as with a commit.',
             },
             review: [
@@ -2211,7 +2211,7 @@
           {
             id: 'short-term',
             w: 'short-term',
-            pos: 'describing word',
+            pos: 'adjective',
             syl: ['short', 'term'],
             stress: 1,
             means: 'For now, or for a short time; not the final answer.',
@@ -2219,8 +2219,8 @@
             with: ['a short-term fix', 'in the short term', 'a short-term goal'],
             trap: {
               wrong: 'This cache is a fix for time being.',
-              right: 'This cache is a short-term fix.',
-              note: '"for time being" misses a word: the phrase is "for the time being". Shorter still: "a short-term fix". Like "long-term", it takes a hyphen before a thing ("a short-term fix"), none after "in the" ("in the short term"). The beat moves the same way: short-TERM alone, but "a SHORT-term fix".',
+              right: 'This cache is a fix for the time being.',
+              note: '"for time being" misses a word: the phrase is "for the time being". Shorter and clearer: "This cache is a short-term fix." Like "long-term", it takes a hyphen before a thing: "a short-term fix". After "in the" it takes none: "in the short term". The beat moves the same way: short-TERM alone, but "a SHORT-term fix".',
             },
             quiz: { t: 'choose', q: 'Which one is right?', options: ['Keep the old page for time being.', 'Keep the old page for the time being.'], answer: 1, why: 'The phrase is "for the time being", with "the". It means "for now".' },
             review: [
@@ -2288,7 +2288,7 @@
             { label: '"would" written in full once', any: ['would'] },
           ],
           avoid: [
-            { label: 'No "will" or "would" right after "if"', begins: ['if it will', 'if we will', 'if you will', 'if they will', 'if i would', 'if we would', 'if it would'] },
+            { label: 'No "will" or "would" right after "if"', begins: ['if it will', 'if we will', 'if they will', 'if i would', 'if we would', 'if it would'] },
             { label: 'The present after "unless" and "as long as"', any: ['as long as it will', 'as long as we will', 'as long as you will', 'unless it will', 'unless we will', 'unless you will'] },
             { label: 'No second "not" after "unless"', any: ['unless it does not', 'unless we do not', 'unless you do not', 'unless they do not'] },
           ],
@@ -2313,7 +2313,7 @@
       },
     ],
     check: {
-      title: 'Week 13 checkpoint',
+      title: 'Unit 13 test',
       piece: {
         title: 'Two options and your choice',
         ask: "Think of a real choice in your work: a tool, a library, a fix or a design. Write eight sentences or more for the person who decides. Name the two options. Say what will happen if you take the first one, and what will happen if you don't. Ask one \"What if...?\" and answer it. Say what you would do if things were different (\"If we had...\", \"If I were you...\"), and write \"would\" in full at least once. Give one condition with \"unless\" and one with \"as long as\". End with your choice.",
@@ -2329,9 +2329,10 @@
         avoid: [
           { label: '"If" or "Suppose", never both', any: ['if suppose', 'suppose if'] },
           { label: 'No second "not" after "unless"', any: ['unless you do not', 'unless we do not', 'unless it does not', 'unless they do not'] },
-          { label: 'No "will" or "would" right after "if" or "as long as"', any: ['if i would', 'if we would', 'if it would', 'if it will', 'if we will', 'if you will', 'as long as it will', 'as long as we will'] },
+          { label: 'No "will" or "would" in an if-half that starts a sentence', begins: ['if i would', 'if we would', 'if it would', 'if it will', 'if we will'] },
+          { label: 'The present after "as long as", never "will"', any: ['as long as it will', 'as long as we will'] },
           { label: '"rather" takes the plain verb; "If I were you, I would"', any: ['would rather to', 'i was you i will', 'were you i will'] },
-          { label: 'A price is high or low; "cost", not "costed"', any: ['costed', 'the price is costly', 'the price is expensive'] },
+          { label: 'A price is high or low; "cost", not "costed"', any: ['it costed', 'costed us', 'costed more', 'costed a lot', 'the price is costly', 'the price is expensive'] },
           { label: '"in the worst case", "urgently"', any: ['in worst case', 'on urgent basis'] },
         ],
         model: "We have two options for the charts on our dashboard: a small library we already know, or a big one with every kind of chart. If we take the small library, we will finish the page this week. If we don't, the page will need two more weeks. What if the client asks for a new kind of chart later? Then we can add the big library for that one page. If we had a bigger team, I would try the big library now. If I were you, I would still keep the page small. We won't change the library unless the client asks for more charts. As long as the page stays fast, the small library is enough. So my choice is the small library, and we'll revisit it in June.",

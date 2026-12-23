@@ -16,7 +16,7 @@
           { text: 'I *joined the *team *two *months ago.', note: 'Four beats. "I", "the" and "ago" are quick and quiet.' },
           { text: 'I *work ~on the *search page | ~of a *travel app.', note: '"on the" and "of a" take almost no time.' },
           { text: 'My *manager is *Vivian *West.', note: 'A name is always strong, and the last strong word is the strongest.' },
-          { text: "I'm *better ~at *asking *questions | than I *was ~in *January.", note: 'A long sentence, but only six beats.' },
+          { text: "I'm *better ~at *asking *questions | than I *was ~in *January.", note: 'A long sentence, but only five beats.' },
         ],
       },
       pause: {
@@ -73,15 +73,12 @@
           names: ['Vikram', 'Vidya'],
           text: [
             'On *Monday | Vikram *reads his first *draft | to *Vidya.',
-            'It *takes | three *minutes.',
-            '"*Shorter is *better," | she says.',
-            '"This *sentence | is *clearer than that *one, | and your *start | is *stronger than your *end."',
-            '"The *middle | is quite *slow."',
-            'Vikram *cuts | five *lines | and *reads it again.',
-            '"Is it *easier | to *follow now?"',
-            '"*Much easier. | *Compare it | with your first *day: | you sound more *confident | than in *January."',
+            'It *takes | three *minutes, | and she *listens | to the *end.',
+            '"*Shorter is *better," | she says. | "This *sentence | is *clearer than that *one, | and your *start | is *stronger than your *end. | The *middle | is quite *slow."',
+            'Vikram *cuts | five *lines | and *tries again. | "Is it *easier | to *follow now?"',
+            '"*Much easier. | *Compare it | with your first *day here: | you sound more *confident | than in *January."',
             '"I was more *nervous | *then."',
-            '"You were *worse than me, | and *I was *bad."',
+            '"You were *worse than me," | Vidya says, | "and *I was *bad."',
             'They both *laugh.',
           ],
           questions: [
@@ -99,8 +96,8 @@
           inText: ['Shorter is better', 'This sentence is clearer than that one', 'your start is stronger than your end', 'Is it easier to follow now', 'you sound more confident than in January', 'You were worse than me'],
           points: [
             'To compare two things, add -er to a short word and put "than" after it: "The new page is faster than the old one."',
-            'A long word does not change. Put "more" in front of it: "more confident", "more stable". Never both: "more faster" is wrong.',
-            'When a word ends in -y, the y changes to i: "easy, easier", "busy, busier". So "more easy" is wrong too.',
+            'A longer word, of two parts or more, does not change. Put "more" in front of it: "more confident", "more stable", "more useful". Never both: "more faster" is wrong.',
+            'A two-part word that ends in -y still takes -er, and the y changes to i: "easy, easier", "busy, busier". So say "easier", not "more easy".',
             'Two common words change completely: "good, better" and "bad, worse". "better" already compares, so never say "more better".',
             'A few words take "to", not "than": "He is senior to me." "I am junior to Kavita."',
           ],
@@ -153,7 +150,7 @@
             },
             { k: 'k03', t: 'fill', q: 'This query is ___ than the old one. (slow)', answers: ['slower'], why: '"slow" is a short word: add -er.' },
             { k: 'k04', t: 'fill', q: 'The new dashboard is ___ than the old one. (useful)', answers: ['more useful'], why: '"useful" is a long word, so it stays as it is and takes "more" in front.' },
-            { k: 'k05', t: 'fix', wrong: 'The staging server is more faster than production.', answers: ['The staging server is faster than production.'], why: '"faster" already compares. Adding "more" says it twice.' },
+            { k: 'k05', t: 'fix', wrong: 'The staging server is more faster than production.', answers: ['The staging server is faster than production.', 'The staging server is much faster than production.'], why: '"faster" already compares. Adding "more" says it twice. To make it stronger, say "much faster".' },
             {
               k: 'k06',
               t: 'order',
@@ -183,7 +180,7 @@
           {
             id: 'than',
             w: 'than',
-            pos: 'word for comparing',
+            pos: 'conjunction',
             syl: ['than'],
             stress: 0,
             means: 'The word after a comparing word, before the second thing: "faster than the old one".',
@@ -192,7 +189,7 @@
             trap: {
               wrong: 'The new page is better then the old one.',
               right: 'The new page is better than the old one.',
-              note: '"than" compares two things. "then" is about time: "Test it, then push it." In a sentence "than" is weak and quick, like "thn". It is one part.',
+              note: '"than" compares two things. "then" is about time: "Test it, then push it." In a sentence "than" is weak and quick: "dhuhn". It is one part.',
             },
             quiz: { t: 'choose', q: 'The fix is smaller ___ I expected.', options: ['then', 'than'], answer: 1, why: 'You compare the fix with what you expected, so it is "than".' },
             review: [
@@ -204,7 +201,7 @@
             id: 'easy',
             w: 'easy',
             forms: ['easier', 'easiest'],
-            pos: 'describing word',
+            pos: 'adjective',
             syl: ['eas', 'y'],
             stress: 0,
             means: 'Not hard; you can do it without much effort.',
@@ -213,7 +210,7 @@
             trap: {
               wrong: 'The new flow is more easy than the old one.',
               right: 'The new flow is easier than the old one.',
-              note: '"easy" becomes "easier", never "more easy". Say "easy to say", not "easy for saying". The first part is strong, EA-sy, with a z sound in the middle.',
+              note: '"easy" becomes "easier", never "more easy". Say "easy to say", not "easy for saying". The first part is strong, with a z sound in the middle: EE-zee.',
             },
             quiz: { t: 'choose', q: 'Version two is ___ to test.', options: ['more easy', 'easier'], answer: 1, why: 'When a word ends in -y, it changes to -ier: easier.' },
             review: [
@@ -224,13 +221,13 @@
           {
             id: 'confident',
             w: 'confident',
-            pos: 'describing word',
+            pos: 'adjective',
             syl: ['con', 'fi', 'dent'],
             stress: 0,
             means: 'Sure of yourself and your work; not nervous.',
             ex: ['You sound more confident than in January.', 'I am confident about the release date.'],
             with: ['confident about', 'feel confident', 'sound confident'],
-            trap: { wrong: 'I am confident on my code.', right: 'I am confident about my code.', note: 'You are confident "about" a thing. And say "I am confident", not "I am having confidence". The first part is strong: CON-fi-dent.' },
+            trap: { wrong: 'I am confident on my code.', right: 'I am confident about my code.', note: 'You are confident "about" a thing, or "in" a person or a fix, never "on". And say "I am confident", not "I am having confidence". The first part is strong: CON-fi-dent.' },
             quiz: {
               t: 'fix',
               wrong: 'I am having confidence in this fix.',
@@ -238,7 +235,7 @@
               why: 'Confidence is not an action going on now. Say "I am confident".',
             },
             review: [
-              { t: 'choose', q: 'Are you ___ the numbers for the demo?', options: ['confident on', 'confident about'], answer: 1, why: 'You are confident "about" a thing, never "on" it.' },
+              { t: 'choose', q: 'Are you ___ the numbers for the demo?', options: ['confident on', 'confident about', 'confident at'], answer: 1, why: 'You are confident "about" a thing, never "on" or "at" it.' },
               { t: 'stress', w: 'confident', syl: ['con', 'fi', 'dent'], answer: 0 },
             ],
           },
@@ -272,7 +269,7 @@
           {
             id: 'quite',
             w: 'quite',
-            pos: 'word that softens',
+            pos: 'adverb',
             syl: ['quite'],
             stress: 0,
             means: 'Fairly; more than a little, but not very.',
@@ -297,12 +294,12 @@
               q: 'Which word is quick and quiet? "Your start is stronger than your end."',
               options: ['start', 'than', 'end'],
               answer: 1,
-              why: '"than" is a small word, so it is weak: "thn". "start" and "end" carry the message.',
+              why: '"than" is a small word, so it is weak: "dhuhn". "start" and "end" carry the message.',
             },
             { t: 'choose', q: 'Which word is weak? "The middle is quite slow."', options: ['middle', 'slow', 'is'], answer: 2, why: '"is" only joins the words. "middle" and "slow" carry the message.' },
             { t: 'choose', q: 'Which word carries the beat? "I was more nervous then."', options: ['was', 'nervous', 'more'], answer: 1, why: '"more" only points to the next word. The meaning is in "nervous".' },
             { t: 'choose', q: 'In "The build is not ready", is "not" strong or weak?', options: ['strong', 'weak'], answer: 0, why: '"not" turns the whole message round, so it is always strong.' },
-            { t: 'choose', q: 'In "Compare it with your first day", is "with" strong or weak?', options: ['strong', 'weak'], answer: 1, why: '"with" is a small joining word. It is quick: "wth".' },
+            { t: 'choose', q: 'In "Compare it with your first day", is "with" strong or weak?', options: ['strong', 'weak'], answer: 1, why: '"with" only joins "compare" to "your first day", so it is quick and quiet.' },
             { t: 'stress', w: 'to Vidya', syl: ['to', 'Vidya'], answer: 1 },
             { t: 'stress', w: 'than in January', syl: ['than', 'in', 'January'], answer: 2 },
           ],
@@ -312,10 +309,13 @@
           title: 'Then and now',
           ask: 'Compare two things in your work: an old tool and a new one, or your first month and now. Write four sentences, and use "than" in at least two of them.',
           min: 4,
-          need: [{ label: 'Two comparisons with "than"', re: '(\\b(\\w+er|more \\w+|better|worse) than\\b.*){2}' }],
+          need: [{ label: 'Two comparisons with "than"', re: '(\\b(\\w+er|more \\w+|less \\w+|better|worse|less|more) than\\b.*){2}' }],
           avoid: [
             { label: 'No "more" before an -er word or before "better"', any: ['more better', 'more faster', 'more easier', 'more easy', 'more worse', 'more quicker', 'more slower', 'more clearer'] },
-            { label: '"than" compares; "then" is about time', any: ['better then', 'faster then', 'easier then', 'worse then', 'slower then', 'clearer then'] },
+            {
+              label: '"than" compares; "then" is about time',
+              any: ['better then the', 'faster then the', 'easier then the', 'worse then the', 'slower then the', 'clearer then the', 'better then before', 'faster then before', 'easier then before', 'clearer then before', 'better then my', 'faster then my', 'easier then my', 'better then in', 'easier then in', 'more then'],
+            },
           ],
           model: 'Our new build tool is faster than the old one. A full build takes four minutes, not ten. The logs are also clearer than before. Code review is easier for me now than in my first month, and I feel more confident.',
         },
@@ -324,12 +324,12 @@
           intro: 'Vidya told Vikram where his talk is stronger. Now say where you are stronger, in three lines.',
           frames: [
             ["I'm better at ", { slot: 'me-better-at', ph: 'backend code', w: 18 }, ' than ', { slot: 'me-better-than', ph: 'at front-end design', w: 18 }, '.'],
-            ['Today ', { slot: 'me-easier', ph: 'code review', w: 16 }, ' is easier for me than in my first month.'],
+            ['These days ', { slot: 'me-easier', ph: 'code review', w: 16 }, ' is easier for me than in my first month.'],
             ['My stand-up updates are ', { pick: 'me-clearer', options: ['clearer', 'shorter', 'better'] }, ' than before.'],
           ],
           secs: 35,
           checklist: ['I said "better", "easier" and "clearer" with no "more" in front', '"than" was quick and weak, and the thing after it was strong', 'I said each line in one go, then stopped'],
-          model: "I'm better at backend code than at front-end design. Today code review is easier for me than in my first month. My stand-up updates are clearer than before.",
+          model: "I'm better at backend code than at front-end design. These days code review is easier for me than in my first month. My stand-up updates are clearer than before.",
         },
       },
       {
@@ -395,7 +395,7 @@
               },
             ],
             avoid: [
-              { label: 'Pick one skill, not "everything" or "all"', any: ['everything', 'all technologies', 'all skills', 'all of them'] },
+              { label: 'Pick one skill, not "everything" or "all"', any: ['skill is everything', 'at everything', 'in everything', 'sql everything', 'know everything', 'all technologies', 'all the technologies', 'all skills'] },
               {
                 label: 'A skill takes "at": "good at React", not "good in React"',
                 any: [
@@ -451,15 +451,11 @@
           title: 'The best part',
           names: ['Vikram', 'Kavita'],
           text: [
-            'On *Tuesday | Vikram *asks *Kavita | for *help.',
-            '"What is the most *important part | of an *introduction?"',
-            '"The *clearest part: | your *work now."',
-            '"The *best introductions | are the *shortest."',
-            '"Your *draft | is the *same as | most first *drafts: | much too *long."',
-            'Vikram *laughs. | "And my *strongest *skill?"',
-            '"What are you *proud of? | Say it in *one line."',
-            '"Your *favourite part of the job | is a good *start, | and your *role | comes *before it."',
-            '"*So: | my *role, | the *best part, | the *proudest moment."',
+            'On *Tuesday | Vikram *asks *Kavita | for *help. | "What is the most *important part | of an *introduction?"',
+            '"The *clearest part: | your *work now," | she says. | "The *best introductions | are the *shortest. | Your *draft | is the *same as | most first *drafts: | much too *long."',
+            'Vikram *laughs. | "And my *strongest *skill? | Where does *that go?"',
+            '"What are you *proud of? | Say it in *one line. | Your *favourite part of the job | is a good *start, | and your *role | comes *before it."',
+            'He *writes it down. | "*So: | my *role, | the *best part, | the *proudest moment."',
             'Kavita *nods. | "In *that order, | and *slowly."',
           ],
           questions: [
@@ -482,10 +478,10 @@
           right: 'She is the most experienced in the team. This is much better. It is the same as the old one. I am good at Java.',
           inText: ['the most important part of an introduction', 'The clearest part', 'The best introductions are the shortest', 'the same as most first drafts', 'my strongest skill', 'the proudest moment'],
           points: [
-            'To pick one out of many, use "the" with -est or "the most": "the fastest query", "the most experienced developer". Never drop "the".',
+            'To pick one out of many, use "the" with -est or "the most": "the fastest query", "the most experienced developer". Before the thing it describes, "the" is never dropped.',
             'Then name the group with "in" or "of": "the best in the team", "the best of all". Never "the best from all".',
             'To make a comparing word stronger, put "much" or "a bit" in front: "much better", "a bit faster". Never "very better".',
-            'For no difference, say "the same as" or "as fast as": "It is the same as the old one." Never "same like".',
+            'For no difference, say "the same as" or "as fast as": "It is the same as the old one." Many of us say "same like". That is a habit, not the standard form.',
             'A skill takes "at": "good at Java", "better at testing". To ask, start with which or who: "Who is the best at SQL?"',
           ],
           anim: {
@@ -530,7 +526,7 @@
             { k: 'k02', t: 'choose', q: 'The new version is ___ better than the old one.', options: ['very', 'much', 'more'], answer: 1, why: '"much" makes "better" stronger. "very" and "more" never stand before "better".' },
             { k: 'k03', t: 'fill', q: 'Which server is the ___? (slow)', answers: ['slowest'], why: 'One out of many: "the" and -est. slow, slowest.' },
             { k: 'k04', t: 'place', words: ['This', 'is', 'the', 'fastest', 'build', 'the', 'month.'], gap: 5, word: 'of', options: ['from', 'of', 'on'], why: 'After "the fastest" the group takes "of" or "in", never "from".' },
-            { k: 'k05', t: 'fix', wrong: 'The new screen is same like the old one.', answers: ['The new screen is the same as the old one.'], why: 'It is always "the same as". "same like" is not English.' },
+            { k: 'k05', t: 'fix', wrong: 'The new screen is same like the old one.', answers: ['The new screen is the same as the old one.', 'The new screen is the same as the old screen.', 'The new screen is like the old one.', 'The new screen is just like the old one.'], why: 'The standard form is "the same as". "same like" is a habit that sounds odd outside India.' },
             {
               k: 'k06',
               t: 'order',
@@ -560,7 +556,7 @@
           {
             id: 'same',
             w: 'same',
-            pos: 'describing word',
+            pos: 'adjective',
             syl: ['same'],
             stress: 0,
             means: 'Not different; exactly like another thing.',
@@ -569,7 +565,7 @@
             trap: {
               wrong: 'The staging data is same like production.',
               right: 'The staging data is the same as production.',
-              note: 'Always "the same", and then "as": never "like" or "to". It is one part, with a long "ay" in the middle.',
+              note: 'Always "the same", and then "as", not "like" or "to". It is one part, and it rhymes with "name".',
             },
             quiz: { t: 'choose', q: 'This bug is ___ the one from Monday.', options: ['same like', 'the same as', 'same to'], answer: 1, why: '"the same" always takes "the", and then "as".' },
             review: [
@@ -603,7 +599,7 @@
             id: 'proud',
             w: 'proud',
             forms: ['proudest'],
-            pos: 'describing word',
+            pos: 'adjective',
             syl: ['proud'],
             stress: 0,
             means: "Pleased about good work: your own, or your team's.",
@@ -619,7 +615,7 @@
           {
             id: 'favourite',
             w: 'favourite',
-            pos: 'describing word',
+            pos: 'adjective',
             syl: ['fa', 'vour', 'ite'],
             stress: 0,
             means: 'The one you like best.',
@@ -628,7 +624,7 @@
             trap: {
               wrong: 'My most favourite part is testing.',
               right: 'My favourite part is testing.',
-              note: '"favourite" already means "liked best", so never add "most". Say it in two quick parts, FAY-vrit: the first part is strong.',
+              note: '"favourite" already means "liked best", so careful speakers add no "most". The first part is strong, and the middle part almost disappears: FAY-vuh-rit, or quickly FAY-vrit.',
             },
             quiz: { t: 'fix', wrong: 'Code review is my most favourite task.', answers: ['Code review is my favourite task.'], why: '"favourite" already means "liked best". "most" says it twice.' },
             review: [
@@ -688,7 +684,7 @@
             { label: '"much better", not "very better"', any: ['very better', 'very faster', 'very easier', 'very worse'] },
             { label: '"the same as", not "same like"', any: ['same like'] },
             { label: '"good at" a skill, not "good in"', any: ['good in java', 'good in react', 'good in sql', 'good in python', 'good in node', 'good in coding', 'good in testing', 'good in backend', 'good in front end', 'good in frontend', 'good in all', 'good in everything', 'good in design', 'good in databases', 'good in apis', 'good in aws', 'good in cloud'] },
-            { label: 'No "most" before "favourite", and "proud of"', any: ['most favourite', 'proud on', 'proud for'] },
+            { label: 'No "most" before "favourite", and "proud of"', any: ['most favourite', 'proud on', 'proud for my', 'proud for the', 'proud for this', 'proud for our', 'proud for that'] },
           ],
           model: 'The best part of my job is the search page. The hardest part is the speed on old phones. My strongest skill is clear writing, and I am proud of my notes. I am good at front-end work, but I want to be better at SQL.',
         },
@@ -747,13 +743,11 @@
           names: ['Vivian', 'Kavita', 'Valsad', 'Surat'],
           text: [
             'It is *Wednesday, | and *Vivian reads the *draft | with a *pencil.',
-            'She *crosses out | the *first word | and *writes: | "*Kavita and I fixed it."',
-            "\"And this one: | 'We built the *search page.' | *Who built it?\"",
+            'She *crosses out | "Me and Kavita" | and *writes: | "*Kavita and I fixed it."',
+            "Then she *taps another line. | \"'We built the *search page.' | *Who built it?\"",
             '"*I did. | It is *mine. | I built it on my *own."',
-            '"Then say *I. | The *work is *yours."',
-            '"Now, | your *background."',
-            "\"I'm from *Valsad. | My home *town is *small, | and my *parents live there.\"",
-            '"I have a *degree | in computer *science, | and I *graduated | from a college in *Surat."',
+            '"Then say *I. | The *work is *yours. | Now, | your *background."',
+            "\"I'm from *Valsad. | My home *town is *small, | and my *parents live there. | I have a *degree | in computer *science, | and I *graduated | from a college in *Surat.\"",
             '"*Good," | she says. | "That part is *yours | *too."',
           ],
           questions: [
@@ -772,7 +766,7 @@
           points: [
             'Use "I" when you do the action and "me" when you get it: "I sent the file", "Kavita sent it to me".',
             'With two people, take the other person away and listen: "Kavita and I fixed it" (I fixed it), "She told Kavita and me" (she told me).',
-            'Put yourself second: "Kavita and I", never "Me and Kavita" or "Myself and Kavita".',
+            'Put yourself second: "Kavita and I". "Me and Kavita fixed it" is heard in casual talk, but not in an interview or an email. "Myself and Kavita" is a habit to drop.',
             '"my" needs a thing after it, and "mine" stands alone: "my laptop", "This laptop is mine", "a friend of mine".',
             'Use "myself" only when you do it to yourself or with no help: "I taught myself React", "I did it myself". Never "Please contact myself".',
           ],
@@ -834,7 +828,7 @@
               k: 'k10',
               t: 'fix',
               wrong: 'Joseph told to Kavita and I about the bug.',
-              answers: ['Joseph told Kavita and me about the bug.'],
+              answers: ['Joseph told Kavita and me about the bug.', 'Joseph told me and Kavita about the bug.'],
               why: 'You tell a person with no "to". And take Kavita away: "Joseph told me", so it is "Kavita and me", with you second.',
             },
           ],
@@ -843,7 +837,7 @@
           {
             id: 'own',
             w: 'own',
-            pos: 'describing word',
+            pos: 'adjective',
             syl: ['own'],
             stress: 0,
             means: 'Belonging to you and to nobody else. "On my own" means alone, with no help.',
@@ -856,7 +850,7 @@
                 t: 'fix',
                 wrong: 'Meera set up the server by her own.',
                 answers: ['Meera set up the server on her own.', 'Meera set up the server by herself.'],
-                why: 'It is "on her own" or "by herself". "by her own" is not English.',
+                why: 'The two phrases are "on her own" and "by herself". "by her own" mixes them up.',
               },
               { t: 'fill', q: 'Nobody helped me. I did it on my ___.', answers: ['own'], why: '"on my own" means alone, with no help.' },
             ],
@@ -870,7 +864,7 @@
             means: 'Your studies and your earlier jobs: the story behind your work today.',
             ex: ['Now tell me about your background.', 'Priya has a background in design, so her screens look good.'],
             with: ['a background in', 'a technical background', 'my background'],
-            trap: { wrong: 'I am from CS background.', right: 'I have a background in computer science.', note: 'You "have a background in" a subject; "I am from" is for a place. The first part is strong: BACK-ground.' },
+            trap: { wrong: 'I am from CS background.', right: 'I have a background in computer science.', note: 'You "have a background in" a subject. "I come from a CS background" is also fine, but it needs "a". The first part is strong: BACK-ground.' },
             quiz: {
               t: 'choose',
               q: 'Which one is right?',
@@ -898,7 +892,7 @@
               {
                 t: 'fix',
                 wrong: 'I did my graduation in mechanical engineering.',
-                answers: ['I did my degree in mechanical engineering.', 'I have a degree in mechanical engineering.', 'I studied mechanical engineering.', 'I graduated in mechanical engineering.'],
+                answers: ['I did my degree in mechanical engineering.', 'I did a degree in mechanical engineering.', 'I have a degree in mechanical engineering.', 'I have a mechanical engineering degree.', 'I studied mechanical engineering.', 'I graduated in mechanical engineering.'],
                 why: 'In India "graduation" means the degree; abroad it means the ceremony at the end. Call the course your degree.',
               },
               { t: 'stress', w: 'degree', syl: ['de', 'gree'], answer: 1 },
@@ -914,10 +908,10 @@
             means: 'To finish a university course and get your degree.',
             ex: ['I graduated from a college in Surat.', 'Anita graduates next year, and she wants to join a startup.'],
             with: ['graduate from a college', 'graduate in 2021', 'graduate with a degree in'],
-            trap: { wrong: 'I passed out from college in 2021.', right: 'I graduated from college in 2021.', note: 'To "pass out" means to faint. Say "I graduated" or "I finished college". The first part is strong: GRAD-u-ate.' },
-            quiz: { t: 'fix', wrong: 'Asha passed out from IIT Bombay in 2019.', answers: ['Asha graduated from IIT Bombay in 2019.'], why: '"pass out" means to faint. For college, say "graduated".' },
+            trap: { wrong: 'I passed out from college in 2021.', right: 'I graduated from college in 2021.', note: '"passed out" for finishing college is an Indian habit. Abroad, to "pass out" means to faint, so say "I graduated" or "I finished college". The first part is strong: GRAD-u-ate.' },
+            quiz: { t: 'fix', wrong: 'Asha passed out from IIT Bombay in 2019.', answers: ['Asha graduated from IIT Bombay in 2019.', 'Asha finished at IIT Bombay in 2019.', 'Asha finished her degree at IIT Bombay in 2019.'], why: '"passed out" is an Indian habit; abroad it means fainted. For college, say "graduated".' },
             review: [
-              { t: 'choose', q: 'Joseph ___ in 2020, and then he joined our team.', options: ['passed out', 'graduated'], answer: 1, why: 'You graduate from college. "pass out" means to faint.' },
+              { t: 'choose', q: 'Joseph ___ in 2020, and then he joined our team.', options: ['passed out', 'graduated'], answer: 1, why: 'You graduate from college. Outside India, "passed out" means fainted.' },
               { t: 'stress', w: 'graduate', syl: ['grad', 'u', 'ate'], answer: 0 },
             ],
           },
@@ -935,7 +929,7 @@
               right: 'My home town is Valsad.',
               note: '"native" needs a word after it, as in "my native language". For a place, say "my home town" or "I am from Valsad". Two words, with a little more weight on "town".',
             },
-            quiz: { t: 'fix', wrong: 'My native place is Indore.', answers: ['My home town is Indore.', 'My hometown is Indore.', 'I am from Indore.'], why: 'For the place you come from, say "my home town" or "I am from".' },
+            quiz: { t: 'fix', wrong: 'My native place is Indore.', answers: ['My home town is Indore.', 'My hometown is Indore.', 'I am from Indore.'], why: '"native place" is an Indian habit. The standard forms are "my home town" and "I am from".' },
             review: [
               { t: 'fill', q: "Meera's home ___ is Shillong, but she lives in Bengaluru now.", answers: ['town'], why: 'The place of your childhood is your home town.' },
               {
@@ -968,14 +962,14 @@
           ask: 'Write four or five sentences for the "where from" part of your introduction. Give your home town, your degree, where you graduated, and one piece of your own work. Use "I" and "my" for yourself, and "mine" or "on my own" once.',
           min: 4,
           need: [
-            { label: 'Your home town: "my home town" or "I am from"', any: ['my home town', 'i am from'] },
+            { label: 'Your home town: "my home town" or "I am from"', any: ['my home town', 'my hometown', 'i am from', 'i come from'] },
             { label: 'Your degree: "a degree in", "my degree" or "I graduated"', any: ['a degree in', 'my degree', 'i graduated'] },
             { label: 'Your own work: "mine", "on my own" or "my own"', any: ['mine', 'on my own', 'my own'] },
           ],
           avoid: [
-            { label: 'No "myself" in place of "I" or "me"', any: ['and myself', 'contact myself'] },
+            { label: 'No "myself" in place of "I" or "me"', any: ['and myself fixed', 'and myself built', 'and myself wrote', 'and myself worked', 'and myself did', 'and myself tested', 'and myself made', 'and myself are', 'and myself were', 'and myself have', 'contact myself'] },
             { label: 'No "myself" in place of "I" or "me"', begins: ['myself and', 'myself is'] },
-            { label: 'No "passed out" and no "my native"', any: ['passed out', 'my native is', 'my native place', 'by my own'] },
+            { label: 'Habits to drop: "passed out" for graduated, "my native", "by my own"', any: ['i passed out', 'passed out from', 'passed out of college', 'passed out in 2', 'my native is', 'my native place', 'by my own'] },
           ],
           model: 'I am from Nashik, and my home town is quite small. I have a degree in computer science from a college in Pune. I graduated in 2021. In my last job I built the login page on my own, so that work is mine.',
         },
@@ -1036,14 +1030,10 @@
           names: ['Vikram', 'Vidya', 'Surat'],
           text: [
             'On *Thursday, | Vikram tries the *middle of his talk | on *Vidya.',
-            '"*Most of my work | is on the *search page.',
-            '*One of my strengths | is asking *clear questions.',
-            '*One of my colleagues | tests *everything | *twice."',
-            'Vidya *laughs.',
-            '"*One of your colleagues | is very *good, | I hear."',
-            '"*Some of my experience | is from a small *agency in *Surat.',
-            'My *biggest achievement here | is the new *search, | and one of my *responsibilities | is its *speed."',
-            '"Are you *interested | in anything *outside work?" | she asks.',
+            '"*Most of my work | is on the *search page. | *One of my strengths | is asking *clear questions. | And *one of my colleagues | tests *everything | *twice."',
+            'Vidya *laughs. | "*One of your colleagues | is very *good, | I hear. | Go *on."',
+            '"*Some of my experience | is from a small *agency in *Surat. | My *biggest achievement here | is the new *search, | and one of my *responsibilities | is its *speed."',
+            '"*Nice. | Are you *interested | in anything *outside work?"',
             '"*Cricket. | But right *now, | most of my *free time | goes on this *talk."',
           ],
           questions: [
@@ -1112,7 +1102,7 @@
               k: 'k05',
               t: 'fix',
               wrong: 'Most of people in my team work from home.',
-              answers: ['Most people in my team work from home.', 'Most of the people in my team work from home.'],
+              answers: ['Most people in my team work from home.', 'Most of the people in my team work from home.', 'Most of my team work from home.', 'Most of my team works from home.'],
               why: '"most of" needs "the" or "my" after it. With no "the", drop "of": most people.',
             },
             { k: 'k06', t: 'dictate', say: 'One of our testers is on leave this week.', why: '"one of our" + a word with -s, and then "is", because it is one tester.' },
@@ -1156,12 +1146,12 @@
             trap: {
               wrong: 'I have two years of experience on Java.',
               right: 'I have two years of experience in Java.',
-              note: 'Experience is "in" a field or "with" a tool, never "on". Say "two years of experience" or "two years\' experience". In this meaning it has no -s. The second part is strong: ex-PE-ri-ence.',
+              note: 'Experience is "in" a field or "with" a tool, not "on". Say "two years of experience" or "two years\' experience". In this meaning it has no -s. The second part is strong: ex-PE-ri-ence.',
             },
             quiz: {
               t: 'fix',
               wrong: 'I have many experiences in React.',
-              answers: ['I have a lot of experience in React.', 'I have lots of experience in React.', 'I have a lot of experience with React.', 'I have lots of experience with React.'],
+              answers: ['I have a lot of experience in React.', 'I have lots of experience in React.', 'I have a lot of experience with React.', 'I have lots of experience with React.', 'I have a lot of React experience.', 'I have much experience in React.', 'I have plenty of experience in React.', 'I have plenty of experience with React.'],
               why: 'Experience of a skill has no -s, so it takes "a lot of", not "many".',
             },
             review: [
@@ -1223,7 +1213,7 @@
           {
             id: 'interested',
             w: 'interested',
-            pos: 'describing word',
+            pos: 'adjective',
             syl: ['in', 'ter', 'est', 'ed'],
             stress: 0,
             means: 'Wanting to know more about something, or wanting to do it.',
@@ -1232,7 +1222,7 @@
             trap: {
               wrong: 'I am interesting in AI.',
               right: 'I am interested in AI.',
-              note: '"interested" is how you feel; "interesting" describes the thing: the talk is interesting. Always "in" after it. The first part is strong, and you say three parts: IN-tres-tid.',
+              note: '"interested" is how you feel; "interesting" describes the thing: the talk is interesting. Always "in" after it. The first part is strong, and in quick speech you hear three parts: IN-truh-stid.',
             },
             quiz: { t: 'fix', wrong: 'I am interesting in machine learning.', answers: ['I am interested in machine learning.'], why: 'You feel "interested". The subject is "interesting".' },
             review: [
@@ -1499,7 +1489,7 @@
           {
             id: 'about',
             w: 'about',
-            pos: 'small word',
+            pos: 'preposition',
             syl: ['a', 'bout'],
             stress: 1,
             means: 'On the subject of something.',
@@ -1508,7 +1498,7 @@
             trap: {
               wrong: 'We need to discuss about the filters.',
               right: 'We need to discuss the filters.',
-              note: '"discuss", "mention" and "describe" already hold the idea, so they take no "about". "talk about", "tell me about" and "think about" need it. The second part is strong: a-BOUT.',
+              note: '"discuss about" is a common habit. "discuss", "mention" and "describe" already hold the idea, so they take no "about". "talk about", "tell me about" and "think about" need it. The second part is strong: a-BOUT.',
             },
             quiz: { t: 'fix', wrong: 'Please describe about the bug in the ticket.', answers: ['Please describe the bug in the ticket.'], why: '"describe" takes the thing straight after it, with no "about".' },
             review: [
@@ -1543,7 +1533,7 @@
               {
                 t: 'fix',
                 wrong: 'I have many works this week.',
-                answers: ['I have a lot of work this week.', 'I have lots of work this week.', 'I have many tasks this week.'],
+                answers: ['I have a lot of work this week.', 'I have lots of work this week.', 'I have many tasks this week.', 'I have a lot of tasks this week.', 'I have a lot of work to do this week.', 'I have so much work this week.'],
                 why: '"work" has no plural: a lot of work. Or count the tasks.',
               },
             ],
@@ -1587,7 +1577,7 @@
             trap: {
               wrong: 'Please answer to the question.',
               right: 'Please answer the question.',
-              note: 'The verb takes no "to": answer the question, answer me. The thing takes it: "the answer to the question". The w is silent: AN-ser, the first part strong.',
+              note: 'The verb takes no "to": answer the question, answer me. The thing takes it: "the answer to the question". The w is silent, and the first part is strong: AHN-suh.',
             },
             quiz: { t: 'fix', wrong: 'Can you answer to my email today?', answers: ['Can you answer my email today?', 'Can you reply to my email today?'], why: '"answer" takes the email straight after it. Only "reply" needs "to".' },
             review: [
@@ -1607,7 +1597,7 @@
             trap: {
               wrong: 'For an example, the login page is slow.',
               right: 'For example, the login page is slow.',
-              note: '"For example" takes no "an" and no "like" after it. Say ig-ZAAM-pl: the x sounds like gz, and the middle part is strong.',
+              note: '"For example" takes no "an" and no "like" after it. The x sounds like gz, and the middle part is strong: ig-ZAHM-puhl.',
             },
             quiz: {
               t: 'choose',
@@ -1620,7 +1610,7 @@
               {
                 t: 'fix',
                 wrong: 'Some pages are slow, for example like the cart.',
-                answers: ['Some pages are slow, for example the cart.', 'Some pages are slow, like the cart.'],
+                answers: ['Some pages are slow, for example the cart.', 'Some pages are slow, like the cart.', 'Some pages are slow, such as the cart.', 'Some pages are slow, the cart for example.'],
                 why: 'Use "for example" or "like", never both together.',
               },
               { t: 'stress', w: 'example', syl: ['ex', 'am', 'ple'], answer: 1 },
@@ -1747,7 +1737,7 @@
                 avoid: [
                   {
                     label: 'A finished time takes the plain past: "I joined two months ago"',
-                    any: ['have joined', 'before two months', 'am working here from', 'am working here since'],
+                    any: ['have joined two', 'have joined this team two', 'have joined the team two', 'have joined before', 'joined before two', 'before two months i', 'am working here from january', 'am working here from february', 'am working here from march', 'am working here from april', 'am working here from may', 'am working here from june', 'am working here from july', 'am working here from august', 'am working here from september', 'am working here from october', 'am working here from november', 'am working here from december', 'am working here from last', 'am working here from the last', 'am working here from past', 'am working here from one', 'am working here from two', 'am working here from three', 'am working here from 2', 'am working here since'],
                   },
                 ],
                 model: 'I joined two months ago. Right now I\'m checking the new filters on the search page.',
@@ -1953,7 +1943,7 @@
           {
             id: 'briefly',
             w: 'briefly',
-            pos: 'word that says how',
+            pos: 'adverb',
             syl: ['brief', 'ly'],
             stress: 0,
             means: 'In a few words, or for a short time.',
@@ -1973,7 +1963,7 @@
           {
             id: 'happy',
             w: 'happy',
-            pos: 'describing word',
+            pos: 'adjective',
             syl: ['hap', 'py'],
             stress: 0,
             means: 'Pleased. "Happy to" also means glad and ready to do something.',
@@ -2053,7 +2043,7 @@
           avoid: [
             {
               label: 'No "will going to", no "before two months", no "working here from"',
-              any: ['will going to', 'before two months', 'before one year', 'before two years', 'am working here from', 'am working here since', 'grow up in my'],
+              any: ['will going to', 'joined before', 'here before two', 'here before one', 'before two months i', 'before two years i', 'am working here from january', 'am working here from february', 'am working here from march', 'am working here from april', 'am working here from may', 'am working here from june', 'am working here from july', 'am working here from august', 'am working here from september', 'am working here from october', 'am working here from november', 'am working here from december', 'am working here from last', 'am working here from the last', 'am working here from past', 'am working here from one', 'am working here from two', 'am working here from three', 'am working here from 2', 'am working here since', 'grow up in my career'],
             },
           ],
           model: 'I work as a backend developer at a bank in Pune. I joined the team two years ago. Right now I am working on a new payments service. I am better at testing than at design. Next year I am going to move to the cloud team.',
@@ -2138,18 +2128,18 @@
           { label: '"going to" for what comes next', any: ['going to'] },
         ],
         avoid: [
-          { label: '"Kavita and I", never "myself and" or "and myself"', any: ['and myself'] },
+          { label: '"Kavita and I", never "myself and" or "and myself"', any: ['and myself fixed', 'and myself built', 'and myself wrote', 'and myself worked', 'and myself did', 'and myself tested', 'and myself made', 'and myself are', 'and myself were', 'and myself have'] },
           { label: '"Kavita and I", never "myself and" or "and myself"', begins: ['myself and'] },
           { label: 'No "more" before "better", an -er word or "easy", and no "very better"', any: ['more better', 'more faster', 'more easier', 'more easy', 'very better'] },
           { label: '"the same as", never "same like"', any: ['same like'] },
           { label: 'After "one of my", a word with -s', any: ['one of my friend', 'one of my strength', 'one of my colleague'] },
-          { label: '"I graduated", "my home town": never "passed out" or "my native"', any: ['passed out', 'my native is', 'my native place'] },
+          { label: '"I graduated", "my home town": never "passed out" or "my native"', any: ['i passed out', 'passed out from', 'passed out of college', 'passed out in 2', 'my native is', 'my native place'] },
           { label: '"I joined two years ago": never "since two", "from last two" or "am having"', any: ['since two years', 'since three years', 'from last two', 'am having experience', 'am having two'] },
           { label: '"I am from", never "I am belonging to"', any: ['i am belonging'] },
         ],
         model: 'I am Arjun Nair. I am a mobile developer at a travel company in Chennai. I am from Madurai, and I have a degree in computer science from a college in Coimbatore. I graduated in 2020. I joined this company three years ago. I work on the booking app, and most of my work is on the Android side. Right now I am working on a new offline mode. I remember one hard problem. At first I thought the network was slow. Then I found a wrong date format in one file. In the end we changed two lines and closed the bug. I am very proud of the new checkout. One of my strengths is writing clear notes for testers. I am better at Android than at web design. Next month I am going to start a course in Kotlin. My goal is to lead the mobile team. That is me, briefly. I am happy to tell you more about the offline mode.',
       },
-      mission: "Say your two minutes to one real person this week: a colleague, a friend, or the talk partner. Then record it once more and keep the recording. It is your 'after' for Stage 1.",
+      mission: "Say your two minutes to one real person: a colleague, a friend, or the talk partner. Then record it once more and keep the recording. It is your 'after' for Stage 1.",
     },
   };
   if (typeof module !== 'undefined') module.exports = W; else root.EN.addWeek(8, W);

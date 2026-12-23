@@ -10,7 +10,7 @@
         kind: 'stress',
         name: 'set UP, a SETup',
         lead: 'In the action the small word is strong; in the thing the first part is',
-        how: 'In a verb made of two words (set up, roll back, sign off), the small word carries the beat: set UP the server. The thing made from it is strong on the first part: a SETup, a ROLLback, a BACKup. A small word that only joins (wait for, depend on, listen to) is weak.',
+        how: 'In a verb made of two words (set up, roll back, sign off), the small word carries the beat: set UP the server. The thing made from it is strong on the first part: a SETup, a ROLLback, a BACKup. A small word that only joins (wait for, depend on, listen to) is weak, and so is the "into" of "look into" and "run into": LOOK into it.',
         feel: 'Say "We had to roll it BACK" and then "We did a ROLLback": the beat jumps from the end to the front.',
         words: [{ w: 'setup', syl: ['set', 'up'], stress: 0 }, { w: 'rollback', syl: ['roll', 'back'], stress: 0 }, { w: 'backup', syl: ['back', 'up'], stress: 0 }, { w: 'login', syl: ['log', 'in'], stress: 0 }],
       },
@@ -65,6 +65,25 @@
               },
             ],
           },
+          {
+            t: 'upgrade',
+            ask: 'To Kavita, on the team chat. The search is slow. You will find the cause, and Vidya will check the old test cases one by one.',
+            plain: 'I will see the slow search and Vidya will see the test cases.',
+            answers: [
+              'I\'ll look into the slow search, and Vidya will go through the old test cases.',
+              'I will look into the slow search and Vidya will go through the test cases.',
+              'I\'ll look into it, and Vidya will go through the test cases.',
+            ],
+            need: [
+              { label: '"look into" for finding the cause', any: ['look into', 'looking into'] },
+              { label: '"go through" for checking one by one', any: ['go through', 'going through', 'goes through'] },
+            ],
+            avoid: [
+              { label: 'These two never split: "look into it", "go through them"', any: ['look it into', 'look the search into', 'look the slow search into', 'go them through', 'go it through', 'go the test cases through'] },
+            ],
+            bad: ['I will look it into, and Vidya will go them through.', 'I will see the slow search and Vidya will see the test cases.', 'I will look the slow search, and Vidya will go the test cases.'],
+            why: '"see" says nothing about the work. "look into" promises a search for the cause, and "go through" a check of every item. Neither one splits.',
+          },
         ],
         story: {
           title: 'The plan on the whiteboard',
@@ -72,7 +91,7 @@
           text: [
             'On *Monday | *Kavita draws the release *plan | on the *whiteboard.',
             '"Tarun set *up the feature *toggle | on *Friday."',
-            '"*Tomorrow at *eight | we roll *out the *map *gradually: | *ten percent of users | *first."',
+            '"*Tomorrow at *eight | we roll *out the *map *gradually: | *ten per cent of users | *first."',
             '"At *six | Sam signs *off, | and Tarun backs *up the *database. | No *backup, | no *release."',
             '"At *seven | Vidya goes through her *checklist | and points *out anything *strange."',
             '"If something goes *wrong, | we roll it *back: | Tarun turns the toggle *off, | and the *old search | carries *on."',
@@ -97,16 +116,16 @@
         pattern: {
           id: 'phrasal-a',
           name: 'Roll it back, set it up',
-          short: 'a verb and a small word make one new verb; "it" goes in the middle',
+          short: 'a verb and a small word make one new verb; most of them split, and then "it" goes in the middle',
           from: 'If something goes wrong, we roll it back: Tarun turns the toggle off, and the old search carries on.',
           wrong: 'I will look it into. Please on the feature. We rollbacked it. Set up it today.',
           right: 'I will look into it. Please turn on the feature. We rolled it back. Set it up today.',
           inText: ['Tarun set up the feature toggle', 'we roll out the map gradually', 'Tarun backs up the database', 'points out anything strange', 'we roll it back', 'Tarun turns the toggle off', "don't put it off"],
           points: [
-            'A verb and a small word can make a new verb with its own meaning: "roll out a feature", "look into a bug", "figure out the cause".',
-            'With a thing, the small word can stand before it or after it: "turn off the feature" or "turn the feature off".',
-            'With "it" or "them", the small word always goes after: "turn it off", "set them up". Never "turn off it".',
-            'A few never split: the small word always stays next to the verb, even with "it": "look into it", "go through it". Learn these as they are; "depend on" and "wait for" work the same way, in lesson 87.',
+            'A verb and a small word can make a new verb with its own meaning: "roll out a feature", "look into a bug", "figure out the cause". These are called phrasal verbs.',
+            'Most of them split. With a thing, the small word stands before it or after it: "turn off the feature" or "turn the feature off". With "it" or "them" it must go after: "turn it off", never "turn off it".',
+            'A few never split, even with "it": "look into it", "go through it". A safe test: after "into", "to", "with" and "for" the thing always comes last. Verbs with "up", "out", "back" and "down" nearly always split.',
+            'Some take no thing, so there is nothing to put in the middle: "Sam signs off", "the old search carries on", "go ahead".',
             'In the past only the verb changes: "rolled back", "set up", "put off". "On" and "off" are never verbs on their own: "turn on the feature".',
           ],
           anim: {
@@ -129,6 +148,13 @@
                 note: 'With "it", the small word must go after. "turns off it" is never right.',
               },
               { tab: 'Past', blocks: [['who', 'Tarun'], ['verb', 'turned'], ['what', 'it'], ['small', 'off']], end: '.', say: 'Tarun turned it off.', note: 'In the past only the verb changes. The small word stays as it is.' },
+              {
+                tab: 'Never splits',
+                blocks: [['who', 'Tarun'], ['verb', 'looks'], ['small', 'into'], ['what', 'it']],
+                end: '.',
+                say: 'Tarun looks into it.',
+                note: 'A few never split. After "into", "to", "with" and "for" the thing comes last, even "it". Never "looks it into".',
+              },
             ],
           },
           predict: {
@@ -150,7 +176,13 @@
               why: 'To "look into" a bug is to search for its cause. "look in" means visit for a short time, and "look on" means only watch.',
             },
             { k: 'k02', t: 'choose', q: 'The new test server is ready. Can you ___ before Monday?', options: ['set up it', 'set it up', 'setup it'], answer: 1, why: 'With "it", the small word goes after: set it up.' },
-            { k: 'k03', t: 'fill', q: 'We plan to roll ___ the new filter to ten percent of users first.', answers: ['out'], why: 'To "roll out" a feature is to give it to users, often a few at a time.' },
+            {
+              k: 'k03',
+              t: 'match',
+              left: ['sign off', 'carry on', 'go ahead', 'pick up', 'put off'],
+              right: ['say that the work is ready', 'continue as before', 'start, now that you have a yes', 'take a task that is waiting', 'move to a later date'],
+              why: 'Each pair is one verb with its own meaning. "sign off", "carry on" and "go ahead" take no thing after them here; "pick up" and "put off" split: pick it up, put it off.',
+            },
             {
               k: 'k04',
               t: 'fix',
@@ -177,15 +209,22 @@
               answers: ['Tarun will back up the database first.', 'Tarun will back the database up first.', 'First Tarun will back up the database.', 'First Tarun will back the database up.', 'Tarun will first back up the database.', 'Tarun will first back the database up.'],
               why: 'The action is two words, back up. With a thing, "up" can stand before or after it.',
             },
-            { k: 'k07', t: 'dictate', say: 'Asha will go through the test cases before the demo.', why: 'To "go through" a list is to check it, item by item.' },
-            { k: 'k08', t: 'place', words: ['Rohan', 'pointed', 'a', 'problem', 'in', 'the', 'query.'], gap: 2, word: 'out', options: ['out', 'up', 'off'], why: 'To "point out" a problem is to show it to others.' },
-            { k: 'k09', t: 'fix', wrong: "The demo is on Friday, so let's not put off it.", answers: ["The demo is on Friday, so let's not put it off."], why: 'With "it", the small word goes after: put it off.' },
+            { k: 'k07', t: 'dictate', say: 'Go ahead and roll out the map to everyone.', why: '"Go ahead" means start, now that you have a yes. To "roll out" a feature is to give it to users, often a few at a time.' },
+            { k: 'k08', t: 'place', words: ['Rohan', 'pointed', 'it', 'in', 'the', 'code', 'review.'], gap: 3, word: 'out', options: ['out', 'up', 'off'], why: 'To "point out" a problem is to show it to others. It splits, so with "it" the small word goes after: pointed it out.' },
+            {
+              k: 'k09',
+              t: 'choose',
+              q: 'Asha has forty test cases. She will ___ before the demo.',
+              options: ['go them through', 'go through them', 'go through of them'],
+              answer: 1,
+              why: 'To "go through" a list is to check it, item by item. It never splits, so "them" comes last: go through them.',
+            },
             {
               k: 'k10',
               t: 'fix',
-              wrong: 'Meera rollbacked the build and figured out it in the logs.',
-              answers: ['Meera rolled back the build and figured it out in the logs.', 'Meera rolled the build back and figured it out in the logs.'],
-              why: 'Two mistakes. In the past only the verb changes: rolled back. And with "it", the small word goes after: figured it out.',
+              wrong: 'Vikram picked up the ticket, looked it into and figured out it by noon.',
+              answers: ['Vikram picked up the ticket, looked into it and figured it out by noon.', 'Vikram picked the ticket up, looked into it and figured it out by noon.'],
+              why: 'Two mistakes with opposite fixes. "look into" never splits: looked into it. "figure out" splits, and with "it" it must: figured it out.',
             },
           ],
         },
@@ -227,7 +266,7 @@
             trap: {
               wrong: 'We will release it slowly slowly.',
               right: 'We will release it gradually.',
-              note: 'Saying a word twice to mean "step by step" is an Indian habit. Say "gradually" or "step by step". The first part is strong, with a j sound: GRAJ-u-al-ly.',
+              note: 'Saying a word twice to mean "step by step" is an Indian habit. Say "gradually" or "step by step". The first part is strong, and the d sounds like j: GRAJ-oo-uh-lee.',
             },
             quiz: {
               t: 'choose',
@@ -237,7 +276,7 @@
               why: '"gradually" says "in small steps" in one word. "slowly slowly" sounds odd to listeners outside India.',
             },
             review: [
-              { t: 'fill', q: 'We will roll it out ___: ten percent first, then half, then everyone.', answers: ['gradually', 'step by step'], why: 'Ten percent, then half, then everyone: small steps, so "gradually".' },
+              { t: 'fill', q: 'We will roll it out ___: ten per cent first, then half, then everyone.', answers: ['gradually', 'step by step'], why: 'Ten per cent, then half, then everyone: small steps, so "gradually".' },
               { t: 'stress', w: 'gradually', syl: ['grad', 'u', 'al', 'ly'], answer: 0 },
             ],
           },
@@ -287,11 +326,11 @@
             means: 'Without problems or sudden stops.',
             ex: ['And if it goes smoothly?', 'The deploy went smoothly, and nobody noticed it.'],
             with: ['go smoothly', 'run smoothly', 'work smoothly'],
-            trap: { wrong: 'The release was smoothly.', right: 'The release went smoothly.', note: 'After "go", "went" or "run", use "smoothly": it says how. After "was", use "smooth": "The release was smooth." You may hear "it went smooth" in casual talk; at work, say "smoothly". The th is soft, as in "this", and the first part is strong: SMOOTH-ly.' },
+            trap: { wrong: 'The release was smoothly.', right: 'The release went smoothly.', note: 'After "go", "went" or "run", use "smoothly": it says how. After "was", use "smooth": "The release was smooth." You may hear "it went smooth" in casual talk; at work, say "smoothly". The th is the buzzing th of "this", and the first part is strong: SMOOTH-ly.' },
             quiz: { t: 'choose', q: 'I hope the demo goes ___.', options: ['smooth', 'smoothly'], answer: 1, why: 'It says how the demo goes, so it takes -ly: smoothly. That is the form to use at work.' },
             review: [
               { t: 'fix', wrong: 'The migration was smoothly last night.', answers: ['The migration went smoothly last night.', 'The migration was smooth last night.', 'The migration ran smoothly last night.'], why: 'After "was", use "smooth"; after "went" or "ran", use "smoothly".' },
-              { t: 'dictate', say: 'The roll-out went smoothly, and the logs stayed quiet.' },
+              { t: 'dictate', say: 'We figured it out, and the roll-out went smoothly.', answers: ['We figured it out, and the rollout went smoothly.'] },
             ],
           },
         ],
@@ -320,7 +359,7 @@
         },
         write: {
           title: 'Your release plan',
-          ask: 'Write a short plan for a change you will release at work. Who sets up what? How do you roll it out, and how do you roll it back? Use four phrasal verbs, and put "it" in the middle of one of them.',
+          ask: 'Write a short plan for a change you will release at work. Who sets up what? How do you roll it out, and how do you roll it back? Use four phrasal verbs. Put "it" in the middle of one that splits (set it up, roll it back).',
           min: 4,
           need: [
             {
@@ -338,19 +377,19 @@
             { label: '"turn on the feature", not "on the feature"', any: ['please on the', 'please off the', 'we will on the', 'we will off the'] },
             { label: '"look into it", never "look it into"', any: ['look it into', 'looked it into', 'go it through', 'went it through'] },
           ],
-          model: 'On Thursday we roll out the new filter to ten percent of users. Tomorrow I set up the feature toggle, and Asha goes through the test cases. Before the release, our lead backs up the database. If the errors go up, we turn the toggle off and roll it back. If everything goes smoothly, we carry on with half the users on Friday.',
+          model: 'On Thursday we roll out the new filter to ten per cent of users. Tomorrow I set up the feature toggle, and Asha goes through the test cases. Before the release, our lead backs up the database. If the errors go up, we turn the toggle off and roll it back. If everything goes smoothly, we carry on with half the users on Friday.',
         },
         speak: {
           title: 'How we release',
           intro: 'Kavita put the plan on the whiteboard. Now describe a release in your team, in three lines.',
           frames: [
             ['Before a release, we set up ', { slot: 'ph-set-up', ph: 'a feature toggle', w: 20 }, '.'],
-            ['We roll out ', { slot: 'ph-roll-out', ph: 'new features to ten percent of users first', w: 26 }, '.'],
+            ['We roll out ', { slot: 'ph-roll-out', ph: 'new features to ten per cent of users first', w: 26 }, '.'],
             ['If something looks wrong, I look into ', { slot: 'ph-look-into', ph: 'the logs', w: 18 }, ', and we roll it back.'],
           ],
           secs: 35,
           checklist: ['I said "roll it back" with "it" in the middle', 'The small words were strong: set UP, roll OUT, roll it BACK', 'I said each line in one breath, then stopped'],
-          model: 'Before a release, we set up a feature toggle. We roll out new features to ten percent of users first. If something looks wrong, I look into the logs, and we roll it back.',
+          model: 'Before a release, we set up a feature toggle. We roll out new features to ten per cent of users first. If something looks wrong, I look into the logs, and we roll it back.',
         },
       },
       {
@@ -393,6 +432,28 @@
             bad: ['Will revert back to you on the issue.', 'I will revert to you on the issue by ten.', 'Sure, will update.'],
             why: 'To a client, "revert" sounds like undoing code. "I\'ll get back to you" and a real time are a promise she can plan around.',
           },
+          {
+            t: 'build',
+            start: 'Clean up the alerts.',
+            why: 'With "them", the small word goes after: "hand them over". The action stays two words: "clean up", "shut down". Only the thing is one word: a shutdown.',
+            steps: [
+              {
+                add: 'and hand them over',
+                answers: ['Clean up the alerts and hand them over.'],
+                bad: ['Clean up the alerts and hand over them.', 'Clean up the alerts and handover them.'],
+              },
+              {
+                add: 'to Tarun',
+                answers: ['Clean up the alerts and hand them over to Tarun.'],
+                bad: ['Clean up the alerts and hand over them to Tarun.', 'Clean up the alerts and hand them to over Tarun.'],
+              },
+              {
+                add: 'before you shut down',
+                answers: ['Clean up the alerts and hand them over to Tarun before you shut down.', 'Before you shut down, clean up the alerts and hand them over to Tarun.'],
+                bad: ['Clean up the alerts and hand them over to Tarun before you shutdown.', 'Clean up the alerts and hand over them to Tarun before you shut down.'],
+              },
+            ],
+          },
         ],
         story: {
           title: 'Four minutes',
@@ -431,10 +492,10 @@
           right: "I will follow up with Sam. Let's catch up tomorrow. We did a rollback at ten. I'll get back to you.",
           inText: ['Vidya ran into a problem', 'Something has come up', 'The rollback took four minutes', "We'll sort it out tomorrow", 'Clean up the alerts', 'follow up with Sam', 'get back to Zoya'],
           points: [
-            'Bad nights have their own verbs: "run into a problem", "sort it out", "clean up the alerts", "follow up with Sam".',
+            'Bad nights have their own verbs. Some split: "sort it out", "clean it up", "hand it over". Some never do: "run into it", "get back to her".',
+            'Some take no thing: "Something came up", "The server broke down". Before a thing or a person they need one more small word: "follow up with Sam", "catch up on the notes".',
             'The action is two words. The thing made from it is one word or has a hyphen: "We rolled it back", but "a rollback"; "follow up", but "a follow-up".',
             "So after \"a\" or \"the\", use the thing: \"We did a rollback at ten.\" After \"will\", \"let's\" or \"I\", use the two words: \"Let's catch up tomorrow.\"",
-            "In questions and with \"not\", the two words stay together: \"Did you sort it out?\" \"We didn't follow up.\"",
             "In Indian offices \"revert\" often means \"reply\". Elsewhere it means go back to an old version: \"We reverted the commit.\" To promise a reply, say \"I'll get back to you.\"",
           ],
           anim: {
@@ -497,7 +558,13 @@
               answer: 1,
               why: 'You "hand over" work to the person who takes it. Priya will "take over". You "hand in" a form or a report.',
             },
-            { k: 'k03', t: 'fill', q: 'Something has come ___: the payment page is down.', answers: ['up'], why: 'When a problem appears that you did not plan for, it "comes up".' },
+            {
+              k: 'k03',
+              t: 'match',
+              left: ['come up', 'break down', 'catch up', 'take over', 'bring up'],
+              right: ['appear without warning', 'stop working', 'reach the point where the others are', "start doing someone else's work", 'start to talk about a subject'],
+              why: 'A problem comes up, a machine breaks down, and after leave you catch up. You take over a task, and you bring up a subject in a meeting: these two split.',
+            },
             {
               k: 'k04',
               t: 'fix',
@@ -512,9 +579,9 @@
               answers: ['The shutdown of the old server is on Friday.'],
               why: 'After "the" you need the thing, and the thing is one word: the shutdown. The action is two: we shut it down.',
             },
-            { k: 'k06', t: 'order', tiles: ['out', 'did', 'cause', 'you', 'the', 'find'], end: '?', answers: ['Did you find out the cause?'], why: '"did" goes to the front, and "find out" stays together.' },
+            { k: 'k06', t: 'order', tiles: ['out', 'did', 'cause', 'you', 'the', 'find'], end: '?', answers: ['Did you find out the cause?', 'Did you find the cause out?'], why: '"did" goes to the front. "find out" splits, so "out" can stand before the thing or after it.' },
             { k: 'k07', t: 'dictate', say: 'Neha will try out the new build on an old phone.', why: 'To "try out" something is to use it once and check that it works.' },
-            { k: 'k08', t: 'place', words: ['Please', 'fill', 'the', 'form', 'before', 'the', 'meeting.'], gap: 2, word: 'in', options: ['in', 'up', 'on'], why: 'You "fill in" a form ("fill out" in American English). "fill up" is for a tank or a bottle. "fill the form" is an Indian habit: keep the small word.' },
+            { k: 'k08', t: 'place', words: ['Here', 'is', 'the', 'form.', 'Please', 'fill', 'it', 'before', 'the', 'meeting.'], gap: 7, word: 'in', options: ['in', 'up', 'on'], why: 'You "fill in" a form ("fill out" in American English), and with "it" the small word goes after: fill it in. "fill up" is for a tank. "fill the form" with no small word is an Indian habit.' },
             {
               k: 'k09',
               t: 'fix',
@@ -548,9 +615,9 @@
               {
                 t: 'choose',
                 q: 'Which one is right?',
-                options: ['We got alert from the server.', 'We got an alert from the server.', 'We got a alert from the server.'],
+                options: ['Tarun cleanuped the old alerts.', 'Tarun cleaned up the old alerts.', 'Tarun cleaned up them.'],
                 answer: 1,
-                why: 'One alert needs "an", because "alert" starts with a vowel sound.',
+                why: 'The action is two words, and only the verb changes: cleaned up. With "them" the small word goes after: cleaned them up.',
               },
               { t: 'stress', w: 'alert', syl: ['a', 'lert'], answer: 1 },
             ],
@@ -625,7 +692,7 @@
             trap: { wrong: 'He paniced when the alerts came.', right: 'He panicked when the alerts came.', note: 'In the past and the -ing form, "panic" adds a k: panicked, panicking. The first part is strong: PAN-ic.' },
             quiz: { t: 'fill', q: 'Rohan ___ when production went down, but Asha stayed calm. (panic)', answers: ['panicked'], why: 'The past of "panic" adds a k before -ed: panicked.' },
             review: [
-              { t: 'fix', wrong: 'Everybody was panicing during the outage.', answers: ['Everybody was panicking during the outage.'], why: 'The -ing form of "panic" adds a k: panicking.' },
+              { t: 'fix', wrong: 'Nobody paniced when the old server broke down.', answers: ['Nobody panicked when the old server broke down.'], why: 'The past of "panic" adds a k: panicked. So does the -ing form: panicking.' },
               { t: 'stress', w: 'panic', syl: ['pan', 'ic'], answer: 0 },
             ],
           },
@@ -644,9 +711,9 @@
               right: 'Relax, the build is green.',
               note: '"relax" is the action: "Relax." For the state of a person, use "relaxed": "I feel relaxed." Never "be relax". The second part is strong: re-LAX.',
             },
-            quiz: { t: 'choose', q: 'The release is over. You can ___ now.', options: ['be relax', 'relax'], answer: 1, why: '"relax" is the action itself. "be relax" is not English.' },
+            quiz: { t: 'choose', q: 'The release is over. You can ___ now.', options: ['be relax', 'relax'], answer: 1, why: '"relax" is the action itself. "be relax" mixes it up with "be relaxed".' },
             review: [
-              { t: 'fix', wrong: 'After the release I was very relax.', answers: ['After the release I was very relaxed.', 'After the release I felt very relaxed.'], why: 'For the state of a person, use "relaxed".' },
+              { t: 'fix', wrong: 'Nothing came up after the release, so I was very relax.', answers: ['Nothing came up after the release, so I was very relaxed.', 'Nothing came up after the release, so I felt very relaxed.'], why: 'For the state of a person, use "relaxed".' },
               { t: 'stress', w: 'relax', syl: ['re', 'lax'], answer: 1 },
             ],
           },
@@ -687,7 +754,8 @@
           ],
           avoid: [
             { label: 'The action is two words: "follow up", "catch up", "rolled back"', any: ['followup with', 'catchup', 'rollbacked', 'roll backed', 'breakdowned'] },
-            { label: 'The thing is one word: "a rollback"', any: ['did a roll back', 'do a roll back', 'take backup of', 'took backup of', 'take backup before', 'took backup before'] },
+            { label: 'The thing is one word: "a rollback"', any: ['did a roll back', 'do a roll back'] },
+            { label: '"take a backup", with "a"', any: ['take backup of', 'took backup of', 'take backup before', 'took backup before'] },
             { label: '"get back to you", not "revert back"', any: ['revert back'] },
             { label: '"it" goes before the small word: "sort it out"', any: ['sort out it', 'sorted out it', 'shut down it', 'clean up it', 'cleaned up it'] },
             { label: '"panicked" with a k, and "relax" or "relaxed"', any: ['paniced', 'panicing', 'be relax'] },
@@ -844,7 +912,7 @@
             { k: 'k02', t: 'choose', q: "The date of the fix ___ the client's answer.", options: ['depends of', 'depends on', 'depends from'], answer: 1, why: '"depend" always takes "on", whatever comes after it.' },
             { k: 'k03', t: 'fill', q: 'I am waiting ___ the build to finish.', answers: ['for'], why: '"wait" takes "for" before the thing you are waiting for.' },
             { k: 'k04', t: 'fill', q: "Please reply ___ Meera's message before noon.", answers: ['to'], why: '"reply" takes "to" before the person or the message.' },
-            { k: 'k05', t: 'fix', wrong: 'I will contact to the vendor today.', answers: ['I will contact the vendor today.'], why: 'The action "contact" takes the person straight after it, with no "to".' },
+            { k: 'k05', t: 'fix', wrong: 'I will contact to Sam as soon as Vidya signs off.', answers: ['I will contact Sam as soon as Vidya signs off.'], why: 'The action "contact" takes the person straight after it, with no "to".' },
             {
               k: 'k06',
               t: 'order',
@@ -853,13 +921,13 @@
               why: '"mention" takes "it" straight after it. Nothing comes between them.',
             },
             { k: 'k07', t: 'place', words: ['We', 'can', 'rely', 'Arjun', 'for', 'the', 'tests.'], gap: 3, word: 'on', options: ['on', 'in', 'to'], why: '"rely" takes "on", like "depend on": rely on Arjun.' },
-            { k: 'k08', t: 'dictate', say: "Let's emphasise speed in the demo, not the colours.", why: '"emphasise" takes the thing straight after it: emphasise speed.' },
+            { k: 'k08', t: 'dictate', say: "Let's emphasise speed in the demo, not the colours.", answers: ["Let's emphasize speed in the demo, not the colors.", "Let's emphasize speed in the demo, not the colours.", "Let's emphasise speed in the demo, not the colors."], why: '"emphasise" takes the thing straight after it: emphasise speed.' },
             {
               k: 'k09',
               t: 'fix',
-              wrong: 'We discussed about the timeout, and it depends of the network.',
-              answers: ['We discussed the timeout, and it depends on the network.'],
-              why: '"discuss" takes nothing, so "about" goes. "depend" takes "on", never "of".',
+              wrong: 'I followed up with the vendor, and we discussed about the timeout.',
+              answers: ['I followed up with the vendor, and we discussed the timeout.', 'I followed up with the vendor, and we had a discussion about the timeout.', 'I followed up with the vendor, and we talked about the timeout.'],
+              why: '"discuss" takes nothing, so "about" goes. "follow up" is different: before a person it needs "with".',
             },
             {
               k: 'k10',
@@ -920,7 +988,7 @@
             },
             review: [
               { t: 'choose', q: 'Which one is right?', options: ['I am in contact with the vendor.', 'I am in contact to the vendor.'], answer: 0, why: 'The thing "contact" takes "with": in contact with someone.' },
-              { t: 'dictate', say: 'Contact Farhan if the build fails again.' },
+              { t: 'dictate', say: 'Contact Farhan before you try out the new build.' },
             ],
           },
           {
@@ -987,7 +1055,7 @@
             trap: {
               wrong: 'He entered into the meeting room late.',
               right: 'He entered the meeting room late.',
-              note: 'You enter a room, a building or a value, with no small word. "into" goes with "go into" or "come into". In speech, "come into the room" is more usual; "enter" is for writing and for data. The first part is strong: EN-ter.',
+              note: 'You enter a room, a building or a value, with no small word. "into" goes with "go into" or "come into"; "enter into" is only for an agreement or a contract. In speech, "come into the room" is more usual; "enter" is for writing and for data. The first part is strong: EN-ter.',
             },
             quiz: { t: 'choose', q: 'Tarun ___ the room at nine.', options: ['entered into', 'entered'], answer: 1, why: '"enter" takes the place straight after it.' },
             review: [
@@ -1025,7 +1093,7 @@
         },
         write: {
           title: 'Who did you contact?',
-          ask: 'Think of a problem at work this week. Write four sentences about it: the thing it depends on, the person you discussed it with, the person you contacted, and the thing you are waiting for now.',
+          ask: 'Think of a recent problem at work. Write four sentences about it: the thing it depends on, the person you discussed it with, the person you contacted, and the thing you are waiting for now.',
           min: 4,
           need: [
             { label: 'A verb with no small word: discuss, contact, mention or emphasise', re: '\\b(discuss|discussed|contact|contacted|mention|mentioned|emphasise|emphasised|emphasize|emphasized)\\b' },
@@ -1133,7 +1201,7 @@
           points: [
             'In a question, the small word stays with its verb and goes to the end: "We depend on Vidya" becomes "Who do we depend on?"',
             'Build the question as usual first: the question word, then do, does, did, is or are, then the person. "What does it depend on?", never "What it depends on?"',
-            "Never drop the small word, in a question or out of one: \"I'm waiting for him\", \"Please reply to me\", \"Respond to his mail\".",
+            "Never drop the small word, in a question or out of one: \"I'm waiting for him\", \"Please reply to me\", \"Respond to his email\".",
             'Verbs that take nothing stay bare in questions too: "What did you discuss?" "Who did you contact?" No "about", no "to".',
             'At work, say "who", not "whom", at the start: "Who are you writing to?"',
           ],
@@ -1185,7 +1253,7 @@
             },
             { k: 'k03', t: 'fill', q: 'Which ticket are you working ___ today?', answers: ['on'], why: 'You work "on" a ticket, and in a question "on" stays with "working".' },
             { k: 'k04', t: 'order', tiles: ['are', 'who', 'you', 'to', 'talking'], end: '?', answers: ['Who are you talking to?'], why: 'The question word, "are", the person, then "talking to" together at the end.' },
-            { k: 'k05', t: 'fix', wrong: 'I am waiting Rohan in the lobby.', answers: ['I am waiting for Rohan in the lobby.'], why: '"wait" needs "for" before the person: waiting for Rohan.' },
+            { k: 'k05', t: 'fix', wrong: 'I am waiting Rohan to turn on the toggle.', answers: ['I am waiting for Rohan to turn on the toggle.', 'I am waiting for Rohan to turn the toggle on.', 'I am waiting for Rohan to switch on the toggle.', 'I am waiting for Rohan to switch the toggle on.'], why: '"wait" needs "for" before the person: waiting for Rohan.' },
             {
               k: 'k06',
               t: 'place',
@@ -1201,7 +1269,7 @@
               k: 'k09',
               t: 'fix',
               wrong: 'Whom she is reporting to in the new team?',
-              answers: ['Who is she reporting to in the new team?', 'Whom is she reporting to in the new team?'],
+              answers: ['Who is she reporting to in the new team?', 'Whom is she reporting to in the new team?', 'Who does she report to in the new team?', 'Whom does she report to in the new team?'],
               why: '"is" comes before "she" in a question, and "to" stays with "reporting". At work, "who" sounds more natural than "whom".',
             },
             {
@@ -1223,9 +1291,9 @@
             stress: 1,
             means: 'To answer a message, a question or a problem.',
             ex: ["I'm responding to his question.", 'The new API responds in under a second.'],
-            with: ['respond to', 'respond quickly', 'respond to a mail'],
+            with: ['respond to', 'respond quickly', 'respond to an email'],
             trap: { wrong: 'Please respond me by noon.', right: 'Please respond to me by noon.', note: '"respond" always takes "to" before the person or the message. The second part is strong: re-SPOND.' },
-            quiz: { t: 'fill', q: 'Has Zoya responded ___ your mail yet?', answers: ['to'], why: '"respond" takes "to" before the message.' },
+            quiz: { t: 'fill', q: 'Has Zoya responded ___ your email yet?', answers: ['to'], why: '"respond" takes "to" before the message.' },
             review: [
               { t: 'fix', wrong: 'The server is not responding our requests.', answers: ['The server is not responding to our requests.'], why: '"respond" needs "to" before the thing it answers.' },
               { t: 'stress', w: 'respond', syl: ['re', 'spond'], answer: 1 },
@@ -1244,7 +1312,7 @@
             trap: {
               wrong: 'Please refer the document for the steps.',
               right: 'Please refer to the document for the steps.',
-              note: '"refer" needs "to" before the thing you look at. The second part is strong, with the er sound of week 9: re-FER.',
+              note: '"refer" needs "to" before the thing you look at. The second part is strong, with the vowel of "work": ri-FUR.',
             },
             quiz: { t: 'choose', q: 'Which one is right?', options: ['Refer the wiki for the steps.', 'Refer to the wiki for the steps.'], answer: 1, why: 'You refer "to" a document or a page.' },
             review: [{ t: 'fill', q: 'Which version of the plan are you referring ___?', answers: ['to'], why: '"refer" keeps "to" in a question, at the end.' }, { t: 'stress', w: 'refer', syl: ['re', 'fer'], answer: 1 }],
@@ -1268,7 +1336,7 @@
                 answers: ['Which tool do you rely on for the logs?', 'Which tool do you rely upon for the logs?'],
                 why: 'In a question "on" still stays right after "rely".',
               },
-              { t: 'dictate', say: 'We can rely on the old list for now.' },
+              { t: 'dictate', say: 'Priya will take over, and we can rely on her.' },
             ],
           },
           {
@@ -1284,9 +1352,9 @@
             trap: {
               wrong: "Don't take tension about the release.",
               right: "Don't worry about the release.",
-              note: "\"Take tension\" is not English outside India. Say \"Don't worry\", and you worry \"about\" a thing. The first part is strong, WOR-ry, with the u of \"hurry\".",
+              note: "\"Take tension\" is an Indian habit that listeners elsewhere may not understand. Say \"Don't worry\", and you worry \"about\" a thing. The first part is strong, with the vowel of \"cup\": WU-ree.",
             },
-            quiz: { t: 'fix', wrong: "Don't take tension, the build will pass.", answers: ["Don't worry, the build will pass."], why: "\"Don't worry\" is what people say everywhere. \"take tension\" is heard only in India." },
+            quiz: { t: 'fix', wrong: "Don't take tension, the build will pass.", answers: ["Don't worry, the build will pass.", "Don't stress, the build will pass.", "Relax, the build will pass.", "Don't get tense, the build will pass."], why: "\"Don't worry\" is what people say everywhere. \"take tension\" is an Indian habit." },
             review: [
               { t: 'choose', q: 'Which one is right?', options: ['Are you worried on the demo?', 'Are you worried about the demo?'], answer: 1, why: 'You worry "about" a thing, and you are worried "about" it.' },
               { t: 'stress', w: 'worry', syl: ['wor', 'ry'], answer: 0 },
@@ -1437,7 +1505,7 @@
             'It is *Thursday *night, | and the *map is *live again.',
             'This time | they *made *one *change: | old *phones | get the old *list.',
             'In the *morning | Vidya *did the *full *tests | on *six phones.',
-            '*Kavita *made a *plan: | ten percent at *eight, | *half the users | on Friday *morning, | *everyone at *noon.',
+            '*Kavita *made a *plan: | ten per cent at *eight, | *half the users | on Friday *morning, | *everyone at *noon.',
             'At *five | Vikram *made a *call to *Zoya, | and she *made the *arrangements | on her *side.',
             'At *eight | they *rolled it *out, | and *nothing *broke.',
             '"We *did our *homework," | says *Tarun.',
@@ -1485,7 +1553,7 @@
             'Use "make" when something new comes out of it, or when you decide or cause something: "make a plan", "make a change", "make a mistake".',
             'Use "do" for a task or a piece of work: "do the tests", "do a review", "do the work", "do your best".',
             "A phone call is made: \"I made a call to Zoya\", or simply \"I called Zoya\". \"do a call\" is an Indian habit; for a planned call, \"Let's have a call at five\" is the safe choice.",
-            'Learn a few as fixed pairs: "make sure", "make progress" (no "a"), "make a difference", "make an effort", "do me a favour", "do your homework".',
+            'Learn a few as fixed pairs: "make sure", "make progress" (no "a"), "make a difference", "make an effort", "do me a favour", "do your homework". A decision is made; "take a decision" is also right in British English.',
             'In a question "did" comes first and the other verb stays plain: "Did you make a backup?" "Did you do the review?"',
           ],
           anim: {
@@ -1522,14 +1590,14 @@
           },
           drills: [
             { k: 'k01', t: 'choose', q: 'Can you ___ the security checks before lunch?', options: ['make', 'do'], answer: 1, why: 'Checks are a task, a piece of work, so you do them.' },
-            { k: 'k02', t: 'fix', wrong: 'I did a mistake in the config file.', answers: ['I made a mistake in the config file.'], why: 'A mistake is something you cause. It always takes "make".' },
+            { k: 'k02', t: 'fix', wrong: 'I did a mistake in the config file, and Asha pointed it out.', answers: ['I made a mistake in the config file, and Asha pointed it out.'], why: 'A mistake is something you cause. It always takes "make".' },
             { k: 'k03', t: 'fill', q: 'Please ___ sure the backup is finished before you start. (make or do)', answers: ['make'], why: '"make sure" is a fixed pair. It means check that something is true.' },
             { k: 'k04', t: 'choose', q: 'Our team ___ good progress this sprint.', options: ['made a', 'made', 'did'], answer: 1, why: 'Progress is made, and it takes no "a": "made good progress".' },
             {
               k: 'k05',
               t: 'fix',
-              wrong: 'Arjun made the code review yesterday.',
-              answers: ['Arjun did the code review yesterday.', 'Arjun reviewed the code yesterday.'],
+              wrong: 'Arjun made the code review and brought up two problems.',
+              answers: ['Arjun did the code review and brought up two problems.', 'Arjun did the code review and brought two problems up.', 'Arjun reviewed the code and brought up two problems.', 'Arjun reviewed the code and brought two problems up.'],
               why: 'A review is a task you are given, so you do it. "make" is for things you create.',
             },
             {
@@ -1539,9 +1607,9 @@
               answers: ['We made one change to the release plan.'],
               why: 'A change is something new you bring in, so you make it: "made one change to" the plan.',
             },
-            { k: 'k07', t: 'dictate', say: 'Meera did the tests, and Rohan made the decision.', why: 'Tests are a task: "did". A decision is something you make.' },
+            { k: 'k07', t: 'dictate', say: 'Meera did the tests, and Rohan made the decision to carry on.', why: 'Tests are a task: "did". A decision is something you make. To "carry on" is to continue.' },
             { k: 'k08', t: 'place', words: ['Joseph', 'his', 'best', 'on', 'the', 'migration.'], gap: 1, word: 'did', options: ['did', 'made', 'took'], why: '"do your best" is a fixed pair: Joseph did his best.' },
-            { k: 'k09', t: 'fix', wrong: 'Can you make me a favour and check the logs?', answers: ['Can you do me a favour and check the logs?'], why: 'A favour is done, never made: "do me a favour".' },
+            { k: 'k09', t: 'fix', wrong: 'Can you make me a favour and find out who changed the config?', answers: ['Can you do me a favour and find out who changed the config?', 'Can you do me a favor and find out who changed the config?'], why: 'A favour is done, never made: "do me a favour".' },
             {
               k: 'k10',
               t: 'fix',
@@ -1588,7 +1656,7 @@
             quiz: { t: 'fix', wrong: 'Please call to the client before six.', answers: ['Please call the client before six.'], why: 'The person comes straight after "call", with no "to".' },
             review: [
               { t: 'choose', q: 'I missed your call. I will ___ you back after lunch.', options: ['call to', 'call'], answer: 1, why: 'The person comes straight after "call", and "back" after the person: "call you back".' },
-              { t: 'dictate', say: 'Can we have a quick call after the stand-up?' },
+              { t: 'dictate', say: 'Fill in the form, and then we can have a quick call.' },
             ],
           },
           {
@@ -1642,7 +1710,7 @@
             means: 'The way two things are not the same; "make a difference" means change something for the better.',
             ex: ['It made a difference: tonight we knew where to look.', 'Small photos made a big difference on old phones.'],
             with: ['make a difference', 'a big difference', 'the difference between'],
-            trap: { wrong: 'Your review did a big difference.', right: 'Your review made a big difference.', note: 'A difference is made, never done. Good speakers often say only two parts, DIF-rence. The first part is strong.' },
+            trap: { wrong: 'Your review did a big difference.', right: 'Your review made a big difference.', note: 'A difference is made, never done. Good speakers often say only two parts: DIF-ruhns. The first part is strong.' },
             quiz: { t: 'fix', wrong: 'Your test plan did a real difference this week.', answers: ['Your test plan made a real difference this week.'], why: '"make a difference" is a fixed pair.' },
             review: [
               { t: 'choose', q: 'What is the difference ___ a backup and a rollback?', options: ['of', 'between'], answer: 1, why: 'Two things take "between": the difference between A and B.' },
@@ -1656,7 +1724,7 @@
           tip: 'Between two other sounds the t or d almost goes: "old phones", "first numbers". Before a vowel it comes back and joins the next word: "most of all" is mos-tof all, "last April" is las-tApril.',
           inText: ['old phones', 'old list', 'and she', 'and nothing', 'first numbers', 'most of all'],
           pairs: [
-            { t: 'choose', q: 'In "old phones", is the d clear or almost gone?', options: ['clear', 'almost gone'], answer: 1, why: "The d sits between l and f, two other sounds, so it almost disappears: ol' phones." },
+            { t: 'choose', q: 'In "the old list", is the d of "old" clear or almost gone?', options: ['clear', 'almost gone'], answer: 1, why: "The d sits between two l sounds, so it almost disappears: ol' list." },
             { t: 'choose', q: 'In "most of all", is the t clear or almost gone?', options: ['clear', 'almost gone'], answer: 0, why: 'A vowel follows, so the t comes back and joins it: mos-tof all.' },
             { t: 'choose', q: 'Which phrase keeps its t clear?', options: ['last Tuesday', 'last April'], answer: 1, why: 'In "last April" a vowel follows the t, so it joins it: las-tApril.' },
             { t: 'choose', q: 'Which phrase keeps its t clear?', options: ['first update', 'first numbers'], answer: 0, why: 'In "first update" a vowel follows. In "first numbers" the t sits between s and n.' },
@@ -1710,8 +1778,8 @@
                 'did the arrangements',
               ],
             },
-            { label: 'A review, homework and a favour are done', any: ['made the review', 'made my homework', 'made our homework', 'make a favour', 'made a favour'] },
-            { label: '"call" takes the person straight after it', any: ['call to him', 'called to him', 'call to her', 'called to her'] },
+            { label: 'Homework and a favour are done', any: ['made my homework', 'made our homework', 'make a favour', 'made a favour', 'make me a favour', 'made me a favour'] },
+            { label: '"call" takes the person straight after it', any: ['will call to him', 'will call to her', 'will call to you', 'called to him', 'called to her', 'called to you', 'please call to him', 'please call to her', 'please call to the'] },
           ],
           model: 'Last month we moved our app to a new server. I made a plan with three steps, and my lead made one change to it. On the day, Farhan did the tests, and I did the review of the scripts. I made one mistake: I forgot a config value. We found it in ten minutes, and the plan made a big difference.',
         },
@@ -1857,7 +1925,7 @@
           inText: ['Let me tell you the first numbers', 'Say thank you to your team', 'Vikram tells Neha the truth', 'I said to myself', "You didn't tell me", "I'm telling you now", 'Tarun says sorry to Vidya', 'Can I speak to you'],
           points: [
             '"tell" takes the person straight after it: "tell me", "tell Sam", "tell your team". "say" takes the words; the person comes after "to": "say it to me".',
-            "Before words in quotes with no person, use \"say\": \"He said, 'The build failed.'\" Never \"He told, ...\" on its own.",
+            "With no person after the verb, use \"say\": \"He said that the build failed\" or \"He said, 'The build failed'\". Never \"He told that ...\" or \"He told, ...\". With a person, \"tell\" is right: \"He told me that the build failed\".",
             'Some pairs are fixed. With "tell": the truth, a story, the difference. With "say": sorry, yes, no, thank you.',
             '"talk to" and "speak to" are both fine for a person. A language always takes "speak": "Can you speak English?"',
             "With \"did\" and \"not\" the same rules hold, and make and do keep theirs: \"Did you tell Sam?\" \"I didn't say sorry.\" \"Did you make the call?\"",
@@ -1904,11 +1972,11 @@
             {
               k: 'k02',
               t: 'fix',
-              wrong: 'Please say me the steps to reproduce the bug.',
-              answers: ['Please tell me the steps to reproduce the bug.'],
+              wrong: 'Please go through the logs and say me what you find.',
+              answers: ['Please go through the logs and tell me what you find.'],
               why: '"say" never takes the person straight after it. With "me" after it, use "tell".',
             },
-            { k: 'k03', t: 'fill', q: '"The tests are green," Meera ___. (say, in the past)', answers: ['said'], why: 'Words in quotes with no person take "say": "Meera said".' },
+            { k: 'k03', t: 'fill', q: 'Meera ___ that the tests were green. (say or tell, in the past)', answers: ['said'], why: 'No person comes after the verb, so it is "said". With a person it is "tell": "Meera told us that the tests were green."' },
             {
               k: 'k04',
               t: 'choose',
@@ -1941,7 +2009,7 @@
               options: ['speak', 'talk', 'tell'],
               why: 'A language always takes "speak": "speak English".',
             },
-            { k: 'k08', t: 'dictate', say: 'Farhan told us the truth about the failed deploy.', why: '"tell" takes the person ("us"), and "tell the truth" is a fixed pair.' },
+            { k: 'k08', t: 'dictate', say: 'Farhan told us the truth when we caught up on Friday.', why: '"tell" takes the person ("us"), and "tell the truth" is a fixed pair. To "catch up" is to meet and share the news.' },
             {
               k: 'k09',
               t: 'fix',
@@ -2128,14 +2196,14 @@
       },
     ],
     check: {
-      title: 'Week 15 checkpoint',
+      title: 'Unit 15 test',
       piece: {
         title: 'The story of a release',
-        ask: 'Write the story of a real release, deploy or migration at your work, in eight sentences or more. Use four phrasal verbs of the week (set up, roll out, run into, sort out...), one of them with "it" in the middle. Add one "depends on", "wait for" or "rely on". Add one verb with no small word after it: discuss, contact, mention or emphasise. Use "make" once, "do" once, and "tell" with a person after it.',
+        ask: 'Write the story of a real release, deploy or migration at your work, in eight sentences or more. Use four phrasal verbs of this unit (set up, roll out, run into, sort out...), one of them with "it" in the middle. Add one "depends on", "wait for" or "rely on". Add one verb with no small word after it: discuss, contact, mention or emphasise. Use "make" once, "do" once, and "tell" with a person after it.',
         min: 8,
         need: [
           {
-            label: 'Two phrasal verbs of the week (set up, rolled out, ran into...)',
+            label: 'Two phrasal verbs of this unit (set up, rolled out, ran into...)',
             re: '\\b((set|sets|setting|back|backs|backed|backing|pick|picks|picked|picking|clean|cleans|cleaned|cleaning|bring|brings|brought|bringing)( it| them)? up|(roll|rolls|rolled|rolling|figure|figures|figured|figuring|point|points|pointed|pointing|sort|sorts|sorted|sorting|try|tries|tried|trying|find|finds|found|finding)( it| them)? out|(roll|rolls|rolled|rolling)( it| them)? back|(turn|turns|turned|turning)( it| them)? on|(turn|turns|turned|turning|put|puts|putting)( it| them)? off|(hand|hands|handed|handing|take|takes|took|taking|taken)( it| them)? over|(fill|fills|filled|filling)( it| them)? in|(shut|shuts|shutting)( it| them)? down|(look|looks|looked|looking|run|runs|ran|running) into|(go|goes|went|going|gone) through|(sign|signs|signed|signing) off|(carry|carries|carried|carrying) on|(go|goes|went|going|gone) ahead|(come|comes|came|coming|follow|follows|followed|following|catch|catches|caught|catching) up|(break|breaks|broke|breaking|broken) down|(get|gets|got|getting) back to)\\b.*\\b((set|sets|setting|back|backs|backed|backing|pick|picks|picked|picking|clean|cleans|cleaned|cleaning|bring|brings|brought|bringing)( it| them)? up|(roll|rolls|rolled|rolling|figure|figures|figured|figuring|point|points|pointed|pointing|sort|sorts|sorted|sorting|try|tries|tried|trying|find|finds|found|finding)( it| them)? out|(roll|rolls|rolled|rolling)( it| them)? back|(turn|turns|turned|turning)( it| them)? on|(turn|turns|turned|turning|put|puts|putting)( it| them)? off|(hand|hands|handed|handing|take|takes|took|taking|taken)( it| them)? over|(fill|fills|filled|filling)( it| them)? in|(shut|shuts|shutting)( it| them)? down|(look|looks|looked|looking|run|runs|ran|running) into|(go|goes|went|going|gone) through|(sign|signs|signed|signing) off|(carry|carries|carried|carrying) on|(go|goes|went|going|gone) ahead|(come|comes|came|coming|follow|follows|followed|following|catch|catches|caught|catching) up|(break|breaks|broke|breaking|broken) down|(get|gets|got|getting) back to)\\b',
           },
           {
@@ -2162,7 +2230,7 @@
         ],
         model: 'Last year our team moved the payment service to a new database. First we set up the new server, and Tarun backed up the old data. On Friday evening we rolled out the change to a few users. At nine we ran into a problem: some payments were very slow. It depended on the size of the account, so we rolled it back in ten minutes. The next morning we discussed it with our architect and looked into the logs. We made one small change to the query, and Asha did the full tests again. Then I told the client the truth: we had one bad night, and the fix was ready. On Monday the second roll-out went smoothly.',
       },
-      mission: 'This week, tell one person the story of a release, a deploy or a fix with four phrasal verbs (set up, roll out, run into, sort out) and one "depends on". Then count the "discuss about"s you hear in your next meeting.',
+      mission: 'Tell one person the story of a release, a deploy or a fix with four phrasal verbs (set up, roll out, run into, sort out) and one "depends on". Then, in your next meeting, count how many times you hear "discuss about".',
     },
   };
   if (typeof module !== 'undefined') module.exports = W; else root.EN.addWeek(15, W);

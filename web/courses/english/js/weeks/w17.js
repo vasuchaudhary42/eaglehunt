@@ -71,7 +71,7 @@
             avoid: [
               { label: '"I don\'t agree", never "I am not agree"', any: ['i am not agree', 'i am agree', 'i am partly agree'] },
               { label: '"As per me" and "according to me" are Indian habits that sound odd abroad: use "I think"', any: ['as per me', 'according to me'] },
-              { label: 'Talk about the plan, not the person', any: ['you are wrong'] },
+              { label: 'A choice for this task, not an error: talk about the plan, not the person', any: ['you are wrong'] },
             ],
             bad: ['I am not agree. Rewrite is not needed.', 'As per me, a rewrite is not needed, but I see your point.', 'You are wrong, Waseem.'],
             why: 'Agree with one part first, then talk about the plan, not the person. "agree" works like "work": "I agree", "I don\'t agree".',
@@ -83,7 +83,7 @@
           text: [
             'On *Tuesday at *eleven, | Vivian *opens the *planning meeting.',
             'Kavita, Varsha, Vidya, Neha, Waseem and Vikram | sit *round the *table.',
-            "There are *three items on the *board: | the *booking e-mails, | saved searches for *Sam, | and \"*Waseem's idea\".",
+            "There are *three items on the *board: | the *booking emails, | saved searches for *Sam, | and \"*Waseem's idea\".",
             'Waseem *proposes | a *rewrite of the *whole app | from *scratch.',
             '"The *code is *old, | and the *screens look *old."',
             'Neha says at *once, | "I *agree with *Waseem."',
@@ -100,7 +100,7 @@
             {
               t: 'choose',
               q: "What is Vikram's main concern about the rewrite?",
-              options: ['The old screens', 'Four months with no new features', 'The map view'],
+              options: ['The old screens look dated', 'Four months with no new features', 'The map view went out late'],
               answer: 1,
               why: 'He says: "My concern is four months with no new features." The map view is his proof that the code works.',
             },
@@ -122,7 +122,7 @@
           right: "In my opinion, a rewrite is the best idea. I agree with Waseem. I don't agree with this.",
           inText: ['I agree with Waseem', 'I see your point about the results list', 'In my opinion, it is hard to change', "But I'm not sure we need a full rewrite", 'I partly agree'],
           points: [
-            "\"agree\" is a doing word, like \"work\". Say \"I agree\" and \"I don't agree\", never \"I am agree\" or \"I am not agree\".",
+            "\"agree\" is a verb, like \"work\". Say \"I agree\" and \"I don't agree\", never \"I am agree\" or \"I am not agree\".",
             'Start your view with "I think" or "In my opinion". "As per me" and "according to me" are Indian habits: understood at home, odd to a listener abroad.',
             'To disagree softly, agree with one part first: "I see your point about the results list, but..." Then talk about the plan, not the person.',
             "Soft ways to say no: \"I'm not sure we need it\", \"I see it differently\". \"You are wrong\" is correct English, but in a meeting it closes the door.",
@@ -137,7 +137,7 @@
                 blocks: [['who', 'I'], ['small', 'do'], ['neg', 'not'], ['verb', 'agree'], ['what', 'with this']],
                 end: '.',
                 say: "I don't agree with this.",
-                note: "For \"not\", bring in \"do\", as with any doing word: \"I don't agree\".",
+                note: "For \"not\", bring in \"do\", as with any verb: \"I don't agree\".",
               },
               { tab: 'Softer', blocks: [['ask', "I'm not sure"], ['who', 'I'], ['verb', 'agree'], ['what', 'with this']], end: '.', say: "I'm not sure I agree with this.", note: 'The same "no", but it leaves room to talk.' },
               {
@@ -155,17 +155,17 @@
             options: ['am not', "don't"],
             answer: 1,
             show: 1,
-            yes: "Yes: \"I don't agree with this.\" \"agree\" is a doing word, so \"not\" comes with \"do\".",
+            yes: "Yes: \"I don't agree with this.\" \"agree\" is a verb, so \"not\" comes with \"do\".",
             no: "\"agree\" works like \"work\": \"I don't work\", \"I don't agree\". \"I am not agree\" is never said.",
           },
           drills: [
-            { k: 'k01', t: 'choose', q: 'I ___ with Rohan about the deadline.', options: ['am agree', 'agree', 'agrees'], answer: 1, why: '"agree" is a doing word, so it needs no "am": "I agree". "agrees" is for he or she.' },
+            { k: 'k01', t: 'choose', q: 'I ___ with Rohan about the deadline.', options: ['am agree', 'agree', 'agrees'], answer: 1, why: '"agree" is a verb, so it needs no "am": "I agree". "agrees" is for he or she.' },
             {
               k: 'k02',
               t: 'fix',
               wrong: 'I am not agree with this estimate.',
-              answers: ["I don't agree with this estimate.", 'I disagree with this estimate.'],
-              why: "For \"not\" with a doing word, use \"do\": \"I don't agree\". \"am\" never goes with \"agree\".",
+              answers: ["I don't agree with this estimate.", 'I disagree with this estimate.', "I'm not sure I agree with this estimate.", "I can't agree with this estimate."],
+              why: "For \"not\" with a verb, use \"do\": \"I don't agree\". \"am\" never goes with \"agree\".",
             },
             {
               k: 'k03',
@@ -180,7 +180,7 @@
               k: 'k05',
               t: 'fix',
               wrong: 'As per me, we should cache the results.',
-              answers: ['In my opinion, we should cache the results.', 'I think we should cache the results.', 'In my view, we should cache the results.'],
+              answers: ['In my opinion, we should cache the results.', 'I think we should cache the results.', 'In my view, we should cache the results.', 'I feel we should cache the results.', 'I believe we should cache the results.', 'Personally, I think we should cache the results.', 'We should cache the results, in my opinion.', 'I think that we should cache the results.'],
               why: '"As per me" is an Indian habit that listeners abroad find odd. Start a view with "In my opinion" or "I think".',
             },
             {
@@ -200,12 +200,12 @@
               why: '"I see it differently" says how you see it, so the word ends in -ly. It is a soft way to disagree.',
             },
             { k: 'k08', t: 'dictate', say: 'In my opinion, the old screen is still useful.', why: '"In my opinion" opens a view politely. Note "opinion": o-PIN-ion.' },
-            { k: 'k09', t: 'fix', wrong: 'Joseph is agree with the plan.', answers: ['Joseph agrees with the plan.'], why: 'No "is" with "agree". For he or she, the doing word takes -s: "Joseph agrees".' },
+            { k: 'k09', t: 'fix', wrong: 'Joseph is agree with the plan.', answers: ['Joseph agrees with the plan.'], why: 'No "is" with "agree". For he or she, the verb takes -s: "Joseph agrees".' },
             {
               k: 'k10',
               t: 'fix',
               wrong: 'I see your point, but I am not agree that we need a full rewrite.',
-              answers: ["I see your point, but I don't agree that we need a full rewrite.", "I see your point, but I don't think we need a full rewrite.", 'I see your point, but I disagree that we need a full rewrite.'],
+              answers: ["I see your point, but I don't agree that we need a full rewrite.", "I see your point, but I don't think we need a full rewrite.", 'I see your point, but I disagree that we need a full rewrite.', "I see your point, but I'm not sure we need a full rewrite.", "I see your point, but I don't agree we need a full rewrite."],
               why: "The soft start is right. The \"no\" after it needs \"do\": \"I don't agree that...\" or \"I don't think...\".",
             },
           ],
@@ -234,7 +234,7 @@
             },
             review: [
               { t: 'stress', w: 'opinion', syl: ['o', 'pin', 'ion'], answer: 1 },
-              { t: 'fill', q: 'Asha, what is your ___ on the new error messages?', answers: ['opinion', 'view'], why: "You ask for someone's \"opinion on\" something: what they think about it." },
+              { t: 'fill', q: 'Asha, what is your ___ on the new error messages?', answers: ['opinion', 'view', 'take'], why: "You ask for someone's \"opinion on\" something: what they think about it." },
             ],
           },
           {
@@ -249,7 +249,7 @@
             trap: { wrong: 'There is no point to rewrite it.', right: 'There is no point in rewriting it.', note: 'After "no point" comes "in" and the -ing form: "no point in waiting". "point" is one part, with the "oy" of "boy".' },
             quiz: { t: 'choose', q: 'There is no point ___ the tests again: nothing has changed.', options: ['to run', 'in running'], answer: 1, why: '"no point" takes "in" and the -ing form: "no point in running".' },
             review: [
-              { t: 'fix', wrong: 'There is no point to wait for the build.', answers: ['There is no point in waiting for the build.'], why: 'After "no point" comes "in" and the -ing form: "in waiting".' },
+              { t: 'fix', wrong: 'There is no point to wait for the build.', answers: ['There is no point in waiting for the build.', 'There is no point waiting for the build.'], why: 'After "no point" comes "in" and the -ing form: "in waiting".' },
               {
                 t: 'choose',
                 q: 'Kavita says, "I see your point." What does she mean?',
@@ -283,14 +283,14 @@
           {
             id: 'partly',
             w: 'partly',
-            pos: 'word for how much',
+            pos: 'adverb',
             syl: ['part', 'ly'],
             stress: 0,
             means: 'In some ways, but not completely.',
             ex: ['I partly agree.', 'The bug is partly fixed: the Android app still has it.'],
             with: ['partly agree', 'partly true', 'partly because'],
             trap: { wrong: 'I am partly agree with you.', right: 'I partly agree with you.', note: '"agree" never takes "am", even with "partly" in front of it: "I partly agree". The first part is strong: PART-ly.' },
-            quiz: { t: 'fix', wrong: 'We are partly agree with the plan.', answers: ['We partly agree with the plan.'], why: 'No "are" with "agree". "partly" goes straight before it: "We partly agree".' },
+            quiz: { t: 'fix', wrong: 'We are partly agree with the plan.', answers: ['We partly agree with the plan.', 'We agree partly with the plan.', 'We agree with the plan partly.'], why: 'No "are" with "agree". "partly" goes straight before it: "We partly agree".' },
             review: [
               { t: 'stress', w: 'partly', syl: ['part', 'ly'], answer: 0 },
               {
@@ -330,8 +330,20 @@
           tip: 'Before a "but", the usual polite tune dips and rises a little on the agreeing word, as in "I see your point,". It is the common way, not a law: a calm, level voice is polite too.',
           inText: ['I see your point', 'In my opinion', "I'm not sure", 'I partly agree', 'My concern is four months'],
           pairs: [
-            { t: 'choose', q: 'Up or down at the end? "Can we keep the old screen?"', options: ['up', 'down'], answer: 0, why: 'A yes-or-no question usually climbs at the end.' },
-            { t: 'choose', q: 'Up or down at the end? "In my opinion, the cache is enough."', options: ['up', 'down'], answer: 1, why: 'A view you give, not a question: the voice falls gently at the end.' },
+            {
+              t: 'choose',
+              q: 'Kavita asks and waits for a yes or a no: "Can we keep the old screen?" What does her voice do on "screen"?',
+              options: ['a small climb: the door stays open', 'a firm fall: the matter is closed'],
+              answer: 0,
+              why: 'A yes-or-no question usually climbs at the end. The climb tells the room she is waiting for an answer.',
+            },
+            {
+              t: 'choose',
+              q: 'Vikram gives his view, and the thought is complete: "In my opinion, the cache is enough." What does his voice do on "enough"?',
+              options: ['a climb, as if he is asking the room', 'a gentle fall, as at the end of a plain line'],
+              answer: 1,
+              why: 'It is a view, not a question, so the voice falls gently. A climb would sound as if he doubts his own view.',
+            },
             {
               t: 'choose',
               q: 'Vikram says, "I see your point,". Which tells the room a "but" is coming?',
@@ -339,7 +351,13 @@
               answer: 0,
               why: 'A small rise says "there is more". A hard fall sounds finished, as if he fully agrees.',
             },
-            { t: 'choose', q: "Up or down at the end? \"I'm not sure we need a new server.\"", options: ['up', 'down'], answer: 1, why: 'It is a view, so it falls at the end. The fall is gentle, not hard on "not".' },
+            {
+              t: 'choose',
+              q: "Vikram is giving a view, not asking: \"I'm not sure we need a new server.\" How does the line end?",
+              options: ['with a climb on "server", like a question', 'with a gentle fall on "server"'],
+              answer: 1,
+              why: 'It is a view, so it falls at the end. The fall is gentle and late: it never lands hard on "not".',
+            },
             {
               t: 'choose',
               q: 'Rohan says, "I like the new colours, but..." What does his voice do on "colours"?',
@@ -354,7 +372,13 @@
               answer: 1,
               why: 'Slow and level sounds calm. Fast and loud sounds like a door closing, whatever the words are.',
             },
-            { t: 'choose', q: 'Up or down at the end? "Do you agree with the estimate?"', options: ['up', 'down'], answer: 0, why: 'A yes-or-no question: the voice climbs at the end.' },
+            {
+              t: 'choose',
+              q: 'Varsha really wants a yes or a no from the team: "Do you agree with the estimate?" How does the line end?',
+              options: ['with a small climb on "estimate"', 'with a level voice that stops short'],
+              answer: 0,
+              why: 'A yes-or-no question climbs a little at the end. The climb is what invites the answer.',
+            },
           ],
           say: [{ t: 'say', text: 'I see your point, but the old screen still works.' }, { t: 'say', text: 'In my opinion, the cache is enough for now.' }, { t: 'say', text: 'I partly agree: the screens are old, but the code works.' }],
         },
@@ -444,7 +468,7 @@
             {
               t: 'choose',
               q: 'Why does Vikram say no to the four-month plan?',
-              options: ['The results list already works well', "Sam's team won't agree to four months without new features", 'Waseem needs a week for each screen'],
+              options: ['The results list already works well enough for most users', "Sam's team won't agree to four months without new features", 'Waseem needs a full week of work for each screen he changes'],
               answer: 1,
               why: "He says: \"Sam's team won't agree to four months without new features.\" The week is how long Waseem needs for the results list.",
             },
@@ -500,8 +524,8 @@
             options: ['Are you agree', 'Do you agree'],
             answer: 1,
             show: 2,
-            yes: 'Yes: "Do you agree with Waseem?" "agree" is a doing word, so the question takes "do".',
-            no: '"agree" is a doing word, like "work": "Do you work?", "Do you agree?" "Are you agree" is never said.',
+            yes: 'Yes: "Do you agree with Waseem?" "agree" is a verb, so the question takes "do".',
+            no: '"agree" is a verb, like "work": "Do you work?", "Do you agree?" "Are you agree" is never said.',
           },
           drills: [
             { k: 'k01', t: 'choose', q: 'I agree ___ Priya: the test is flaky.', options: ['to', 'with', 'on'], answer: 1, why: 'You agree "with" a person.' },
@@ -525,7 +549,7 @@
               k: 'k05',
               t: 'fix',
               wrong: 'Me also. I think the cache is enough.',
-              answers: ['Me too. I think the cache is enough.', 'So do I. I think the cache is enough.'],
+              answers: ['Me too. I think the cache is enough.', 'So do I. I think the cache is enough.', 'Same here. I think the cache is enough.', 'I agree. I think the cache is enough.', 'I also think the cache is enough.', 'I think the cache is enough too.', 'Me as well. I think the cache is enough.'],
               why: "\"Me also\" is an Indian habit. Join someone's view with \"Me too\" or \"So do I\".",
             },
             {
@@ -546,7 +570,7 @@
               why: 'A decision the team reaches together takes "on": "agreed on one date". (British speakers also say "agreed a date", with nothing in between.)',
             },
             { k: 'k08', t: 'dictate', say: "I don't completely agree, but it is a good point.", why: '"not" before "completely" means partly: a soft no.' },
-            { k: 'k09', t: 'fix', wrong: 'I am completely agree with Anita.', answers: ['I completely agree with Anita.'], why: '"agree" never takes "am". "completely" goes straight before it.' },
+            { k: 'k09', t: 'fix', wrong: 'I am completely agree with Anita.', answers: ['I completely agree with Anita.', 'I agree with Anita completely.', 'I agree completely with Anita.'], why: '"agree" never takes "am". "completely" goes straight before it.' },
             {
               k: 'k10',
               t: 'fix',
@@ -560,7 +584,7 @@
           {
             id: 'against',
             w: 'against',
-            pos: 'word for position',
+            pos: 'preposition',
             syl: ['a', 'gainst'],
             stress: 1,
             means: 'Not in favour of a plan or an idea.',
@@ -569,7 +593,7 @@
             trap: {
               wrong: 'I am against of this plan.',
               right: 'I am against this plan.',
-              note: '"against" needs no "of" after it. The second part is strong, and in British English it is often said a-GENST, like "get" with an s; a-GAINST is also fine.',
+              note: '"against" needs no "of" after it. The second part is strong, and in British English it is often said uh-GENST, with the e of "get"; uh-GAYNST is also fine.',
             },
             quiz: { t: 'choose', q: 'Kavita is ___ moving the release.', options: ['against of', 'against'], answer: 1, why: '"against" takes the thing straight after it, with no "of".' },
             review: [{ t: 'stress', w: 'against', syl: ['a', 'gainst'], answer: 1 }, { t: 'fix', wrong: 'Nobody is against of the new logs.', answers: ['Nobody is against the new logs.'], why: 'No "of" after "against".' }],
@@ -577,7 +601,7 @@
           {
             id: 'completely',
             w: 'completely',
-            pos: 'word for how much',
+            pos: 'adverb',
             syl: ['com', 'plete', 'ly'],
             stress: 1,
             means: 'In every way; totally.',
@@ -663,7 +687,7 @@
               right: 'I will convince him.',
               note: 'No "to" before the person: "convince him", "convince the team to try it". "I am convinced" means I am sure. The second part is strong: con-VINCE.',
             },
-            quiz: { t: 'fix', wrong: 'We have to convince to Zoya first.', answers: ['We have to convince Zoya first.'], why: 'The person comes straight after "convince", with no "to".' },
+            quiz: { t: 'fix', wrong: 'We have to convince to Zoya first.', answers: ['We have to convince Zoya first.', 'First we have to convince Zoya.', 'We have to first convince Zoya.'], why: 'The person comes straight after "convince", with no "to".' },
             review: [
               { t: 'stress', w: 'convince', syl: ['con', 'vince'], answer: 1 },
               {
@@ -708,7 +732,7 @@
             {
               t: 'choose',
               q: 'Varsha asks, "Do you agree?" Which "no" keeps the room calm?',
-              options: ["\"No. It's a bad plan.\"", '"Not completely. My concern is time."'],
+              options: ['"No. I think it is a bad plan."', '"Not completely. My concern is time."'],
               answer: 1,
               why: 'A soft no with a reason. Said level and slow, it sounds calm.',
             },
@@ -731,8 +755,9 @@
             { label: 'A soft "no": "I do not completely agree", "I am not sure" or "I do not agree"', any: ['do not completely agree', 'i am not sure', 'i do not agree', 'i do not think', 'i see it differently', 'partly agree'] },
           ],
           avoid: [
-            { label: 'A person takes "agree with", not "agree to"', any: ['agree to you', 'agree to him', 'agree to her', 'agree to me', 'agree to them'] },
-            { label: 'No "am" before agree, and "Me too", not "Me also"', any: ['am agree', 'am completely agree', 'am not agree', 'am partly agree', 'me also'] },
+            { label: 'A person takes "agree with", not "agree to"', any: ['agree to you', 'agree to him', 'agree to me'] },
+            { label: 'No "am" before "agree"', any: ['am agree', 'am completely agree', 'am not agree', 'am partly agree'] },
+            { label: 'To join a view, "Me too" is the standard form; "Me also" is an Indian habit', begins: ['me also'] },
           ],
           model: "I agree with you on the new filters: users ask for them every week. But I don't completely agree with the plan to build all six at once. Sam's team won't agree to a month with no release. Instead, could we build two filters first and ship them next Friday?",
         },
@@ -775,7 +800,7 @@
             avoid: [
               { label: '"Sorry to interrupt" or "Sorry for interrupting", not "Sorry for interrupt"', any: ['sorry for interrupt'] },
               { label: '"Let me" takes no "to"', any: ['let me to'] },
-              { label: '"Wait, let me talk" pushes: ask a short question instead', any: ['let me talk', 'wait wait'] },
+              { label: 'Correct English, but "Wait, let me talk" pushes: ask a short question instead', any: ['wait let me talk', 'wait wait', 'let me talk now'] },
             ],
             bad: ['Wait, wait, let me talk.', 'Sorry for interrupt, can I say one point?', 'Excuse, can I add something?'],
             why: 'A short sorry and a question open the door; "let me talk" pushes it. After "for", use the -ing form: "Sorry for interrupting".',
@@ -892,12 +917,12 @@
               answers: ['interrupting'],
               why: 'After "for", use the -ing form: "Sorry for interrupting". "Sorry to interrupt" says the same thing.',
             },
-            { k: 'k04', t: 'fix', wrong: 'Let me to finish this point first.', answers: ['Let me finish this point first.'], why: 'After "let me", the plain verb comes at once. There is no "to".' },
+            { k: 'k04', t: 'fix', wrong: 'Let me to finish this point first.', answers: ['Let me finish this point first.', 'First let me finish this point.', 'Let me first finish this point.'], why: 'After "let me", the plain verb comes at once. There is no "to".' },
             {
               k: 'k05',
               t: 'fix',
               wrong: 'Sorry for interrupt, can I add something?',
-              answers: ['Sorry to interrupt, can I add something?', 'Sorry for interrupting, can I add something?', 'Sorry to interrupt, could I add something?', 'Sorry for interrupting, could I add something?'],
+              answers: ['Sorry to interrupt, can I add something?', 'Sorry for interrupting, can I add something?', 'Sorry to interrupt, could I add something?', 'Sorry for interrupting, could I add something?', 'Sorry to interrupt, may I add something?', 'Sorry for interrupting, may I add something?', 'Sorry for the interruption, can I add something?', 'Sorry to interrupt, but can I add something?', 'Sorry to interrupt, but could I add something?'],
               why: 'Say "Sorry to interrupt" or "Sorry for interrupting". After "for", the -ing form.',
             },
             {
@@ -921,7 +946,7 @@
               k: 'k09',
               t: 'fix',
               wrong: 'Excuse, can I add one point? Let me to show the log.',
-              answers: ['Excuse me, can I add one point? Let me show the log.', 'Excuse me, could I add one point? Let me show the log.'],
+              answers: ['Excuse me, can I add one point? Let me show the log.', 'Excuse me, could I add one point? Let me show the log.', 'Excuse me, may I add one point? Let me show the log.', 'Excuse me, can I add one point? Let me show you the log.', 'Excuse me, could I add one point? Let me show you the log.'],
               why: 'Two slips: "Excuse" needs "me", and "let me" takes the plain verb with no "to".',
             },
             {
@@ -933,6 +958,8 @@
                 'Sorry for interrupting, but Joseph wants to say something.',
                 'Sorry to interrupt, but Joseph is wanting to say something.',
                 'Sorry for interrupting, but Joseph is wanting to say something.',
+                'Sorry to interrupt, but Joseph would like to say something.',
+                'Sorry for interrupting, but Joseph would like to say something.',
               ],
               why: '"Sorry to interrupt" or "Sorry for interrupting": never "for interrupt". And for a wish, "Joseph wants to say" is the usual form. "is wanting" is a habit many listeners notice.',
             },
@@ -952,14 +979,14 @@
             trap: {
               wrong: 'Sorry to interrupt in between, but the build is red.',
               right: 'Sorry to interrupt, but the build is red.',
-              note: '"interrupt" already means you break in while someone speaks, so "in between" says it twice. And never "Sorry for interrupt". The last part is strong: in-ter-RUPT.',
+              note: '"interrupt in between" is a habit in Indian offices. "interrupt" already means you break in while someone speaks, so "in between" says it twice. And never "Sorry for interrupt". The last part is strong: in-ter-RUPT.',
             },
             quiz: { t: 'choose', q: 'Which one is right?', options: ['Sorry for interrupt.', 'Sorry for interrupting.'], answer: 1, why: 'After "for", use the -ing form. "Sorry to interrupt" is also right.' },
             review: [
               {
                 t: 'fix',
                 wrong: 'Can I interrupt in between for a second?',
-                answers: ['Can I interrupt for a second?', 'Could I interrupt for a second?'],
+                answers: ['Can I interrupt for a second?', 'Could I interrupt for a second?', 'May I interrupt for a second?', 'Can I interrupt you for a second?', 'Could I interrupt you for a second?'],
                 why: '"interrupt" already means breaking in, so "in between" adds nothing.',
               },
               { t: 'stress', w: 'interrupt', syl: ['in', 'ter', 'rupt'], answer: 2 },
@@ -1005,7 +1032,7 @@
             trap: { wrong: 'I am waiting for pause to speak.', right: 'I am waiting for a pause to speak.', note: 'One pause needs "a": "a pause", "a short pause". It is one part, said PAWZ, with a z sound at the end, never "pos".' },
             quiz: { t: 'choose', q: 'How does "pause" end?', options: ['with an s sound, as in "bus"', 'with a z sound, as in "buzz"'], answer: 1, why: 'The "se" in "pause" is a z sound: PAWZ.' },
             review: [
-              { t: 'fix', wrong: 'Wait for pause, then ask your question.', answers: ['Wait for a pause, then ask your question.'], why: 'One pause needs "a" in front: "a pause".' },
+              { t: 'fix', wrong: 'Wait for pause, then ask your question.', answers: ['Wait for a pause, then ask your question.', 'Wait for the pause, then ask your question.'], why: 'One pause needs "a" in front: "a pause".' },
               { t: 'dictate', say: 'There was a short pause, and then Kavita answered.' },
             ],
           },
@@ -1033,11 +1060,11 @@
           {
             id: 'behalf',
             w: 'behalf',
-            pos: 'noun, in "on behalf of"',
+            pos: 'noun',
             syl: ['be', 'half'],
             stress: 1,
             means: 'On behalf of a person or a group: speaking or acting for them.',
-            ex: ["I'm speaking on behalf of the design team.", 'Neha sent the mail on behalf of the whole team.'],
+            ex: ["I'm speaking on behalf of the design team.", 'Neha sent the email on behalf of the whole team.'],
             with: ['on behalf of', 'on my behalf', 'on behalf of the team'],
             trap: {
               wrong: 'I am speaking on the behalf of the design team.',
@@ -1054,8 +1081,20 @@
           tip: "To come in, say a warm \"Sorry,\" stop for a moment, then let the question climb a little at the end. Now mix the week's tunes: a climb on a question, a dip and rise before \"but\", a gentle fall on a plain line.",
           inText: ['Sorry to interrupt', 'Could I add one thing', 'Of course', 'Go ahead', 'you wanted to say something', 'Good point'],
           pairs: [
-            { t: 'choose', q: 'Up or down at the end? "Could I add one thing?"', options: ['up', 'down'], answer: 0, why: 'A yes-or-no question that asks for the floor: a small climb at the end keeps it polite.' },
-            { t: 'choose', q: 'Up or down at the end? "Let me finish this slide."', options: ['up', 'down'], answer: 1, why: 'A plain line: the voice comes down gently on "slide".' },
+            {
+              t: 'choose',
+              q: 'Vikram asks for the floor and waits for a yes: "Could I add one thing?" How does the line end?',
+              options: ['with a small climb on "thing"', 'with a firm fall on "thing"'],
+              answer: 0,
+              why: 'A real request climbs a little, so it stays a question. A firm fall turns it into an announcement.',
+            },
+            {
+              t: 'choose',
+              q: 'Waseem is not asking for anything; he is keeping the floor: "Let me finish this slide." How does the line end?',
+              options: ['with a climb, as if he asks permission', 'with a gentle fall on "slide"'],
+              answer: 1,
+              why: 'He is telling, not asking, so the voice comes down. Kept gentle, the fall is firm without being rude.',
+            },
             {
               t: 'choose',
               q: 'How does the polite way in sound? "Sorry, could I add one thing?"',
@@ -1063,17 +1102,41 @@
               answer: 1,
               why: 'The short stop after "Sorry" gives the speaker a moment to let you in.',
             },
-            { t: 'choose', q: 'Up or down at the end? "Neha, you wanted to say something?"', options: ['up', 'down'], answer: 0, why: 'The words are a statement, but it is an invitation: the rise at the end hands Neha the turn.' },
-            { t: 'choose', q: 'Up or down at the end? "Good point."', options: ['up', 'down'], answer: 1, why: 'A short, sure agreement falls.' },
+            {
+              t: 'choose',
+              q: 'The words look like a statement, but Vikram is offering Neha the turn: "Neha, you wanted to say something?" What makes it an invitation?',
+              options: ['a rise on "something"', 'a fall on "something"'],
+              answer: 0,
+              why: 'The rise at the end hands Neha the turn. With a fall, the same words only report what she wanted.',
+            },
+            {
+              t: 'choose',
+              q: 'Vivian fully agrees with Neha, and no "but" is coming: "Good point." How does it sound?',
+              options: ['a dip and a rise on "point"', 'short, with a fall on "point"'],
+              answer: 1,
+              why: 'A short, sure agreement falls. A dip and a rise would tell the room that a "but" is on its way.',
+            },
             {
               t: 'choose',
               q: '"I see the risk, ..." Which tune tells the room a "but" is coming?',
-              options: ['a dip and a small rise on "risk"', 'a hard fall on "risk"'],
+              options: ['a dip and a small rise on "risk"', 'a full, settled fall on "risk"'],
               answer: 0,
               why: 'The dip and rise sounds unfinished, so people wait for the "but". A hard fall sounds like the end.',
             },
-            { t: 'choose', q: 'Up or down at the end? "Of course. Go ahead."', options: ['up', 'down'], answer: 1, why: 'You hand the floor back, kindly and for sure: a gentle fall.' },
-            { t: 'choose', q: 'Up or down at the end? "Can I come in here?"', options: ['up', 'down'], answer: 0, why: 'A yes-or-no question: the voice climbs a little at the end.' },
+            {
+              t: 'choose',
+              q: 'Vikram hands the floor back gladly, and he means it: "Of course. Go ahead." How does "ahead" sound?',
+              options: ['it climbs, as if he is not sure', 'it falls gently, like a settled yes'],
+              answer: 1,
+              why: 'You hand the floor back kindly and for sure, so the voice falls gently.',
+            },
+            {
+              t: 'choose',
+              q: 'You want a turn, and you wait for the chair to say yes: "Can I come in here?" How does the line end?',
+              options: ['with a small climb on "here"', 'with a fall on "here", like an order'],
+              answer: 0,
+              why: 'A yes-or-no question climbs a little at the end. That small climb is what makes it a request.',
+            },
           ],
           say: [{ t: 'say', text: 'Sorry to interrupt, Kavita. Could I add one thing?' }, { t: 'say', text: 'Let me finish this point, and then go ahead.' }, { t: 'say', text: 'Thanks, Farhan. Priya, you wanted to say something?' }],
         },
@@ -1094,7 +1157,7 @@
         },
         speak: {
           title: 'Come in, and hand it on',
-          intro: 'Vikram came in politely and then gave Neha her turn. Practise your own way in, ready for a real meeting this week.',
+          intro: 'Vikram came in politely and then gave Neha her turn. Practise your own way in, so that it is ready for your next real meeting.',
           frames: [
             ['Sorry to interrupt, ', { slot: 'mtg-interrupt', ph: 'Kavita', w: 14 }, '.'],
             ['Could I add ', { slot: 'mtg-add', ph: 'one point about the old phones', w: 26 }, '?'],
@@ -1146,12 +1209,12 @@
                 need: [
                   {
                     label: 'Say you did not catch it',
-                    any: ['did not catch', 'missed', 'could not hear', 'did not hear', 'lost the last part', 'cannot hear'],
+                    any: ['did not catch', 'missed', 'could not hear', 'did not hear', 'lost the last part', 'cannot hear', 'lost you', 'did not get'],
                   },
                   { label: 'Ask him to say it again', any: ['say it again', 'say that again', 'repeat', 'once more', 'again'] },
                 ],
                 avoid: [
-                  { label: '"repeat" already means "say again"', any: ['repeat once again', 'repeat again'] },
+                  { label: 'Tidier without the extra word: "repeat" already means "say again"', any: ['repeat once again', 'repeat again'] },
                   { label: '"I didn\'t listen" sounds as if you were not paying attention: say "I didn\'t catch"', any: ['did not listen'] },
                 ],
                 model: 'Yes, I can hear you now. But I didn\'t catch the last part. Could you say it again?',
@@ -1284,17 +1347,17 @@
               k: 'k03',
               t: 'fill',
               q: 'I ___ hear you, Asha. Could you check your microphone? (not able to)',
-              answers: ["can't", "couldn't"],
+              answers: ["can't", "couldn't", 'cannot'],
               why: "For sound that does not reach you: \"can't hear\". \"listen\" would need \"to\" and means something else.",
             },
             {
               k: 'k04',
               t: 'fix',
               wrong: 'Can you repeat once again?',
-              answers: ['Could you say that again?', 'Can you say that again?', 'Could you say it again?', 'Can you say it again?', 'Could you repeat that?', 'Can you repeat that?', 'Could you repeat it?', 'Can you repeat it?'],
+              answers: ['Could you say that again?', 'Can you say that again?', 'Could you say it again?', 'Can you say it again?', 'Could you repeat that?', 'Can you repeat that?', 'Could you repeat it?', 'Can you repeat it?', 'Can you repeat?', 'Could you repeat?', 'Could you repeat that, please?', 'Can you repeat that, please?', 'Could you please repeat that?', 'Can you please repeat that?', 'Could you say that again, please?', 'Can you say that again, please?', 'Can you say that once again?', 'Could you say that once again?', 'Could you say that once more?', 'Can you say that once more?'],
               why: '"repeat" already means "say again". "once again" adds the same idea a second time.',
             },
-            { k: 'k05', t: 'fix', wrong: 'You are in mute, Rohan.', answers: ["You're on mute, Rohan."], why: 'You are "on mute", like "on a call".' },
+            { k: 'k05', t: 'fix', wrong: 'You are in mute, Rohan.', answers: ["You're on mute, Rohan.", "Rohan, you're on mute.", "You're muted, Rohan.", "I think you're on mute, Rohan."], why: 'You are "on mute", like "on a call".' },
             { k: 'k06', t: 'order', tiles: ['shall', 'I', 'go', 'first'], end: '?', answers: ['Shall I go first?'], why: 'An offer: "Shall I" first, then the plain verb.' },
             { k: 'k07', t: 'dictate', say: "Sorry, I didn't catch that. Could you say it again?", why: "\"didn't catch\" for words that did not reach you, and \"say it again\" with no \"once\"." },
             {
@@ -1309,14 +1372,14 @@
               k: 'k09',
               t: 'fix',
               wrong: "Sorry, I didn't catched the last part.",
-              answers: ["Sorry, I didn't catch the last part.", "Sorry, I didn't hear the last part."],
+              answers: ["Sorry, I didn't catch the last part.", "Sorry, I didn't hear the last part.", "Sorry, I didn't get the last part.", 'Sorry, I missed the last part.'],
               why: "After \"didn't\", the plain verb: \"catch\". Its past is \"caught\", never \"catched\".",
             },
             {
               k: 'k10',
               t: 'fix',
               wrong: 'Why you are not able to hear me? I am not in mute.',
-              answers: ["Why can't you hear me? I'm not on mute.", "Why are you not able to hear me? I'm not on mute.", "Why aren't you able to hear me? I'm not on mute."],
+              answers: ["Why can't you hear me? I'm not on mute.", "Why are you not able to hear me? I'm not on mute.", "Why aren't you able to hear me? I'm not on mute.", "Why can you not hear me? I'm not on mute.", "Why can't you hear me? I'm not muted.", "Why are you not able to hear me? I'm not muted.", "Why aren't you able to hear me? I'm not muted."],
               why: 'In a question, "are" or "can" comes before "you". And you are "on mute", not "in mute".',
             },
           ],
@@ -1326,17 +1389,17 @@
             id: 'mute',
             w: 'mute',
             forms: ['mutes', 'muted'],
-            pos: 'verb and adjective',
+            pos: 'verb and noun',
             syl: ['mute'],
             stress: 0,
             means: 'With your microphone switched off, so that nobody hears you; to switch it off.',
             ex: ["Sorry, Sam, you're on mute.", "Please mute yourself when you aren't speaking."],
             with: ['on mute', 'mute yourself', 'unmute'],
-            trap: { wrong: 'You are in mute.', right: "You're on mute.", note: 'You are "on mute", like "on a call" or "on hold". One part, said "myoot", with a y sound before the oo.' },
+            trap: { wrong: 'You are in mute.', right: "You're on mute.", note: 'You are "on mute", like "on a call" or "on hold". One part, said MYOOT, with a y sound before the oo.' },
             quiz: { t: 'choose', q: "Kavita's microphone icon is red. \"Kavita, you're ___ mute.\"", options: ['in', 'on'], answer: 1, why: 'You are "on mute", like "on a call".' },
             review: [
               { t: 'fill', q: "Please ___ yourself when you aren't speaking. There's an echo.", answers: ['mute'], why: 'To switch your own microphone off is to "mute yourself".' },
-              { t: 'fix', wrong: 'I think you are in mute, Joseph.', answers: ["I think you're on mute, Joseph."], why: '"on mute", never "in mute".' },
+              { t: 'fix', wrong: 'I think you are in mute, Joseph.', answers: ["I think you're on mute, Joseph.", "I think you're muted, Joseph.", "Joseph, I think you're on mute."], why: '"on mute", never "in mute".' },
             ],
           },
           {
@@ -1390,9 +1453,9 @@
             ex: ["Sam's connection drops twice.", "My connection is slow today, so I'll keep my video off."],
             with: ['a slow connection', 'the connection dropped', 'a bad connection'],
             trap: {
-              wrong: 'My net is slow today.',
-              right: 'My connection is slow today.',
-              note: '"net" for the internet is understood in India, but it sounds odd elsewhere: say "connection" or "internet". The middle part is strong: con-NEC-tion.',
+              wrong: 'There is some problem in my connection.',
+              right: 'There is a problem with my connection.',
+              note: 'A problem is "with" a connection, not "in" it. "My net is slow" is a habit in India: abroad, say "connection" or "internet". The middle part is strong: con-NEC-tion.',
             },
             quiz: {
               t: 'choose',
@@ -1403,7 +1466,7 @@
             },
             review: [
               { t: 'stress', w: 'connection', syl: ['con', 'nec', 'tion'], answer: 1 },
-              { t: 'fill', q: 'Sorry, my ___ dropped. Could you say that again?', answers: ['connection', 'internet', 'call'], why: 'The link that drops is your "connection".' },
+              { t: 'fill', q: 'Sorry, my ___ dropped. Could you say that again?', answers: ['connection', 'internet', 'call', 'network', 'wifi', 'wi-fi', 'line'], why: 'The link that drops is your "connection".' },
             ],
           },
           {
@@ -1418,14 +1481,14 @@
             trap: {
               wrong: 'There are many noises on your side.',
               right: "There's a lot of noise on your side.",
-              note: 'Noise in general takes no "s": "some noise", "a lot of noise". "a noise" is one single sound: "I heard a strange noise." One part, ending in a z sound: NOIZ.',
+              note: 'Noise in general takes no "s": "some noise", "a lot of noise". "a noise" is one single sound: "I heard a strange noise." One part, ending in a z sound: NOYZ.',
             },
             quiz: { t: 'choose', q: "There's ___ on your side. Could you mute?", options: ['a lot of noise', 'many noises'], answer: 0, why: 'Noise in general is not counted: "a lot of noise".' },
             review: [
               {
                 t: 'fix',
                 wrong: 'There are many noises in the background.',
-                answers: ['There is a lot of noise in the background.', 'There is some noise in the background.', 'There is too much noise in the background.'],
+                answers: ['There is a lot of noise in the background.', 'There is some noise in the background.', 'There is too much noise in the background.', 'There is so much noise in the background.', 'There is a lot of background noise.', 'There is too much background noise.', 'There is lots of noise in the background.'],
                 why: 'General noise is not counted: "a lot of noise", with no "s".',
               },
               { t: 'dictate', say: "There's a lot of noise on your side." },
@@ -1435,11 +1498,23 @@
         sound: {
           id: 'emph-meet',
           part: 1,
-          tip: 'On a call, people half hear you. Lean on the one word that must not be lost, a date, a name or a "not": make it longer and a little higher, and keep the words around it quick.',
+          tip: 'On a call, people half hear you. Lean on the one word that must not be lost, a date, a name or a "not": make it longer and a little higher, and keep the words around it quick. Two dates are easy to mix up: "thirtieth" is strong at the start (THUR-tee-uth), "thirteenth" at the end (thur-TEENTH).',
           inText: ['the thirtieth of June', 'not the thirteenth', 'on mute', 'after you', 'on your side', 'the last part'],
           pairs: [
-            { t: 'stress', w: 'the thirtieth of June', syl: ['the', 'thirtieth', 'of', 'June'], answer: 1 },
-            { t: 'stress', w: 'on mute', syl: ['on', 'mute'], answer: 1 },
+            {
+              t: 'choose',
+              q: 'Zoya has the right day but the wrong time: "Thursday at two?" The call is at four. Which word do you lean on in "Thursday at four"?',
+              options: ['Thursday', 'at', 'four'],
+              answer: 2,
+              why: 'She already has the day. The time is the part she got wrong, so "four" gets the beat.',
+            },
+            {
+              t: 'choose',
+              q: 'Sam asks, "Did you say the thirteenth of June?" Which reply leans on the right word?',
+              options: ['No, the THIRTIETH of June.', 'No, the thirtieth of JUNE.'],
+              answer: 0,
+              why: 'The month was never in doubt. The number is the correction, so "thirtieth" carries the beat, strong at its start.',
+            },
             {
               t: 'choose',
               q: 'Zoya heard "Tuesday", but the demo is on Thursday. Which word gets the beat? "The demo is on Thursday."',
@@ -1475,7 +1550,7 @@
             { label: 'A way to ask again or hand over: "say that again", "go ahead", "after you" or "shall I"', any: ['say that again', 'say it again', 'go ahead', 'after you', 'shall i', 'shall we'] },
           ],
           avoid: [
-            { label: 'You are "on mute", never "in mute"', any: ['in mute'] },
+            { label: 'You are "on mute", never "in mute"', any: ['you are in mute', 'i am in mute', 'i was in mute', 'you were in mute', 'he is in mute', 'she is in mute', 'not in mute', 'still in mute'] },
             { label: '"again" alone: no "repeat once again"', any: ['repeat once again'] },
             { label: '"listen" needs "to"; for sound, use "hear"', any: ['listen you', 'listen me'] },
             { label: 'The past of "catch" is "caught"', any: ['catched'] },
@@ -1515,7 +1590,7 @@
             need: [
               {
                 label: 'Check it: ", right?" or "Just to confirm"',
-                any: ['right', 'just to confirm', 'to confirm', 'can you confirm', 'could you confirm', 'is that correct'],
+                any: ['right', 'just to confirm', 'to confirm', 'can you confirm', 'could you confirm', 'is that correct', 'does not it', 'just to check'],
               },
               { label: 'Say the day: Monday', any: ['monday'] },
             ],
@@ -1537,8 +1612,8 @@
             'Before he *sends it, | he *walks round the *floor | and *checks each *action | with its *owner.',
             "To *Waseem: | \"So we're *not rewriting the *whole app, | *right?\"",
             '"*Right. | *Only the *results list, | as a *trial."',
-            "To *Kavita: | \"My *understanding is | that *you'll review the *design | for the *booking e-mails, | *right?\"",
-            '"*No: | *Tarun will. | He *owns the *e-mail service."',
+            "To *Kavita: | \"My *understanding is | that *you'll review the *design | for the *booking emails, | *right?\"",
+            '"*No: | *Tarun will. | He *owns the *email service."',
             '*Good thing he *asked.',
             'Neha *looks up | from her *notebook: | "The trial *starts on *Monday the *seventh, | *right?"',
             '"Just to *confirm: | *Monday the *seventh of *July."',
@@ -1551,10 +1626,10 @@
           questions: [
             {
               t: 'choose',
-              q: 'Who will review the design for the booking e-mails?',
+              q: 'Who will review the design for the booking emails?',
               options: ['Kavita', 'Tarun', 'Vikram'],
               answer: 1,
-              why: 'Kavita says: "No: Tarun will. He owns the e-mail service." Vikram had it wrong until he checked.',
+              why: 'Kavita says: "No: Tarun will. He owns the email service." Vikram had it wrong until he checked.',
             },
             {
               t: 'choose',
@@ -1572,10 +1647,10 @@
           from: "So we're not rewriting the whole app, right?",
           wrong: "The trial starts on Monday, no? You will send the design, isn't it? We are agree on this, no?",
           right: "The trial starts on Monday, right? You'll send the design, right? We agree on this, right?",
-          inText: ["So we're not rewriting the whole app, right", "you'll review the design for the booking e-mails, right", 'The trial starts on Monday the seventh, right', 'Just to confirm: Monday the seventh of July'],
+          inText: ["So we're not rewriting the whole app, right", "you'll review the design for the booking emails, right", 'The trial starts on Monday the seventh, right', 'Just to confirm: Monday the seventh of July'],
           points: [
             'To check what you understood, say it as a plain sentence, then add ", right?": "The trial starts on Monday, right?"',
-            "\", right?\" fits after any sentence, so it is the safe check. \"isn't it?\" fits only after a line with \"is\". Putting it after every line (\"You will send it, isn't it?\") is an Indian habit that sounds wrong abroad.",
+            "\", right?\" fits after any sentence, so it is the safe check. \"isn't it?\" fits only where a thing \"is\" something, as in \"The page is ready\". Adding it to every line (\"You will send it, isn't it?\") is an Indian habit. Abroad it sounds wrong.",
             "Start with \"So\" to show you are putting things together: \"So we're not rewriting the whole app, right?\"",
             'For a date, a time or a name, "Just to confirm:" works well: "Just to confirm: Monday the seventh of July."',
             'Keep the sentence itself plain: "We agree on this, right?", never "We are agree on this, no?". ", no?" is understood in India, but abroad it can sound unsure.',
@@ -1623,10 +1698,10 @@
               k: 'k02',
               t: 'fix',
               wrong: "You will send the design, isn't it?",
-              answers: ['You will send the design, right?', "You will send the design, won't you?", 'Will you send the design?'],
+              answers: ['You will send the design, right?', "You will send the design, won't you?", 'Will you send the design?', 'You are sending the design, right?', "You are sending the design, aren't you?", 'You will send the design, yes?'],
               why: "\"isn't it?\" only follows a line with \"is\". Here the line has \"will\", so use \", right?\".",
             },
-            { k: 'k03', t: 'fill', q: 'Just to ___: the client call is at four.', answers: ['confirm', 'check', 'be sure', 'be clear'], why: '"Just to confirm:" opens a check of a time, a date or a name.' },
+            { k: 'k03', t: 'fill', q: 'Just to ___: the client call is at four.', answers: ['confirm', 'check', 'be sure', 'be clear', 'clarify', 'double-check', 'make sure'], why: '"Just to confirm:" opens a check of a time, a date or a name.' },
             {
               k: 'k04',
               t: 'order',
@@ -1639,7 +1714,7 @@
               k: 'k05',
               t: 'fix',
               wrong: "The demo starts at four, isn't it?",
-              answers: ['The demo starts at four, right?', 'So the demo starts at four, right?', "The demo starts at four, doesn't it?", 'Does the demo start at four?'],
+              answers: ['The demo starts at four, right?', 'So the demo starts at four, right?', "The demo starts at four, doesn't it?", 'Does the demo start at four?', "The demo is at four, isn't it?", 'The demo is at four, right?'],
               why: "\"isn't it?\" needs an \"is\" in the line, and \"starts\" has none. \", right?\" fits after any line.",
             },
             {
@@ -1677,6 +1752,9 @@
                 'Kavita does not agree with the date, right?',
                 'So Kavita does not agree with the date, right?',
                 'Just to confirm, Kavita does not agree with the date, does she?',
+                'Just to confirm, Kavita disagrees with the date, right?',
+                "Just to confirm, Kavita disagrees with the date, doesn't she?",
+                'Just to confirm, Kavita disagrees with the date.',
               ],
               why: "\"agree\" never takes \"is\": \"Kavita doesn't agree\". With no \"is\" left in the line, \"isn't it?\" cannot stay: end with \", right?\".",
             },
@@ -1697,9 +1775,9 @@
               right: 'I will send the summary of the meeting.',
               note: '"summery" means full of summer. Write "summary", and say "the summary of", not "on". The first part is strong: SUM-ma-ry.',
             },
-            quiz: { t: 'choose', q: 'Which spelling is right in a mail?', options: ['Meeting summery', 'Meeting summary'], answer: 1, why: '"summary" ends in -ary. "summery" is about summer weather.' },
+            quiz: { t: 'choose', q: 'Which spelling is right in an email?', options: ['Meeting summery', 'Meeting summary'], answer: 1, why: '"summary" ends in -ary. "summery" is about summer weather.' },
             review: [
-              { t: 'fix', wrong: 'Here is the summary on the call.', answers: ['Here is the summary of the call.'], why: 'A summary is "of" a meeting or a call.' },
+              { t: 'fix', wrong: 'Here is the summary on the call.', answers: ['Here is the summary of the call.', 'Here is a summary of the call.'], why: 'A summary is "of" a meeting or a call.' },
               { t: 'stress', w: 'summary', syl: ['sum', 'ma', 'ry'], answer: 0 },
             ],
           },
@@ -1733,9 +1811,9 @@
             ex: ["My understanding is that you'll review the design.", 'Is my understanding correct?'],
             with: ['my understanding is that', 'a clear understanding', 'a shared understanding'],
             trap: {
-              wrong: 'As per my understanding, Tarun reviews the design.',
-              right: 'My understanding is that Tarun reviews the design.',
-              note: '"As per my understanding" is understood in Indian offices but sounds stiff elsewhere. Say "My understanding is that..." or "As I understand it,". The third part is strong: un-der-STAND-ing.',
+              wrong: 'What is your understanding on the new process?',
+              right: 'What is your understanding of the new process?',
+              note: 'You have an understanding "of" a thing, not "on" it. "As per my understanding" is a habit in Indian offices and sounds stiff elsewhere: say "My understanding is that..." or "As I understand it,". The third part is strong: un-der-STAND-ing.',
             },
             quiz: {
               t: 'choose',
@@ -1785,9 +1863,27 @@
           tip: 'When someone doubts you, make "do", "did" or "are" the strongest word: "I do see the risk." Before ", right?", say the fact firmly, then let "right" rise a little.',
           inText: ['I do see the risk', 'We are', 'Tarun will', 'not rewriting the whole app, right', 'Monday the seventh of July'],
           pairs: [
-            { t: 'stress', w: 'I do see the risk', syl: ['I', 'do', 'see', 'the', 'risk'], answer: 1 },
-            { t: 'stress', w: 'We are', syl: ['We', 'are'], answer: 1 },
-            { t: 'stress', w: 'Tarun will', syl: ['Tarun', 'will'], answer: 0 },
+            {
+              t: 'choose',
+              q: 'Vidya says, "You don\'t see the risk." Vikram answers, "I do see the risk." Which word is strongest in his answer?',
+              options: ['I', 'do', 'see', 'risk'],
+              answer: 1,
+              why: 'She doubts that he sees it. A strong "do" answers exactly that doubt: yes, really.',
+            },
+            {
+              t: 'choose',
+              q: 'Vidya asks, "Are we really on track?" Vikram answers in two words: "We are." Which word is strong?',
+              options: ['We', 'are'],
+              answer: 1,
+              why: 'Her doubt is about yes or no, not about who. So "are" carries the yes.',
+            },
+            {
+              t: 'choose',
+              q: 'Vikram thinks Kavita will review the design. She corrects him: "No: Tarun will." Which word is strong?',
+              options: ['Tarun', 'will'],
+              answer: 0,
+              why: 'The review is not in doubt; the person is. The name is the correction, so the name gets the beat.',
+            },
             {
               t: 'choose',
               q: "Asha says: \"You didn't test it.\" You did. Which word is strongest in \"We did test it\"?",
@@ -1914,7 +2010,7 @@
           points: [
             "A tag repeats the small word of the line and its person. After a yes line, add \"not\": \"You've tested it, haven't you?\"",
             "After a \"not\" line, the tag has no \"not\": \"He didn't call, did he?\" One \"not\" in the whole line is enough.",
-            "A line with no small word takes do, does or did: \"The build passed, didn't it?\" \"isn't it?\" only follows a line with \"is\".",
+            "A line with no small word takes do, does or did: \"The build passed, didn't it?\" \"isn't it?\" only follows a line where a thing \"is\" something. For a person it changes: \"Priya is here, isn't she?\"",
             "Two to learn by heart: \"I'm right, aren't I?\" and \"Let's start, shall we?\"",
             'Let the tag fall when you are sure and want a nod. Let it rise when you really ask.',
           ],
@@ -1968,7 +2064,7 @@
               k: 'k02',
               t: 'fix',
               wrong: "You have merged the branch, isn't it?",
-              answers: ["You have merged the branch, haven't you?", 'You have merged the branch, right?'],
+              answers: ["You have merged the branch, haven't you?", 'You have merged the branch, right?', "You merged the branch, didn't you?", 'You merged the branch, right?', 'Have you merged the branch?'],
               why: "The line has \"have\" and \"you\", so the tag repeats them with \"not\": \"haven't you?\".",
             },
             { k: 'k03', t: 'fill', q: "Arjun didn't push the fix, ___ he?", answers: ['did'], why: "The line has \"didn't\", so the tag has no \"not\": \"did he?\"." },
@@ -1977,7 +2073,7 @@
               k: 'k05',
               t: 'fix',
               wrong: "Priya didn't reply, isn't it?",
-              answers: ["Priya didn't reply, did she?", "Priya didn't reply, right?"],
+              answers: ["Priya didn't reply, did she?", "Priya didn't reply, right?", "Priya hasn't replied, has she?", "Didn't Priya reply?"],
               why: "The line has \"didn't\", so the tag is \"did\" with no \"not\". Priya is \"she\".",
             },
             { k: 'k06', t: 'order', tiles: ["let's", 'test', 'it', 'on', 'staging', 'shall', 'we'], end: '?', answers: ["Let's test it on staging, shall we?"], why: "A line with \"Let's\" always takes \"shall we?\"." },
@@ -2069,7 +2165,7 @@
           {
             id: 'anyway',
             w: 'anyway',
-            pos: 'word that moves on',
+            pos: 'adverb',
             syl: ['an', 'y', 'way'],
             stress: 0,
             means: 'A word that closes one topic and moves on, or means "all the same".',
@@ -2095,8 +2191,8 @@
             means: 'Nervous and worried, unable to relax.',
             ex: ['I was a bit tense on Tuesday.', 'It was a tense meeting, but we agreed in the end.'],
             with: ['a bit tense', 'a tense meeting', 'feel tense'],
-            trap: { wrong: 'I was tensed before the review.', right: 'I was tense before the review.', note: 'There is no "tensed" for a feeling. Say "I was tense" or "I was worried". One part.' },
-            quiz: { t: 'fix', wrong: "Don't be tensed about the demo.", answers: ["Don't be tense about the demo.", "Don't worry about the demo.", "Don't be worried about the demo."], why: 'The feeling is "tense", with no -d.' },
+            trap: { wrong: 'I was tensed before the review.', right: 'I was tense before the review.', note: '"I was tensed" is a habit in India. For the feeling, the standard form is "tense", with no -d: "I was tense" or "I was worried". One part.' },
+            quiz: { t: 'fix', wrong: "Don't be tensed about the demo.", answers: ["Don't be tense about the demo.", "Don't worry about the demo.", "Don't be worried about the demo.", "Don't be nervous about the demo.", "Don't get tense about the demo.", "Don't be anxious about the demo.", "Don't stress about the demo."], why: 'The feeling is "tense", with no -d.' },
             review: [{ t: 'choose', q: 'The client call was a bit ___.', options: ['tensed', 'tense'], answer: 1, why: 'A call or a person is "tense", never "tensed".' }, { t: 'dictate', say: 'I was a bit tense before the review.' }],
           },
         ],
@@ -2189,11 +2285,11 @@
         ],
         avoid: [
           { label: "\"agree\" never takes am: \"I agree\", \"I don't agree\"", any: ['i am agree', 'i am not agree', 'am also agree', 'am completely agree', 'am partly agree'] },
-          { label: 'A person takes "agree with", not "agree to"', any: ['agree to you', 'agree to him', 'agree to her', 'agree to them', 'agree to me'] },
+          { label: 'A person takes "agree with", not "agree to"', any: ['agree to you', 'agree to him', 'agree to me'] },
           { label: '"Me too", not "Me also"', begins: ['me also'] },
           { label: '"In my opinion" or "I think", not "as per me"', any: ['as per me'] },
           { label: '"Let me finish", "Sorry to interrupt": no "let me to", no "sorry for interrupt"', any: ['let me to', 'sorry for interrupt'] },
-          { label: '"on mute" and "say that again", not "in mute" or "repeat once again"', any: ['in mute', 'repeat once again'] },
+          { label: '"on mute" and "say that again", not "in mute" or "repeat once again"', any: ['you are in mute', 'i am in mute', 'i was in mute', 'you were in mute', 'not in mute', 'repeat once again'] },
           { label: '"came to an agreement", "worth trying", "I was tense"', any: ['came on an agreement', 'worth to try', 'i was tensed'] },
         ],
         model: "Hi all, here is a short note on today's planning meeting. Rohan proposed a move to a new framework for the whole admin app. I see his point: the old screens are slow, and they are hard to test. But I'm not sure we need a full move this quarter, because the reports module goes to the client in August. I agree with Rohan on the login page, so we decided to rebuild that one screen first, as a trial. Meera agreed to write the test plan for it. Asha will set up the new build by Friday, right? Rohan starts the login page on Monday the fourth, right? We haven't fixed a date for the review yet, have we? Let's pick one on Monday, shall we?",

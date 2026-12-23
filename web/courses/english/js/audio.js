@@ -8,7 +8,7 @@
 (function (root) {
   'use strict';
   const EN = root.EN, synth = root.speechSynthesis || null;
-  const SET_KEY = 'english.set';      // per device, not synced: { accent, voice, rate, check }
+  const SET_KEY = 'english.set';      // per device, not synced: { accent, voice, rate, check, sfx, haptic, tiles }
   const settings = () => { try { return JSON.parse(localStorage.getItem(SET_KEY)) || {}; } catch (e) { return {}; } };
   const saveSettings = patch => { const s = Object.assign(settings(), patch); try { localStorage.setItem(SET_KEY, JSON.stringify(s)); } catch (e) { /* private mode */ } return s; };
   const wait = ms => new Promise(r => setTimeout(r, ms));
@@ -195,7 +195,29 @@
   }
   function mirrorOff() { if (cam) cam.getTracks().forEach(t => t.stop()); cam = null; }
 
+  /* ---------------- the answer cue ---------------- */
+  // A soft two-note chime for a right answer, one low note for a wrong one. Made here, so no sound file is loaded.
+  // Off when Settings says so (sfx: false), and never while the microphone is recording.
+  let actx = null;
+  function cue(ok) {
+    if (settings().sfx === false || rec) return;
+    try {
+      const AC = root.AudioContext || root.webkitAudioContext; if (!AC) return;
+      actx = actx || new AC(); if (actx.state === 'suspended') actx.resume();
+      const t0 = actx.currentTime + 0.01;
+      const note = (freq, at, len, peak, type) => {
+        const o = actx.createOscillator(), g = actx.createGain();
+        o.type = type; o.frequency.value = freq;
+        g.gain.setValueAtTime(0.0001, t0 + at); g.gain.exponentialRampToValueAtTime(peak, t0 + at + 0.015); g.gain.exponentialRampToValueAtTime(0.0001, t0 + at + len);
+        o.connect(g); g.connect(actx.destination); o.start(t0 + at); o.stop(t0 + at + len + 0.02);
+      };
+      if (ok) { note(659.25, 0, 0.14, 0.07, 'sine'); note(987.77, 0.09, 0.22, 0.06, 'sine'); }
+      else note(207.65, 0, 0.22, 0.07, 'triangle');
+    } catch (e) { /* no sound on this device */ }
+  }
+
   EN.audio = {
+    cue,
     settings, saveSettings, voices: () => { if (!voiceList.length) loadVoices(); return voiceList; }, pickVoice, canListen: Boolean(synth),
     speak, speakAll, stop, canRecord, recStart, recStop, recCancel, recording: () => Boolean(rec),
     saveTake, loadTake, play, stopPlay, analyse, transcribe, serverReady, mirrorOn, mirrorOff,
