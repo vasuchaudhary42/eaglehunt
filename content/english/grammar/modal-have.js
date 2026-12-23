@@ -180,7 +180,7 @@ module.exports = {
     },
     {
       r: 'In fast speech the v drops too: SHUUD-uh, KUUD-uh, WUUD-uh. You will hear "shoulda" and "coulda". Understand them, and do not write them at work.',
-      ex: ['should have checked: SHUUD-uh CHEKT', 'We should have checked. (written)'],
+      ex: ['We should have checked. (you hear: SHUUD-uh)', 'We should have checked. (written)'],
     },
     {
       r: 'The weak "have" sounds like "of", but it is never spelled "of". "should of" is a spelling slip that native speakers make too.',
