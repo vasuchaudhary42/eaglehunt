@@ -11,6 +11,49 @@ module.exports = {
   needs: ['parts'],
   hook: 'A person is bored; a thing is boring. A fix is quick; you fix it quickly. "Very" is strong; "too" is a problem.',
   use: 'To describe a person or a thing, to say how an action is done, and to say how strong something is. You need it in every review, demo and status update.',
+  when: {
+    yes: [
+      {
+        name: 'Saying how you feel, and what caused it',
+        r: 'Use -ed for the person who has the feeling, and -ing for the thing that causes it.',
+        ex: ['I am interested in the role.', 'The meeting was boring.', 'The error message is confusing.'],
+      },
+      {
+        name: 'Describing a person or a thing',
+        r: 'Use an adjective, before the noun or after be, look, feel, seem and sound.',
+        ex: ['We ordered two new laptops.', 'The new design looks good.', 'That sounds great.'],
+      },
+      {
+        name: 'Saying how something is done',
+        r: 'Use an adverb, most often with -ly.',
+        ex: ['Please read the email carefully.', 'She explained the design clearly.', 'Vikram speaks English well.'],
+      },
+      {
+        name: 'Making a description stronger or softer',
+        r: '"Very" and "really" make it stronger. "A bit", "quite" and "fairly" make it softer.',
+        ex: ['The new server is very fast.', 'This is a really useful tool.', 'The test server is a bit slow today.'],
+      },
+      {
+        name: 'More than is good: a problem',
+        r: 'Say "too". After it you can say what cannot happen: too + adjective + to + verb.',
+        ex: ['This laptop is too slow for video calls.', 'It is too late to change the design.', 'I am too tired to review this now.'],
+      },
+      {
+        name: 'As much as is needed',
+        r: 'Say "enough" after the adjective or the adverb.',
+        ex: ['The connection is fast enough for a video call.', 'She is experienced enough to lead the team.'],
+      },
+      {
+        name: 'A strong feeling, or a result',
+        r: 'Say "so" with an adjective, or "such a" with an adjective and a noun.',
+        ex: ['The build was so slow that we missed the release.', 'She gave such useful feedback.', 'Thank you so much.'],
+      },
+    ],
+    no: [
+      { name: 'Comparing two things', ex: 'The new build is much faster.', t: 'compare' },
+      { name: '"Too much" or "too many" before a noun', ex: 'We have too many meetings.', t: 'much-many' },
+    ],
+  },
   anim: {
     kind: 'frames',
     labels: { who: 'person or thing', verb: 'verb', what: 'adjective', small: 'very, too', when: 'adverb' },
@@ -96,10 +139,6 @@ module.exports = {
       r: 'Before an adjective or a third form (written, tested), use an adverb: really useful, well written, fully tested, badly designed, highly likely.',
       ex: ['This is a really useful tool.', 'The module is well written and fully tested.', 'The old API was badly designed.'],
       not: 'The report is good written.',
-    },
-    {
-      r: '"Very" makes an adjective or an adverb stronger. "Too" means more than is good or possible, so it names a problem. After "too" you can say what cannot happen: too + adjective + to + verb.',
-      ex: ['The new server is very fast.', 'This laptop is too slow for video calls.', 'It is too late to change the design.'],
     },
     {
       r: '"Enough" goes after an adjective or an adverb, but before a noun. Then say what it is enough for: for + noun, or to + verb.',

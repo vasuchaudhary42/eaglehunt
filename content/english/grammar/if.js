@@ -8,6 +8,50 @@ module.exports = {
   needs: ['future', 'past'],
   hook: 'Possible: if + present, will. Not real now: if + past, would. Too late: if + had done, would have done. No "will" or "would" in the if half.',
   use: 'To say what happens, will happen or would happen when something else is true. You need it for plans with risks, for advice, for interview questions and for reviews after an incident.',
+  when: {
+    yes: [
+      {
+        name: 'What always happens, and instructions',
+        r: 'Use the present in both halves. For an instruction, use the present and then the plain verb.',
+        ex: ['If you push to main, the pipeline runs.', 'If a file is larger than 10 MB, the upload fails.', 'If you see this error, restart the service.'],
+      },
+      {
+        name: 'A plan with a risk',
+        r: 'For something that may happen, use the present after "if", and "will", "can" or "might" in the other half.',
+        ex: ['If it rains, I will work from home.', 'If the client agrees, we can start on Monday.', 'If we add a cache, it will be faster.'],
+      },
+      {
+        name: 'An imagined case, and advice',
+        r: 'For what is not real now, use the past after "if" and "would" in the other half. For advice, say "If I were you, I would ...".',
+        ex: ['If we had two more developers, we would finish by June.', 'What would you do if the database went down?', 'If I were you, I would ask for the deadline in writing.'],
+      },
+      {
+        name: 'A review after an incident',
+        r: 'For a past that did not happen, use "had" + third form after "if" and "would have" + third form in the other half.',
+        ex: ['If we had taken a backup, we would not have lost the data.', 'If I had seen your message, I would have called you.'],
+      },
+      {
+        name: 'A real chance, or only an idea',
+        r: 'The present and "will" show that you think it can happen. The past and "would" show that you are only imagining, or being careful.',
+        ex: ['If we get the budget, we will hire two testers.', 'If we got the budget, we would hire two testers.'],
+      },
+      {
+        name: 'A condition for a yes or a no',
+        r: '"as long as" and "provided that" mean "only if". "unless" means "if not".',
+        ex: ['You can work from home as long as you join the stand-up.', 'We will sign, provided that the price stays the same.', 'I will not merge it unless you approve.'],
+      },
+      {
+        name: 'Being ready for what may happen',
+        r: 'Say "in case": you act now, to be ready. "in case of" + noun is for notices.',
+        ex: ['Take your charger in case the meeting runs long.', 'Keep the old build in case we need to roll back.', 'In case of fire, use the stairs.'],
+      },
+    ],
+    no: [
+      { name: 'It is sure to happen', ex: 'When the build finishes, I will tell you.', t: 'time-clauses' },
+      { name: 'A past cause with a result now', ex: 'If we had tested it, we would be live now.', t: 'if-mixed' },
+      { name: '"if" that means "whether"', ex: 'I am not sure if the client will agree.', t: 'indirect-q' },
+    ],
+  },
   anim: {
     kind: 'frames',
     labels: { ask: 'if', what: 'the if half', who: 'doer', small: 'will, would', verb: 'action' },
@@ -64,55 +108,34 @@ module.exports = {
   ],
   rules: [
     {
-      r: 'For something that may happen, use the present after "if", and "will", "can" or "might" in the other half. "will" does not go in the if half. "What if" takes the present too.',
-      ex: ['If it rains, I will work from home.', 'If the client agrees, we can start on Monday.', 'What if the payment fails?'],
+      r: 'In the possible form, "will" does not go in the if half: the present there already means the future. "What if" takes the present too.',
+      ex: ['If you send the logs, I will check them.', 'If the build passes, we can deploy today.', 'What if the payment fails?'],
       not: 'If it will rain, I will work from home.',
     },
     {
-      r: 'For what is always true, use the present in both halves. For an instruction, use the present and then the plain verb.',
-      ex: ['If you push to main, the pipeline runs.', 'If a file is larger than 10 MB, the upload fails.', 'If you see this error, restart the service.'],
-    },
-    {
-      r: 'For what is not real now, or what you only imagine, use the past after "if" and "would" + plain verb in the other half. The past form here does not mean past time.',
-      ex: ['If we had two more developers, we would finish by June.', 'If I knew the cause, I would tell you.', 'What would you do if the database went down?'],
+      r: 'In the imagined form, the past after "if" does not mean past time. "would" goes in the other half only.',
+      ex: ['If I knew the cause, I would tell you.', 'If we had a staging server, we would test there.'],
       not: 'If I would know the cause, I would tell you.',
     },
     {
-      r: 'To give advice, say "If I were you, I would ...". "were" is used for every person in careful English. "If I was" is common in speech.',
-      ex: ['If I were you, I would ask for the deadline in writing.', 'If Meera were here, she would know the answer.'],
+      r: 'In "If I were you", careful English uses "were" for every person. "If I was" is common in speech.',
+      ex: ['If I were you, I would ask for more time.', 'If Meera were here, she would know the answer.'],
       not: 'If I am you, I will ask for the deadline in writing.',
     },
     {
-      r: 'For a past that did not happen, use "had" + third form after "if", and "would have" + third form in the other half. "could have" and "might have" make the result less sure.',
-      ex: [
-        'If we had taken a backup, we would not have lost the data.',
-        'If I had seen your message, I would have called you.',
-        'If we had tested on staging, we might have caught it.',
-      ],
+      r: 'In the past form, "would have" never goes in the if half. "could have" and "might have" make the result less sure.',
+      ex: ['If we had tested it, we would have found the bug.', 'If we had tested on staging, we might have caught it.', 'If I had known, I could have helped.'],
       not: 'If we would have taken a backup, we would not have lost the data.',
     },
     {
-      r: 'The form you choose shows how real the case is for you. The present and "will": you think it can happen. The past and "would": you are only imagining, or being careful.',
-      ex: ['If we get the budget, we will hire two testers.', 'If we got the budget, we would hire two testers.'],
-    },
-    {
-      r: '"unless" means "if not". It already holds the "not", so do not add a second one. After it comes the present, not "will".',
+      r: '"unless" already holds the "not", so do not add a second one. After it comes the present, not "will".',
       ex: ['I will not merge it unless you approve.', 'Unless the client objects, we will go live on Monday.'],
       not: 'Unless you do not approve, I will not merge it.',
     },
     {
-      r: '"as long as" and "provided that" mean "only if": they set a condition for a yes. After them comes the present.',
-      ex: ['You can work from home as long as you join the stand-up.', 'We will sign, provided that the price stays the same.'],
+      r: 'After "as long as" and "provided that" comes the present, not "will".',
+      ex: ['You can merge as long as the tests pass.', 'We will renew, provided that the price stays the same.'],
       not: 'You can work from home as long as you will join the stand-up.',
-    },
-    {
-      r: '"in case" means "because it may happen": you act now, to be ready. "if" means you act only when it happens. "in case of" + noun is for notices.',
-      ex: ['Take your charger in case the meeting runs long.', 'Keep the old build in case we need to roll back.', 'In case of fire, use the stairs.'],
-      not: 'In case if the meeting runs long, take your charger.',
-    },
-    {
-      r: 'Use "when" for what is sure to happen and "if" for what may happen. After both, the present means the future. The Time clauses topic has the other time words.',
-      ex: ['When the build finishes, I will tell you.', 'If the build fails, I will tell you.'],
     },
     {
       r: 'When the if half comes first, put a comma after it. When it comes second, there is no comma. The usual closing line of an email follows this rule.',

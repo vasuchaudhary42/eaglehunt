@@ -7,6 +7,40 @@ module.exports = {
   level: 'core',
   hook: 'Count it? Then -s for more than one. Cannot count it (feedback, software, information)? No -s, no "a". An owner takes an apostrophe; a plain plural never does.',
   use: 'To say one or more than one, to name things you cannot count, to show an owner, and to point: this, that, these, those.',
+  when: {
+    yes: [
+      {
+        name: 'More than one of something you can count',
+        r: 'Add -s to the noun, also after a number. A few nouns change completely: people, children.',
+        ex: ['We fixed three bugs and merged two branches.', 'Five people joined the call.'],
+      },
+      {
+        name: 'A mass you cannot count: feedback, information, software',
+        r: 'Use no -s and no "a". To give a number, switch to a noun you can count.',
+        ex: ['Thanks for the feedback.', 'We need more information.', 'I have two comments on your PR.'],
+      },
+      {
+        name: 'Saying who something belongs to',
+        r: "Add 's to the owner: a person, a team or a company.",
+        ex: ["I forwarded my manager's email.", "It was the team's decision.", "Meera's laptop is new."],
+      },
+      {
+        name: 'Pointing at what is near, now or coming next',
+        r: 'Say "this", or "these" for more than one.',
+        ex: ['This build is failing.', 'These logs are from today; those are from last week.', 'Listen to this: the demo is moved to Monday.', 'On a call: "Hello, this is Vikram."'],
+      },
+      {
+        name: 'Pointing at what is far, earlier or just said',
+        r: 'Say "that", or "those" for more than one.',
+        ex: ['That build failed last night.', 'Those two PRs are ready.', '"The client cancelled." "That is bad news."'],
+      },
+    ],
+    no: [
+      { name: 'One noun describing another', ex: 'Please update the bug report.', t: 'noun-groups' },
+      { name: 'An amount of time before a noun', ex: 'I have five years of experience.', t: 'noun-groups' },
+      { name: 'How much or how many, without a number', ex: 'We do not have much time.', t: 'much-many' },
+    ],
+  },
   anim: {
     kind: 'frames',
     labels: { small: 'this, these', who: 'owner', what: 'thing', verb: 'is, are', when: 'the rest' },
@@ -113,11 +147,6 @@ module.exports = {
       r: 'Use this and that with a singular or uncountable noun, and these and those with a plural. The noun and the verb change with them.',
       ex: ['This ticket is mine.', 'These tickets are mine.', 'That information is old.', 'Those two PRs are ready.'],
       not: 'This logs are from today.',
-    },
-    {
-      r: 'This and these are near, now, or coming next. That and those are far, earlier, or just said by someone.',
-      ex: ['These logs are from today; those are from last week.', '"The client cancelled." "That is bad news."', 'Listen to this: the demo is moved to Monday.', 'On a call: "Hello, this is Vikram."'],
-      not: 'Hello, Vikram this side.',
     },
     {
       r: 'After a number, hundred, thousand, lakh, crore and million take no -s. Without a number they do: hundreds of users. As an amount of money alone, "twenty lakhs" is also common in India.',

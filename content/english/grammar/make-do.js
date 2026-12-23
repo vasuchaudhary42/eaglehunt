@@ -7,6 +7,45 @@ module.exports = {
   level: 'core',
   hook: 'Make a result. Do an activity. Take a break, have a question, give feedback, get approval. The verb belongs to the noun, so learn the two as one phrase.',
   use: 'In every update, email and interview answer: saying what you made, did, took, had, gave and got, with the verb a listener expects.',
+  when: {
+    yes: [
+      {
+        name: 'Saying what you produced or decided',
+        r: 'Use "make": a new thing comes out of it.',
+        ex: ['I made a list of the open bugs.', 'We made two changes to the schema.'],
+      },
+      {
+        name: 'Saying what work you carried out',
+        r: 'Use "do": it names the work or the activity, and nothing new comes out.',
+        ex: ['I did the testing yesterday.', 'We did the research before we made the decision.'],
+      },
+      {
+        name: 'Breaks, leave, notes and exams',
+        r: 'Use "take": you use it or accept it. "take" also says how long a thing needs.',
+        ex: ['Let\'s take a ten-minute break.', 'I am taking the AWS exam on Saturday.', 'The migration took two hours.'],
+      },
+      {
+        name: 'Meetings, calls, questions and ideas',
+        r: 'Use "have": you are in it, or it is yours.',
+        ex: ['We have a call with the client at three.', 'I have a question about the design.'],
+      },
+      {
+        name: 'Demos, talks, feedback and updates from you',
+        r: 'Use "give": it goes from you to other people.',
+        ex: ['Anita gave a demo to the client.', 'Let me give you an example.'],
+      },
+      {
+        name: 'Approval, access and replies that come to you',
+        r: 'Use "get": it comes to you.',
+        ex: ['I got approval from my manager.', 'Did you get a reply from the vendor?'],
+      },
+    ],
+    no: [
+      { name: 'Forcing or causing an action', ex: 'The auditor made us redo the report.', t: 'let-make' },
+      { name: 'Arranging for someone to do a job', ex: 'I got the laptop repaired.', t: 'get-done' },
+      { name: 'One strong verb, where it is shorter', ex: 'We decided to roll back.', t: 'word-forms' },
+    ],
+  },
   anim: {
     kind: 'frames',
     labels: { who: 'doer', verb: 'the verb', what: 'the noun it owns' },

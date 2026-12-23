@@ -11,6 +11,41 @@ module.exports = {
   needs: ['passive'],
   hook: '"got" + third form is the spoken passive: it got merged. With a thing in between, someone does it for you: I got it reviewed.',
   use: 'In speech and chat, to say that something happened to a person or thing. Also to say that you arranged for someone else to do a job.',
+  when: {
+    yes: [
+      {
+        name: 'Telling what happened, in speech or chat',
+        r: 'Use "get" + third form for an event or a change, often sudden, lucky or unlucky.',
+        ex: ['My PR finally got merged.', 'The ticket got closed by mistake.', 'I got stuck in traffic.'],
+      },
+      {
+        name: 'Someone else does the job for you',
+        r: 'Use "get" or "have", then the thing, then the third form. You arrange it; another person does the work.',
+        ex: ['I got my visa renewed.', 'We had the contract checked by a lawyer.'],
+      },
+      {
+        name: 'Saying who will do it',
+        r: 'In a stand-up, name the person: "get" + person + "to" + verb, or "have" + person + plain verb.',
+        ex: ['I will get Rohan to review it.', 'I will have Rohan review it.'],
+      },
+      {
+        name: 'Promising to finish it yourself',
+        r: 'Use "get" + the thing + done, finished, sorted or ready.',
+        ex: ['I will get the report done by five.', 'Let\'s get this sorted before the demo.'],
+      },
+      {
+        name: 'Asking for a result by a deadline',
+        r: 'Use want, need or would like + the thing + third form. It is firm, so add a reason or "please".',
+        ex: ['I need this fixed by Friday: the client demo is on Monday.', 'I\'d like the report sent today, please.'],
+      },
+    ],
+    no: [
+      { name: 'A report, a document or a formal email', ex: 'The release was postponed to Monday.', t: 'passive' },
+      { name: 'A lasting state, not an event', ex: 'This flat is owned by my uncle.', t: 'passive' },
+      { name: 'It happened by itself', ex: 'The build failed last night.', t: 'past' },
+      { name: 'You did it yourself, before another past moment', ex: 'I had checked the report before the call.', t: 'had-done' },
+    ],
+  },
   anim: {
     kind: 'frames',
     labels: { who: 'doer', what: 'the thing', small: 'was, got', verb: 'action', when: 'the rest' },
@@ -87,10 +122,6 @@ module.exports = {
       r: 'Verbs with no object take neither "was" nor "got": fail, expire, crash, end, happen. Just say what the thing did.',
       ex: ['The build failed last night.', 'My token expired this morning.', 'The meeting ended at six.'],
       not: 'The build got failed last night.',
-    },
-    {
-      r: 'In a report, a formal email or a document, write "was" or "has been" + the third form. "got" sounds like speech.',
-      ex: ['The release was postponed to Monday.', 'Your request has been approved.'],
     },
     {
       r: 'When you arrange for another person to do a job, say "get" or "have", then the thing, then the third form. "have" is a little more formal.',

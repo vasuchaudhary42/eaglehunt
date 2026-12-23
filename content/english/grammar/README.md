@@ -23,6 +23,7 @@ The topic id is saved in progress (`h.<id>`), and each practice item by its posi
   needs: ['be'],                       // optional: topics to read first ("Before this")
   hook: 'One line to remember the whole topic (30 words at most).',
   use: 'When you use it at work, in one or two short sentences.',
+  when: { yes: [{ name, r, ex: [1 to 4] }], words?, no?: [{ name, ex, t: topicId }] },  // "When to use it", 2 to 7 uses; no: what takes another form. A use lives here, not in rules
   anim: { kind: 'frames' | 'time', ... }, // optional but expected wherever a picture helps (anim.js, EN.checkAnim)
   form: [['who or when', 'the form', 'an example'], ...],   // 3 to 13 rows
   rules: [{ r, ex: [1 to 4], not?, more?: true }, ...],     // 3 to 14, most useful first; more: true folds under "More detail"

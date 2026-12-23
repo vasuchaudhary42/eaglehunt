@@ -8,6 +8,47 @@ module.exports = {
   needs: ['doing', 'have-done'],
   hook: 'How long, and still going on? have been + -ing. How many, or finished? have + third form. With "since" or "for" up to now, never "am doing".',
   use: 'To say how long something has been going on up to now. At work: your time in a job, a task you are in the middle of, a long wait.',
+  when: {
+    yes: [
+      {
+        name: 'How long you have been doing something',
+        r: 'An action that started earlier and is still going on. It answers "How long?".',
+        ex: ['I have been working here since 2021.', 'She has been testing for three hours.', 'How long have you been using this tool?'],
+      },
+      {
+        name: 'A task you are in the middle of',
+        r: 'It shows the activity, not the result. The task may not be finished.',
+        ex: ['I have been reading the design document.', 'We have been testing the build.'],
+      },
+      {
+        name: 'Why things look the way they do now',
+        r: 'A recent activity whose result you can see now. The activity may have just stopped.',
+        ex: ['"You look tired." "I have been debugging all night."', 'Sorry about the noise. We have been moving desks.', 'The disk is full because the job has been writing logs all week.'],
+      },
+      {
+        name: 'Something that keeps happening',
+        r: 'Again and again up to now, when you give no count.',
+        ex: ['We have been getting this error all week.', 'The client has been asking for the report.'],
+      },
+      {
+        name: "Catching up on someone's news",
+        r: 'It goes well with lately, recently and these days, and it starts friendly questions.',
+        ex: ['What have you been working on?', '"How have you been?" "Busy. We have been preparing for the audit."', 'I have been working late recently.'],
+      },
+      {
+        name: 'Bringing up something a little late',
+        r: '"I have been meaning to" is a polite way to do it.',
+        ex: ["I've been meaning to ask you about the on-call rota.", "I've been meaning to reply. Sorry for the delay."],
+      },
+    ],
+    words: 'for, since, all day, all morning, all week, how long, lately, recently.',
+    no: [
+      { name: 'A count, or a finished result', ex: 'I have written ten emails. The job has failed three times this week.', t: 'have-done' },
+      { name: 'A state: know, want, need, have, be', ex: 'I have known him for years.', t: 'have-done' },
+      { name: 'Now only, with no "how long"', ex: 'I am working on the report.', t: 'doing' },
+      { name: 'A finished time', ex: 'I was working on it yesterday.', t: 'past-doing' },
+    ],
+  },
   anim: {
     kind: 'time',
     frames: [
@@ -56,8 +97,8 @@ module.exports = {
   ],
   rules: [
     {
-      r: 'Use have or has been with -ing for an action that started earlier and is still going on. It answers "How long?", so it often comes with "for" (a length), "since" (the start) or "all day".',
-      ex: ['I have been working here since 2021.', 'She has been testing for three hours.', 'We have been waiting all morning.', 'How long have you been using this tool?'],
+      r: '"for" takes a length of time, and "since" takes the starting point. "all day" and "all morning" take neither word.',
+      ex: ['She has been testing for three hours.', 'I have been working here since 2021.', 'We have been waiting all morning.'],
       not: 'She has been testing since three hours.',
     },
     {
@@ -84,20 +125,8 @@ module.exports = {
       not: 'I have been knowing him for years.',
     },
     {
-      r: 'Use it also for a recent activity whose result you can see now. The activity may have just stopped.',
-      ex: ['"You look tired." "I have been debugging all night."', 'Sorry about the noise. We have been moving desks.', 'The disk is full because the job has been writing logs all week.'],
-    },
-    {
-      r: 'Use it for something that keeps happening up to now. With a number of times, go back to have + the third form.',
-      ex: ['We have been getting this error all week.', 'The client has been asking for the report.', 'The job has failed three times this week.'],
-    },
-    {
       r: 'With work, live, study and teach, both forms are right with "for" and "since", and they mean the same. With "always", use have + the third form.',
       ex: ['I have worked here for four years.', 'I have been working here for four years.', 'I have always worked in fintech.'],
-    },
-    {
-      r: 'It goes well with lately, recently and these days, and it starts friendly questions about someone\'s news.',
-      ex: ['I have been working late recently.', 'What have you been working on?', '"How have you been?" "Busy. We have been preparing for the audit."'],
     },
     {
       r: 'To ask, put have or has before the doer. To say no, put "not" after have or has. Keep "been" and the -ing form together.',
@@ -118,11 +147,6 @@ module.exports = {
     {
       r: 'For "not ... for" or "not ... since", English usually prefers have + the third form: the action did not happen at all in that time.',
       ex: ["I haven't deployed for two weeks.", "We haven't spoken since the review."],
-      more: true,
-    },
-    {
-      r: '"I have been meaning to" is a polite way to bring up something a little late.',
-      ex: ["I've been meaning to ask you about the on-call rota.", "I've been meaning to reply. Sorry for the delay."],
       more: true,
     },
   ],

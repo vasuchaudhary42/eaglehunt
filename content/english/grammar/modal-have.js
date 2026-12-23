@@ -10,6 +10,51 @@ module.exports = {
   needs: ['must', 'verbs3'],
   hook: 'should, could, must + have + third form look back at the past: a mistake, a missed chance, a sure guess. Never "should tested", never "should of".',
   use: 'To look back: in a retro or a post-mortem, when you say what went wrong, what was possible, and what probably happened.',
+  when: {
+    yes: [
+      {
+        name: 'A mistake, looking back',
+        r: '"should have" means it was the right thing, and it did not happen. "shouldn\'t have" means it happened, and it was a mistake.',
+        ex: ['I should have checked the logs first.', 'We should have told the client on Monday.', "We shouldn't have changed the retry count on release day."],
+      },
+      {
+        name: 'A missed chance, or a near miss',
+        r: '"could have" means it was possible, and it did not happen. It is softer than "should have", and it also names a danger that passed.',
+        ex: ['I could have asked earlier.', 'We could have caught it in review.', 'That query could have deleted the whole table.'],
+      },
+      {
+        name: 'Working out what happened',
+        r: 'For a sure guess say "must have", and for a sure "no" say "can\'t have" or "couldn\'t have". You did not see it: you reason from the signs.',
+        ex: ['The cron job must have run twice: every row is doubled.', "She can't have seen the alert: she was on a flight.", "It couldn't have been the deploy."],
+      },
+      {
+        name: 'Not sure what happened',
+        r: 'Say "might have", "may have" or "could have", never "can have". "might not have" means "perhaps not".',
+        ex: ['The cable might have come loose.', 'He may have missed the email.', 'They might not have seen the ticket yet.'],
+      },
+      {
+        name: 'A result that never came',
+        r: '"would have" names a past result that is only imagined.',
+        ex: ['A canary release would have caught it.', 'I would have joined, but I was on another call.'],
+      },
+      {
+        name: 'Done, but there was no need',
+        r: '"needn\'t have" means you did it, and there was no need. "didn\'t need to" only says there was no need, and often you did not do it.',
+        ex: ["You needn't have come in: the release moved to Monday.", "I didn't need to come in, so I worked from home."],
+      },
+      {
+        name: 'A retro, without blaming anyone',
+        r: 'Say "we" and name the missing safeguard. "You should have" points at a person, and people stop sharing facts.',
+        ex: ['We should have had an alert for this.', 'The change should have been reviewed.', 'What should we have done differently?'],
+      },
+    ],
+    no: [
+      { name: 'A duty in the past, a known fact', ex: 'Rohan had to leave early.', t: 'must' },
+      { name: 'Advice for now', ex: 'We should test it on staging first.', t: 'must' },
+      { name: 'A guess about now', ex: 'It must be the cache.', t: 'ought-need' },
+      { name: 'A real success in the past', ex: 'I managed to fix it last night.', t: 'can' },
+    ],
+  },
   anim: {
     kind: 'time',
     frames: [
@@ -65,39 +110,9 @@ module.exports = {
       not: 'We should tested it.',
     },
     {
-      r: '"should have" means it was the right thing, and it did not happen. "shouldn\'t have" means it happened, and it was a mistake.',
-      ex: ['I should have checked the logs first.', 'We should have told the client on Monday.', "We shouldn't have changed the retry count on release day."],
-    },
-    {
-      r: '"could have" means it was possible, and it did not happen: a missed chance. It is softer than "should have". It also names a danger that passed.',
-      ex: ['I could have asked earlier.', 'We could have caught it in review.', 'That query could have deleted the whole table.'],
-    },
-    {
-      r: 'For a sure guess about the past, say "must have". For a sure "no", say "can\'t have" or "couldn\'t have". You did not see it: you reason from the signs.',
-      ex: ['The cron job must have run twice: every row is doubled.', "She can't have seen the alert: she was on a flight.", "It couldn't have been the deploy."],
-      not: 'He must went home.',
-    },
-    {
-      r: 'When you are not sure, say "might have", "may have" or "could have". "might not have" means "perhaps not".',
-      ex: ['The cable might have come loose.', 'He may have missed the email.', 'They might not have seen the ticket yet.'],
-      not: 'He can have missed the email.',
-    },
-    {
-      r: 'Do not mix "had to" and "must have". "had to" is a duty in the past, a known fact. "must have" is your guess about the past.',
-      ex: ['Rohan had to leave early. (he told me)', 'Rohan must have left early. (his desk is empty)'],
-    },
-    {
-      r: '"would have" names a past result that is only imagined. With "if", the other half takes "had" + third form, never "would have". See Mixed conditionals.',
-      ex: ['A canary release would have caught it.', 'I would have joined, but I was on another call.', 'If we had tested it, we would have found the bug.'],
+      r: 'In an "if" sentence, "would have" goes in the result half only. The if half takes "had" + third form. See Mixed conditionals.',
+      ex: ['If we had tested it, we would have found the bug.', 'If I had seen the alert, I would have called you.'],
       not: 'If we would have tested it, we would have found the bug.',
-    },
-    {
-      r: 'In a retro, say "we" and name the missing safeguard. "You should have" points at a person, and people stop sharing facts.',
-      ex: ['We should have had an alert for this.', 'The change should have been reviewed.', 'What should we have done differently?'],
-    },
-    {
-      r: '"needn\'t have" + third form means you did it, and there was no need. "didn\'t need to" only says there was no need. Often you did not do it.',
-      ex: ["You needn't have come in: the release moved to Monday.", "I didn't need to come in, so I worked from home."],
     },
     {
       r: 'In a question, the first word moves before the doer and "have" stays. With the thing first, say "have been" + third form.',
@@ -165,7 +180,7 @@ module.exports = {
     },
     {
       r: 'In fast speech the v drops too: SHUUD-uh, KUUD-uh, WUUD-uh. You will hear "shoulda" and "coulda". Understand them, and do not write them at work.',
-      ex: ['We SHUUD-uh checked. (heard)', 'We should have checked. (written)'],
+      ex: ['We should have checked. (you hear: SHUUD-uh)', 'We should have checked. (written)'],
     },
     {
       r: 'The weak "have" sounds like "of", but it is never spelled "of". "should of" is a spelling slip that native speakers make too.',

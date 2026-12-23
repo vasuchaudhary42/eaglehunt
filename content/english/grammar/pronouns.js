@@ -7,6 +7,44 @@ module.exports = {
   level: 'core',
   hook: 'I do it; it happens to me; my thing; it is mine; I did it myself. "Myself" never replaces "I" or "me".',
   use: 'To point at people and things without repeating their names, and to say who does, who receives and who owns.',
+  when: {
+    yes: [
+      {
+        name: 'Not repeating a name or a thing',
+        r: 'After the first mention, say he, she, it or they. After a verb or a preposition, say him, her, it or them.',
+        ex: ['She is busy. I will ask her later.', '"Did you get my email?" "Yes, I got it."', 'Thanks for the notes. I liked them.'],
+      },
+      {
+        name: 'Saying who owns something',
+        r: 'Say "my" before the noun and "mine" alone.',
+        ex: ['This is my desk.', 'This desk is mine.', 'Is that your charger, or is it hers?'],
+      },
+      {
+        name: 'You and another person together',
+        r: 'Name the other person first. Say "Rohan and I" as the doers, and "Rohan and me" after a verb or a preposition.',
+        ex: ['Rohan and I called the client.', 'The client called Rohan and me.'],
+      },
+      {
+        name: 'Introducing yourself',
+        r: 'Say "I am" or "My name is". "Myself" fits only after "Let me introduce".',
+        ex: ['I am Vikram.', 'Let me introduce myself: I am Vikram.'],
+      },
+      {
+        name: 'You did it to yourself, or without help',
+        r: 'Use myself, himself, ourselves and so on when the doer and the receiver are the same. After the object, they also mean "without help".',
+        ex: ['I taught myself SQL.', 'She fixed the bug herself.', 'We built the tool ourselves.'],
+      },
+      {
+        name: 'A person you do not know or do not want to name',
+        r: 'Use they, them and their for one person.',
+        ex: ['Someone left their laptop in the meeting room.', 'If a user forgets their password, they can reset it.', 'Ask the new joiner what they need.'],
+      },
+    ],
+    no: [
+      { name: 'Pointing: this, that, these, those', ex: 'Please check these files before the call.', t: 'nouns' },
+      { name: 'Two people, each to the other', ex: 'We talk to each other every day.', t: 'all-each' },
+    ],
+  },
   anim: {
     kind: 'frames',
     labels: { who: 'I, me', verb: 'action', what: 'other person', small: 'without help' },
@@ -80,10 +118,6 @@ module.exports = {
       not: 'I and my manager agreed on a date.',
     },
     {
-      r: 'Use myself, himself, ourselves and so on when the doer and the receiver are the same. After the object, they also mean "without help".',
-      ex: ['I taught myself SQL.', 'Let me introduce myself.', 'She fixed the bug herself.', 'We built the tool ourselves.'],
-    },
-    {
       r: 'In careful English, "myself" never stands in place of "I" or "me". It must point back to an "I" or a "me" in the same sentence.',
       ex: ['I am Vikram.', 'Asha and I will send the report.', 'Please send it to me.', 'Contact Kavita or me.'],
       not: 'Myself Vikram. Please send it to myself.',
@@ -92,11 +126,6 @@ module.exports = {
       r: 'For a company or a team, "it" and "its" are the safe choice in writing. In speech, and often in British English, "they" and "their" are common. Choose one and do not mix them.',
       ex: ['Infosys has announced its results.', 'The team is ready; it has its plan.', 'I called the bank, and they said no.'],
       not: 'The company changed their policy, and it is hiring.',
-    },
-    {
-      r: 'Use they, them and their for one person when you do not know or do not want to say who it is.',
-      ex: ['Someone left their laptop in the meeting room.', 'If a user forgets their password, they can reset it.', 'Ask the new joiner what they need.'],
-      not: 'Everyone should bring his laptop.',
     },
     {
       r: 'Use "one" or "ones" in place of a countable noun. "It" is the same thing we spoke about. "One" is another thing of that kind.',

@@ -10,6 +10,50 @@ module.exports = {
   needs: ['must'],
   hook: '"ought to" is "should" with a "to". "needn\'t" means no need. A sure guess is "must be"; a sure no is "can\'t be", never "mustn\'t be".',
   use: 'To reason aloud about a cause when you debug, to say what you expect, to say what is not necessary, and to say what needs doing.',
+  when: {
+    yes: [
+      {
+        name: 'Sure of the cause, from the signs',
+        r: 'Say "must be". Here "must" is a guess from evidence, not a rule: the word for reasoning aloud about a bug.',
+        ex: ['The old price shows only after a deploy. It must be the cache.', 'You have been on calls all day. You must be tired.', 'Her status is red. She must be presenting.'],
+      },
+      {
+        name: 'Sure it is not that',
+        r: 'Say "can\'t be". Not "mustn\'t be", because "mustn\'t" forbids.',
+        ex: ["We fixed that an hour ago. It can't be the same bug.", "That can't be right: the total is negative."],
+      },
+      {
+        name: 'Not sure: perhaps',
+        r: 'Say "might be", "may be" or "could be". Not "can be", which is for what happens in general.',
+        ex: ['It might be a DNS problem.', 'It could be the load balancer.', "She isn't answering. She may be on a call."],
+      },
+      {
+        name: 'What you expect to happen',
+        r: '"should" and "ought to" say what you expect, because it is normal or planned. It is an honest estimate, not a promise.',
+        ex: ['The build should finish in ten minutes.', 'It should be done by Thursday.', 'The parcel ought to arrive on Monday.', "It shouldn't take long."],
+      },
+      {
+        name: 'Advice, or the right thing to do',
+        r: 'Say "should", or "ought to" with the same meaning. In speech "should" is far more common.',
+        ex: ['You ought to tell your manager.', 'We ought to tell the client about the delay.', 'You should take a backup first.'],
+      },
+      {
+        name: 'Telling someone they can skip something',
+        r: 'Say "don\'t need to" or "don\'t have to", or "needn\'t" in British English. "There is no need to" is a kind way to say it.',
+        ex: ["You don't need to reply tonight.", "You needn't wait for me.", 'There is no need to apologise.', "There's no need to reply to this email."],
+      },
+      {
+        name: 'Saying what needs work',
+        r: 'Say "needs" + -ing, or "needs to be" + the third form.',
+        ex: ['This function needs refactoring.', 'The tests need updating.', 'The certificate needs to be renewed.'],
+      },
+    ],
+    no: [
+      { name: 'A rule or a duty', ex: 'You must be at your desk by ten.', t: 'must' },
+      { name: 'A guess about the past', ex: 'He is not answering. He must have left.', t: 'modal-have' },
+      { name: 'It happens sometimes, in general', ex: 'The VPN can be slow in the evening.', t: 'can' },
+    ],
+  },
   anim: {
     kind: 'frames',
     labels: { who: 'what', small: 'how sure', neg: 'not', verb: 'is or be', what: 'the cause' },
@@ -66,31 +110,13 @@ module.exports = {
   ],
   rules: [
     {
-      r: 'When the signs make you sure, say "must be". Here "must" is a guess from evidence, not a rule. It is the word for reasoning aloud about a bug.',
-      ex: ['The old price shows only after a deploy. It must be the cache.', 'You have been on calls all day. You must be tired.', 'Her status is red. She must be presenting.'],
-    },
-    {
-      r: 'When you are sure something is not so, say "can\'t be". Do not say "mustn\'t be": "mustn\'t" forbids.',
-      ex: ["We fixed that an hour ago. It can't be the same bug.", "That can't be right: the total is negative."],
-      not: "It mustn't be the same bug.",
-    },
-    {
-      r: 'When you are not sure, say "might be", "may be" or "could be". Not "can be": "can" is for what happens in general.',
-      ex: ['It might be a DNS problem.', 'It could be the load balancer.', "She isn't answering. She may be on a call."],
-      not: 'It can be a DNS problem. (a guess about this one case)',
-    },
-    {
-      r: 'After these words the verb is plain. For an action in progress, use "be" + -ing. A stative verb such as "know" or "have" takes no -ing.',
+      r: 'After must, can\'t, may, might and could the verb is plain. For an action in progress, use "be" + -ing. A stative verb such as "know" or "have" takes no -ing.',
       ex: ['He must be working from home today.', 'You must know Farhan from the Pune office.', 'She must have the keys.'],
       not: 'You must be knowing Farhan.',
     },
     {
-      r: '"should" and "ought to" also say what you expect, because it is normal or planned. It is an honest estimate, not a promise.',
-      ex: ['The build should finish in ten minutes.', 'It should be done by Thursday.', 'The parcel ought to arrive on Monday.', "It shouldn't take long."],
-    },
-    {
-      r: '"ought to" means the same as "should": the right thing, or a good idea. It is the only one that keeps "to". In speech "should" is far more common.',
-      ex: ['You ought to take a backup first.', 'We ought to tell the client about the delay.'],
+      r: 'Among should, must, might and ought, only "ought" keeps "to" before the verb.',
+      ex: ['You ought to take a backup first.', 'We ought to test it on staging.'],
       not: 'You ought take a backup first.',
     },
     {
@@ -109,19 +135,9 @@ module.exports = {
       not: 'He needs not to carry a laptop.',
     },
     {
-      r: 'When a thing wants work done on it, say "needs" + -ing, or "needs to be" + the third form. The thing cannot do the work itself.',
-      ex: ['This function needs refactoring.', 'The tests need updating.', 'The certificate needs to be renewed.'],
+      r: 'With "needs" + -ing, the thing receives the action: it cannot do the work itself. "needs to be" + the third form means the same.',
+      ex: ['The script needs fixing.', 'The design needs reviewing.', 'The design needs to be reviewed.'],
       not: 'The script needs to fix.',
-    },
-    {
-      r: '"There is no need to" + plain verb is a kind way to tell someone they can skip something.',
-      ex: ['There is no need to apologise.', "There's no need to reply to this email."],
-    },
-    {
-      r: 'For a sure guess about the past, add "have" and the third form: "must have left", "can\'t have seen". And "needn\'t have" means it was done for nothing. See Past modals.',
-      ex: ['He is not answering. He must have left.', "You needn't have printed it."],
-      not: 'The server must be down yesterday.',
-      more: true,
     },
     {
       r: 'American speakers also say "must not be" for a sure "no", always in two words. The short "mustn\'t be" is not used for a guess.',

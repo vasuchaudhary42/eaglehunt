@@ -8,6 +8,45 @@ module.exports = {
   needs: ['future'],
   hook: '"will be" + -ing: in the middle of it then. "will have" + third form: done before then. "Will you be joining?" asks about a plan without pressing.',
   use: 'To give a deadline ("I will have finished by Friday"), to say what will be going on at a future time, and to ask about someone\'s plans politely.',
+  when: {
+    yes: [
+      {
+        name: 'Giving a deadline: done before then',
+        r: '"will have" with the third form, usually with "by". It will be finished before that future point.',
+        ex: ['By Friday I will have finished the report.', 'By the end of the month we will have closed 40 tickets.', 'Will you have tested it by then?'],
+      },
+      {
+        name: 'What will be going on at a future time',
+        r: '"will be" with -ing. The action starts before that time and goes on through it.',
+        ex: ['At ten tomorrow I will be presenting to the client.', 'This time next week I will be sitting in the Chennai office.', "Don't call at two. I'll be having lunch with the client."],
+      },
+      {
+        name: 'Announcing what is already arranged',
+        r: '"will be" with -ing, with no fresh decision. It makes an announcement sound settled and calm.',
+        ex: ["I'll be working from home tomorrow.", "We'll be releasing version 3 on Friday.", 'Rohan will be joining us from the Pune office.'],
+      },
+      {
+        name: "Asking about someone's plans without pressing",
+        r: '"Will you be joining?" only asks what is already planned. "Will you join?" can sound like a request.',
+        ex: ['Will you be joining the call?', 'Will you be using the meeting room after lunch?', 'Will you be coming to the office on Friday?'],
+      },
+      {
+        name: 'How long, counted at a future point',
+        r: '"will have been" with -ing and "for".',
+        ex: ['In March I will have been working here for five years.', 'By six we will have been testing for ten hours.'],
+      },
+      {
+        name: 'A guess about now',
+        r: 'Both forms can say what is probably going on now, or has probably happened.',
+        ex: ["Don't call him now. He'll be sleeping.", 'They will have landed by now.', 'As you will have seen in my email, the date has moved.'],
+      },
+    ],
+    words: 'by Friday, by then, by the time, at ten tomorrow, this time next week.',
+    no: [
+      { name: 'A promise or a decision made now', ex: "Sure, I'll send it now.", t: 'future' },
+      { name: 'After by the time, when and before', ex: 'By the time you arrive, we will have started.', t: 'time-clauses' },
+    ],
+  },
   anim: {
     kind: 'time',
     frames: [
@@ -55,22 +94,9 @@ module.exports = {
   ],
   rules: [
     {
-      r: 'Use will be with -ing for an action that will be in progress at a future time. It starts before that time and goes on through it.',
-      ex: ['At ten tomorrow I will be presenting to the client.', 'This time next week I will be sitting in the Chennai office.', "Don't call at two. I'll be having lunch with the client."],
+      r: 'After "will be" comes the -ing form. After "will have" comes the third form. Neither changes with the person.',
+      ex: ['At ten tomorrow I will be presenting to the client.', 'By Friday I will have finished the report.'],
       not: 'At ten tomorrow I will presenting to the client.',
-    },
-    {
-      r: 'Use it also for something that is already arranged or expected, with no fresh decision. It makes an announcement sound settled and calm.',
-      ex: ["I'll be working from home tomorrow.", "We'll be releasing version 3 on Friday.", 'Rohan will be joining us from the Pune office.'],
-    },
-    {
-      r: 'As a question, it asks about a plan without pressing. "Will you join?" can sound like a request. "Will you be joining?" only asks what is already planned.',
-      ex: ['Will you be joining the call?', 'Will you be using the meeting room after lunch?', 'Will you be coming to the office on Friday?'],
-    },
-    {
-      r: 'Use will have with the third form for something that will be finished before a future point. It is the form for a deadline, usually with "by".',
-      ex: ['By Friday I will have finished the report.', 'By the end of the month we will have closed 40 tickets.', 'Will you have tested it by then?'],
-      not: 'By Friday I will have finish the report.',
     },
     {
       r: '"by" gives a deadline: not later than. "until", or "till", gives the end of an activity that goes on. A deadline does not take "until" or "till".',
@@ -98,16 +124,6 @@ module.exports = {
     {
       r: 'In everyday speech a simpler form is often enough. "I\'ll finish it by Friday" is fine. "I\'ll have finished it by Friday" stresses that it will be done before the deadline.',
       ex: ["I'll finish it by Friday.", "I'll have finished it by Friday.", "I'm meeting the client at three.", "I'll be meeting the client at three."],
-    },
-    {
-      r: 'To say how long something will have lasted at a future point, use will have been + -ing with "for".',
-      ex: ['In March I will have been working here for five years.', 'By six we will have been testing for ten hours.'],
-      more: true,
-    },
-    {
-      r: 'Both forms can also make a guess about now: what is probably going on, or has probably happened.',
-      ex: ["Don't call him now. He'll be sleeping.", 'They will have landed by now.', 'As you will have seen in my email, the date has moved.'],
-      more: true,
     },
   ],
   vs: [

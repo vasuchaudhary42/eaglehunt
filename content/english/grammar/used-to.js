@@ -8,6 +8,40 @@ module.exports = {
   needs: ['past'],
   hook: '"I used to work nights": the past, not now. "I\'m used to working nights": normal for me now. With am, is, was or get before it, the verb takes -ing.',
   use: 'To say how things were before and how they have changed, and what is normal for you now. It carries every "then and now" answer in an interview.',
+  when: {
+    yes: [
+      {
+        name: 'How things were before, and are not now',
+        r: '"used to" with the plain verb: a past habit or state that is not true any more.',
+        ex: ['I used to work night shifts.', 'We used to deploy by hand.', 'There used to be a staging server.'],
+      },
+      {
+        name: 'What is normal for you now',
+        r: '"be used to" with a thing or an -ing word: it is no problem for you. The time is in am, is or was.',
+        ex: ["I'm used to working late.", 'She is used to tight deadlines.', "I wasn't used to speaking in meetings."],
+      },
+      {
+        name: 'Something new that is becoming normal',
+        r: '"get used to" with a thing or an -ing word. "get" can be in any time.',
+        ex: ["I'm getting used to the new editor.", 'She got used to working on her own.', "You'll get used to the on-call rota."],
+      },
+      {
+        name: 'A repeated past action, in a story',
+        r: '"would" with the plain verb, once the time is clear. For a past state (be, have, live, know), keep "used to".',
+        ex: ['Every Friday we would deploy by hand, and something would break.', 'We used to release monthly. We would freeze the code a week before.'],
+      },
+      {
+        name: 'What a tool is for',
+        r: '"is used to" with the plain verb gives the job of a tool. "is used for" with a thing or an -ing word says the same.',
+        ex: ['This script is used to deploy the app.', 'Redis is used to cache the sessions.', 'The flag is used for testing.'],
+      },
+    ],
+    words: 'in those days, at my last company, before the migration; any more, no longer, now.',
+    no: [
+      { name: 'A habit you have now', ex: 'I usually reach the office by nine.', t: 'present' },
+      { name: 'One event, a number of times, or how long', ex: 'I worked there for five years.', t: 'past' },
+    ],
+  },
   anim: {
     kind: 'frames',
     labels: { ask: 'did', who: 'who', neg: 'not', small: 'used to', verb: 'action', what: 'the rest' },
@@ -61,10 +95,6 @@ module.exports = {
   ],
   rules: [
     {
-      r: 'For a past habit or state that is not true any more, use "used to" and the plain verb.',
-      ex: ['I used to work night shifts.', 'We used to deploy by hand.', 'There used to be a staging server.'],
-    },
-    {
       r: 'In a statement it is always "used", with a d, though you hear "YOOS-tuh". "I use to work" copies the sound, and it is a common habit.',
       ex: ['At the agency I used to work alone.', 'She used to lead the QA team.'],
       not: 'At the agency I use to work alone.',
@@ -102,10 +132,6 @@ module.exports = {
       r: 'In a story, "would" can tell a repeated past action, once the time is clear. It cannot tell a past state: for be, have, live and know, keep "used to".',
       ex: ['Every Friday we would deploy by hand, and something would break.', 'I used to have a very slow laptop.'],
       not: 'In those days I would have a very slow laptop.',
-    },
-    {
-      r: '"is used to" with a plain verb is something else: it gives the job of a tool. Here "used" is said "YOOZD".',
-      ex: ['This script is used to deploy the app.', 'Redis is used to cache the sessions.', 'The flag is used for testing.'],
     },
     {
       r: 'To underline the change, add "any more" or "no longer" to the present half.',

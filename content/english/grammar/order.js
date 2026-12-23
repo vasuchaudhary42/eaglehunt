@@ -8,6 +8,40 @@ module.exports = {
   needs: ['parts'],
   hook: 'Subject, verb, object, in that order, with nothing between the verb and its object. Then how, where, when.',
   use: 'To put the parts of a sentence where an English listener expects them. English has few word endings, so the order shows who did what.',
+  when: {
+    yes: [
+      {
+        name: 'Writing an email, a ticket or an update',
+        r: 'The reader cannot stop you and ask who did what. Subject, verb, object, then how, where, when.',
+        ex: ['We discussed the new timeline with the client.', 'I tested the fix carefully on staging yesterday.', 'Meera fixed the bug on the test server.'],
+      },
+      {
+        name: 'Introducing yourself',
+        r: 'Start with "I am" or "My name is", so the sentence has a subject and a verb.',
+        ex: ["I'm Vikram, and I work in the payments team.", "I'm Vikram, from the payments team."],
+      },
+      {
+        name: 'Saying where and when in one sentence',
+        r: 'Place before time, and both after the object. The time can also come first, to set the scene.',
+        ex: ['We met the client in Pune last week.', 'I will be in the office tomorrow.', 'On Friday we release the app.'],
+      },
+      {
+        name: 'Asking someone to send, show or give',
+        r: 'Say the person first, or the thing first with "to". With "it" or "them", the thing comes first.',
+        ex: ['Please send me the logs.', 'Please send the logs to me.', 'Please send it to me.'],
+      },
+      {
+        name: 'Stressing or correcting one word',
+        r: 'Keep the order and make the word strong with your voice. Do not move it to the front.',
+        ex: ['I sent it YESterday. (not today)', 'I have already sent that report.', 'MEEra fixed it. (not Rohan)'],
+      },
+    ],
+    no: [
+      { name: 'A question: a helper verb moves to the front', ex: 'When did the build fail?', t: 'ask' },
+      { name: 'A question inside a sentence', ex: 'Do you know where the file is?', t: 'indirect-q' },
+      { name: 'Where also, only, even and just go', ex: 'She also reviews my code.', t: 'also-only' },
+    ],
+  },
   form: [
     ['subject + verb + object', 'the base order', 'Meera fixed the bug.'],
     ['+ how', 'after the object', 'Meera fixed the bug quickly.'],

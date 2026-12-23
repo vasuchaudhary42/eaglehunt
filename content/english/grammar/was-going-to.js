@@ -8,6 +8,50 @@ module.exports = {
   needs: ['future', 'past'],
   hook: '"was going to": a plan that changed. "about to": seconds away. "supposed to": what the rule or the plan says, which is often not what happens.',
   use: 'To explain a plan that slipped, to say that something is seconds away, and to say what the rule, the plan or the schedule expects. You need all three in every stand-up.',
+  when: {
+    yes: [
+      {
+        name: 'A plan that slipped or changed',
+        r: '"was going to" or "were going to". Usually the plan changed, so the listener waits for "but".',
+        ex: ['I was going to send it on Friday, but the numbers changed.', 'We were going to hire two testers, but the budget was cut.', 'I was going to tell you. I forgot.'],
+      },
+      {
+        name: 'Something that is seconds away',
+        r: '"about to". With "was", something else usually came first, often after "when".',
+        ex: ['The session is about to expire.', 'I was about to merge it when the test failed.', 'I was just about to send you the link.'],
+      },
+      {
+        name: 'What the rule, the plan or the process says',
+        r: '"supposed to", often when the real thing is different. "not supposed to" means not allowed, and it is softer than "must not".',
+        ex: ['You are supposed to raise a ticket first.', 'The job is supposed to run every night.', 'We are not supposed to share passwords.', 'You are not supposed to deploy on a Friday.'],
+      },
+      {
+        name: 'Bad news without blame',
+        r: '"was supposed to" says that the plan or the rule was not followed. It does not say whose fault it was.',
+        ex: ['The build was supposed to finish by six.', 'The vendor was supposed to deliver the laptops last week.', 'I was supposed to be on leave today.'],
+      },
+      {
+        name: 'A date on the schedule, in writing',
+        r: '"due to" with a verb. It is a little formal, and neutral.',
+        ex: ['The release is due to go out on Friday.', 'She is due to join on 1 March.'],
+      },
+      {
+        name: 'What a thing is for',
+        r: '"meant to" gives the purpose of a thing. For a person or a plan, it means the same as "supposed to".',
+        ex: ['This flag is meant to stop duplicate emails.', 'I was meant to finish it yesterday.', 'Sorry, I meant to reply earlier. (I had the intention)'],
+      },
+      {
+        name: 'A softer question or point',
+        r: '"I was going to ask" and "I was just about to say". The past form puts a little distance between you and the request.',
+        ex: ['I was going to ask about the budget.', 'I was just about to say the same thing.'],
+      },
+    ],
+    no: [
+      { name: 'A plan you still have', ex: "I'm going to send it on Friday.", t: 'future' },
+      { name: 'A past thought or promise, reported', ex: 'I knew it would fail. She said she would call back.', t: 'said-told' },
+      { name: 'Your own mistake, or blame', ex: 'I should have tested it on staging.', t: 'modal-have' },
+    ],
+  },
   anim: {
     kind: 'time',
     frames: [
@@ -56,17 +100,9 @@ module.exports = {
   ],
   rules: [
     {
-      r: 'Use was or were going to for a plan you had in the past. Usually the plan changed, so the listener waits for "but".',
-      ex: ['I was going to send it on Friday, but the numbers changed.', 'We were going to hire two testers, but the budget was cut.', 'I was going to tell you. I forgot.'],
-    },
-    {
       r: 'After "going to", "about to", "supposed to", "due to" and "meant to" comes the plain verb. No -ed, no -ing.',
       ex: ['I was going to send it.', 'She was about to leave.', 'It was supposed to finish by six.'],
       not: 'I was going to sent it.',
-    },
-    {
-      r: 'Use "about to" for something that is seconds away. With "was", something else usually came first, often after "when".',
-      ex: ['The session is about to expire.', 'I was about to merge it when the test failed.', 'I was just about to send you the link.'],
     },
     {
       r: '"about to" already means "very soon", so it takes no clock time. For a time, use "going to", "due to" or the present simple.',
@@ -74,30 +110,14 @@ module.exports = {
       not: 'The meeting is about to start at five.',
     },
     {
-      r: 'Use "supposed to" for what a rule, a plan or an agreement expects. It often hints that the real thing is different. It is always "supposed", with a d.',
-      ex: ['You are supposed to raise a ticket first.', 'The job is supposed to run every night.', 'Who is supposed to approve this?'],
+      r: 'It is always "supposed to", with a d, though you do not hear it. Before it comes am, is, are, was or were.',
+      ex: ['You are supposed to raise a ticket first.', 'Who is supposed to approve this?', 'It was supposed to finish by six.'],
       not: 'You are suppose to raise a ticket first.',
-    },
-    {
-      r: '"not supposed to" means that something is not allowed. It is softer than "must not".',
-      ex: ['We are not supposed to share passwords.', 'You are not supposed to deploy on a Friday.'],
-    },
-    {
-      r: '"was supposed to" says that the plan or the rule was not followed. It does not say whose fault it was, so it is useful for bad news.',
-      ex: ['The build was supposed to finish by six.', 'The vendor was supposed to deliver the laptops last week.', 'I was supposed to be on leave today.'],
     },
     {
       r: 'Use "due to" with a verb for something on a schedule. It is a little formal. For a deadline, say "due on" a day or "due in" a period. Before a noun, "due to" means "because of".',
       ex: ['The release is due to go out on Friday.', 'She is due to join on 1 March.', 'The report is due on Monday.', 'The call started late due to a power cut. (because of)'],
       not: 'The report is due to Monday.',
-    },
-    {
-      r: '"meant to" has two uses. For a thing, it gives the purpose. For a person or a plan, it means the same as "supposed to".',
-      ex: ['This flag is meant to stop duplicate emails.', 'I was meant to finish it yesterday.', 'Sorry, I meant to reply earlier. (I had the intention)'],
-    },
-    {
-      r: '"I was going to ask" and "I was just about to say" make a question or a point softer. The past form puts a little distance between you and the request.',
-      ex: ['I was going to ask about the budget.', 'I was just about to say the same thing.', 'I was wondering if you could review it. (see the topic on requests)'],
     },
     {
       r: 'To ask, put was or were first. To say you had no such plan, use "wasn\'t going to".',
@@ -110,11 +130,6 @@ module.exports = {
     {
       r: '"It is supposed to be" can also mean "people say it is".',
       ex: ['The new office is supposed to be very good.', 'That course is supposed to be hard.'],
-      more: true,
-    },
-    {
-      r: 'When you report a past thought or a past promise, "will" becomes "would". This is in the topic on reported speech.',
-      ex: ['I knew it would fail.', 'She said she would call back.'],
       more: true,
     },
   ],

@@ -7,6 +7,40 @@ module.exports = {
   level: 'core',
   hook: 'Each verb has its own preposition, or none: discuss it, contact her, reply to him, explain it to me, depend on, wait for. Learn the pair, not the word.',
   use: 'To put the right preposition after a verb or an adjective, or none at all. These pairs fill every email: reply to, wait for, depend on, responsible for.',
+  when: {
+    yes: [
+      {
+        name: 'Asking for a reply or an update',
+        r: 'You reply to a person, wait for a reply and ask for an update. "Contact", "call" and "email" take the person directly.',
+        ex: ['Please reply to me by Friday.', 'I am waiting for your reply.', 'Please contact the support team.'],
+      },
+      {
+        name: 'Explaining or reporting to someone',
+        r: 'You tell a person, but you explain, describe or report a thing to a person.',
+        ex: ['I told Rohan about the delay.', 'Please explain the steps to me.', 'She reported the bug to the vendor.'],
+      },
+      {
+        name: 'Raising a topic in a meeting',
+        r: '"Discuss" and "mention" take the topic directly. You talk about it, agree with a person and comment on a plan.',
+        ex: ['We discussed the design.', 'She mentioned the delay.', 'I agree with Priya.'],
+      },
+      {
+        name: 'Saying who owns what',
+        r: 'Ownership and blockers come as pairs: responsible for, work on, deal with, depend on, belong to.',
+        ex: ['I am working on the login bug.', 'Who deals with access requests?', 'It depends on the test results.', 'She is responsible for the release.'],
+      },
+      {
+        name: 'Describing your skills in an interview',
+        r: 'An adjective keeps its own preposition: good at, familiar with, interested in. A verb after it takes -ing.',
+        ex: ['She is good at debugging.', 'I am not familiar with this module.', 'I am interested in learning Go.'],
+      },
+    ],
+    no: [
+      { name: 'The noun, not the verb', ex: 'We had a discussion about the budget.', t: 'noun-with' },
+      { name: 'Two words that make a new verb', ex: 'I will look into the timeout.', t: 'phrasal' },
+      { name: 'Where something is, or where it goes', ex: 'The link is in the channel.', t: 'place' },
+    ],
+  },
   anim: {
     kind: 'frames',
     labels: { who: 'subject', verb: 'verb', what: 'thing', small: 'preposition', when: 'person' },

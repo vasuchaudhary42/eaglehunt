@@ -8,6 +8,49 @@ module.exports = {
   needs: ['be', 'order'],
   hook: 'A question puts a helper before the subject: Why ARE you late? Only "who" or "what" as the subject needs none: Who broke the build?',
   use: 'To ask for a yes or a no, or for a piece of information, in the order a listener expects: helper, subject, verb.',
+  when: {
+    yes: [
+      {
+        name: 'Checking a yes or a no',
+        r: 'Start with the helper: be, do, does, did, have, can or will.',
+        ex: ['Are you on the call?', 'Did the tests pass?', 'Have you merged it?'],
+      },
+      {
+        name: 'Asking for a piece of information',
+        r: 'A question word goes first: where, when, why, how, how long. The helper still comes before the subject.',
+        ex: ['Where can I find the logs?', 'How long does the build take?', 'When will it be ready?'],
+      },
+      {
+        name: 'Asking who or what did something',
+        r: 'Here "who" or "what" is the subject itself, so use no do, does or did.',
+        ex: ['Who broke the build?', 'What caused the crash?', 'Which team owns this service?'],
+      },
+      {
+        name: 'Asking how to do something',
+        r: '"How to ...?" is a title, not a question. To ask, add a helper and a subject: "How do I ...?" or "How can I ...?"',
+        ex: ['How do I reset my password?', 'How can we reduce the build time?', 'What should I do next?'],
+      },
+      {
+        name: 'Suggesting something, or showing surprise',
+        r: `Ask with "not": the short form with n't goes before the subject.`,
+        ex: ["Why don't we ask the client?", "Isn't the build ready yet?", "Don't you have access?"],
+      },
+      {
+        name: 'Checking what you just heard, in speech',
+        r: 'A statement with a rising voice checks something or shows surprise. It is fine in speech, but it is not the way to ask for new information.',
+        ex: ['"You deployed on Friday?" (I am surprised.)', '"Did you deploy on Friday?" (I do not know.)'],
+      },
+      {
+        name: 'Quick chat between teammates',
+        r: 'Short chat questions with no verb are normal here.',
+        ex: ['Any update?', 'Lunch?'],
+      },
+    ],
+    no: [
+      { name: 'A question inside another sentence', ex: 'Do you know where Vikram sits?', t: 'indirect-q' },
+      { name: 'Checking a fact you think you know', ex: "The build is green, isn't it?", t: 'tags' },
+    ],
+  },
   form: [
     ['yes or no, with be', 'be + subject', 'Are you on the call?'],
     ['yes or no, an action now or usually', 'do / does + subject + plain verb', 'Does Asha work here?'],
@@ -94,13 +137,9 @@ module.exports = {
       not: 'With who you are working?',
     },
     {
-      r: "In a negative question, the short form with n't goes before the subject as one piece. Use it to check something that surprises you, or to suggest something.",
+      r: "In a negative question, the short form with n't goes before the subject as one piece.",
       ex: ["Why didn't you tell me?", "Isn't the build ready yet?", "Don't you have access?", "Why don't we ask the client?"],
       not: "Why you didn't tell me?",
-    },
-    {
-      r: '"How to ...?" is a title, not a question. To ask, add a helper and a subject: "How do I ...?" or "How can I ...?"',
-      ex: ['How do I reset my password?', 'How can we reduce the build time?', 'What should I do next?'],
     },
     {
       r: 'Some questions take "what", not "how": What is it called? What does it look like? What do you think? "How does it look?" is right too, but without "like".',
@@ -111,11 +150,6 @@ module.exports = {
       r: 'Inside another sentence, a question goes back to statement order, with no "do". This is the topic "Indirect questions".',
       ex: ['What is the issue? Tell me what the issue is.', 'Where does Vikram sit? Do you know where Vikram sits?'],
       not: 'Do you know where does Vikram sit?',
-    },
-    {
-      r: 'A statement with a rising voice can check something or show surprise. It is fine in speech, but it is not the way to ask for new information. Between teammates, short chat questions with no verb are normal too.',
-      ex: ['"You deployed on Friday?" (I am surprised.)', '"Did you deploy on Friday?" (I do not know.)', 'Any update? Lunch?'],
-      more: true,
     },
     {
       r: '"Why didn\'t you ...?" can sound like blame. To ask for a reason without blame, ask about the cause, not about the person.',

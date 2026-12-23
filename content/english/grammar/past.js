@@ -8,6 +8,47 @@ module.exports = {
   needs: ['present'],
   hook: 'A finished time takes the past form: I sent it yesterday. After "did" and "didn\'t" the verb goes back to plain: did you send, I didn\'t send.',
   use: 'To say what happened at a time that is over: yesterday, last week, in 2022. It is the main form of every report, story and interview answer.',
+  when: {
+    yes: [
+      {
+        name: 'What happened, at a time that is over',
+        r: 'Yesterday, last week, in 2022, on Monday, at nine: the time is finished, so this form, never "have".',
+        ex: ['We released version two last week.', 'I joined this company in 2022.', 'The client called at nine.'],
+      },
+      {
+        name: 'Telling what happened, step by step',
+        r: 'A stand-up report, an incident, an interview story: one finished action after another.',
+        ex: ['I checked the logs, found the error and called Asha.', 'I tested it, fixed it and deployed it.'],
+      },
+      {
+        name: 'A job, a project or a period that is over',
+        r: 'With "for", "from ... to" or "until": it stopped before now.',
+        ex: ['I worked at a start-up for three years.', 'She led the team from 2020 to 2023.', 'He managed QA until last March.'],
+      },
+      {
+        name: 'What you did regularly in the past',
+        r: 'A past habit takes this form too. "used to" says the same and adds that things have changed.',
+        ex: ['In college I went to class by bus every day.', 'At my last company we released once a month.'],
+      },
+      {
+        name: 'Asking when something happened',
+        r: '"When" asks for a finished time, so the question takes "did".',
+        ex: ['When did the outage start?', 'When did you join?'],
+      },
+      {
+        name: 'A softer question or request',
+        r: '"I wanted to ask" is about now, not about the past. The past form only makes it softer.',
+        ex: ['I wanted to ask you about the release date.', 'Did you want me to review it today?'],
+      },
+    ],
+    words: 'yesterday, last night, last week, in 2022, on Monday, at nine, two days ago, when I joined.',
+    no: [
+      { name: 'No time said, and the result matters now', ex: "I've fixed the bug. You can test it now.", t: 'have-done' },
+      { name: 'Still going on today', ex: "I've worked here for three years.", t: 'have-done' },
+      { name: 'In progress when something else happened', ex: 'I was fixing the bug when the client called.', t: 'past-doing' },
+      { name: 'One step back from a past moment', ex: 'When I reached the bank, it had closed.', t: 'had-done' },
+    ],
+  },
   anim: {
     kind: 'time',
     frames: [
@@ -58,11 +99,6 @@ module.exports = {
   ],
   rules: [
     {
-      r: 'Use this form for something that happened at a finished time: yesterday, last week, in 2022, on Monday. Do not use "have" with a finished time.',
-      ex: ['We released version two last week.', 'I joined this company in 2022.', 'The client called at nine.'],
-      not: 'I have joined this company in 2022.',
-    },
-    {
       r: 'Most verbs add -ed, the same for every person. A final e takes only -d. A verb that ends in one vowel letter and one consonant, said strong, doubles the consonant: stop, stopped; commit, committed. Not: opened, fixed. A consonant + y becomes -ied: try, tried.',
       ex: ['Asha changed the config and deployed it.', 'We planned two sprints and stopped the old job.', 'I tried the fix and copied the logs.'],
     },
@@ -97,14 +133,6 @@ module.exports = {
       not: 'I joined before two years.',
     },
     {
-      r: 'Use it for a period that is over, with "for" or "from ... to". If it still goes on today, use "have worked", not this form.',
-      ex: ['I worked at a start-up for three years.', 'She led the team from 2020 to 2023.', 'He managed QA until last March.'],
-    },
-    {
-      r: 'Tell a story in this form: one finished action after another. For an action that was in progress when something happened, use was or were with -ing.',
-      ex: ['I checked the logs, found the error and called Asha.', 'I was fixing the bug when the client called.'],
-    },
-    {
       r: 'One past action never needs "had", even with a time. Keep "had" for the earlier of two past actions.',
       ex: ['I went to the bank yesterday.', 'When I reached the bank, it had closed.'],
       not: 'I had gone to the bank yesterday.',
@@ -113,11 +141,6 @@ module.exports = {
       r: 'Some verbs just happen, with nobody doing them to a thing: happen, occur, arrive, fail, go down. They take no "was".',
       ex: ['The issue happened last night.', 'The server went down at two.', 'The build failed twice.'],
       not: 'The issue was happened last night.',
-    },
-    {
-      r: 'The past form can make a request softer: "I wanted to ask" is about now, not about the past.',
-      ex: ['I wanted to ask you about the release date.', 'Did you want me to review it today?'],
-      more: true,
     },
   ],
   vs: [

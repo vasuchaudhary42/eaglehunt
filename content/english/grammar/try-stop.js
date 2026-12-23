@@ -8,6 +8,50 @@ module.exports = {
   needs: ['ing-to'],
   hook: 'With remember, forget, stop and regret, -ing looks back and "to" looks ahead. With try, -ing is a test and "to" is an effort.',
   use: 'For reminders, hand-overs and fixes: "Remember to rotate the key", "Stop restarting it by hand", "Try clearing the cache".',
+  when: {
+    yes: [
+      {
+        name: 'Suggesting a fix to test',
+        r: 'Use "try" + -ing: do it and see if it helps.',
+        ex: ['Try clearing the cache.', 'Have you tried opening it in another browser?'],
+      },
+      {
+        name: 'An effort at something hard',
+        r: 'Use "try to" + verb. The effort may fail.',
+        ex: ['I tried to restart the server, but it did not respond.', 'Please try to join on time.'],
+      },
+      {
+        name: 'A reminder or a hand-over note',
+        r: 'Use "remember to" or "don\'t forget to" + verb. The job is still to do.',
+        ex: ['Remember to rotate the key.', 'Don\'t forget to update the ticket.'],
+      },
+      {
+        name: 'Saying what you recall doing',
+        r: 'Use "remember" + -ing. It is done, and you can picture it.',
+        ex: ['I remember sending the invite.', 'I don\'t remember approving this change.'],
+      },
+      {
+        name: 'Ending an action, or pausing for another',
+        r: '"stop" + -ing ends that action. "stop to" + verb gives the reason for the pause.',
+        ex: ['Please stop restarting it by hand.', 'I stopped to read the error message properly.'],
+      },
+      {
+        name: 'A thing that needs work',
+        r: 'A thing "needs" + -ing. A person "needs to" + verb.',
+        ex: ['The runbook needs updating.', 'I need to update the runbook.'],
+      },
+      {
+        name: 'Explaining or regretting a slip',
+        r: '"I meant to" + verb is what you intended. "I regret" + -ing is about something you did.',
+        ex: ['Sorry, I meant to reply yesterday.', 'I regret merging that change without a review.'],
+      },
+    ],
+    no: [
+      { name: 'Verbs that take only one form', ex: 'I enjoy working with this team.', t: 'ing-to' },
+      { name: 'Asking another person to do it', ex: 'Remind me to renew the certificate.', t: 'let-make' },
+      { name: 'The reason for any action', ex: 'I called to confirm the time.', t: 'purpose' },
+    ],
+  },
   anim: {
     kind: 'time',
     frames: [

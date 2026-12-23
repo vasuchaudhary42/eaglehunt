@@ -8,6 +8,51 @@ module.exports = {
   needs: ['past', 'have-done'],
   hook: 'Use "had" only to step back from a past moment to an earlier one. For one past event, or events told in order, the past simple is enough.',
   use: 'To make the order clear when you tell a story about the past, as in an interview or an incident report. And, with "I wish", to say what you would change.',
+  when: {
+    yes: [
+      {
+        name: 'Stepping back in a story',
+        r: 'You stand at a past moment and tell what happened before it.',
+        ex: ['When I joined the call, the client had left.', 'I opened the ticket, but Farhan had already fixed the bug.'],
+      },
+      {
+        name: 'The reason or the background',
+        r: 'What was already true at that past moment.',
+        ex: ['I could not log in because my password had expired.', 'The demo went well. We had practised it twice.', 'I realised that someone had changed the config.'],
+      },
+      {
+        name: 'Your experience up to a past moment',
+        r: 'It is the past of "have done". "I have never led a team" looks back from now; "I had never led a team" looks back from then.',
+        ex: ['Before that project, I had never led a team.', 'It was the first time I had presented to a client.'],
+      },
+      {
+        name: 'An activity that went on up to a past moment',
+        r: 'Use "had been" with -ing.',
+        ex: ['I had been debugging for three hours when Asha found the cause.', 'She was tired because she had been travelling all day.'],
+      },
+      {
+        name: 'Reporting what someone said',
+        r: '"did" and "have done" often step back to "had done".',
+        ex: ['"I sent it." She said she had sent it.', '"We have tested it." He told me they had tested it.'],
+      },
+      {
+        name: 'A regret about the past',
+        r: '"I wish" or "If only" with "had" and the third form.',
+        ex: ['I wish I had taken a backup.', "I wish we hadn't released on a Friday.", 'If only I had checked the logs first.'],
+      },
+      {
+        name: 'A wish about now, or about someone else',
+        r: 'About now: "I wish" with the past form. For another person or a thing to change: "I wish" with "would".',
+        ex: ['I wish we had more time.', 'I wish I could join you.', 'I wish the client would decide.'],
+      },
+    ],
+    words: 'already, just, never, by the time, before that, when, because.',
+    no: [
+      { name: 'One past event on its own', ex: 'I sent the email yesterday.', t: 'past' },
+      { name: 'Events told in the order they happened', ex: 'I checked the logs and restarted the server.', t: 'past' },
+      { name: 'Looking back from now, not from then', ex: 'I have never led a team.', t: 'have-done' },
+    ],
+  },
   anim: {
     kind: 'time',
     frames: [
@@ -74,29 +119,13 @@ module.exports = {
       ex: ['I checked the logs and restarted the server.', 'After we tested the fix, we deployed it.', 'They finished the migration before I joined.'],
     },
     {
-      r: 'Use it to give the reason or the background for a past moment: what was already true at that point.',
-      ex: ['I could not log in because my password had expired.', 'The demo went well. We had practised it twice.', 'I realised that someone had changed the config.'],
-    },
-    {
       r: '"already", "just" and "never" go after "had". "By the time" with the past simple sets the later moment, and "had" marks what was done before it.',
       ex: ['He had just left when you called.', 'I had never used Docker before that project.', 'By the time QA started, we had already fixed it.'],
-    },
-    {
-      r: 'It is the past of "have done". "I have never led a team" looks back from now. "I had never led a team" looks back from a past moment.',
-      ex: ['I have never led a team. (up to now)', 'Before that project, I had never led a team. (up to then)', 'It was the first time I had presented to a client.'],
     },
     {
       r: 'Do not tell a whole story with "had". Keep the main line in the past simple, and use "had" for the one step back.',
       ex: ['The site went down at nine. We checked the logs and found the cause: someone had changed the config.'],
       not: 'The site had gone down at nine. We had checked the logs and had found the cause.',
-    },
-    {
-      r: 'For an activity that went on up to a past moment, use "had been" with -ing.',
-      ex: ['I had been debugging for three hours when Asha found the cause.', 'She was tired because she had been travelling all day.'],
-    },
-    {
-      r: 'When you report what someone said, "did" and "have done" often step back to "had done".',
-      ex: ['"I sent it." She said she had sent it.', '"We have tested it." He told me they had tested it.'],
     },
     {
       r: 'For a regret about now, use "I wish" with the past form, although you mean now. "can" becomes "could". "I wish I were" is the careful form, and "I wish I was" is common in speech.',

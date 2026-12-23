@@ -8,6 +8,39 @@ module.exports = {
   needs: ['nouns'],
   hook: 'The last noun is the thing. The words before it only describe, so they usually take no -s: a bug report, a two-day workshop, a five-member team.',
   use: 'To name things in a compact way on a CV, in a ticket or in a meeting: the login page, a ten-minute call, six years of experience.',
+  when: {
+    yes: [
+      {
+        name: 'Naming things at work: pages, reports, teams',
+        r: 'Put the kind first and the thing last. The first noun takes no -s.',
+        ex: ['The login page is slow.', 'Please update the bug report.', 'Kavita is the team lead.'],
+      },
+      {
+        name: 'Lengths and sizes: calls, sprints, teams',
+        r: 'Before the noun, join the number and the unit with a hyphen. The unit takes no -s.',
+        ex: ['Can we have a 10-minute call?', 'We ran a two-day workshop.', 'We are a five-member team.'],
+      },
+      {
+        name: 'Experience, notice and leave, on a CV or in an interview',
+        r: 'These are amounts, not things you count. Say "years of", with no "a".',
+        ex: ['I have five years of experience in Java.', "She gave two weeks' notice.", 'I need two days of leave.'],
+      },
+      {
+        name: 'Saying how old something is',
+        r: 'Before the noun, say "a three-year-old app". After the verb, say "three years old".',
+        ex: ['We fixed a six-month-old bug.', 'The app is three years old.'],
+      },
+      {
+        name: 'Long technical names in a ticket or a document',
+        r: 'After three nouns in a row, break the chain with "of" or "for".',
+        ex: ['the backup script for the production database', 'the reset email for user passwords'],
+      },
+    ],
+    no: [
+      { name: 'A named owner', ex: "This is Meera's laptop.", t: 'nouns' },
+      { name: 'A noun that needs its own preposition', ex: 'What is the reason for the delay?', t: 'noun-with' },
+    ],
+  },
   anim: {
     kind: 'frames',
     labels: { who: 'who', verb: 'verb', small: 'number + unit', what: 'thing' },

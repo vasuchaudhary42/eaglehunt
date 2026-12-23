@@ -8,6 +8,49 @@ module.exports = {
   needs: ['nouns'],
   hook: 'Many, few and fewer count things. Much, little and less measure a mass. A lot of, some, any and enough do both.',
   use: 'To say how much or how many without an exact number: time, bugs, feedback, people, money.',
+  when: {
+    yes: [
+      {
+        name: 'A large amount, in a positive sentence',
+        r: 'Say "a lot of": it works with both kinds of noun. "Much" sounds stiff there.',
+        ex: ['We have a lot of work this week.', 'She found a lot of bugs.'],
+      },
+      {
+        name: 'Asking about an amount, or saying it is not large',
+        r: 'Much and many are at home in questions and after "not". Use many with a plural and much with a mass.',
+        ex: ['How many people are on the call?', 'We do not have much time.', 'Did you get many replies?'],
+      },
+      {
+        name: 'A small amount',
+        r: '"A few" and "a little" mean some. Without "a", "few" and "little" mean almost none, and they sound like bad news.',
+        ex: ['I have a few ideas for the demo.', 'Few people read the release notes.', 'We have a little time before the call.', 'There is little hope of a fix today.'],
+      },
+      {
+        name: 'Offers and requests',
+        r: 'Keep "some", even in a question, because you expect the answer yes.',
+        ex: ['Would you like some tea?', 'Could I have some help with this?', 'Can I send you some logs?'],
+      },
+      {
+        name: 'It does not matter which one',
+        r: 'In a positive sentence, "any" means "it does not matter which". After "if", use "any" too.',
+        ex: ['Any developer can merge to this branch.', 'Call me any time.', 'If you have any questions, ask Meera.'],
+      },
+      {
+        name: 'More than is good: a problem',
+        r: '"Too many" and "too much" name a problem. For a large amount that is fine, say "a lot of" or "very much".',
+        ex: ['There are too many meetings on Monday.', 'This job takes too much memory.', 'I like this tool a lot.'],
+      },
+      {
+        name: 'As much as you need',
+        r: 'Say "enough", with both kinds of noun.',
+        ex: ['We have enough testers.', 'There is not enough time to test it.'],
+      },
+    ],
+    no: [
+      { name: 'The whole group, or each member of it', ex: 'All the tickets are closed.', t: 'all-each' },
+      { name: '"Too" or "enough" with a describing word', ex: 'This laptop is too slow for video calls.', t: 'describing' },
+    ],
+  },
   anim: {
     kind: 'frames',
     labels: { who: 'doer', verb: 'action', small: 'how much', what: 'thing' },
@@ -71,37 +114,14 @@ module.exports = {
       not: 'How much people are on the call?',
     },
     {
-      r: 'In a positive sentence, say "a lot of": it works with both kinds. "Much" sounds stiff there. Much and many are at home in questions and after "not".',
-      ex: ['We have a lot of work this week.', 'She found a lot of bugs.', 'We do not have much time.', 'Did you get many replies?'],
-      not: 'We have much work this week.',
-    },
-    {
       r: 'Use "some" in a positive sentence. After "not" and in an open question, use "any".',
       ex: ['I have some questions.', 'I do not have any questions.', 'Are there any blockers?'],
       not: 'I do not have some time today.',
     },
     {
-      r: 'An offer or a request keeps "some", because you expect the answer yes.',
-      ex: ['Would you like some tea?', 'Could I have some help with this?', 'Can I send you some logs?'],
-    },
-    {
-      r: '"A few" and "a little" mean some. Without "a", "few" and "little" mean almost none, and they sound like bad news.',
-      ex: ['I have a few ideas for the demo.', 'Few people read the release notes.', 'We have a little time before the call.', 'There is little hope of a fix today.'],
-      not: 'I have few questions. Can we talk?',
-    },
-    {
-      r: 'In a positive sentence, "any" means "it does not matter which". After "if", use "any" too.',
-      ex: ['Any developer can merge to this branch.', 'Call me any time.', 'If you have any questions, ask Meera.'],
-    },
-    {
       r: '"Enough" goes before a noun and after an adjective. Add "to" + verb, or "for", to say what it is enough for.',
       ex: ['We have enough testers.', 'There is not enough time to test it.', 'Is the server fast enough for the demo?'],
       not: 'We have testers enough.',
-    },
-    {
-      r: '"Too many" and "too much" mean more than is good: they name a problem. For a large amount that is fine, say "a lot of" or "very much".',
-      ex: ['There are too many meetings on Monday.', 'This job takes too much memory.', 'I like this tool a lot.'],
-      not: 'I like this tool too much.',
     },
     {
       r: 'In careful writing, use "fewer" with a plural and "less" with a mass. "Less bugs" is common in speech. "Lesser" is a different word: it means "less important".',

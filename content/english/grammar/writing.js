@@ -7,6 +7,51 @@ module.exports = {
   level: 'core',
   hook: 'Capitals for names, not for important words. One full stop for each sentence. A comma cannot join two sentences. "It\'s" means "it is", and a plural never takes an apostrophe.',
   use: 'Every email, chat message, ticket and document: the right capitals, marks and spellings, so that nothing distracts the reader from what you say.',
+  when: {
+    yes: [
+      {
+        name: 'Emails to clients and managers',
+        r: 'Capitals for names only, one full stop for each sentence, and full words. A small slip takes the reader away from what you say.',
+        ex: ['Please send the report to my manager.', 'I have attached the report.'],
+      },
+      {
+        name: 'Chat messages and tickets',
+        r: 'Two sentences need a full stop or a joining word between them. A comma alone cannot join them.',
+        ex: ['The build failed. I am checking it.', 'I have pushed the fix. Please review it.'],
+      },
+      {
+        name: 'Ending a request',
+        r: 'A direct question takes a question mark. "Please let me know if" starts a statement, so it ends with a full stop.',
+        ex: ['Can you join the call?', 'Please let me know if you can join the call.'],
+      },
+      {
+        name: 'More than one PR, API or laptop',
+        r: 'A plural takes no apostrophe. Keep the apostrophe for short forms and owners.',
+        ex: ['Both APIs are down, and four PRs are open.', 'I don\'t have Meera\'s number.'],
+      },
+      {
+        name: 'Words a spell-check will not catch',
+        r: 'Its and it\'s, lose and loose, then and than: both spellings are real words, so only you can catch the wrong one.',
+        ex: ['It\'s late, and the server has lost its connection.', 'We cannot afford to lose this client.'],
+      },
+      {
+        name: 'Numbers and money for readers abroad',
+        r: 'Group digits in threes and name the currency.',
+        ex: ['The table has 1,250,000 rows.', 'The budget is INR 1,250,000 (12.5 lakh).'],
+      },
+      {
+        name: 'A document for a client or a codebase',
+        r: 'British and American spellings are both right. Follow your client or your codebase, and keep one style through the document.',
+        ex: ['The colour of the badge has changed. (British)', 'The color of the badge has changed. (American)'],
+      },
+    ],
+    no: [
+      { name: 'The right member of a word family', ex: 'Thanks for the explanation.', t: 'word-forms' },
+      { name: 'Commas around an extra fact', ex: 'Asha, who joined in May, leads the team.', t: 'who-which' },
+      { name: 'Joining two sentences with and, but, so', ex: 'The build failed, so I am checking it.', t: 'joining' },
+      { name: 'The apostrophe in five years\' experience', ex: 'I have five years\' experience.', t: 'noun-groups' },
+    ],
+  },
   anim: {
     kind: 'frames',
     labels: { what: 'one sentence', small: 'joining word', verb: 'the next one' },

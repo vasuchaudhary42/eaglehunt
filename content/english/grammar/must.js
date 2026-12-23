@@ -11,6 +11,46 @@ module.exports = {
   needs: ['can'],
   hook: '"mustn\'t" forbids; "don\'t have to" leaves you free. "have to" is the everyday word, "must" the written rule, "should" advice. The past of "must" is "had to".',
   use: 'To say what is necessary, what is forbidden, what is optional and what is a good idea: team rules, deadlines, advice in a review, steps for a client.',
+  when: {
+    yes: [
+      {
+        name: 'Something is necessary',
+        r: 'In speech, say "have to" or "need to". "must" sounds strong, and it is the word of written rules.',
+        ex: ['I have to finish this today.', 'We need to renew the certificate.', 'Every change must have a ticket number.'],
+      },
+      {
+        name: 'Something is forbidden',
+        r: '"mustn\'t" forbids. In daily talk people say "can\'t" or "not allowed to", and "couldn\'t" or "wasn\'t allowed to" for a past ban.',
+        ex: ["You mustn't push to main directly.", "You can't park here.", "We aren't allowed to install our own software.", "Last year we couldn't work from home at all."],
+      },
+      {
+        name: 'There is no need',
+        r: 'Say "don\'t have to" or "don\'t need to": you are free to choose. Never "mustn\'t" here, because that forbids.',
+        ex: ["You don't have to reply today: Monday is fine.", "You don't need to copy me on every email.", "You don't have to come on Saturday."],
+      },
+      {
+        name: 'Telling a colleague what to do',
+        r: 'Say "You need to" or "We need to", which point at the task. "You must" sounds like an order from above.',
+        ex: ['You need to restart the service after the change.', 'We need to add a test for this.', 'Could you update the ticket today?'],
+      },
+      {
+        name: 'Giving advice',
+        r: 'Say "should" for advice and for what you think is right: the other person still has a choice. A rule that leaves no choice takes "must" or "have to".',
+        ex: ['You should take a break.', 'We should tell the client today.', "You shouldn't merge without a review."],
+      },
+      {
+        name: 'A warning: trouble follows otherwise',
+        r: 'Say "had better" (\'d better) for a warning about now. It is stronger than "should".',
+        ex: ["We'd better leave now, or we'll miss the cab.", "You'd better back up the database first."],
+      },
+    ],
+    no: [
+      { name: 'A sure guess, not a rule', ex: 'She must be in a meeting.', t: 'ought-need' },
+      { name: 'A past mistake, looking back', ex: 'We should have tested it on staging.', t: 'modal-have' },
+      { name: 'What is expected or arranged', ex: 'I am supposed to send the report by noon.', t: 'was-going-to' },
+      { name: 'Asking someone to do something', ex: 'Could you update the ticket today?', t: 'requests' },
+    ],
+  },
   anim: {
     kind: 'frames',
     labels: { who: 'doer', small: 'must, have to', neg: 'not', verb: 'action', what: 'the rest' },
@@ -67,26 +107,9 @@ module.exports = {
   ],
   rules: [
     {
-      r: 'For what is necessary, say "have to", "need to" or "must". In speech "have to" and "need to" are the everyday choice. "must" sounds strong, and it is the word of written rules.',
-      ex: ['I have to finish this today.', 'We need to renew the certificate.', 'Every change must have a ticket number.'],
-    },
-    {
       r: 'After "must" and "should" comes the plain verb, with no "to". "have to" and "need to" keep their "to", and change after he, she or it: "has to", "needs to".',
       ex: ['You must test it first.', 'We should inform the client.', 'Meera has to renew her ID card.'],
       not: 'You must to test it first.',
-    },
-    {
-      r: '"mustn\'t" means it is forbidden. "don\'t have to" and "don\'t need to" mean there is no need: you are free to choose. The two are far apart in meaning.',
-      ex: ["You mustn't push to main directly.", "You don't have to reply today: Monday is fine.", "You don't need to copy me on every email."],
-      not: "You mustn't come on Saturday: it is optional.",
-    },
-    {
-      r: 'To a colleague, "You must" sounds like an order from above. Say "You need to" or "We need to", which point at the task. Or ask: "Could you".',
-      ex: ['You need to restart the service after the change.', 'We need to add a test for this.', 'Could you update the ticket today?'],
-    },
-    {
-      r: 'Use "should" for advice and for what you think is right. The other person still has a choice. A rule that leaves no choice takes "must" or "have to".',
-      ex: ['You should take a break.', 'We should tell the client today.', "You shouldn't merge without a review."],
     },
     {
       r: '"must" has no past and no form after "will". For the past say "had to", and for the future "will have to".',
@@ -99,12 +122,8 @@ module.exports = {
       not: 'Does Arjun has to come?',
     },
     {
-      r: 'In daily talk, people often say "can\'t" or "not allowed to" where a rule says "must not". For a past ban, say "couldn\'t" or "wasn\'t allowed to".',
-      ex: ["You can't park here.", "We aren't allowed to install our own software.", "Last year we couldn't work from home at all."],
-    },
-    {
-      r: 'Use "had better" for a warning about now: something bad follows if you do not. It is stronger than "should". The "not" comes after "better".',
-      ex: ["We'd better leave now, or we'll miss the cab.", "You'd better not merge it today."],
+      r: 'After "had better" (\'d better) comes the plain verb, with no "to". The "not" comes after "better".',
+      ex: ["We'd better tell the client before she finds out.", "You'd better not merge it today."],
       not: 'We had better to leave now.',
     },
     {
@@ -115,17 +134,6 @@ module.exports = {
     {
       r: 'In a specification, "must" is a requirement, "should" a strong recommendation and "may" an option. A contract often says "shall" where a spec says "must".',
       ex: ['Clients must send a token with every request.', 'Clients should retry after 30 seconds.', 'The vendor shall deliver the report by 31 March.'],
-      more: true,
-    },
-    {
-      r: 'For a past mistake, "should" takes "have" and the third form: "We should have tested it." That has its own topic: Past modals.',
-      ex: ['We should have tested it on staging.'],
-      not: 'We should tested it on staging.',
-      more: true,
-    },
-    {
-      r: '"must be" can also be a sure guess, not a rule: "She must be in a meeting." And "be supposed to" says what is expected. Each has its own topic.',
-      ex: ['She must be in a meeting.', 'I am supposed to send the report by noon.'],
       more: true,
     },
   ],

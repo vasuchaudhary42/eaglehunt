@@ -8,6 +8,39 @@ module.exports = {
   needs: ['describing'],
   hook: 'Short word: faster, the fastest. Long word: more useful, the most useful. Never both ("more better"). Then "than", never "from" or "then".',
   use: 'To say how two or more things differ, or that they are the same. You need it to compare tools, designs, estimates, candidates and offers.',
+  when: {
+    yes: [
+      {
+        name: 'Choosing between two tools, designs or offers',
+        r: 'Use -er or "more", then "than".',
+        ex: ['The new API is faster than the old one.', 'This approach is more reliable.', 'Her estimate was better than mine.'],
+      },
+      {
+        name: 'Picking the top one of a group',
+        r: 'Use "the" with -est or "the most", then "in" or "of".',
+        ex: ['This is the fastest laptop in the office.', 'It was the hardest week of the year.', 'She is one of the best developers in the company.'],
+      },
+      {
+        name: 'Saying two things are equal, or nearly',
+        r: 'Say "as ... as", "the same as" or "similar to".',
+        ex: ['My screen is as big as yours.', 'My laptop is the same as yours.', 'Your setup is similar to mine.'],
+      },
+      {
+        name: 'Saying how big the difference is',
+        r: 'Put much, a lot, a bit or slightly before the comparative, or "twice" before "as".',
+        ex: ['The new build is much faster.', 'This ticket is a bit harder than it looks.', 'The new build is twice as fast as the old one.'],
+      },
+      {
+        name: 'Things that change together, or keep changing',
+        r: 'For two things that change together, use "the" + comparative, twice. For one thing that keeps changing, repeat the comparative with "and".',
+        ex: ['The sooner we start, the sooner we finish.', 'The more we test, the fewer bugs we ship.', 'The codebase is getting more and more complex.'],
+      },
+    ],
+    no: [
+      { name: 'Only making a description stronger', ex: 'The new server is very fast.', t: 'describing' },
+      { name: 'A smaller number or amount of something', ex: 'This sprint has fewer tickets.', t: 'much-many' },
+    ],
+  },
   anim: {
     kind: 'frames',
     labels: { who: 'thing', verb: 'is', small: 'more, much, the', what: 'adjective', when: 'than ..., in ...' },
@@ -113,10 +146,6 @@ module.exports = {
       r: 'Adverbs compare the same way. Those in -ly take "more": more quickly, more carefully. Fast, hard, early, late and soon take -er. "Well" gives better and best.',
       ex: ['Please speak more slowly.', 'The new query runs faster.', 'We need to test more carefully this time.', 'Who knows this module best?'],
       not: 'The new query runs more faster.',
-    },
-    {
-      r: 'To say two things change together, use "the" + comparative, twice. For one thing that keeps changing, repeat the comparative with "and".',
-      ex: ['The sooner we start, the sooner we finish.', 'The more we test, the fewer bugs we ship.', 'The codebase is getting more and more complex.'],
     },
     {
       r: 'Short adjectives that end in -ed take "more", and so do fun, real, right and wrong: more tired, more worried, more fun. Some two-syllable words take either form: simpler or more simple, quieter or more quiet.',

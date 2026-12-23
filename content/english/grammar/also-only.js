@@ -8,6 +8,50 @@ module.exports = {
   needs: ['order'],
   hook: 'Also, still, already, only, even: before the main verb, after be, after the first helper verb. "Yet" goes at the end. "Only" sits next to what it limits.',
   use: 'To put the small words of a status update in the right place. You say what is already done, what is still open and what is not done yet.',
+  when: {
+    yes: [
+      {
+        name: 'Adding a second task or person',
+        r: 'Say "also" in the middle, or "too" or "as well" at the end. A reader outside India notices "also" as the last word.',
+        ex: ['I also tested the mobile view.', 'I checked the logs too.', 'Rohan is joining as well.'],
+      },
+      {
+        name: 'Done sooner than expected',
+        r: '"Already" means sooner than expected.',
+        ex: ['I have already fixed it.', 'She has already left.'],
+      },
+      {
+        name: 'Still going on, or late',
+        r: '"Still" means it continues, often longer than expected.',
+        ex: ['The server is still down.', 'The job is still running.', 'I still have not received the laptop.'],
+      },
+      {
+        name: 'Not done up to now',
+        r: '"Yet" means up to now, for something you expect. It goes with "not" and in questions.',
+        ex: ['I have not tested it yet.', 'Has the client replied yet?'],
+      },
+      {
+        name: 'Saying exactly what is limited',
+        r: '"Only" limits the word right after it. In a written scope, estimate or access note, put it next to that word.',
+        ex: ['Only Asha tested the login page.', 'Asha tested only the login page.', 'I need only two hours.'],
+      },
+      {
+        name: 'Something is a surprise',
+        r: '"Even" marks the surprising part. It does not simply add one more person: that is "also" or "too".',
+        ex: ['Even the senior developers missed it.', 'She did not even open the ticket.'],
+      },
+      {
+        name: 'It happened a moment ago',
+        r: '"Just" means a moment ago. It can also mean "only".',
+        ex: ['I have just pushed the fix.', 'I just need your approval.'],
+      },
+    ],
+    no: [
+      { name: 'A contrast between two sentences', ex: 'Even though I told him twice, he forgot.', t: 'joining' },
+      { name: 'Stressing one part for force', ex: 'It was the cache that failed.', t: 'emphasis' },
+      { name: 'The tense that goes with already and yet', ex: 'I have already sent the report.', t: 'have-done' },
+    ],
+  },
   anim: {
     kind: 'frames',
     labels: { who: 'subject', small: 'be or helper verb', ask: 'also, still, already', neg: 'not', verb: 'main verb', what: 'the rest', when: 'yet' },
@@ -92,12 +136,8 @@ module.exports = {
       ex: ['Only Asha tested the login page.', 'Asha tested only the login page.', 'I only need two hours.', 'I need only two hours.'],
     },
     {
-      r: '"Even" shows that something is a surprise. It goes in the middle, or right before the surprising word. With "not" it becomes "not even".',
+      r: '"Even" goes in the middle, or right before the surprising word. With "not" it becomes "not even".',
       ex: ['He even works on Sundays.', 'Even the senior developers missed it.', 'She did not even open the ticket.'],
-    },
-    {
-      r: '"Still" means it continues, often longer than expected. "Already" means sooner than expected. "Yet" means up to now, for something you expect: it goes with "not" and in questions.',
-      ex: ['The server is still down.', 'I have already fixed it.', 'I have not tested it yet.', 'Has the client replied yet?'],
     },
     {
       r: '"Yet" goes at the end of the sentence. "Already" goes in the middle. At the end, "already" adds surprise.',
@@ -105,7 +145,7 @@ module.exports = {
       not: 'I have yet not received the file.',
     },
     {
-      r: '"Just" goes in the middle too. It means a moment ago, or only. For "a moment ago", British speakers say "have just"; American speakers also say "I just sent it".',
+      r: '"Just" goes in the middle too. For "a moment ago", British speakers say "have just"; American speakers also say "I just sent it".',
       ex: ['I have just pushed the fix.', 'I just need your approval.', 'It takes just two minutes.'],
       not: 'I just have pushed the fix.',
     },

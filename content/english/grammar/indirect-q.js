@@ -8,6 +8,51 @@ module.exports = {
   needs: ['ask'],
   hook: 'Inside another sentence, a question turns back into a statement: where the file is, what it returns, if it is ready. No flip, no "do".',
   use: 'To ask a client, a senior or a stranger more softly. Also to say what you do not know or will find out: "I am not sure why it failed."',
+  when: {
+    yes: [
+      {
+        name: 'Asking a client, a senior or a stranger',
+        r: 'An indirect question is softer than a direct one. With a teammate, a direct question is fine and quicker.',
+        ex: ['To a teammate: Where is the API spec?', 'To a senior: Do you know where the API spec is?', 'To a client: Could you tell me where the API spec is?'],
+      },
+      {
+        name: 'Saying what you do not know',
+        r: 'After "I am not sure" or "I have no idea", the question turns into a statement.',
+        ex: ['I am not sure why the build failed.', 'I have no idea who changed the config.'],
+      },
+      {
+        name: 'Saying what you will find out',
+        r: 'After "Let me check" or "I will find out", the same statement order follows.',
+        ex: ['Let me check what the status is.', 'I will find out when the vendor can deliver.'],
+      },
+      {
+        name: 'Asking someone to tell you or update you',
+        r: 'After "Tell me" or "Let me know", use statement order and a full stop.',
+        ex: ['Please let me know when you are free.', 'Tell me what you need.', 'Let me know whether the fix works.'],
+      },
+      {
+        name: 'Asking for an opinion or a guess',
+        r: 'Put "do you think" after the question word, then a statement.',
+        ex: ['Where do you think the bug is?', 'How long do you think it will take?'],
+      },
+      {
+        name: 'A choice you still have to make',
+        r: 'Use a question word, or "whether", with "to" and a plain verb.',
+        ex: ['I do not know who to ask.', 'We must decide whether to roll back.'],
+      },
+      {
+        name: 'Asking a favour very politely',
+        r: 'Say "I was wondering if you could". It ends with a full stop.',
+        ex: ['I was wondering if you could review my PR.'],
+      },
+    ],
+    words: 'Could you tell me, Do you know, Can you check, I am not sure, I wonder, Let me check, Let me know, It depends on.',
+    no: [
+      { name: 'A quick question to a teammate', ex: 'Where is the API spec?', t: 'ask' },
+      { name: '"when" for the moment something happens', ex: 'Call me when the build finishes.', t: 'time-clauses' },
+      { name: '"if" for a condition', ex: 'If the test fails, I will roll back.', t: 'if' },
+    ],
+  },
   form: [
     ['question word + be', 'opener + question word + subject + be', 'Could you tell me where the file is?'],
     ['a question with do or does', '"do" goes; the verb takes its -s back', 'Do you know what this function returns?'],
@@ -90,10 +135,6 @@ module.exports = {
     {
       r: 'The end mark follows the opener. If the opener is a question, write a question mark. If it is a statement or a request, write a full stop.',
       ex: ['Could you tell me where the file is?', 'I wonder where the file is.', 'Please let me know when you are free.', 'I was wondering if you could review my PR.'],
-    },
-    {
-      r: 'An indirect question is softer than a direct one. Use it with a client, a senior or someone you do not know. With a teammate, a direct question is fine and quicker.',
-      ex: ['To a teammate: Where is the API spec?', 'To a senior: Do you know where the API spec is?', 'To a client: Could you tell me where the API spec is?'],
     },
     {
       r: 'After a question word, "to" and a plain verb means "I should" or "I can". It works with what, how, where, when, who and whether, but not with "why" or "if".',

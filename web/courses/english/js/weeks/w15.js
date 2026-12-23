@@ -1552,7 +1552,7 @@
           points: [
             'Use "make" when something new comes out of it, or when you decide or cause something: "make a plan", "make a change", "make a mistake".',
             'Use "do" for a task or a piece of work: "do the tests", "do a review", "do the work", "do your best".',
-            "A phone call is made: \"I made a call to Zoya\", or simply \"I called Zoya\". \"do a call\" is an Indian habit; for a planned call, \"Let's have a call at five\" is the safe choice.",
+            "A phone call is made: \"I made a call to Zoya\", or simply \"I called Zoya\". For a planned call, \"Let's have a call at five\" is the safe choice; \"do a call\" is casual office talk everywhere.",
             'Learn a few as fixed pairs: "make sure", "make progress" (no "a"), "make a difference", "make an effort", "do me a favour", "do your homework". A decision is made; "take a decision" is also right in British English.',
             'In a question "did" comes first and the other verb stays plain: "Did you make a backup?" "Did you do the review?"',
           ],
