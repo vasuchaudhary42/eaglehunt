@@ -25,6 +25,7 @@ The topic id is saved in progress (`h.<id>`), and each practice item by its posi
   use: 'When you use it at work, in one or two short sentences.',
   when: { yes: [{ name, r, ex: [1 to 4] }], words?, no?: [{ name, ex, t: topicId }] },  // "When to use it", 2 to 7 uses; no: what takes another form. A use lives here, not in rules
   pick: [{ title, cols: [2 to 5], rows: [[...] x 2 to 7], note? }],  // "Which word to use", 1 to 4 small tables: who or what takes which word
+  pickName: 'do or does, have or has', // names the tables' section and its button after the words themselves
   daily: [{ name, ex: [2 to 5] }],     // "Everyday sentences", 2 to 5 groups: home, shops, travel, friends and work. Plain text, no sound
   adv: { when: [6], form: [11], vs: [2], traps: [], practice: [10] },   // positions (1 = first) that daily speaking does not need: folded under "Advanced"
   inPick: [1, 2],                      // form rows the `pick` tables already show: left out of the page, kept on the one-page sheet

@@ -8,27 +8,28 @@ module.exports = {
   needs: [ 'be' ],
   hook: "Use it for habits and facts. I, you, we and they: work, do, have. He, she and it: works, does, has.",
   use: "For what you do every day, what is always true, what you like, need or have, and what a timetable says.",
+  pickName: 'do or does, have or has',
   pick: [
     {
-      title: 'Verb, do or does',
-      cols: ['Who', 'Say it', 'Say no', 'Ask'],
+      title: 'Where to use do, and where to use does',
+      cols: ['Who', 'Use', 'Ask', 'Say no'],
       rows: [
-        ['I, you, we, they', 'I work.', "I don't work.", 'Do you work?'],
-        ['He, she, it, one person or thing', 'She works.', "She doesn't work.", 'Does she work?'],
+        ['I, you, we, they, my friends', 'do, don\'t', 'Do you work?', "I don't work."],
+        ['He, she, it, Rohan, my phone', 'does, doesn\'t', 'Does she work?', "She doesn't work."],
       ],
-      note: 'The -s comes only once. When "does" is there, the verb has no -s: "Does she work?", not "Does she works?".',
+      note: 'Use do and does to ask and to say no. A plain sentence needs neither: "I work", "She works". After "does" the verb has no -s: "Does she work?"',
     },
     {
-      title: 'have or has',
-      cols: ['Who', 'Say it', 'Say no', 'Ask'],
+      title: 'Where to use have, and where to use has',
+      cols: ['Who', 'Use', 'Ask', 'Say no'],
       rows: [
-        ['I, you, we, they', 'I have a car.', "I don't have a car.", 'Do you have a car?'],
-        ['He, she, it, one person or thing', 'She has a car.', "She doesn't have a car.", 'Does she have a car?'],
+        ['I, you, we, they, my friends', 'have: I have a car.', 'Do you have a car?', "I don't have a car."],
+        ['He, she, it, Rohan, my phone', 'has: She has a car.', 'Does she have a car?', "She doesn't have a car."],
       ],
       note: 'After do, does, don\'t and doesn\'t, always say "have", never "has". This "have" means own something, or have lunch, have a meeting, have a cold.',
     },
     {
-      title: 'do, does or am, is, are',
+      title: 'do and does, or am, is and are',
       cols: ['What comes next', 'Use', 'Say no', 'Ask'],
       rows: [
         ['An action or a state: work, like, agree, know', 'do, does', "I don't agree.", 'Do you agree?'],
