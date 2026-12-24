@@ -856,67 +856,6 @@ module.exports = {
       ]
     ]
   },
-  when: {
-    yes: [
-      {
-        name: "Choosing between two tools, designs or offers",
-        r: "Use -er or \"more\", then \"than\".",
-        ex: [
-          "The new API is faster than the old one.",
-          "This approach is more reliable.",
-          "Her estimate was better than mine."
-        ]
-      },
-      {
-        name: "Picking the top one of a group",
-        r: "Use \"the\" with -est or \"the most\", then \"in\" or \"of\".",
-        ex: [
-          "This is the fastest laptop in the office.",
-          "It was the hardest week of the year.",
-          "She is one of the best developers in the company."
-        ]
-      },
-      {
-        name: "Saying two things are equal, or nearly",
-        r: "Say \"as ... as\", \"the same as\" or \"similar to\".",
-        ex: [
-          "My screen is as big as yours.",
-          "My laptop is the same as yours.",
-          "Your setup is similar to mine."
-        ]
-      },
-      {
-        name: "Saying how big the difference is",
-        r: "Put much, a lot, a bit or slightly before the comparative, or \"twice\" before \"as\".",
-        ex: [
-          "The new build is much faster.",
-          "This ticket is a bit harder than it looks.",
-          "The new build is twice as fast as the old one."
-        ]
-      },
-      {
-        name: "Things that change together, or keep changing",
-        r: "For two things that change together, use \"the\" + comparative, twice. For one thing that keeps changing, repeat the comparative with \"and\".",
-        ex: [
-          "The sooner we start, the sooner we finish.",
-          "The more we test, the fewer bugs we ship.",
-          "The codebase is getting more and more complex."
-        ]
-      }
-    ],
-    no: [
-      {
-        name: "Only making a description stronger",
-        ex: "The new server is very fast.",
-        t: "describing"
-      },
-      {
-        name: "A smaller number or amount of something",
-        ex: "This sprint has fewer tickets.",
-        t: "much-many"
-      }
-    ]
-  },
   anim: {
     kind: "frames",
     labels: {
@@ -932,7 +871,7 @@ module.exports = {
         blocks: [
           [
             "who",
-            "this laptop"
+            "this phone"
           ],
           [
             "verb",
@@ -940,11 +879,11 @@ module.exports = {
           ],
           [
             "what",
-            "fast"
+            "cheap"
           ]
         ],
         end: ".",
-        say: "This laptop is fast.",
+        say: "This phone is cheap.",
         note: "One thing, with no comparing yet."
       },
       {
@@ -952,7 +891,7 @@ module.exports = {
         blocks: [
           [
             "who",
-            "this laptop"
+            "this phone"
           ],
           [
             "verb",
@@ -960,7 +899,7 @@ module.exports = {
           ],
           [
             "what",
-            "faster"
+            "cheaper"
           ],
           [
             "when",
@@ -968,15 +907,15 @@ module.exports = {
           ]
         ],
         end: ".",
-        say: "This laptop is faster than mine.",
-        note: "A short adjective takes -er, and the next word is \"than\". Not \"faster from mine\"."
+        say: "This phone is cheaper than mine.",
+        note: "A short adjective takes -er, and the next word is \"than\". Not \"cheaper from mine\"."
       },
       {
         tab: "more",
         blocks: [
           [
             "who",
-            "this laptop"
+            "this phone"
           ],
           [
             "verb",
@@ -996,15 +935,15 @@ module.exports = {
           ]
         ],
         end: ".",
-        say: "This laptop is more reliable than mine.",
-        note: "A long adjective takes \"more\" and no -er. Never both: not \"more faster\" or \"more better\"."
+        say: "This phone is more reliable than mine.",
+        note: "A long adjective takes \"more\" and no -er. Never both: not \"more cheaper\" or \"more better\"."
       },
       {
         tab: "much",
         blocks: [
           [
             "who",
-            "this laptop"
+            "this phone"
           ],
           [
             "verb",
@@ -1016,7 +955,7 @@ module.exports = {
           ],
           [
             "what",
-            "faster"
+            "cheaper"
           ],
           [
             "when",
@@ -1024,15 +963,15 @@ module.exports = {
           ]
         ],
         end: ".",
-        say: "This laptop is much faster than mine.",
-        note: "To say how big the difference is, use much, far, a lot or a bit. Never \"very faster\"."
+        say: "This phone is much cheaper than mine.",
+        note: "To say how big the difference is, use much, far, a lot or a bit. Never \"very cheaper\"."
       },
       {
         tab: "the -est",
         blocks: [
           [
             "who",
-            "this laptop"
+            "this phone"
           ],
           [
             "verb",
@@ -1044,39 +983,46 @@ module.exports = {
           ],
           [
             "what",
-            "fastest"
+            "cheapest"
           ],
           [
             "when",
-            "in the office"
+            "in the shop"
           ]
         ],
         end: ".",
-        say: "This laptop is the fastest in the office.",
-        note: "Above all the others: -est, with \"the\" before it. Many leave it out: \"She is best tester\"."
+        say: "This phone is the cheapest in the shop.",
+        note: "Below all the others in price: -est, with \"the\" before it. Many leave it out: \"She is best cook\"."
       }
     ]
   },
+  uses: [
+    "Choosing between two shops, phones or flats",
+    "Picking the top one of a group",
+    "Saying two things are equal, or nearly",
+    "Saying how big the difference is",
+    "Things that change together, or keep changing"
+  ],
   form: [
     [
       "short adjective: one syllable (fast, cheap)",
       "-er, the -est",
-      "This build is faster. It is the fastest build so far."
+      "The metro is faster. It is the fastest way to get there."
     ],
     [
       "ends in -y (easy, busy)",
       "-ier, the -iest",
-      "Today is busier than Monday."
+      "The market is busier today. Sunday is the busiest day."
     ],
     [
       "long adjective (useful, expensive)",
       "more, the most",
-      "This tool is more useful. It is the most useful one we have."
+      "This bag is more expensive. It is the most expensive one in the shop."
     ],
     [
       "good, bad",
       "better, the best; worse, the worst",
-      "The new design is better. The old one was worse."
+      "I feel better today. Yesterday was worse."
     ],
     [
       "far, little, much / many",
@@ -1086,37 +1032,37 @@ module.exports = {
     [
       "after a comparative",
       "than",
-      "Testing took more time than coding."
+      "The bus takes more time than the metro."
     ],
     [
       "equal",
       "as ... as, the same as",
-      "The test server is as fast as the live one."
+      "My son is as tall as me. Your bag is the same as mine."
     ],
     [
       "not equal",
       "not as ... as, different from",
-      "This sprint is not as busy as the last one."
+      "This summer is not as hot as the last one."
     ],
     [
       "how big the difference is",
       "much, far, a lot, a bit, slightly + comparative",
-      "The new laptop is much lighter."
+      "The new flat is much bigger."
     ],
     [
       "adverbs",
       "more + -ly word; faster, harder, earlier; better, best",
-      "Please speak more slowly. It runs faster now."
+      "Please speak more slowly. She gets up earlier now."
     ],
     [
       "with \"to\", not \"than\"",
       "senior to, junior to, superior to, prefer A to B",
-      "She is senior to me."
+      "I prefer rice to bread. He was senior to me at school."
     ],
     [
       "two things change together",
       "the + comparative, the + comparative",
-      "The sooner we start, the sooner we finish."
+      "The sooner we leave, the sooner we get home."
     ]
   ],
   rules: [

@@ -853,105 +853,18 @@ module.exports = {
       ]
     ]
   },
-  when: {
-    yes: [
-      {
-        name: "A mistake, looking back",
-        r: "\"should have\" means it was the right thing, and it did not happen. \"shouldn't have\" means it happened, and it was a mistake.",
-        ex: [
-          "I should have checked the logs first.",
-          "We should have told the client on Monday.",
-          "We shouldn't have changed the retry count on release day."
-        ]
-      },
-      {
-        name: "A missed chance, or a near miss",
-        r: "\"could have\" means it was possible, and it did not happen. It is softer than \"should have\", and it also names a danger that passed.",
-        ex: [
-          "I could have asked earlier.",
-          "We could have caught it in review.",
-          "That query could have deleted the whole table."
-        ]
-      },
-      {
-        name: "Working out what happened",
-        r: "For a sure guess say \"must have\", and for a sure \"no\" say \"can't have\" or \"couldn't have\". You did not see it: you reason from the signs.",
-        ex: [
-          "The cron job must have run twice: every row is doubled.",
-          "She can't have seen the alert: she was on a flight.",
-          "It couldn't have been the deploy."
-        ]
-      },
-      {
-        name: "Not sure what happened",
-        r: "Say \"might have\", \"may have\" or \"could have\", never \"can have\". \"might not have\" means \"perhaps not\".",
-        ex: [
-          "The cable might have come loose.",
-          "He may have missed the email.",
-          "They might not have seen the ticket yet."
-        ]
-      },
-      {
-        name: "A result that never came",
-        r: "\"would have\" names a past result that is only imagined.",
-        ex: [
-          "A canary release would have caught it.",
-          "I would have joined, but I was on another call."
-        ]
-      },
-      {
-        name: "Done, but there was no need",
-        r: "\"needn't have\" means you did it, and there was no need. \"didn't need to\" only says there was no need, and often you did not do it.",
-        ex: [
-          "You needn't have come in: the release moved to Monday.",
-          "I didn't need to come in, so I worked from home."
-        ]
-      },
-      {
-        name: "A retro, without blaming anyone",
-        r: "Say \"we\" and name the missing safeguard. \"You should have\" points at a person, and people stop sharing facts.",
-        ex: [
-          "We should have had an alert for this.",
-          "The change should have been reviewed.",
-          "What should we have done differently?"
-        ]
-      }
-    ],
-    no: [
-      {
-        name: "A duty in the past, a known fact",
-        ex: "Rohan had to leave early.",
-        t: "must"
-      },
-      {
-        name: "Advice for now",
-        ex: "We should test it on staging first.",
-        t: "must"
-      },
-      {
-        name: "A guess about now",
-        ex: "It must be the cache.",
-        t: "ought-need"
-      },
-      {
-        name: "A real success in the past",
-        ex: "I managed to fix it last night.",
-        t: "can"
-      }
-    ]
-  },
   anim: {
     kind: "time",
     frames: [
       {
         tab: "should have",
-        say: "We should have tested it.",
-        note: "The past cannot change. From now you look back: the right thing did not happen.",
+        say: "We should have booked a table.",
+        note: "The restaurant is full. The past cannot change. From now you look back: the right thing did not happen.",
         marks: [
           {
             k: "point",
             at: -2,
-            label: "no test"
+            label: "no booking"
           },
           {
             k: "link",
@@ -963,7 +876,7 @@ module.exports = {
       },
       {
         tab: "could have",
-        say: "We could have caught it in review.",
+        say: "We could have booked on the way.",
         note: "It was possible then, and it did not happen. Softer than \"should have\": a chance, not a duty.",
         marks: [
           {
@@ -980,7 +893,7 @@ module.exports = {
       },
       {
         tab: "must have",
-        say: "The deploy must have removed the index.",
+        say: "The waiter must have forgotten our order.",
         note: "You did not see it happen. The signs you have now make you sure that it did.",
         marks: [
           {
@@ -998,30 +911,30 @@ module.exports = {
       },
       {
         tab: "can't have",
-        say: "It can't have been the config change.",
-        note: "A sure \"no\" about the past: the config changed after the errors began.",
+        say: "It can't have been the fish.",
+        note: "A sure \"no\" about the past: your stomach ache began before you ate the fish.",
         marks: [
           {
             k: "point",
             at: -3,
-            label: "errors begin"
+            label: "stomach ache begins"
           },
           {
             k: "point",
             at: -1,
-            label: "config change"
+            label: "you eat the fish"
           }
         ]
       },
       {
         tab: "needn't have",
-        say: "You needn't have printed the slides.",
-        note: "It was done, and there was no need: the slides are on the screen.",
+        say: "You needn't have brought cash.",
+        note: "It was done, and there was no need: the restaurant takes cards.",
         marks: [
           {
             k: "point",
             at: -2,
-            label: "printed: no need"
+            label: "brought: no need"
           },
           {
             k: "link",
@@ -1032,61 +945,70 @@ module.exports = {
       }
     ]
   },
+  uses: [
+    "A mistake, looking back",
+    "A missed chance, or a near miss",
+    "Working out what happened",
+    "Not sure what happened",
+    "A result that never came",
+    "Done, but there was no need",
+    "Talking about a mistake without blaming anyone"
+  ],
   form: [
     [
       "a mistake: it did not happen",
       "should have + third form",
-      "We should have tested it on staging."
+      "I should have set an alarm."
     ],
     [
       "a mistake: it happened",
       "shouldn't have + third form",
-      "We shouldn't have deployed on Friday."
+      "I shouldn't have eaten so much."
     ],
     [
       "a missed chance",
       "could have + third form",
-      "I could have asked earlier."
+      "You could have stayed with us."
     ],
     [
       "a sure guess about the past",
       "must have + third form",
-      "The cron job must have run twice."
+      "The boys must have left the gate open."
     ],
     [
       "sure it did not happen",
       "can't have / couldn't have + third form",
-      "She can't have seen the email."
+      "She can't have seen your message."
     ],
     [
       "a possible past",
       "might have / may have / could have + third form",
-      "The cable might have come loose."
+      "My keys might have fallen out of my bag."
     ],
     [
       "done, but there was no need",
       "needn't have + third form",
-      "You needn't have come in today."
+      "You needn't have brought a gift."
     ],
     [
       "an imagined past result",
       "would have + third form",
-      "A canary release would have caught it."
+      "A taxi would have been quicker."
     ],
     [
       "question",
       "should / could + person + have + third form",
-      "What should we have done differently?"
+      "What should I have said?"
     ],
     [
       "the thing first",
       "should have been + third form",
-      "The change should have been reviewed."
+      "The door should have been locked."
     ],
     [
       "in speech",
       "should've, could've, would've, must've",
-      "We should've checked. (SHUUD-uhv)"
+      "We should've called first. (SHUUD-uhv)"
     ]
   ],
   rules: [

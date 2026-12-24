@@ -947,83 +947,6 @@ module.exports = {
       ]
     ]
   },
-  when: {
-    yes: [
-      {
-        name: "Checking a yes or a no",
-        r: "Start with the helper: be, do, does, did, have, can or will.",
-        ex: [
-          "Are you on the call?",
-          "Did the tests pass?",
-          "Have you merged it?"
-        ]
-      },
-      {
-        name: "Asking for a piece of information",
-        r: "A question word goes first: where, when, why, how, how long. The helper still comes before the subject.",
-        ex: [
-          "Where can I find the logs?",
-          "How long does the build take?",
-          "When will it be ready?"
-        ]
-      },
-      {
-        name: "Asking who or what did something",
-        r: "Here \"who\" or \"what\" is the subject itself, so use no do, does or did.",
-        ex: [
-          "Who broke the build?",
-          "What caused the crash?",
-          "Which team owns this service?"
-        ]
-      },
-      {
-        name: "Asking how to do something",
-        r: "\"How to ...?\" is a title, not a question. To ask, add a helper and a subject: \"How do I ...?\" or \"How can I ...?\"",
-        ex: [
-          "How do I reset my password?",
-          "How can we reduce the build time?",
-          "What should I do next?"
-        ]
-      },
-      {
-        name: "Suggesting something, or showing surprise",
-        r: "Ask with \"not\": the short form with n't goes before the subject.",
-        ex: [
-          "Why don't we ask the client?",
-          "Isn't the build ready yet?",
-          "Don't you have access?"
-        ]
-      },
-      {
-        name: "Checking what you just heard, in speech",
-        r: "A statement with a rising voice checks something or shows surprise. It is fine in speech, but it is not the way to ask for new information.",
-        ex: [
-          "\"You deployed on Friday?\" (I am surprised.)",
-          "\"Did you deploy on Friday?\" (I do not know.)"
-        ]
-      },
-      {
-        name: "Quick chat between teammates",
-        r: "Short chat questions with no verb are normal here.",
-        ex: [
-          "Any update?",
-          "Lunch?"
-        ]
-      }
-    ],
-    no: [
-      {
-        name: "A question inside another sentence",
-        ex: "Do you know where Vikram sits?",
-        t: "indirect-q"
-      },
-      {
-        name: "Checking a fact you think you know",
-        ex: "The build is green, isn't it?",
-        t: "tags"
-      }
-    ]
-  },
   anim: {
     kind: "frames",
     labels: {
@@ -1043,16 +966,16 @@ module.exports = {
           ],
           [
             "verb",
-            "joined"
+            "moved"
           ],
           [
             "what",
-            "the team"
+            "to Pune"
           ]
         ],
         end: ".",
-        say: "You joined the team.",
-        note: "A statement about the past: subject, verb, object."
+        say: "You moved to Pune.",
+        note: "A statement about the past: the subject, the verb, then the rest."
       },
       {
         tab: "Ask it",
@@ -1067,16 +990,16 @@ module.exports = {
           ],
           [
             "verb",
-            "join"
+            "move"
           ],
           [
             "what",
-            "the team"
+            "to Pune"
           ]
         ],
         end: "?",
-        say: "Did you join the team?",
-        note: "\"did\" comes in before the subject and takes the past. The verb is plain again: join."
+        say: "Did you move to Pune?",
+        note: "\"did\" comes in before the subject and takes the past. The verb is plain again: move."
       },
       {
         tab: "When...?",
@@ -1095,16 +1018,16 @@ module.exports = {
           ],
           [
             "verb",
-            "join"
+            "move"
           ],
           [
             "what",
-            "the team"
+            "to Pune"
           ]
         ],
         end: "?",
-        say: "When did you join the team?",
-        note: "The question word goes first, and the order after it stays. A common habit is \"When you joined the team?\""
+        say: "When did you move to Pune?",
+        note: "The question word goes first, and the order after it stays. A common habit is \"When you moved to Pune?\""
       },
       {
         tab: "Who...?",
@@ -1115,15 +1038,15 @@ module.exports = {
           ],
           [
             "verb",
-            "joined"
+            "moved"
           ],
           [
             "what",
-            "the team"
+            "to Pune"
           ]
         ],
         end: "?",
-        say: "Who joined the team?",
+        say: "Who moved to Pune?",
         note: "Here \"who\" is the subject itself. So \"did\" goes away, and the verb keeps its past form."
       },
       {
@@ -1143,70 +1066,79 @@ module.exports = {
           ],
           [
             "what",
-            "late"
+            "in Pune"
           ]
         ],
         end: "?",
-        say: "Why are you late?",
-        note: "With be there is no \"do\": \"are\" itself moves before the subject. A common habit is \"Why you are late?\""
+        say: "Why are you in Pune?",
+        note: "With be there is no \"do\": \"are\" itself moves before the subject. A common habit is \"Why you are in Pune?\""
       }
     ]
   },
+  uses: [
+    "Checking a yes or a no",
+    "Asking for a piece of information",
+    "Asking who or what did something",
+    "Asking how to do something",
+    "Suggesting something, or showing surprise",
+    "Checking what you just heard, in speech",
+    "Quick chat with family and friends"
+  ],
   form: [
     [
       "yes or no, with be",
       "be + subject",
-      "Are you on the call?"
+      "Are you at home?"
     ],
     [
       "yes or no, an action now or usually",
       "do / does + subject + plain verb",
-      "Does Asha work here?"
+      "Does Asha live here?"
     ],
     [
       "an action in the past",
       "did + subject + plain verb",
-      "Did you send the email?"
+      "Did you lock the door?"
     ],
     [
       "with have, will, can, should",
       "that helper + subject + verb",
-      "Have you tested it? Can you join?"
+      "Have you eaten? Can you come on Sunday?"
     ],
     [
       "two helpers",
       "only the first one moves",
-      "Has it been tested? Will you be joining?"
+      "Has the bill been paid? Will you be joining us?"
     ],
     [
       "with a question word",
       "question word + helper + subject + verb",
-      "Where does he sit? Why are you late?"
+      "Where does he live? Why are you late?"
     ],
     [
       "how many, how long, which + noun",
       "keep them together at the front",
-      "How many bugs did you find?"
+      "How many eggs do we need?"
     ],
     [
       "who or what is the subject",
       "who / what + verb, no \"do\"",
-      "Who wrote this? What happened?"
+      "Who broke this? What happened?"
     ],
     [
       "with a preposition",
       "the preposition goes last",
-      "Who are you working with?"
+      "Who are you waiting for?"
     ],
     [
       "negative",
       "helper + n't + subject",
-      "Why didn't you ask? Isn't it ready?"
+      "Why didn't you call? Isn't it ready?"
     ],
     [
       "inside another sentence",
       "subject first, as in a statement",
-      "Could you tell me where the file is?"
+      "Could you tell me where the toilet is?"
     ]
   ],
   rules: [

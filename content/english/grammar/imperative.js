@@ -3,7 +3,7 @@ module.exports = {
   v: 2,
   id: "imperative",
   name: "Imperative sentences: instructions, warnings and suggestions",
-  title: "Click Save, Don't merge yet, Let's start",
+  title: "Turn left, Don't worry, Let's go",
   level: "core",
   needs: [
     "not"
@@ -889,82 +889,6 @@ module.exports = {
       ]
     ]
   },
-  when: {
-    yes: [
-      {
-        name: "Steps in a README, a runbook or a guide",
-        r: "Start each step with the plain verb.",
-        ex: [
-          "Open the terminal and run the install script.",
-          "Click Export, then choose CSV.",
-          "If the build fails, check the logs."
-        ]
-      },
-      {
-        name: "Warnings and reminders",
-        r: "Use \"Don't\", \"Never\", \"Make sure\" or \"Remember to\".",
-        ex: [
-          "Don't merge yet.",
-          "Never commit a password.",
-          "Make sure you take a backup first."
-        ]
-      },
-      {
-        name: "Offers, invitations and good wishes",
-        r: "The plain verb is not rude in itself. It is the normal, friendly form when the action helps the listener.",
-        ex: [
-          "Have a seat.",
-          "Take your time.",
-          "Enjoy your leave!"
-        ]
-      },
-      {
-        name: "Suggesting what the team should do",
-        r: "Say \"Let's\" and the plain verb: you and the listener do it together.",
-        ex: [
-          "Let's start with the demo.",
-          "Let's keep this pull request small.",
-          "Let's not release on a Friday."
-        ]
-      },
-      {
-        name: "Offering to do something yourself",
-        r: "Say \"Let me\" and the plain verb.",
-        ex: [
-          "Let me check and get back to you.",
-          "Let me share my screen."
-        ]
-      },
-      {
-        name: "Routine written instructions to a group",
-        r: "A plain verb with \"please\" suits a notice or a routine email.",
-        ex: [
-          "Please update the ticket by Friday.",
-          "Please mute your mic when you join."
-        ]
-      },
-      {
-        name: "Small, quick things between close colleagues",
-        r: "Direct is fine here, and in an emergency.",
-        ex: [
-          "Send me the link when you can.",
-          "Roll it back now."
-        ]
-      }
-    ],
-    no: [
-      {
-        name: "A favour: the action helps you",
-        ex: "Could you send me the logs?",
-        t: "requests"
-      },
-      {
-        name: "Steps in a live demo",
-        ex: "First you open Settings, then you click Export.",
-        t: "present"
-      }
-    ]
-  },
   anim: {
     kind: "frames",
     labels: {
@@ -986,15 +910,15 @@ module.exports = {
           ],
           [
             "verb",
-            "run"
+            "water"
           ],
           [
             "what",
-            "the tests"
+            "the plants"
           ]
         ],
         end: ".",
-        say: "You run the tests.",
+        say: "You water the plants.",
         note: "A statement: it says what you do. It does not tell anyone to do it."
       },
       {
@@ -1002,15 +926,15 @@ module.exports = {
         blocks: [
           [
             "verb",
-            "run"
+            "water"
           ],
           [
             "what",
-            "the tests"
+            "the plants"
           ]
         ],
         end: ".",
-        say: "Run the tests.",
+        say: "Water the plants.",
         note: "\"You\" drops out and the plain verb comes first. This is the form for steps and warnings."
       },
       {
@@ -1026,11 +950,11 @@ module.exports = {
           ],
           [
             "verb",
-            "run"
+            "water"
           ],
           [
             "what",
-            "the tests"
+            "the plants"
           ],
           [
             "when",
@@ -1038,7 +962,7 @@ module.exports = {
           ]
         ],
         end: ".",
-        say: "Don't run the tests yet.",
+        say: "Don't water the plants yet.",
         note: "For \"not\", \"Don't\" goes in front. The verb stays plain, for one person or many."
       },
       {
@@ -1050,16 +974,16 @@ module.exports = {
           ],
           [
             "verb",
-            "run"
+            "water"
           ],
           [
             "what",
-            "the tests"
+            "the plants"
           ]
         ],
         end: ".",
-        say: "Let's run the tests.",
-        note: "\"Let's\" makes it a suggestion for the two of us. The plain verb follows at once: never \"Let's we run\"."
+        say: "Let's water the plants.",
+        note: "\"Let's\" makes it a suggestion for the two of us. The plain verb follows at once: never \"Let's we water\"."
       },
       {
         tab: "Ask",
@@ -1074,29 +998,38 @@ module.exports = {
           ],
           [
             "verb",
-            "run"
+            "water"
           ],
           [
             "what",
-            "the tests"
+            "the plants"
           ]
         ],
         end: "?",
-        say: "Could you run the tests?",
+        say: "Could you water the plants?",
         note: "For a favour, \"you\" comes back behind \"could\". Now it is a question, and the listener can say no."
       }
     ]
   },
+  uses: [
+    "Recipes, directions and simple steps",
+    "Warnings and reminders",
+    "Offers, invitations and good wishes",
+    "Suggesting something to do together",
+    "Offering to do something yourself",
+    "Signs and notices",
+    "Small, quick things at home or with friends"
+  ],
   form: [
     [
       "an instruction",
       "plain verb first",
-      "Click Save. Run the tests first."
+      "Turn left at the temple. Wash the rice first."
     ],
     [
       "a negative instruction",
       "Don't / Do not + plain verb",
-      "Don't merge yet. Do not share the key."
+      "Don't touch the iron. Do not park here."
     ],
     [
       "with be",
@@ -1106,42 +1039,42 @@ module.exports = {
     [
       "a rule for every time",
       "Always / Never + plain verb",
-      "Always pull first. Never commit a password."
+      "Always wear a helmet. Never leave the gas on."
     ],
     [
       "a polite written instruction",
       "Please + plain verb",
-      "Please update the ticket by Friday."
+      "Please leave your shoes outside."
     ],
     [
       "a suggestion that includes you",
       "Let's + plain verb",
-      "Let's start. Let's take this offline."
+      "Let's go. Let's eat out tonight."
     ],
     [
       "suggesting not to",
       "Let's not + plain verb",
-      "Let's not release on a Friday."
+      "Let's not go out in this heat."
     ],
     [
       "an offer to do it yourself",
       "Let me + plain verb",
-      "Let me check the logs."
+      "Let me carry that bag."
     ],
     [
       "a warning",
       "Make sure ..., Be careful not to ...",
-      "Make sure you take a backup. Be careful not to drop the table."
+      "Make sure you lock the door. Be careful not to wake the baby."
     ],
     [
       "a warm invitation",
       "Do + plain verb",
-      "Do let me know if anything is unclear."
+      "Do come and see us."
     ],
     [
       "asking a person for something",
       "Could you ...? / If you could ...",
-      "Could you send me the logs?"
+      "Could you pass the salt?"
     ]
   ],
   rules: [

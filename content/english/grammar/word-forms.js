@@ -1054,69 +1054,6 @@ module.exports = {
       ]
     ]
   },
-  when: {
-    yes: [
-      {
-        name: "Reports and status updates",
-        r: "After \"the\" or a preposition you need the noun. After \"to\" or \"will\" you need the verb.",
-        ex: [
-          "The deployment took an hour.",
-          "We will deploy on Friday.",
-          "Thank you for your analysis."
-        ]
-      },
-      {
-        name: "Saying whether something worked",
-        r: "A result takes the adjective or the verb, not the noun: successful, succeeded, failed.",
-        ex: [
-          "The build was successful.",
-          "The deployment failed."
-        ]
-      },
-      {
-        name: "Describing how a system behaves",
-        r: "The adjective describes the thing. The adverb says how it runs.",
-        ex: [
-          "It is a reliable service.",
-          "The job restarts automatically."
-        ]
-      },
-      {
-        name: "Interview answers about what you did",
-        r: "Build the sentence on the verb, not on its noun. \"We implemented the cache\" beats \"We did the implementation of the cache\".",
-        ex: [
-          "We analysed the logs.",
-          "The team decided to migrate.",
-          "We optimised two queries."
-        ]
-      },
-      {
-        name: "Reading a word you have not met",
-        r: "The ending and the first part give the meaning: -able is \"can be\", mis- is \"wrongly\", re- is \"again\".",
-        ex: [
-          "The server was misconfigured.",
-          "The new code is readable."
-        ]
-      }
-    ],
-    no: [
-      {
-        name: "Which verb goes with a noun",
-        ex: "We made a decision.",
-        t: "make-do"
-      },
-      {
-        name: "Words that sound alike",
-        ex: "It's on its way.",
-        t: "writing"
-      },
-      {
-        name: "A noun that describes another noun",
-        ex: "Please file a bug report.",
-        t: "noun-groups"
-      }
-    ]
-  },
   anim: {
     kind: "frames",
     labels: {
@@ -1131,27 +1068,27 @@ module.exports = {
         blocks: [
           [
             "who",
-            "we"
+            "she"
           ],
           [
             "small",
-            "decided"
+            "competed"
           ]
         ],
         end: ".",
-        say: "We decided.",
-        note: "Straight after the person, the place is for an action. The verb of this family is \"decide\"."
+        say: "She competed.",
+        note: "Straight after the person, the place is for an action. The verb of this family is \"compete\"."
       },
       {
         tab: "noun",
         blocks: [
           [
             "who",
-            "we"
+            "she"
           ],
           [
             "verb",
-            "made"
+            "won"
           ],
           [
             "what",
@@ -1159,12 +1096,12 @@ module.exports = {
           ],
           [
             "small",
-            "decision"
+            "competition"
           ]
         ],
         end: ".",
-        say: "We made a decision.",
-        note: "After a, the, my or this, the place is for a thing. The noun is \"decision\"."
+        say: "She won a competition.",
+        note: "After a, the, my or this, the place is for a thing. The noun is \"competition\"."
       },
       {
         tab: "adjective",
@@ -1179,12 +1116,12 @@ module.exports = {
           ],
           [
             "small",
-            "decisive"
+            "competitive"
           ]
         ],
         end: ".",
-        say: "She is decisive.",
-        note: "After \"be\", or before a noun, the place is for a describing word. The adjective is \"decisive\"."
+        say: "She is competitive.",
+        note: "After \"be\", or before a noun, the place is for a describing word. The adjective is \"competitive\": she loves to win."
       },
       {
         tab: "adverb",
@@ -1195,79 +1132,86 @@ module.exports = {
           ],
           [
             "verb",
-            "acted"
+            "plays"
           ],
           [
             "small",
-            "decisively"
+            "competitively"
           ]
         ],
         end: ".",
-        say: "She acted decisively.",
-        note: "After an action verb, the place says how. The adverb adds -ly: \"decisively\"."
+        say: "She plays competitively.",
+        note: "After an action verb, the place says how. The adverb adds -ly: \"competitively\"."
       }
     ]
   },
+  uses: [
+    "Saying what someone is like",
+    "Saying how someone does something",
+    "Saying whether something went well",
+    "Naming people and their jobs",
+    "Reading a word you have not met"
+  ],
   form: [
     [
       "verb: the action",
       "after the person, and after to, will, can, please",
-      "We will deploy on Friday."
+      "They will deliver the bed on Friday."
     ],
     [
       "noun: the thing",
       "after a, the, my, this, and after a preposition",
-      "The deployment took an hour."
+      "The delivery took an hour."
     ],
     [
       "adjective: describes a noun",
       "before a noun, and after be, seem, look",
-      "It is a reliable service."
+      "He is a careful driver."
     ],
     [
       "adverb: says how",
       "with a verb, or before an adjective",
-      "The service runs reliably."
+      "He drives carefully."
     ],
     [
       "noun endings",
       "-tion, -sion, -ment, -ance, -ence, -ity, -ness, -al, -ure",
-      "optimisation, decision, deployment, performance, reliability, approval, failure"
+      "invitation, decision, payment, entrance, difference, ability, kindness, arrival, mixture"
     ],
     [
       "verb endings",
       "-ise (or -ize), -ify, -ate, -en",
-      "prioritise, simplify, automate, shorten"
+      "apologise, simplify, celebrate, shorten"
     ],
     [
       "adjective endings",
       "-able, -ible, -al, -ive, -ful, -less, -ous, -ic, -ent, -ant",
-      "reliable, technical, effective, useful, useless, efficient"
+      "washable, possible, natural, expensive, useful, useless, dangerous, different"
     ],
     [
       "adverb ending",
       "adjective + -ly",
-      "quickly, efficiently, automatically"
+      "quickly, politely, carefully"
     ],
     [
       "opposites",
       "un-, in-, im-, il-, ir-",
-      "unstable, incorrect, impossible, illegal, irregular"
+      "unhappy, incorrect, impossible, illegal, irregular"
     ],
     [
       "other prefixes",
       "dis- (reverse it), non- (not that kind), mis- (wrongly), re- (again)",
-      "disable, non-technical, misconfigure, restart"
+      "disconnect, non-vegetarian, misunderstand, refill"
     ],
     [
       "people",
       "-er and -or (the person), -ee (the receiver), -ist",
-      "reviewer, administrator, interviewee, analyst"
+      "teacher, visitor, trainee, dentist"
     ],
     [
       "same form for noun and verb",
-      "update, upgrade, review, test, release, request, support, estimate",
-      "I will update you. Here is an update."
+      "call, visit, answer, help, reply, order, promise, update",
+      "I will call you. I missed your call."
     ]
   ],
   rules: [

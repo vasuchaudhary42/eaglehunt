@@ -858,73 +858,6 @@ module.exports = {
       ]
     ]
   },
-  when: {
-    yes: [
-      {
-        name: "Telling what happened, in speech or chat",
-        r: "Use \"get\" + third form for an event or a change, often sudden, lucky or unlucky.",
-        ex: [
-          "My PR finally got merged.",
-          "The ticket got closed by mistake.",
-          "I got stuck in traffic."
-        ]
-      },
-      {
-        name: "Someone else does the job for you",
-        r: "Use \"get\" or \"have\", then the thing, then the third form. You arrange it; another person does the work.",
-        ex: [
-          "I got my visa renewed.",
-          "We had the contract checked by a lawyer."
-        ]
-      },
-      {
-        name: "Saying who will do it",
-        r: "In a stand-up, name the person: \"get\" + person + \"to\" + verb, or \"have\" + person + plain verb.",
-        ex: [
-          "I will get Rohan to review it.",
-          "I will have Rohan review it."
-        ]
-      },
-      {
-        name: "Promising to finish it yourself",
-        r: "Use \"get\" + the thing + done, finished, sorted or ready.",
-        ex: [
-          "I will get the report done by five.",
-          "Let's get this sorted before the demo."
-        ]
-      },
-      {
-        name: "Asking for a result by a deadline",
-        r: "Use want, need or would like + the thing + third form. It is firm, so add a reason or \"please\".",
-        ex: [
-          "I need this fixed by Friday: the client demo is on Monday.",
-          "I'd like the report sent today, please."
-        ]
-      }
-    ],
-    no: [
-      {
-        name: "A report, a document or a formal email",
-        ex: "The release was postponed to Monday.",
-        t: "passive"
-      },
-      {
-        name: "A lasting state, not an event",
-        ex: "This flat is owned by my uncle.",
-        t: "passive"
-      },
-      {
-        name: "It happened by itself",
-        ex: "The build failed last night.",
-        t: "past"
-      },
-      {
-        name: "You did it yourself, before another past moment",
-        ex: "I had checked the report before the call.",
-        t: "had-done"
-      }
-    ]
-  },
   anim: {
     kind: "frames",
     labels: {
@@ -940,7 +873,7 @@ module.exports = {
         blocks: [
           [
             "who",
-            "Farhan"
+            "Imran"
           ],
           [
             "verb",
@@ -948,11 +881,11 @@ module.exports = {
           ],
           [
             "what",
-            "the bug"
+            "the tap"
           ]
         ],
         end: ".",
-        say: "Farhan fixed the bug.",
+        say: "Imran fixed the tap.",
         note: "The normal way: person, action, thing."
       },
       {
@@ -960,7 +893,7 @@ module.exports = {
         blocks: [
           [
             "what",
-            "the bug"
+            "the tap"
           ],
           [
             "small",
@@ -972,19 +905,19 @@ module.exports = {
           ],
           [
             "when",
-            "last night"
+            "yesterday"
           ]
         ],
         end: ".",
-        say: "The bug was fixed last night.",
-        note: "The thing comes first. \"was\" + the third form is right everywhere, and it is the choice for reports."
+        say: "The tap was fixed yesterday.",
+        note: "The thing comes first. \"was\" + the third form is right everywhere, and it is the choice for formal writing."
       },
       {
         tab: "got",
         blocks: [
           [
             "what",
-            "the bug"
+            "the tap"
           ],
           [
             "small",
@@ -996,11 +929,11 @@ module.exports = {
           ],
           [
             "when",
-            "last night"
+            "yesterday"
           ]
         ],
         end: ".",
-        say: "The bug got fixed last night.",
+        say: "The tap got fixed yesterday.",
         note: "The same meaning in everyday speech: \"got\" takes the place of \"was\"."
       },
       {
@@ -1012,7 +945,7 @@ module.exports = {
           ],
           [
             "what",
-            "the bug"
+            "the tap"
           ],
           [
             "verb",
@@ -1020,7 +953,7 @@ module.exports = {
           ]
         ],
         end: "?",
-        say: "Did the bug get fixed?",
+        say: "Did the tap get fixed?",
         note: "\"get\" is a normal verb, so the question needs \"did\", and \"got\" goes back to \"get\"."
       },
       {
@@ -1036,7 +969,7 @@ module.exports = {
           ],
           [
             "what",
-            "the bug"
+            "the tap"
           ],
           [
             "verb",
@@ -1044,65 +977,72 @@ module.exports = {
           ],
           [
             "when",
-            "by Farhan"
+            "by Imran"
           ]
         ],
         end: ".",
-        say: "I got the bug fixed by Farhan.",
-        note: "You arranged it and Farhan did it: got, the thing, the third form. The person follows \"by\"."
+        say: "I got the tap fixed by Imran.",
+        note: "You arranged it and Imran did it: got, the thing, the third form. The person follows \"by\"."
       }
     ]
   },
+  uses: [
+    "Telling what happened, in speech or chat",
+    "Repairs and haircuts: someone else does it",
+    "Saying who will do it",
+    "Promising to finish it yourself",
+    "Asking for something by a certain time"
+  ],
   form: [
     [
       "it happens to the thing (speech)",
       "get + third form",
-      "The bug got fixed last night."
+      "My bike got stolen last night."
     ],
     [
       "the same, in a report",
       "be + third form",
-      "The bug was fixed last night."
+      "The bike was stolen last night."
     ],
     [
       "everyday pairs",
       "get paid, promoted, hired, stuck, lost, delayed, married, started",
-      "I get paid on the last working day."
+      "We got lost on the way to the hotel."
     ],
     [
       "other times",
       "only \"get\" changes",
-      "It is getting fixed. It will get fixed."
+      "The house is getting painted. The gate will get painted next week."
     ],
     [
       "question and \"not\"",
       "do, does, did + get",
-      "Did the change get approved?"
+      "Did your visa get approved?"
     ],
     [
       "someone does it for you",
       "get / have + thing + third form",
-      "I got the laptop repaired."
+      "I got my shoes repaired."
     ],
     [
       "you name the person",
       "get + person + to + verb",
-      "I will get Rohan to review it."
+      "I will get the driver to drop you home."
     ],
     [
       "the same, with \"have\"",
       "have + person + plain verb",
-      "I will have Rohan review it."
+      "I will have the driver drop you home."
     ],
     [
       "you finish it yourself",
       "get + thing + done, finished, sorted",
-      "I will get the report done by five."
+      "I will get the cooking done by seven."
     ],
     [
       "you want a result",
       "want / need + thing + third form",
-      "I need this fixed by Friday."
+      "I need this shirt ironed by tomorrow."
     ]
   ],
   rules: [

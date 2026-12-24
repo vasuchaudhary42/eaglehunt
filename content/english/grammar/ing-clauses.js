@@ -6,7 +6,7 @@ module.exports = {
   v: 2,
   id: "ing-clauses",
   name: "Participle clauses (-ing and -ed phrases)",
-  title: "Based on, Having checked, Attached is",
+  title: "After eating, Having finished, Based on",
   level: "polish",
   needs: [
     "passive",
@@ -856,85 +856,11 @@ module.exports = {
       ]
     ]
   },
-  when: {
-    yes: [
-      {
-        name: "A reason or basis before the main point",
-        r: "An opening -ing or third-form phrase gives the reason, the time or the basis first. Use one to a sentence, in writing and prepared talks.",
-        ex: [
-          "Based on the logs, the issue is in the payment service.",
-          "Given the deadline, I suggest we drop the export feature.",
-          "Not knowing the codebase, I paired with Asha."
-        ]
-      },
-      {
-        name: "Steps in a runbook or a document",
-        r: "Use before, after, when or while + -ing. Use once, if or unless + third form.",
-        ex: [
-          "Before merging, run the tests.",
-          "Once deployed, the change cannot be rolled back."
-        ]
-      },
-      {
-        name: "The result, in an incident report",
-        r: "After the main sentence, add a comma and -ing: causing, resulting in, restoring.",
-        ex: [
-          "The service crashed, causing a 20-minute outage.",
-          "We rolled back the release, restoring service by 2:40."
-        ]
-      },
-      {
-        name: "Saying which one, in fewer words",
-        r: "After a noun, -ing or the third form is short for \"who is\" or \"which was\".",
-        ex: [
-          "The engineer handling the migration is on leave.",
-          "The bug reported by QA is fixed."
-        ]
-      },
-      {
-        name: "Attachments and email closings",
-        r: "Write \"Attached is\" or \"Attached are\" for files, and \"Looking forward to\" + -ing to close.",
-        ex: [
-          "Attached are the two invoices.",
-          "Looking forward to hearing from you."
-        ]
-      },
-      {
-        name: "One action finished before the next",
-        r: "In formal writing, use \"Having\" + third form. In speech say \"After checking\" or \"After I checked\".",
-        ex: [
-          "Having reviewed the design, I have two concerns."
-        ]
-      }
-    ],
-    no: [
-      {
-        name: "In conversation: a full part with a joining word",
-        ex: "Because I did not know the codebase, I paired with Asha.",
-        t: "joining"
-      },
-      {
-        name: "The two parts have different people",
-        ex: "While I was testing the fix, the server crashed.",
-        t: "past-doing"
-      },
-      {
-        name: "The full form, with who, which or that",
-        ex: "The bug that QA reported is fixed.",
-        t: "who-which"
-      },
-      {
-        name: "A verb after a preposition or another verb",
-        ex: "I fixed it by clearing the cache.",
-        t: "ing-to"
-      }
-    ]
-  },
   anim: {
     kind: "frames",
     labels: {
       when: "opening phrase",
-      who: "who",
+      who: "who or what",
       verb: "action",
       what: "the rest"
     },
@@ -944,7 +870,7 @@ module.exports = {
         blocks: [
           [
             "when",
-            "when I looked at the logs"
+            "when I looked under the bed,"
           ],
           [
             "who",
@@ -956,11 +882,11 @@ module.exports = {
           ],
           [
             "what",
-            "the cause"
+            "my keys"
           ]
         ],
         end: ".",
-        say: "When I looked at the logs, I found the cause.",
+        say: "When I looked under the bed, I found my keys.",
         note: "Two full parts, each with its own person: I looked, I found."
       },
       {
@@ -968,7 +894,7 @@ module.exports = {
         blocks: [
           [
             "when",
-            "looking at the logs"
+            "looking under the bed,"
           ],
           [
             "who",
@@ -980,11 +906,11 @@ module.exports = {
           ],
           [
             "what",
-            "the cause"
+            "my keys"
           ]
         ],
         end: ".",
-        say: "Looking at the logs, I found the cause.",
+        say: "Looking under the bed, I found my keys.",
         note: "The opening drops \"when I\" and takes -ing. It now borrows its person from the main part: I."
       },
       {
@@ -992,7 +918,7 @@ module.exports = {
         blocks: [
           [
             "when",
-            "having checked the logs"
+            "having found my keys,"
           ],
           [
             "who",
@@ -1000,47 +926,47 @@ module.exports = {
           ],
           [
             "verb",
-            "restarted"
+            "locked"
           ],
           [
             "what",
-            "the service"
+            "the door"
           ]
         ],
         end: ".",
-        say: "Having checked the logs, I restarted the service.",
-        note: "\"Having\" + the third form: the check was finished before the restart. Formal; in speech, \"After checking\"."
+        say: "Having found my keys, I locked the door.",
+        note: "\"Having\" + the third form: the finding was finished before the locking. Formal; in speech, \"After finding\"."
       },
       {
         tab: "Third form",
         blocks: [
           [
             "when",
-            "once deployed"
+            "once locked,"
           ],
           [
             "who",
-            "the fix"
+            "the door"
           ],
           [
             "verb",
-            "cut"
+            "opens"
           ],
           [
             "what",
-            "the errors by half"
+            "only with a key"
           ]
         ],
         end: ".",
-        say: "Once deployed, the fix cut the errors by half.",
-        note: "The third form: it is done to the person. The fix was deployed; it did not deploy anything."
+        say: "Once locked, the door opens only with a key.",
+        note: "The third form: it is done to the thing. Someone locks the door; the door does not lock anything."
       },
       {
         tab: "The check",
         blocks: [
           [
             "when",
-            "being a senior developer"
+            "being the oldest,"
           ],
           [
             "who",
@@ -1052,70 +978,78 @@ module.exports = {
           ],
           [
             "what",
-            "the task"
+            "the spare key"
           ]
         ],
         end: ".",
-        say: "Being a senior developer, I was given the task.",
-        note: "Who is the senior developer? \"I\", so \"I\" comes after the comma. Not \"the task was given to me\"."
+        say: "Being the oldest, I was given the spare key.",
+        note: "Who is the oldest? \"I\", so \"I\" comes after the comma. Not \"the spare key was given to me\"."
       }
     ]
   },
+  uses: [
+    "A reason before the main point",
+    "Steps in a recipe or a guide",
+    "What an accident or an event caused",
+    "Saying which one, in fewer words",
+    "Sending photos, and closing a message",
+    "One action finished before the next"
+  ],
   form: [
     [
       "the person acts: time or reason",
       "-ing ..., + main sentence",
-      "Looking at the logs, I found the cause."
+      "Looking for my keys, I found an old photo."
     ],
     [
       "an earlier, finished action",
       "Having + third form ...,",
-      "Having checked the logs, I restarted the service."
+      "Having paid the bill, we left the restaurant."
     ],
     [
-      "it is done to the person",
+      "it is done to the person or thing",
       "third form ...,",
-      "Written in Go, the service starts fast."
+      "Built in 1920, the house is still strong."
     ],
     [
       "with a joining word",
       "before, after, while, when, since + -ing",
-      "Before merging, run the tests."
+      "Before crossing the road, look both ways."
     ],
     [
       "with a joining word",
       "once, if, when, unless, as + third form",
-      "Once deployed, the change cannot be undone."
+      "Once opened, the jam must be kept in the fridge."
     ],
     [
       "not",
       "Not + -ing",
-      "Not knowing the codebase, I asked Asha."
+      "Not feeling well, I stayed in bed."
     ],
     [
       "a result, at the end",
       "..., + -ing",
-      "The service crashed, causing a 20-minute outage."
+      "A tree fell across the road, blocking the traffic."
     ],
     [
       "after a noun",
       "noun + -ing / third form",
-      "the engineer handling it; the bug reported by QA"
+      "the woman sitting by the window; the sweets made by my aunt"
     ],
     [
       "set openers, no person needed",
       "Based on, Given, Considering, Assuming",
-      "Based on the logs, the issue is in the payment service."
+      "Based on the reviews, this hotel looks good."
     ],
     [
       "attachments and lists",
       "Attached is / are; Below is / are",
-      "Attached are the two invoices."
+      "Attached are the photos from the party."
     ],
     [
       "an email closing",
       "Looking forward to + -ing",
-      "Looking forward to hearing from you."
+      "Looking forward to seeing you on Sunday."
     ]
   ],
   rules: [

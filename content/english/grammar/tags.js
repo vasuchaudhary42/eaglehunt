@@ -934,74 +934,6 @@ module.exports = {
       ]
     ]
   },
-  when: {
-    yes: [
-      {
-        name: "Checking a fact you think you know",
-        r: "Say the fact and add a tag, or \"right?\". You expect the listener to agree.",
-        ex: [
-          "The release is on Friday, isn't it?",
-          "You have tested it, haven't you?",
-          "You have merged the branch, right?"
-        ]
-      },
-      {
-        name: "Checking when you fear the answer is no",
-        r: "Say it in the negative and add a positive tag.",
-        ex: [
-          "You haven't merged it, have you?",
-          "It isn't live yet, is it?"
-        ]
-      },
-      {
-        name: "Answering yes or no without sounding cold",
-        r: "After Yes or No, add a pronoun and the helper of the question.",
-        ex: [
-          "\"Do you have access?\" \"No, I don't.\"",
-          "\"Is it live?\" \"Yes, it is.\"",
-          "\"Can you join at four?\" \"Yes, I can.\""
-        ]
-      },
-      {
-        name: "Saying the same is true for you",
-        r: "Use So + helper + I after a positive sentence, and Neither + helper + I after a negative one. In casual talk: \"Me too\", \"Me neither\".",
-        ex: [
-          "\"I work from home on Fridays.\" \"So do I.\"",
-          "\"I haven't seen the email.\" \"Neither have I.\"",
-          "\"I need a coffee.\" \"Me too.\""
-        ]
-      },
-      {
-        name: "Answering when you are not sure",
-        r: "Say \"I think so\" or \"I hope so\". For no, say \"I don't think so\", \"I hope not\" or \"I'm afraid not\".",
-        ex: [
-          "\"Is the server back?\" \"I think so.\"",
-          "\"Can we release today?\" \"I'm afraid not.\""
-        ]
-      },
-      {
-        name: "Showing interest in someone's news",
-        r: "Answer with a short question: the helper and a pronoun. It means \"Really? Tell me more.\"",
-        ex: [
-          "\"I have resigned.\" \"Have you?\"",
-          "\"The demo went really well.\" \"Did it? Great.\"",
-          "\"I can't log in.\" \"Can't you? Let me check.\""
-        ]
-      }
-    ],
-    no: [
-      {
-        name: "You do not know the answer at all",
-        ex: "Is the build green?",
-        t: "ask"
-      },
-      {
-        name: "You thought it was so, and you are surprised",
-        ex: "Isn't Rohan on leave?",
-        t: "ask"
-      }
-    ]
-  },
   anim: {
     kind: "frames",
     labels: {
@@ -1026,7 +958,7 @@ module.exports = {
           ],
           [
             "what",
-            "on leave,"
+            "from Kerala,"
           ],
           [
             "neg",
@@ -1038,7 +970,7 @@ module.exports = {
           ]
         ],
         end: "?",
-        say: "Meera is on leave, isn't she?",
+        say: "Meera is from Kerala, isn't she?",
         note: "The tag repeats the helper with \"not\" added, then the person as a pronoun: Meera becomes \"she\"."
       },
       {
@@ -1054,7 +986,7 @@ module.exports = {
           ],
           [
             "what",
-            "on leave,"
+            "from Kerala,"
           ],
           [
             "neg",
@@ -1066,8 +998,8 @@ module.exports = {
           ]
         ],
         end: "?",
-        say: "You are on leave, aren't you?",
-        note: "The helper is now \"are\", so the tag follows it. Many put \"isn't it?\" on every sentence: \"You are on leave, isn't it?\""
+        say: "You are from Kerala, aren't you?",
+        note: "The helper is now \"are\", so the tag follows it. Many put \"isn't it?\" on every sentence: \"You are from Kerala, isn't it?\""
       },
       {
         tab: "Opposite",
@@ -1082,7 +1014,7 @@ module.exports = {
           ],
           [
             "what",
-            "on leave,"
+            "from Kerala,"
           ],
           [
             "neg",
@@ -1094,8 +1026,8 @@ module.exports = {
           ]
         ],
         end: "?",
-        say: "You aren't on leave, are you?",
-        note: "Now \"not\" is in the sentence, so it leaves the tag. The two always have opposite signs."
+        say: "You aren't from Kerala, are you?",
+        note: "Now \"not\" is in the sentence, so it leaves the tag. The two have opposite signs."
       },
       {
         tab: "No helper",
@@ -1106,11 +1038,11 @@ module.exports = {
           ],
           [
             "verb",
-            "work"
+            "speak"
           ],
           [
             "what",
-            "here,"
+            "Malayalam,"
           ],
           [
             "neg",
@@ -1122,7 +1054,7 @@ module.exports = {
           ]
         ],
         end: "?",
-        say: "You work here, don't you?",
+        say: "You speak Malayalam, don't you?",
         note: "With no helper in the sentence, the tag borrows do, does or did, as a question would. Not \"isn't it\"."
       },
       {
@@ -1134,11 +1066,11 @@ module.exports = {
           ],
           [
             "verb",
-            "work"
+            "speak"
           ],
           [
             "what",
-            "here,"
+            "Malayalam,"
           ],
           [
             "neg",
@@ -1146,41 +1078,49 @@ module.exports = {
           ]
         ],
         end: "?",
-        say: "You work here, right?",
+        say: "You speak Malayalam, right?",
         note: "When you are not sure of the tag, \"right?\" is safe after any sentence. It is better than a wrong tag."
       }
     ]
   },
+  uses: [
+    "Checking a fact you think you know",
+    "Checking when you fear the answer is no",
+    "Answering yes or no without sounding cold",
+    "Saying the same is true for you",
+    "Answering when you are not sure",
+    "Showing interest in someone's news"
+  ],
   form: [
     [
       "after a positive sentence",
       "helper + n't + pronoun",
-      "You have tested it, haven't you?"
+      "You have eaten, haven't you?"
     ],
     [
       "after a negative sentence",
       "positive helper + pronoun",
-      "It isn't ready, is it?"
+      "It isn't far, is it?"
     ],
     [
       "no helper in the sentence",
       "do, does, did",
-      "She works here, doesn't she? They left, didn't they?"
+      "She lives here, doesn't she? They left, didn't they?"
     ],
     [
       "after any sentence",
       "right?",
-      "The release is on Friday, right?"
+      "The party is on Saturday, right?"
     ],
     [
       "special tags",
       "aren't I, shall we, isn't there",
-      "I am late, aren't I? Let's start, shall we?"
+      "I am late, aren't I? Let's go, shall we? There's a bus at six, isn't there?"
     ],
     [
       "short answer: yes",
       "Yes + pronoun + helper in full",
-      "\"Is it live?\" \"Yes, it is.\""
+      "\"Is the shop open?\" \"Yes, it is.\""
     ],
     [
       "short answer: no",
@@ -1190,27 +1130,27 @@ module.exports = {
     [
       "the same for me, after a positive",
       "So + helper + I",
-      "\"I work from home.\" \"So do I.\""
+      "\"I love cricket.\" \"So do I.\""
     ],
     [
       "the same for me, after a negative",
       "Neither / Nor + helper + I",
-      "\"I can't open it.\" \"Neither can I.\""
+      "\"I can't swim.\" \"Neither can I.\""
     ],
     [
       "the same, in casual talk",
       "Me too. / Me neither.",
-      "\"I need a coffee.\" \"Me too.\""
+      "\"I'm hungry.\" \"Me too.\""
     ],
     [
       "a short opinion: yes",
       "I think so, I hope so",
-      "\"Is it fixed?\" \"I think so.\""
+      "\"Is he at home?\" \"I think so.\""
     ],
     [
       "a short opinion: no",
       "I don't think so, I hope not, I'm afraid not",
-      "\"Will it slip again?\" \"I hope not.\""
+      "\"Is the bank closed today?\" \"I hope not.\""
     ]
   ],
   rules: [

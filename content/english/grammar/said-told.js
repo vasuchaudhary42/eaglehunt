@@ -929,83 +929,6 @@ module.exports = {
       ]
     ]
   },
-  when: {
-    yes: [
-      {
-        name: "Passing on what someone told you",
-        r: "In a stand-up or a summary: \"said\" + the words, or \"told\" + the person + the words.",
-        ex: [
-          "Asha said the build was green.",
-          "The client told us that the invoice had been paid."
-        ]
-      },
-      {
-        name: "Passing on a question",
-        r: "Use \"asked\" + if, whether or a question word, and then normal word order.",
-        ex: [
-          "He asked if I was free at four.",
-          "She asked why the build had failed."
-        ]
-      },
-      {
-        name: "Passing on an instruction or a request",
-        r: "Use \"told\" or \"asked\" + person + \"to\" + verb. For \"do not\", say \"not to\".",
-        ex: [
-          "She told me to wait.",
-          "He asked us not to deploy on Friday."
-        ]
-      },
-      {
-        name: "Fresh news that is still true",
-        r: "Report it with \"says\", or keep the verb after \"said\". Nothing has to step back.",
-        ex: [
-          "Asha says the build is green.",
-          "She said she is on leave this week."
-        ]
-      },
-      {
-        name: "What a ticket, log or error says",
-        r: "Use \"says\" in the present, and quote the exact words.",
-        ex: [
-          "The ticket says that the bug appears only on Android.",
-          "The error says \"Access denied\"."
-        ]
-      },
-      {
-        name: "It is over, or you doubt it",
-        r: "Step the verb back: \"is\" becomes \"was\", and \"will\" becomes \"would\".",
-        ex: [
-          "He said the build was green, but it is red now.",
-          "She said she would send it on Monday, but nothing came."
-        ]
-      },
-      {
-        name: "Saying that a conversation took place",
-        r: "Use \"spoke\" or \"talked\": to a person, about a thing. The message itself needs \"said\" or \"told\".",
-        ex: [
-          "I spoke to the client about the delay.",
-          "We talked about the roadmap."
-        ]
-      }
-    ],
-    no: [
-      {
-        name: "A sharper verb than \"said\"",
-        ex: "She reminded me to send the invoice.",
-        t: "report-verbs"
-      },
-      {
-        name: "Your own polite question",
-        ex: "Could you tell me where the file is?",
-        t: "indirect-q"
-      },
-      {
-        name: "Asking the question directly",
-        ex: "Where is the file?",
-        t: "ask"
-      }
-    ]
-  },
   anim: {
     kind: "frames",
     labels: {
@@ -1033,12 +956,12 @@ module.exports = {
           ],
           [
             "what",
-            "the server was down"
+            "the road was closed"
           ]
         ],
         end: ".",
-        say: "He said that the server was down.",
-        note: "After \"said\" come the words, with no person. His words were \"The server is down\": \"is\" steps back to \"was\"."
+        say: "He said that the road was closed.",
+        note: "After \"said\" come the words, with no person. His words were \"The road is closed\": \"is\" steps back to \"was\"."
       },
       {
         tab: "told",
@@ -1061,11 +984,11 @@ module.exports = {
           ],
           [
             "what",
-            "the server was down"
+            "the road was closed"
           ]
         ],
         end: ".",
-        say: "He told me that the server was down.",
+        say: "He told me that the road was closed.",
         note: "\"told\" needs a person right after it. Many say \"He told that\" or \"He said me\"."
       },
       {
@@ -1089,12 +1012,12 @@ module.exports = {
           ],
           [
             "what",
-            "I was free"
+            "I was lost"
           ]
         ],
         end: ".",
-        say: "He asked me if I was free.",
-        note: "His words were \"Are you free?\" In the report the order is normal: \"I was\", with no question mark."
+        say: "He asked me if I was lost.",
+        note: "His words were \"Are you lost?\" In the report the order is normal: \"I was\", with no question mark."
       },
       {
         tab: "asked where",
@@ -1117,12 +1040,12 @@ module.exports = {
           ],
           [
             "what",
-            "the file was"
+            "my hotel was"
           ]
         ],
         end: ".",
-        say: "He asked me where the file was.",
-        note: "After a question word the order is normal too: \"the file was\". Many say \"where was the file\"."
+        say: "He asked me where my hotel was.",
+        note: "After a question word the order is normal too: \"my hotel was\". In quick talk you will also hear \"where was my hotel\"."
       },
       {
         tab: "told to",
@@ -1145,35 +1068,44 @@ module.exports = {
           ],
           [
             "what",
-            "wait"
+            "turn back"
           ]
         ],
         end: ".",
-        say: "He told me to wait.",
-        note: "An order or a request: told or asked, the person, \"to\", the verb. Not \"He said me to wait\"."
+        say: "He told me to turn back.",
+        note: "An order or a request: told or asked, the person, \"to\", the verb. Not \"He said me to turn back\"."
       }
     ]
   },
+  uses: [
+    "Passing on what someone told you",
+    "Passing on a question",
+    "Passing on an instruction or a request",
+    "Fresh news that is still true",
+    "What a sign, a letter or a message says",
+    "It is over, or you doubt it",
+    "Saying that a conversation took place"
+  ],
   form: [
     [
       "say + the words",
       "said (that) ...",
-      "He said that the build was ready."
+      "He said that dinner was ready."
     ],
     [
       "tell + person",
       "told me (that) ...",
-      "He told me that the build was ready."
+      "He told me that dinner was ready."
     ],
     [
       "am, is, are; do, does",
       "was, were; did",
-      "\"I am busy.\" She said she was busy."
+      "\"I am tired.\" She said she was tired."
     ],
     [
       "did; have done",
       "had done",
-      "\"I fixed it.\" He said he had fixed it."
+      "\"I paid the bill.\" He said he had paid the bill."
     ],
     [
       "will, can, may",
@@ -1183,42 +1115,42 @@ module.exports = {
     [
       "must, have to",
       "had to",
-      "\"You must reset it.\" She said I had to reset it."
+      "\"You must rest.\" The doctor said I had to rest."
     ],
     [
       "I, my, you, your",
       "the people as you see them now",
-      "\"I lost my pass.\" He said he had lost his pass."
+      "\"I lost my keys.\" He said he had lost his keys."
     ],
     [
       "today, tomorrow, yesterday",
       "that day, the next day, the day before",
-      "\"I will send it tomorrow.\" She said she would send it the next day."
+      "\"I will come tomorrow.\" She said she would come the next day."
     ],
     [
       "a yes / no question",
       "asked if / whether + normal order",
-      "He asked if I was free."
+      "She asked if I was hungry."
     ],
     [
       "a question with where, when, why",
       "asked + question word + normal order",
-      "He asked where the file was."
+      "He asked where the bank was."
     ],
     [
       "an order or a request",
       "told / asked + person + to",
-      "She told me to wait."
+      "Mum told me to buy milk."
     ],
     [
       "\"do not\"",
       "told / asked + person + not to",
-      "He asked us not to deploy."
+      "The teacher asked us not to talk."
     ],
     [
       "speak, talk",
       "to or with a person, about a thing",
-      "I spoke to Meera about the delay."
+      "I spoke to Meera about the wedding."
     ]
   ],
   rules: [

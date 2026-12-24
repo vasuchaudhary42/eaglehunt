@@ -1184,7 +1184,7 @@ ${x.tasks ? `<details class="card advd" id="sec-task"><summary><span><b>Your tur
     promote();
     // In a topic taught in steps the animation is folded: it is drawn when it is first opened, as it needs its width.
     const see1 = t.steps && $('sec-see');
-    if (see1) see1.addEventListener('toggle', () => { if (see1.open && !see1.dataset.on) { see1.dataset.on = '1'; EN.anim.draw($('anim'), t.anim); } });
+    if (see1) see1.addEventListener('toggle', () => { if (see1.open && !see1.dataset.on) { see1.dataset.on = '1'; EN.anim.draw($('anim'), t.anim); const b = $('anim').querySelector('[data-fr-say]'); if (b) b.remove(); } });
     else if (t.anim) EN.anim.draw($('anim'), t.anim);
     // Opening a step closes the one before it, so its top is brought back into view.
     view.querySelectorAll('.gstep>summary').forEach(h => h.addEventListener('click', () => setTimeout(() => { const d = h.parentNode, y = d.getBoundingClientRect().top; if (d.open && (y < 60 || y > innerHeight / 2)) d.scrollIntoView({ behavior: reduced() ? 'auto' : 'smooth', block: 'start' }); }, 0)));
@@ -1309,7 +1309,7 @@ ${x.tasks ? `<details class="card advd" id="sec-task"><summary><span><b>Your tur
   function viewSheet() {
     paint(`<div data-c="grammar"><p class="kick noprint">Every topic's one-line rule and its form table</p><h1>Grammar on one page</h1></div>
       <button type="button" class="btn ghost noprint" data-a="print">Print, or save as a PDF</button>
-      <div class="sheet">${GR().groups.filter(g => g.topics.length).map(g => `<section class="shg"><h2>${esc(g.name)}</h2>${g.topics.map(t => `<article class="sh"><h3><a href="#grammar/t/${t.id}">${esc(tName(t))}</a>${t.name ? `<span> · ${esc(t.title)}</span>` : ''}</h3><p>${esc(t.hook || t.use)}</p>${t.when ? `<p class="shw"><b>Use it for</b> ${esc(t.when.yes.map(w => w.name.replace(/[.:]$/, '')).join(' · '))}</p>` : ''}<div class="ftab${formWide(t) ? ' wide' : ''}">${t.form.map(r => `<span>${esc(r[0])}</span><span class="f">${esc(r[1])}</span><span class="x">${esc(r[2])}</span>`).join('')}</div></article>`).join('')}</section>`).join('')}</div>`, { print: () => window.print() });
+      <div class="sheet">${GR().groups.filter(g => g.topics.length).map(g => `<section class="shg"><h2>${esc(g.name)}</h2>${g.topics.map(t => `<article class="sh"><h3><a href="#grammar/t/${t.id}">${esc(tName(t))}</a>${t.name ? `<span> · ${esc(t.title)}</span>` : ''}</h3><p>${esc(t.hook || t.use)}</p>${t.uses ? `<p class="shw"><b>Use it for</b> ${esc(t.uses.join(' · '))}</p>` : ''}<div class="ftab${formWide(t) ? ' wide' : ''}">${t.form.map(r => `<span>${esc(r[0])}</span><span class="f">${esc(r[1])}</span><span class="x">${esc(r[2])}</span>`).join('')}</div></article>`).join('')}</section>`).join('')}</div>`, { print: () => window.print() });
   }
   function viewTerms(term) {
     const terms = GR().terms, keys = Object.keys(terms).sort((a, b) => a.localeCompare(b)), want = term ? decodeURIComponent(term) : '';
@@ -1565,8 +1565,12 @@ ${x.tasks ? `<details class="card advd" id="sec-task"><summary><span><b>Your tur
   }
   function viewPath() {
     const n = EN.currentDay(P), known = knownNow(), cu = n ? unitOf(n) : 24, c = EN.counts(P, today());
-    paint(`<div data-c="lesson"><p class="kick">144 lessons in 24 units · ${c.days} done</p><h1>Lessons</h1></div>
+    paint(`<div data-c="lesson"><p class="kick">144 lessons in 24 units · ${c.days} done</p><h1>Lessons</h1><p class="small">Learn what to say at work, one situation at a time.</p></div>
       ${bar(c.days, EN.TOTAL_DAYS)}
+      <details class="grp" data-c="lesson"${c.days ? '' : ' open'}><summary><span class="grow"><b>What a lesson does for you</b></span></summary>
+        <p class="small">Each lesson gives you one thing you can say. Lesson 1 is about saying who you are. Many people say "Myself Vikram. I am developer." By the end you say: "I'm Vikram. I'm a developer."</p>
+        <ol class="points"><li><b>Read</b> a short story where people say it.</li><li><b>Learn</b> the one pattern behind it.</li><li><b>Practise</b> it, with five words and one sound.</li><li><b>Say and write</b> it about yourself.</li></ol>
+        <p class="small">About 20 minutes. Go in order. For one rule explained in full, open <a href="#grammar">Grammar</a>.</p></details>
       ${PLAN.STAGES.map(st => `<div class="sec"><h2>Stage ${st.n}: ${esc(st.name)}</h2></div>
         ${PLAN.WEEKS.filter(w => w.n >= st.weeks[0] && w.n <= st.weeks[1]).map(w => {
           const days = [1, 2, 3, 4, 5, 6].map(d => PLAN.dayOf(w.n, d)), dn = days.filter(d => EN.isDayDone(P, d)).length, end = unitEnd(w.n), all = dn === 6 && end.every(x => x.done || x.skip);
@@ -2033,7 +2037,7 @@ ${x.tasks ? `<details class="card advd" id="sec-task"><summary><span><b>Your tur
   function CATS() {
     const c = EN.counts(P, today()), topics = TOPICS(), seen = readSet(), pas = (EN.PASSAGES || []).flatMap(x => x.passages), wt = wordTotals();
     const out = [
-      { id: 'lesson', name: 'Lessons', sub: 'A story, a pattern, five words, a sound', href: '#path', done: c.days, of: EN.TOTAL_DAYS, unit: 'lessons done' },
+      { id: 'lesson', name: 'Lessons', sub: 'Learn what to say at work, one situation at a time', href: '#path', done: c.days, of: EN.TOTAL_DAYS, unit: 'lessons done' },
       { id: 'grammar', name: 'Grammar', sub: 'A course of its own: rules, contrasts, sound, practice', href: '#grammar', done: topics.filter(t => gStat(t).done || gKnown(t)).length, of: topics.length, unit: 'topics done' },
       { id: 'words', name: 'Words', sub: 'Words and phrases for work and life', href: '#words', done: wt.started, of: wt.all, unit: 'started' },
     ];

@@ -3,7 +3,7 @@ module.exports = {
   v: 2,
   id: "purpose",
   name: "Purpose: to, in order to, so that, for",
-  title: "I called to check; so that we can; a tool for testing",
+  title: "I went out to buy milk; so that we can; a knife for cutting",
   level: "core",
   hook: "Say why with to + verb: I went out to buy milk. Before a thing: for milk. With a new person and verb: so that.",
   use: "To say why you do something, what a thing is for, and what you want to avoid.",
@@ -734,86 +734,6 @@ module.exports = {
       ]
     ]
   },
-  when: {
-    yes: [
-      {
-        name: "Why you do something",
-        r: "Say \"to\" + the plain verb. It is the everyday form, right in speech and in writing.",
-        ex: [
-          "I called to check the status.",
-          "I am writing to confirm our meeting on Monday.",
-          "She stayed late to finish the migration."
-        ]
-      },
-      {
-        name: "The goal involves someone else",
-        r: "When the purpose has its own person, say \"so that\" + a full sentence, usually with \"can\" or \"will\". In speech, \"that\" is often dropped.",
-        ex: [
-          "I added logs so that we can trace the error.",
-          "Send the draft today so that Meera has time to review it.",
-          "I will share my screen so you can see the error."
-        ]
-      },
-      {
-        name: "The goal is a thing, not an action",
-        r: "\"for\" + a noun is right. The test is the next word: a noun takes \"for\", a verb takes \"to\".",
-        ex: [
-          "We went out for lunch.",
-          "We went out to have lunch.",
-          "I am here for the interview.",
-          "I am here to attend the interview."
-        ]
-      },
-      {
-        name: "What a tool or a script is for",
-        r: "\"for\" + -ing names the job of a thing: what a tool, a script or a button is used for. It does not give a person's purpose.",
-        ex: [
-          "This script is for cleaning old logs.",
-          "We need a tool for tracking errors.",
-          "I use this script to clean old logs."
-        ]
-      },
-      {
-        name: "Steps in a README or a guide",
-        r: "Put the purpose first, with a comma after it: \"To\" + plain verb, not \"For\" + -ing.",
-        ex: [
-          "To run the tests, type npm test.",
-          "To reproduce the bug, open the page in Safari.",
-          "To save time, we reused the old module."
-        ]
-      },
-      {
-        name: "Something you want to avoid",
-        r: "Say \"so as not to\", \"in order not to\", \"so that ... not\" or \"to avoid\" + -ing. \"not to\" alone does not carry the purpose.",
-        ex: [
-          "I muted my mic so as not to disturb the call.",
-          "I set a reminder so that I would not forget.",
-          "Save the file in order not to lose your changes.",
-          "I saved a copy to avoid losing my work."
-        ]
-      },
-      {
-        name: "A formal document",
-        r: "\"in order to\" and \"so as to\" mean the same as \"to\". They are longer and more formal: good in a document, heavy in speech.",
-        ex: [
-          "We added an index in order to speed up the search.",
-          "The job runs at night so as to reduce the load."
-        ]
-      }
-    ],
-    no: [
-      {
-        name: "A result: what happened",
-        ex: "The link was broken, so I sent the file again.",
-        t: "joining"
-      },
-      {
-        name: "Being ready for what may happen",
-        ex: "Keep the old build in case we need to roll back.",
-        t: "if"
-      }
-    ]
-  },
   anim: {
     kind: "frames",
     labels: {
@@ -833,7 +753,7 @@ module.exports = {
           ],
           [
             "verb",
-            "added logs"
+            "bought a long brush"
           ],
           [
             "small",
@@ -841,12 +761,12 @@ module.exports = {
           ],
           [
             "what",
-            "trace the error"
+            "clean the fan"
           ]
         ],
         end: ".",
-        say: "I added logs to trace the error.",
-        note: "One person for both actions: I added, I trace. So \"to\" + the plain verb is enough."
+        say: "I bought a long brush to clean the fan.",
+        note: "One person for both actions: I bought, I clean. So \"to\" + the plain verb is enough."
       },
       {
         tab: "in order to",
@@ -857,7 +777,7 @@ module.exports = {
           ],
           [
             "verb",
-            "added logs"
+            "bought a long brush"
           ],
           [
             "small",
@@ -865,12 +785,12 @@ module.exports = {
           ],
           [
             "what",
-            "trace the error"
+            "clean the fan"
           ]
         ],
         end: ".",
-        say: "I added logs in order to trace the error.",
-        note: "The same meaning, more formal. Good in a design document, heavy in a stand-up."
+        say: "I bought a long brush in order to clean the fan.",
+        note: "The same meaning, more formal. Good in a letter or a notice, heavy in a chat at home."
       },
       {
         tab: "so that",
@@ -881,7 +801,7 @@ module.exports = {
           ],
           [
             "verb",
-            "added logs"
+            "bought a long brush"
           ],
           [
             "small",
@@ -889,23 +809,23 @@ module.exports = {
           ],
           [
             "ask",
-            "the team can"
+            "my son could"
           ],
           [
             "what",
-            "trace the error"
+            "clean the fan"
           ]
         ],
         end: ".",
-        say: "I added logs so that the team can trace the error.",
-        note: "A new person comes in, so the purpose needs \"so that\" and a full sentence, often with \"can\"."
+        say: "I bought a long brush so that my son could clean the fan.",
+        note: "A new person comes in, so the purpose needs \"so that\" and a full sentence. After the past \"bought\", say \"could\"."
       },
       {
         tab: "for",
         blocks: [
           [
             "who",
-            "this script"
+            "this brush"
           ],
           [
             "verb",
@@ -917,11 +837,11 @@ module.exports = {
           ],
           [
             "what",
-            "cleaning old logs"
+            "cleaning the fan"
           ]
         ],
         end: ".",
-        say: "This script is for cleaning old logs.",
+        say: "This brush is for cleaning the fan.",
         note: "\"for\" + -ing names the job of a thing. It does not say why a person does something."
       },
       {
@@ -933,73 +853,82 @@ module.exports = {
           ],
           [
             "what",
-            "trace the error,"
+            "clean the fan,"
           ],
           [
             "who",
-            "I"
+            "you"
           ],
           [
             "verb",
-            "added logs"
+            "need a long brush"
           ]
         ],
         end: ".",
-        say: "To trace the error, I added logs.",
-        note: "The purpose can come first, with a comma. Instructions start this way: To install it, run the script."
+        say: "To clean the fan, you need a long brush.",
+        note: "The purpose can come first, with a comma. Instructions start this way: To clean the fan, switch it off first."
       }
     ]
   },
+  uses: [
+    "Why you do something",
+    "The goal involves someone else",
+    "The goal is a thing, not an action",
+    "What a thing is for: a knife, a button",
+    "Recipes and instructions",
+    "Something you want to avoid",
+    "A formal letter or a notice"
+  ],
   form: [
     [
       "the same person (everyday)",
       "to + plain verb",
-      "I called to check the status."
+      "I called to ask about the rent."
     ],
     [
       "the same person (formal)",
       "in order to / so as to + plain verb",
-      "We added an index in order to speed up the search."
+      "We left early in order to avoid the traffic."
     ],
     [
       "a purpose with \"not\"",
       "so as not to / in order not to + plain verb",
-      "I muted my mic so as not to disturb the call."
+      "I closed the door quietly so as not to wake the baby."
     ],
     [
       "a new person, or \"can\"",
       "so that + person + can / will / present",
-      "I added logs so that we can trace the error."
+      "I will send you a map so that you can find the house."
     ],
     [
       "the same, after a past action",
       "so that + person + could / would",
-      "I sent the agenda early so that everyone could prepare."
+      "I saved a seat so that Meena could sit with us."
     ],
     [
       "a noun as the goal",
       "for + noun",
-      "We stopped for a short break."
+      "We stopped for lunch."
     ],
     [
       "the job of a thing",
       "for + -ing",
-      "This script is for cleaning old logs."
+      "This knife is for cutting bread."
     ],
     [
       "a new person, short form",
       "for + person + to + plain verb",
-      "I left notes for Asha to follow."
+      "I left some food for Dad to heat up."
     ],
     [
       "at the front (instructions)",
       "To + plain verb, ...",
-      "To run the tests, type npm test."
+      "To open the gate, press the green button."
     ],
     [
       "asking the purpose",
       "What ... for?",
-      "What is this flag for?"
+      "What is this small pocket for?"
     ]
   ],
   rules: [

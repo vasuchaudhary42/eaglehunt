@@ -813,86 +813,6 @@ module.exports = {
       ]
     ]
   },
-  when: {
-    yes: [
-      {
-        name: "Something is necessary",
-        r: "In speech, say \"have to\" or \"need to\". \"must\" sounds strong, and it is the word of written rules.",
-        ex: [
-          "I have to finish this today.",
-          "We need to renew the certificate.",
-          "Every change must have a ticket number."
-        ]
-      },
-      {
-        name: "Something is forbidden",
-        r: "\"mustn't\" forbids. In daily talk people say \"can't\" or \"not allowed to\", and \"couldn't\" or \"wasn't allowed to\" for a past ban.",
-        ex: [
-          "You mustn't push to main directly.",
-          "You can't park here.",
-          "We aren't allowed to install our own software.",
-          "Last year we couldn't work from home at all."
-        ]
-      },
-      {
-        name: "There is no need",
-        r: "Say \"don't have to\" or \"don't need to\": you are free to choose. Never \"mustn't\" here, because that forbids.",
-        ex: [
-          "You don't have to reply today: Monday is fine.",
-          "You don't need to copy me on every email.",
-          "You don't have to come on Saturday."
-        ]
-      },
-      {
-        name: "Telling a colleague what to do",
-        r: "Say \"You need to\" or \"We need to\", which point at the task. \"You must\" sounds like an order from above.",
-        ex: [
-          "You need to restart the service after the change.",
-          "We need to add a test for this.",
-          "Could you update the ticket today?"
-        ]
-      },
-      {
-        name: "Giving advice",
-        r: "Say \"should\" for advice and for what you think is right: the other person still has a choice. A rule that leaves no choice takes \"must\" or \"have to\".",
-        ex: [
-          "You should take a break.",
-          "We should tell the client today.",
-          "You shouldn't merge without a review."
-        ]
-      },
-      {
-        name: "A warning: trouble follows otherwise",
-        r: "Say \"had better\" ('d better) for a warning about now. It is stronger than \"should\".",
-        ex: [
-          "We'd better leave now, or we'll miss the cab.",
-          "You'd better back up the database first."
-        ]
-      }
-    ],
-    no: [
-      {
-        name: "A sure guess, not a rule",
-        ex: "She must be in a meeting.",
-        t: "ought-need"
-      },
-      {
-        name: "A past mistake, looking back",
-        ex: "We should have tested it on staging.",
-        t: "modal-have"
-      },
-      {
-        name: "What is expected or arranged",
-        ex: "I am supposed to send the report by noon.",
-        t: "was-going-to"
-      },
-      {
-        name: "Asking someone to do something",
-        ex: "Could you update the ticket today?",
-        t: "requests"
-      }
-    ]
-  },
   anim: {
     kind: "frames",
     labels: {
@@ -916,16 +836,16 @@ module.exports = {
           ],
           [
             "verb",
-            "come"
+            "wait"
           ],
           [
             "what",
-            "on Saturday"
+            "here"
           ]
         ],
         end: ".",
-        say: "We must come on Saturday.",
-        note: "No choice. After \"must\" the verb is plain, with no \"to\": never \"must to come\". In speech it sounds strong."
+        say: "We must wait here.",
+        note: "No choice. After \"must\" the verb is plain, with no \"to\": never \"must to wait\". In speech it sounds strong."
       },
       {
         tab: "have to",
@@ -940,15 +860,15 @@ module.exports = {
           ],
           [
             "verb",
-            "come"
+            "wait"
           ],
           [
             "what",
-            "on Saturday"
+            "here"
           ]
         ],
         end: ".",
-        say: "We have to come on Saturday.",
+        say: "We have to wait here.",
         note: "The same meaning, and the everyday choice in speech. It keeps its \"to\". After he or she: \"has to\"."
       },
       {
@@ -968,16 +888,16 @@ module.exports = {
           ],
           [
             "verb",
-            "come"
+            "wait"
           ],
           [
             "what",
-            "on Saturday"
+            "here"
           ]
         ],
         end: ".",
-        say: "We must not come on Saturday.",
-        note: "\"not\" after \"must\": it is forbidden. The office is closed to us."
+        say: "We must not wait here.",
+        note: "\"not\" after \"must\": it is forbidden. The sign says \"No waiting\"."
       },
       {
         tab: "No need",
@@ -996,15 +916,15 @@ module.exports = {
           ],
           [
             "verb",
-            "come"
+            "wait"
           ],
           [
             "what",
-            "on Saturday"
+            "here"
           ]
         ],
         end: ".",
-        say: "We don't have to come on Saturday.",
+        say: "We don't have to wait here.",
         note: "\"not\" before \"have to\": no need, a free choice. This is not \"mustn't\". Many people mix up the two."
       },
       {
@@ -1020,74 +940,82 @@ module.exports = {
           ],
           [
             "verb",
-            "come"
+            "wait"
           ],
           [
             "what",
-            "on Saturday"
+            "here"
           ]
         ],
         end: ".",
-        say: "We had to come on Saturday.",
-        note: "\"must\" has no past form. For the past say \"had to\". Never \"Yesterday we must come\"."
+        say: "We had to wait here.",
+        note: "\"must\" has no past form. For the past say \"had to\". Never \"Yesterday we must wait\"."
       }
     ]
   },
+  uses: [
+    "Something is necessary",
+    "Something is forbidden",
+    "There is no need",
+    "Rules at a school, a hospital or a pool",
+    "Giving advice",
+    "A warning: trouble follows otherwise"
+  ],
   form: [
     [
       "necessary",
       "have to / need to / must + plain verb",
-      "We have to fix this before the release."
+      "We have to pay the rent by Friday."
     ],
     [
       "he, she, it",
       "has to / needs to / must",
-      "Rohan has to leave at five."
+      "My son has to get up at six."
     ],
     [
       "a written rule",
       "must + plain verb",
-      "Every change must have a ticket."
+      "All visitors must sign the book at the gate."
     ],
     [
       "forbidden",
       "must not (mustn't), can't, not allowed to",
-      "You mustn't share your password."
+      "You mustn't touch that wire."
     ],
     [
       "no need",
       "don't have to / don't need to",
-      "You don't have to come on Saturday."
+      "You don't have to take off your shoes."
     ],
     [
       "advice",
       "should + plain verb",
-      "You should take a backup first."
+      "You should see a dentist."
     ],
     [
       "advice: not",
       "shouldn't + plain verb",
-      "You shouldn't merge without a review."
+      "You shouldn't skip breakfast."
     ],
     [
       "a warning",
       "had better ('d better) + plain verb",
-      "We'd better leave now."
+      "We'd better leave now, or we'll miss the bus."
     ],
     [
       "past",
       "had to / didn't have to",
-      "I had to restart the server."
+      "I had to take my daughter to the doctor."
     ],
     [
       "future",
       "will have to ('ll have to)",
-      "We'll have to renew the certificate."
+      "We'll have to call a plumber."
     ],
     [
       "question",
       "Do I have to ...? / Should I ...?",
-      "Do we have to attend?"
+      "Do we have to book? Should I call them?"
     ]
   ],
   rules: [

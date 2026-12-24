@@ -876,86 +876,10 @@ module.exports = {
       ]
     ]
   },
-  when: {
-    yes: [
-      {
-        name: "How a system or a process works",
-        r: "In a document or a demo the steps matter, not the person. Start each step with the thing.",
-        ex: [
-          "The request is sent to the API, and the token is checked.",
-          "Passwords are never stored in plain text.",
-          "The logs are checked every morning."
-        ]
-      },
-      {
-        name: "An incident review",
-        r: "Say what happened, not who did it. The review stays on the event, and nobody is blamed.",
-        ex: [
-          "The wrong config was pushed at 2:10 a.m.",
-          "The table was deleted by mistake."
-        ]
-      },
-      {
-        name: "Nobody knows who did it, or everybody does",
-        r: "The person is unknown or obvious. The passive is cleaner than \"someone\" or \"they\".",
-        ex: [
-          "The config was changed on Friday.",
-          "Salaries are paid on the last working day."
-        ]
-      },
-      {
-        name: "News that something is done",
-        r: "To announce a result, use \"has been\" + third form.",
-        ex: [
-          "Your request has been approved.",
-          "The fix has been merged."
-        ]
-      },
-      {
-        name: "Duties and plans in a policy",
-        r: "A passive + \"to\" states a duty or a plan: is required to, is expected to, is allowed to.",
-        ex: [
-          "All users are required to reset their passwords.",
-          "The fix is expected to go live on Friday.",
-          "Contractors are not allowed to access production."
-        ]
-      },
-      {
-        name: "What you were given, told or asked",
-        r: "With give, tell, ask, send and offer, start with yourself. \"I was given\" is the usual choice.",
-        ex: [
-          "I was told to wait.",
-          "We were given two days for testing."
-        ]
-      }
-    ],
-    no: [
-      {
-        name: "Your own work: take the credit",
-        ex: "I deployed the fix at six.",
-        t: "past"
-      },
-      {
-        name: "A promise, or owning a mistake: say who",
-        ex: "I will send the report by five.",
-        t: "future"
-      },
-      {
-        name: "It happened by itself",
-        ex: "The build failed twice last night.",
-        t: "past"
-      },
-      {
-        name: "In speech, a sudden or lucky event",
-        ex: "My PR finally got merged.",
-        t: "get-done"
-      }
-    ]
-  },
   anim: {
     kind: "frames",
     labels: {
-      who: "who",
+      who: "who or what did it",
       small: "was, has been",
       verb: "action",
       what: "the thing",
@@ -967,27 +891,27 @@ module.exports = {
         blocks: [
           [
             "who",
-            "Farhan"
+            "a lorry"
           ],
           [
             "verb",
-            "restarted"
+            "damaged"
           ],
           [
             "what",
-            "the server"
+            "our gate"
           ]
         ],
         end: ".",
-        say: "Farhan restarted the server.",
-        note: "The normal way: person, action, thing. Use it when the person matters."
+        say: "A lorry damaged our gate.",
+        note: "The normal way: who or what did it, the action, the thing. Use it when the doer matters."
       },
       {
         tab: "Thing first",
         blocks: [
           [
             "what",
-            "the server"
+            "our gate"
           ],
           [
             "small",
@@ -995,23 +919,23 @@ module.exports = {
           ],
           [
             "verb",
-            "restarted"
+            "damaged"
           ],
           [
             "who",
-            "by Farhan"
+            "by a lorry"
           ]
         ],
         end: ".",
-        say: "The server was restarted by Farhan.",
-        note: "The thing moves to the front and \"was\" comes in. The person goes to the end with \"by\"."
+        say: "Our gate was damaged by a lorry.",
+        note: "The thing moves to the front and \"was\" comes in. The doer goes to the end with \"by\"."
       },
       {
-        tab: "No person",
+        tab: "No doer",
         blocks: [
           [
             "what",
-            "the server"
+            "our gate"
           ],
           [
             "small",
@@ -1019,23 +943,23 @@ module.exports = {
           ],
           [
             "verb",
-            "restarted"
+            "damaged"
           ],
           [
             "when",
-            "at night"
+            "last night"
           ]
         ],
         end: ".",
-        say: "The server was restarted at night.",
-        note: "The person is unknown or not the point, so it goes away. \"was\" must stay before the third form."
+        say: "Our gate was damaged last night.",
+        note: "The doer is unknown or not the point, so it goes away. \"was\" must stay before the third form."
       },
       {
         tab: "has been",
         blocks: [
           [
             "what",
-            "the server"
+            "our gate"
           ],
           [
             "small",
@@ -1043,19 +967,19 @@ module.exports = {
           ],
           [
             "verb",
-            "restarted"
+            "damaged"
           ]
         ],
         end: ".",
-        say: "The server has been restarted.",
-        note: "For other times change only \"was\": has been, will be, is being. Many say \"The email has sent\"."
+        say: "Our gate has been damaged.",
+        note: "For other times change only \"was\": has been, will be, is being. Many leave \"been\" out: \"The parcel has delivered\"."
       },
       {
         tab: "happen",
         blocks: [
           [
             "what",
-            "the outage"
+            "the accident"
           ],
           [
             "verb",
@@ -1063,80 +987,88 @@ module.exports = {
           ],
           [
             "when",
-            "at night"
+            "last night"
           ]
         ],
         end: ".",
-        say: "The outage happened at night.",
+        say: "The accident happened last night.",
         note: "\"happen\" acts on nothing, so it never takes \"was\". Many say \"What was happened?\""
       }
     ]
   },
+  uses: [
+    "How a thing is made or done",
+    "An accident, a theft or a loss",
+    "Nobody knows who did it, or everybody does",
+    "News that something is done",
+    "Rules, and jobs that must be done",
+    "What you were given, told or asked"
+  ],
   form: [
     [
       "a fact, a routine",
       "am / is / are + third form",
-      "The logs are checked every morning."
+      "The rubbish is collected every morning."
     ],
     [
       "in progress now",
       "am / is / are being + third form",
-      "The PR is being reviewed."
+      "My phone is being repaired."
     ],
     [
       "past, finished time",
       "was / were + third form",
-      "The server was restarted at 2 a.m."
+      "Our house was built in 1995."
     ],
     [
       "in progress then",
       "was / were being + third form",
-      "The data was being copied when the job failed."
+      "Dinner was being served when the lights went out."
     ],
     [
       "news, result now",
       "has / have been + third form",
-      "The fix has been merged."
+      "Your parcel has been delivered."
     ],
     [
       "before a past moment",
       "had been + third form",
-      "The cache had been cleared before the test."
+      "All the seats had been taken before we arrived."
     ],
     [
       "future",
       "will be / is going to be + third form",
-      "The build will be released tonight."
+      "The results will be announced on Monday."
     ],
     [
       "can, must, should, may",
       "can be, must be, should be + third form",
-      "The limit can be configured."
+      "This shirt can be washed at home."
     ],
     [
       "need to, have to",
       "needs to be, has to be + third form",
-      "The config needs to be fixed."
+      "The plants need to be watered."
     ],
     [
       "not",
       "\"not\" after the first helper",
-      "The ticket was not closed."
+      "The milk was not delivered this morning."
     ],
     [
       "question",
       "the first helper comes first",
-      "Has the client been informed?"
+      "Has the electricity bill been paid?"
     ],
     [
       "with the person",
       "by + person, at the end",
-      "The module was written by Farhan."
+      "This scarf was knitted by my grandmother."
     ],
     [
       "a person first",
       "I was given, told, asked, sent, shown",
-      "We were given two days for testing."
+      "We were given a room on the top floor."
     ]
   ],
   rules: [

@@ -880,71 +880,6 @@ module.exports = {
       ]
     ]
   },
-  when: {
-    yes: [
-      {
-        name: "Writing an email, a ticket or an update",
-        r: "The reader cannot stop you and ask who did what. Subject, verb, object, then how, where, when.",
-        ex: [
-          "We discussed the new timeline with the client.",
-          "I tested the fix carefully on staging yesterday.",
-          "Meera fixed the bug on the test server."
-        ]
-      },
-      {
-        name: "Introducing yourself",
-        r: "Start with \"I am\" or \"My name is\", so the sentence has a subject and a verb.",
-        ex: [
-          "I'm Vikram, and I work in the payments team.",
-          "I'm Vikram, from the payments team."
-        ]
-      },
-      {
-        name: "Saying where and when in one sentence",
-        r: "Place before time, and both after the object. The time can also come first, to set the scene.",
-        ex: [
-          "We met the client in Pune last week.",
-          "I will be in the office tomorrow.",
-          "On Friday we release the app."
-        ]
-      },
-      {
-        name: "Asking someone to send, show or give",
-        r: "Say the person first, or the thing first with \"to\". With \"it\" or \"them\", the thing comes first.",
-        ex: [
-          "Please send me the logs.",
-          "Please send the logs to me.",
-          "Please send it to me."
-        ]
-      },
-      {
-        name: "Stressing or correcting one word",
-        r: "Keep the order and make the word strong with your voice. Do not move it to the front.",
-        ex: [
-          "I sent it YESterday. (not today)",
-          "I have already sent that report.",
-          "MEEra fixed it. (not Rohan)"
-        ]
-      }
-    ],
-    no: [
-      {
-        name: "A question: a helper verb moves to the front",
-        ex: "When did the build fail?",
-        t: "ask"
-      },
-      {
-        name: "A question inside a sentence",
-        ex: "Do you know where the file is?",
-        t: "indirect-q"
-      },
-      {
-        name: "Where also, only, even and just go",
-        ex: "She also reviews my code.",
-        t: "also-only"
-      }
-    ]
-  },
   anim: {
     kind: "frames",
     labels: {
@@ -961,19 +896,19 @@ module.exports = {
         blocks: [
           [
             "who",
-            "we"
+            "the children"
           ],
           [
             "verb",
-            "tested"
+            "played"
           ],
           [
             "what",
-            "the fix"
+            "cricket"
           ]
         ],
         end: ".",
-        say: "We tested the fix.",
+        say: "The children played cricket.",
         note: "Subject, verb, object. The verb and its object stay together: nothing goes between them."
       },
       {
@@ -981,47 +916,47 @@ module.exports = {
         blocks: [
           [
             "who",
-            "we"
+            "the children"
           ],
           [
             "verb",
-            "tested"
+            "played"
           ],
           [
             "what",
-            "the fix"
+            "cricket"
           ],
           [
             "small",
-            "carefully"
+            "happily"
           ]
         ],
         end: ".",
-        say: "We tested the fix carefully.",
-        note: "How comes after the object. A common slip is \"We tested carefully the fix\"."
+        say: "The children played cricket happily.",
+        note: "How comes after the object. A common slip is \"The children played happily cricket\"."
       },
       {
         tab: "Where, when",
         blocks: [
           [
             "who",
-            "we"
+            "the children"
           ],
           [
             "verb",
-            "tested"
+            "played"
           ],
           [
             "what",
-            "the fix"
+            "cricket"
           ],
           [
             "small",
-            "carefully"
+            "happily"
           ],
           [
             "ask",
-            "on staging"
+            "in the park"
           ],
           [
             "when",
@@ -1029,7 +964,7 @@ module.exports = {
           ]
         ],
         end: ".",
-        say: "We tested the fix carefully on staging yesterday.",
+        say: "The children played cricket happily in the park yesterday.",
         note: "After the object: how, where, when. You rarely need all three, but the order holds."
       },
       {
@@ -1041,27 +976,27 @@ module.exports = {
           ],
           [
             "who",
-            "we"
+            "the children"
           ],
           [
             "verb",
-            "tested"
+            "played"
           ],
           [
             "what",
-            "the fix"
+            "cricket"
           ],
           [
             "small",
-            "carefully"
+            "happily"
           ],
           [
             "ask",
-            "on staging"
+            "in the park"
           ]
         ],
         end: ".",
-        say: "Yesterday we tested the fix carefully on staging.",
+        say: "Yesterday the children played cricket happily in the park.",
         note: "The time can also jump to the very start, to set the scene. It never goes in the middle."
       },
       {
@@ -1069,86 +1004,93 @@ module.exports = {
         blocks: [
           [
             "who",
-            "I"
+            "the children"
           ],
           [
             "verb",
-            "came"
+            "went"
           ],
           [
             "ask",
-            "to the office"
+            "to the park"
           ],
           [
             "small",
-            "by metro"
+            "by bike"
           ],
           [
             "when",
-            "today"
+            "yesterday"
           ]
         ],
         end: ".",
-        say: "I came to the office by metro today.",
+        say: "The children went to the park by bike yesterday.",
         note: "With go, come and reach, the place comes straight after the verb. Then how, then when."
       }
     ]
   },
+  uses: [
+    "Telling someone about your day or your plans",
+    "Introducing yourself",
+    "Saying where and when in one sentence",
+    "Asking someone to give, show or send",
+    "Stressing or correcting one word"
+  ],
   form: [
     [
       "subject + verb + object",
       "the base order",
-      "Meera fixed the bug."
+      "Meera made lunch."
     ],
     [
       "+ how",
       "after the object",
-      "Meera fixed the bug quickly."
+      "Meera made lunch quickly."
     ],
     [
       "+ where",
       "after how",
-      "Meera fixed the bug on the test server."
+      "Meera made lunch quickly at my house."
     ],
     [
       "+ when",
       "last, or first",
-      "Meera fixed the bug yesterday. Yesterday Meera fixed the bug."
+      "Meera made lunch yesterday. Yesterday Meera made lunch."
     ],
     [
       "how, where and when together",
       "in that order",
-      "She explained the design clearly in the review yesterday."
+      "She sang the song beautifully at the wedding yesterday."
     ],
     [
       "go, come, reach + a place",
       "the place first, then how, then when",
-      "I came to the office by metro today."
+      "I came to the clinic by taxi this morning."
     ],
     [
       "also, always, never, already",
       "before the main verb; after be; after the first helper",
-      "She also tested it. She is also a reviewer. I have already sent it."
+      "She also cooks. She is also a nurse. I have already eaten."
     ],
     [
       "a person and a thing",
       "person first; or thing + to / for + person",
-      "Send me the file. Send the file to me."
+      "Give me the keys. Give the keys to me."
     ],
     [
       "with it or them",
       "it / them first, then to + person",
-      "Send it to me."
+      "Give it to me."
     ],
     [
       "a question",
       "a helper before the subject",
-      "Did Meera fix the bug?"
+      "Did Meera make lunch?"
     ],
     [
       "a question inside a sentence",
       "back to subject + verb",
-      "I do not know where the file is."
+      "I do not know where the keys are."
     ]
   ],
   rules: [

@@ -3,7 +3,7 @@ module.exports = {
   v: 2,
   id: "noun-groups",
   name: "Compound nouns and noun groups",
-  title: "release notes, a two-day workshop, five years' experience",
+  title: "a bus ticket, a two-day trip, five years' experience",
   level: "next",
   needs: [
     "nouns"
@@ -932,65 +932,6 @@ module.exports = {
       ]
     ]
   },
-  when: {
-    yes: [
-      {
-        name: "Naming things at work: pages, reports, teams",
-        r: "Put the kind first and the thing last. The first noun takes no -s.",
-        ex: [
-          "The login page is slow.",
-          "Please update the bug report.",
-          "Kavita is the team lead."
-        ]
-      },
-      {
-        name: "Lengths and sizes: calls, sprints, teams",
-        r: "Before the noun, join the number and the unit with a hyphen. The unit takes no -s.",
-        ex: [
-          "Can we have a 10-minute call?",
-          "We ran a two-day workshop.",
-          "We are a five-member team."
-        ]
-      },
-      {
-        name: "Experience, notice and leave, on a CV or in an interview",
-        r: "These are amounts, not things you count. Say \"years of\", with no \"a\".",
-        ex: [
-          "I have five years of experience in Java.",
-          "She gave two weeks' notice.",
-          "I need two days of leave."
-        ]
-      },
-      {
-        name: "Saying how old something is",
-        r: "Before the noun, say \"a three-year-old app\". After the verb, say \"three years old\".",
-        ex: [
-          "We fixed a six-month-old bug.",
-          "The app is three years old."
-        ]
-      },
-      {
-        name: "Long technical names in a ticket or a document",
-        r: "After three nouns in a row, break the chain with \"of\" or \"for\".",
-        ex: [
-          "the backup script for the production database",
-          "the reset email for user passwords"
-        ]
-      }
-    ],
-    no: [
-      {
-        name: "A named owner",
-        ex: "This is Meera's laptop.",
-        t: "nouns"
-      },
-      {
-        name: "A noun that needs its own preposition",
-        ex: "What is the reason for the delay?",
-        t: "noun-with"
-      }
-    ]
-  },
   anim: {
     kind: "frames",
     labels: {
@@ -1005,20 +946,20 @@ module.exports = {
         blocks: [
           [
             "what",
-            "the workshop"
+            "the holiday"
           ],
           [
             "verb",
-            "lasts"
+            "lasted"
           ],
           [
             "small",
-            "two days"
+            "five days"
           ]
         ],
         end: ".",
-        say: "The workshop lasts two days.",
-        note: "After the verb, the unit is a real plural: two days."
+        say: "The holiday lasted five days.",
+        note: "After the verb, the unit is a real plural: five days."
       },
       {
         tab: "Before noun",
@@ -1029,23 +970,23 @@ module.exports = {
           ],
           [
             "verb",
-            "ran"
+            "had"
           ],
           [
             "small",
-            "a two-day"
+            "a five-day"
           ],
           [
             "what",
-            "workshop"
+            "holiday"
           ]
         ],
         end: ".",
-        say: "We ran a two-day workshop.",
+        say: "We had a five-day holiday.",
         note: "Before the noun, the number and the unit join with a hyphen, and the -s goes."
       },
       {
-        tab: "Team",
+        tab: "Size",
         blocks: [
           [
             "who",
@@ -1053,20 +994,20 @@ module.exports = {
           ],
           [
             "verb",
-            "are"
+            "rented"
           ],
           [
             "small",
-            "a five-member"
+            "a two-bedroom"
           ],
           [
             "what",
-            "team"
+            "flat"
           ]
         ],
         end: ".",
-        say: "We are a five-member team.",
-        note: "Many say \"a 5 members team\". The unit only describes the team, so it takes no -s."
+        say: "We rented a two-bedroom flat.",
+        note: "Many say \"a two bedrooms flat\". The unit only describes the flat, so it takes no -s."
       },
       {
         tab: "Age",
@@ -1077,20 +1018,20 @@ module.exports = {
           ],
           [
             "verb",
-            "is"
+            "was"
           ],
           [
             "small",
-            "a three-year-old"
+            "a ten-year-old"
           ],
           [
             "what",
-            "app"
+            "flat"
           ]
         ],
         end: ".",
-        say: "It is a three-year-old app.",
-        note: "Age works the same way: hyphens, and \"year\" with no -s. After the verb: three years old."
+        say: "It was a ten-year-old flat.",
+        note: "Age works the same way: hyphens, and \"year\" with no -s. After the verb: ten years old."
       },
       {
         tab: "Amount",
@@ -1101,88 +1042,95 @@ module.exports = {
           ],
           [
             "verb",
-            "have"
+            "took"
           ],
           [
             "small",
-            "five years of"
+            "five days of"
           ],
           [
             "what",
-            "experience"
+            "leave"
           ]
         ],
         end: ".",
-        say: "I have five years of experience.",
-        note: "Experience is uncountable, so no \"a\": five years of experience, or five years' experience."
+        say: "I took five days of leave.",
+        note: "Leave is uncountable here, so no \"a\": five days of leave, or five days' leave."
       }
     ]
   },
+  uses: [
+    "Naming things: a car key, a bus ticket, a shoe shop",
+    "Lengths and sizes: trips, walks, flats",
+    "Saying how old someone or something is",
+    "Amounts of leave or experience",
+    "Longer names: the school bus driver"
+  ],
   form: [
     [
       "noun + noun: a kind of thing",
       "describer + thing; no -s on the describer",
-      "user data, a bug report, the login page, release notes"
+      "a bus ticket, a shoe shop, the kitchen door, orange juice"
     ],
     [
       "more than one",
       "-s on the last noun only",
-      "two bug reports, three team leads"
+      "two bus tickets, three kitchen knives"
     ],
     [
       "describers that keep their -s",
-      "sales, payments, operations, systems, settings",
-      "the sales team, the settings page"
+      "sports, clothes, savings, sales, customs",
+      "a sports shop, a clothes shop, a savings account"
     ],
     [
       "number + unit before a noun",
       "a + number-unit (hyphen, no -s) + noun",
-      "a two-day workshop, a 10-minute call, a five-member team"
+      "a two-day trip, a 10-minute walk, a three-bedroom flat"
     ],
     [
       "the same idea after the verb",
       "plural unit, no hyphen",
-      "The workshop lasts two days. The team has five members."
+      "The trip lasts two days. The flat has three bedrooms."
     ],
     [
       "age before a noun",
       "a + number-year-old + noun",
-      "a three-year-old app, a six-month-old bug"
+      "a three-year-old girl, a ten-year-old car"
     ],
     [
       "an amount of experience, leave, notice, work",
       "number + units' + noun",
-      "five years' experience, two weeks' notice"
+      "two weeks' leave, five years' experience"
     ],
     [
       "the same amount with \"of\"",
       "number + units + of + noun",
-      "five years of experience, two days of leave"
+      "two weeks of leave, five years of experience"
     ],
     [
       "a particular owner",
       "'s",
-      "the team's decision, Meera's laptop, the client's feedback"
+      "Meera's car, my sister's wedding, the baby's bottle"
     ],
     [
       "a kind or type",
       "noun + noun",
-      "the team lead, client feedback, a company laptop"
+      "a car key, a wedding dress, a baby bottle"
     ],
     [
       "an amount, a group, a part",
       "of",
-      "a list of users, a piece of code, the end of the sprint"
+      "a cup of coffee, a group of friends, the end of the road"
     ],
     [
       "several nouns",
       "widest first, the thing last",
-      "the customer support team lead"
+      "the city hospital car park"
     ],
     [
       "two words that describe a noun together",
       "hyphen before the noun only",
-      "a real-time update; it updates in real time"
+      "a full-time job; she works full time"
     ]
   ],
   rules: [

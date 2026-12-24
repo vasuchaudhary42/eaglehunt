@@ -931,88 +931,25 @@ module.exports = {
       ]
     ]
   },
-  when: {
-    yes: [
-      {
-        name: "A habit, a fact or a timetable",
-        r: "Present simple: work, works.",
-        ex: [
-          "I work on payments.",
-          "We release every Thursday.",
-          "The demo starts at four."
-        ]
-      },
-      {
-        name: "In progress now, or only for these days",
-        r: "Present continuous: am, is or are with -ing.",
-        ex: [
-          "I am working on the login bug now.",
-          "This week I am working on refunds."
-        ]
-      },
-      {
-        name: "Finished, and you say when",
-        r: "Past simple: worked, went. A finished time is said, or clear from the story.",
-        ex: [
-          "I fixed it yesterday.",
-          "We released two days ago."
-        ]
-      },
-      {
-        name: "Done before now, and it matters now",
-        r: "Present perfect: have or has with the third form. No finished time goes with it.",
-        ex: [
-          "I have fixed it. You can test now.",
-          "We have already released twice this month."
-        ]
-      },
-      {
-        name: "Started in the past and still true",
-        r: "With \"since\" or \"for\": the present perfect. For an action still going on, the present perfect continuous is usual.",
-        ex: [
-          "I have worked on payments since 2021.",
-          "I have been waiting for twenty minutes."
-        ]
-      },
-      {
-        name: "What comes next",
-        r: "\"will\" for a decision made now, a promise or a guess, and \"going to\" for a plan. The present continuous for an arrangement.",
-        ex: [
-          "I'll check the logs.",
-          "I'm going to learn Go this year.",
-          "I'm meeting the client at five."
-        ]
-      },
-      {
-        name: "The background of a story, or one step back",
-        r: "Past continuous for what was going on at a past moment. Past perfect, \"had\" with the third form, for the earlier of two past actions.",
-        ex: [
-          "I was fixing it when you called.",
-          "When I reached the office, the meeting had started."
-        ]
-      }
-    ],
-    words: "every day, usually: present simple. Right now, this week: present continuous. Yesterday, ago, in 2022: past simple. Since, so far, yet: present perfect. Tomorrow, next week: a future form."
-  },
   anim: {
     kind: "time",
     frames: [
       {
         tab: "Every day",
-        say: "I test every build.",
+        say: "I water the plants every day.",
         note: "Present simple: a habit or a fact. It is true before now, now and after now.",
         marks: [
           {
             k: "many",
             from: -4,
             to: 4,
-            label: "every build"
+            label: "every day"
           }
         ]
       },
       {
         tab: "Now",
-        say: "I am testing one now.",
+        say: "I am watering the plants now.",
         note: "Present continuous: in progress around now. It has started, and it has not finished.",
         marks: [
           {
@@ -1025,7 +962,7 @@ module.exports = {
       },
       {
         tab: "Yesterday",
-        say: "I tested it yesterday.",
+        say: "I watered the plants yesterday.",
         note: "Past simple: finished at a past time. Nothing ties it to now.",
         marks: [
           {
@@ -1037,13 +974,13 @@ module.exports = {
       },
       {
         tab: "Done, so",
-        say: "I have tested it, so you can merge.",
+        say: "I have watered the plants, so they look fresh.",
         note: "Present perfect: done before now, and the result matters now. It never takes \"yesterday\": then use the past simple.",
         marks: [
           {
             k: "point",
             at: -2,
-            label: "tested"
+            label: "watered"
           },
           {
             k: "link",
@@ -1054,7 +991,7 @@ module.exports = {
       },
       {
         tab: "Tomorrow",
-        say: "I will test it tomorrow.",
+        say: "I will water the plants tomorrow.",
         note: "Future with \"will\": after now. These five tenses do most of the work in everyday speech.",
         marks: [
           {
@@ -1066,71 +1003,80 @@ module.exports = {
       }
     ]
   },
+  uses: [
+    "A habit, a fact or a timetable",
+    "In progress now, or only for these days",
+    "Finished, and you say when",
+    "Done before now, and it matters now",
+    "Started in the past and still true",
+    "What comes next",
+    "The background of a story, or one step back"
+  ],
   form: [
     [
       "a habit, a fact, a timetable",
-      "present simple: work / works",
-      "She works on the payments team."
+      "present simple: cook / cooks",
+      "She cooks every evening."
     ],
     [
       "in progress now, or only these days",
-      "present continuous: am / is / are working",
-      "I am working on the login bug now."
+      "present continuous: am / is / are cooking",
+      "I am cooking lunch now."
     ],
     [
       "finished, at a stated past time",
-      "past simple: worked",
-      "I worked late yesterday."
+      "past simple: cooked",
+      "I cooked fish yesterday."
     ],
     [
       "before now, no time given; the result matters now",
-      "present perfect: have / has worked",
-      "I have worked with this client before."
+      "present perfect: have / has cooked",
+      "I have cooked lunch, so come and eat."
     ],
     [
       "started in the past, still going on",
-      "present perfect continuous: have / has been working",
-      "I have been working here since 2021."
+      "present perfect continuous: have / has been cooking",
+      "I have been cooking since ten."
     ],
     [
       "a decision made now, a promise, a guess",
-      "future with will: will work",
-      "I will work on it tomorrow."
+      "future with will: will cook",
+      "You look tired. I will cook tonight."
     ],
     [
       "a plan already made",
-      "going to: am / is / are going to work",
-      "I'm going to work on it next sprint."
+      "going to: am / is / are going to cook",
+      "I'm going to cook for ten people on Sunday."
     ],
     [
       "in progress at a past moment",
-      "past continuous: was / were working",
-      "I was working when you called."
+      "past continuous: was / were cooking",
+      "I was cooking when you called."
     ],
     [
       "the earlier of two past actions",
-      "past perfect: had worked",
-      "I had worked in Pune before I joined this team."
+      "past perfect: had cooked",
+      "I had already cooked dinner when the guests came."
     ],
     [
       "in progress at a future moment",
-      "future continuous: will be working",
-      "At ten tomorrow I will be working with the client."
+      "future continuous: will be cooking",
+      "At seven tomorrow I will be cooking dinner."
     ],
     [
       "finished before a future moment",
-      "future perfect: will have worked",
-      "By Friday I will have worked 50 hours this week."
+      "future perfect: will have cooked",
+      "By eight I will have cooked everything."
     ],
     [
       "going on up to a past moment",
-      "past perfect continuous: had been working",
-      "I had been working for ten hours when the fix went live."
+      "past perfect continuous: had been cooking",
+      "I had been cooking for three hours when the guests came."
     ],
     [
       "how long, counted at a future moment",
-      "future perfect continuous: will have been working",
-      "In March I will have been working here for five years."
+      "future perfect continuous: will have been cooking",
+      "By noon I will have been cooking for four hours."
     ]
   ],
   rules: [

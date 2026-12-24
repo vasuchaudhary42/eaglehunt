@@ -3,7 +3,7 @@ module.exports = {
   v: 2,
   id: "phrasal",
   name: "Phrasal verbs",
-  title: "set up, look into, turn it off",
+  title: "turn off, look after, pick it up",
   level: "core",
   hook: "Learn the pair as one verb: turn off, pick up. \"It\" usually goes in the middle: turn it off. After into, for, with, of and to, it comes last.",
   use: "For the ordinary actions of the day. People say \"put off\" and \"find out\" far more often than \"postpone\" and \"discover\".",
@@ -995,60 +995,6 @@ module.exports = {
       ]
     ]
   },
-  when: {
-    yes: [
-      {
-        name: "Stand-ups, chat, calls and most email",
-        r: "The two-word verb is the natural choice here. It is what people say, and it is not careless.",
-        ex: [
-          "Can you look into this ticket?",
-          "They put off the release.",
-          "Something urgent has come up."
-        ]
-      },
-      {
-        name: "Setting up, releasing and rolling back",
-        r: "The daily verbs of software work are pairs: set up, log in, roll out, roll back, back up, shut down.",
-        ex: [
-          "We rolled out the fix last night.",
-          "Back up the files before you start."
-        ]
-      },
-      {
-        name: "Promising to check and reply",
-        r: "Use look into, find out, follow up with and get back to.",
-        ex: [
-          "I will look into it today.",
-          "I will follow up with Sam on the invoice.",
-          "I will get back to you by five."
-        ]
-      },
-      {
-        name: "A formal notice or report",
-        r: "Switch to the one-word verb: postpone, cancel, investigate.",
-        ex: [
-          "The release has been postponed to Monday.",
-          "The audit has been cancelled.",
-          "We are investigating the outage."
-        ]
-      },
-      {
-        name: "Naming the thing, not the action",
-        r: "Write the thing as one word: a backup, the setup, a login. The action stays two words.",
-        ex: [
-          "The backup takes an hour.",
-          "Log in with your office login."
-        ]
-      }
-    ],
-    no: [
-      {
-        name: "A verb with its own preposition, meaning unchanged",
-        ex: "It depends on the client.",
-        t: "verb-with"
-      }
-    ]
-  },
   anim: {
     kind: "frames",
     labels: {
@@ -1076,11 +1022,11 @@ module.exports = {
           ],
           [
             "what",
-            "the projector"
+            "your phone"
           ]
         ],
         end: ".",
-        say: "Please turn off the projector.",
+        say: "Please turn off your phone.",
         note: "\"Turn off\" is one meaning in two words. The thing can come after the pair."
       },
       {
@@ -1096,7 +1042,7 @@ module.exports = {
           ],
           [
             "what",
-            "the projector"
+            "your phone"
           ],
           [
             "small",
@@ -1104,7 +1050,7 @@ module.exports = {
           ]
         ],
         end: ".",
-        say: "Please turn the projector off.",
+        say: "Please turn your phone off.",
         note: "The thing can also go in the middle. Both are right."
       },
       {
@@ -1132,7 +1078,7 @@ module.exports = {
         note: "The short words it, them and me go only in the middle. Many say \"switch off it\"."
       },
       {
-        tab: "look into",
+        tab: "look for",
         blocks: [
           [
             "ask",
@@ -1144,7 +1090,7 @@ module.exports = {
           ],
           [
             "small",
-            "into"
+            "for"
           ],
           [
             "what",
@@ -1152,19 +1098,19 @@ module.exports = {
           ]
         ],
         end: ".",
-        say: "Please look into it.",
-        note: "After into, with, for and to, the thing comes last, even \"it\". Never \"look it into\"."
+        say: "Please look for it.",
+        note: "After into, with, for and to, the thing comes last, even \"it\". Never \"look it for\"."
       },
       {
         tab: "Past",
         blocks: [
           [
             "who",
-            "we"
+            "I"
           ],
           [
             "verb",
-            "rolled"
+            "turned"
           ],
           [
             "what",
@@ -1172,65 +1118,72 @@ module.exports = {
           ],
           [
             "small",
-            "back"
+            "off"
           ]
         ],
         end: ".",
-        say: "We rolled it back.",
-        note: "In the past only the verb changes: rolled it back. Never \"roll backed it\"."
+        say: "I turned it off.",
+        note: "In the past only the verb changes: turned it off. Never \"turn offed it\"."
       }
     ]
   },
+  uses: [
+    "Lights, fans, clothes and jobs at home",
+    "Phone calls, lifts and meeting people",
+    "Changing or cancelling a plan",
+    "Saying what broke or ran out",
+    "Promising to check and reply"
+  ],
   form: [
     [
       "starting and stopping",
       "set up, turn on / off, switch on / off, shut down, log in, sign up, go ahead",
-      "Please go ahead and set up the call."
+      "Switch off the fan and shut down the laptop."
     ],
     [
-      "releases",
-      "roll out, roll back, back up, sign off, hand over, take over",
-      "We rolled out the fix, and Sam signed off."
+      "at home",
+      "put on, take off, pick up, put away, throw away, clean up",
+      "Take off your shoes and put away your bag."
     ],
     [
       "finding answers",
       "look into, find out, figure out, work out, go through, sort out, point out",
-      "I will look into it and find out the cause."
+      "I can't work out this bill. Can you go through it with me?"
     ],
     [
       "changing the plan",
       "put off, call off, bring forward, push back, bring up, come up with",
-      "They put off the release and called off the demo."
+      "We put off the picnic, and they called off the match."
     ],
     [
-      "keeping work moving",
+      "keeping things moving",
       "carry out, carry on, follow up, catch up, pick up, get back to, reach out to",
-      "I will follow up with Sam and get back to you."
+      "Carry on without me. I will catch up."
     ],
     [
       "when things go wrong",
       "break down, go down, come up, run into, run out of",
-      "We ran out of disk space, and the site went down."
+      "The car broke down, and we ran out of water."
     ],
     [
       "with a noun",
       "on either side of the small word",
-      "Turn off the server. Turn the server off."
+      "Turn off the light. Turn the light off."
     ],
     [
       "with it, them, me, him, her, us",
       "in the middle only",
-      "Turn it off. Back them up. Pick me up."
+      "Turn it off. Put them away. Pick me up."
     ],
     [
       "never split",
       "look into, go through, run into, deal with, come up with, run out of, get back to",
-      "I will look into it."
+      "The bill looks wrong. I will look into it."
     ],
     [
       "the thing made from the verb",
       "one word, or with a hyphen",
-      "a setup, a backup, a rollback, a login, a follow-up"
+      "a login, a backup, a takeaway, a check-up, a breakdown"
     ]
   ],
   rules: [

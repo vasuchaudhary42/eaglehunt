@@ -697,95 +697,12 @@ module.exports = {
       ]
     ]
   },
-  when: {
-    yes: [
-      {
-        name: "A plan that slipped or changed",
-        r: "\"was going to\" or \"were going to\". Usually the plan changed, so the listener waits for \"but\".",
-        ex: [
-          "I was going to send it on Friday, but the numbers changed.",
-          "We were going to hire two testers, but the budget was cut.",
-          "I was going to tell you. I forgot."
-        ]
-      },
-      {
-        name: "Something that is seconds away",
-        r: "\"about to\". With \"was\", something else usually came first, often after \"when\".",
-        ex: [
-          "The session is about to expire.",
-          "I was about to merge it when the test failed.",
-          "I was just about to send you the link."
-        ]
-      },
-      {
-        name: "What the rule, the plan or the process says",
-        r: "\"supposed to\", often when the real thing is different. \"not supposed to\" means not allowed, and it is softer than \"must not\".",
-        ex: [
-          "You are supposed to raise a ticket first.",
-          "The job is supposed to run every night.",
-          "We are not supposed to share passwords.",
-          "You are not supposed to deploy on a Friday."
-        ]
-      },
-      {
-        name: "Bad news without blame",
-        r: "\"was supposed to\" says that the plan or the rule was not followed. It does not say whose fault it was.",
-        ex: [
-          "The build was supposed to finish by six.",
-          "The vendor was supposed to deliver the laptops last week.",
-          "I was supposed to be on leave today."
-        ]
-      },
-      {
-        name: "A date on the schedule, in writing",
-        r: "\"due to\" with a verb. It is a little formal, and neutral.",
-        ex: [
-          "The release is due to go out on Friday.",
-          "She is due to join on 1 March."
-        ]
-      },
-      {
-        name: "What a thing is for",
-        r: "\"meant to\" gives the purpose of a thing. For a person or a plan, it means the same as \"supposed to\".",
-        ex: [
-          "This flag is meant to stop duplicate emails.",
-          "I was meant to finish it yesterday.",
-          "Sorry, I meant to reply earlier. (I had the intention)"
-        ]
-      },
-      {
-        name: "A softer question or point",
-        r: "\"I was going to ask\" and \"I was just about to say\". The past form puts a little distance between you and the request.",
-        ex: [
-          "I was going to ask about the budget.",
-          "I was just about to say the same thing."
-        ]
-      }
-    ],
-    no: [
-      {
-        name: "A plan you still have",
-        ex: "I'm going to send it on Friday.",
-        t: "future"
-      },
-      {
-        name: "A past thought or promise, reported",
-        ex: "I knew it would fail. She said she would call back.",
-        t: "said-told"
-      },
-      {
-        name: "Your own mistake, or blame",
-        ex: "I should have tested it on staging.",
-        t: "modal-have"
-      }
-    ]
-  },
   anim: {
     kind: "time",
     frames: [
       {
         tab: "was going to",
-        say: "I was going to send it on Friday, but the numbers changed.",
+        say: "I was going to visit you on Friday, but my son fell ill.",
         note: "The plan was made in the past. It did not happen as planned, and the listener waits for \"but\".",
         marks: [
           {
@@ -796,7 +713,7 @@ module.exports = {
           {
             k: "point",
             at: -1,
-            label: "Friday: not sent"
+            label: "Friday: no visit"
           },
           {
             k: "link",
@@ -824,7 +741,7 @@ module.exports = {
       },
       {
         tab: "about to",
-        say: "The session is about to expire.",
+        say: "The bus is about to leave.",
         note: "Seconds away from now. No clock time goes with it.",
         marks: [
           {
@@ -835,13 +752,13 @@ module.exports = {
           {
             k: "point",
             at: 1,
-            label: "expires"
+            label: "leaves"
           }
         ]
       },
       {
         tab: "supposed to",
-        say: "The build was supposed to finish by six.",
+        say: "The parcel was supposed to arrive by six.",
         note: "What the plan said. With \"was\", the listener understands that it did not happen.",
         marks: [
           {
@@ -853,13 +770,13 @@ module.exports = {
             k: "span",
             from: -2,
             to: 0,
-            label: "still running"
+            label: "still not here"
           }
         ]
       },
       {
         tab: "due to",
-        say: "The release is due to go out on Friday.",
+        say: "The new bridge is due to open on Friday.",
         note: "On the schedule, with a date. It is a little formal, and it is good in writing.",
         marks: [
           {
@@ -871,46 +788,55 @@ module.exports = {
       }
     ]
   },
+  uses: [
+    "A plan that slipped or changed",
+    "Something that is seconds away",
+    "What the rule or the plan says",
+    "Bad news without blame",
+    "A date or a time on the schedule",
+    "What a thing is for",
+    "A softer question or point"
+  ],
   form: [
     [
       "a plan that changed",
       "was / were going to + plain verb",
-      "I was going to send it, but the numbers changed."
+      "I was going to cook, but we ordered pizza."
     ],
     [
       "seconds away, in the past",
       "was / were about to + plain verb",
-      "I was about to call you when you called."
+      "I was about to leave when the phone rang."
     ],
     [
       "seconds away from now",
       "am / is / are about to + plain verb",
-      "The session is about to expire."
+      "The film is about to start."
     ],
     [
       "what the rule or the plan says",
       "am / is / are supposed to + plain verb",
-      "You are supposed to raise a ticket first."
+      "You are supposed to take off your shoes here."
     ],
     [
       "not allowed",
       "am / is / are not supposed to + plain verb",
-      "We are not supposed to share passwords."
+      "We are not supposed to park here."
     ],
     [
       "planned, but it did not happen",
       "was / were supposed to + plain verb",
-      "The build was supposed to finish by six."
+      "The plumber was supposed to come by six."
     ],
     [
       "on the schedule",
       "am / is / are due to + plain verb",
-      "The release is due to go out on Friday."
+      "The train is due to arrive at 9.15."
     ],
     [
       "its purpose, or the plan",
       "am / is / are meant to + plain verb",
-      "This flag is meant to stop duplicate emails."
+      "This fence is meant to keep the dogs out."
     ],
     [
       "question",

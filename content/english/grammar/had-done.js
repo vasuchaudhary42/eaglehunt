@@ -874,94 +874,13 @@ module.exports = {
       ]
     ]
   },
-  when: {
-    yes: [
-      {
-        name: "Stepping back in a story",
-        r: "You stand at a past moment and tell what happened before it.",
-        ex: [
-          "When I joined the call, the client had left.",
-          "I opened the ticket, but Farhan had already fixed the bug."
-        ]
-      },
-      {
-        name: "The reason or the background",
-        r: "What was already true at that past moment.",
-        ex: [
-          "I could not log in because my password had expired.",
-          "The demo went well. We had practised it twice.",
-          "I realised that someone had changed the config."
-        ]
-      },
-      {
-        name: "Your experience up to a past moment",
-        r: "It is the past of \"have done\". \"I have never led a team\" looks back from now; \"I had never led a team\" looks back from then.",
-        ex: [
-          "Before that project, I had never led a team.",
-          "It was the first time I had presented to a client."
-        ]
-      },
-      {
-        name: "An activity that went on up to a past moment",
-        r: "Use \"had been\" with -ing.",
-        ex: [
-          "I had been debugging for three hours when Asha found the cause.",
-          "She was tired because she had been travelling all day."
-        ]
-      },
-      {
-        name: "Reporting what someone said",
-        r: "\"did\" and \"have done\" often step back to \"had done\".",
-        ex: [
-          "\"I sent it.\" She said she had sent it.",
-          "\"We have tested it.\" He told me they had tested it."
-        ]
-      },
-      {
-        name: "A regret about the past",
-        r: "\"I wish\" or \"If only\" with \"had\" and the third form.",
-        ex: [
-          "I wish I had taken a backup.",
-          "I wish we hadn't released on a Friday.",
-          "If only I had checked the logs first."
-        ]
-      },
-      {
-        name: "A wish about now, or about someone else",
-        r: "About now: \"I wish\" with the past form. For another person or a thing to change: \"I wish\" with \"would\".",
-        ex: [
-          "I wish we had more time.",
-          "I wish I could join you.",
-          "I wish the client would decide."
-        ]
-      }
-    ],
-    words: "already, just, never, by the time, before that, when, because.",
-    no: [
-      {
-        name: "One past event on its own",
-        ex: "I sent the email yesterday.",
-        t: "past"
-      },
-      {
-        name: "Events told in the order they happened",
-        ex: "I checked the logs and restarted the server.",
-        t: "past"
-      },
-      {
-        name: "Looking back from now, not from then",
-        ex: "I have never led a team.",
-        t: "have-done"
-      }
-    ]
-  },
   anim: {
     kind: "time",
     frames: [
       {
         tab: "One event",
-        say: "I sent the email yesterday.",
-        note: "One past event on its own takes the past simple, even with a time. Many say \"I had sent the email yesterday\".",
+        say: "I went to the cinema yesterday.",
+        note: "One past event on its own takes the past simple, even with a time. Many say \"I had gone to the cinema yesterday\".",
         marks: [
           {
             k: "point",
@@ -972,7 +891,7 @@ module.exports = {
       },
       {
         tab: "In order",
-        say: "I arrived, and then the meeting started.",
+        say: "I arrived, and then the film started.",
         note: "Told in the order they happened: the past simple for both. No \"had\" is needed.",
         marks: [
           {
@@ -989,7 +908,7 @@ module.exports = {
       },
       {
         tab: "Step back",
-        say: "When I arrived, the meeting had started.",
+        say: "When I arrived, the film had started.",
         note: "Now the later event is told first, so \"had\" marks the earlier one. It started before I came.",
         marks: [
           {
@@ -1011,31 +930,31 @@ module.exports = {
       },
       {
         tab: "Up to then",
-        say: "We had been waiting for an hour when he joined.",
+        say: "We had been watching for an hour when the lights went out.",
         note: "had been + -ing: an activity that went on up to a past moment.",
         marks: [
           {
             k: "span",
             from: -4,
             to: -1,
-            label: "waiting"
+            label: "watching"
           },
           {
             k: "point",
             at: -1,
-            label: "he joined"
+            label: "the lights went out"
           }
         ]
       },
       {
         tab: "I wish",
-        say: "I wish I had taken a backup.",
-        note: "A regret now about the past: \"had\" and the third form. \"I wish I would have taken\" is only casual speech.",
+        say: "I wish I had left home earlier.",
+        note: "A regret now about the past: \"had\" and the third form. \"I wish I would have left\" is only casual speech.",
         marks: [
           {
             k: "point",
             at: -2,
-            label: "no backup"
+            label: "I left late"
           },
           {
             k: "link",
@@ -1046,56 +965,65 @@ module.exports = {
       }
     ]
   },
+  uses: [
+    "Stepping back in a story",
+    "The reason or the background",
+    "Your experience up to a past moment",
+    "An activity that went on up to a past moment",
+    "Reporting what someone said",
+    "A regret about the past",
+    "A wish about now, or about someone else"
+  ],
   form: [
     [
       "the earlier of two past events",
       "had + third form",
-      "When I arrived, the meeting had started. (I'd, they'd)"
+      "When we got there, the shop had closed. (I'd, they'd)"
     ],
     [
       "not",
       "hadn't + third form",
-      "I hadn't seen your email when you called."
+      "I hadn't heard the news when you called."
     ],
     [
       "question",
       "had + person + third form",
-      "Had you met him before the interview?"
+      "Had you met him before the wedding?"
     ],
     [
       "short answer",
       "Yes, I had. / No, I hadn't.",
-      "\"Had you used Go before?\" \"No, I hadn't.\""
+      "\"Had you flown before that trip?\" \"No, I hadn't.\""
     ],
     [
       "going on up to a past moment",
       "had been + -ing",
-      "We had been waiting for an hour when he came."
+      "We had been waiting for an hour when the doctor came."
     ],
     [
       "a regret about now",
       "I wish + past form",
-      "I wish I knew the answer."
+      "I wish I knew her number."
     ],
     [
       "a regret about the past",
       "I wish + had + third form",
-      "I wish I had taken a backup."
+      "I wish I had brought a jacket."
     ],
     [
       "a wish that someone would change",
       "I wish + person + would + plain verb",
-      "I wish the client would decide."
+      "I wish he would answer my messages."
     ],
     [
       "what you would choose",
       "I'd rather + plain verb",
-      "I'd rather work from home tomorrow."
+      "I'd rather stay at home tonight."
     ],
     [
       "what you want from another person",
       "I'd rather you + past form",
-      "I'd rather you called the client today."
+      "I'd rather you came on Sunday."
     ]
   ],
   rules: [

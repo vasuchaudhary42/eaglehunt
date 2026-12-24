@@ -953,96 +953,24 @@ module.exports = {
       ]
     ]
   },
-  when: {
-    yes: [
-      {
-        name: "The time of a meeting or a release",
-        r: "Say \"at\" for a clock time and \"on\" for a day or a date: on Friday, never \"in Friday\". Say \"in\" for a month, a year, a season or any longer period.",
-        ex: [
-          "The stand-up is at 9:30.",
-          "The release is on Friday.",
-          "She joined on 5 March.",
-          "I joined in 2021."
-        ]
-      },
-      {
-        name: "A deadline",
-        r: "\"By\" means at that time or before it.",
-        ex: [
-          "Please send the invoice by Friday.",
-          "Can you finish it by Monday?",
-          "I will be back by six."
-        ]
-      },
-      {
-        name: "Leave, or anything that continues",
-        r: "\"Until\" (or \"till\") says that something goes on up to that time. \"Not ... until\" means not before.",
-        ex: [
-          "I am on leave until Friday.",
-          "The office is open till eight.",
-          "The build will not be ready until four."
-        ]
-      },
-      {
-        name: "How soon, or how long ago",
-        r: "Forward from now, say \"in\" + a length of time, or \"within\" for a limit. Back from now, put \"ago\" after the length.",
-        ex: [
-          "I will send it in two days.",
-          "We reply to every email within 24 hours.",
-          "I joined two years ago.",
-          "The server went down ten minutes ago."
-        ]
-      },
-      {
-        name: "How long something lasts",
-        r: "A length of time takes \"for\", and a starting point takes \"since\". The event it fell inside takes \"during\".",
-        ex: [
-          "It was down for two hours.",
-          "I have worked here since 2022.",
-          "The server went down during the demo."
-        ]
-      },
-      {
-        name: "Not late, or early enough",
-        r: "\"On time\" means at the planned time, not late. \"In time\" means early enough for something: in time for the demo, in time to test it.",
-        ex: [
-          "The train left on time.",
-          "Every call here starts on time.",
-          "We fixed it just in time for the launch."
-        ]
-      }
-    ],
-    no: [
-      {
-        name: "A verb follows the time word",
-        ex: "I'll stay online until the deployment finishes.",
-        t: "time-clauses"
-      },
-      {
-        name: "A place, not a time",
-        ex: "She is at her desk, on the third floor.",
-        t: "place"
-      }
-    ]
-  },
   anim: {
     kind: "time",
     frames: [
       {
         tab: "at, on, in",
-        say: "The release is on Friday at ten.",
+        say: "The wedding is on Friday at ten.",
         note: "One moment on the line. A clock time takes \"at\", a day takes \"on\", a month or a year takes \"in\".",
         marks: [
           {
             k: "point",
-            at: 2,
+            at: 3,
             label: "on Friday at ten"
           }
         ]
       },
       {
         tab: "since",
-        say: "I have worked here since 2022.",
+        say: "They have known each other since 2022.",
         note: "\"since\" takes the starting point, and \"for\" takes the length: for two years. Never \"since two years\".",
         marks: [
           {
@@ -1059,24 +987,24 @@ module.exports = {
       },
       {
         tab: "by",
-        say: "Please send the report by Friday.",
-        note: "Any moment up to Friday will do, and Friday is the last one. Many say \"till Friday\" here.",
+        say: "Please reply by Wednesday.",
+        note: "Any moment up to Wednesday will do, and Wednesday is the last one. Many say \"till Wednesday\" here.",
         marks: [
           {
             k: "many",
             from: 0,
-            to: 2
+            to: 1
           },
           {
             k: "point",
-            at: 3,
-            label: "by Friday"
+            at: 2,
+            label: "by Wednesday"
           }
         ]
       },
       {
         tab: "until",
-        say: "I am in meetings until four.",
+        say: "We are at the wedding until four.",
         note: "It goes on all the way to that moment and then stops. \"by\" is a last moment, \"until\" is a stretch.",
         marks: [
           {
@@ -1089,7 +1017,7 @@ module.exports = {
       },
       {
         tab: "in",
-        say: "I will send it in two days.",
+        say: "We will be home in two days.",
         note: "Counting from now takes \"in\" and a length of time. Many say \"after two days\".",
         marks: [
           {
@@ -1106,6 +1034,14 @@ module.exports = {
       }
     ]
   },
+  uses: [
+    "The time of a class, a film or a wedding",
+    "The last day to pay or return something",
+    "Holidays, or anything that continues",
+    "How soon, or how long ago",
+    "How long something lasts",
+    "Not late, or early enough"
+  ],
   form: [
     [
       "clock time, a point",
@@ -1120,12 +1056,12 @@ module.exports = {
     [
       "month, year, season, long period",
       "in",
-      "in March, in 2024, in summer, in the first quarter"
+      "in March, in 2024, in summer, in the school holidays"
     ],
     [
       "part of the day",
       "in the morning / afternoon / evening, but at night",
-      "I work best in the morning."
+      "I go for a walk in the morning. I read at night."
     ],
     [
       "this, last, next, every, today, tomorrow",
@@ -1135,12 +1071,12 @@ module.exports = {
     [
       "a deadline",
       "by",
-      "Send it by Friday."
+      "Pay the bill by Friday."
     ],
     [
       "it continues up to a moment",
       "until (till)",
-      "I am on leave until Friday."
+      "My mother is staying with us until Friday."
     ],
     [
       "a length of time from now",
@@ -1150,12 +1086,12 @@ module.exports = {
     [
       "not later than that length",
       "within",
-      "We reply within 24 hours."
+      "The plumber will be here within an hour."
     ],
     [
       "a length of time back from now",
       "ago, at the end",
-      "I joined two years ago."
+      "We got married two years ago."
     ],
     [
       "how long",
@@ -1170,7 +1106,7 @@ module.exports = {
     [
       "inside an event or a period",
       "during + noun",
-      "during the meeting, during the night"
+      "during the film, during the night"
     ]
   ],
   rules: [

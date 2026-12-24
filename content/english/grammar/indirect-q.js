@@ -852,85 +852,6 @@ module.exports = {
       ]
     ]
   },
-  when: {
-    yes: [
-      {
-        name: "Asking a client, a senior or a stranger",
-        r: "An indirect question is softer than a direct one. With a teammate, a direct question is fine and quicker.",
-        ex: [
-          "To a teammate: Where is the API spec?",
-          "To a senior: Do you know where the API spec is?",
-          "To a client: Could you tell me where the API spec is?"
-        ]
-      },
-      {
-        name: "Saying what you do not know",
-        r: "After \"I am not sure\" or \"I have no idea\", the question turns into a statement.",
-        ex: [
-          "I am not sure why the build failed.",
-          "I have no idea who changed the config."
-        ]
-      },
-      {
-        name: "Saying what you will find out",
-        r: "After \"Let me check\" or \"I will find out\", the same statement order follows.",
-        ex: [
-          "Let me check what the status is.",
-          "I will find out when the vendor can deliver."
-        ]
-      },
-      {
-        name: "Asking someone to tell you or update you",
-        r: "After \"Tell me\" or \"Let me know\", use statement order and a full stop.",
-        ex: [
-          "Please let me know when you are free.",
-          "Tell me what you need.",
-          "Let me know whether the fix works."
-        ]
-      },
-      {
-        name: "Asking for an opinion or a guess",
-        r: "Put \"do you think\" after the question word, then a statement.",
-        ex: [
-          "Where do you think the bug is?",
-          "How long do you think it will take?"
-        ]
-      },
-      {
-        name: "A choice you still have to make",
-        r: "Use a question word, or \"whether\", with \"to\" and a plain verb.",
-        ex: [
-          "I do not know who to ask.",
-          "We must decide whether to roll back."
-        ]
-      },
-      {
-        name: "Asking a favour very politely",
-        r: "Say \"I was wondering if you could\". It ends with a full stop.",
-        ex: [
-          "I was wondering if you could review my PR."
-        ]
-      }
-    ],
-    words: "Could you tell me, Do you know, Can you check, I am not sure, I wonder, Let me check, Let me know, It depends on.",
-    no: [
-      {
-        name: "A quick question to a teammate",
-        ex: "Where is the API spec?",
-        t: "ask"
-      },
-      {
-        name: "\"when\" for the moment something happens",
-        ex: "Call me when the build finishes.",
-        t: "time-clauses"
-      },
-      {
-        name: "\"if\" for a condition",
-        ex: "If the test fails, I will roll back.",
-        t: "if"
-      }
-    ]
-  },
   anim: {
     kind: "frames",
     labels: {
@@ -954,11 +875,11 @@ module.exports = {
           ],
           [
             "who",
-            "the file"
+            "the clinic"
           ]
         ],
         end: "?",
-        say: "Where is the file?",
+        say: "Where is the clinic?",
         note: "A question on its own: \"is\" comes before the subject."
       },
       {
@@ -974,7 +895,7 @@ module.exports = {
           ],
           [
             "who",
-            "the file"
+            "the clinic"
           ],
           [
             "small",
@@ -982,7 +903,7 @@ module.exports = {
           ]
         ],
         end: "?",
-        say: "Could you tell me where the file is?",
+        say: "Could you tell me where the clinic is?",
         note: "After an opener, the subject comes first and \"is\" slides behind it. The opener is the only question form."
       },
       {
@@ -990,7 +911,7 @@ module.exports = {
         blocks: [
           [
             "ask",
-            "what"
+            "what time"
           ],
           [
             "small",
@@ -1002,12 +923,12 @@ module.exports = {
           ],
           [
             "verb",
-            "return"
+            "open"
           ]
         ],
         end: "?",
-        say: "What does it return?",
-        note: "A direct question with \"does\". The verb is plain: return."
+        say: "What time does it open?",
+        note: "A direct question with \"does\". The verb is plain: open."
       },
       {
         tab: "No does",
@@ -1018,7 +939,7 @@ module.exports = {
           ],
           [
             "ask",
-            "what"
+            "what time"
           ],
           [
             "who",
@@ -1026,12 +947,12 @@ module.exports = {
           ],
           [
             "verb",
-            "returns"
+            "opens"
           ]
         ],
         end: "?",
-        say: "Do you know what it returns?",
-        note: "\"does\" disappears inside the sentence, and its -s moves back to the verb: returns."
+        say: "Do you know what time it opens?",
+        note: "\"does\" disappears inside the sentence, and its -s moves back to the verb: opens."
       },
       {
         tab: "Yes or no",
@@ -1046,69 +967,78 @@ module.exports = {
           ],
           [
             "who",
-            "the build"
+            "the doctor"
           ],
           [
             "verb",
-            "passed"
+            "came today"
           ]
         ],
         end: "?",
-        say: "Do you know if the build passed?",
-        note: "A yes-or-no question has no question word, so \"if\" opens it. \"did\" goes, and \"passed\" shows the past."
+        say: "Do you know if the doctor came today?",
+        note: "A yes-or-no question has no question word, so \"if\" opens it. \"did\" goes, and \"came\" shows the past."
       }
     ]
   },
+  uses: [
+    "Asking a stranger or an older person",
+    "Saying what you do not know",
+    "Saying what you will find out",
+    "Asking someone to tell you something",
+    "Asking for an opinion or a guess",
+    "A choice you still have to make",
+    "Asking a favour very politely"
+  ],
   form: [
     [
       "question word + be",
       "opener + question word + subject + be",
-      "Could you tell me where the file is?"
+      "Could you tell me where the lift is?"
     ],
     [
       "a question with do or does",
       "\"do\" goes; the verb takes its -s back",
-      "Do you know what this function returns?"
+      "Do you know what this costs?"
     ],
     [
       "a question with did",
       "\"did\" goes; the verb takes its past form",
-      "I am not sure why the build failed."
+      "I am not sure why she left."
     ],
     [
       "with will, can, should, have",
       "subject first, then the helper",
-      "Can you check when the cache will expire?"
+      "Can you find out when the plumber will come?"
     ],
     [
       "a yes-or-no question",
       "if / whether + subject + verb",
-      "Do you know if the role is open?"
+      "Do you know if the shop is open?"
     ],
     [
       "who or what is the subject",
       "nothing moves",
-      "Do you know who owns this service?"
+      "Do you know who lives upstairs?"
     ],
     [
       "question word + to",
       "when the choice is yours",
-      "I do not know who to ask."
+      "I do not know what to cook."
     ],
     [
       "with \"do you think\"",
       "question word + do you think + subject + verb",
-      "Where do you think the bug is?"
+      "Where do you think my keys are?"
     ],
     [
       "the opener is a question",
       "ends with a question mark",
-      "Could you tell me where it is?"
+      "Could you tell me what time it is?"
     ],
     [
       "the opener is a statement or a request",
       "ends with a full stop",
-      "I wonder where it is. Let me know when you are free."
+      "I wonder where she is. Let me know when you are free."
     ]
   ],
   rules: [

@@ -846,74 +846,6 @@ module.exports = {
       ]
     ]
   },
-  when: {
-    yes: [
-      {
-        name: "Not repeating a name or a thing",
-        r: "After the first mention, say he, she, it or they. After a verb or a preposition, say him, her, it or them.",
-        ex: [
-          "She is busy. I will ask her later.",
-          "\"Did you get my email?\" \"Yes, I got it.\"",
-          "Thanks for the notes. I liked them."
-        ]
-      },
-      {
-        name: "Saying who owns something",
-        r: "Say \"my\" before the noun and \"mine\" alone.",
-        ex: [
-          "This is my desk.",
-          "This desk is mine.",
-          "Is that your charger, or is it hers?"
-        ]
-      },
-      {
-        name: "You and another person together",
-        r: "Name the other person first. Say \"Rohan and I\" as the people, and \"Rohan and me\" after a verb or a preposition.",
-        ex: [
-          "Rohan and I called the client.",
-          "The client called Rohan and me."
-        ]
-      },
-      {
-        name: "Introducing yourself",
-        r: "Say \"I am\" or \"My name is\". \"Myself\" fits only after \"Let me introduce\".",
-        ex: [
-          "I am Vikram.",
-          "Let me introduce myself: I am Vikram."
-        ]
-      },
-      {
-        name: "You did it to yourself, or without help",
-        r: "Use myself, himself, ourselves and so on when the person and the receiver are the same. After the object, they also mean \"without help\".",
-        ex: [
-          "I taught myself SQL.",
-          "She fixed the bug herself.",
-          "We built the tool ourselves."
-        ]
-      },
-      {
-        name: "A person you do not know or do not want to name",
-        r: "Use they, them and their for one person.",
-        ex: [
-          "Someone left their laptop in the meeting room.",
-          "If a user forgets their password, they can reset it.",
-          "Ask the new joiner what they need."
-        ]
-      }
-    ],
-    no: [
-      {
-        name: "Pointing: this, that, these, those",
-        ex: "Please check these files before the call.",
-        t: "nouns"
-      },
-      {
-        name: "Two people, each to the other",
-        ex: "We talk to each other every day.",
-        t: "all-each"
-      }
-    ]
-  },
   anim: {
     kind: "frames",
     labels: {
@@ -936,11 +868,11 @@ module.exports = {
           ],
           [
             "what",
-            "the client"
+            "the doctor"
           ]
         ],
         end: ".",
-        say: "I called the client.",
+        say: "I called the doctor.",
         note: "The person, before the verb, is \"I\"."
       },
       {
@@ -956,19 +888,19 @@ module.exports = {
           ],
           [
             "what",
-            "the client"
+            "the doctor"
           ]
         ],
         end: ".",
-        say: "Rohan and I called the client.",
-        note: "Name the other person first. Take Rohan away to test it: \"I called\". Many say \"Myself and Rohan\"."
+        say: "Rohan and I called the doctor.",
+        note: "Name the other person first. Take Rohan away to check it: \"I called\". Many say \"Myself and Rohan\"."
       },
       {
         tab: "me",
         blocks: [
           [
             "what",
-            "the client"
+            "the doctor"
           ],
           [
             "verb",
@@ -980,8 +912,8 @@ module.exports = {
           ]
         ],
         end: ".",
-        say: "The client called Rohan and me.",
-        note: "The two change places. After the verb, \"I\" becomes \"me\". Test it again: \"The client called me\"."
+        say: "The doctor called Rohan and me.",
+        note: "The two change places. After the verb, \"I\" becomes \"me\". Check it again: \"The doctor called me\"."
       },
       {
         tab: "myself",
@@ -996,7 +928,7 @@ module.exports = {
           ],
           [
             "what",
-            "the client"
+            "the doctor"
           ],
           [
             "small",
@@ -1004,61 +936,69 @@ module.exports = {
           ]
         ],
         end: ".",
-        say: "I called the client myself.",
+        say: "I called the doctor myself.",
         note: "\"Myself\" means without help, or comes when person and receiver are the same. It never replaces \"I\" or \"me\"."
       }
     ]
   },
+  uses: [
+    "Not repeating a name or a thing",
+    "Saying who owns something",
+    "You and another person together",
+    "Introducing yourself",
+    "You did it to yourself, or without help",
+    "A person you do not know or do not want to name"
+  ],
   form: [
     [
       "the speaker",
       "I, me, my, mine, myself",
-      "I wrote it. Send it to me. It is my code. It is mine."
+      "I made it. Give it to me. It is my bag. It is mine."
     ],
     [
       "the listener",
       "you, you, your, yours, yourself / yourselves",
-      "Is this your charger? Is it yours?"
+      "Is this your pen? Is it yours?"
     ],
     [
       "a man",
       "he, him, his, his, himself",
-      "He fixed it himself. I thanked him."
+      "He cooked it himself. I thanked him."
     ],
     [
       "a woman",
       "she, her, her, hers, herself",
-      "She is on leave. Ask her. The idea was hers."
+      "She is at home. Ask her. The blue car is hers."
     ],
     [
       "a thing, an animal, a company",
       "it, it, its, (none), itself",
-      "The server lost its connection. Restart it."
+      "The dog hurt its leg. Take it to the vet."
     ],
     [
       "the speaker and others",
       "we, us, our, ours, ourselves",
-      "We did it ourselves. The fault is ours."
+      "We painted it ourselves. The house is ours."
     ],
     [
       "other people or things; one person, not named",
       "they, them, their, theirs, themselves",
-      "They sent us theirs. Someone left their laptop."
+      "They lent us theirs. Someone left their umbrella."
     ],
     [
       "two people",
       "the other person + and I",
-      "Rohan and I wrote the tests."
+      "Rohan and I went shopping."
     ],
     [
       "two people after a verb or a preposition",
       "the other person + and me",
-      "She told Rohan and me. It is between you and me."
+      "She invited Rohan and me. It is between you and me."
     ],
     [
       "in place of a countable noun",
       "one (singular), ones (plural)",
-      "I need a new one. The old ones are slow."
+      "I'll take the red one. The blue ones are too small."
     ]
   ],
   rules: [

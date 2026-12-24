@@ -888,97 +888,12 @@ module.exports = {
       ]
     ]
   },
-  when: {
-    yes: [
-      {
-        name: "Deciding as you speak, promising, offering",
-        r: "\"will\". In speech it is almost always \"I'll\".",
-        ex: [
-          "I'll look at it after lunch.",
-          "I'll send the report by five.",
-          "Don't worry, I'll help you."
-        ]
-      },
-      {
-        name: "A plan you made before now",
-        r: "\"going to\", with am, is or are before it and the plain verb after it.",
-        ex: [
-          "I'm going to take Friday off.",
-          "We're going to move the release to next week."
-        ]
-      },
-      {
-        name: "A meeting, a trip or leave that is fixed",
-        r: "am, is or are with -ing: the time is set and other people know. Give the time, or make it clear.",
-        ex: [
-          "I'm meeting the client tomorrow at eleven.",
-          "Asha is flying to Delhi on Monday.",
-          "Are you joining the call at four?"
-        ]
-      },
-      {
-        name: "A timetable or a schedule",
-        r: "The present simple: trains, flights, sprints, office hours, a meeting in the calendar. Nobody decides it afresh.",
-        ex: [
-          "The sprint ends on Friday.",
-          "My flight leaves at 6.40 tomorrow.",
-          "The demo starts at four.",
-          "What time does the stand-up start tomorrow?"
-        ]
-      },
-      {
-        name: "A guess about what will happen",
-        r: "From what you think: \"will\", often with \"I think\" or \"probably\". From what you can already see: \"going to\".",
-        ex: [
-          "I think the client will like it.",
-          "It will probably take two days.",
-          "The disk is 98 per cent full. It is going to fill up tonight."
-        ]
-      },
-      {
-        name: "A plain fact about the future",
-        r: "\"will\" is the neutral form.",
-        ex: [
-          "I will be on leave tomorrow.",
-          "The office will be closed on Friday."
-        ]
-      },
-      {
-        name: "Offering or suggesting with a question",
-        r: "\"Shall I\" or \"Shall we\" is British; American English prefers \"Should I\". For every other use, say \"will\", not \"shall\".",
-        ex: [
-          "Shall I book the room?",
-          "Shall we start?",
-          "Should I share my screen? (American)",
-          "Do you want me to send the invite? (American)"
-        ]
-      }
-    ],
-    words: "tomorrow, tonight, next week, on Friday, at four, later, soon; I think, probably.",
-    no: [
-      {
-        name: "After if, when, until and as soon as",
-        ex: "I'll call you when I reach the office.",
-        t: "time-clauses"
-      },
-      {
-        name: "Seconds away, or on a formal schedule",
-        ex: "The session is about to expire. The release is due to go out on Friday.",
-        t: "was-going-to"
-      },
-      {
-        name: "In progress at a future time, or done before it",
-        ex: "At ten tomorrow I will be presenting. By Friday I will have finished.",
-        t: "future-more"
-      }
-    ]
-  },
   anim: {
     kind: "time",
     frames: [
       {
         tab: "will",
-        say: "I'll look at it after lunch.",
+        say: "I'll wash the dishes after lunch.",
         note: "Decided while you speak, or a promise: \"will\" and the plain verb.",
         marks: [
           {
@@ -1000,7 +915,7 @@ module.exports = {
       },
       {
         tab: "going to",
-        say: "I'm going to take Friday off.",
+        say: "I'm going to clean the house on Sunday.",
         note: "A plan made before now. \"am\", \"is\" or \"are\" must stand before \"going to\".",
         marks: [
           {
@@ -1011,7 +926,7 @@ module.exports = {
           {
             k: "point",
             at: 3,
-            label: "Friday"
+            label: "Sunday"
           },
           {
             k: "link",
@@ -1022,7 +937,7 @@ module.exports = {
       },
       {
         tab: "Fixed",
-        say: "I'm meeting the client tomorrow at eleven.",
+        say: "I'm seeing the dentist tomorrow at eleven.",
         note: "The time is set and other people know, like a calendar entry: am, is or are with -ing.",
         marks: [
           {
@@ -1034,7 +949,7 @@ module.exports = {
       },
       {
         tab: "Timetable",
-        say: "The sprint ends on Friday.",
+        say: "The school holidays start on Friday.",
         note: "A timetable or a schedule that nobody decides afresh: the present simple, with a time.",
         marks: [
           {
@@ -1046,13 +961,13 @@ module.exports = {
       },
       {
         tab: "when",
-        say: "I will call you when I reach the office.",
-        note: "After when, if, until and as soon as, use the present for later. Many say \"when I will reach\".",
+        say: "I will call you when I land.",
+        note: "After when, if, until and as soon as, use the present for later. Many say \"when I will land\".",
         marks: [
           {
             k: "point",
             at: 1,
-            label: "I reach"
+            label: "I land"
           },
           {
             k: "point",
@@ -1068,11 +983,20 @@ module.exports = {
       }
     ]
   },
+  uses: [
+    "Deciding as you speak, promising, offering",
+    "A plan you made before now",
+    "A visit, a trip or an appointment that is fixed",
+    "A timetable: trains, films, school",
+    "A guess about what will happen",
+    "A plain fact about the future",
+    "Offering or suggesting with a question"
+  ],
   form: [
     [
       "decided now, promise, offer, guess",
       "will + plain verb",
-      "I'll check and tell you. (I will)"
+      "I'll help you with that bag. (I will)"
     ],
     [
       "not",
@@ -1082,37 +1006,37 @@ module.exports = {
     [
       "question",
       "will + person + plain verb",
-      "Will the fix be ready by Friday?"
+      "Will the shop be open on Sunday?"
     ],
     [
       "a plan already made",
       "am / is / are going to + plain verb",
-      "We're going to rewrite the module."
+      "We're going to paint the bedroom."
     ],
     [
       "a fixed arrangement",
       "am / is / are + -ing + a time",
-      "I'm meeting the client at three."
+      "I'm meeting Neha at three."
     ],
     [
       "a timetable or a schedule",
       "present simple + a time",
-      "The demo starts at four. My flight leaves at 6.40."
+      "The film starts at four. My flight leaves at 6.40."
     ],
     [
       "after if, when, until, before",
       "the present, not will",
-      "If it fails, I will tell you."
+      "If I'm late, I will call you."
     ],
     [
       "\"can\" and \"must\" in the future",
       "will be able to, will have to",
-      "I will be able to join after four."
+      "I will be able to come, but I will have to leave early."
     ],
     [
       "an offer or a suggestion",
       "Shall I / Shall we + plain verb",
-      "Shall I send the invite?"
+      "Shall I carry that for you?"
     ]
   ],
   rules: [

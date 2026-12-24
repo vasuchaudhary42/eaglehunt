@@ -936,76 +936,6 @@ module.exports = {
       ]
     ]
   },
-  when: {
-    yes: [
-      {
-        name: "Saying something is not so, or did not happen",
-        r: "Add \"not\" to the helper: isn't, don't, doesn't, didn't, can't, won't.",
-        ex: [
-          "The fix isn't ready.",
-          "The client didn't reply.",
-          "I can't open the file."
-        ]
-      },
-      {
-        name: "Saying there is none of something",
-        r: "Use \"no\" before the noun, or \"not\" with \"any\".",
-        ex: [
-          "There are no open tickets.",
-          "We don't have any budget.",
-          "I have no idea."
-        ]
-      },
-      {
-        name: "Not at any time, or not on one occasion",
-        r: "\"never\" means \"not at any time\", and its verb is positive. For one occasion, say \"didn't\".",
-        ex: [
-          "I have never used Rust.",
-          "He never replies on weekends.",
-          "I didn't get the invite on Monday.",
-          "\"I never said that.\" (casual speech: a strong denial)"
-        ]
-      },
-      {
-        name: "Fewer than all, but not zero",
-        r: "Put \"not\" in front of all, every, everyone, many or enough. \"All the tests did not pass\" can be heard two ways, so write \"Not all\" or \"None\".",
-        ex: [
-          "Not all the tests passed: two failed.",
-          "None of the tests passed: every one failed.",
-          "Not everyone has access yet."
-        ]
-      },
-      {
-        name: "Turning something down without sounding blunt",
-        r: "At work, a bare \"No\" or \"Not possible\" sounds blunt. Soften it: \"Not yet\", \"Not really\", \"Not quite\", \"I'm afraid not\", \"I'm not sure\".",
-        ex: [
-          "\"Is it ready?\" \"Not yet. I need one more hour.\"",
-          "\"Can we ship today?\" \"I'm afraid not.\"",
-          "That's not quite right: the limit is 50, not 15."
-        ]
-      },
-      {
-        name: "Giving a negative opinion",
-        r: "Good speakers usually say \"I don't think\", with a positive verb after it.",
-        ex: [
-          "I don't think we need a meeting.",
-          "I don't think it is ready."
-        ]
-      }
-    ],
-    no: [
-      {
-        name: "Not necessary, as against not allowed",
-        ex: "You don't have to join the call.",
-        t: "must"
-      },
-      {
-        name: "Telling someone not to do something",
-        ex: "Don't merge yet.",
-        t: "imperative"
-      }
-    ]
-  },
   anim: {
     kind: "frames",
     labels: {
@@ -1025,15 +955,15 @@ module.exports = {
           ],
           [
             "verb",
-            "got"
+            "found"
           ],
           [
             "what",
-            "the invite"
+            "the key"
           ]
         ],
         end: ".",
-        say: "I got the invite.",
+        say: "I found the key.",
         note: "A statement about the past. There is no helper yet."
       },
       {
@@ -1053,23 +983,23 @@ module.exports = {
           ],
           [
             "verb",
-            "get"
+            "find"
           ],
           [
             "what",
-            "the invite"
+            "the key"
           ]
         ],
         end: ".",
-        say: "I didn't get the invite.",
-        note: "\"did\" and \"not\" come in before the verb. \"did\" holds the past, so the verb is \"get\". Many say \"didn't got\"."
+        say: "I didn't find the key.",
+        note: "\"did\" and \"not\" come in before the verb. \"did\" holds the past, so the verb is \"find\". Many say \"didn't found\"."
       },
       {
         tab: "With is",
         blocks: [
           [
             "who",
-            "the report"
+            "the key"
           ],
           [
             "small",
@@ -1081,11 +1011,11 @@ module.exports = {
           ],
           [
             "what",
-            "ready"
+            "in my bag"
           ]
         ],
         end: ".",
-        say: "The report isn't ready.",
+        say: "The key isn't in my bag.",
         note: "With am, is, are, was or were, \"not\" goes right after that word. There is no \"do\"."
       },
       {
@@ -1109,11 +1039,11 @@ module.exports = {
           ],
           [
             "what",
-            "the file"
+            "the door"
           ]
         ],
         end: ".",
-        say: "I can't open the file.",
+        say: "I can't open the door.",
         note: "The same with can, will, have and should: \"not\" joins that word. There is no \"do\"."
       },
       {
@@ -1133,75 +1063,83 @@ module.exports = {
           ],
           [
             "what",
-            "idea"
+            "idea where it is"
           ]
         ],
         end: ".",
-        say: "I have no idea.",
+        say: "I have no idea where it is.",
         note: "\"no\" stands before a noun and means \"not any\". Never \"no any idea\" or \"not idea\"."
       }
     ]
   },
+  uses: [
+    "Saying something is not so, or did not happen",
+    "Saying there is none of something",
+    "Not at any time, or not on one occasion",
+    "Fewer than all, but not zero",
+    "Turning something down without sounding blunt",
+    "Giving a negative opinion"
+  ],
   form: [
     [
       "am, is, are, was, were",
       "add not to that word",
-      "The fix isn't ready. They weren't in the office."
+      "The food isn't ready. They weren't at home."
     ],
     [
       "I, you, we, they + action",
       "don't + plain verb",
-      "I don't use that tool."
+      "I don't eat eggs."
     ],
     [
       "he, she, it, one name + action",
       "doesn't + plain verb",
-      "She doesn't work on weekends."
+      "She doesn't work on Sundays."
     ],
     [
       "an action in the past",
       "didn't + plain verb",
-      "He didn't reply."
+      "He didn't call."
     ],
     [
       "can, will, have, should, must",
       "add not to that word",
-      "I can't join. We haven't started."
+      "I can't come today. We haven't eaten."
     ],
     [
       "no + noun",
       "no = not any",
-      "We have no time. We don't have any time."
+      "We have no milk. We don't have any milk."
     ],
     [
       "nobody, nothing, never, none",
       "the verb stays positive",
-      "Nobody told me. She never replies."
+      "Nobody told me. She never eats breakfast."
     ],
     [
       "fewer than all",
       "not all, not every, not many",
-      "Not all the tests passed."
+      "Not all the shops are open."
     ],
     [
       "to + verb, or an -ing form",
       "not goes in front of it",
-      "I decided not to merge. Sorry for not replying."
+      "I decided not to go. Sorry for not calling."
     ],
     [
       "an opinion",
       "I don't think + a positive verb",
-      "I don't think it is ready."
+      "I don't think he is at home."
     ],
     [
       "an instruction",
       "Don't + plain verb",
-      "Don't merge yet."
+      "Don't touch that."
     ],
     [
       "short answer",
       "No + pronoun + helper + not",
-      "\"Do you agree?\" \"No, I don't.\""
+      "\"Do you drive?\" \"No, I don't.\""
     ]
   ],
   rules: [

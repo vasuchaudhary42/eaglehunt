@@ -966,88 +966,6 @@ module.exports = {
       ]
     ]
   },
-  when: {
-    yes: [
-      {
-        name: "Giving work, or saying what you expect",
-        r: "Use want, would like, need or expect + person + \"to\" + verb. After \"want\", never use \"that\".",
-        ex: [
-          "I want you to review this today.",
-          "The client expects us to deliver on Monday."
-        ]
-      },
-      {
-        name: "Offering to do something",
-        r: "Use \"Let me\" + plain verb.",
-        ex: [
-          "Let me check and get back to you.",
-          "Let me share my screen."
-        ]
-      },
-      {
-        name: "Asking to be told",
-        r: "Use \"let me know\" + if, when or a question word, and then normal word order.",
-        ex: [
-          "Let me know when the build is ready.",
-          "Please let me know what you think."
-        ]
-      },
-      {
-        name: "Passing on a request or an instruction",
-        r: "Use ask, tell or remind + person + \"to\" + verb. For \"do not\", say \"not to\".",
-        ex: [
-          "She asked me to join the call.",
-          "He told us not to merge yet."
-        ]
-      },
-      {
-        name: "Promising that someone will do a job",
-        r: "Use \"have\" + person + plain verb, or \"get\" + person + \"to\" + verb.",
-        ex: [
-          "I'll have someone call you back today.",
-          "I will get Rohan to check the logs."
-        ]
-      },
-      {
-        name: "No choice, or a cause",
-        r: "Use \"make\" + person or thing + plain verb. A person is forced; a thing is caused.",
-        ex: [
-          "The auditor made us redo the report.",
-          "This bug makes the app crash on start."
-        ]
-      },
-      {
-        name: "What a tool or setting lets you do",
-        r: "Use \"lets you\" + plain verb. \"allows you to\" and \"enables you to\" keep \"to\", and they need the person.",
-        ex: [
-          "This flag lets you skip the tests.",
-          "This flag allows you to skip the tests."
-        ]
-      }
-    ],
-    no: [
-      {
-        name: "A polite request to the person in front of you",
-        ex: "Could you review this today?",
-        t: "requests"
-      },
-      {
-        name: "After suggest: \"that\" and a full sentence",
-        ex: "I suggest that we wait.",
-        t: "report-verbs"
-      },
-      {
-        name: "Arranging a job without naming who does it",
-        ex: "I got the laptop repaired.",
-        t: "get-done"
-      },
-      {
-        name: "A suggestion that includes you",
-        ex: "Let's start with the demo.",
-        t: "imperative"
-      }
-    ]
-  },
   anim: {
     kind: "frames",
     labels: {
@@ -1079,12 +997,12 @@ module.exports = {
           ],
           [
             "what",
-            "check it"
+            "drive"
           ]
         ],
         end: ".",
-        say: "She wants me to check it.",
-        note: "Want, ask, tell, need, expect: the person, then \"to\", then the action. Never \"wants that I check\"."
+        say: "She wants me to drive.",
+        note: "Want, ask, tell, need, expect: the person, then \"to\", then the action. Never \"wants that I drive\"."
       },
       {
         tab: "let",
@@ -1103,12 +1021,12 @@ module.exports = {
           ],
           [
             "what",
-            "check it"
+            "drive"
           ]
         ],
         end: ".",
-        say: "She lets me check it.",
-        note: "After \"let\", \"to\" goes away: the action is the plain verb. Many say \"let me to check\"."
+        say: "She lets me drive.",
+        note: "After \"let\", \"to\" goes away: the action is the plain verb. Many say \"let me to drive\"."
       },
       {
         tab: "make",
@@ -1127,12 +1045,12 @@ module.exports = {
           ],
           [
             "what",
-            "check it"
+            "drive"
           ]
         ],
         end: ".",
-        say: "She makes me check it.",
-        note: "\"Make\" works like \"let\", but it means force. Plain verb, no \"to\"."
+        say: "She makes me drive.",
+        note: "\"Make\" works like \"let\", but here it means that I have no choice. Plain verb, no \"to\"."
       },
       {
         tab: "have",
@@ -1151,11 +1069,11 @@ module.exports = {
           ],
           [
             "what",
-            "check it"
+            "drive"
           ]
         ],
         end: ".",
-        say: "She has me check it.",
+        say: "She has me drive.",
         note: "\"Have\" + person: she arranges it, because she is in charge. Plain verb again."
       },
       {
@@ -1179,70 +1097,79 @@ module.exports = {
           ],
           [
             "what",
-            "check it"
+            "drive"
           ]
         ],
         end: ".",
-        say: "She gets me to check it.",
+        say: "She gets me to drive.",
         note: "With \"get\", \"to\" comes back: get + person + \"to\" + action."
       }
     ]
   },
+  uses: [
+    "Saying what you want someone to do",
+    "Offering to do something",
+    "Asking to be told: let me know",
+    "Passing on a request or an instruction",
+    "Promising that someone will do a job",
+    "No choice, or a cause",
+    "What your parents or the rules let you do"
+  ],
   form: [
     [
       "want, would like, need, expect + person",
       "to + verb",
-      "I want you to review this."
+      "I want you to meet my parents."
     ],
     [
       "ask, tell, remind, allow, advise, invite + person",
       "to + verb",
-      "She asked me to join."
+      "She asked me to wait outside."
     ],
     [
       "let + person",
       "plain verb",
-      "Let me check."
+      "Let me help you."
     ],
     [
       "make + person",
       "plain verb",
-      "The auditor made us redo it."
+      "My mother made us wash our hands."
     ],
     [
       "help + person",
       "plain verb, or to + verb",
-      "Asha helped me (to) set up the laptop."
+      "Asha helped me (to) carry the bags."
     ],
     [
       "have + person",
       "plain verb",
-      "I will have Rohan check it."
+      "I will have the electrician check the fan."
     ],
     [
       "get + person",
       "to + verb",
-      "I will get Rohan to check it."
+      "I will get the electrician to check the fan."
     ],
     [
       "with not",
       "not to + verb",
-      "He told us not to merge."
+      "He told us not to park there."
     ],
     [
       "passive: was made, was asked, was told, was allowed",
       "to + verb",
-      "We were made to wait."
+      "We were made to wait for two hours."
     ],
     [
       "let me know",
       "if, when, what + normal word order",
-      "Let me know when it is ready."
+      "Let me know when you get home."
     ],
     [
       "explain, describe, suggest, say, mention",
       "no person straight after",
-      "Explain it to me."
+      "Can you explain this bill to me?"
     ]
   ],
   rules: [

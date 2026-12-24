@@ -840,84 +840,12 @@ module.exports = {
       ]
     ]
   },
-  when: {
-    yes: [
-      {
-        name: "Promising the next step",
-        r: "\"when\" means at that time, and \"as soon as\" means with no delay. \"once\" means after it is complete, and often \"only after\".",
-        ex: [
-          "When the client calls, I'll join.",
-          "As soon as the alert fires, I'll check the logs.",
-          "Once the build is green, we deploy."
-        ]
-      },
-      {
-        name: "Something goes on up to a point",
-        r: "Say \"until\", or the more casual \"till\": it continues up to that moment and then stops. \"not ... until\" means \"only after\".",
-        ex: [
-          "I'll stay online until the deployment finishes.",
-          "We can't release until QA signs off.",
-          "Keep the old server running till we switch the traffic."
-        ]
-      },
-      {
-        name: "A deadline",
-        r: "A deadline takes \"by\", not \"until\" or \"till\": \"by Friday\" means on Friday or before it. Before a full sentence, say \"by the time\".",
-        ex: [
-          "I'll send the report by Friday.",
-          "Please reply by 5 pm.",
-          "By the time you join, we'll have fixed it."
-        ]
-      },
-      {
-        name: "Steps in the right order",
-        r: "Say \"before\" or \"after\" to put two steps in order.",
-        ex: [
-          "Run the tests before you merge.",
-          "After deploying, check the logs."
-        ]
-      },
-      {
-        name: "What happens every time",
-        r: "Both halves are in the present. \"whenever\" stresses \"every time\".",
-        ex: [
-          "When a test fails, the build stops.",
-          "Whenever I push to main, the pipeline runs."
-        ]
-      },
-      {
-        name: "A leave note or an end date",
-        r: "\"until Monday\" can leave a doubt about Monday itself. When the day matters, say what happens next as well.",
-        ex: [
-          "I am on leave until Monday, and back on Tuesday.",
-          "The offer is open until 6 pm on Friday."
-        ]
-      }
-    ],
-    no: [
-      {
-        name: "It may not happen at all",
-        ex: "If the build fails, I will tell you.",
-        t: "if"
-      },
-      {
-        name: "A time with no verb after it",
-        ex: "The stand-up is at 9:30 on Monday.",
-        t: "in-on-at"
-      },
-      {
-        name: "A question about the time",
-        ex: "When will the build finish?",
-        t: "ask"
-      }
-    ]
-  },
   anim: {
     kind: "time",
     frames: [
       {
         tab: "when",
-        say: "I'll call you when I reach the office.",
+        say: "I'll call you when I reach the station.",
         note: "Both things are in the future. Only the main half has \"will\". After \"when\": the present.",
         marks: [
           {
@@ -929,49 +857,49 @@ module.exports = {
       },
       {
         tab: "once",
-        say: "Once I've reviewed it, I'll approve it.",
-        note: "\"have reviewed\" shows that the first step is complete before the second one starts.",
+        say: "Once I've eaten, I'll wash the dishes.",
+        note: "\"have eaten\" shows that the first step is complete before the second one starts.",
         marks: [
           {
             k: "span",
             from: 1,
             to: 2,
-            label: "I review"
+            label: "I eat"
           },
           {
             k: "point",
             at: 3,
-            label: "I approve"
+            label: "I wash the dishes"
           }
         ]
       },
       {
         tab: "until",
-        say: "I'll stay online until the deployment finishes.",
-        note: "\"until\" is a line: staying online continues up to that moment, and then it stops.",
+        say: "I'll stay with the baby until you come back.",
+        note: "\"until\" is a line: staying with the baby continues up to that moment, and then it stops.",
         marks: [
           {
             k: "span",
             from: 0,
             to: 3,
-            label: "I stay online"
+            label: "I stay"
           },
           {
             k: "point",
             at: 3,
-            label: "it finishes"
+            label: "you come back"
           }
         ]
       },
       {
         tab: "by",
-        say: "I'll send the report by Friday.",
+        say: "I'll pay the rent by Friday.",
         note: "\"by\" is a deadline: one action, at any moment up to Friday. Not \"till Friday\".",
         marks: [
           {
             k: "point",
             at: 1,
-            label: "I send it"
+            label: "I pay"
           },
           {
             k: "point",
@@ -982,13 +910,13 @@ module.exports = {
       },
       {
         tab: "past",
-        say: "As soon as I saw the alert, I called Asha.",
+        say: "As soon as I reached the station, I called you.",
         note: "About the past, both halves are in the past. The time words stay the same.",
         marks: [
           {
             k: "point",
             at: -3,
-            label: "I saw"
+            label: "I reached"
           },
           {
             k: "point",
@@ -999,61 +927,69 @@ module.exports = {
       }
     ]
   },
+  uses: [
+    "Promising to do something later",
+    "Something goes on up to a point",
+    "A deadline",
+    "Steps in the right order",
+    "What happens every time",
+    "Saying when you will be back"
+  ],
   form: [
     [
       "at that time",
       "when + present",
-      "I'll call you when I reach the office."
+      "I'll call you when I get home."
     ],
     [
       "right after that",
       "as soon as + present",
-      "I'll merge it as soon as the tests pass."
+      "I'll serve dinner as soon as the rice is ready."
     ],
     [
       "after it is complete",
       "once / after + present, or have + third form",
-      "Once I've reviewed it, I'll approve it."
+      "Once I've parked the car, I'll come in."
     ],
     [
       "up to that time",
       "until / till + present",
-      "I'll stay online until the deployment finishes."
+      "I'll wait here until the bus comes."
     ],
     [
       "earlier than that",
       "before + present",
-      "Run the tests before you merge."
+      "Wash your hands before you eat."
     ],
     [
       "during that time",
       "while + present",
-      "I'll take notes while you present."
+      "I'll watch the bags while you buy the tickets."
     ],
     [
       "not later than that",
       "by the time + present",
-      "By the time you land, we'll have deployed."
+      "By the time you get here, we'll have finished dinner."
     ],
     [
       "every time",
       "when / whenever + present, present",
-      "Whenever I push, the pipeline runs."
+      "Whenever I cook fish, the cat comes running."
     ],
     [
       "in the past",
       "time word + past, past",
-      "As soon as I saw the alert, I called Asha."
+      "As soon as I heard the news, I called Asha."
     ],
     [
       "a deadline, with no verb",
       "by + a time",
-      "I'll send the report by Friday."
+      "I'll return the book by Friday."
     ],
     [
       "the same person, short",
       "before / after + -ing",
-      "After deploying, check the logs."
+      "Before going out, turn off the lights."
     ]
   ],
   rules: [

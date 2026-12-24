@@ -727,83 +727,6 @@ module.exports = {
       ]
     ]
   },
-  when: {
-    yes: [
-      {
-        name: "Suggesting a fix to test",
-        r: "Use \"try\" + -ing: do it and see if it helps.",
-        ex: [
-          "Try clearing the cache.",
-          "Have you tried opening it in another browser?"
-        ]
-      },
-      {
-        name: "An effort at something hard",
-        r: "Use \"try to\" + verb. The effort may fail.",
-        ex: [
-          "I tried to restart the server, but it did not respond.",
-          "Please try to join on time."
-        ]
-      },
-      {
-        name: "A reminder or a hand-over note",
-        r: "Use \"remember to\" or \"don't forget to\" + verb. The job is still to do.",
-        ex: [
-          "Remember to rotate the key.",
-          "Don't forget to update the ticket."
-        ]
-      },
-      {
-        name: "Saying what you recall doing",
-        r: "Use \"remember\" + -ing. It is done, and you can picture it.",
-        ex: [
-          "I remember sending the invite.",
-          "I don't remember approving this change."
-        ]
-      },
-      {
-        name: "Ending an action, or pausing for another",
-        r: "\"stop\" + -ing ends that action. \"stop to\" + verb gives the reason for the pause.",
-        ex: [
-          "Please stop restarting it by hand.",
-          "I stopped to read the error message properly."
-        ]
-      },
-      {
-        name: "A thing that needs work",
-        r: "A thing \"needs\" + -ing. A person \"needs to\" + verb.",
-        ex: [
-          "The runbook needs updating.",
-          "I need to update the runbook."
-        ]
-      },
-      {
-        name: "Explaining or regretting a slip",
-        r: "\"I meant to\" + verb is what you intended. \"I regret\" + -ing is about something you did.",
-        ex: [
-          "Sorry, I meant to reply yesterday.",
-          "I regret merging that change without a review."
-        ]
-      }
-    ],
-    no: [
-      {
-        name: "Verbs that take only one form",
-        ex: "I enjoy working with this team.",
-        t: "ing-to"
-      },
-      {
-        name: "Asking another person to do it",
-        ex: "Remind me to renew the certificate.",
-        t: "let-make"
-      },
-      {
-        name: "The reason for any action",
-        ex: "I called to confirm the time.",
-        t: "purpose"
-      }
-    ]
-  },
   anim: {
     kind: "time",
     frames: [
@@ -893,13 +816,13 @@ module.exports = {
       },
       {
         tab: "Regret",
-        say: "I regret skipping the test.",
+        say: "I regret selling my bike.",
         note: "Regret works the same way: -ing is the earlier action, and I am sorry about it now.",
         marks: [
           {
             k: "point",
             at: -2,
-            label: "skipped it"
+            label: "sold it"
           },
           {
             k: "point",
@@ -915,6 +838,15 @@ module.exports = {
       }
     ]
   },
+  uses: [
+    "Suggesting something to try",
+    "An effort at something hard",
+    "A reminder before someone leaves home",
+    "Saying what you recall doing",
+    "Ending an action, or pausing for another",
+    "A thing that needs cleaning or repair",
+    "Explaining or regretting a slip"
+  ],
   form: [
     [
       "remember, forget + to",
@@ -939,37 +871,37 @@ module.exports = {
     [
       "try + -ing",
       "do it as a test, to see if it helps",
-      "Try opening it in another browser."
+      "Try adding a little salt."
     ],
     [
       "try + to",
       "make an effort: it may fail",
-      "I tried to open the file, but it was locked."
+      "I tried to open the jar, but the lid was stuck."
     ],
     [
       "a thing + needs + -ing",
       "someone should do this job on it",
-      "This function needs rewriting."
+      "The car needs washing."
     ],
     [
       "a person + needs + to",
       "it is necessary for that person",
-      "I need to rewrite this function."
+      "I need to wash the car."
     ],
     [
       "mean + to; mean + -ing",
       "intend; bring with it",
-      "I meant to call. It means working late."
+      "I meant to call you. An early flight means waking up at four."
     ],
     [
       "regret + -ing; regret + to",
       "sorry about the past; formal bad news now",
-      "I regret saying that. We regret to inform you ..."
+      "I regret shouting at him. We regret to inform you ..."
     ],
     [
       "go on + -ing; go on + to",
       "continue; move to the next thing",
-      "She went on talking. She went on to explain the cost."
+      "She went on talking. She went on to become a doctor."
     ]
   ],
   rules: [

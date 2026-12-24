@@ -732,91 +732,6 @@ module.exports = {
       ]
     ]
   },
-  when: {
-    yes: [
-      {
-        name: "Sure of the cause, from the signs",
-        r: "Say \"must be\". Here \"must\" is a guess from evidence, not a rule: the word for reasoning aloud about a bug.",
-        ex: [
-          "The old price shows only after a deploy. It must be the cache.",
-          "You have been on calls all day. You must be tired.",
-          "Her status is red. She must be presenting."
-        ]
-      },
-      {
-        name: "Sure it is not that",
-        r: "Say \"can't be\". \"Mustn't be\" is mostly a rule, so \"can't be\" is clearer for a guess.",
-        ex: [
-          "We fixed that an hour ago. It can't be the same bug.",
-          "That can't be right: the total is negative."
-        ]
-      },
-      {
-        name: "Not sure: perhaps",
-        r: "Say \"might be\", \"may be\" or \"could be\". Not \"can be\", which is for what happens in general.",
-        ex: [
-          "It might be a DNS problem.",
-          "It could be the load balancer.",
-          "She isn't answering. She may be on a call."
-        ]
-      },
-      {
-        name: "What you expect to happen",
-        r: "\"should\" and \"ought to\" say what you expect, because it is normal or planned. It is an honest estimate, not a promise.",
-        ex: [
-          "The build should finish in ten minutes.",
-          "It should be done by Thursday.",
-          "The parcel ought to arrive on Monday.",
-          "It shouldn't take long."
-        ]
-      },
-      {
-        name: "Advice, or the right thing to do",
-        r: "Say \"should\", or \"ought to\" with the same meaning. In speech \"should\" is far more common.",
-        ex: [
-          "You ought to tell your manager.",
-          "We ought to tell the client about the delay.",
-          "You should take a backup first."
-        ]
-      },
-      {
-        name: "Telling someone they can skip something",
-        r: "Say \"don't need to\" or \"don't have to\", or \"needn't\" in British English. \"There is no need to\" is a kind way to say it.",
-        ex: [
-          "You don't need to reply tonight.",
-          "You needn't wait for me.",
-          "There is no need to apologise.",
-          "There's no need to reply to this email."
-        ]
-      },
-      {
-        name: "Saying what needs work",
-        r: "Say \"needs\" + -ing, or \"needs to be\" + the third form.",
-        ex: [
-          "This function needs refactoring.",
-          "The tests need updating.",
-          "The certificate needs to be renewed."
-        ]
-      }
-    ],
-    no: [
-      {
-        name: "A rule or a duty",
-        ex: "You must be at your desk by ten.",
-        t: "must"
-      },
-      {
-        name: "A guess about the past",
-        ex: "He is not answering. He must have left.",
-        t: "modal-have"
-      },
-      {
-        name: "It happens sometimes, in general",
-        ex: "The VPN can be slow in the evening.",
-        t: "can"
-      }
-    ]
-  },
   anim: {
     kind: "frames",
     labels: {
@@ -840,12 +755,12 @@ module.exports = {
           ],
           [
             "what",
-            "the cache"
+            "the bulb"
           ]
         ],
         end: ".",
-        say: "It is the cache.",
-        note: "A fact: you have checked. Until you have, a careful engineer uses one of the next four."
+        say: "It is the bulb.",
+        note: "The lamp was dead. With a new bulb, it works: a fact. Before you check, use one of the next four."
       },
       {
         tab: "Sure",
@@ -864,12 +779,12 @@ module.exports = {
           ],
           [
             "what",
-            "the cache"
+            "the bulb"
           ]
         ],
         end: ".",
-        say: "It must be the cache.",
-        note: "A sure guess from the signs: the old price shows only after a deploy. It is not a rule here."
+        say: "It must be the bulb.",
+        note: "A sure guess from the signs: everything else in the room has power. It is not a rule here."
       },
       {
         tab: "Perhaps",
@@ -888,11 +803,11 @@ module.exports = {
           ],
           [
             "what",
-            "the cache"
+            "the bulb"
           ]
         ],
         end: ".",
-        say: "It might be the cache.",
+        say: "It might be the bulb.",
         note: "Possible, not sure. \"may be\" and \"could be\" fit too. Not \"can be\"."
       },
       {
@@ -916,12 +831,12 @@ module.exports = {
           ],
           [
             "what",
-            "the cache"
+            "the bulb"
           ]
         ],
         end: ".",
-        say: "It might not be the cache.",
-        note: "Possibly not. You keep the door open to another cause."
+        say: "It might not be the bulb.",
+        note: "Possibly not. You leave room for another cause."
       },
       {
         tab: "Sure: no",
@@ -940,55 +855,64 @@ module.exports = {
           ],
           [
             "what",
-            "the cache"
+            "the bulb"
           ]
         ],
         end: ".",
-        say: "It can't be the cache.",
-        note: "A sure \"no\": we cleared it an hour ago. Say \"can't be\", which is clearer than \"mustn't be\"."
+        say: "It can't be the bulb.",
+        note: "A sure \"no\": the same bulb works in another lamp. Say \"can't be\", which is clearer than \"mustn't be\"."
       }
     ]
   },
+  uses: [
+    "Sure of something, from the signs",
+    "Sure it is not so",
+    "Not sure: perhaps",
+    "What you expect to happen",
+    "Advice, or the right thing to do",
+    "Telling someone they can skip something",
+    "Saying what needs cleaning, cutting or fixing"
+  ],
   form: [
     [
       "a sure guess",
       "must be",
-      "She must be in a meeting."
+      "The lights are off. They must be asleep."
     ],
     [
       "sure it is not so",
       "can't be",
-      "It can't be the same bug."
+      "This can't be our bus. It's going the other way."
     ],
     [
       "perhaps",
       "may be / might be / could be",
-      "It might be a DNS problem."
+      "Your glasses might be in the car."
     ],
     [
       "what you expect",
       "should / ought to + plain verb",
-      "The build should finish by five."
+      "The rice should be ready in ten minutes."
     ],
     [
       "advice, the right thing",
       "ought to + plain verb",
-      "You ought to tell your manager."
+      "You ought to tell your parents."
     ],
     [
       "advice: not, and questions",
       "shouldn't, Should ...?",
-      "You shouldn't ignore the warning."
+      "You shouldn't ignore that cough. Should I call the doctor?"
     ],
     [
       "no need",
       "needn't + plain verb",
-      "You needn't reply tonight."
+      "You needn't cook tonight."
     ],
     [
       "no need, everywhere",
       "don't need to / don't have to",
-      "You don't need to reply tonight."
+      "You don't need to cook tonight."
     ],
     [
       "he, she, it",
@@ -998,7 +922,7 @@ module.exports = {
     [
       "a thing wants work",
       "needs + -ing / needs to be + third form",
-      "The script needs fixing."
+      "My shirt needs ironing. It needs to be ironed."
     ],
     [
       "no need, in a kind voice",

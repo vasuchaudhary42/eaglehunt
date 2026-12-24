@@ -981,91 +981,6 @@ module.exports = {
       ]
     ]
   },
-  when: {
-    yes: [
-      {
-        name: "Plans, decisions, offers and promises",
-        r: "After want, plan, decide, offer, hope and promise, the second verb takes \"to\". These mostly look ahead to something not done yet.",
-        ex: [
-          "We decided to wait for the client.",
-          "She offered to review my change.",
-          "I hope to meet you soon."
-        ]
-      },
-      {
-        name: "What you enjoy, avoid, finish or keep doing",
-        r: "After enjoy, avoid, finish, keep, mind, suggest and consider, the second verb takes -ing, never \"to\".",
-        ex: [
-          "I enjoy working with this team.",
-          "The build keeps failing.",
-          "I suggest moving the release to Monday."
-        ]
-      },
-      {
-        name: "After for, before, by, without, in, about",
-        r: "After a small word like these (a preposition), a verb always takes -ing.",
-        ex: [
-          "Thanks for helping.",
-          "Please test it before merging.",
-          "I fixed it by clearing the cache."
-        ]
-      },
-      {
-        name: "Closing an email or an interview answer",
-        r: "In \"look forward to\", \"committed to\" and \"open to\", the word \"to\" is a preposition, so -ing follows.",
-        ex: [
-          "I look forward to hearing from you.",
-          "I am open to relocating."
-        ]
-      },
-      {
-        name: "A polite wish for one time",
-        r: "After \"would like\", \"would love\" and \"would prefer\", only \"to\" is right.",
-        ex: [
-          "I would like to join the call.",
-          "I would prefer to discuss this on a call."
-        ]
-      },
-      {
-        name: "An activity as the topic of your sentence",
-        r: "Start with the -ing form. It works like a noun.",
-        ex: [
-          "Deploying on a Friday is risky.",
-          "Testing takes time."
-        ]
-      },
-      {
-        name: "Saying a thing is easy, hard or important",
-        r: "After easy, hard, happy, ready, glad or important, use \"to\" + verb.",
-        ex: [
-          "This bug is easy to miss.",
-          "Happy to help."
-        ]
-      }
-    ],
-    no: [
-      {
-        name: "The meaning changes with the form",
-        ex: "He stopped to check his phone.",
-        t: "try-stop"
-      },
-      {
-        name: "A person stands before the second verb",
-        ex: "I want you to check the logs.",
-        t: "let-make"
-      },
-      {
-        name: "Something that is normal for you now",
-        ex: "I am used to working nights.",
-        t: "used-to"
-      },
-      {
-        name: "Saying why you do something",
-        ex: "I called to confirm the time.",
-        t: "purpose"
-      }
-    ]
-  },
   anim: {
     kind: "frames",
     labels: {
@@ -1094,11 +1009,11 @@ module.exports = {
           ],
           [
             "what",
-            "meet you"
+            "visit my aunt"
           ]
         ],
         end: ".",
-        say: "I hope to meet you.",
+        say: "I hope to visit my aunt.",
         note: "After hope, want, plan and decide comes \"to\" and the plain verb."
       },
       {
@@ -1114,11 +1029,11 @@ module.exports = {
           ],
           [
             "what",
-            "meeting you"
+            "visiting my aunt"
           ]
         ],
         end: ".",
-        say: "I enjoyed meeting you.",
+        say: "I enjoyed visiting my aunt.",
         note: "After enjoy, finish, avoid and suggest, \"to\" goes away and the verb takes -ing."
       },
       {
@@ -1138,23 +1053,23 @@ module.exports = {
           ],
           [
             "what",
-            "meeting you"
+            "visiting my aunt"
           ]
         ],
         end: ".",
-        say: "I look forward to meeting you.",
-        note: "This \"to\" is a preposition, like \"for\", so -ing follows it. Many write \"look forward to meet you\"."
+        say: "I look forward to visiting my aunt.",
+        note: "This \"to\" is a preposition, like \"for\", so -ing follows it. Many write \"look forward to visit\"."
       },
       {
         tab: "without",
         blocks: [
           [
             "who",
-            "he"
+            "I"
           ],
           [
             "verb",
-            "left"
+            "came home"
           ],
           [
             "ask",
@@ -1162,11 +1077,11 @@ module.exports = {
           ],
           [
             "what",
-            "meeting you"
+            "visiting my aunt"
           ]
         ],
         end: ".",
-        say: "He left without meeting you.",
+        say: "I came home without visiting my aunt.",
         note: "After any preposition (without, before, after, for, in, by) the verb takes -ing."
       },
       {
@@ -1174,7 +1089,7 @@ module.exports = {
         blocks: [
           [
             "who",
-            "we"
+            "I"
           ],
           [
             "verb",
@@ -1190,65 +1105,74 @@ module.exports = {
           ],
           [
             "what",
-            "meet you"
+            "visit my aunt"
           ]
         ],
         end: ".",
-        say: "We decided not to meet you.",
-        note: "\"Not\" goes in front of \"to\". Never \"decided to don't meet\"."
+        say: "I decided not to visit my aunt.",
+        note: "\"Not\" goes in front of \"to\". Never \"decided to don't visit\"."
       }
     ]
   },
+  uses: [
+    "Plans, decisions, offers and promises",
+    "What you enjoy, avoid, finish or keep doing",
+    "After for, before, by, without, in, about",
+    "A friendly end to a message",
+    "A polite wish for one time",
+    "An activity as the topic of your sentence",
+    "Saying a thing is easy, hard or important"
+  ],
   form: [
     [
       "after want, need, plan, decide, agree, refuse, manage, offer, expect, hope, promise",
       "to + plain verb",
-      "We decided to wait."
+      "We decided to stay at home."
     ],
     [
       "after enjoy, avoid, finish, mind, suggest, consider, keep, recommend, practise",
       "-ing",
-      "I finished testing the fix."
+      "I finished cooking at eight."
     ],
     [
       "after start, begin, continue, like, love, hate, prefer",
       "-ing or to: almost no change",
-      "It started failing. It started to fail."
+      "The baby started crying. The baby started to cry."
     ],
     [
       "after would like, would love, would prefer",
       "to + plain verb only",
-      "I would like to join."
+      "I would love to visit Kerala."
     ],
     [
       "after a preposition: in, at, for, of, about, before, after, without, by, instead of",
       "-ing",
-      "Thanks for helping."
+      "Thanks for calling."
     ],
     [
       "after look forward to, be used to, object to, be committed to, be open to",
       "-ing: this \"to\" is a preposition",
-      "I look forward to meeting you."
+      "I am used to waking up early."
     ],
     [
       "as the subject of a sentence",
       "-ing",
-      "Testing takes time."
+      "Swimming is good for your back."
     ],
     [
       "after easy, hard, happy, ready, glad, important",
       "to + plain verb",
-      "This bug is easy to miss."
+      "This dish is easy to make."
     ],
     [
       "after be worth, be busy, have trouble, spend time",
       "-ing",
-      "It is worth adding a test."
+      "The old fort is worth visiting."
     ],
     [
       "with not",
       "not to + verb; not + -ing",
-      "We decided not to wait. I suggest not merging yet."
+      "We decided not to go. I suggest not driving at night."
     ]
   ],
   rules: [

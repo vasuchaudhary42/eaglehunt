@@ -920,76 +920,6 @@ module.exports = {
       ]
     ]
   },
-  when: {
-    yes: [
-      {
-        name: "Every sentence about now",
-        r: "In the present the verb changes with its subject. In the past only was and were change.",
-        ex: [
-          "The test fails. The tests fail.",
-          "Meera has access. Meera and Rohan have access.",
-          "The build was slow. The builds were slow."
-        ]
-      },
-      {
-        name: "A long subject in a report or an email",
-        r: "When other words stand between the main word and the verb, look back to the main word.",
-        ex: [
-          "The list of open bugs is long.",
-          "The quality of the reports has improved.",
-          "The details of the release are in the email."
-        ]
-      },
-      {
-        name: "Starting with There, Here or Attached",
-        r: "The verb comes first, so look ahead to the noun.",
-        ex: [
-          "There are two open bugs.",
-          "Here is the link. Here are the logs.",
-          "Attached are the release notes."
-        ]
-      },
-      {
-        name: "Talking about everyone, each one, one of them",
-        r: "These look at one person or thing at a time, so the verb is for one.",
-        ex: [
-          "Everyone is ready for the demo.",
-          "One of the servers is down.",
-          "Each of the modules has its own tests."
-        ]
-      },
-      {
-        name: "Talking about a team, a company or data",
-        r: "It is one unit, so \"is\" is always safe. So is \"is\" with news, information, feedback and software.",
-        ex: [
-          "Our team is small.",
-          "The data is stored in Mumbai.",
-          "The feedback from the client is positive."
-        ]
-      },
-      {
-        name: "Asking a question with be, do or have",
-        r: "The helper verb agrees with the subject that follows it.",
-        ex: [
-          "What are the next steps?",
-          "Does everyone have access?",
-          "Where are the logs?"
-        ]
-      }
-    ],
-    no: [
-      {
-        name: "After does and doesn't: the plain verb, no -s",
-        ex: "Does anyone have the meeting link?",
-        t: "present"
-      },
-      {
-        name: "After will, can, should and must: no change",
-        ex: "She will join at four. They will join at four.",
-        t: "future"
-      }
-    ]
-  },
   anim: {
     kind: "frames",
     labels: {
@@ -1004,7 +934,7 @@ module.exports = {
         blocks: [
           [
             "who",
-            "the list"
+            "the box"
           ],
           [
             "verb",
@@ -1012,23 +942,23 @@ module.exports = {
           ],
           [
             "what",
-            "long"
+            "wet"
           ]
         ],
         end: ".",
-        say: "The list is long.",
-        note: "One list, so \"is\". The verb looks at the main word."
+        say: "The box is wet.",
+        note: "One box, so \"is\". The verb looks at the main word."
       },
       {
-        tab: "of bugs",
+        tab: "of books",
         blocks: [
           [
             "who",
-            "the list"
+            "the box"
           ],
           [
             "small",
-            "of bugs"
+            "of books"
           ],
           [
             "verb",
@@ -1036,23 +966,23 @@ module.exports = {
           ],
           [
             "what",
-            "long"
+            "wet"
           ]
         ],
         end: ".",
-        say: "The list of bugs is long.",
-        note: "\"bugs\" now stands next to the verb, but the main word is still \"list\". So it stays \"is\"."
+        say: "The box of books is wet.",
+        note: "\"books\" now stands next to the verb, but the main word is still \"box\". So it stays \"is\"."
       },
       {
-        tab: "details",
+        tab: "sides",
         blocks: [
           [
             "who",
-            "the details"
+            "the sides"
           ],
           [
             "small",
-            "of the release"
+            "of the box"
           ],
           [
             "verb",
@@ -1060,12 +990,12 @@ module.exports = {
           ],
           [
             "what",
-            "in the email"
+            "wet"
           ]
         ],
         end: ".",
-        say: "The details of the release are in the email.",
-        note: "Now the main word is more than one, so \"are\". Ignore \"of the release\"."
+        say: "The sides of the box are wet.",
+        note: "Now the main word is more than one, so \"are\". Ignore \"of the box\"."
       },
       {
         tab: "One of",
@@ -1076,7 +1006,7 @@ module.exports = {
           ],
           [
             "small",
-            "of the servers"
+            "of the books"
           ],
           [
             "verb",
@@ -1084,12 +1014,12 @@ module.exports = {
           ],
           [
             "what",
-            "down"
+            "wet"
           ]
         ],
         end: ".",
-        say: "One of the servers is down.",
-        note: "The main word is \"one\". A common slip is \"One of the servers are down\"."
+        say: "One of the books is wet.",
+        note: "The main word is \"one\". A common slip is \"One of the books are wet\"."
       },
       {
         tab: "Everyone",
@@ -1104,80 +1034,88 @@ module.exports = {
           ],
           [
             "what",
-            "ready"
+            "upset"
           ]
         ],
         end: ".",
-        say: "Everyone is ready.",
+        say: "Everyone is upset.",
         note: "\"everyone\" looks at one person at a time: is, has, does. Common slips are \"Everyone are\" and \"Everyone have\"."
       }
     ]
   },
+  uses: [
+    "Every sentence about now",
+    "A long subject: the bag of onions",
+    "Starting with There or Here",
+    "Talking about everyone, each one, one of them",
+    "Talking about family, news, money or luggage",
+    "Asking a question with be, do or have"
+  ],
   form: [
     [
       "one person or thing; he, she, it",
       "is, was, has, does, verb + s",
-      "The test fails. Meera has access."
+      "The shop opens at nine. Meera has a car."
     ],
     [
       "more than one; we, you, they",
       "are, were, have, do, plain verb",
-      "The tests fail. They have access."
+      "The shops open at nine. They have a car."
     ],
     [
       "everyone, everybody, someone, nobody, each, every",
       "verb for one",
-      "Everyone is ready. Nobody knows the password."
+      "Everyone is hungry. Nobody knows the way."
     ],
     [
       "people, the police, children",
       "verb for more than one",
-      "People are waiting in the lobby."
+      "People are waiting at the bus stop."
     ],
     [
       "A and B",
       "verb for more than one",
-      "Asha and Rohan are on leave."
+      "Asha and Rohan are at home."
     ],
     [
-      "a long subject: the list of bugs",
+      "a long subject: the list of guests",
       "match the main word (list)",
-      "The list of bugs is long."
+      "The list of guests is long."
     ],
     [
       "one of, each of + plural noun",
       "verb for one",
-      "One of the servers is down."
+      "One of my shoes is missing."
     ],
     [
-      "news, information, feedback, software, data",
+      "news, information, money, luggage, furniture",
       "verb for one",
-      "This information is out of date."
+      "The news is good. Our luggage is here."
     ],
     [
       "a number of / the number of",
       "are / is",
-      "A number of users are affected. The number of users is growing."
+      "A number of shops are closed today. The number of shops is growing."
     ],
     [
       "a lot of, most of, some of, half of",
       "the noun after \"of\" decides",
-      "Most of the code is tested. Most of the tests are green."
+      "Most of the food is ready. Most of the guests are here."
     ],
     [
-      "team, company, management",
+      "family, team, company",
       "is (always safe); British also are",
-      "The team is small. The team are working from home."
+      "My family is small. My family are coming on Sunday."
     ],
     [
       "there, here, attached + be",
       "match the noun that follows",
-      "There are two bugs. Here is the link. Attached are the logs."
+      "There are two eggs. Here is your change. Attached are the photos."
     ],
     [
       "an -ing action as the subject",
       "verb for one",
-      "Testing the APIs takes two days."
+      "Cooking for ten people takes two hours."
     ]
   ],
   rules: [

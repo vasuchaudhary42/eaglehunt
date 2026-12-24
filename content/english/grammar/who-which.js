@@ -3,7 +3,7 @@ module.exports = {
   v: 2,
   id: "who-which",
   name: "Relative clauses: who, which, that, whose",
-  title: "the bug that we fixed; Asha, who leads the team",
+  title: "the man who called; the shoes that I bought",
   level: "core",
   hook: "\"Who\" is for people, \"that\" or \"which\" is for things. The word already stands for the person or thing, so never add he, she, it or them again.",
   use: "For saying which person or thing you mean, or adding a fact about it, inside one sentence.",
@@ -840,81 +840,6 @@ module.exports = {
       ]
     ]
   },
-  when: {
-    yes: [
-      {
-        name: "Saying which person or thing you mean",
-        r: "Add the part straight after the noun, with no commas: \"who\" for a person, \"that\" for a thing. Before another person you can leave the word out.",
-        ex: [
-          "The developer who fixed it is on leave.",
-          "Open the file that has the error.",
-          "The bug we found is small."
-        ]
-      },
-      {
-        name: "An extra fact about someone already named",
-        r: "Put it between commas, with \"who\" or \"which\", never \"that\".",
-        ex: [
-          "Asha, who joined in May, leads the team.",
-          "The search API, which we released last week, is faster."
-        ]
-      },
-      {
-        name: "A comment on what you have just said",
-        r: "Add a comma and \"which\". It stands for the whole idea before it.",
-        ex: [
-          "The build failed again, which means we slip by a day.",
-          "She replied in an hour, which was a nice surprise."
-        ]
-      },
-      {
-        name: "Saying whose it is",
-        r: "Use \"whose\" + noun, for a person, a team or a thing.",
-        ex: [
-          "We called the customers whose payments failed.",
-          "The colleague whose laptop crashed is using mine."
-        ]
-      },
-      {
-        name: "A place, a case or a time",
-        r: "Use \"where\" for a place or a case, \"when\" for a time, and \"why\" after \"the reason\".",
-        ex: [
-          "It fails in cases where the list is empty.",
-          "This is the room where we hold stand-ups."
-        ]
-      },
-      {
-        name: "A number out of a group",
-        r: "After a comma, write \"two of which\" for things and \"most of whom\" for people.",
-        ex: [
-          "We ran 400 tests, 12 of which failed.",
-          "The team has nine engineers, most of whom work remotely."
-        ]
-      }
-    ],
-    no: [
-      {
-        name: "Asking a question with who or which",
-        ex: "Who fixed the login bug?",
-        t: "ask"
-      },
-      {
-        name: "A question inside a sentence",
-        ex: "Do you know who fixed it?",
-        t: "indirect-q"
-      },
-      {
-        name: "A shorter phrase, with -ing or the third form",
-        ex: "The ticket assigned to me is blocked.",
-        t: "ing-clauses"
-      },
-      {
-        name: "Making one part stand out",
-        ex: "It was Meera who found the leak.",
-        t: "emphasis"
-      }
-    ]
-  },
   anim: {
     kind: "frames",
     labels: {
@@ -929,23 +854,23 @@ module.exports = {
         blocks: [
           [
             "who",
-            "the tester"
+            "the girl"
           ],
           [
             "what",
-            "has left"
+            "has gone home"
           ]
         ],
         end: ".",
-        say: "The tester has left.",
-        note: "A full sentence. But which tester?"
+        say: "The girl has gone home.",
+        note: "A full sentence. But which girl?"
       },
       {
         tab: "who",
         blocks: [
           [
             "who",
-            "the tester"
+            "the girl"
           ],
           [
             "small",
@@ -953,23 +878,23 @@ module.exports = {
           ],
           [
             "verb",
-            "found the bug"
+            "baked the cake"
           ],
           [
             "what",
-            "has left"
+            "has gone home"
           ]
         ],
         end: ".",
-        say: "The tester who found the bug has left.",
-        note: "The answer opens up right after the person. \"who\" stands for the tester: never \"who she found\"."
+        say: "The girl who baked the cake has gone home.",
+        note: "The answer opens up right after the person. \"who\" stands for the girl: never \"who she baked\"."
       },
       {
         tab: "that",
         blocks: [
           [
             "who",
-            "the link"
+            "the cake"
           ],
           [
             "small",
@@ -977,43 +902,43 @@ module.exports = {
           ],
           [
             "verb",
-            "Priya shared"
+            "Priya baked"
           ],
           [
             "what",
-            "is broken"
+            "is delicious"
           ]
         ],
         end: ".",
-        say: "The link that Priya shared is broken.",
-        note: "For a thing use \"that\" or \"which\". It stands for the link, so never add \"it\": not \"shared it\"."
+        say: "The cake that Priya baked is delicious.",
+        note: "For a thing use \"that\" or \"which\". It stands for the cake, so never add \"it\": not \"baked it\"."
       },
       {
         tab: "Leave out",
         blocks: [
           [
             "who",
-            "the link"
+            "the cake"
           ],
           [
             "verb",
-            "Priya shared"
+            "Priya baked"
           ],
           [
             "what",
-            "is broken"
+            "is delicious"
           ]
         ],
         end: ".",
-        say: "The link Priya shared is broken.",
-        note: "Another person, Priya, follows, so \"that\" can go. In \"who found the bug\" it is the person and must stay."
+        say: "The cake Priya baked is delicious.",
+        note: "A person, Priya, comes next, so \"that\" can go. In \"who baked the cake\" a verb comes next, so \"who\" must stay."
       },
       {
         tab: "Commas",
         blocks: [
           [
             "who",
-            "Asha,"
+            "Priya,"
           ],
           [
             "small",
@@ -1021,74 +946,82 @@ module.exports = {
           ],
           [
             "verb",
-            "found the bug,"
+            "baked the cake,"
           ],
           [
             "what",
-            "has left"
+            "has gone home"
           ]
         ],
         end: ".",
-        say: "Asha, who found the bug, has left.",
+        say: "Priya, who baked the cake, has gone home.",
         note: "A name already says which person. So the fact is extra: two commas, and \"who\", never \"that\"."
       }
     ]
   },
+  uses: [
+    "Saying which person or thing you mean",
+    "An extra fact about someone already named",
+    "A comment on what you have just said",
+    "Saying whose it is",
+    "A place, a time or a reason",
+    "A number out of a group"
+  ],
   form: [
     [
       "a person",
       "who (or that)",
-      "The developer who fixed it is on leave."
+      "The doctor who treated my father is on leave."
     ],
     [
       "a thing",
       "that or which",
-      "The bug that broke the login is fixed."
+      "The bus that goes to the airport is late."
     ],
     [
       "not the person: often nothing",
       "(who / that / which) + person + verb",
-      "The bug we found is small."
+      "The cake we ordered is ready."
     ],
     [
       "his, her, its, their",
       "whose + noun",
-      "The client whose order failed has called."
+      "The girl whose phone you found is here."
     ],
     [
       "a place, a time, a reason",
       "where, when, why",
-      "This is the room where we hold stand-ups."
+      "This is the school where I studied."
     ],
     [
       "with to, with, on, about",
       "the preposition stays at the end",
-      "This is the team I work with."
+      "These are the friends I travel with."
     ],
     [
       "an extra fact, between commas",
       ", who ... , or , which ... , (never that)",
-      "Asha, who joined in May, leads the team."
+      "Asha, who lives next door, is a nurse."
     ],
     [
       "a comment on the whole idea",
       ", which + verb",
-      "The build failed, which means we slip a day."
+      "The last bus has gone, which means we need a taxi."
     ],
     [
       "a number out of a group",
       "two of which, most of whom",
-      "We found six bugs, two of which are critical."
+      "She has three sons, two of whom live abroad."
     ],
     [
       "formal writing",
       "to whom, with which, in which",
-      "The client to whom I spoke has agreed."
+      "The officer to whom I spoke was helpful."
     ],
     [
       "the thing that",
       "what",
-      "What I need is the log file."
+      "What I need is a good night's sleep."
     ]
   ],
   rules: [

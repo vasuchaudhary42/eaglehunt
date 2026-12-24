@@ -908,86 +908,13 @@ module.exports = {
       ]
     ]
   },
-  when: {
-    yes: [
-      {
-        name: "A status update: what you are doing now",
-        r: "An action in progress as you speak. It has started and has not finished.",
-        ex: [
-          "I'm sharing my screen.",
-          "The build is running.",
-          "We're looking into it."
-        ]
-      },
-      {
-        name: "This week, this sprint, these days",
-        r: "Something true for a short time, even if not at this second.",
-        ex: [
-          "I'm working on the payment module this sprint.",
-          "We're hiring two testers at the moment.",
-          "Farhan is staying with his brother until he finds a flat."
-        ]
-      },
-      {
-        name: "A trend: going up, getting better",
-        r: "A change that is under way, often with get, grow, go up, go down, improve or become.",
-        ex: [
-          "The error rate is going up.",
-          "Our team is growing fast.",
-          "The response time is improving.",
-          "It's getting late."
-        ]
-      },
-      {
-        name: "A meeting, a trip or leave that is fixed",
-        r: "An arrangement that is already made. Say the future time, or the listener hears \"now\".",
-        ex: [
-          "I'm meeting the client tomorrow.",
-          "We are releasing on Friday.",
-          "Priya is taking leave next week."
-        ]
-      },
-      {
-        name: "Something that happens too often",
-        r: "With \"always\" or \"constantly\": it happens very often, more than you expect. Often it shows that you are annoyed.",
-        ex: [
-          "He is always changing the requirements.",
-          "The build is constantly breaking.",
-          "She's always helping the new joiners."
-        ]
-      }
-    ],
-    words: "now, right now, at the moment, today, this week, this sprint, these days, currently. For an arrangement: tomorrow, on Friday, next week.",
-    no: [
-      {
-        name: "Usual, or always true",
-        ex: "The office opens at nine.",
-        t: "present"
-      },
-      {
-        name: "What you know, need, want or own",
-        ex: "I understand the problem now.",
-        t: "present"
-      },
-      {
-        name: "From the past until now, with since or for",
-        ex: "I've been working here since 2021.",
-        t: "have-been-doing"
-      },
-      {
-        name: "A decision made as you speak",
-        ex: "Asha is free at four? Fine, I'll meet her then.",
-        t: "future"
-      }
-    ]
-  },
   anim: {
     kind: "time",
     frames: [
       {
         tab: "Right now",
-        say: "I'm sharing my screen.",
-        note: "It has started and has not finished. \"am\", \"is\" or \"are\" must be there: never \"I sharing\".",
+        say: "I'm cooking dinner.",
+        note: "It has started and has not finished. \"am\", \"is\" or \"are\" must be there: never \"I cooking\".",
         marks: [
           {
             k: "span",
@@ -999,8 +926,8 @@ module.exports = {
       },
       {
         tab: "These days",
-        say: "I'm working on the payment module this week.",
-        note: "Going on for a short time, even if not at this very second. The form is the same.",
+        say: "I'm staying with my parents this week.",
+        note: "Going on for a short time, even if you are out at this very second. The form is the same.",
         marks: [
           {
             k: "span",
@@ -1012,7 +939,7 @@ module.exports = {
       },
       {
         tab: "Usual",
-        say: "The office opens at nine.",
+        say: "The shop opens at nine.",
         note: "What is usual or always true takes the plain verb, not -ing.",
         marks: [
           {
@@ -1025,7 +952,7 @@ module.exports = {
       },
       {
         tab: "Arranged",
-        say: "I'm meeting the client tomorrow.",
+        say: "I'm meeting Asha tomorrow.",
         note: "Arranged already, with a time: the same form can point to the future.",
         marks: [
           {
@@ -1042,8 +969,8 @@ module.exports = {
       },
       {
         tab: "Up to now",
-        say: "I have been working here for two years.",
-        note: "From the past up to now it is \"have been\", not \"am\". Many say \"I am working here since two years\".",
+        say: "I have been living here for two years.",
+        note: "From the past up to now it is \"have been\", not \"am\". Many say \"I am living here since two years\".",
         marks: [
           {
             k: "span",
@@ -1055,31 +982,38 @@ module.exports = {
       }
     ]
   },
+  uses: [
+    "What is happening now",
+    "This week, these days",
+    "Something that is changing: getting better, going up",
+    "A fixed plan: a trip, a visit",
+    "Something that happens too often"
+  ],
   form: [
     [
       "I",
       "am + -ing",
-      "I am testing the fix. (I'm)"
+      "I am cooking dinner. (I'm)"
     ],
     [
       "he, she, it, one person or thing",
       "is + -ing",
-      "Asha is talking to the client. (She's)"
+      "Asha is talking to her mother. (She's)"
     ],
     [
       "you, we, they",
       "are + -ing",
-      "We are moving to a new office. (We're)"
+      "We are waiting for the bus. (We're)"
     ],
     [
       "not",
       "am not, isn't, aren't + -ing",
-      "It isn't working. I'm not coming today."
+      "It isn't raining. I'm not coming today."
     ],
     [
       "question",
       "am, is, are before the person",
-      "Are you using this desk? What are you doing?"
+      "Are you using this chair? What are you doing?"
     ],
     [
       "short answer",
@@ -1089,17 +1023,17 @@ module.exports = {
     [
       "an arrangement",
       "am / is / are + -ing + a future time",
-      "I'm meeting the client tomorrow."
+      "I'm seeing the dentist tomorrow."
     ],
     [
       "spelling: a silent e",
       "drop the e",
-      "write, writing; change, changing"
+      "make, making; drive, driving"
     ],
     [
       "spelling: a short, strong ending",
       "double the last letter",
-      "run, running; commit, committing; debug, debugging"
+      "sit, sitting; run, running; begin, beginning"
     ]
   ],
   rules: [

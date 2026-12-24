@@ -3,7 +3,7 @@ module.exports = {
   v: 2,
   id: "place",
   name: "Prepositions of place and movement",
-  title: "in the room, on the call, at my desk, to the office",
+  title: "in the room, on the table, at the door, to the office",
   level: "core",
   hook: "In a space, on a surface, at a point. Movement takes to, but go home, come here, reach the station and enter the room take nothing.",
   use: "To say where a person or a thing is, where someone is going, and how they travel.",
@@ -925,90 +925,6 @@ module.exports = {
       ]
     ]
   },
-  when: {
-    yes: [
-      {
-        name: "Inside a room, a city or a file",
-        r: "Say \"in\" for the inside of a space: a room, a building, an area, a city, a country. Say it also for what a text holds: in the file, in the logs.",
-        ex: [
-          "Asha is in the meeting room.",
-          "I live in Chennai.",
-          "The details are in the email.",
-          "The error is in the logs."
-        ]
-      },
-      {
-        name: "On a floor, a road or a page",
-        r: "Say \"on\" for a surface or a line: a desk, a wall, a page, a screen, a road, a floor of a building.",
-        ex: [
-          "My laptop is on the desk.",
-          "The diagram is on page two.",
-          "We sit on the third floor.",
-          "The office is on MG Road."
-        ]
-      },
-      {
-        name: "At a desk, an address or an event",
-        r: "Say \"at\" for a point: a door, a desk, a gate, an address with a number, an event. Say at home (never \"in home\"), at work and at the airport.",
-        ex: [
-          "I am at my desk.",
-          "We met at a conference.",
-          "She is at home today.",
-          "The office is at 14 MG Road."
-        ]
-      },
-      {
-        name: "Tools, calls, servers and repos",
-        r: "Online, a platform, a device or a line takes \"on\". A container of content takes \"in\".",
-        ex: [
-          "I will share it on Slack.",
-          "The price is on the website.",
-          "The link is in the channel.",
-          "The fix is in production."
-        ]
-      },
-      {
-        name: "Saying how you are travelling",
-        r: "Say \"on\" for a bus, a train, a flight and the metro, and \"in\" for a car, a cab or an auto. For how you travel, say \"by\" with no article: by metro, not \"by the metro\".",
-        ex: [
-          "I am on the bus.",
-          "I am in a cab, ten minutes away.",
-          "I come to work by metro.",
-          "She came on foot."
-        ]
-      },
-      {
-        name: "Going somewhere, or sending something",
-        r: "Movement to a place or a person takes \"to\".",
-        ex: [
-          "I go to the office by metro.",
-          "Please send the file to me.",
-          "They moved to Germany."
-        ]
-      },
-      {
-        name: "Pointing at something on a screen",
-        r: "Say at the top and at the bottom, on the left and on the right, in the middle and in the corner.",
-        ex: [
-          "The search box is at the top of the page.",
-          "The menu is on the left.",
-          "Click the icon in the top right corner."
-        ]
-      }
-    ],
-    no: [
-      {
-        name: "A time, not a place",
-        ex: "The call is at 9:30 on Monday.",
-        t: "in-on-at"
-      },
-      {
-        name: "The preposition belongs to the verb",
-        ex: "It depends on the client.",
-        t: "verb-with"
-      }
-    ]
-  },
   anim: {
     kind: "frames",
     labels: {
@@ -1035,11 +951,11 @@ module.exports = {
           ],
           [
             "what",
-            "the office"
+            "the airport"
           ]
         ],
         end: ".",
-        say: "I went to the office.",
+        say: "I went to the airport.",
         note: "Movement to a place takes \"to\"."
       },
       {
@@ -1075,12 +991,12 @@ module.exports = {
           ],
           [
             "what",
-            "the office"
+            "the airport"
           ]
         ],
         end: ".",
-        say: "I reached the office.",
-        note: "No preposition after reach, enter, attend or visit. Many say \"I reached to office\"."
+        say: "I reached the airport.",
+        note: "No preposition after reach, enter, attend or visit. Many say \"I reached to airport\"."
       },
       {
         tab: "arrive",
@@ -1099,11 +1015,11 @@ module.exports = {
           ],
           [
             "what",
-            "the office"
+            "the airport"
           ]
         ],
         end: ".",
-        say: "I arrived at the office.",
+        say: "I arrived at the airport.",
         note: "\"arrive\" takes \"at\" for a building and \"in\" for a city. Never \"arrived to\"."
       },
       {
@@ -1115,7 +1031,7 @@ module.exports = {
           ],
           [
             "verb",
-            "work"
+            "live"
           ],
           [
             "small",
@@ -1123,55 +1039,64 @@ module.exports = {
           ],
           [
             "what",
-            "Bengaluru"
+            "Nagpur"
           ]
         ],
         end: ".",
-        say: "I work in Bengaluru.",
-        note: "A city is a space you are inside, so \"in\". Many say \"at Bengaluru\"."
+        say: "I live in Nagpur.",
+        note: "A city is a space you are inside, so \"in\". Many say \"at Nagpur\"."
       }
     ]
   },
+  uses: [
+    "Inside a room, a city or a bag",
+    "On a floor, a road or a page",
+    "At a door, an address or an event",
+    "Phones, calls, apps and websites",
+    "Saying how you are travelling",
+    "Going somewhere, or sending something",
+    "Pointing at something on a page or a form"
+  ],
   form: [
     [
       "inside a space",
       "in",
-      "in the room, in the building, in Pune, in India"
+      "in the kitchen, in the fridge, in Pune, in India"
     ],
     [
       "a surface or a line",
       "on",
-      "on the desk, on the wall, on the third floor, on MG Road"
+      "on the table, on the wall, on the third floor, on MG Road"
     ],
     [
       "a point, an address, an event",
       "at",
-      "at the door, at my desk, at 14 MG Road, at a conference"
+      "at the door, at the bus stop, at 14 MG Road, at a wedding"
     ],
     [
       "fixed phrases",
       "at",
-      "at home, at work, at the office, at the airport"
+      "at home, at work, at school, at the airport"
     ],
     [
       "a platform, a device, a line",
       "on",
-      "on Slack, on the website, on the server, on a call"
+      "on WhatsApp, on the website, on my phone, on a call"
     ],
     [
       "a container of content",
       "in",
-      "in the channel, in the app, in the repo, in an email, in a meeting"
+      "in the family group, in the app, in the photo, in an email"
     ],
     [
       "transport",
       "on a bus, train, flight; in a car or cab; by bus",
-      "I am on the train. I came by bus."
+      "I am on the bus. She is in a cab. We came by car."
     ],
     [
       "movement",
       "to",
-      "I go to the office. Send it to me."
+      "I go to the temple every morning. Send it to me."
     ],
     [
       "movement, no preposition",
@@ -1181,7 +1106,7 @@ module.exports = {
     [
       "verbs with no preposition",
       "reach, enter, visit, attend, leave",
-      "reach the office, enter the room"
+      "reach the hospital, enter the room"
     ],
     [
       "arrive",
@@ -1191,12 +1116,12 @@ module.exports = {
     [
       "going inside, coming out, starting point",
       "into, out of, from",
-      "Copy it into the folder. I am calling from Kochi."
+      "Put it into the bag. Take it out of the box. I am calling from Kochi."
     ],
     [
-      "on a screen or a page",
+      "on a page or a form",
       "at the top / bottom, on the left / right, in the corner",
-      "The button is at the top, on the right."
+      "Sign at the bottom, on the right."
     ]
   ],
   rules: [

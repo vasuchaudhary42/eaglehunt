@@ -892,88 +892,6 @@ module.exports = {
       ]
     ]
   },
-  when: {
-    yes: [
-      {
-        name: "One of many, or the first mention",
-        r: "Say \"a\" or \"an\". The listener cannot yet tell which one you mean.",
-        ex: [
-          "We need a tester.",
-          "I found a bug.",
-          "Can you send me a report?"
-        ]
-      },
-      {
-        name: "Saying what a person or a thing is",
-        r: "A job, and what a thing is, take \"a\" or \"an\".",
-        ex: [
-          "Farhan is an architect.",
-          "It is a bug, not a feature.",
-          "I work as a backend developer."
-        ]
-      },
-      {
-        name: "You have already mentioned it",
-        r: "Say \"the\": the listener now knows which one you mean.",
-        ex: [
-          "I found a bug. The bug is in the payment flow.",
-          "We hired a tester and two developers. The tester starts on Monday."
-        ]
-      },
-      {
-        name: "There is only one around you both",
-        r: "Say \"the\" for the one in your project: the server, the client, the backend, the build. Also for the one in the world: the internet, the cloud, the market.",
-        ex: [
-          "Please restart the server.",
-          "The client called this morning.",
-          "The build is red again.",
-          "I found the answer on the internet."
-        ]
-      },
-      {
-        name: "The words around the noun leave only one",
-        r: "Say \"the\" with same, only, first, last, next, latest, main, best and biggest. But say \"last week\" and \"next week\", with no \"the\". An \"of\" phrase or a \"that\" part often does it too.",
-        ex: [
-          "We use the same database.",
-          "Please install the latest version.",
-          "What is the status of the release?",
-          "I fixed the bug that Asha reported."
-        ]
-      },
-      {
-        name: "Things in general",
-        r: "Use nothing before a plural or an uncountable noun. With \"the\", you would mean some known ones.",
-        ex: [
-          "Bugs are normal.",
-          "Code review takes time.",
-          "I like coffee.",
-          "Feedback helps a new developer."
-        ]
-      },
-      {
-        name: "Titles, commit messages, bullet points and notes",
-        r: "These drop a, an and the on purpose. A full sentence keeps them, in an email, a document or speech.",
-        ex: [
-          "Commit message: Fix login bug",
-          "Email: I have fixed the login bug.",
-          "Ticket title: Add retry to payment client",
-          "Stand-up: I added a retry to the payment client."
-        ]
-      }
-    ],
-    no: [
-      {
-        name: "A rough amount: some, any, a few",
-        ex: "I have some questions.",
-        t: "much-many"
-      },
-      {
-        name: "A mass noun such as feedback or advice",
-        ex: "She gave me good advice.",
-        t: "nouns"
-      }
-    ]
-  },
   anim: {
     kind: "frames",
     labels: {
@@ -992,7 +910,7 @@ module.exports = {
           ],
           [
             "verb",
-            "found"
+            "bought"
           ],
           [
             "small",
@@ -1000,12 +918,12 @@ module.exports = {
           ],
           [
             "what",
-            "bug"
+            "shirt"
           ]
         ],
         end: ".",
-        say: "I found a bug.",
-        note: "A singular noun cannot stand alone. New to the listener, it takes \"a\"."
+        say: "I bought a shirt.",
+        note: "One thing you can count cannot stand alone. New to the listener, it takes \"a\"."
       },
       {
         tab: "Known",
@@ -1016,7 +934,7 @@ module.exports = {
           ],
           [
             "verb",
-            "fixed"
+            "washed"
           ],
           [
             "small",
@@ -1024,12 +942,12 @@ module.exports = {
           ],
           [
             "what",
-            "bug"
+            "shirt"
           ]
         ],
         end: ".",
-        say: "I fixed the bug.",
-        note: "Now we both know which bug, so \"a\" becomes \"the\"."
+        say: "I washed the shirt.",
+        note: "Now we both know which shirt, so \"a\" becomes \"the\"."
       },
       {
         tab: "Only one",
@@ -1040,7 +958,7 @@ module.exports = {
           ],
           [
             "verb",
-            "restarted"
+            "locked"
           ],
           [
             "small",
@@ -1048,12 +966,12 @@ module.exports = {
           ],
           [
             "what",
-            "server"
+            "front door"
           ]
         ],
         end: ".",
-        say: "I restarted the server.",
-        note: "Our project has one server that we both mean, so it is \"the\" from the first mention."
+        say: "I locked the front door.",
+        note: "The house has one front door, so it is \"the\" from the first time you say it."
       },
       {
         tab: "In general",
@@ -1064,16 +982,16 @@ module.exports = {
           ],
           [
             "verb",
-            "fix"
+            "like"
           ],
           [
             "what",
-            "bugs"
+            "mangoes"
           ]
         ],
         end: ".",
-        say: "I fix bugs.",
-        note: "Bugs in general, more than one: the article goes away."
+        say: "I like mangoes.",
+        note: "Mangoes in general, more than one: the small word goes away."
       },
       {
         tab: "A name",
@@ -1084,69 +1002,77 @@ module.exports = {
           ],
           [
             "verb",
-            "use"
+            "love"
           ],
           [
             "what",
-            "Jira"
+            "Mumbai"
           ]
         ],
         end: ".",
-        say: "I use Jira.",
-        note: "A name stands alone. But \"the Jira board\": there the article belongs to \"board\"."
+        say: "I love Mumbai.",
+        note: "A name stands alone. But \"the Mumbai train\": there \"the\" belongs to \"train\"."
       }
     ]
   },
+  uses: [
+    "One of many, or the first time you say it",
+    "Saying what a person or a thing is",
+    "You have already mentioned it",
+    "There is only one around you both",
+    "Things in general",
+    "Notes and lists"
+  ],
   form: [
     [
       "Step 1. Do we both know which one?",
       "the",
-      "The build failed. Please restart the server."
+      "The bus is late. Please close the door."
     ],
     [
       "Step 2. If not: is it one thing you can count?",
       "a / an",
-      "I found a bug. We need an owner."
+      "I need a pen. We saw an accident."
     ],
     [
       "Step 3. If not: a plural or an uncountable noun",
       "nothing (or some)",
-      "Bugs are normal. I need some feedback."
+      "Mangoes are sweet. I need some help."
     ],
     [
-      "a name: person, company, tool, city, language",
+      "a name: person, company, city, language",
       "nothing",
-      "Meera uses Jira at Infosys in Pune."
+      "Meera lives in Pune and works at Infosys."
     ],
     [
       "a name before an ordinary noun",
       "the or a, for the noun",
-      "the Jira board, a Jira ticket, the Pune office"
+      "the Pune train, a Samsung phone, the Delhi road"
     ],
     [
       "before a vowel sound",
       "an",
-      "an hour, an error, an MBA, an API, an 8-hour shift"
+      "an hour, an egg, an umbrella, an old car, an 8-hour journey"
     ],
     [
       "before any other sound",
       "a",
-      "a user, a UI, a URL, a one-time password"
+      "a university, a uniform, a one-way street, a European city"
     ],
     [
       "a job, or what something is",
       "a / an",
-      "I am a developer. It is an open-source tool."
+      "My mother is a teacher. It is a good school."
     ],
     [
       "same, only, first, last, next, latest, best",
       "the",
-      "the same issue, the first step, the latest version"
+      "the same shop, the first house, the best mango"
     ],
     [
       "office, bank, airport, station, gym",
       "the",
-      "in the office, to the airport"
+      "at the bank, to the airport"
     ],
     [
       "home, work, school, college, bed",
@@ -1156,12 +1082,12 @@ module.exports = {
     [
       "fixed phrases",
       "nothing",
-      "in production, on leave, on call, by email, at night, have lunch"
+      "by bus, on foot, on holiday, at night, have lunch"
     ],
     [
-      "titles, commit messages, bullet points",
+      "notes, signs and lists",
       "nothing, on purpose",
-      "Fix login bug. Add retry to payment client."
+      "Lost: black bag. Milk, bread, eggs."
     ]
   ],
   rules: [

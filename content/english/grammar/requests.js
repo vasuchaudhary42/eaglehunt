@@ -808,83 +808,6 @@ module.exports = {
       ]
     ]
   },
-  when: {
-    yes: [
-      {
-        name: "Asking someone to do something",
-        r: "Say \"Can you\" to a teammate, \"Could you\" to anyone and \"Could you please\" to a client. For a real favour, say \"Would you mind\" + -ing.",
-        ex: [
-          "Can you rerun the job?",
-          "Could you approve the access request by Thursday?",
-          "Could you please confirm the delivery date?",
-          "Would you mind sharing the logs?"
-        ]
-      },
-      {
-        name: "A big favour, or a senior person",
-        r: "Match the size of the ask. A big favour, a senior person or a client needs a longer, softer form.",
-        ex: [
-          "Would you be able to share the test data by Monday?",
-          "I was wondering if you could introduce me to the platform team.",
-          "Can you pass me the charger? (a small ask needs no more)"
-        ]
-      },
-      {
-        name: "Asking for a thing",
-        r: "Say \"Could I have\" or \"Can I get\" for a thing, and \"I'd like\" for what you want. \"I want\" and \"Give me\" sound like demands.",
-        ex: [
-          "Could I have the meeting link, please?",
-          "I'd like to take Friday off.",
-          "I'd like a copy of the report."
-        ]
-      },
-      {
-        name: "Asking permission",
-        r: "\"Can I\" is the everyday form, \"Could I\" is more polite, and \"May I\" is formal.",
-        ex: [
-          "Can I use this desk?",
-          "Could I leave at four today?",
-          "May I add one point?"
-        ]
-      },
-      {
-        name: "Offering to do something",
-        r: "Say \"Shall I\" or \"Would you like me to\". A quick offer on the spot is \"I'll\" or \"Let me\".",
-        ex: [
-          "Shall I share my screen?",
-          "Would you like me to send a summary?",
-          "I'll book the room.",
-          "Let me check that for you."
-        ]
-      },
-      {
-        name: "Suggesting an idea",
-        r: "Say \"Let's\", \"Why don't we\" or \"How about\" + -ing. \"We could\" is the softest.",
-        ex: [
-          "Let's start with the open tickets.",
-          "How about moving the demo to Thursday?",
-          "We could try a smaller batch size."
-        ]
-      }
-    ],
-    no: [
-      {
-        name: "An emergency, or a step in a guide",
-        ex: "Rohan, roll back the release now.",
-        t: "imperative"
-      },
-      {
-        name: "Saying what you are able to do",
-        ex: "I can review it after lunch.",
-        t: "can"
-      },
-      {
-        name: "A rule, not a favour",
-        ex: "You need to restart the service after the change.",
-        t: "must"
-      }
-    ]
-  },
   anim: {
     kind: "frames",
     labels: {
@@ -898,16 +821,16 @@ module.exports = {
         blocks: [
           [
             "verb",
-            "send"
+            "water"
           ],
           [
             "what",
-            "me the logs"
+            "my plants"
           ]
         ],
         end: ".",
-        say: "Send me the logs.",
-        note: "An order. Right for steps in a guide, or in an emergency. As a request to a colleague it sounds cold."
+        say: "Water my plants.",
+        note: "An order. Right for steps in a guide, or in an emergency. As a request to a neighbour it sounds cold."
       },
       {
         tab: "Can you",
@@ -918,16 +841,16 @@ module.exports = {
           ],
           [
             "verb",
-            "send"
+            "water"
           ],
           [
             "what",
-            "me the logs"
+            "my plants"
           ]
         ],
         end: "?",
-        say: "Can you send me the logs?",
-        note: "A question: the other person can say no. That is what sounds polite. Fine for teammates and chat."
+        say: "Can you water my plants?",
+        note: "A question: the other person can say no. That is what sounds polite. Fine for friends and family."
       },
       {
         tab: "Could you",
@@ -938,16 +861,16 @@ module.exports = {
           ],
           [
             "verb",
-            "send"
+            "water"
           ],
           [
             "what",
-            "me the logs"
+            "my plants"
           ]
         ],
         end: "?",
-        say: "Could you send me the logs?",
-        note: "The safe choice for anyone: a peer, a manager, a client. \"could\" adds a little distance, and distance sounds polite."
+        say: "Could you water my plants?",
+        note: "The safe choice for anyone: a friend, a neighbour, a stranger. \"could\" adds a little distance, and distance sounds polite."
       },
       {
         tab: "A favour",
@@ -958,16 +881,16 @@ module.exports = {
           ],
           [
             "verb",
-            "sending"
+            "watering"
           ],
           [
             "what",
-            "me the logs"
+            "my plants"
           ]
         ],
         end: "?",
-        say: "Would you mind sending me the logs?",
-        note: "For a real favour. After \"mind\" the action takes -ing: never \"mind to send\"."
+        say: "Would you mind watering my plants?",
+        note: "For a real favour. After \"mind\" the action takes -ing: never \"mind to water\"."
       },
       {
         tab: "Big favour",
@@ -978,79 +901,87 @@ module.exports = {
           ],
           [
             "verb",
-            "send"
+            "water"
           ],
           [
             "what",
-            "me the logs"
+            "my plants"
           ]
         ],
         end: ".",
-        say: "I was wondering if you could send me the logs.",
-        note: "For a big favour, or a senior person you do not know. It is a statement, so it ends with a full stop."
+        say: "I was wondering if you could water my plants.",
+        note: "For a big favour, such as every day for two weeks. It is a statement, so it ends with a full stop."
       }
     ]
   },
+  uses: [
+    "Asking someone to do something",
+    "A big favour, or someone you do not know well",
+    "Asking for a thing in a shop or a café",
+    "Asking permission",
+    "Offering to do something",
+    "Suggesting a plan"
+  ],
   form: [
     [
-      "a teammate, on chat",
+      "a friend or family",
       "Can you + plain verb",
-      "Can you check the build?"
+      "Can you get some milk?"
     ],
     [
       "anyone: the safe choice",
       "Could you + plain verb",
-      "Could you review this by Friday?"
+      "Could you call me back this evening?"
     ],
     [
-      "a client, a formal email",
+      "a bank or a school, a formal email",
       "Could you please + plain verb",
-      "Could you please confirm the date?"
+      "Could you please send me a copy of the bill?"
     ],
     [
       "a real favour",
       "Would you mind + -ing",
-      "Would you mind sharing the logs?"
+      "Would you mind moving your car?"
     ],
     [
       "a big favour",
       "I was wondering if you could + plain verb",
-      "I was wondering if you could review my design."
+      "I was wondering if you could look after our cat next week."
     ],
     [
       "asking for a thing",
       "Could I have / Can I get + thing",
-      "Could I have the link, please?"
+      "Could I have the menu, please?"
     ],
     [
       "what you want",
       "I'd like + thing / + to + plain verb",
-      "I'd like to take Friday off."
+      "I'd like to change my appointment."
     ],
     [
       "offering",
       "Shall I / Would you like me to + plain verb",
-      "Shall I share my screen?"
+      "Shall I carry that bag?"
     ],
     [
       "permission",
       "Can I / Could I / May I + plain verb",
-      "Could I leave at four today?"
+      "Could I leave my bag here?"
     ],
     [
       "permission, softer",
       "Is it OK if I / Do you mind if I + present",
-      "Do you mind if I record the call?"
+      "Do you mind if I open the window?"
     ],
     [
       "suggesting",
       "Let's / Shall we / Why don't we + plain verb",
-      "Why don't we test it on staging first?"
+      "Why don't we eat out tonight?"
     ],
     [
       "suggesting",
       "How about / What about + -ing",
-      "How about moving the demo to Thursday?"
+      "How about going to the beach on Sunday?"
     ],
     [
       "saying yes",

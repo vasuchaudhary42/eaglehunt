@@ -434,6 +434,7 @@
       if (r.more !== undefined && r.more !== true) p.push(`rule ${i + 1}: more is true or left out`);
       plain.push([`rule ${i + 1}`, r.r]);
     });
+    if (t.uses !== undefined && (!Array.isArray(t.uses) || t.uses.length < 2 || t.uses.length > 7 || t.uses.some(x => typeof x !== 'string' || !x.trim() || x.length > 60))) p.push('uses: 2 to 7 short lines, 60 letters at most each');
     if (t.when !== undefined) {
       const w = t.when || {};
       if (!arr(w.yes, 2, 7) || !w.yes.every(x => s(x.name) && s(x.r) && arr(x.ex, 1, 4) && x.ex.every(s))) p.push('when.yes: 2 to 7 uses, each with name, r and 1 to 4 examples');

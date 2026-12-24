@@ -985,77 +985,12 @@ module.exports = {
       ]
     ]
   },
-  when: {
-    yes: [
-      {
-        name: "Giving news: it is done",
-        r: "A past action that matters now: you can see or use the result. No time is said.",
-        ex: [
-          "I've fixed the bug. You can test it now.",
-          "The client has approved the design, so we can start.",
-          "Meera has left. Her desk is empty."
-        ]
-      },
-      {
-        name: "Your experience up to now",
-        r: "What you have done in your life or career, when the time is not said. \"ever\" asks about any time, and \"never\" means at no time.",
-        ex: [
-          "Have you ever used Kafka?",
-          "I've never worked with this client.",
-          "I've led two releases and mentored three juniors.",
-          "\"Have you ever been on call?\" \"Yes, I have. I did it for a year at my last company.\""
-        ]
-      },
-      {
-        name: "How long something has been true",
-        r: "A state that started in the past and is still true, with \"for\" or \"since\": be, know, have, like.",
-        ex: [
-          "I have known Kavita since 2019.",
-          "She has been on this project since March.",
-          "We have had this problem for a week."
-        ]
-      },
-      {
-        name: "A count so far: today, this week, this year",
-        r: "A period that reaches up to now is still open, so it takes have. Once that part of the day is over, use the past simple.",
-        ex: [
-          "I've closed four tickets this week.",
-          "In the last year I've led three releases.",
-          "At 11 am: \"I've had three calls this morning.\"",
-          "At 4 pm: \"I had three calls this morning.\""
-        ]
-      }
-    ],
-    words: "just, already, yet, ever, never, so far, since, for, today, this week, this year, in the last few days.",
-    no: [
-      {
-        name: "A finished time is said",
-        ex: "I fixed it yesterday.",
-        t: "past"
-      },
-      {
-        name: "Asking when",
-        ex: "When did you join the team?",
-        t: "past"
-      },
-      {
-        name: "A job or a company you have left",
-        ex: "I worked at Infosys for three years.",
-        t: "past"
-      },
-      {
-        name: "How long, for an action such as waiting",
-        ex: "I have been waiting since nine.",
-        t: "have-been-doing"
-      }
-    ]
-  },
   anim: {
     kind: "time",
     frames: [
       {
         tab: "I fixed",
-        say: "I fixed the bug yesterday.",
+        say: "I fixed the tap yesterday.",
         note: "A finished time: the past simple. It has no link to now.",
         marks: [
           {
@@ -1067,7 +1002,7 @@ module.exports = {
       },
       {
         tab: "I've fixed",
-        say: "I've fixed the bug. You can test it now.",
+        say: "I've fixed the tap. You can use it now.",
         note: "No time is said. What matters is the result now. With \"yesterday\", go back to \"I fixed\".",
         marks: [
           {
@@ -1084,8 +1019,8 @@ module.exports = {
       },
       {
         tab: "for, since",
-        say: "I have worked here for two years.",
-        note: "Still true, so \"have\", not \"am\". \"for two years\" is the length. \"since 2023\" names the same time by its start.",
+        say: "I have lived here for two years.",
+        note: "Still true, so \"have\", not \"am\". \"for two years\" is the length. \"since the wedding\" can name the same time by its start.",
         marks: [
           {
             k: "span",
@@ -1096,14 +1031,14 @@ module.exports = {
           {
             k: "point",
             at: -2,
-            label: "since 2023"
+            label: "since the wedding"
           }
         ]
       },
       {
         tab: "this week",
-        say: "I've closed four tickets this week.",
-        note: "The week is still open, so \"have\". Last week is finished: \"I closed four tickets last week.\"",
+        say: "I've cooked dinner four times this week.",
+        note: "The week is still open, so \"have\". Last week is finished: \"I cooked dinner four times last week.\"",
         marks: [
           {
             k: "span",
@@ -1120,7 +1055,7 @@ module.exports = {
       },
       {
         tab: "ever",
-        say: "Have you ever used Kubernetes?",
+        say: "Have you ever slept in a tent?",
         note: "Your experience at any time up to now. The time is not said, and \"ever\" asks about all of it.",
         marks: [
           {
@@ -1133,26 +1068,32 @@ module.exports = {
       }
     ]
   },
+  uses: [
+    "Giving news: it is done",
+    "Your experience up to now",
+    "How long something has been true",
+    "A count so far: today, this week, this year"
+  ],
   form: [
     [
       "I, you, we, they",
       "have + third form",
-      "I have finished the report. (I've finished)"
+      "I have finished my lunch. (I've finished)"
     ],
     [
       "he, she, it, one person or thing",
       "has + third form",
-      "Asha has sent the invoice. (Asha's sent)"
+      "Asha has made a cake. (Asha's made)"
     ],
     [
       "not",
       "haven't / hasn't + third form",
-      "He hasn't replied yet."
+      "He hasn't called yet."
     ],
     [
       "question",
       "have / has + person + third form",
-      "Have you tested it? Has the build passed?"
+      "Have you eaten? Has the bus gone?"
     ],
     [
       "short answer",
@@ -1162,7 +1103,7 @@ module.exports = {
     [
       "question word",
       "question word + have / has + person + third form",
-      "What have you built? How long have you known her?"
+      "What have you bought? How long have you known her?"
     ],
     [
       "still true",
@@ -1172,12 +1113,12 @@ module.exports = {
     [
       "third forms to learn first",
       "done, gone, been, seen, sent, written, taken, given, made, told, found, built, led, run",
-      "I have seen this error before."
+      "I have seen this film before."
     ],
     [
       "the thing done comes first",
       "has / have been + third form",
-      "The bug has been fixed. (the topic \"is done, was done\")"
+      "The fridge has been repaired. (the topic \"is done, was done\")"
     ]
   ],
   rules: [

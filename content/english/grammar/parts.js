@@ -1041,44 +1041,6 @@ module.exports = {
       ]
     ]
   },
-  when: {
-    yes: [
-      {
-        name: "Choosing between two forms of one word",
-        r: "Advice or advise, quick or quickly, success or succeed: the place in the sentence tells you which kind of word it needs.",
-        ex: [
-          "Thanks for the advice. Could you advise me on the visa process?",
-          "It was a quick reply. She replied quickly.",
-          "We did not succeed in the first attempt."
-        ]
-      },
-      {
-        name: "Checking a sentence that feels wrong",
-        r: "Find the subject and the verb first. Then check each other word: is it the right kind for its place?",
-        ex: [
-          "Thanks for sharing the logs. (after \"for\": a noun or an -ing form)",
-          "The test failed because the server was down. (two clauses: a conjunction joins them)"
-        ]
-      },
-      {
-        name: "Looking a word up in a dictionary",
-        r: "The labels n, v, adj and adv tell you which kind a word is, so you pick the right entry and the right form.",
-        ex: [
-          "update (n, v): an update, to update",
-          "friendly (adj): a friendly client",
-          "well (adv): She speaks English well."
-        ]
-      },
-      {
-        name: "Reading a rule in this course",
-        r: "Rules use these names: \"an adjective goes before the noun\", \"after a preposition, the verb takes -ing\". Know the names and every rule is short.",
-        ex: [
-          "We need a quick fix. (adjective, then noun)",
-          "She is good at explaining designs. (preposition, then -ing)"
-        ]
-      }
-    ]
-  },
   anim: {
     kind: "frames",
     labels: {
@@ -1099,15 +1061,15 @@ module.exports = {
           ],
           [
             "verb",
-            "tests"
+            "sells"
           ],
           [
             "what",
-            "apps"
+            "flowers"
           ]
         ],
         end: ".",
-        say: "Asha tests apps.",
+        say: "Asha sells flowers.",
         note: "Two nouns and a verb. The nouns name a person and a thing. The verb says what happens."
       },
       {
@@ -1119,7 +1081,7 @@ module.exports = {
           ],
           [
             "verb",
-            "tests"
+            "sells"
           ],
           [
             "what",
@@ -1127,8 +1089,8 @@ module.exports = {
           ]
         ],
         end: ".",
-        say: "She tests them.",
-        note: "A pronoun stands in for a noun we already know: Asha becomes \"she\", and apps become \"them\"."
+        say: "She sells them.",
+        note: "A pronoun stands in for a noun we already know: Asha becomes \"she\", and flowers become \"them\"."
       },
       {
         tab: "Adjective",
@@ -1139,20 +1101,20 @@ module.exports = {
           ],
           [
             "verb",
-            "tests"
+            "sells"
           ],
           [
             "small",
-            "new"
+            "fresh"
           ],
           [
             "what",
-            "apps"
+            "flowers"
           ]
         ],
         end: ".",
-        say: "She tests new apps.",
-        note: "An adjective describes a noun and stands before it. It never takes -s: new apps, not \"news apps\"."
+        say: "She sells fresh flowers.",
+        note: "An adjective describes a noun and stands before it. It never takes -s, even when the noun does."
       },
       {
         tab: "Adverb",
@@ -1163,24 +1125,24 @@ module.exports = {
           ],
           [
             "verb",
-            "tests"
+            "sells"
           ],
           [
             "small",
-            "new"
+            "fresh"
           ],
           [
             "what",
-            "apps"
+            "flowers"
           ],
           [
             "when",
-            "carefully"
+            "cheaply"
           ]
         ],
         end: ".",
-        say: "She tests new apps carefully.",
-        note: "An adverb says how she tests. It comes after the object, never between the verb and the object."
+        say: "She sells fresh flowers cheaply.",
+        note: "An adverb says how she sells. It comes after the object, never between the verb and the object."
       },
       {
         tab: "Preposition",
@@ -1191,32 +1153,43 @@ module.exports = {
           ],
           [
             "verb",
-            "tests"
+            "sells"
           ],
           [
             "small",
-            "new"
+            "fresh"
           ],
           [
             "what",
-            "apps"
+            "flowers"
+          ],
+          [
+            "when",
+            "cheaply"
           ],
           [
             "ask",
-            "on her phone"
+            "at the market"
           ]
         ],
         end: ".",
-        say: "She tests new apps on her phone.",
-        note: "A preposition (on) stands before a noun and links it to the sentence: where, when or with what."
+        say: "She sells fresh flowers cheaply at the market.",
+        note: "A preposition (at) stands before a noun and links it to the sentence: where, when or with what."
       }
     ]
   },
+  uses: [
+    "Choosing between two forms: quick or quickly",
+    "Putting each word in its place",
+    "Checking a sentence that feels wrong",
+    "Looking a word up in a dictionary",
+    "Following a rule in this course"
+  ],
   form: [
     [
       "noun",
       "names a person, place, thing or idea",
-      "Asha, office, laptop, advice"
+      "Asha, kitchen, spoon, advice"
     ],
     [
       "pronoun",
@@ -1226,17 +1199,17 @@ module.exports = {
     [
       "verb",
       "says what someone does or is",
-      "send, test, is, have"
+      "cook, sleep, is, have"
     ],
     [
       "helper verb (auxiliary verb)",
       "stands before the main verb: for questions, \"not\" and tenses",
-      "is testing, has sent, did not go, can join"
+      "is cooking, has eaten, did not go, can swim"
     ],
     [
       "adjective",
       "describes a noun",
-      "a quick fix; the fix was quick"
+      "a hot meal; the meal was hot"
     ],
     [
       "adverb",
@@ -1251,7 +1224,7 @@ module.exports = {
     [
       "preposition",
       "a small word before a noun: place, time or a link",
-      "in the office, at ten, with Rohan"
+      "in the kitchen, at ten, with Rohan"
     ],
     [
       "conjunction",
@@ -1266,12 +1239,12 @@ module.exports = {
     [
       "subject (a job, not a kind)",
       "who or what does it: before the verb",
-      "In \"Meera fixed the bug\": Meera"
+      "In \"Meera opened the door\": Meera"
     ],
     [
       "object (a job, not a kind)",
       "who or what receives it: after the verb",
-      "In \"Meera fixed the bug\": the bug"
+      "In \"Meera opened the door\": the door"
     ]
   ],
   rules: [

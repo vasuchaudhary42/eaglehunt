@@ -969,62 +969,6 @@ module.exports = {
       ]
     ]
   },
-  when: {
-    yes: [
-      {
-        name: "Saying what you did: a stand-up, a report, a CV",
-        r: "The second form, alone, with no helper before it.",
-        ex: [
-          "I sent the build and wrote the release notes.",
-          "I led a team of five from 2021 to 2023.",
-          "We found the cause and built a fix."
-        ]
-      },
-      {
-        name: "After have, has or had",
-        r: "The third form: your news, your experience, or the earlier of two past events.",
-        ex: [
-          "I have seen the logs.",
-          "We have chosen a vendor.",
-          "She had gone home before the call."
-        ]
-      },
-      {
-        name: "Saying what was done to a thing",
-        r: "The third form after is, are, was, were or been.",
-        ex: [
-          "The report was written by Meera.",
-          "The vendor has been paid.",
-          "The server was shut down at midnight."
-        ]
-      },
-      {
-        name: "Asking, or saying no, about the past",
-        r: "After \"did\" and \"didn't\" the verb goes back to the plain form.",
-        ex: [
-          "Did you see my email?",
-          "I didn't know about the change."
-        ]
-      },
-      {
-        name: "Describing a thing: a known issue",
-        r: "The third form also works as a describing word before a noun.",
-        ex: [
-          "a known issue",
-          "a broken build",
-          "a hidden field",
-          "a built-in function"
-        ]
-      }
-    ],
-    no: [
-      {
-        name: "A regular verb: add -ed for both forms",
-        ex: "We tested the fix. We have tested the fix.",
-        t: "past"
-      }
-    ]
-  },
   anim: {
     kind: "frames",
     labels: {
@@ -1048,11 +992,11 @@ module.exports = {
           ],
           [
             "what",
-            "the laptop"
+            "the umbrella"
           ]
         ],
         end: ".",
-        say: "Meera took the laptop.",
+        say: "Meera took the umbrella.",
         note: "The second form stands alone and tells the past. No helper before it."
       },
       {
@@ -1072,11 +1016,11 @@ module.exports = {
           ],
           [
             "what",
-            "the laptop"
+            "the umbrella"
           ]
         ],
         end: ".",
-        say: "Meera has taken the laptop.",
+        say: "Meera has taken the umbrella.",
         note: "After has, have or had comes the third form. Many say \"has took\"."
       },
       {
@@ -1096,11 +1040,11 @@ module.exports = {
           ],
           [
             "what",
-            "the laptop"
+            "the umbrella"
           ]
         ],
         end: "?",
-        say: "Did Meera take the laptop?",
+        say: "Did Meera take the umbrella?",
         note: "\"did\" already holds the past, so the verb goes back to the plain form. Not \"Did Meera took\"."
       },
       {
@@ -1124,11 +1068,11 @@ module.exports = {
           ],
           [
             "what",
-            "the laptop"
+            "the umbrella"
           ]
         ],
         end: ".",
-        say: "Meera didn't take the laptop.",
+        say: "Meera didn't take the umbrella.",
         note: "The same after \"didn't\": the plain verb. Not \"didn't took\"."
       },
       {
@@ -1136,7 +1080,7 @@ module.exports = {
         blocks: [
           [
             "what",
-            "the laptop"
+            "the umbrella"
           ],
           [
             "small",
@@ -1148,76 +1092,83 @@ module.exports = {
           ]
         ],
         end: ".",
-        say: "The laptop was taken.",
+        say: "The umbrella was taken.",
         note: "After was, were, is or been, the third form says what was done to the thing."
       }
     ]
   },
+  uses: [
+    "Saying what you did today",
+    "After have, has or had",
+    "Saying what was done to a thing",
+    "Asking, or saying no, about the past",
+    "Describing a thing: a broken cup, a closed road"
+  ],
   form: [
     [
       "regular, to compare",
-      "work / worked / worked, deploy / deployed / deployed",
-      "I deployed it. I have deployed it."
+      "work / worked / worked, clean / cleaned / cleaned",
+      "I cleaned the kitchen. I have cleaned the kitchen."
     ],
     [
       "all three the same",
       "put, set, reset, shut, cut, split, cast, hit, quit, cost, hurt, let; input, output, broadcast; read (forms two and three are said \"red\")",
-      "I reset the password and put the link in the ticket."
+      "I shut the window and put the milk in the fridge."
     ],
     [
       "two and three the same: -d becomes -t",
       "send / sent, spend / spent, build / built, lend / lent",
-      "We built it in two weeks and sent it on Friday."
+      "We spent a week at the beach and sent Mum some photos."
     ],
     [
       "two and three the same: long \"ee\" becomes short \"e\"",
       "lead / led, feed / fed, meet / met, keep / kept, leave / left, feel / felt, sleep / slept, mean / meant, deal / dealt",
-      "She led the team and kept the notes."
+      "The baby slept well, and we left early."
     ],
     [
       "two and three the same: -ought, -aught",
       "buy / bought, bring / brought, think / thought, teach / taught, catch / caught",
-      "He bought a laptop and brought it to the office."
+      "He bought a cake and brought it to the party."
     ],
     [
       "two and three the same: the rest",
       "have / had, make / made, say / said, pay / paid, hear / heard, tell / told, sell / sold, find / found, hold / held, get / got, lose / lost, win / won, sit / sat, stand / stood, understand / understood, hang / hung, stick / stuck",
-      "I heard the news and told the team."
+      "I lost my wallet, but a neighbour found it."
     ],
     [
       "all different: the third ends in -en",
       "take / took / taken, give / gave / given, write / wrote / written, choose / chose / chosen, speak / spoke / spoken, break / broke / broken, forget / forgot / forgotten, hide / hid / hidden, drive / drove / driven, fall / fell / fallen, eat / ate / eaten, see / saw / seen",
-      "I wrote the tests. I have written the tests."
+      "I broke a cup. I have broken a cup."
     ],
     [
       "all different: -ew, then -own",
       "know / knew / known, grow / grew / grown, throw / threw / thrown, fly / flew / flown, draw / drew / drawn",
-      "The team grew fast. It has grown to forty people."
+      "My son grew fast. He has grown out of his shoes."
     ],
     [
       "regular past, third form in -n",
       "show / showed / shown, prove / proved / proved or proven",
-      "I showed him the demo. I have shown him the demo."
+      "I showed her the photos. I have shown her the photos."
     ],
     [
       "the third goes back to the first",
       "come / came / come, become / became / become, run / ran / run",
-      "The job ran at two. It has run twice today."
+      "My aunt came on Monday. My cousins have come too."
     ],
     [
       "i, a, u",
       "begin / began / begun, ring / rang / rung, drink / drank / drunk, sing / sang / sung, sink / sank / sunk",
-      "The call began at ten. It has already begun."
+      "He drank his milk. He has drunk it all."
     ],
     [
       "three on their own",
       "go / went / gone, do / did / done, be / was, were / been",
-      "I did the review. I have done the review."
+      "I did the dishes. I have done the dishes."
     ],
     [
       "a prefix on a verb you know",
-      "rewrite / rewrote / rewritten, override / overrode / overridden, undo / undid / undone, rebuild / rebuilt, rerun / reran / rerun, resend / resent",
-      "The script has overwritten my changes."
+      "rewrite / rewrote / rewritten, override / overrode / overridden, undo / undid / undone, rebuild / rebuilt, oversleep / overslept, resend / resent",
+      "I have rewritten the shopping list."
     ]
   ],
   rules: [

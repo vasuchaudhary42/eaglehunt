@@ -900,70 +900,6 @@ module.exports = {
       ]
     ]
   },
-  when: {
-    yes: [
-      {
-        name: "Reporting something new: a bug, a delay, a meeting",
-        r: "Bring it in with \"there is\" or \"there are\".",
-        ex: [
-          "There is a problem with the payment page.",
-          "There's a call with the client at four.",
-          "There has been an outage in the Mumbai region."
-        ]
-      },
-      {
-        name: "Asking if something exists or is available",
-        r: "Ask with \"Is there\" or \"Are there\".",
-        ex: [
-          "Is there a canteen in the building?",
-          "Are there any open tickets?",
-          "Is there any update on the ticket?"
-        ]
-      },
-      {
-        name: "Saying how many or how much there is",
-        r: "Use \"there are\" with a number or a plural, and \"there is\" with a mass.",
-        ex: [
-          "There are six people on my team.",
-          "There are two days left.",
-          "There isn't enough time."
-        ]
-      },
-      {
-        name: "Going on about a thing you have just brought in",
-        r: "\"there is\" brings in something new. Once it is known, go on with it, he, she or they.",
-        ex: [
-          "There is a bug on the page. It is in the search box.",
-          "There is a new joiner on our team. She is from Kochi."
-        ]
-      },
-      {
-        name: "The time, the day, the weather, a distance",
-        r: "Use \"it\", not \"there\".",
-        ex: [
-          "It is ten o'clock.",
-          "It is a long way to the client site.",
-          "It is raining, so I will be late."
-        ]
-      },
-      {
-        name: "Saying what a place or a moment was like",
-        r: "\"It\" takes a describing word (noisy, late). \"There\" brings in a thing (noise, a delay).",
-        ex: [
-          "It was noisy in the office.",
-          "There was a lot of noise in the office.",
-          "There is a lot of traffic today. (not \"It is a lot of traffic\")"
-        ]
-      }
-    ],
-    no: [
-      {
-        name: "Saying where a known thing is",
-        ex: "The design document is in the shared drive.",
-        t: "place"
-      }
-    ]
-  },
   anim: {
     kind: "frames",
     labels: {
@@ -988,15 +924,15 @@ module.exports = {
           ],
           [
             "what",
-            "a bug"
+            "a lizard"
           ],
           [
             "when",
-            "on the page"
+            "in the kitchen"
           ]
         ],
         end: ".",
-        say: "There is a bug on the page.",
+        say: "There is a lizard in the kitchen.",
         note: "To say that something exists, start with \"there is\". The thing comes after it."
       },
       {
@@ -1012,16 +948,16 @@ module.exports = {
           ],
           [
             "what",
-            "two bugs"
+            "two lizards"
           ],
           [
             "when",
-            "on the page"
+            "in the kitchen"
           ]
         ],
         end: ".",
-        say: "There are two bugs on the page.",
-        note: "Look at the thing: more than one, so \"are\". Many say \"Two bugs are there on the page\"."
+        say: "There are two lizards in the kitchen.",
+        note: "Look at the thing: more than one, so \"are\". Many say \"Two lizards are there in the kitchen\"."
       },
       {
         tab: "Ask it",
@@ -1036,15 +972,15 @@ module.exports = {
           ],
           [
             "what",
-            "any bugs"
+            "any lizards"
           ],
           [
             "when",
-            "on the page"
+            "in the kitchen"
           ]
         ],
         end: "?",
-        say: "Are there any bugs on the page?",
+        say: "Are there any lizards in the kitchen?",
         note: "The two words change places. In a question, \"any\" is the usual word."
       },
       {
@@ -1064,16 +1000,16 @@ module.exports = {
           ],
           [
             "what",
-            "bugs"
+            "lizards"
           ],
           [
             "when",
-            "on the page"
+            "in the kitchen"
           ]
         ],
         end: ".",
-        say: "There are no bugs on the page.",
-        note: "\"no\" stands before the thing. Never \"no any bugs\"."
+        say: "There are no lizards in the kitchen.",
+        note: "\"no\" stands before the thing. Never \"no any lizards\"."
       },
       {
         tab: "Then \"it\"",
@@ -1088,25 +1024,33 @@ module.exports = {
           ],
           [
             "when",
-            "in the search box"
+            "behind the fridge"
           ]
         ],
         end: ".",
-        say: "It is in the search box.",
-        note: "\"there is\" brings in something new. Once we know the bug, \"there\" gives way to \"it\"."
+        say: "It is behind the fridge.",
+        note: "\"there is\" brings in something new. Once we know about the lizard, \"there\" gives way to \"it\"."
       }
     ]
   },
+  uses: [
+    "Telling someone something new: a power cut, a sale",
+    "Asking if something exists or is available",
+    "Saying how many or how much there is",
+    "Going on about a thing you have just brought in",
+    "The time, the day, the weather, a distance",
+    "Saying what a place or a moment was like"
+  ],
   form: [
     [
       "one thing",
       "there is",
-      "There is a bug on the login page. (There's)"
+      "There is a chemist near my house. (There's)"
     ],
     [
       "more than one",
       "there are",
-      "There are two meetings today."
+      "There are two banks on this road."
     ],
     [
       "something uncountable",
@@ -1116,47 +1060,47 @@ module.exports = {
     [
       "not",
       "there isn't a, there aren't any; there is no, there are no",
-      "There isn't any time. There are no errors."
+      "There isn't any milk. There are no eggs."
     ],
     [
       "question",
       "is there, are there",
-      "Is there a meeting today?"
+      "Is there a toilet here?"
     ],
     [
       "how many",
       "how many + thing + are there",
-      "How many tickets are there?"
+      "How many people are there in your family?"
     ],
     [
       "past",
       "there was, there were",
-      "There was a power cut. There were two errors."
+      "There was a power cut. There were long queues."
     ],
     [
       "future, or perhaps",
       "there will be, there might be",
-      "There will be a break at four. There might be a delay."
+      "There will be food at the party. There might be a delay."
     ],
     [
       "news up to now",
       "there has been, there have been",
-      "There has been an outage."
+      "There has been an accident."
     ],
     [
       "a thing already known",
       "it, he, she, they",
-      "There is a bug. It is on the login page."
+      "There is a cat outside. It is under the car."
     ],
     [
       "time, weather, distance",
       "it is",
-      "It is six o'clock. It is hot. It is two kilometres to the office."
+      "It is six o'clock. It is hot. It is two kilometres to the market."
     ],
     [
       "giving or showing something",
       "here is, here are",
-      "Here's the link. Here are the logs."
+      "Here's your change. Here are the keys."
     ]
   ],
   rules: [

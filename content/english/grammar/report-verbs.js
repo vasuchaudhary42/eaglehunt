@@ -834,70 +834,6 @@ module.exports = {
       ]
     ]
   },
-  when: {
-    yes: [
-      {
-        name: "A meeting summary or minutes",
-        r: "\"said\" is always right, but it tells the reader nothing more. A sharper verb shows what the words were for: agreed, confirmed, promised, refused.",
-        ex: [
-          "\"Yes, it is done.\" He confirmed that it was done.",
-          "The vendor agreed to reduce the price.",
-          "It was agreed that QA would own the test plan."
-        ]
-      },
-      {
-        name: "Passing on a reminder, a warning or advice",
-        r: "Use remind, warn, advise or ask + person + \"to\" + verb.",
-        ex: [
-          "\"Do not forget the invoice.\" She reminded me to send the invoice.",
-          "She warned us not to click the link."
-        ]
-      },
-      {
-        name: "Passing on an idea",
-        r: "Use suggest, recommend or propose + -ing, or + \"that\" + person + plain verb. Never a person + \"to\".",
-        ex: [
-          "He suggested restarting the router.",
-          "I suggested that we move the demo."
-        ]
-      },
-      {
-        name: "Reporting thanks, an apology or a complaint",
-        r: "The verb brings its own small word, and -ing follows: apologise for, thank someone for, complain about.",
-        ex: [
-          "She apologised for joining late.",
-          "He thanked the team for staying back."
-        ]
-      },
-      {
-        name: "Your own ask or offer in an email",
-        r: "The same patterns work with \"I\": I suggest + -ing, I recommend that we, I apologise for, I can confirm that.",
-        ex: [
-          "I suggest moving the call to Thursday.",
-          "I recommend that we take a backup first.",
-          "I apologise for the late reply.",
-          "I can confirm that the payment has cleared."
-        ]
-      }
-    ],
-    no: [
-      {
-        name: "The plain report, with said, told or asked",
-        ex: "He said that the build was ready.",
-        t: "said-told"
-      },
-      {
-        name: "Saying what you want from someone",
-        ex: "I want you to review this today.",
-        t: "let-make"
-      },
-      {
-        name: "Asking the person directly and politely",
-        ex: "Could you send me the logs?",
-        t: "requests"
-      }
-    ]
-  },
   anim: {
     kind: "frames",
     labels: {
@@ -925,11 +861,11 @@ module.exports = {
           ],
           [
             "what",
-            "extend the deadline"
+            "sell the car"
           ]
         ],
         end: ".",
-        say: "She agreed to extend the deadline.",
+        say: "She agreed to sell the car.",
         note: "agree, offer, promise, refuse: \"to\" and the plain verb, with no person."
       },
       {
@@ -953,11 +889,11 @@ module.exports = {
           ],
           [
             "what",
-            "extend the deadline"
+            "sell the car"
           ]
         ],
         end: ".",
-        say: "She reminded me to extend the deadline.",
+        say: "She reminded me to sell the car.",
         note: "remind, ask, tell, advise, warn: the person comes in before \"to\"."
       },
       {
@@ -973,11 +909,11 @@ module.exports = {
           ],
           [
             "what",
-            "extending the deadline"
+            "selling the car"
           ]
         ],
         end: ".",
-        say: "She suggested extending the deadline.",
+        say: "She suggested selling the car.",
         note: "suggest, recommend, admit, deny: \"to\" goes away and the verb takes -ing. Never \"suggested me to\"."
       },
       {
@@ -997,11 +933,11 @@ module.exports = {
           ],
           [
             "what",
-            "extending the deadline"
+            "selling the car"
           ]
         ],
         end: ".",
-        say: "She apologised for extending the deadline.",
+        say: "She apologised for selling the car.",
         note: "Some verbs bring a small word, and -ing follows it: apologise for, insist on, thank you for."
       },
       {
@@ -1017,7 +953,7 @@ module.exports = {
           ],
           [
             "what",
-            "the delay"
+            "the problem"
           ],
           [
             "small",
@@ -1029,66 +965,73 @@ module.exports = {
           ]
         ],
         end: ".",
-        say: "She explained the delay to me.",
+        say: "She explained the problem to me.",
         note: "explain, mention, describe: the thing first, then \"to\" and the person. Many say \"explained me\"."
       }
     ]
   },
+  uses: [
+    "What was agreed, at home or at a meeting",
+    "Passing on a reminder, a warning or advice",
+    "Passing on an idea",
+    "Reporting thanks, an apology or a complaint",
+    "Your own request or offer in a message"
+  ],
   form: [
     [
       "agree, offer, promise, refuse, threaten",
       "to + plain verb",
-      "She agreed to extend the deadline."
+      "She agreed to lend me her car."
     ],
     [
       "ask, tell, remind, advise, warn, invite, encourage, persuade",
       "person + (not) to + plain verb",
-      "He reminded me to renew the licence."
+      "He reminded me to take my medicine."
     ],
     [
       "suggest, recommend, propose, admit, deny, mention",
       "-ing",
-      "She suggested moving the demo."
+      "She suggested eating out."
     ],
     [
       "suggest, recommend, propose, insist",
       "that + person + plain verb",
-      "I suggested that we wait."
+      "I suggested that he see a doctor."
     ],
     [
       "apologise for, insist on, object to, complain about",
       "small word + -ing",
-      "He apologised for missing the call."
+      "He apologised for coming late."
     ],
     [
       "thank, congratulate, blame, accuse",
       "person + for / on / for / of + -ing",
-      "They thanked us for staying late."
+      "They thanked us for helping with the wedding."
     ],
     [
       "say, explain, mention, confirm, admit, deny, agree, complain",
       "that + sentence",
-      "She confirmed that the payment had cleared."
+      "She confirmed that the parcel had arrived."
     ],
     [
       "tell, inform, assure, remind, notify, convince",
       "person + that + sentence",
-      "He informed us that the office was closed."
+      "The school informed us that Monday was a holiday."
     ],
     [
       "explain, describe, mention, suggest, recommend, report",
       "thing + to + person",
-      "She explained the delay to the client."
+      "She explained the problem to the plumber."
     ],
     [
       "ask, explain, confirm, check",
       "if / whether / question word + normal order",
-      "He explained why the build had failed."
+      "He explained how the washing machine worked."
     ],
     [
-      "in minutes",
+      "in the notes of a meeting",
       "It was agreed that ...; We were asked to ...",
-      "It was agreed that QA would own the test plan."
+      "It was agreed that the lift would be repaired."
     ]
   ],
   rules: [

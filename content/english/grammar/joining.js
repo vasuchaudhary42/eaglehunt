@@ -767,86 +767,6 @@ module.exports = {
       ]
     ]
   },
-  when: {
-    yes: [
-      {
-        name: "Adding one more point",
-        r: "Say \"and\" inside the sentence. In a report, start a new sentence with \"In addition,\".",
-        ex: [
-          "I fixed the bug and added a test.",
-          "I fixed the bug. In addition, I added a test."
-        ]
-      },
-      {
-        name: "A contrast, or a surprise",
-        r: "Say \"but\", or put \"although\" at the head of one half. \"even though\" is stronger, and \"However,\" starts a new sentence.",
-        ex: [
-          "The fix is ready, but it is not tested.",
-          "Although the deadline was tight, we delivered on time.",
-          "The fix works. However, it needs more testing."
-        ]
-      },
-      {
-        name: "Giving a reason",
-        r: "Say \"because\" before a full sentence, and \"because of\" before a noun.",
-        ex: [
-          "We were late because the build failed.",
-          "We were late because of the build failure."
-        ]
-      },
-      {
-        name: "Giving a result",
-        r: "Say \"so\" inside the sentence. In a report, start a new sentence with \"Therefore,\" or \"As a result,\".",
-        ex: [
-          "The tests passed, so we released it.",
-          "The disk filled up. As a result, the backup failed."
-        ]
-      },
-      {
-        name: "Comparing two options",
-        r: "Say \"while\" or \"whereas\" inside one sentence. In a new sentence, say \"On the other hand,\".",
-        ex: [
-          "The old service is in Java, whereas the new one is in Go.",
-          "A queue is safer. On the other hand, it adds one more component."
-        ]
-      },
-      {
-        name: "Talk and chat, or a report",
-        r: "In speech and chat, say \"and\", \"but\", \"so\" and \"also\". Keep \"however\", \"therefore\", \"moreover\" and \"hence\" for reports and formal email, where they are at home.",
-        ex: [
-          "Stand-up: The build is green, so I will merge today.",
-          "Report: All tests passed. Therefore, the release can go ahead.",
-          "Chat: Also, the staging data is two weeks old."
-        ]
-      },
-      {
-        name: "Moving your talk along",
-        r: "In speech, \"so\" opens a new point and \"anyway\" goes back to the main point. \"actually\" corrects or surprises, so do not start every sentence with it.",
-        ex: [
-          "So, yesterday I finished the migration.",
-          "Anyway, the fix is in review now.",
-          "\"Is the bug in the app?\" \"Actually, it is in the API.\""
-        ]
-      }
-    ],
-    no: [
-      {
-        name: "Why you do something: a purpose",
-        ex: "I called to ask about the invoice.",
-        t: "purpose"
-      },
-      {
-        name: "One action timed against another",
-        ex: "I'll merge it as soon as the tests pass.",
-        t: "time-clauses"
-      },
-      {
-        name: "A condition",
-        ex: "If the build fails, I will tell you.",
-        t: "if"
-      }
-    ]
-  },
   anim: {
     kind: "frames",
     labels: {
@@ -860,7 +780,7 @@ module.exports = {
         blocks: [
           [
             "what",
-            "the fix works,"
+            "the shoes look nice,"
           ],
           [
             "small",
@@ -868,11 +788,11 @@ module.exports = {
           ],
           [
             "verb",
-            "it is slow"
+            "they are tight"
           ]
         ],
         end: ".",
-        say: "The fix works, but it is slow.",
+        say: "The shoes look nice, but they are tight.",
         note: "\"but\" stands between two full sentences, with a comma before it."
       },
       {
@@ -884,15 +804,15 @@ module.exports = {
           ],
           [
             "what",
-            "the fix works,"
+            "the shoes look nice,"
           ],
           [
             "verb",
-            "it is slow"
+            "they are tight"
           ]
         ],
         end: ".",
-        say: "Although the fix works, it is slow.",
+        say: "Although the shoes look nice, they are tight.",
         note: "\"although\" goes to the front and \"but\" goes away. One link needs one linking word. Many keep both."
       },
       {
@@ -900,7 +820,7 @@ module.exports = {
         blocks: [
           [
             "what",
-            "the fix works."
+            "the shoes look nice."
           ],
           [
             "small",
@@ -908,11 +828,11 @@ module.exports = {
           ],
           [
             "verb",
-            "it is slow"
+            "they are tight"
           ]
         ],
         end: ".",
-        say: "The fix works. However, it is slow.",
+        say: "The shoes look nice. However, they are tight.",
         note: "\"However\" cannot join. It starts a new sentence: a full stop before it, a comma after it."
       },
       {
@@ -920,7 +840,7 @@ module.exports = {
         blocks: [
           [
             "what",
-            "the disk was full,"
+            "the shoes were tight,"
           ],
           [
             "small",
@@ -928,12 +848,12 @@ module.exports = {
           ],
           [
             "verb",
-            "the backup failed"
+            "I returned them"
           ]
         ],
         end: ".",
-        say: "The disk was full, so the backup failed.",
-        note: "A new pair. The reason comes first, then \"so\" and the result."
+        say: "The shoes were tight, so I returned them.",
+        note: "A new pair of ideas. The reason comes first, then \"so\" and the result."
       },
       {
         tab: "because",
@@ -944,74 +864,83 @@ module.exports = {
           ],
           [
             "what",
-            "the disk was full,"
+            "the shoes were tight,"
           ],
           [
             "verb",
-            "the backup failed"
+            "I returned them"
           ]
         ],
         end: ".",
-        say: "Because the disk was full, the backup failed.",
+        say: "Because the shoes were tight, I returned them.",
         note: "\"because\" goes to the front and \"so\" goes away, just as \"but\" did. Never both."
       }
     ]
   },
+  uses: [
+    "Adding one more point",
+    "A contrast, or a surprise",
+    "Giving a reason",
+    "Giving a result",
+    "Choosing between two things",
+    "Comparing two people or places",
+    "Moving your talk along"
+  ],
   form: [
     [
       "add a point",
       "and · In addition, (new sentence)",
-      "I fixed the bug and added a test."
+      "I cooked dinner and washed the dishes."
     ],
     [
       "contrast, inside one sentence",
       "but · although, though, even though",
-      "Although it was late, we finished."
+      "Although it was late, the shop was open."
     ],
     [
       "contrast, in a new sentence",
       "However, · On the other hand,",
-      "The fix works. However, it is slow."
+      "The flat is big. However, it is far from the school."
     ],
     [
       "two sides compared",
       "while, whereas",
-      "The API is fast, whereas the app is slow."
+      "Delhi is cold in January, whereas Chennai is warm."
     ],
     [
       "contrast + a noun or -ing",
       "despite, in spite of",
-      "Despite the delay, we released on Friday."
+      "Despite the traffic, we reached the airport on time."
     ],
     [
       "reason + a full sentence",
       "because, as, since",
-      "We are late because the build failed."
+      "We are late because the bus broke down."
     ],
     [
       "reason + a noun",
       "because of, due to",
-      "We are late because of the outage."
+      "We are late because of the traffic."
     ],
     [
       "result, inside one sentence",
       "so",
-      "The server was down, so we waited."
+      "The lift was not working, so we took the stairs."
     ],
     [
       "result, in a new sentence",
       "Therefore, · As a result, · That is why",
-      "Two tests failed. As a result, we stopped the release."
+      "The road was blocked. As a result, we missed the wedding."
     ],
     [
       "a choice, and pairs",
       "or · either ... or · both ... and · neither ... nor",
-      "We can either wait or roll back."
+      "We can either eat at home or go out."
     ],
     [
       "purpose (the Purpose topic)",
       "to + plain verb · so that + full sentence",
-      "I called to ask about the invoice."
+      "I called my aunt to ask for her recipe."
     ]
   ],
   rules: [

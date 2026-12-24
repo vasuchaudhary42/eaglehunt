@@ -812,90 +812,12 @@ module.exports = {
       ]
     ]
   },
-  when: {
-    yes: [
-      {
-        name: "How long you have been doing something",
-        r: "An action that started earlier and is still going on. It answers \"How long?\".",
-        ex: [
-          "I have been working here since 2021.",
-          "She has been testing for three hours.",
-          "How long have you been using this tool?"
-        ]
-      },
-      {
-        name: "A task you are in the middle of",
-        r: "It shows the activity, not the result. The task may not be finished.",
-        ex: [
-          "I have been reading the design document.",
-          "We have been testing the build."
-        ]
-      },
-      {
-        name: "Why things look the way they do now",
-        r: "A recent activity whose result you can see now. The activity may have just stopped.",
-        ex: [
-          "\"You look tired.\" \"I have been debugging all night.\"",
-          "Sorry about the noise. We have been moving desks.",
-          "The disk is full because the job has been writing logs all week."
-        ]
-      },
-      {
-        name: "Something that keeps happening",
-        r: "Again and again up to now, when you give no count.",
-        ex: [
-          "We have been getting this error all week.",
-          "The client has been asking for the report."
-        ]
-      },
-      {
-        name: "Catching up on someone's news",
-        r: "It goes well with lately, recently and these days, and it starts friendly questions.",
-        ex: [
-          "What have you been working on?",
-          "\"How have you been?\" \"Busy. We have been preparing for the audit.\"",
-          "I have been working late recently."
-        ]
-      },
-      {
-        name: "Bringing up something a little late",
-        r: "\"I have been meaning to\" is a polite way to do it.",
-        ex: [
-          "I've been meaning to ask you about the on-call rota.",
-          "I've been meaning to reply. Sorry for the delay."
-        ]
-      }
-    ],
-    words: "for, since, all day, all morning, all week, how long, lately, recently.",
-    no: [
-      {
-        name: "A count, or a finished result",
-        ex: "I have written ten emails. The job has failed three times this week.",
-        t: "have-done"
-      },
-      {
-        name: "A state: know, want, need, have, be",
-        ex: "I have known him for years.",
-        t: "have-done"
-      },
-      {
-        name: "Now only, with no \"how long\"",
-        ex: "I am working on the report.",
-        t: "doing"
-      },
-      {
-        name: "A finished time",
-        ex: "I was working on it yesterday.",
-        t: "past-doing"
-      }
-    ]
-  },
   anim: {
     kind: "time",
     frames: [
       {
         tab: "Now only",
-        say: "I am working on the report.",
+        say: "I am painting the kitchen.",
         note: "The present continuous shows what is going on now. It cannot say since when, or for how long.",
         marks: [
           {
@@ -908,8 +830,8 @@ module.exports = {
       },
       {
         tab: "since",
-        say: "I have been working on the report since nine.",
-        note: "From a starting point until now, and still going on: have been + -ing. Many say \"I am working since nine\".",
+        say: "I have been painting the kitchen since nine.",
+        note: "From a starting point until now, and still going on: have been + -ing. Many say \"I am painting since nine\".",
         marks: [
           {
             k: "span",
@@ -925,7 +847,7 @@ module.exports = {
       },
       {
         tab: "for",
-        say: "I have been working on the report for three hours.",
+        say: "I have been painting the kitchen for three hours.",
         note: "\"for\" takes the length, and \"since\" takes the starting point. Never \"since three hours\".",
         marks: [
           {
@@ -938,14 +860,14 @@ module.exports = {
       },
       {
         tab: "Just stopped",
-        say: "I have been debugging all night.",
-        note: "The activity may have just stopped, but its result shows now: I am tired.",
+        say: "I have been painting all day.",
+        note: "The activity may have just stopped, but its result shows now: I am tired, with paint on my hands.",
         marks: [
           {
             k: "span",
             from: -4,
             to: -1,
-            label: "all night"
+            label: "all day"
           },
           {
             k: "link",
@@ -956,29 +878,37 @@ module.exports = {
       },
       {
         tab: "A count",
-        say: "I have written ten emails.",
-        note: "A count or a finished result takes have + the third form. Not \"I have been writing ten emails\".",
+        say: "I have painted two walls.",
+        note: "A count of finished things takes have + the third form. It tells you that two walls are done.",
         marks: [
           {
             k: "many",
             from: -3,
             to: 0,
-            label: "ten emails, done"
+            label: "two walls, done"
           }
         ]
       }
     ]
   },
+  uses: [
+    "How long you have been doing something",
+    "Something you are in the middle of",
+    "Why you are tired, wet or dirty now",
+    "Something that keeps happening",
+    "Catching up on someone's news",
+    "Bringing up something a little late"
+  ],
   form: [
     [
       "I, you, we, they",
       "have been + -ing",
-      "I have been working here since 2021. (I've been)"
+      "I have been living here since 2021. (I've been)"
     ],
     [
       "he, she, it, one person or thing",
       "has been + -ing",
-      "Asha has been leading the team for a year. (Asha's been)"
+      "Asha has been learning to drive for a month. (Asha's been)"
     ],
     [
       "not",
@@ -993,7 +923,7 @@ module.exports = {
     [
       "how long",
       "How long + have / has + person + been + -ing",
-      "How long have you been using this tool?"
+      "How long have you been learning English?"
     ],
     [
       "short answer",

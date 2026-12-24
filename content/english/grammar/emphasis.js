@@ -3,7 +3,7 @@ module.exports = {
   v: 2,
   id: "emphasis",
   name: "Emphasis and focus (cleft sentences, emphatic do)",
-  title: "What we need is ..., It was the cache that ..., I do agree",
+  title: "What I need is ..., It was Asha who ..., I do like it",
   level: "polish",
   needs: [
     "order",
@@ -872,85 +872,6 @@ module.exports = {
       ]
     ]
   },
-  when: {
-    yes: [
-      {
-        name: "Making one word stand out in speech",
-        r: "Lean on the word with your voice. This is the everyday way, and it needs no extra words.",
-        ex: [
-          "The call is at FOUR, not at two.",
-          "I asked ROHAN to review it."
-        ]
-      },
-      {
-        name: "Correcting a wrong idea politely",
-        r: "Say \"It wasn't X\" and then name Y. The rest of the sentence stays as the fact you both accept.",
-        ex: [
-          "It wasn't the deploy that caused the outage. It was an expired certificate.",
-          "It's not the cost that worries me. It's the timeline."
-        ]
-      },
-      {
-        name: "Leading up to your main point",
-        r: "In a talk or a review, start with \"What\" + person + verb + \"is\". The listener waits for the last words.",
-        ex: [
-          "What we need is a rollback plan.",
-          "What I'd like to show you today is the new search."
-        ]
-      },
-      {
-        name: "Disagreeing gently",
-        r: "Agree with one part using \"do\", then give your real worry with \"What ... is\". \"It's not that ..., it's that ...\" removes a wrong guess about you.",
-        ex: [
-          "I do see your point, but what worries me is the timeline.",
-          "It's not that I disagree. It's that we have no time to test it."
-        ]
-      },
-      {
-        name: "Answering a doubt",
-        r: "A strong \"do\", \"does\" or \"did\" insists that it is true. In a plain report it sounds as if someone doubted you.",
-        ex: [
-          "\"You never tested it.\" \"I did test it. Here are the results.\"",
-          "I did send the email. Could you check your spam folder?"
-        ]
-      },
-      {
-        name: "Closing an explanation",
-        r: "\"That's why\", \"That's what\" and \"This is where\" point back at what was just said or shown. They close an explanation well.",
-        ex: [
-          "That's why we chose Postgres.",
-          "That's exactly what I meant.",
-          "This is where the request fails.",
-          "That's how we found the leak."
-        ]
-      },
-      {
-        name: "Making an action sound small",
-        r: "\"All I did was\" + plain verb means \"the only thing I did\".",
-        ex: [
-          "All I did was restart the pod.",
-          "All I changed was the timeout."
-        ]
-      }
-    ],
-    no: [
-      {
-        name: "A plain report that nobody doubts",
-        ex: "Yesterday I finished the tests and raised the pull request.",
-        t: "past"
-      },
-      {
-        name: "Limiting, not stressing: \"only\" before the word",
-        ex: "I joined only last month.",
-        t: "also-only"
-      },
-      {
-        name: "Saying which one you mean, with no stress",
-        ex: "The developer who fixed it is on leave.",
-        t: "who-which"
-      }
-    ]
-  },
   anim: {
     kind: "frames",
     labels: {
@@ -966,20 +887,20 @@ module.exports = {
         blocks: [
           [
             "who",
-            "the cache"
+            "the cat"
           ],
           [
             "verb",
-            "caused"
+            "broke"
           ],
           [
             "what",
-            "the outage"
+            "the plate"
           ]
         ],
         end: ".",
-        say: "The cache caused the outage.",
-        note: "A plain statement. In speech you can lean on \"cache\". In writing, nothing stands out."
+        say: "The cat broke the plate.",
+        note: "A plain statement. In speech you can lean on \"cat\". In writing, nothing stands out."
       },
       {
         tab: "It was",
@@ -990,7 +911,7 @@ module.exports = {
           ],
           [
             "who",
-            "the cache"
+            "the cat"
           ],
           [
             "ask",
@@ -998,16 +919,16 @@ module.exports = {
           ],
           [
             "verb",
-            "caused"
+            "broke"
           ],
           [
             "what",
-            "the outage"
+            "the plate"
           ]
         ],
         end: ".",
-        say: "It was the cache that caused the outage.",
-        note: "\"It was\" and \"that\" lift the cache out. The meaning: the cache, and not something else."
+        say: "It was the cat that broke the plate.",
+        note: "\"It was\" and \"that\" lift the cat out. The meaning: the cat, and not something else."
       },
       {
         tab: "Not X",
@@ -1018,7 +939,7 @@ module.exports = {
           ],
           [
             "who",
-            "the cache"
+            "the wind"
           ],
           [
             "ask",
@@ -1026,16 +947,16 @@ module.exports = {
           ],
           [
             "verb",
-            "caused"
+            "broke"
           ],
           [
             "what",
-            "the outage"
+            "the plate"
           ]
         ],
         end: ".",
-        say: "It wasn't the cache that caused the outage.",
-        note: "The outage stays a fact. Only the cause is corrected. The real cause comes next: \"It was the config.\""
+        say: "It wasn't the wind that broke the plate.",
+        note: "The broken plate stays a fact. Only the cause is corrected. The real cause comes next: \"It was the cat.\""
       },
       {
         tab: "What",
@@ -1046,11 +967,11 @@ module.exports = {
           ],
           [
             "verb",
-            "caused"
+            "broke"
           ],
           [
             "what",
-            "the outage"
+            "the plate"
           ],
           [
             "small",
@@ -1058,19 +979,19 @@ module.exports = {
           ],
           [
             "who",
-            "the cache"
+            "the cat"
           ]
         ],
         end: ".",
-        say: "What caused the outage was the cache.",
-        note: "Now the focus comes last. The listener waits for it, so it lands hard. Good in a presentation."
+        say: "What broke the plate was the cat.",
+        note: "Now the focus comes last. The listener waits for it, so it lands hard. Good at the end of a story."
       },
       {
         tab: "did",
         blocks: [
           [
             "who",
-            "the cache"
+            "the cat"
           ],
           [
             "small",
@@ -1078,74 +999,83 @@ module.exports = {
           ],
           [
             "verb",
-            "cause"
+            "break"
           ],
           [
             "what",
-            "the outage"
+            "the plate"
           ]
         ],
         end: ".",
-        say: "The cache did cause the outage.",
+        say: "The cat did break the plate.",
         note: "A strong \"did\" answers a doubt: yes, it really did. \"did\" holds the past, so the verb is plain."
       }
     ]
   },
+  uses: [
+    "Making one word stand out in speech",
+    "Correcting a wrong idea politely",
+    "Leading up to your main point",
+    "Disagreeing gently",
+    "Answering a doubt",
+    "Giving the reason at the end",
+    "Making an action sound small"
+  ],
   form: [
     [
       "in speech",
       "lean on one word",
-      "I sent it on MONDAY."
+      "My flight is on SUNDAY."
     ],
     [
       "pointing at one part",
       "It is / was + that part + that / who ...",
-      "It was the cache that caused the outage."
+      "It was the fish that made me ill."
     ],
     [
       "correcting",
       "It wasn't X. It was Y.",
-      "It wasn't the code that broke. It was the config."
+      "It wasn't the phone that broke. It was the charger."
     ],
     [
       "leading up to the point",
       "What + person + verb + is / was ...",
-      "What we need is a rollback plan."
+      "What we need is a bigger fridge."
     ],
     [
       "an action as the point",
       "What I did was + plain verb",
-      "What I did was restart the pod."
+      "What I did was call the doctor."
     ],
     [
       "only one thing",
       "All + person + verb + is / was ...",
-      "All I changed was the timeout."
+      "All I ate was a banana."
     ],
     [
       "announcing a point",
       "The thing is, ... / The problem is that ...",
-      "The thing is, we don't have the budget."
+      "The thing is, we can't afford a car."
     ],
     [
       "pointing back",
       "That's why / what / how; This is where",
-      "That's why we chose Postgres."
+      "That's why we took the bus."
     ],
     [
       "insisting, or agreeing before \"but\"",
       "do / does / did + plain verb",
-      "I do agree, but the timeline is tight."
+      "I do like the flat, but the rent is too high."
     ],
     [
       "with be, have, will, can",
       "the helper in full, said strongly",
-      "I AM listening. We HAVE tested it."
+      "I AM listening. We HAVE paid the bill."
     ],
     [
       "that person and nobody else",
       "myself, himself, herself",
-      "Kavita herself reviewed it."
+      "The head teacher herself called me."
     ]
   ],
   rules: [

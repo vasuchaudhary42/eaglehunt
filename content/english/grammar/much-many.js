@@ -889,84 +889,6 @@ module.exports = {
       ]
     ]
   },
-  when: {
-    yes: [
-      {
-        name: "A large amount, in a positive sentence",
-        r: "Say \"a lot of\": it works with both kinds of noun. \"Much\" sounds stiff there.",
-        ex: [
-          "We have a lot of work this week.",
-          "She found a lot of bugs."
-        ]
-      },
-      {
-        name: "Asking about an amount, or saying it is not large",
-        r: "Much and many are at home in questions and after \"not\". Use many with a plural and much with a mass.",
-        ex: [
-          "How many people are on the call?",
-          "We do not have much time.",
-          "Did you get many replies?"
-        ]
-      },
-      {
-        name: "A small amount",
-        r: "\"A few\" and \"a little\" mean some. Without \"a\", \"few\" and \"little\" mean almost none, and they sound like bad news.",
-        ex: [
-          "I have a few ideas for the demo.",
-          "Few people read the release notes.",
-          "We have a little time before the call.",
-          "There is little hope of a fix today."
-        ]
-      },
-      {
-        name: "Offers and requests",
-        r: "Keep \"some\", even in a question, because you expect the answer yes.",
-        ex: [
-          "Would you like some tea?",
-          "Could I have some help with this?",
-          "Can I send you some logs?"
-        ]
-      },
-      {
-        name: "It does not matter which one",
-        r: "In a positive sentence, \"any\" means \"it does not matter which\". After \"if\", use \"any\" too.",
-        ex: [
-          "Any developer can merge to this branch.",
-          "Call me any time.",
-          "If you have any questions, ask Meera."
-        ]
-      },
-      {
-        name: "More than is good: a problem",
-        r: "\"Too many\" and \"too much\" name a problem. For a large amount that is fine, say \"a lot of\" or \"very much\".",
-        ex: [
-          "There are too many meetings on Monday.",
-          "This job takes too much memory.",
-          "I like this tool a lot."
-        ]
-      },
-      {
-        name: "As much as you need",
-        r: "Say \"enough\", with both kinds of noun.",
-        ex: [
-          "We have enough testers.",
-          "There is not enough time to test it."
-        ]
-      }
-    ],
-    no: [
-      {
-        name: "The whole group, or each member of it",
-        ex: "All the tickets are closed.",
-        t: "all-each"
-      },
-      {
-        name: "\"Too\" or \"enough\" with a describing word",
-        ex: "This laptop is too slow for video calls.",
-        t: "describing"
-      }
-    ]
-  },
   anim: {
     kind: "frames",
     labels: {
@@ -993,12 +915,12 @@ module.exports = {
           ],
           [
             "what",
-            "testers"
+            "friends here"
           ]
         ],
         end: ".",
-        say: "We don't have many testers.",
-        note: "Testers can be counted: one tester, two testers. So \"many\"."
+        say: "We don't have many friends here.",
+        note: "Friends can be counted: one friend, two friends. So \"many\"."
       },
       {
         tab: "No count",
@@ -1017,12 +939,12 @@ module.exports = {
           ],
           [
             "what",
-            "time"
+            "furniture"
           ]
         ],
         end: ".",
-        say: "We don't have much time.",
-        note: "Time is a mass here, so \"much\". The noun has no -s."
+        say: "We don't have much furniture.",
+        note: "Furniture is a mass, so \"much\". The noun has no -s."
       },
       {
         tab: "a lot of",
@@ -1041,11 +963,11 @@ module.exports = {
           ],
           [
             "what",
-            "work"
+            "space"
           ]
         ],
         end: ".",
-        say: "We have a lot of work.",
+        say: "We have a lot of space.",
         note: "\"A lot of\" fits both kinds, and it is the natural choice in a positive sentence."
       },
       {
@@ -1065,11 +987,11 @@ module.exports = {
           ],
           [
             "what",
-            "testers"
+            "friends here"
           ]
         ],
         end: ".",
-        say: "We have a few testers.",
+        say: "We have a few friends here.",
         note: "\"A few\" means some: a small number, and that is fine."
       },
       {
@@ -1089,80 +1011,89 @@ module.exports = {
           ],
           [
             "what",
-            "testers"
+            "friends here"
           ]
         ],
         end: ".",
-        say: "We have few testers.",
+        say: "We have few friends here.",
         note: "Drop the \"a\" and it is bad news: almost none. Many say \"few\" when they mean \"a few\"."
       }
     ]
   },
+  uses: [
+    "A large amount, in a positive sentence",
+    "Asking about an amount, or saying it is not large",
+    "A small amount",
+    "Offers and requests",
+    "It does not matter which one",
+    "More than is good: a problem",
+    "As much as you need"
+  ],
   form: [
     [
       "things you can count (plural)",
       "many, a few, few, fewer, several, a number of",
-      "How many tickets are open? A few."
+      "How many eggs do we need? A few."
     ],
     [
       "a mass you cannot count",
       "much, a little, little, less, an amount of",
-      "How much time do we have? A little."
+      "How much milk is left? A little."
     ],
     [
       "both kinds",
       "a lot of, lots of, plenty of, some, any, no, enough, more, most",
-      "a lot of bugs, a lot of work, enough time"
+      "a lot of people, a lot of food, enough chairs"
     ],
     [
       "a positive sentence",
       "a lot of (speech); many, much (formal writing)",
-      "We have a lot of work this week."
+      "We have a lot of guests this week."
     ],
     [
       "a question, or after \"not\"",
       "many, much, any",
-      "Do we have much time? We don't have many testers."
+      "Do we have much time? We don't have many plates."
     ],
     [
       "positive sentences, offers, requests",
       "some",
-      "I have some questions. Would you like some tea?"
+      "I bought some bananas. Would you like some juice?"
     ],
     [
       "questions, after \"not\", after \"if\"",
       "any",
-      "Are there any blockers? I don't have any."
+      "Is there any bread? We don't have any."
     ],
     [
       "it does not matter which",
       "any + singular noun",
-      "Any developer can review it."
+      "Any bus from here goes to the station."
     ],
     [
       "a small number or amount, and that is fine",
       "a few, a little",
-      "I have a few ideas and a little time."
+      "We have a few eggs and a little milk, so I can make a cake."
     ],
     [
       "almost none, and that is a problem",
       "few, little; in speech: not many, not much",
-      "Few people read the docs. We have little time."
+      "Few people live there. We have little money."
     ],
     [
       "as much as is needed",
       "enough + noun; adjective + enough",
-      "enough testers, enough time, fast enough"
+      "enough chairs, enough food, warm enough"
     ],
     [
       "more than is good",
       "too many, too much",
-      "too many meetings, too much noise"
+      "too many guests, too much salt"
     ],
     [
       "a smaller number or amount",
       "fewer + plural, less + mass",
-      "fewer bugs, less work"
+      "fewer cars, less noise"
     ]
   ],
   rules: [

@@ -821,86 +821,6 @@ module.exports = {
       ]
     ]
   },
-  when: {
-    yes: [
-      {
-        name: "Adding a second task or person",
-        r: "Say \"also\" in the middle, or \"too\" or \"as well\" at the end. A reader outside India notices \"also\" as the last word.",
-        ex: [
-          "I also tested the mobile view.",
-          "I checked the logs too.",
-          "Rohan is joining as well."
-        ]
-      },
-      {
-        name: "Done sooner than expected",
-        r: "\"Already\" means sooner than expected.",
-        ex: [
-          "I have already fixed it.",
-          "She has already left."
-        ]
-      },
-      {
-        name: "Still going on, or late",
-        r: "\"Still\" means it continues, often longer than expected.",
-        ex: [
-          "The server is still down.",
-          "The job is still running.",
-          "I still have not received the laptop."
-        ]
-      },
-      {
-        name: "Not done up to now",
-        r: "\"Yet\" means up to now, for something you expect. It goes with \"not\" and in questions.",
-        ex: [
-          "I have not tested it yet.",
-          "Has the client replied yet?"
-        ]
-      },
-      {
-        name: "Saying exactly what is limited",
-        r: "\"Only\" limits the word right after it. In a written scope, estimate or access note, put it next to that word.",
-        ex: [
-          "Only Asha tested the login page.",
-          "Asha tested only the login page.",
-          "I need only two hours."
-        ]
-      },
-      {
-        name: "Something is a surprise",
-        r: "\"Even\" marks the surprising part. It does not simply add one more person: that is \"also\" or \"too\".",
-        ex: [
-          "Even the senior developers missed it.",
-          "She did not even open the ticket."
-        ]
-      },
-      {
-        name: "It happened a moment ago",
-        r: "\"Just\" means a moment ago. It can also mean \"only\".",
-        ex: [
-          "I have just pushed the fix.",
-          "I just need your approval."
-        ]
-      }
-    ],
-    no: [
-      {
-        name: "A contrast between two sentences",
-        ex: "Even though I told him twice, he forgot.",
-        t: "joining"
-      },
-      {
-        name: "Stressing one part for force",
-        ex: "It was the cache that failed.",
-        t: "emphasis"
-      },
-      {
-        name: "The tense that goes with already and yet",
-        ex: "I have already sent the report.",
-        t: "have-done"
-      }
-    ]
-  },
   anim: {
     kind: "frames",
     labels: {
@@ -926,23 +846,23 @@ module.exports = {
           ],
           [
             "verb",
-            "tested"
+            "made"
           ],
           [
             "what",
-            "the login page"
+            "the dal"
           ]
         ],
         end: ".",
-        say: "I also tested the login page.",
-        note: "With one verb, the word goes before it. Not \"I tested also the login page\"."
+        say: "I also made the dal.",
+        note: "With one verb, the word goes before it. Not \"I made also the dal\"."
       },
       {
         tab: "be",
         blocks: [
           [
             "who",
-            "she"
+            "the rice"
           ],
           [
             "small",
@@ -954,11 +874,11 @@ module.exports = {
           ],
           [
             "what",
-            "a reviewer"
+            "ready"
           ]
         ],
         end: ".",
-        say: "She is also a reviewer.",
+        say: "The rice is also ready.",
         note: "After am, is, are, was and were."
       },
       {
@@ -978,15 +898,15 @@ module.exports = {
           ],
           [
             "verb",
-            "sent"
+            "set"
           ],
           [
             "what",
-            "the report"
+            "the table"
           ]
         ],
         end: ".",
-        say: "I have already sent the report.",
+        say: "I have already set the table.",
         note: "With a helper verb, the word goes after the first helper and before the main verb."
       },
       {
@@ -994,7 +914,7 @@ module.exports = {
         blocks: [
           [
             "who",
-            "it"
+            "the mixer"
           ],
           [
             "ask",
@@ -1014,7 +934,7 @@ module.exports = {
           ]
         ],
         end: ".",
-        say: "It still does not work.",
+        say: "The mixer still does not work.",
         note: "\"still\" moves in front of a helper with \"not\"."
       },
       {
@@ -1034,11 +954,11 @@ module.exports = {
           ],
           [
             "verb",
-            "tested"
+            "made"
           ],
           [
             "what",
-            "it"
+            "the chutney"
           ],
           [
             "when",
@@ -1046,66 +966,75 @@ module.exports = {
           ]
         ],
         end: ".",
-        say: "I have not tested it yet.",
+        say: "I have not made the chutney yet.",
         note: "\"yet\" is different: it goes at the end, with \"not\" or in a question."
       }
     ]
   },
+  uses: [
+    "Adding a second thing or person",
+    "Done sooner than expected",
+    "Still going on, or late",
+    "Not done up to now",
+    "Saying exactly what is limited",
+    "Something is a surprise",
+    "It happened a moment ago"
+  ],
   form: [
     [
       "one verb",
       "before the verb",
-      "I also tested the mobile view."
+      "I also bought some fruit."
     ],
     [
       "am, is, are, was, were",
       "after it",
-      "She is still in a meeting."
+      "She is still at school."
     ],
     [
       "helper verb + main verb",
       "after the first helper",
-      "I have already sent it. It has also been tested."
+      "I have already eaten. The bill has also been paid."
     ],
     [
       "question",
       "after the subject",
-      "Have you already sent it? Is it still down?"
+      "Have you already eaten? Is the shop still open?"
     ],
     [
       "still + not",
       "still before the helper with \"not\"",
-      "It still does not work."
+      "The fan still does not work."
     ],
     [
       "yet",
       "at the end, with \"not\" or in a question",
-      "I have not tested it yet. Has she replied yet?"
+      "I have not paid the rent yet. Has she called yet?"
     ],
     [
       "too, as well",
       "at the end",
-      "I checked the logs too."
+      "I locked the back door too."
     ],
     [
       "either",
       "at the end, after \"not\"",
-      "I do not know either."
+      "I do not eat fish either."
     ],
     [
       "only, even",
       "in the middle, or right before what they limit",
-      "I only need two hours. Even Asha missed it."
+      "I only need two eggs. Even Grandpa danced."
     ],
     [
       "both, all",
-      "in the middle, after the subject",
-      "We both agree. They have all left."
+      "after the subject, or after the first helper word",
+      "We both like cricket. They have all gone home."
     ],
     [
       "Also, (a new point)",
       "at the start, with a comma",
-      "Also, the tests are failing."
+      "Also, the tap is leaking."
     ]
   ],
   rules: [

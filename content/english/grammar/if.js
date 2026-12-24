@@ -818,88 +818,6 @@ module.exports = {
       ]
     ]
   },
-  when: {
-    yes: [
-      {
-        name: "What always happens, and instructions",
-        r: "Use the present in both halves. For an instruction, use the present and then the plain verb.",
-        ex: [
-          "If you push to main, the pipeline runs.",
-          "If a file is larger than 10 MB, the upload fails.",
-          "If you see this error, restart the service."
-        ]
-      },
-      {
-        name: "A plan with a risk",
-        r: "For something that may happen, use the present after \"if\", and \"will\", \"can\" or \"might\" in the other half.",
-        ex: [
-          "If it rains, I will work from home.",
-          "If the client agrees, we can start on Monday.",
-          "If we add a cache, it will be faster."
-        ]
-      },
-      {
-        name: "An imagined case, and advice",
-        r: "For what is not real now, use the past after \"if\" and \"would\" in the other half. For advice, say \"If I were you, I would ...\".",
-        ex: [
-          "If we had two more developers, we would finish by June.",
-          "What would you do if the database went down?",
-          "If I were you, I would ask for the deadline in writing."
-        ]
-      },
-      {
-        name: "A review after an incident",
-        r: "For a past that did not happen, use \"had\" + third form after \"if\" and \"would have\" + third form in the other half.",
-        ex: [
-          "If we had taken a backup, we would not have lost the data.",
-          "If I had seen your message, I would have called you."
-        ]
-      },
-      {
-        name: "A real chance, or only an idea",
-        r: "The present and \"will\" show that you think it can happen. The past and \"would\" show that you are only imagining, or being careful.",
-        ex: [
-          "If we get the budget, we will hire two testers.",
-          "If we got the budget, we would hire two testers."
-        ]
-      },
-      {
-        name: "A condition for a yes or a no",
-        r: "\"as long as\" and \"provided that\" mean \"only if\". \"unless\" means \"if not\".",
-        ex: [
-          "You can work from home as long as you join the stand-up.",
-          "We will sign, provided that the price stays the same.",
-          "I will not merge it unless you approve."
-        ]
-      },
-      {
-        name: "Being ready for what may happen",
-        r: "Say \"in case\": you act now, to be ready. \"in case of\" + noun is for notices.",
-        ex: [
-          "Take your charger in case the meeting runs long.",
-          "Keep the old build in case we need to roll back.",
-          "In case of fire, use the stairs."
-        ]
-      }
-    ],
-    no: [
-      {
-        name: "It is sure to happen",
-        ex: "When the build finishes, I will tell you.",
-        t: "time-clauses"
-      },
-      {
-        name: "A past cause with a result now",
-        ex: "If we had tested it, we would be live now.",
-        t: "if-mixed"
-      },
-      {
-        name: "\"if\" that means \"whether\"",
-        ex: "I am not sure if the client will agree.",
-        t: "indirect-q"
-      }
-    ]
-  },
   anim: {
     kind: "frames",
     labels: {
@@ -919,7 +837,7 @@ module.exports = {
           ],
           [
             "what",
-            "the test fails,"
+            "it rains,"
           ],
           [
             "who",
@@ -927,12 +845,12 @@ module.exports = {
           ],
           [
             "verb",
-            "roll back"
+            "stay at home"
           ]
         ],
         end: ".",
-        say: "If the test fails, we roll back.",
-        note: "A rule: it happens every time. Both halves are in the present."
+        say: "If it rains, we stay at home.",
+        note: "It happens every time. Both halves are in the present."
       },
       {
         tab: "Possible",
@@ -943,7 +861,7 @@ module.exports = {
           ],
           [
             "what",
-            "the test fails,"
+            "it rains,"
           ],
           [
             "who",
@@ -955,12 +873,12 @@ module.exports = {
           ],
           [
             "verb",
-            "roll back"
+            "stay at home"
           ]
         ],
         end: ".",
-        say: "If the test fails, we will roll back.",
-        note: "One real case, today. \"will\" comes into the main half only. Never \"if the test will fail\"."
+        say: "If it rains, we will stay at home.",
+        note: "One real case, today. \"will\" comes into the main half only. Not \"if it will rain\"."
       },
       {
         tab: "Not real",
@@ -971,7 +889,7 @@ module.exports = {
           ],
           [
             "what",
-            "the test failed,"
+            "it rained,"
           ],
           [
             "who",
@@ -983,12 +901,12 @@ module.exports = {
           ],
           [
             "verb",
-            "roll back"
+            "stay at home"
           ]
         ],
         end: ".",
-        say: "If the test failed, we would roll back.",
-        note: "Only imagined. Both halves step back: \"failed\" and \"would\". The past form does not mean past time here."
+        say: "If it rained, we would stay at home.",
+        note: "Only imagined. Both halves step back: \"rained\" and \"would\". The past form does not mean past time here."
       },
       {
         tab: "Too late",
@@ -999,7 +917,7 @@ module.exports = {
           ],
           [
             "what",
-            "the test had failed,"
+            "it had rained,"
           ],
           [
             "who",
@@ -1011,12 +929,12 @@ module.exports = {
           ],
           [
             "verb",
-            "rolled back"
+            "stayed at home"
           ]
         ],
         end: ".",
-        say: "If the test had failed, we would have rolled back.",
-        note: "A past that did not happen. One more step back: \"had failed\" and \"would have rolled back\"."
+        say: "If it had rained, we would have stayed at home.",
+        note: "A past that did not happen: it stayed dry, and we went out. One more step back: \"had rained\" and \"would have stayed\"."
       },
       {
         tab: "Turn it",
@@ -1031,7 +949,7 @@ module.exports = {
           ],
           [
             "verb",
-            "roll back"
+            "stay at home"
           ],
           [
             "ask",
@@ -1039,70 +957,78 @@ module.exports = {
           ],
           [
             "what",
-            "the test fails"
+            "it rains"
           ]
         ],
         end: ".",
-        say: "We will roll back if the test fails.",
+        say: "We will stay at home if it rains.",
         note: "The halves can change places in every one of these. With the \"if\" half second, there is no comma."
       }
     ]
   },
+  uses: [
+    "What always happens, and instructions",
+    "A real plan",
+    "An imagined case, and advice",
+    "Something in the past that went another way",
+    "Saying yes or no with a condition",
+    "Being ready for what may happen"
+  ],
   form: [
     [
       "always true (zero conditional)",
       "if + present, present",
-      "If a test fails, the build stops."
+      "If you heat ice, it melts."
     ],
     [
       "an instruction",
       "if + present, plain verb",
-      "If the page hangs, clear the cache."
+      "If the baby wakes up, call me."
     ],
     [
       "possible (first conditional)",
       "if + present, will / can / might",
-      "If we add a cache, it will be faster."
+      "If we leave now, we will catch the train."
     ],
     [
       "not real now (second conditional)",
       "if + past, would / could + plain verb",
-      "If I had more time, I would rewrite it."
+      "If I had more time, I would learn to swim."
     ],
     [
       "advice",
       "If I were you, I would + plain verb",
-      "If I were you, I would ask for more time."
+      "If I were you, I would see a doctor."
     ],
     [
       "a past that did not happen (third conditional)",
       "if + had + third form, would have + third form",
-      "If we had tested it, we would have found the bug."
+      "If you had called me, I would have come."
     ],
     [
       "if not",
       "unless + present",
-      "We will release on Friday unless QA finds a bug."
+      "We will go to the beach unless it rains."
     ],
     [
       "only if",
       "as long as / provided (that) + present",
-      "You can merge as long as the tests pass."
+      "You can borrow my bike as long as you bring it back."
     ],
     [
       "to be ready for it",
       "in case + present",
-      "Keep the old build in case we need to roll back."
+      "Take an umbrella in case it rains."
     ],
     [
       "formal email",
       "Should you + plain verb",
-      "Should you have any questions, please contact me."
+      "Should you have any questions, please call us."
     ],
     [
       "short forms",
       "if so, if not, if possible, if needed",
-      "Is it failing on staging? If so, send me the logs."
+      "Are you free on Sunday? If so, come for lunch."
     ]
   ],
   rules: [

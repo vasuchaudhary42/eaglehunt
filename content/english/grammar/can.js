@@ -904,95 +904,6 @@ module.exports = {
       ]
     ]
   },
-  when: {
-    yes: [
-      {
-        name: "What you are able to do",
-        r: "Say \"can\". It also covers what is possible or allowed now.",
-        ex: [
-          "I can review it after lunch.",
-          "We can't deploy on a Friday.",
-          "Can you see my screen?"
-        ]
-      },
-      {
-        name: "What you were able to do before",
-        r: "\"could\" is for being able in general, over a period, and \"couldn't\" is right for any past time. For one success on one occasion, say \"managed to\" or \"was able to\".",
-        ex: [
-          "In my last team I could deploy on my own.",
-          "The site was down, but we managed to restore it by ten.",
-          "I couldn't log in yesterday."
-        ]
-      },
-      {
-        name: "How sure you are",
-        r: "One small word shows it: \"will\" (sure), \"should\" (you expect it), \"may, might, could\" (perhaps), \"can't\" (impossible).",
-        ex: [
-          "It will work.",
-          "It should work.",
-          "It might work.",
-          "It can't work."
-        ]
-      },
-      {
-        name: "Perhaps this time, or it happens sometimes",
-        r: "For \"perhaps, this time\", say may, might or could. \"can\" only says that something happens sometimes, in general.",
-        ex: [
-          "The release might slip this week.",
-          "It could be a cache problem.",
-          "Releases can slip. (it happens)"
-        ]
-      },
-      {
-        name: "Perhaps not, or not possible",
-        r: "\"may not\" and \"might not\" mean \"perhaps not\". \"can't\" and \"couldn't\" mean \"it is not possible\". The difference is large.",
-        ex: [
-          "I may not attend: it depends on the release.",
-          "I can't attend: I am on leave that day."
-        ]
-      },
-      {
-        name: "An idea that is not real yet",
-        r: "\"would\" is for what is imagined, often an idea that nobody has agreed to yet. A real plan takes \"will\".",
-        ex: [
-          "A rewrite would take three weeks. (nothing is decided)",
-          "The rewrite will take three weeks. (we are doing it)",
-          "I'd join, but I have a client call."
-        ]
-      },
-      {
-        name: "Giving an estimate or an opinion",
-        r: "\"I'd say\", \"I'd suggest\" and \"I'd recommend\" soften it. They are the normal polite way to give your view.",
-        ex: [
-          "I'd say it needs about two days.",
-          "I'd suggest a smaller release.",
-          "I'd recommend a rollback."
-        ]
-      }
-    ],
-    no: [
-      {
-        name: "Asking a favour, or asking permission",
-        ex: "Could I leave at four today?",
-        t: "requests"
-      },
-      {
-        name: "A duty, a rule or advice",
-        ex: "We have to fix this before the release.",
-        t: "must"
-      },
-      {
-        name: "A sure guess from the signs",
-        ex: "It must be the cache.",
-        t: "ought-need"
-      },
-      {
-        name: "Looking back at a missed chance",
-        ex: "We could have caught it in review.",
-        t: "modal-have"
-      }
-    ]
-  },
   anim: {
     kind: "frames",
     labels: {
@@ -1007,7 +918,7 @@ module.exports = {
         blocks: [
           [
             "who",
-            "the fix"
+            "the sofa"
           ],
           [
             "small",
@@ -1015,19 +926,19 @@ module.exports = {
           ],
           [
             "verb",
-            "work"
+            "fit here"
           ]
         ],
         end: ".",
-        say: "The fix will work.",
-        note: "You are sure. Say it only when you know: people hear it as a promise."
+        say: "The sofa will fit here.",
+        note: "You are sure: you have measured it. Say it only when you know, because people hear it as a promise."
       },
       {
         tab: "Expected",
         blocks: [
           [
             "who",
-            "the fix"
+            "the sofa"
           ],
           [
             "small",
@@ -1035,19 +946,19 @@ module.exports = {
           ],
           [
             "verb",
-            "work"
+            "fit here"
           ]
         ],
         end: ".",
-        say: "The fix should work.",
-        note: "You expect it, because the tests passed. Honest and still confident: the usual word for an estimate."
+        say: "The sofa should fit here.",
+        note: "You expect it, because the space looks big enough. Honest and still confident."
       },
       {
         tab: "Perhaps",
         blocks: [
           [
             "who",
-            "the fix"
+            "the sofa"
           ],
           [
             "small",
@@ -1055,19 +966,19 @@ module.exports = {
           ],
           [
             "verb",
-            "work"
+            "fit here"
           ]
         ],
         end: ".",
-        say: "The fix might work.",
-        note: "\"may\" and \"could\" fit here too. One word carries the \"perhaps\": never \"may be can work\"."
+        say: "The sofa might fit here.",
+        note: "\"may\" and \"could\" are right here too. One word carries the \"perhaps\": never \"may be can fit\"."
       },
       {
         tab: "Perhaps not",
         blocks: [
           [
             "who",
-            "the fix"
+            "the sofa"
           ],
           [
             "small",
@@ -1079,19 +990,19 @@ module.exports = {
           ],
           [
             "verb",
-            "work"
+            "fit here"
           ]
         ],
         end: ".",
-        say: "The fix might not work.",
-        note: "Perhaps not. \"may not\" fits too. \"could not\" does not fit: it says \"impossible\"."
+        say: "The sofa might not fit here.",
+        note: "Perhaps not. \"may not\" is right too. \"could not\" is different: it says \"impossible\"."
       },
       {
         tab: "Impossible",
         blocks: [
           [
             "who",
-            "the fix"
+            "the sofa"
           ],
           [
             "small",
@@ -1099,75 +1010,84 @@ module.exports = {
           ],
           [
             "verb",
-            "work"
+            "fit here"
           ]
         ],
         end: ".",
-        say: "The fix can't work.",
-        note: "You are sure it is impossible: for example, it changes the wrong file."
+        say: "The sofa can't fit here.",
+        note: "You are sure it is impossible: for example, the sofa is longer than the wall."
       }
     ]
   },
+  uses: [
+    "What you are able to do",
+    "What you were able to do before",
+    "How sure you are",
+    "Perhaps this time, or it happens sometimes",
+    "Perhaps not, or not possible",
+    "Something you only imagine",
+    "Giving a rough time, price or opinion"
+  ],
   form: [
     [
       "able or possible now",
       "can + plain verb",
-      "I can review it after lunch."
+      "I can pick up the children after lunch."
     ],
     [
       "not",
       "can't, cannot + plain verb",
-      "We can't deploy on a Friday."
+      "I can't open this jar."
     ],
     [
       "question",
       "Can + person + plain verb",
-      "Can you see my screen?"
+      "Can you see the bus?"
     ],
     [
       "after will, might, have, to",
       "be able to + plain verb",
-      "I'll be able to join after three."
+      "I'll be able to come after three."
     ],
     [
       "able in the past, in general",
       "could + plain verb",
-      "In my last team I could deploy on my own."
+      "As a child, I could climb any tree."
     ],
     [
       "one success in the past",
       "managed to / was able to + plain verb",
-      "I managed to fix it last night."
+      "We managed to get tickets last night."
     ],
     [
       "not, in the past",
       "couldn't / wasn't able to + plain verb",
-      "I couldn't log in yesterday."
+      "I couldn't sleep last night."
     ],
     [
       "what happens sometimes",
       "can + plain verb",
-      "The nightly job can fail when the disk is full."
+      "Milk can go bad quickly in summer."
     ],
     [
       "perhaps, this time",
       "may / might / could + plain verb",
-      "The release might slip."
+      "The flight might be late."
     ],
     [
       "perhaps not",
       "may not / might not + plain verb",
-      "Asha might not join today."
+      "Asha might not come tonight."
     ],
     [
       "imagined, not real",
       "would ('d) + plain verb",
-      "With one more tester, we'd finish a week earlier."
+      "With a garden, we'd grow our own vegetables."
     ],
     [
       "a soft opinion or estimate",
       "I'd say / I'd suggest",
-      "I'd say it needs two days."
+      "I'd say it takes an hour by bus."
     ]
   ],
   rules: [

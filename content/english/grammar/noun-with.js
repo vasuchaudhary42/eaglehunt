@@ -885,76 +885,6 @@ module.exports = {
       ]
     ]
   },
-  when: {
-    yes: [
-      {
-        name: "An incident note: cause, impact, fix",
-        r: "You name the cause of an outage, its impact on users, the reason for a delay and the solution to it.",
-        ex: [
-          "What was the cause of the outage?",
-          "The outage had an impact on sales.",
-          "We found a solution to the problem."
-        ]
-      },
-      {
-        name: "Access, updates and feedback",
-        r: "Requests in chat and email are built from these pairs: access to, a request for, an update on, feedback on.",
-        ex: [
-          "I do not have access to that folder.",
-          "Is there any update on the ticket?",
-          "Thanks for your feedback on the design."
-        ]
-      },
-      {
-        name: "The status of a task",
-        r: "A stand-up update uses fixed phrases: in progress, on hold, on track, under review.",
-        ex: [
-          "The migration is in progress.",
-          "The feature is on hold until May.",
-          "Your request is under review."
-        ]
-      },
-      {
-        name: "Raising a problem or a question",
-        r: "Many times a day you raise a problem with a build, or a question about an invoice.",
-        ex: [
-          "There is a problem with the build.",
-          "I have a question about the invoice.",
-          "I have a meeting with the vendor about the renewal."
-        ]
-      },
-      {
-        name: "Numbers in a report",
-        r: "A monthly report says what changed and by how much: an increase in traffic, a drop of 5 per cent.",
-        ex: [
-          "There was an increase in traffic.",
-          "We saw an increase of 20 per cent.",
-          "There has been a drop in sales."
-        ]
-      },
-      {
-        name: "Your profile and interview answers",
-        r: "A CV line and a \"tell me about yourself\" answer need experience in, experience with, knowledge of and a degree in.",
-        ex: [
-          "I have six years of experience in backend development.",
-          "She has experience with Kafka.",
-          "He has a degree in computer science."
-        ]
-      }
-    ],
-    no: [
-      {
-        name: "The verb, not the noun",
-        ex: "We discussed the budget.",
-        t: "verb-with"
-      },
-      {
-        name: "Two nouns with no preposition between",
-        ex: "The release date has moved.",
-        t: "noun-groups"
-      }
-    ]
-  },
   anim: {
     kind: "frames",
     labels: {
@@ -970,7 +900,7 @@ module.exports = {
         blocks: [
           [
             "who",
-            "I"
+            "we"
           ],
           [
             "verb",
@@ -978,11 +908,11 @@ module.exports = {
           ],
           [
             "when",
-            "the repo"
+            "the roof"
           ]
         ],
         end: ".",
-        say: "I can access the repo.",
+        say: "We can access the roof.",
         note: "The verb \"access\" takes the thing directly."
       },
       {
@@ -990,7 +920,7 @@ module.exports = {
         blocks: [
           [
             "who",
-            "I"
+            "we"
           ],
           [
             "verb",
@@ -1006,12 +936,12 @@ module.exports = {
           ],
           [
             "when",
-            "the repo"
+            "the roof"
           ]
         ],
         end: ".",
-        say: "I have access to the repo.",
-        note: "The noun \"access\" needs \"to\". Many say \"access of the repo\"."
+        say: "We have access to the roof.",
+        note: "The noun \"access\" needs \"to\". Many say \"access of the roof\"."
       },
       {
         tab: "reason for",
@@ -1034,19 +964,19 @@ module.exports = {
           ],
           [
             "when",
-            "the delay"
+            "the water cut"
           ]
         ],
         end: "?",
-        say: "What is the reason for the delay?",
-        note: "A reason is \"for\" something. Not \"the reason of the delay\"."
+        say: "What is the reason for the water cut?",
+        note: "A reason is \"for\" something. Many say \"the reason of the water cut\"."
       },
       {
         tab: "impact on",
         blocks: [
           [
             "who",
-            "the outage"
+            "the water cut"
           ],
           [
             "verb",
@@ -1062,12 +992,12 @@ module.exports = {
           ],
           [
             "when",
-            "sales"
+            "everyone"
           ]
         ],
         end: ".",
-        say: "The outage had an impact on sales.",
-        note: "An impact, an effect and an influence are all \"on\" something. Not \"impact over\"."
+        say: "The water cut had an impact on everyone.",
+        note: "An impact, an effect and an influence are all \"on\" someone or something. Not \"impact over\"."
       },
       {
         tab: "increase in",
@@ -1090,75 +1020,83 @@ module.exports = {
           ],
           [
             "when",
-            "traffic"
+            "our water bill"
           ]
         ],
         end: ".",
-        say: "We saw an increase in traffic.",
+        say: "We saw an increase in our water bill.",
         note: "\"in\" names what changed. \"of\" gives the amount: an increase of 20 per cent."
       }
     ]
   },
+  uses: [
+    "Giving a reason or a cause",
+    "Answers, keys and access",
+    "A problem with a thing, a question about it",
+    "Prices going up or down",
+    "Advice, and effects on your health",
+    "Your experience and skills"
+  ],
   form: [
     [
       "for",
       "a reason, a need, a request, demand, responsibility, a deadline",
-      "the reason for the delay"
+      "the reason for your visit"
     ],
     [
       "of",
       "the cause, the result, a lack, knowledge, the cost, an example",
-      "the cause of the outage"
+      "the cause of the leak"
     ],
     [
       "to",
       "a solution, access, an answer, a reply, an alternative, a link",
-      "a solution to the problem"
+      "the answer to your question"
     ],
     [
       "in: what changed",
       "an increase, a decrease, a rise, a fall, a drop, an improvement",
-      "an increase in traffic"
+      "an increase in the rent"
     ],
     [
       "of: how much",
       "an increase, a rise, a drop + an amount",
-      "an increase of 20 per cent"
+      "an increase of 500 rupees"
     ],
     [
       "on",
       "an impact, an effect, feedback, an update, advice, a comment",
-      "an impact on sales"
+      "a bad effect on your health"
     ],
     [
       "with",
       "a problem, an issue, trouble, a meeting, contact",
-      "a problem with the build"
+      "a problem with the fridge"
     ],
     [
       "about",
       "a question, a discussion, a complaint, doubts",
-      "a question about the invoice"
+      "a complaint about the food"
     ],
     [
       "between",
       "a difference, a link, a connection",
-      "the difference between the two plans"
+      "the difference between the two phones"
     ],
     [
       "your profile",
       "experience in / with, knowledge of, an expert in / on, a degree in",
-      "five years of experience in testing"
+      "five years of experience in teaching"
     ],
     [
       "fixed phrases",
       "in charge of, in favour of, on behalf of, in line with",
-      "Who is in charge of the release?"
+      "Who is in charge of the food?"
     ],
     [
       "status",
       "in progress, on hold, under review, on track",
-      "The task is on hold."
+      "The repairs are on hold."
     ]
   ],
   rules: [

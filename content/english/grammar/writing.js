@@ -998,88 +998,6 @@ module.exports = {
       ]
     ]
   },
-  when: {
-    yes: [
-      {
-        name: "Emails to clients and managers",
-        r: "Capitals for names only, one full stop for each sentence, and full words. A small slip takes the reader away from what you say.",
-        ex: [
-          "Please send the report to my manager.",
-          "I have attached the report."
-        ]
-      },
-      {
-        name: "Chat messages and tickets",
-        r: "Two sentences need a full stop or a joining word between them. A comma alone cannot join them.",
-        ex: [
-          "The build failed. I am checking it.",
-          "I have pushed the fix. Please review it."
-        ]
-      },
-      {
-        name: "Ending a request",
-        r: "A direct question takes a question mark. \"Please let me know if\" starts a statement, so it ends with a full stop.",
-        ex: [
-          "Can you join the call?",
-          "Please let me know if you can join the call."
-        ]
-      },
-      {
-        name: "More than one PR, API or laptop",
-        r: "A plural takes no apostrophe. Keep the apostrophe for short forms and owners.",
-        ex: [
-          "Both APIs are down, and four PRs are open.",
-          "I don't have Meera's number."
-        ]
-      },
-      {
-        name: "Words a spell-check will not catch",
-        r: "Its and it's, lose and loose, then and than: both spellings are real words, so only you can catch the wrong one.",
-        ex: [
-          "It's late, and the server has lost its connection.",
-          "We cannot afford to lose this client."
-        ]
-      },
-      {
-        name: "Numbers and money for readers abroad",
-        r: "Group digits in threes and name the currency.",
-        ex: [
-          "The table has 1,250,000 rows.",
-          "The budget is INR 1,250,000 (12.5 lakh)."
-        ]
-      },
-      {
-        name: "A document for a client or a codebase",
-        r: "British and American spellings are both right. Follow your client or your codebase, and keep one style through the document.",
-        ex: [
-          "The colour of the badge has changed. (British)",
-          "The color of the badge has changed. (American)"
-        ]
-      }
-    ],
-    no: [
-      {
-        name: "The right member of a word family",
-        ex: "Thanks for the explanation.",
-        t: "word-forms"
-      },
-      {
-        name: "Commas around an extra fact",
-        ex: "Asha, who joined in May, leads the team.",
-        t: "who-which"
-      },
-      {
-        name: "Joining two sentences with and, but, so",
-        ex: "The build failed, so I am checking it.",
-        t: "joining"
-      },
-      {
-        name: "The apostrophe in five years' experience",
-        ex: "I have five years' experience.",
-        t: "noun-groups"
-      }
-    ]
-  },
   anim: {
     kind: "frames",
     labels: {
@@ -1093,15 +1011,15 @@ module.exports = {
         blocks: [
           [
             "what",
-            "the fix works."
+            "the flat is small."
           ],
           [
             "verb",
-            "It is slow"
+            "It is bright"
           ]
         ],
         end: ".",
-        say: "The fix works. It is slow.",
+        say: "The flat is small. It is bright.",
         note: "Two sentences: a full stop between them, and a capital letter to start the second."
       },
       {
@@ -1109,7 +1027,7 @@ module.exports = {
         blocks: [
           [
             "what",
-            "the fix works,"
+            "the flat is small,"
           ],
           [
             "small",
@@ -1117,19 +1035,19 @@ module.exports = {
           ],
           [
             "verb",
-            "it is slow"
+            "it is bright"
           ]
         ],
         end: ".",
-        say: "The fix works, but it is slow.",
-        note: "To join them, write a comma and a joining word: and, but, so. A comma alone cannot join: not \"works, it is slow\"."
+        say: "The flat is small, but it is bright.",
+        note: "To join them, write a comma and a joining word: and, but, so. A comma alone cannot join: not \"small, it is bright\"."
       },
       {
         tab: "However",
         blocks: [
           [
             "what",
-            "the fix works."
+            "the flat is small."
           ],
           [
             "small",
@@ -1137,12 +1055,12 @@ module.exports = {
           ],
           [
             "verb",
-            "it is slow"
+            "it is bright"
           ]
         ],
         end: ".",
-        say: "The fix works. However, it is slow.",
-        note: "\"However\" cannot join. The full stop comes back, and a comma follows \"However\". Many write \"works, however it is slow\"."
+        say: "The flat is small. However, it is bright.",
+        note: "\"However\" cannot join. The full stop comes back, and a comma follows \"However\". Many write \"small, however it is bright\"."
       },
       {
         tab: "Although",
@@ -1153,19 +1071,28 @@ module.exports = {
           ],
           [
             "what",
-            "the fix works,"
+            "the flat is small,"
           ],
           [
             "verb",
-            "it is slow"
+            "it is bright"
           ]
         ],
         end: ".",
-        say: "Although the fix works, it is slow.",
+        say: "Although the flat is small, it is bright.",
         note: "An opening part takes a comma after it. \"Although\" joins the two halves, so this is one sentence again."
       }
     ]
   },
+  uses: [
+    "Emails to a bank, a school or a landlord",
+    "Messages to friends and family",
+    "Ending a request",
+    "More than one photo, key or bag",
+    "Words a spell-check will not catch",
+    "Numbers and money for readers abroad",
+    "Thank-you notes and invitations"
+  ],
   form: [
     [
       "capital letter",
@@ -1175,27 +1102,27 @@ module.exports = {
     [
       "end of a sentence",
       "one full stop or question mark, no space before it, one space after it",
-      "The build passed. Can you check it?"
+      "The tap is leaking again. Can you send a plumber?"
     ],
     [
       "question mark",
       "after a direct question only",
-      "Can you join? Please tell me if you can join."
+      "Is the school open on Friday? Please tell me if it is open."
     ],
     [
       "comma",
       "after an opening part; between the items of a list; before and, but, so + a full sentence",
-      "After the call, I fixed the bug, but one test still failed."
+      "After lunch, I went to the bank, but it was closed."
     ],
     [
       "apostrophe",
       "in short forms, and in 's for the owner; never for more than one",
-      "It's Meera's laptop. We have two laptops."
+      "It's Meera's bike. We have two bikes."
     ],
     [
       "colon and semicolon",
       "colon: before a list or an explanation; semicolon: between two linked sentences",
-      "We need two things: time and budget."
+      "We need two things: a ladder and some paint."
     ],
     [
       "sound alike",
@@ -1205,22 +1132,22 @@ module.exports = {
     [
       "look alike",
       "lose (not keep) / loose (not tight), quite (fairly) / quiet (no noise), accept (take) / except (but not), weather (rain) / whether (if)",
-      "Do not lose the key. This cable is loose."
+      "Do not lose the key. The lock is loose."
     ],
     [
       "noun with c, verb with s",
       "advice / advise, practice / practise (British); also effect (the result) / affect (to change)",
-      "Thank you for the advice. Please advise the team."
+      "Thank you for your advice about the loan. What do you advise?"
     ],
     [
       "one word or two",
       "two: a lot, thank you, at least, up to, as well, in front of. One: already, cannot, into. every day (how often) / everyday (usual); may be (verb) / maybe (perhaps)",
-      "I check the logs every day. It is an everyday task."
+      "I walk every day. These are my everyday shoes."
     ],
     [
       "numbers",
       "one to nine in words, 10 and above in figures; digits grouped in threes",
-      "three servers, 12 containers, 1,250,000 rows"
+      "three rooms, 12 chairs, 1,250,000 people"
     ],
     [
       "British and American",

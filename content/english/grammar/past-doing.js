@@ -839,82 +839,13 @@ module.exports = {
       ]
     ]
   },
-  when: {
-    yes: [
-      {
-        name: "What was going on at a past moment",
-        r: "The action had started before that moment and had not finished.",
-        ex: [
-          "At ten I was presenting to the client.",
-          "This time last week we were moving to the new office."
-        ]
-      },
-      {
-        name: "A longer action that something cut into",
-        r: "The longer action takes this form. The short one takes the past simple, usually after \"when\".",
-        ex: [
-          "I was deploying when the VPN dropped.",
-          "We were discussing the budget when Rohan walked in.",
-          "While I was driving to work, the client called."
-        ]
-      },
-      {
-        name: "Two things going on side by side",
-        r: "With \"while\", both actions take this form.",
-        ex: [
-          "While I was writing the tests, Meera was reviewing the design.",
-          "While Asha was presenting, I was taking notes."
-        ]
-      },
-      {
-        name: "Setting the scene of a story or a report",
-        r: "First the background in this form. Then the events follow in the past simple.",
-        ex: [
-          "It was Friday evening. We were migrating the database, and traffic was rising.",
-          "Then the API went down, and the alerts started."
-        ]
-      },
-      {
-        name: "A softer request or idea",
-        r: "\"I was wondering if\", \"I was hoping\" and \"I was thinking\" are about now, not about the past. The past form only makes them softer.",
-        ex: [
-          "I was wondering if you could review my design.",
-          "I was hoping to leave early on Friday.",
-          "I was thinking we could split the ticket."
-        ]
-      }
-    ],
-    words: "when, while, at ten, at that time, this time last week, all morning.",
-    no: [
-      {
-        name: "Finished actions, one after another",
-        ex: "I opened the laptop, checked my email and joined the call.",
-        t: "past"
-      },
-      {
-        name: "A whole period that is over",
-        ex: "I worked at Wipro for three years.",
-        t: "past"
-      },
-      {
-        name: "A past habit",
-        ex: "I used to work night shifts.",
-        t: "used-to"
-      },
-      {
-        name: "A plan that changed",
-        ex: "I was going to call you, but the meeting ran over.",
-        t: "was-going-to"
-      }
-    ]
-  },
   anim: {
     kind: "time",
     frames: [
       {
-        tab: "At ten",
-        say: "At ten I was presenting to the client.",
-        note: "In progress at a past moment: it began before ten and went on after ten. \"was\" or \"were\" with -ing.",
+        tab: "At eight",
+        say: "At eight I was cooking dinner.",
+        note: "In progress at a past moment: it began before eight and went on after eight. \"was\" or \"were\" with -ing.",
         marks: [
           {
             k: "span",
@@ -924,13 +855,13 @@ module.exports = {
           {
             k: "point",
             at: -2,
-            label: "at ten"
+            label: "at eight"
           }
         ]
       },
       {
         tab: "Cut in",
-        say: "I was deploying when the VPN dropped.",
+        say: "I was cooking dinner when the doorbell rang.",
         note: "A short action cuts into the longer one. The short one takes the past simple, usually after \"when\".",
         marks: [
           {
@@ -941,19 +872,19 @@ module.exports = {
           {
             k: "point",
             at: -2,
-            label: "the VPN dropped"
+            label: "the doorbell rang"
           }
         ]
       },
       {
         tab: "One by one",
-        say: "When the client called, I opened the ticket.",
-        note: "Two past simple verbs: one action, then the next. Nothing was in progress when the call came.",
+        say: "When the doorbell rang, I opened the door.",
+        note: "Two past simple verbs: one action, then the next. The bell came first, and then I went to the door.",
         marks: [
           {
             k: "point",
             at: -3,
-            label: "called"
+            label: "rang"
           },
           {
             k: "point",
@@ -964,8 +895,8 @@ module.exports = {
       },
       {
         tab: "Past habit",
-        say: "In college I went to class by bus every day.",
-        note: "A past habit was repeated, not in progress: past simple or \"used to\". Many say \"I was going by bus\".",
+        say: "As a child I walked to school every day.",
+        note: "A past habit was repeated, not in progress: past simple or \"used to\". Many say \"I was walking to school every day\".",
         marks: [
           {
             k: "many",
@@ -977,7 +908,7 @@ module.exports = {
       },
       {
         tab: "For 3 years",
-        say: "I worked at Wipro for three years.",
+        say: "I worked in a bakery for three years.",
         note: "A whole finished period is a plain fact: the past simple. Many say \"I was working there for three years\".",
         marks: [
           {
@@ -990,46 +921,53 @@ module.exports = {
       }
     ]
   },
+  uses: [
+    "What was going on at a past moment",
+    "A longer action that something cut into",
+    "Two things going on side by side",
+    "Setting the scene of a story",
+    "A softer request or idea"
+  ],
   form: [
     [
       "I, he, she, it, one person or thing",
       "was + -ing",
-      "I was testing the fix at ten."
+      "I was cooking dinner at eight."
     ],
     [
       "you, we, they",
       "were + -ing",
-      "We were waiting for the client."
+      "We were waiting for a taxi."
     ],
     [
       "not",
       "wasn't / weren't + -ing",
-      "The VPN wasn't working last night."
+      "The lift wasn't working last night."
     ],
     [
       "question",
       "was / were before the person",
-      "Were you listening? What was he doing?"
+      "Were you sleeping? What was he doing?"
     ],
     [
       "short answer",
       "Yes / No + person + was, were, wasn't, weren't",
-      "\"Were you listening?\" \"Yes, I was.\""
+      "\"Were you sleeping?\" \"Yes, I was.\""
     ],
     [
       "cut by a short action",
       "was / were + -ing ... when + past simple",
-      "I was typing when the screen froze."
+      "I was having a shower when the water stopped."
     ],
     [
       "two actions side by side",
       "while + was / were + -ing",
-      "While Asha was presenting, I was taking notes."
+      "While Asha was cooking, I was laying the table."
     ],
     [
       "a soft request or idea",
       "I was wondering if ... / I was hoping ...",
-      "I was wondering if you could review this."
+      "I was wondering if you could help me move this sofa."
     ]
   ],
   rules: [

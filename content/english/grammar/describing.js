@@ -916,84 +916,6 @@ module.exports = {
       ]
     ]
   },
-  when: {
-    yes: [
-      {
-        name: "Saying how you feel, and what caused it",
-        r: "Use -ed for the person who has the feeling, and -ing for the thing that causes it.",
-        ex: [
-          "I am interested in the role.",
-          "The meeting was boring.",
-          "The error message is confusing."
-        ]
-      },
-      {
-        name: "Describing a person or a thing",
-        r: "Use an adjective, before the noun or after be, look, feel, seem and sound.",
-        ex: [
-          "We ordered two new laptops.",
-          "The new design looks good.",
-          "That sounds great."
-        ]
-      },
-      {
-        name: "Saying how something is done",
-        r: "Use an adverb, most often with -ly.",
-        ex: [
-          "Please read the email carefully.",
-          "She explained the design clearly.",
-          "Vikram speaks English well."
-        ]
-      },
-      {
-        name: "Making a description stronger or softer",
-        r: "\"Very\" and \"really\" make it stronger. \"A bit\", \"quite\" and \"fairly\" make it softer.",
-        ex: [
-          "The new server is very fast.",
-          "This is a really useful tool.",
-          "The test server is a bit slow today."
-        ]
-      },
-      {
-        name: "More than is good: a problem",
-        r: "Say \"too\". After it you can say what cannot happen: too + adjective + to + verb.",
-        ex: [
-          "This laptop is too slow for video calls.",
-          "It is too late to change the design.",
-          "I am too tired to review this now."
-        ]
-      },
-      {
-        name: "As much as is needed",
-        r: "Say \"enough\" after the adjective or the adverb.",
-        ex: [
-          "The connection is fast enough for a video call.",
-          "She is experienced enough to lead the team."
-        ]
-      },
-      {
-        name: "A strong feeling, or a result",
-        r: "Say \"so\" with an adjective, or \"such a\" with an adjective and a noun.",
-        ex: [
-          "The build was so slow that we missed the release.",
-          "She gave such useful feedback.",
-          "Thank you so much."
-        ]
-      }
-    ],
-    no: [
-      {
-        name: "Comparing two things",
-        ex: "The new build is much faster.",
-        t: "compare"
-      },
-      {
-        name: "\"Too much\" or \"too many\" before a noun",
-        ex: "We have too many meetings.",
-        t: "much-many"
-      }
-    ]
-  },
   anim: {
     kind: "frames",
     labels: {
@@ -1009,7 +931,7 @@ module.exports = {
         blocks: [
           [
             "who",
-            "the meeting"
+            "the match"
           ],
           [
             "verb",
@@ -1021,7 +943,7 @@ module.exports = {
           ]
         ],
         end: ".",
-        say: "The meeting was boring.",
+        say: "The match was boring.",
         note: "The -ing form describes the thing that causes the feeling."
       },
       {
@@ -1049,7 +971,7 @@ module.exports = {
         blocks: [
           [
             "who",
-            "her reply"
+            "our walk home"
           ],
           [
             "verb",
@@ -1061,19 +983,19 @@ module.exports = {
           ]
         ],
         end: ".",
-        say: "Her reply was quick.",
-        note: "After \"was\", an adjective describes the thing: the reply."
+        say: "Our walk home was quick.",
+        note: "After \"was\", an adjective describes the thing: the walk."
       },
       {
         tab: "quickly",
         blocks: [
           [
             "who",
-            "she"
+            "we"
           ],
           [
             "verb",
-            "replied"
+            "walked home"
           ],
           [
             "when",
@@ -1081,7 +1003,7 @@ module.exports = {
           ]
         ],
         end: ".",
-        say: "She replied quickly.",
+        say: "We walked home quickly.",
         note: "After an action, an adverb says how it was done: the adjective + -ly."
       },
       {
@@ -1089,7 +1011,7 @@ module.exports = {
         blocks: [
           [
             "who",
-            "the meeting"
+            "the match"
           ],
           [
             "verb",
@@ -1105,71 +1027,80 @@ module.exports = {
           ]
         ],
         end: ".",
-        say: "The meeting was too long.",
+        say: "The match was too long.",
         note: "\"too\" means more than is good, so this is a complaint. For praise, say \"very good\", not \"too good\"."
       }
     ]
   },
+  uses: [
+    "Saying how you feel, and what caused it",
+    "Describing a person or a thing",
+    "Saying how something is done",
+    "Making a description stronger or softer",
+    "More than is good: a problem",
+    "As much as is needed",
+    "A strong feeling, or a result"
+  ],
   form: [
     [
       "how a person feels",
       "-ed",
-      "I am bored. She is interested in the role."
+      "I am bored. She is interested in music."
     ],
     [
       "what causes the feeling",
       "-ing",
-      "The meeting is boring. The role is interesting."
+      "The film is boring. The book is interesting."
     ],
     [
       "describing a noun",
       "adjective before the noun, or after be: never with -s",
-      "two new laptops; the laptops are new"
+      "two clean plates; the plates are clean"
     ],
     [
       "how an action is done",
       "adverb: adjective + -ly",
-      "She explained it clearly."
+      "She closed the door quietly."
     ],
     [
       "spelling of -ly",
       "easy, easily; simple, simply; automatic, automatically",
-      "The job runs automatically."
+      "The door opens automatically."
     ],
     [
       "no -ly",
       "good, well; fast, hard, late and early stay the same",
-      "She codes well. He works hard."
+      "She sings well. He works hard."
     ],
     [
       "after be, look, feel, seem, sound, become, get",
       "adjective, not adverb",
-      "It looks good. That sounds great."
+      "You look happy. The bed feels soft."
     ],
     [
       "before an adjective or a third form",
       "adverb",
-      "really useful, well written, fully tested"
+      "really tasty, freshly cooked, badly burnt"
     ],
     [
       "strong / a problem",
       "very + adjective / too + adjective",
-      "very fast; too slow to use"
+      "very hot; too hot to drink"
     ],
     [
       "as much as is needed",
       "adjective + enough; enough + noun",
-      "fast enough; enough time"
+      "big enough; enough food"
     ],
     [
       "a result",
       "so + adjective; such + a + adjective + noun",
-      "so slow that we gave up; such a slow build"
+      "so hot that we stayed at home; such a hot day"
     ],
     [
       "with a verb / with a noun",
       "very much / too much, too many",
-      "I like it very much. too much work, too many meetings"
+      "I like it very much. too much salt, too many guests"
     ]
   ],
   rules: [

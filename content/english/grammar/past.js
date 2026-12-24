@@ -976,90 +976,13 @@ module.exports = {
       ]
     ]
   },
-  when: {
-    yes: [
-      {
-        name: "What happened, at a time that is over",
-        r: "Yesterday, last week, in 2022, on Monday, at nine: the time is finished, so this form, never \"have\".",
-        ex: [
-          "We released version two last week.",
-          "I joined this company in 2022.",
-          "The client called at nine."
-        ]
-      },
-      {
-        name: "Telling what happened, step by step",
-        r: "A stand-up report, an incident, an interview story: one finished action after another.",
-        ex: [
-          "I checked the logs, found the error and called Asha.",
-          "I tested it, fixed it and deployed it."
-        ]
-      },
-      {
-        name: "A job, a project or a period that is over",
-        r: "With \"for\", \"from ... to\" or \"until\": it stopped before now.",
-        ex: [
-          "I worked at a start-up for three years.",
-          "She led the team from 2020 to 2023.",
-          "He managed QA until last March."
-        ]
-      },
-      {
-        name: "What you did regularly in the past",
-        r: "A past habit takes this form too. \"used to\" says the same and adds that things have changed.",
-        ex: [
-          "In college I went to class by bus every day.",
-          "At my last company we released once a month."
-        ]
-      },
-      {
-        name: "Asking when something happened",
-        r: "\"When\" asks for a finished time, so the question takes \"did\".",
-        ex: [
-          "When did the outage start?",
-          "When did you join?"
-        ]
-      },
-      {
-        name: "A softer question or request",
-        r: "\"I wanted to ask\" is about now, not about the past. The past form only makes it softer.",
-        ex: [
-          "I wanted to ask you about the release date.",
-          "Did you want me to review it today?"
-        ]
-      }
-    ],
-    words: "yesterday, last night, last week, in 2022, on Monday, at nine, two days ago, when I joined.",
-    no: [
-      {
-        name: "No time said, and the result matters now",
-        ex: "I've fixed the bug. You can test it now.",
-        t: "have-done"
-      },
-      {
-        name: "Still going on today",
-        ex: "I've worked here for three years.",
-        t: "have-done"
-      },
-      {
-        name: "In progress when something else happened",
-        ex: "I was fixing the bug when the client called.",
-        t: "past-doing"
-      },
-      {
-        name: "One step back from a past moment",
-        ex: "When I reached the bank, it had closed.",
-        t: "had-done"
-      }
-    ]
-  },
   anim: {
     kind: "time",
     frames: [
       {
         tab: "Finished",
-        say: "I completed the task yesterday.",
-        note: "A finished time, so the past form with no \"have\". Many say \"I have completed the task yesterday\".",
+        say: "I bought a new phone yesterday.",
+        note: "A finished time, so the past form with no \"have\". Many say \"I have bought a new phone yesterday\".",
         marks: [
           {
             k: "point",
@@ -1070,7 +993,7 @@ module.exports = {
       },
       {
         tab: "ago",
-        say: "I joined two years ago.",
+        say: "I moved here two years ago.",
         note: "\"ago\" counts back from now and stands after the length of time. Never \"before two years\".",
         marks: [
           {
@@ -1087,7 +1010,7 @@ module.exports = {
       },
       {
         tab: "In a row",
-        say: "I tested it, fixed it and deployed it.",
+        say: "I got up, had tea and left.",
         note: "Actions one after another: each one takes the past form.",
         marks: [
           {
@@ -1107,8 +1030,8 @@ module.exports = {
       },
       {
         tab: "A period",
-        say: "I worked there for three years.",
-        note: "A period that is over: it stops before now. Still there today? Then \"I have worked here for three years\".",
+        say: "I lived in Pune for three years.",
+        note: "A period that is over: it stops before now. Still there today? Then \"I have lived in Pune for three years\".",
         marks: [
           {
             k: "span",
@@ -1120,13 +1043,13 @@ module.exports = {
       },
       {
         tab: "Or \"have\"?",
-        say: "I have completed the task.",
-        note: "No time is given and the result matters now: \"have\". Add \"yesterday\" and it must be \"I completed\".",
+        say: "I have lost my keys.",
+        note: "No time is given and it matters now: you cannot get in. Add \"yesterday\" and it must be \"I lost my keys yesterday\".",
         marks: [
           {
             k: "point",
             at: -1,
-            label: "done"
+            label: "lost"
           },
           {
             k: "link",
@@ -1137,21 +1060,29 @@ module.exports = {
       }
     ]
   },
+  uses: [
+    "What happened, at a time that is over",
+    "A story, step by step",
+    "A home, a job or a period that is over",
+    "What you did regularly in the past",
+    "Asking when something happened",
+    "A softer question or request"
+  ],
   form: [
     [
       "most verbs",
       "verb + ed",
-      "We tested the fix yesterday."
+      "We watched a film yesterday."
     ],
     [
       "verbs with their own form",
       "went, sent, took, wrote, made, gave, told, got, saw, found, built",
-      "I sent the report on Monday."
+      "I went to the doctor on Monday."
     ],
     [
       "spelling",
       "change, changed; stop, stopped; try, tried",
-      "We stopped the release and tried again."
+      "I tried to call you, but my phone stopped working."
     ],
     [
       "not",
@@ -1161,37 +1092,37 @@ module.exports = {
     [
       "question",
       "did + person + plain verb",
-      "Did you get my email? When did it start?"
+      "Did you lock the door? When did it start?"
     ],
     [
       "who or what is the person",
       "no did; the past form stays",
-      "Who changed the config? What happened?"
+      "Who ate my lunch? What happened?"
     ],
     [
       "short answer",
       "Yes / No + person + did, didn't",
-      "\"Did it pass?\" \"Yes, it did.\""
+      "\"Did you sleep well?\" \"Yes, I did.\""
     ],
     [
       "I, he, she, it",
       "was",
-      "The server was down last night."
+      "The shop was closed last night."
     ],
     [
       "you, we, they",
       "were",
-      "We were in a meeting."
+      "We were at home."
     ],
     [
       "counting back from now",
       "a length of time + ago",
-      "She joined two years ago."
+      "She got married two years ago."
     ],
     [
       "a period that is over",
       "for + a length of time; from ... to ...",
-      "I worked there for three years, from 2019 to 2022."
+      "I lived there for three years, from 2019 to 2022."
     ]
   ],
   rules: [

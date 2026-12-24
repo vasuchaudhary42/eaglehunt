@@ -1,22 +1,48 @@
 // Grammar topic "present". Contract: content/english/grammar/README.md. Build: node tools/build-grammar.js
 module.exports = {
   v: 2,
-  id: 'present',
-  name: 'Present simple tense',
-  title: 'I work, he works',
-  level: 'core',
-  needs: [ 'be' ],
+  id: "present",
+  name: "Present simple tense",
+  title: "I work, he works",
+  level: "core",
+  needs: [
+    "be"
+  ],
   hook: "Use it for habits and facts. I, you, we and they: work, do, have. He, she and it: works, does, has.",
   use: "For what you do every day, what is always true, what you like, need or have, and what a timetable says.",
   glance: {
-    cols: ['You want to', 'I, you, we, they', 'he, she, it'],
-    rows: [
-      ['Say it', 'I work.', 'She work*s*.'],
-      ['Say no', "I *don't* work.", "She *doesn't* work."],
-      ['Ask', '*Do* you work?', '*Does* she work?'],
-      ['Answer', "Yes, I *do*. No, I *don't*.", "Yes, she *does*. No, she *doesn't*."],
-      ['Use have', 'I *have* a car.', 'She *has* a car.'],
+    cols: [
+      "You want to",
+      "I, you, we, they",
+      "he, she, it"
     ],
+    rows: [
+      [
+        "Say it",
+        "I work.",
+        "She work*s*."
+      ],
+      [
+        "Say no",
+        "I *don't* work.",
+        "She *doesn't* work."
+      ],
+      [
+        "Ask",
+        "*Do* you work?",
+        "*Does* she work?"
+      ],
+      [
+        "Answer",
+        "Yes, I *do*. No, I *don't*.",
+        "Yes, she *does*. No, she *doesn't*."
+      ],
+      [
+        "Use have",
+        "I *have* a car.",
+        "She *has* a car."
+      ]
+    ]
   },
   steps: [
     {
@@ -853,127 +879,282 @@ module.exports = {
     }
   ],
   daily: [
-    { name: 'About you', ex: ['I live with my parents.', 'I have two brothers.', "I don't eat meat.", 'I speak three languages.'] },
-    { name: 'Your day', ex: ['I get up at seven.', 'My wife works from home.', 'We have dinner at nine.', "I don't watch much TV."] },
-    { name: 'Out and about', ex: ['How much does this cost?', 'Does this bus stop at the hospital?', 'Do you have a smaller size?', 'What time does the bank close?'] },
-    { name: 'At work', ex: ['I have a question.', "It doesn't work on my phone.", 'Who has the password?', "Rohan doesn't have access."] },
+    {
+      name: "About you",
+      ex: [
+        "I live with my parents.",
+        "I have two brothers.",
+        "I don't eat meat.",
+        "I speak three languages."
+      ]
+    },
+    {
+      name: "Your day",
+      ex: [
+        "I get up at seven.",
+        "My wife works from home.",
+        "We have dinner at nine.",
+        "I don't watch much TV."
+      ]
+    },
+    {
+      name: "Out and about",
+      ex: [
+        "How much does this cost?",
+        "Does this bus stop at the hospital?",
+        "Do you have a smaller size?",
+        "What time does the bank close?"
+      ]
+    },
+    {
+      name: "At work",
+      ex: [
+        "I have a question.",
+        "It doesn't work on my phone.",
+        "Who has the password?",
+        "Rohan doesn't have access."
+      ]
+    }
   ],
   talk: {
-    title: 'A short talk: two neighbours meet',
+    title: "A short talk: two neighbours meet",
     lines: [
-      ['Ravi', 'Hi. *Do* you *live* on this floor?'],
-      ['Meera', 'Yes, I *do*. I *live* in 302. What *do* you *do*?'],
-      ['Ravi', 'I *work* for a bank. My wife *teaches* maths.'],
-      ['Meera', 'Nice. *Does* she *work* near here?'],
-      ['Ravi', "No, she *doesn't*. Her school is far, so she *leaves* at seven."],
-      ['Meera', 'How *does* she *get* there?'],
-      ['Ravi', 'She usually *takes* the metro. *Do* you *have* a car?'],
-      ['Meera', "No, I *don't*. I never *drive* in this traffic!"],
-    ],
-  },
-  when: {
-    yes: [
-      {
-        name: 'Habits and routines',
-        r: 'What you do again and again: every day, every sprint, usually, never.',
-        ex: [ 'I start work at ten.', 'We release every second Thursday.', 'She never misses a stand-up.' ]
-      },
-      {
-        name: 'Facts, and how a system works',
-        r: 'What is always true, or true for a long time: your job, your team, what the code does.',
-        ex: [ 'I work for a travel company.', 'This function returns a list.', 'The error message says "access denied".' ]
-      },
-      {
-        name: 'What you think, know, need or have',
-        r: 'These verbs name a state, not an action, so they stay in this form even for right now.',
-        ex: [ 'I think the client is right.', 'We need more time.', 'I have a question.' ]
-      },
-      {
-        name: 'Timetables and fixed schedules',
-        r: 'A meeting, a release, a flight: the time is fixed, so this form works even for tomorrow.',
-        ex: [ 'The stand-up starts at ten tomorrow.', 'The release goes out on Friday.', 'My flight leaves at 6.40.' ]
-      },
-      {
-        name: 'The future after when, if, until, as soon as',
-        r: 'After these words use this form, not "will". "will" comes once, in the other half.',
-        ex: [
-          "I'll call you when the build finishes.",
-          "If the test fails, I'll roll back.",
-          "We won't merge until Asha approves it."
-        ]
-      },
-      {
-        name: 'Steps, demos and documents',
-        r: 'To explain what happens, one step after another.',
-        ex: [ 'You click Deploy, and it opens the log.', 'First the user logs in. Then the app loads the dashboard.' ]
-      }
-    ],
-    words: 'always, usually, often, sometimes, never, every day, on Fridays, twice a week.',
-    no: [
-      { name: 'Happening now, or only for a while', ex: "I'm fixing a bug right now.", t: 'doing' },
-      { name: 'Finished, at a past time', ex: 'I fixed it yesterday.', t: 'past' },
-      { name: 'From the past until now', ex: 'I have worked here for two years.', t: 'have-done' }
+      [
+        "Ravi",
+        "Hi. *Do* you *live* on this floor?"
+      ],
+      [
+        "Meera",
+        "Yes, I *do*. I *live* in 302. What *do* you *do*?"
+      ],
+      [
+        "Ravi",
+        "I *work* for a bank. My wife *teaches* maths."
+      ],
+      [
+        "Meera",
+        "Nice. *Does* she *work* near here?"
+      ],
+      [
+        "Ravi",
+        "No, she *doesn't*. Her school is far, so she *leaves* at seven."
+      ],
+      [
+        "Meera",
+        "How *does* she *get* there?"
+      ],
+      [
+        "Ravi",
+        "She usually *takes* the metro. *Do* you *have* a car?"
+      ],
+      [
+        "Meera",
+        "No, I *don't*. I never *drive* in this traffic!"
+      ]
     ]
   },
   anim: {
-    kind: 'frames',
-    labels: { ask: 'question word', who: 'who', small: 'do, does', neg: 'not', verb: 'action', what: 'the rest' },
+    kind: "frames",
+    labels: {
+      ask: "question word",
+      who: "who",
+      small: "do, does",
+      neg: "not",
+      verb: "action",
+      what: "the rest"
+    },
     frames: [
       {
-        tab: 'I',
-        blocks: [ [ 'who', 'I' ], [ 'verb', 'work' ], [ 'what', 'from home' ] ],
-        end: '.',
-        say: 'I work from home.',
-        note: 'A habit or a fact: the plain verb, with nothing before it.'
+        tab: "I",
+        blocks: [
+          [
+            "who",
+            "I"
+          ],
+          [
+            "verb",
+            "drink"
+          ],
+          [
+            "what",
+            "tea"
+          ]
+        ],
+        end: ".",
+        say: "I drink tea.",
+        note: "A habit: the plain verb, with nothing before it."
       },
       {
-        tab: 'She',
-        blocks: [ [ 'who', 'she' ], [ 'verb', 'works' ], [ 'what', 'from home' ] ],
-        end: '.',
-        say: 'She works from home.',
-        note: 'After he, she, it, or one person or thing, the verb gets -s. Many leave it out: "She work from home".'
+        tab: "She",
+        blocks: [
+          [
+            "who",
+            "she"
+          ],
+          [
+            "verb",
+            "drinks"
+          ],
+          [
+            "what",
+            "tea"
+          ]
+        ],
+        end: ".",
+        say: "She drinks tea.",
+        note: "After he, she, it, or one person or thing, the verb gets -s. Many leave it out: \"She drink tea\"."
       },
       {
-        tab: 'Say no',
-        blocks: [ [ 'who', 'she' ], [ 'small', 'does' ], [ 'neg', 'not' ], [ 'verb', 'work' ], [ 'what', 'from home' ] ],
-        end: '.',
-        say: "She doesn't work from home.",
-        note: `"does" and "not" come in before the verb. "does" has taken the -s, so the verb is plain. Not "doesn't works".`
+        tab: "Say no",
+        blocks: [
+          [
+            "who",
+            "she"
+          ],
+          [
+            "small",
+            "does"
+          ],
+          [
+            "neg",
+            "not"
+          ],
+          [
+            "verb",
+            "drink"
+          ],
+          [
+            "what",
+            "tea"
+          ]
+        ],
+        end: ".",
+        say: "She doesn't drink tea.",
+        note: "\"does\" and \"not\" come in before the verb. \"does\" has taken the -s, so the verb is plain. Not \"doesn't drinks\"."
       },
       {
-        tab: 'Ask it',
-        blocks: [ [ 'small', 'does' ], [ 'who', 'she' ], [ 'verb', 'work' ], [ 'what', 'from home' ] ],
-        end: '?',
-        say: 'Does she work from home?',
-        note: '"not" goes out and "does" moves to the front. The -s is still on "does": not "Does she works".'
+        tab: "Ask it",
+        blocks: [
+          [
+            "small",
+            "does"
+          ],
+          [
+            "who",
+            "she"
+          ],
+          [
+            "verb",
+            "drink"
+          ],
+          [
+            "what",
+            "tea"
+          ]
+        ],
+        end: "?",
+        say: "Does she drink tea?",
+        note: "\"not\" goes out and \"does\" moves to the front. The -s is still on \"does\": not \"Does she drinks\"."
       },
       {
-        tab: 'Where...?',
-        blocks: [ [ 'ask', 'where' ], [ 'small', 'does' ], [ 'who', 'she' ], [ 'verb', 'work' ] ],
-        end: '?',
-        say: 'Where does she work?',
-        note: 'A question word goes first, and "does" stays after it. Many leave "does" out: "Where she works?"'
+        tab: "What...?",
+        blocks: [
+          [
+            "ask",
+            "what"
+          ],
+          [
+            "small",
+            "does"
+          ],
+          [
+            "who",
+            "she"
+          ],
+          [
+            "verb",
+            "drink"
+          ]
+        ],
+        end: "?",
+        say: "What does she drink?",
+        note: "The question word goes first, and \"does\" stays after it. Many leave \"does\" out: \"What she drinks?\""
       }
     ]
   },
+  uses: [
+    "Habits and routines",
+    "Facts",
+    "What you think, know, need or have",
+    "Timetables: trains, shops, classes",
+    "The future after when, if, until"
+  ],
   form: [
-    [ 'I, you, we, they', 'the plain verb', 'I work from home on Fridays.' ],
-    [ 'he, she, it, one person or thing', 'verb + s', 'Meera works in the Pune office.' ],
-    [ 'after s, sh, ch, x, z and o', 'verb + es', 'fixes, pushes, watches, goes, does' ],
-    [ 'a consonant + y', 'y becomes ies', 'try, tries; reply, replies. But: play, plays.' ],
-    [ 'have', 'has', "Rohan has two monitors. (British speech also: he's got)" ],
-    [ 'not', "don't / doesn't + plain verb", "I don't use that tool. It doesn't work." ],
-    [ 'question', 'do / does + person + verb', 'Do you test on mobile? Does it work?' ],
-    [ 'question word', 'where, when, why, how + do / does', 'Where does Farhan sit?' ],
-    [ 'asking who or what does it', 'no do or does; the verb keeps its -s', 'Who knows the password?' ],
-    [ 'short answer', "Yes / No + person + do, does, don't, doesn't", '"Does it work?" "Yes, it does."' ],
-    [ 'always, never', 'before the verb, after am / is / are', 'She always replies. She is always on time.' ],
     [
-      'usually, sometimes, often',
-      'there too, or at the start or the end',
-      'Sometimes I work late. I work late sometimes.'
+      "I, you, we, they",
+      "the plain verb",
+      "I walk to the market."
     ],
-    [ 'every day, twice a week', 'at the end, or at the start', 'We meet the client twice a week.' ]
+    [
+      "he, she, it, one person or thing",
+      "verb + s",
+      "My sister lives in Delhi."
+    ],
+    [
+      "after s, sh, ch, x, z and o",
+      "verb + es",
+      "washes, watches, goes, does"
+    ],
+    [
+      "a consonant + y",
+      "y becomes ies",
+      "try, tries; reply, replies. But: play, plays."
+    ],
+    [
+      "have",
+      "has",
+      "My brother has two children. (British speech also: he's got)"
+    ],
+    [
+      "not",
+      "don't / doesn't + plain verb",
+      "I don't eat meat. The fan doesn't work."
+    ],
+    [
+      "question",
+      "do / does + person + verb",
+      "Do you like mangoes? Does this bus go to the station?"
+    ],
+    [
+      "question word",
+      "where, when, why, how + do / does",
+      "Where does your sister live?"
+    ],
+    [
+      "asking who or what does it",
+      "no do or does; the verb keeps its -s",
+      "Who knows the way?"
+    ],
+    [
+      "short answer",
+      "Yes / No + person + do, does, don't, doesn't",
+      "\"Does she cook?\" \"Yes, she does.\""
+    ],
+    [
+      "always, never",
+      "before the verb, after am / is / are",
+      "She always calls on Sunday. She is always on time."
+    ],
+    [
+      "usually, sometimes, often",
+      "there too, or at the start or the end",
+      "Sometimes I cook. I cook sometimes."
+    ],
+    [
+      "every day, twice a week",
+      "at the end, or at the start",
+      "We visit my parents twice a month."
+    ]
   ],
   rules: [
     {
@@ -1056,32 +1237,52 @@ module.exports = {
   ],
   say: [
     {
-      r: 'After p, t, k and f sounds, the -s is a quiet "s". It adds no beat: "works" is one beat.',
-      ex: [ 'She works late. (WURKS)', 'He tests it and ships it.', 'It stops and starts.' ]
-    },
-    {
-      r: 'After most other sounds it buzzes like "z". Still no extra beat.',
-      ex: [ 'He plays cricket on Sundays. (PLAYZ)', 'She runs the stand-up. (RUNZ)', 'It sends an alert and saves the log.' ]
-    },
-    {
-      r: 'After s, z, sh, ch, x and j sounds, the ending is one more beat: "iz".',
+      r: "After p, t, k and f sounds, the -s is a quiet \"s\". It adds no beat: \"works\" is one beat.",
       ex: [
-        'He fixes it and pushes it. (FIK-siz, PUSH-iz)',
-        'She manages the releases. (MAN-i-jiz)',
-        'It crashes when the user closes the tab.'
+        "She works late. (WURKS)",
+        "He tests it and ships it.",
+        "It stops and starts."
       ]
     },
     {
-      r: 'Never swallow the ending. "She work late" is the first slip a listener hears. Slow down for the hard ones: tests, asks, costs.',
-      ex: [ 'He asks good questions.', 'It costs six dollars a month.', 'She tests every build.' ]
+      r: "After most other sounds it buzzes like \"z\". Still no extra beat.",
+      ex: [
+        "He plays cricket on Sundays. (PLAYZ)",
+        "She runs the stand-up. (RUNZ)",
+        "It sends an alert and saves the log."
+      ]
     },
     {
-      r: `Three forms change their vowel: "does" is "DUZ", "says" is "SEZ", and "doesn't" is "DUZ-uhnt".`,
-      ex: [ 'She says it works. (SEZ)', 'Does he know? (DUZ)', "It doesn't matter." ]
+      r: "After s, z, sh, ch, x and j sounds, the ending is one more beat: \"iz\".",
+      ex: [
+        "He fixes it and pushes it. (FIK-siz, PUSH-iz)",
+        "She manages the releases. (MAN-i-jiz)",
+        "It crashes when the user closes the tab."
+      ]
     },
     {
-      r: 'In a question, "do" and "does" are quick and weak, and the main verb is strong. In a short answer they are strong.',
-      ex: [ 'Do you USE it?', 'Where does she SIT?', '"Does it work?" "Yes, it DOES."' ]
+      r: "Never swallow the ending. \"She work late\" is the first slip a listener hears. Slow down for the hard ones: tests, asks, costs.",
+      ex: [
+        "He asks good questions.",
+        "It costs six dollars a month.",
+        "She tests every build."
+      ]
+    },
+    {
+      r: "Three forms change their vowel: \"does\" is \"DUZ\", \"says\" is \"SEZ\", and \"doesn't\" is \"DUZ-uhnt\".",
+      ex: [
+        "She says it works. (SEZ)",
+        "Does he know? (DUZ)",
+        "It doesn't matter."
+      ]
+    },
+    {
+      r: "In a question, \"do\" and \"does\" are quick and weak, and the main verb is strong. In a short answer they are strong.",
+      ex: [
+        "Do you USE it?",
+        "Where does she SIT?",
+        "\"Does it work?\" \"Yes, it DOES.\""
+      ]
     }
   ],
   traps: [
@@ -1890,18 +2091,29 @@ module.exports = {
       model: "I usually start at nine thirty. First I check my email and the overnight alerts. Our stand-up starts at ten, and it takes about fifteen minutes. After that I write code until lunch. My lead reviews my pull requests in the afternoon, and she always gives clear comments. Sometimes I join a client call at four. I normally finish at about six thirty, and I never take my laptop home on Fridays."
     }
   ],
-  probe: [ 7, 9, 12 ],
-  see: [
-    't:doing',
-    't:agree',
-    't:ask',
-    't:not',
-    't:time-clauses',
-    't:imperative',
-    'l:state-verbs',
-    'l:endings-s-ed',
-    'u:sn-ending-s',
-    'u:sp-demo'
+  probe: [
+    7,
+    9,
+    12
   ],
-  advPractice: [10, 15, 20, 23, 28, 30],
+  see: [
+    "t:doing",
+    "t:agree",
+    "t:ask",
+    "t:not",
+    "t:time-clauses",
+    "t:imperative",
+    "l:state-verbs",
+    "l:endings-s-ed",
+    "u:sn-ending-s",
+    "u:sp-demo"
+  ],
+  advPractice: [
+    10,
+    15,
+    20,
+    23,
+    28,
+    30
+  ]
 };

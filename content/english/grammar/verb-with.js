@@ -941,73 +941,6 @@ module.exports = {
       ]
     ]
   },
-  when: {
-    yes: [
-      {
-        name: "Asking for a reply or an update",
-        r: "You reply to a person, wait for a reply and ask for an update. \"Contact\", \"call\" and \"email\" take the person directly.",
-        ex: [
-          "Please reply to me by Friday.",
-          "I am waiting for your reply.",
-          "Please contact the support team."
-        ]
-      },
-      {
-        name: "Explaining or reporting to someone",
-        r: "You tell a person, but you explain, describe or report a thing to a person.",
-        ex: [
-          "I told Rohan about the delay.",
-          "Please explain the steps to me.",
-          "She reported the bug to the vendor."
-        ]
-      },
-      {
-        name: "Raising a topic in a meeting",
-        r: "\"Discuss\" and \"mention\" take the topic directly. You talk about it, agree with a person and comment on a plan.",
-        ex: [
-          "We discussed the design.",
-          "She mentioned the delay.",
-          "I agree with Priya."
-        ]
-      },
-      {
-        name: "Saying who owns what",
-        r: "Ownership and blockers come as pairs: responsible for, work on, deal with, depend on, belong to.",
-        ex: [
-          "I am working on the login bug.",
-          "Who deals with access requests?",
-          "It depends on the test results.",
-          "She is responsible for the release."
-        ]
-      },
-      {
-        name: "Describing your skills in an interview",
-        r: "An adjective keeps its own preposition: good at, familiar with, interested in. A verb after it takes -ing.",
-        ex: [
-          "She is good at debugging.",
-          "I am not familiar with this module.",
-          "I am interested in learning Go."
-        ]
-      }
-    ],
-    no: [
-      {
-        name: "The noun, not the verb",
-        ex: "We had a discussion about the budget.",
-        t: "noun-with"
-      },
-      {
-        name: "Two words that make a new verb",
-        ex: "I will look into the timeout.",
-        t: "phrasal"
-      },
-      {
-        name: "Where something is, or where it goes",
-        ex: "The link is in the channel.",
-        t: "place"
-      }
-    ]
-  },
   anim: {
     kind: "frames",
     labels: {
@@ -1031,12 +964,12 @@ module.exports = {
           ],
           [
             "what",
-            "the plan"
+            "the menu"
           ]
         ],
         end: ".",
-        say: "We discussed the plan.",
-        note: "The thing comes straight after \"discuss\". Many say \"discussed about the plan\"."
+        say: "We discussed the menu.",
+        note: "The thing comes straight after \"discuss\". Many say \"discussed about the menu\"."
       },
       {
         tab: "talk",
@@ -1055,11 +988,11 @@ module.exports = {
           ],
           [
             "what",
-            "the plan"
+            "the menu"
           ]
         ],
         end: ".",
-        say: "We talked about the plan.",
+        say: "We talked about the menu.",
         note: "The meaning is the same, but \"talk\" needs \"about\". Each verb has its own preposition, or none."
       },
       {
@@ -1079,11 +1012,11 @@ module.exports = {
           ],
           [
             "when",
-            "the client"
+            "the cook"
           ]
         ],
         end: ".",
-        say: "I replied to the client.",
+        say: "I replied to the cook.",
         note: "\"reply\" takes \"to\" before the person. Many say \"Please reply me\"."
       },
       {
@@ -1099,11 +1032,11 @@ module.exports = {
           ],
           [
             "when",
-            "the client"
+            "the cook"
           ]
         ],
         end: ".",
-        say: "I called the client.",
+        say: "I called the cook.",
         note: "The person comes straight after call, contact, email, ask and tell. Not \"contact to\"."
       },
       {
@@ -1119,7 +1052,7 @@ module.exports = {
           ],
           [
             "what",
-            "the plan"
+            "the menu"
           ],
           [
             "small",
@@ -1127,65 +1060,72 @@ module.exports = {
           ],
           [
             "when",
-            "the client"
+            "the cook"
           ]
         ],
         end: ".",
-        say: "I explained the plan to the client.",
+        say: "I explained the menu to the cook.",
         note: "After \"explain\" the thing comes first, then \"to\" and the person. Many say \"explain me this\"."
       }
     ]
   },
+  uses: [
+    "Calling, messaging and replying to people",
+    "Explaining something to someone",
+    "Waiting, looking and paying for things",
+    "Talking over a plan at home",
+    "Saying what you are good at or interested in"
+  ],
   form: [
     [
       "no preposition before the thing",
       "discuss, mention, describe, emphasise, request, order, answer, lack, join",
-      "We discussed the plan."
+      "We discussed the school fees."
     ],
     [
       "no preposition before the person",
       "tell, ask, call, email, message, contact, thank, remind, marry",
-      "I told him. Please contact me."
+      "I told my sister. Please call me tonight."
     ],
     [
       "to",
       "listen to, reply to, respond to, belong to, talk to, refer to, object to",
-      "Please reply to my email."
+      "Please reply to my message."
     ],
     [
       "thing first, then to + person",
       "explain, describe, say, suggest, mention, report",
-      "Please explain the steps to me."
+      "Please explain this form to me."
     ],
     [
       "for",
       "wait for, look for, search for, ask for, apply for, pay for, apologise for",
-      "I am waiting for the build."
+      "I am waiting for the plumber."
     ],
     [
       "on",
       "depend on, focus on, work on, rely on, insist on, comment on",
-      "It depends on the client."
+      "It depends on the weather."
     ],
     [
       "with, about",
       "agree with, deal with, think about, worry about, complain about",
-      "I agree with Priya."
+      "I agree with my mother."
     ],
     [
       "of, in, from",
       "consist of, approve of, participate in, succeed in, result in, suffer from",
-      "The team consists of six people."
+      "The set consists of six plates."
     ],
     [
       "adjective + preposition",
       "good at, interested in, responsible for, different from, familiar with, aware of, capable of, married to",
-      "She is good at design."
+      "She is good at maths."
     ],
     [
       "a verb after a preposition",
       "-ing",
-      "I am interested in learning Go."
+      "I am interested in learning to drive."
     ]
   ],
   rules: [

@@ -1032,76 +1032,6 @@ module.exports = {
       ]
     ]
   },
-  when: {
-    yes: [
-      {
-        name: "Saying what you produced or decided",
-        r: "Use \"make\": a new thing comes out of it.",
-        ex: [
-          "I made a list of the open bugs.",
-          "We made two changes to the schema."
-        ]
-      },
-      {
-        name: "Saying what work you carried out",
-        r: "Use \"do\": it names the work or the activity, and nothing new comes out.",
-        ex: [
-          "I did the testing yesterday.",
-          "We did the research before we made the decision."
-        ]
-      },
-      {
-        name: "Breaks, leave, notes and exams",
-        r: "Use \"take\": you use it or accept it. \"take\" also says how long a thing needs.",
-        ex: [
-          "Let's take a ten-minute break.",
-          "I am taking the AWS exam on Saturday.",
-          "The migration took two hours."
-        ]
-      },
-      {
-        name: "Meetings, calls, questions and ideas",
-        r: "Use \"have\": you are in it, or it is yours.",
-        ex: [
-          "We have a call with the client at three.",
-          "I have a question about the design."
-        ]
-      },
-      {
-        name: "Demos, talks, feedback and updates from you",
-        r: "Use \"give\": it goes from you to other people.",
-        ex: [
-          "Anita gave a demo to the client.",
-          "Let me give you an example."
-        ]
-      },
-      {
-        name: "Approval, access and replies that come to you",
-        r: "Use \"get\": it comes to you.",
-        ex: [
-          "I got approval from my manager.",
-          "Did you get a reply from the vendor?"
-        ]
-      }
-    ],
-    no: [
-      {
-        name: "Forcing or causing an action",
-        ex: "The auditor made us redo the report.",
-        t: "let-make"
-      },
-      {
-        name: "Arranging for someone to do a job",
-        ex: "I got the laptop repaired.",
-        t: "get-done"
-      },
-      {
-        name: "One strong verb, where it is shorter",
-        ex: "We decided to roll back.",
-        t: "word-forms"
-      }
-    ]
-  },
   anim: {
     kind: "frames",
     labels: {
@@ -1143,12 +1073,12 @@ module.exports = {
           ],
           [
             "what",
-            "the testing"
+            "my homework"
           ]
         ],
         end: ".",
-        say: "I did the testing.",
-        note: "\"Do\" for work and activity: the work, a task, the testing, research."
+        say: "I did my homework.",
+        note: "\"Do\" for work and activity: homework, the cooking, a job, exercise."
       },
       {
         tab: "take",
@@ -1163,11 +1093,11 @@ module.exports = {
           ],
           [
             "what",
-            "the AWS exam"
+            "the English exam"
           ]
         ],
         end: ".",
-        say: "I took the AWS exam.",
+        say: "I took the English exam.",
         note: "The person who answers the questions takes the exam. The examiner sets it. Many say \"I gave the exam\"."
       },
       {
@@ -1188,7 +1118,7 @@ module.exports = {
         ],
         end: ".",
         say: "I have a question.",
-        note: "You have a question, a call, a meeting, a problem. Many say \"I am having a doubt\"."
+        note: "You have a question, a chat, a meal, a problem. Many say \"I am having a doubt\"."
       },
       {
         tab: "get",
@@ -1203,55 +1133,63 @@ module.exports = {
           ],
           [
             "what",
-            "approval"
+            "permission"
           ]
         ],
         end: ".",
-        say: "I got approval.",
-        note: "What comes to you, you get: approval, feedback, a reply, access. Many say \"took approval\"."
+        say: "I got permission.",
+        note: "What comes to you, you get: permission, a gift, a reply, a message. Many say \"took permission\"."
       }
     ]
   },
+  uses: [
+    "Mistakes, plans, lists and phone calls",
+    "Housework, homework and favours",
+    "Breaks, photos, medicine and exams",
+    "Meals, chats, questions and problems",
+    "Help, advice and lifts from you to others",
+    "Replies, gifts and permission that come to you"
+  ],
   form: [
     [
       "make: a new thing comes out of it",
       "a mistake, a decision, a plan, a change, a list, a suggestion, a call, an effort, progress, money, a difference, sense, sure",
-      "I made a mistake in the config."
+      "I made a mistake on the form."
     ],
     [
       "do: work and activity",
-      "the work, a task, a job, the testing, a review, research, a course, business, your best, a favour, well",
-      "She did the testing and did it well."
+      "the work, a task, a job, the cooking, the shopping, homework, a course, exercise, business, your best, a favour, well",
+      "She did the cooking and did it well."
     ],
     [
       "take: you use it or accept it",
-      "a break, a look, notes, time, a day off, leave, an exam, a test, a screenshot, responsibility, ownership",
-      "I took a day off to take the exam."
+      "a break, a look, notes, time, a day off, leave, an exam, a photo, a taxi, medicine, responsibility",
+      "I took my medicine and took a short break."
     ],
     [
       "have: you are in it, or it is yours",
-      "a meeting, a call, lunch, a look, a question, a problem, an idea, an interview, a word with someone",
-      "We had a meeting and then had lunch."
+      "a meeting, a chat, lunch, a party, a look, a question, a problem, an idea, an interview, a word with someone",
+      "We had lunch and then had a long chat."
     ],
     [
       "give: it goes from you to other people",
-      "a presentation, a talk, a demo, feedback, an update, an example, advice, a hand, someone a call",
-      "Priya gave a demo and I gave her feedback."
+      "help, a hand, advice, a lift, a gift, an example, feedback, a talk, someone a call",
+      "He gave me a lift, and I gave him a hand with the bags."
     ],
     [
       "get: it comes to you",
-      "approval, permission, access, feedback, a reply, an email, an offer, a result, a chance",
-      "I got approval from my manager."
+      "permission, approval, a reply, a message, a gift, a job, an offer, a result, a chance",
+      "I got a reply from the school."
     ],
     [
       "get: become, or arrive",
-      "get ready, better, worse, late; get to the office, get home",
+      "get ready, better, worse, late; get to the airport, get home",
       "It is getting late. I got home at ten."
     ],
     [
       "other verbs own their nouns too",
-      "meet or miss a deadline, raise a ticket, run a test, fix a bug, solve a problem, ask a question, set a goal, pay attention",
-      "We met the deadline."
+      "catch or miss a bus, keep a promise, tell the truth, solve a problem, ask a question, set a goal, pay attention",
+      "He asked a question and paid attention to the answer."
     ]
   ],
   rules: [

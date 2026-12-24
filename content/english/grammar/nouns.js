@@ -3,7 +3,7 @@ module.exports = {
   v: 2,
   id: "nouns",
   name: "Nouns: plural, countable and uncountable, possessive",
-  title: "bugs, feedback, criteria, the team's, these",
+  title: "books, luggage, my sister's, these",
   level: "core",
   hook: "Can you count it? Then add -s for more than one. You cannot count rice, luggage or advice: no -s and no \"a\". For an owner, add 's.",
   use: "To say one or many, to name things you cannot count, to show whose something is, and to point: this, that, these, those.",
@@ -902,72 +902,6 @@ module.exports = {
       ]
     ]
   },
-  when: {
-    yes: [
-      {
-        name: "More than one of something you can count",
-        r: "Add -s to the noun, also after a number. A few nouns change completely: people, children.",
-        ex: [
-          "We fixed three bugs and merged two branches.",
-          "Five people joined the call."
-        ]
-      },
-      {
-        name: "A mass you cannot count: feedback, information, software",
-        r: "Use no -s and no \"a\". To give a number, switch to a noun you can count.",
-        ex: [
-          "Thanks for the feedback.",
-          "We need more information.",
-          "I have two comments on your PR."
-        ]
-      },
-      {
-        name: "Saying who something belongs to",
-        r: "Add 's to the owner: a person, a team or a company.",
-        ex: [
-          "I forwarded my manager's email.",
-          "It was the team's decision.",
-          "Meera's laptop is new."
-        ]
-      },
-      {
-        name: "Pointing at what is near, now or coming next",
-        r: "Say \"this\", or \"these\" for more than one.",
-        ex: [
-          "This build is failing.",
-          "These logs are from today; those are from last week.",
-          "Listen to this: the demo is moved to Monday.",
-          "On a call: \"Hello, this is Vikram.\""
-        ]
-      },
-      {
-        name: "Pointing at what is far, earlier or just said",
-        r: "Say \"that\", or \"those\" for more than one.",
-        ex: [
-          "That build failed last night.",
-          "Those two PRs are ready.",
-          "\"The client cancelled.\" \"That is bad news.\""
-        ]
-      }
-    ],
-    no: [
-      {
-        name: "One noun describing another",
-        ex: "Please update the bug report.",
-        t: "noun-groups"
-      },
-      {
-        name: "An amount of time before a noun",
-        ex: "I have five years of experience.",
-        t: "noun-groups"
-      },
-      {
-        name: "How much or how many, without a number",
-        ex: "We do not have much time.",
-        t: "much-many"
-      }
-    ]
-  },
   anim: {
     kind: "frames",
     labels: {
@@ -987,7 +921,7 @@ module.exports = {
           ],
           [
             "what",
-            "ticket"
+            "chair"
           ],
           [
             "verb",
@@ -999,7 +933,7 @@ module.exports = {
           ]
         ],
         end: ".",
-        say: "This ticket is new.",
+        say: "This chair is new.",
         note: "One thing: \"this\", no -s, and \"is\"."
       },
       {
@@ -1011,7 +945,7 @@ module.exports = {
           ],
           [
             "what",
-            "tickets"
+            "chairs"
           ],
           [
             "verb",
@@ -1023,8 +957,8 @@ module.exports = {
           ]
         ],
         end: ".",
-        say: "These tickets are new.",
-        note: "Three words change together: these, tickets, are. Many say \"this tickets\"."
+        say: "These chairs are new.",
+        note: "Three words change together: these, chairs, are. Many say \"this chairs\"."
       },
       {
         tab: "No count",
@@ -1035,7 +969,7 @@ module.exports = {
           ],
           [
             "what",
-            "feedback"
+            "furniture"
           ],
           [
             "verb",
@@ -1047,8 +981,8 @@ module.exports = {
           ]
         ],
         end: ".",
-        say: "This feedback is new.",
-        note: "A mass has no plural: \"this\", no -s, and \"is\", however much of it there is."
+        say: "This furniture is new.",
+        note: "A mass has no plural: \"this\", no -s, and \"is\", however many chairs and tables there are."
       },
       {
         tab: "Owner",
@@ -1059,7 +993,7 @@ module.exports = {
           ],
           [
             "what",
-            "ticket"
+            "chair"
           ],
           [
             "verb",
@@ -1071,19 +1005,19 @@ module.exports = {
           ]
         ],
         end: ".",
-        say: "Meera's ticket is new.",
-        note: "The owner takes 's and stands before the thing. Never leave it out: not \"Meera ticket\"."
+        say: "Meera's chair is new.",
+        note: "The owner takes 's and stands before the thing. Never leave it out: not \"Meera chair\"."
       },
       {
         tab: "Owners",
         blocks: [
           [
             "who",
-            "the testers'"
+            "the neighbours'"
           ],
           [
             "what",
-            "tickets"
+            "chairs"
           ],
           [
             "verb",
@@ -1095,61 +1029,68 @@ module.exports = {
           ]
         ],
         end: ".",
-        say: "The testers' tickets are new.",
+        say: "The neighbours' chairs are new.",
         note: "When the owners already end in -s, add only the apostrophe, after the s."
       }
     ]
   },
+  uses: [
+    "More than one of something you can count",
+    "A mass you cannot count: rice, luggage, advice",
+    "Saying who something belongs to",
+    "Pointing at what is near, now or coming next",
+    "Pointing at what is far, earlier or just said"
+  ],
   form: [
     [
       "more than one (plural)",
       "-s; -es after s, sh, ch, x, z; -y becomes -ies",
-      "bugs, branches, boxes, classes, queries, keys"
+      "eggs, boxes, dishes, classes, babies, keys"
     ],
     [
       "irregular plurals",
       "people, children, men, women, feet, lives, halves",
-      "Three people joined. Two women lead the team."
+      "Three people came. The children washed their feet."
     ],
     [
       "you cannot count it (uncountable)",
       "no -s, no a / an, singular verb",
-      "The feedback is useful. We need more information."
+      "The luggage is heavy. We need more rice."
     ],
     [
       "to count an uncountable noun",
       "a piece of, or a partner you can count",
-      "two pieces of feedback, three tools, two days of leave"
+      "two pieces of luggage, or two bags; a loaf of bread"
     ],
     [
-      "technical plurals",
-      "criterion / criteria, index / indexes, schema / schemas, matrix / matrices",
-      "Both criteria matter. The table has two indexes."
+      "plurals from Latin and Greek",
+      "crisis / crises, criterion / criteria, cactus / cactuses or cacti",
+      "Both cactuses need sun. We had two crises in one week."
     ],
     [
       "data",
-      "no -s; \"the data is\" at work",
-      "The data is stored in Mumbai."
+      "no -s; usually \"the data is\"",
+      "My mobile data has run out."
     ],
     [
       "short forms and numbers",
       "-s with no apostrophe",
-      "three APIs, two PRs, the 2010s"
+      "two TVs, three ATMs, the 1990s"
     ],
     [
       "hundred, thousand, lakh, million after a number",
-      "no -s (but: hundreds of users)",
-      "two hundred users, five lakh rows"
+      "no -s (but: hundreds of people)",
+      "two hundred guests, five lakh rupees"
     ],
     [
-      "owner: one person, team or company",
+      "owner: one person, or a time word",
       "owner + 's",
-      "Meera's laptop, the client's email, today's stand-up"
+      "Meera's bag, the doctor's phone, today's newspaper"
     ],
     [
       "owner: a plural in -s",
       "apostrophe after the s",
-      "the developers' laptops, the users' data"
+      "my parents' house, the neighbours' dog"
     ],
     [
       "owner: a plural with no -s",
@@ -1159,12 +1100,12 @@ module.exports = {
     [
       "a part of a thing",
       "the ... of the ...",
-      "the end of the sprint, the top of the page"
+      "the end of the road, the top of the stairs"
     ],
     [
       "pointing: this, that, these, those",
       "this, that + singular; these, those + plural",
-      "this ticket, that server, these logs, those two PRs"
+      "this cup, that shop, these keys, those two boys"
     ]
   ],
   rules: [

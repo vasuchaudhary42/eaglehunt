@@ -753,83 +753,13 @@ module.exports = {
       ]
     ]
   },
-  when: {
-    yes: [
-      {
-        name: "Giving a deadline: done before then",
-        r: "\"will have\" with the third form, usually with \"by\". It will be finished before that future point.",
-        ex: [
-          "By Friday I will have finished the report.",
-          "By the end of the month we will have closed 40 tickets.",
-          "Will you have tested it by then?"
-        ]
-      },
-      {
-        name: "What will be going on at a future time",
-        r: "\"will be\" with -ing. The action starts before that time and goes on through it.",
-        ex: [
-          "At ten tomorrow I will be presenting to the client.",
-          "This time next week I will be sitting in the Chennai office.",
-          "Don't call at two. I'll be having lunch with the client."
-        ]
-      },
-      {
-        name: "Announcing what is already arranged",
-        r: "\"will be\" with -ing, with no fresh decision. It makes an announcement sound settled and calm.",
-        ex: [
-          "I'll be working from home tomorrow.",
-          "We'll be releasing version 3 on Friday.",
-          "Rohan will be joining us from the Pune office."
-        ]
-      },
-      {
-        name: "Asking about someone's plans without pressing",
-        r: "\"Will you be joining?\" only asks what is already planned. \"Will you join?\" can sound like a request.",
-        ex: [
-          "Will you be joining the call?",
-          "Will you be using the meeting room after lunch?",
-          "Will you be coming to the office on Friday?"
-        ]
-      },
-      {
-        name: "How long, counted at a future point",
-        r: "\"will have been\" with -ing and \"for\".",
-        ex: [
-          "In March I will have been working here for five years.",
-          "By six we will have been testing for ten hours."
-        ]
-      },
-      {
-        name: "A guess about now",
-        r: "Both forms can say what is probably going on now, or has probably happened.",
-        ex: [
-          "Don't call him now. He'll be sleeping.",
-          "They will have landed by now.",
-          "As you will have seen in my email, the date has moved."
-        ]
-      }
-    ],
-    words: "by Friday, by then, by the time, at ten tomorrow, this time next week.",
-    no: [
-      {
-        name: "A promise or a decision made now",
-        ex: "Sure, I'll send it now.",
-        t: "future"
-      },
-      {
-        name: "After by the time, when and before",
-        ex: "By the time you arrive, we will have started.",
-        t: "time-clauses"
-      }
-    ]
-  },
   anim: {
     kind: "time",
     frames: [
       {
         tab: "will",
-        say: "I will call you at six.",
-        note: "Plain \"will\": the call starts at six.",
+        say: "I will cook dinner at six.",
+        note: "Plain \"will\": the cooking starts at six.",
         marks: [
           {
             k: "point",
@@ -840,8 +770,8 @@ module.exports = {
       },
       {
         tab: "will be",
-        say: "I will be driving at six.",
-        note: "will be + -ing: at six the action is in the middle. It started before six. Never \"will driving\".",
+        say: "I will be cooking dinner at six.",
+        note: "will be + -ing: at six the action is in the middle. It started before six. Never \"will cooking\".",
         marks: [
           {
             k: "span",
@@ -857,13 +787,13 @@ module.exports = {
       },
       {
         tab: "will have",
-        say: "By six I will have finished the report.",
-        note: "will have + the third form: done before that future point. Not \"will have finish\".",
+        say: "By six I will have cooked dinner.",
+        note: "will have + the third form: done before that future point. Not \"will have cook\".",
         marks: [
           {
             k: "point",
             at: 1,
-            label: "finished"
+            label: "cooked"
           },
           {
             k: "point",
@@ -879,13 +809,13 @@ module.exports = {
       },
       {
         tab: "by the time",
-        say: "By the time you arrive, we will have started.",
+        say: "By the time you arrive, I will have cooked dinner.",
         note: "After \"by the time\" use the present, not \"will\". \"will have\" goes in the other half.",
         marks: [
           {
             k: "point",
             at: 1,
-            label: "started"
+            label: "cooked"
           },
           {
             k: "point",
@@ -901,14 +831,14 @@ module.exports = {
       },
       {
         tab: "until",
-        say: "I will be working on it until six.",
+        say: "I will be cooking until six.",
         note: "\"until\" gives the end of an activity that goes on. A deadline takes \"by\": \"I will have finished by six.\"",
         marks: [
           {
             k: "span",
             from: 0,
             to: 3,
-            label: "working"
+            label: "cooking"
           },
           {
             k: "point",
@@ -919,46 +849,54 @@ module.exports = {
       }
     ]
   },
+  uses: [
+    "Giving a deadline: done before then",
+    "What will be going on at a future time",
+    "Announcing what is already arranged",
+    "Asking about someone's plans without pressing",
+    "How long, counted at a future point",
+    "A guess about now"
+  ],
   form: [
     [
       "in progress at a future time",
       "will be + -ing",
-      "At ten tomorrow I will be presenting."
+      "At ten tomorrow I will be flying to Goa."
     ],
     [
       "already arranged or expected",
       "will be + -ing",
-      "I'll be working from home tomorrow."
+      "I'll be staying with my sister next week."
     ],
     [
       "a polite question about plans",
       "will + person + be + -ing",
-      "Will you be joining the call?"
+      "Will you be joining us for dinner?"
     ],
     [
       "finished before a future point",
       "will have + third form",
-      "By Friday I will have finished the report."
+      "By Friday I will have finished this book."
     ],
     [
       "by the time",
       "by the time + present, will have + third form",
-      "By the time you arrive, we will have started."
+      "By the time you arrive, we will have eaten."
     ],
     [
       "not",
       "won't be + -ing, won't have + third form",
-      "I won't be joining today. We won't have finished by five."
+      "I won't be coming tonight. We won't have finished packing by five."
     ],
     [
       "question with will have",
       "will + person + have + third form",
-      "Will you have finished by Friday?"
+      "Will you have finished dinner by eight?"
     ],
     [
       "how long, seen from a future point",
       "will have been + -ing + for",
-      "In March I will have been working here for five years."
+      "In March we will have been living here for five years."
     ]
   ],
   rules: [

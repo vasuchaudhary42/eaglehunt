@@ -681,67 +681,6 @@ module.exports = {
       ]
     ]
   },
-  when: {
-    yes: [
-      {
-        name: "How things were before, and are not now",
-        r: "\"used to\" with the plain verb: a past habit or state that is not true any more.",
-        ex: [
-          "I used to work night shifts.",
-          "We used to deploy by hand.",
-          "There used to be a staging server."
-        ]
-      },
-      {
-        name: "What is normal for you now",
-        r: "\"be used to\" with a thing or an -ing word: it is no problem for you. The time is in am, is or was.",
-        ex: [
-          "I'm used to working late.",
-          "She is used to tight deadlines.",
-          "I wasn't used to speaking in meetings."
-        ]
-      },
-      {
-        name: "Something new that is becoming normal",
-        r: "\"get used to\" with a thing or an -ing word. \"get\" can be in any time.",
-        ex: [
-          "I'm getting used to the new editor.",
-          "She got used to working on her own.",
-          "You'll get used to the on-call rota."
-        ]
-      },
-      {
-        name: "A repeated past action, in a story",
-        r: "\"would\" with the plain verb, once the time is clear. For a past state (be, have, live, know), keep \"used to\".",
-        ex: [
-          "Every Friday we would deploy by hand, and something would break.",
-          "We used to release monthly. We would freeze the code a week before."
-        ]
-      },
-      {
-        name: "What a tool is for",
-        r: "\"is used to\" with the plain verb gives the job of a tool. \"is used for\" with a thing or an -ing word says the same.",
-        ex: [
-          "This script is used to deploy the app.",
-          "Redis is used to cache the sessions.",
-          "The flag is used for testing."
-        ]
-      }
-    ],
-    words: "in those days, at my last company, before the migration; any more, no longer, now.",
-    no: [
-      {
-        name: "A habit you have now",
-        ex: "I usually reach the office by nine.",
-        t: "present"
-      },
-      {
-        name: "One event, a number of times, or how long",
-        ex: "I worked there for five years.",
-        t: "past"
-      }
-    ]
-  },
   anim: {
     kind: "frames",
     labels: {
@@ -766,16 +705,16 @@ module.exports = {
           ],
           [
             "verb",
-            "work"
+            "live"
           ],
           [
             "what",
-            "late"
+            "alone"
           ]
         ],
         end: ".",
-        say: "I used to work late.",
-        note: "A past habit that has stopped: \"used to\" and the plain verb. Always \"used\", with a d."
+        say: "I used to live alone.",
+        note: "A past habit or state that has stopped: \"used to\" and the plain verb. With no \"did\", write \"used\" with a d."
       },
       {
         tab: "Not",
@@ -794,15 +733,15 @@ module.exports = {
           ],
           [
             "verb",
-            "work"
+            "live"
           ],
           [
             "what",
-            "late"
+            "alone"
           ]
         ],
         end: ".",
-        say: "I didn't use to work late.",
+        say: "I didn't use to live alone.",
         note: "\"didn't\" carries the past, so \"used\" loses its d: use to."
       },
       {
@@ -822,15 +761,15 @@ module.exports = {
           ],
           [
             "verb",
-            "work"
+            "live"
           ],
           [
             "what",
-            "late"
+            "alone"
           ]
         ],
         end: "?",
-        say: "Did you use to work late?",
+        say: "Did you use to live alone?",
         note: "\"did\" moves to the front. Still \"use to\", with no d, and the plain verb."
       },
       {
@@ -846,15 +785,15 @@ module.exports = {
           ],
           [
             "verb",
-            "working"
+            "living"
           ],
           [
             "what",
-            "late"
+            "alone"
           ]
         ],
         end: ".",
-        say: "I am used to working late.",
+        say: "I am used to living alone.",
         note: "\"am\" comes in and the meaning changes: it is normal for me now. The action takes -ing."
       },
       {
@@ -870,59 +809,66 @@ module.exports = {
           ],
           [
             "verb",
-            "working"
+            "living"
           ],
           [
             "what",
-            "late"
+            "alone"
           ]
         ],
         end: ".",
-        say: "I am getting used to working late.",
+        say: "I am getting used to living alone.",
         note: "With \"getting\", it is becoming normal, step by step. The action takes -ing again."
       }
     ]
   },
+  uses: [
+    "How things were before, and are not now",
+    "What is normal for you now",
+    "Something new that is becoming normal",
+    "A repeated past action, in a story",
+    "What a thing in the house is for"
+  ],
   form: [
     [
       "a past habit or state, now changed",
       "used to + plain verb",
-      "I used to work nights."
+      "I used to walk to school."
     ],
     [
       "not",
       "didn't use to / never used to + plain verb",
-      "I didn't use to write tests."
+      "I didn't use to like spinach."
     ],
     [
       "question",
       "did + person + use to + plain verb",
-      "Did you use to work with clients?"
+      "Did you use to live near here?"
     ],
     [
       "a repeated past action, in a story",
       "would + plain verb",
-      "Every Friday we would deploy by hand."
+      "Every summer we would visit our grandparents."
     ],
     [
       "normal for me now",
       "am / is / are used to + a thing or -ing",
-      "I'm used to working late."
+      "I'm used to getting up early."
     ],
     [
       "normal for me then",
       "was / were used to + a thing or -ing",
-      "I wasn't used to speaking in meetings."
+      "I wasn't used to driving in heavy traffic."
     ],
     [
       "becoming normal",
       "get used to + a thing or -ing",
-      "I'm getting used to the new tool."
+      "I'm getting used to my new glasses."
     ],
     [
       "the job of a tool",
       "is used to + plain verb",
-      "This script is used to deploy the app."
+      "This brush is used to clean bottles."
     ]
   ],
   rules: [
