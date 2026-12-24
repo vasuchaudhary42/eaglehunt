@@ -400,13 +400,15 @@
       (x.tables || []).forEach(k => table(k, at));
       if (!(x.tables || []).length && !list(x.ex, 2, 6)) p.push(`${at}: needs a table or 2 to 6 examples`);
       if (x.not && !(s(x.not.wrong) && s(x.not.right) && !same(x.not.wrong, x.not.right))) p.push(`${at}: not needs wrong and right`);
-      const q = x.try;
-      if (!q || !s(q.q) || !list(q.options, 2, 4) || new Set(q.options).size !== q.options.length || !Number.isInteger(q.answer) || !q.options[q.answer] || !s(q.why)) p.push(`${at}: try needs q, 2 to 4 options, answer (0 = the first) and why`);
+      if (!Array.isArray(x.try) || x.try.length < 2 || x.try.length > 4) p.push(`${at}: try needs 2 to 4 quick checks`);
+      else x.try.forEach(q => { if (!q || !s(q.q) || !list(q.options, 2, 4) || new Set(q.options).size !== q.options.length || !Number.isInteger(q.answer) || !q.options[q.answer] || !s(q.why)) p.push(`${at}: try needs q, 2 to 4 options, answer (0 = the first) and why`); });
     });
     if (!Array.isArray(t.daily) || t.daily.length < 2 || !t.daily.every(d => s(d.name) && list(d.ex, 2, 5))) p.push('daily: 2 or more groups of { name, ex: [2 to 5] }');
     if (!t.talk || !s(t.talk.title) || !Array.isArray(t.talk.lines) || t.talk.lines.length < 4 || !t.talk.lines.every(l => list(l, 2, 2))) p.push('talk: title and 4 or more lines of [who, text]');
     const n = (t.practice || []).length, adv = t.advPractice || [];
     if (!Array.isArray(adv) || new Set(adv).size !== adv.length || !adv.every(k => Number.isInteger(k) && k >= 1 && k <= n) || n - adv.length < 12) p.push('advPractice: practice numbers (1 = the first), with at least 12 basic ones left');
+    const per = t.steps.map((_, i) => (t.practice || []).filter((q, k) => q.step === i + 1 && !adv.includes(k + 1)).length);
+    per.forEach((c, i) => { if (c < 2) p.push(`step ${i + 1}: ${c} basic practice items with step: ${i + 1}, not 2 or more`); });
     return p;
   }
   function checkTopic2(t) {
@@ -422,7 +424,7 @@
     if (t.anim !== undefined) checkAnim(t.anim).forEach(m => p.push(m));
     if (t.steps !== undefined) {
       checkSteps(t).forEach(m => p.push(m));
-      t.steps.forEach((x, i) => [].concat(x.say || [], x.tip || [], (x.try || {}).why || [], (x.tables || []).map(k => k.note || '')).forEach(y => plain.push([`step ${i + 1}`, y])));
+      t.steps.forEach((x, i) => [].concat(x.say || [], x.tip || [], (x.try || []).map(q => q.why || ''), (x.tables || []).map(k => k.note || '')).forEach(y => plain.push([`step ${i + 1}`, y])));
       if (!arr(t.rules, 1, 14) || t.rules.some(r => !r.more)) p.push('rules: with steps, only advanced rules (more: true), 1 to 14');
     } else if (!arr(t.rules, 3, 14)) p.push('rules: 3 to 14');
     else if (t.rules.filter(r => !r.more).length < 2) p.push('rules: at least 2 main rules (without more: true)');
@@ -451,10 +453,10 @@
       if (!arr(t.say, 1, 6)) p.push('say: 1 to 6 points, or leave it out');
       else t.say.forEach((r, i) => { if (!s(r.r) || !arr(r.ex, 1, 4) || !r.ex.every(s)) p.push(`say ${i + 1}: needs r and 1 to 4 examples`); else plain.push([`say ${i + 1}`, r.r]); });
     }
-    if (!arr(t.traps, 2, 8) || !t.traps.every(x => s(x.wrong) && s(x.right) && s(x.note) && !same(x.wrong, x.right))) p.push('traps: 2 to 8, each with wrong, right, note');
+    if (!arr(t.traps, 2, t.steps ? 10 : 8) || !t.traps.every(x => s(x.wrong) && s(x.right) && s(x.note) && !same(x.wrong, x.right))) p.push('traps: 2 to 8, each with wrong, right, note');
     (t.traps || []).forEach((x, i) => { if (x.habit !== undefined && x.habit !== true) p.push(`trap ${i + 1}: habit is true or left out`); plain.push([`trap ${i + 1}`, x.note || '']); });
     const pr = t.practice || [];
-    if (pr.length < 16 || pr.length > 30) p.push(`practice: ${pr.length} items, not 16 to 30`);
+    if (pr.length < 16 || pr.length > (t.steps ? 48 : 30)) p.push(`practice: ${pr.length} items, not 16 to ${t.steps ? 48 : 30}`);
     if (new Set(pr.map(x => x.t)).size < 5) p.push('practice: fewer than 5 exercise types');
     if (pr.filter(x => x.t === 'choose').length > Math.floor(pr.length * 0.4)) p.push('practice: more than 40% "choose" items');
     if (pr.filter(x => x.stage === 1).length < 3) p.push('practice: fewer than 3 stage 1 items (does the learner understand the idea?)');

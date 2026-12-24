@@ -42,7 +42,8 @@ The topic id is saved in progress (`h.<id>`), and each practice item by its posi
 The owner's request, 2026-12-24: teach each topic the way an expert would, in a clear order, with everything daily speaking needs explained and the rest folded away. `present` is the model; he looks at it before the others follow. A topic with `steps` shows: `hook`, `glance`, the list of steps, `anim`, the steps, `daily` and `talk`, `traps`, practice, tasks, and last a closed "Advanced" part (`rules`, `vs`, `say`). `when` and `form` then serve only the one-page sheet.
 
 - `glance: { cols, rows }`: the whole topic in one table.
-- `steps: [{ name, say: [1 to 4], tables?: [{ title?, cols, rows, note? }], ex?, tip?, not?: { wrong, right }, to?: [topic ids], try: { q, options, answer, why } }]`, 3 to 12. The name is the question a learner would ask. One point a step, meaning first, then form, then question and negative. `*word*` marks the word to notice.
+- `steps: [{ name, say: [1 to 4], tables?: [{ title?, cols, rows, note? }], ex?, tip?, not?: { wrong, right }, to?: [topic ids], try: [2 to 4 of { q, options, answer, why }] }]`, 3 to 12. The name is the question a learner would ask. One point a step, meaning first, then form, then question and negative. `*word*` marks the word to notice.
+- Practice: up to 48 items, most of them from life outside the office. Each basic item has `step: n`, the step it tests, and every step has at least 2.
 - `daily: [{ name, ex }]`, `talk: { title, lines: [[who, text]] }`: life outside the office too.
 - `rules` holds only advanced rules (`more: true`). `advPractice: [10]` lists questions that need the advanced part: they come after every basic one.
 - Examples in such a topic are plain text, with no tap-to-hear: he reads English well.

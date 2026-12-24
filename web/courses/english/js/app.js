@@ -1052,7 +1052,7 @@
     const step = (p, i) => `<section class="card gsec gstep" id="s${i + 1}"><h2><i>${i + 1}</i>${esc(p.name)}</h2>${p.say.map(y => `<p>${mk(y)}</p>`).join('')}${(p.tables || []).map(k => table(k)).join('')}${p.ex ? `<ul class="sex">${p.ex.map(e => `<li>${mk(e)}</li>`).join('')}</ul>` : ''}${p.tip ? `<div class="ub-tip">${UI.bulb}<p>${mk(p.tip)}</p></div>` : ''}
       ${p.not ? `<div class="fx"><div class="fx-w"><i>✕</i><span class="strike">${esc(p.not.wrong)}</span></div><div class="fx-r"><i>✓</i><span>${esc(p.not.right)}</span></div></div>` : ''}
       ${p.to ? `<p class="small">Learn these: ${p.to.map(topicOf).filter(Boolean).map(o => `<a href="#grammar/t/${o.id}">${esc(tName(o))}</a>`).join(' · ')}</p>` : ''}
-      <div class="qk"><p><span class="kick">Quick check</span>${esc(p.try.q)}</p><div class="qko">${p.try.options.map((o, k) => `<button type="button" class="pick" data-a="qk" data-s="${i}" data-k="${k}">${esc(o)}</button>`).join('')}</div><p class="small" role="status" id="qk${i}"></p></div></section>`;
+      <div class="qk" id="qk${i}">${quickHtml(t, i, 0, 0)}</div></section>`;
     return `<section class="card gsec" id="sec-glance"><h2>The whole topic in one look</h2>${table(t.glance, true)}</section>
       <nav class="card gsec toc" aria-label="In this lesson"><h2>In this lesson</h2><ol>${t.steps.map((p, i) => `<li><a href="#" data-a="jump" data-to="s${i + 1}">${esc(p.name)}</a></li>`).join('')}</ol><p class="small">Then: ${[['sec-daily', 'Everyday sentences'], ['sec-traps', 'Common mistakes'], ['sec-prac', 'Practice'], ['task0', 'Your turn'], ['sec-adv', 'Advanced']].map(y => `<a href="#" data-a="jump" data-to="${y[0]}">${y[1]}</a>`).join(' · ')}</p></nav>
       ${t.anim ? '<section class="card" id="sec-see"><h2>See it move</h2><p class="small kick" style="margin:0">Tap each tab and watch what changes.</p><div id="anim"></div></section>' : ''}
@@ -1064,12 +1064,18 @@
       ${x.tasks}
       <details class="card advd" id="sec-adv"><summary><span><b>Advanced</b><span class="small">Not needed for daily speaking. Open it when the steps above feel easy.</span></span></summary><div class="advb"><section class="gsec" style="gap:0">${t.rules.map(x.rule).join('')}</section>${x.vs}${x.say}</div></details>`;
   }
-  // A quick check in a step: the answer and the reason at once, nothing saved.
+  // The quick checks of a step, one at a time: the answer and the reason at once, nothing saved.
+  function quickHtml(t, i, n, right) {
+    const l = t.steps[i].try, q = l[n];
+    return `<p><span class="kick">Quick check ${n + 1} of ${l.length}</span>${esc(q.q)}</p><div class="qko" data-n="${n}" data-r="${right}">${q.options.map((o, k) => `<button type="button" class="pick" data-a="qk" data-s="${i}" data-k="${k}">${esc(o)}</button>`).join('')}</div><div class="qkr" role="status"></div>`;
+  }
   function quickCheck(t, b) {
-    const i = Number(b.dataset.s), k = Number(b.dataset.k), q = t.steps[i].try, ok = k === q.answer;
-    b.parentNode.querySelectorAll('button').forEach(o => { o.classList.remove('right', 'wrong'); if (Number(o.dataset.k) === q.answer) o.classList.add('right'); });
+    const i = Number(b.dataset.s), box = $('qk' + i);
+    if (b.dataset.go) { box.innerHTML = quickHtml(t, i, Number(b.dataset.go) - 1, Number(b.dataset.r)); const f = box.querySelector('button'); if (f) f.focus({ preventScroll: true }); return; }
+    const row = b.parentNode, n = Number(row.dataset.n), l = t.steps[i].try, q = l[n], ok = Number(b.dataset.k) === q.answer, right = Number(row.dataset.r) + (ok ? 1 : 0), last = n + 1 === l.length;
+    row.querySelectorAll('button').forEach(o => { o.disabled = true; if (Number(o.dataset.k) === q.answer) o.classList.add('right'); });
     if (!ok) b.classList.add('wrong');
-    $('qk' + i).textContent = (ok ? 'Right. ' : 'Not this one. ') + q.why;
+    box.querySelector('.qkr').innerHTML = `<p class="small"><b>${ok ? 'Right.' : 'Not this one.'}</b> ${esc(q.why)}</p>${last ? `<p class="small"><b>${right} of ${l.length} right.</b> ${right === l.length ? (t.steps[i + 1] ? 'Go on to the next step.' : 'You have finished the steps.') : 'Read the step once more, then try again.'}</p>` : ''}<button type="button" class="pick" data-a="qk" data-s="${i}" data-go="${last ? 1 : n + 2}" data-r="${last ? 0 : right}">${last ? 'Try again' : 'Next question'}</button>`;
   }
   /* ----- a topic ----- */
   function viewTopic(id, sub) {
