@@ -191,12 +191,11 @@ const COURSES = [
   },
   {
     id: 'english',
-    title: 'Daily English',
-    blurb: 'The 8 grammar topics that daily speaking needs, 10 minutes a day. The whole course can be switched on in its Settings.',
+    title: 'English for your career',
+    blurb: 'Speak clear, correct English at work and in interviews: 144 lessons of about 20 minutes, in 24 units. Each lesson is one story with its pattern, its words, a sound and a paragraph to read aloud.',
     path: 'courses/english/',
     colour: '#8a4f1d',
-// Counts the eight topics of the simple course (CORE in js/app.js): h.<id> holds one mark a step in sd.
-    progress: { key: 'english.p', total: 8, done: v => ['present', 'ask', 'doing', 'past', 'future', 'a-the', 'have-done', 'requests'].filter(id => { const sd = ((v || {})['h.' + id] || {}).sd; return sd && !sd.includes('0'); }).length, label: 'topics learnt' },
+    progress: { key: 'english.p', total: 144, done: v => Object.entries(v || {}).filter(([u, x]) => u.startsWith('d.') && x && x.s).length, label: 'lessons done' },
     // english.p holds three kinds of unit in the DSA record shape (s, d, r, v, n, l): d.001 a day,
     // w.<word> a word under review, x.<item> an item in the mistake bank (m = times missed), iv.<question> a mock interview run.
     // Recordings and voice settings stay on the device.

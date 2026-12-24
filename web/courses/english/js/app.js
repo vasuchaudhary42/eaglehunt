@@ -903,7 +903,7 @@
   const groupOf = t => GR().groups.find(g => g.topics.includes(t)) || null;
   const gName = g => (g ? g.name.replace(/^\d+\. /, '') : '');
   const PLAIN = { present: 'Present simple', ask: 'Questions', doing: 'Present continuous', past: 'Past simple', future: 'Future', 'a-the': 'a, an, the', 'have-done': 'Present perfect', requests: 'Polite requests' };
-  const tName = t => (!A.settings().full && PLAIN[t.id]) || t.name || t.title;
+  const tName = t => (A.settings().simple && PLAIN[t.id]) || t.name || t.title;
   const LEVEL = { core: ['Core', 'every working day'], next: ['Next', 'builds on the core'], polish: ['Polish', 'senior speech and writing'] };
   const lvOf = t => (t.v === 2 && LEVEL[t.level] ? t.level : null);
   const gStat = t => EN.grStatus(P, t, today());
@@ -912,10 +912,10 @@
   const gGap = t => { const g = gapOf(); return Boolean(g && g.k[t.id] === 0); };
   // Still to study: not practised, and not found known by the gap check. The path is the engine's order without these.
   const gOpen = t => !gStat(t).done && !gKnown(t);
-  // The simple course (the default, 2026-12-24): eight topics that daily speaking needs, one step at a time. Everything
-  // else stays in the app, out of sight, until "Show the whole course" is switched on in Settings (kept on the device).
+  // The simple view (a choice in Settings, off unless the learner turns it on): eight topics that daily speaking needs, one step at a time. Everything
+  // else is hidden while it is on (kept on the device).
   const CORE = ['present', 'ask', 'doing', 'past', 'future', 'a-the', 'have-done', 'requests'];
-  const simple = () => !A.settings().full;
+  const simple = () => Boolean(A.settings().simple);
   const coreTopics = () => CORE.map(topicOf).filter(Boolean);
   // What is left in a topic: its steps, then its practice, then saying it once about your own life. null when done.
   const coreLeft = t => {
@@ -1909,15 +1909,15 @@
     const SLOTS = [['name', 'Name'], ['job', 'Job'], ['company', 'Company'], ['city', 'City']];
     paint(`<div><h1>Settings</h1></div>
       <section class="card"><h2>Course</h2>
-        <label class="ck"><input type="checkbox" id="full"${s.full ? ' checked' : ''}><span>Show the whole course</span></label>
-        <p class="small kick">Off: only the ${CORE.length} topics that daily speaking needs. On: all grammar topics, 144 lessons, words, sounds, lists and games. Your progress is kept either way.</p></section>
+        <label class="ck"><input type="checkbox" id="simple"${s.simple ? ' checked' : ''}><span>Show only the ${CORE.length} basic topics</span></label>
+        <p class="small kick">Off: everything is shown. On: only the ${CORE.length} grammar topics that daily speaking needs most. Your progress is kept either way.</p></section>
       <section class="card"><h2>Voice</h2>
         <label class="rowx"><span class="grow">Accent</span><select class="inp" id="accent"><option value="in"${(s.accent || 'in') === 'in' ? ' selected' : ''}>Indian</option><option value="uk"${s.accent === 'uk' ? ' selected' : ''}>British</option><option value="us"${s.accent === 'us' ? ' selected' : ''}>American</option></select></label>
         ${voices.length ? `<label class="rowx"><span class="grow">Exact voice</span><select class="inp" id="voice" style="max-width:60%"><option value="">Best match</option>${voices.map(v => `<option value="${esc(v.voiceURI)}"${s.voice === v.voiceURI ? ' selected' : ''}>${esc(v.name)} (${esc(v.lang)})</option>`).join('')}</select></label>` : '<p class="msg bad">This browser offers no English voice, so listening steps are silent here.</p>'}
         <label class="rowx"><span class="grow">Speed</span><select class="inp" id="rate"><option value="0.85"${s.rate === 0.85 ? ' selected' : ''}>Slower</option><option value="1"${!s.rate || s.rate === 1 ? ' selected' : ''}>Normal</option><option value="1.1"${s.rate === 1.1 ? ' selected' : ''}>Faster</option></select></label>
         <button type="button" class="btn ghost" data-a="test">${ICON.play} Test the voice</button>
         <p class="small kick">Stories, lessons and interviews use an Indian English voice, since most of your work talk is with Indian colleagues. Sound practice uses a British or American voice, because some Indian device voices say v and w the same way.</p></section>
-${s.full ? `      <section class="card"><h2>Word check</h2>
+${!s.simple ? `      <section class="card"><h2>Word check</h2>
         <label class="ck"><input type="checkbox" id="check"${s.check === false ? '' : ' checked'}><span>Let a machine tell me which words it understood when I read aloud</span></label>
         <p class="small kick">${A.serverReady() ? 'On. Your recording goes to the EagleHunt server to be turned into text, and is not kept there. Recordings themselves stay on this device.' : self.EH && EH.sync.connected() ? 'Sync is on, but you are offline or the check is switched off.' : 'The word check on a phone needs sync: turn it on once on the EagleHunt home page.'}</p></section>
       <section class="card"><h2>My facts</h2><p class="small kick">The speaking steps fill these in, and lesson by lesson they become your interview script.</p>
@@ -1932,7 +1932,7 @@ ${s.full ? `      <section class="card"><h2>Word check</h2>
       test: () => A.speak('We review every Wednesday, and everyone is welcome to give advice.'),
       theme: () => { const n = isDark() ? 'light' : 'dark'; document.documentElement.setAttribute('data-theme', n); try { localStorage.setItem('dsa.theme', JSON.stringify(n)); } catch (e) { /* not kept */ } $('theme').textContent = isDark() ? 'Light mode' : 'Dark mode'; },
     });
-    $('full').addEventListener('change', e => { A.saveSettings({ full: e.target.checked }); route(); toast(e.target.checked ? 'The whole course is on.' : 'Only what you need is shown.'); });
+    $('simple').addEventListener('change', e => { A.saveSettings({ simple: e.target.checked }); route(); toast(e.target.checked ? 'Only the basic topics are shown.' : 'Everything is shown.'); });
     $('accent').addEventListener('change', e => A.saveSettings({ accent: e.target.value, voice: '' }));
     if ($('voice')) $('voice').addEventListener('change', e => A.saveSettings({ voice: e.target.value }));
     $('rate').addEventListener('change', e => A.saveSettings({ rate: Number(e.target.value) }));
@@ -2069,7 +2069,7 @@ ${s.full ? `      <section class="card"><h2>Word check</h2>
   function viewSimple() {
     const l = coreTopics(), cur = l.find(t => coreLeft(t)), x = cur && coreLeft(cur), i = l.indexOf(cur), due = dueCount(), name = noteOf('l.name').split(' ')[0], hour = new Date().getHours();
     const hero = !cur
-      ? `<section class="hero gr"><p class="hk">All ${l.length} topics are done</p><h1>Well done</h1><p class="hs">Keep your reviews going. To learn more, switch on the whole course in Settings.</p><a class="btn" href="#settings">Open Settings</a></section>`
+      ? `<section class="hero gr"><p class="hk">All ${l.length} topics are done</p><h1>Well done</h1><p class="hs">Keep your reviews going. To learn more, show everything again in Settings.</p><a class="btn" href="#settings">Open Settings</a></section>`
       : `<section class="hero gr"><p class="hk">Topic ${i + 1} of ${l.length} · ${esc(tName(cur))}</p><h1>${x.k === 'step' ? esc(cur.steps[x.n - 1].name) : x.k === 'practice' ? 'Practise it' : 'Now say it'}</h1><p class="hs">${x.k === 'step' ? `Step ${x.n} of ${x.of}. Do 2 or 3 steps a day.` : x.k === 'practice' ? 'All the steps are done. Now a few questions.' : 'A few sentences aloud about your own life.'}</p><a class="btn" href="#grammar/t/${cur.id}/${x.k === 'step' ? 's' + x.n : x.k === 'practice' ? 'p' : 'task'}">${x.k === 'step' && x.n === 1 ? 'Start' : 'Continue'}</a></section>`;
     paint(`<p class="kick">${hour < 12 ? 'Good morning' : hour < 17 ? 'Good afternoon' : 'Good evening'}${name ? ', ' + esc(name) : ''}</p>${hero}
       ${due ? `<button type="button" class="btn ghost" data-a="review">Review ${plural(due, 'answer')} from before</button>` : ''}
