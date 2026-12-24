@@ -385,6 +385,30 @@
   // A topic of the grammar course (v: 2). The contract is content/english/grammar/README.md.
   const GR_BANNED = /\b(copula|conjugat|predicate|syntax|morpholog)/i;
   const GR_TYPES = ['choose', 'fill', 'fix', 'order', 'place', 'match', 'build', 'upgrade', 'dictate', 'say'];
+  // A topic taught in numbered steps (content/english/grammar/README.md, "Steps").
+  function checkSteps(t) {
+    const p = [], s = v => typeof v === 'string' && v.trim().length > 0, list = (v, lo, hi) => Array.isArray(v) && v.length >= lo && v.length <= hi && v.every(s);
+    const table = (k, at) => {
+      if (!k || !list(k.cols, 2, 4) || !Array.isArray(k.rows) || k.rows.length < 2 || k.rows.length > 9 || !k.rows.every(r => Array.isArray(r) && r.length === k.cols.length && r.every(s))) p.push(`${at}: a table needs 2 to 4 cols and 2 to 9 rows of the same width`);
+      else [].concat(...k.rows).forEach(c => { if ((c.match(/\*/g) || []).length % 2) p.push(`${at}: an odd * in "${c}"`); });
+    };
+    if (!Array.isArray(t.steps) || t.steps.length < 3 || t.steps.length > 12) return ['steps: 3 to 12'];
+    table(t.glance, 'glance');
+    t.steps.forEach((x, i) => {
+      const at = `step ${i + 1}`;
+      if (!s(x.name) || !list(x.say, 1, 4)) p.push(`${at}: needs name and say (1 to 4 short paragraphs)`);
+      (x.tables || []).forEach(k => table(k, at));
+      if (!(x.tables || []).length && !list(x.ex, 2, 6)) p.push(`${at}: needs a table or 2 to 6 examples`);
+      if (x.not && !(s(x.not.wrong) && s(x.not.right) && !same(x.not.wrong, x.not.right))) p.push(`${at}: not needs wrong and right`);
+      const q = x.try;
+      if (!q || !s(q.q) || !list(q.options, 2, 4) || new Set(q.options).size !== q.options.length || !Number.isInteger(q.answer) || !q.options[q.answer] || !s(q.why)) p.push(`${at}: try needs q, 2 to 4 options, answer (0 = the first) and why`);
+    });
+    if (!Array.isArray(t.daily) || t.daily.length < 2 || !t.daily.every(d => s(d.name) && list(d.ex, 2, 5))) p.push('daily: 2 or more groups of { name, ex: [2 to 5] }');
+    if (!t.talk || !s(t.talk.title) || !Array.isArray(t.talk.lines) || t.talk.lines.length < 4 || !t.talk.lines.every(l => list(l, 2, 2))) p.push('talk: title and 4 or more lines of [who, text]');
+    const n = (t.practice || []).length, adv = t.advPractice || [];
+    if (!Array.isArray(adv) || new Set(adv).size !== adv.length || !adv.every(k => Number.isInteger(k) && k >= 1 && k <= n) || n - adv.length < 12) p.push('advPractice: practice numbers (1 = the first), with at least 12 basic ones left');
+    return p;
+  }
   function checkTopic2(t) {
     const p = [], s = v => typeof v === 'string' && v.trim().length > 0, plain = [], arr = (v, lo, hi) => Array.isArray(v) && v.length >= lo && v.length <= hi;
     const wc = x => String(x).trim().split(/\s+/).length;
@@ -396,7 +420,11 @@
     if (t.see !== undefined && !(Array.isArray(t.see) && t.see.every(x => /^[tlu]:[a-z0-9-]+$/.test(x)))) p.push('see: a list of t:<topic>, l:<list> or u:<book unit>');
     if (!arr(t.form, 3, 13) || !t.form.every(r => Array.isArray(r) && r.length === 3 && r.every(s))) p.push('form: 3 to 13 rows of [who or when, form, example]');
     if (t.anim !== undefined) checkAnim(t.anim).forEach(m => p.push(m));
-    if (!arr(t.rules, 3, 14)) p.push('rules: 3 to 14');
+    if (t.steps !== undefined) {
+      checkSteps(t).forEach(m => p.push(m));
+      t.steps.forEach((x, i) => [].concat(x.say || [], x.tip || [], (x.try || {}).why || [], (x.tables || []).map(k => k.note || '')).forEach(y => plain.push([`step ${i + 1}`, y])));
+      if (!arr(t.rules, 1, 14) || t.rules.some(r => !r.more)) p.push('rules: with steps, only advanced rules (more: true), 1 to 14');
+    } else if (!arr(t.rules, 3, 14)) p.push('rules: 3 to 14');
     else if (t.rules.filter(r => !r.more).length < 2) p.push('rules: at least 2 main rules (without more: true)');
     (t.rules || []).forEach((r, i) => {
       if (!s(r.r) || !arr(r.ex, 1, 4) || !r.ex.every(s)) p.push(`rule ${i + 1}: needs r and 1 to 4 examples`);
@@ -410,24 +438,6 @@
       else w.yes.forEach((x, i) => plain.push([`when ${i + 1}`, x.r]));
       if (w.no !== undefined && (!arr(w.no, 1, 4) || !w.no.every(x => s(x.name) && s(x.ex) && s(x.t)))) p.push('when.no: 1 to 4 of { name, ex, t: topic id }');
       if (w.words !== undefined && !s(w.words)) p.push('when.words must be text');
-    }
-    if (t.pick !== undefined) {
-      if (!arr(t.pick, 1, 4)) p.push('pick: 1 to 4 tables');
-      else t.pick.forEach((k, i) => {
-        if (!s(k.title) || !arr(k.cols, 2, 5) || !k.cols.every(s) || !arr(k.rows, 2, 7) || !k.rows.every(r => Array.isArray(r) && r.length === k.cols.length && r.every(s))) p.push(`pick ${i + 1}: needs title, 2 to 5 cols and 2 to 7 rows of the same width`);
-        if (k.note !== undefined) { if (!s(k.note)) p.push(`pick ${i + 1}: note must be text`); else plain.push([`pick ${i + 1}`, k.note]); }
-      });
-    }
-    if (t.daily !== undefined && (!arr(t.daily, 2, 5) || !t.daily.every(d => s(d.name) && arr(d.ex, 2, 5) && d.ex.every(s)))) p.push('daily: 2 to 5 groups of { name, ex: [2 to 5] }');
-    if (t.inPick !== undefined && !(t.pick && Array.isArray(t.inPick) && t.inPick.every(n => Number.isInteger(n) && n >= 1 && n <= (t.form || []).length))) p.push('inPick: form rows (1 = the first) that the pick tables already show');
-    if (t.adv !== undefined) {
-      const size = { when: ((t.when || {}).yes || []).length, form: (t.form || []).length, vs: (t.vs || []).length, traps: (t.traps || []).length, practice: (t.practice || []).length };
-      Object.keys(t.adv).forEach(k => {
-        const l = t.adv[k];
-        if (!(k in size)) p.push(`adv.${k}: only when, form, vs, traps and practice (a rule uses more: true; sound is always advanced)`);
-        else if (!Array.isArray(l) || new Set(l).size !== l.length || !l.every(n => Number.isInteger(n) && n >= 1 && n <= size[k])) p.push(`adv.${k}: positions, 1 = the first`);
-        else if (k !== 'vs' && size[k] - l.length < (k === 'practice' ? 12 : 2)) p.push(`adv.${k}: too little is left in the basic part`);
-      });
     }
     if (t.vs !== undefined) {
       if (!arr(t.vs, 1, 3)) p.push('vs: 1 to 3 comparisons, or leave it out');
@@ -553,7 +563,7 @@
     size = size || GR_RUN; rnd = rnd || Math.random;
     const all = t.practice.map((it, i) => ({ i, stage: [1, 2, 3].includes(it.stage) ? it.stage : 2 }));
     // Questions on the advanced part wait until every basic one has been answered.
-    const adv = new Set((t.adv || {}).practice || []), unseen = all.filter(x => a[x.i] === '-'), basic = unseen.filter(x => !adv.has(x.i + 1));
+    const adv = new Set(t.advPractice || []), unseen = all.filter(x => a[x.i] === '-'), basic = unseen.filter(x => !adv.has(x.i + 1));
     const fresh = basic.length ? basic : unseen, inOrder = l => l.sort((p, q) => p.stage - q.stage || p.i - q.i).map(x => x.i);
     if (!fresh.length) {
       const missed = all.filter(x => a[x.i] === '0'), rest = all.filter(x => a[x.i] !== '0').map(x => [rnd(), x]).sort((p, q) => p[0] - q[0]).map(p => p[1]);
@@ -643,6 +653,7 @@
       const head = little ? (phrase(t.name || '') ? 3 : 0) : Math.max(soft(t.name || ''), soft(t.title || '')), body = little ? 0 : Math.max(phrase(t.use || '') ? 1 : 0, phrase(t.hook || '') ? 1 : 0);
       if (head || body) out.push({ t, kind: 'topic', score: head ? head + 4 : body });
       (t.traps || []).forEach((x, i) => { const w = wrongScore(x.wrong, x.right), r = qw.length > 1 && (phrase(x.right) || phrase(x.note)) ? 1 : 0; if (w || r) out.push({ t, kind: 'trap', i, wrong: x.wrong, right: x.right, note: x.note, habit: Boolean(x.habit), score: w ? w + 1 : r }); });
+      (t.steps || []).forEach((x, i) => { const w = x.not ? wrongScore(x.not.wrong, x.not.right) : 0; if (w) out.push({ t, kind: 'rule', i, wrong: x.not.wrong, right: x.not.right, note: x.say[0], score: w + 0.5 }); });
       (t.rules || []).forEach((x, i) => { const w = x.not ? wrongScore(x.not, x.ex[0]) : 0; if (w) out.push({ t, kind: 'rule', i, wrong: x.not, right: x.ex[0], note: x.r, score: w + 0.5 }); });
       (t.practice || []).forEach((x, i) => { if (x.t !== 'fix') return; const w = wrongScore(x.wrong, x.answers[0]); if (w > 1) out.push({ t, kind: 'drill', i, wrong: x.wrong, right: x.answers[0], note: x.why || '', habit: !x.err, score: w }); });
     }

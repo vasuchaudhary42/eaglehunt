@@ -1043,6 +1043,34 @@
   const doneHero = (r, line) => `<div class="donehero">${UI.check}<h2>${r.right} of ${r.total}</h2><p>${esc(line)}</p></div>`;
   const missLine = r => (r.right === r.total ? 'right the first time.' : `right the first time. The ${r.total - r.right === 1 ? 'one you missed comes' : `${r.total - r.right} you missed come`} back in your reviews.`);
 
+  /* ----- a topic taught in steps ----- */
+  // One lesson from top to bottom: the whole topic in one table, numbered steps that each answer one question and end in
+  // a quick check, everyday sentences, mistakes, practice, the learner's own task, and last what daily speaking can skip.
+  function stepsBody(t, x) {
+    const mk = c => esc(c).replace(/\*([^*]+)\*/g, '<b class="kw">$1</b>');
+    const table = (k, first) => `<div class="stt"><table class="${k.cols.length > 3 && k.rows.some(r => r.some(c => c.length > 12)) ? 'stack' : ''}${first ? ' gl' : ''}">${k.title ? `<caption>${esc(k.title)}</caption>` : ''}<thead><tr>${k.cols.map(c => `<th scope="col">${esc(c)}</th>`).join('')}</tr></thead><tbody>${k.rows.map(r => `<tr>${r.map((c, i) => (i ? `<td data-l="${esc(k.cols[i])}">${mk(c)}</td>` : `<th scope="row">${mk(c)}</th>`)).join('')}</tr>`).join('')}</tbody></table>${k.note ? `<p class="small">${mk(k.note)}</p>` : ''}</div>`;
+    const step = (p, i) => `<section class="card gsec gstep" id="s${i + 1}"><h2><i>${i + 1}</i>${esc(p.name)}</h2>${p.say.map(y => `<p>${mk(y)}</p>`).join('')}${(p.tables || []).map(k => table(k)).join('')}${p.ex ? `<ul class="sex">${p.ex.map(e => `<li>${mk(e)}</li>`).join('')}</ul>` : ''}${p.tip ? `<div class="ub-tip">${UI.bulb}<p>${mk(p.tip)}</p></div>` : ''}
+      ${p.not ? `<div class="fx"><div class="fx-w"><i>✕</i><span class="strike">${esc(p.not.wrong)}</span></div><div class="fx-r"><i>✓</i><span>${esc(p.not.right)}</span></div></div>` : ''}
+      ${p.to ? `<p class="small">Learn these: ${p.to.map(topicOf).filter(Boolean).map(o => `<a href="#grammar/t/${o.id}">${esc(tName(o))}</a>`).join(' · ')}</p>` : ''}
+      <div class="qk"><p><span class="kick">Quick check</span>${esc(p.try.q)}</p><div class="qko">${p.try.options.map((o, k) => `<button type="button" class="pick" data-a="qk" data-s="${i}" data-k="${k}">${esc(o)}</button>`).join('')}</div><p class="small" role="status" id="qk${i}"></p></div></section>`;
+    return `<section class="card gsec" id="sec-glance"><h2>The whole topic in one look</h2>${table(t.glance, true)}</section>
+      <nav class="card gsec toc" aria-label="In this lesson"><h2>In this lesson</h2><ol>${t.steps.map((p, i) => `<li><a href="#" data-a="jump" data-to="s${i + 1}">${esc(p.name)}</a></li>`).join('')}</ol><p class="small">Then: ${[['sec-daily', 'Everyday sentences'], ['sec-traps', 'Common mistakes'], ['sec-prac', 'Practice'], ['task0', 'Your turn'], ['sec-adv', 'Advanced']].map(y => `<a href="#" data-a="jump" data-to="${y[0]}">${y[1]}</a>`).join(' · ')}</p></nav>
+      ${t.anim ? '<section class="card" id="sec-see"><h2>See it move</h2><p class="small kick" style="margin:0">Tap each tab and watch what changes.</p><div id="anim"></div></section>' : ''}
+      ${t.steps.map(step).join('')}
+      <section class="card gsec" id="sec-daily"><h2>Everyday sentences</h2><div class="daily">${t.daily.map(d => `<div><b>${esc(d.name)}</b><ul>${d.ex.map(e => `<li>${esc(e)}</li>`).join('')}</ul></div>`).join('')}</div>
+        <h3>${esc(t.talk.title)}</h3><dl class="talk">${t.talk.lines.map(l => `<div><dt>${esc(l[0])}</dt><dd>${mk(l[1])}</dd></div>`).join('')}</dl></section>
+      <details class="card advd" id="sec-traps"><summary><span><b>Common mistakes</b><span class="small">${plural(t.traps.length, 'mistake')} to check yourself against before you practise.</span></span></summary><div class="advb"><section class="gsec">${t.traps.map(x.trap).join('')}</section></div></details>
+      <section class="card gsec" id="sec-prac" data-c="grammar">${x.prac()}</section>
+      ${x.tasks}
+      <details class="card advd" id="sec-adv"><summary><span><b>Advanced</b><span class="small">Not needed for daily speaking. Open it when the steps above feel easy.</span></span></summary><div class="advb"><section class="gsec" style="gap:0">${t.rules.map(x.rule).join('')}</section>${x.vs}${x.say}</div></details>`;
+  }
+  // A quick check in a step: the answer and the reason at once, nothing saved.
+  function quickCheck(t, b) {
+    const i = Number(b.dataset.s), k = Number(b.dataset.k), q = t.steps[i].try, ok = k === q.answer;
+    b.parentNode.querySelectorAll('button').forEach(o => { o.classList.remove('right', 'wrong'); if (Number(o.dataset.k) === q.answer) o.classList.add('right'); });
+    if (!ok) b.classList.add('wrong');
+    $('qk' + i).textContent = (ok ? 'Right. ' : 'Not this one. ') + q.why;
+  }
   /* ----- a topic ----- */
   function viewTopic(id, sub) {
     const t = topicOf(id); if (!t) return false;
@@ -1050,12 +1078,13 @@
     const v2 = t.v === 2, g = groupOf(t), key = EN.topicKey(t.id), tasks = t.tasks || [], lv = lvOf(t);
     const tdone = k => String((P[key] || {}).tk || '')[k] === '1';
     const needs = (t.needs || []).map(topicOf).filter(Boolean), see = seeLinks(t.see), nx = gNext(t);
-    const words = JSON.stringify([t.hook, t.use, t.pick, t.daily].concat(['when', 'form', 'vs', 'traps'].map(k => ((k === 'when' ? (t.when || {}).yes : t[k]) || []).filter((_, i) => !((t.adv || {})[k] || []).includes(i + 1))), [t.rules.filter(r => !r.more)])).split(/\s+/).length, readM = Math.max(2, Math.round(words / 170));
-    // A topic in the basic and advanced layout has no tap-to-hear on its examples: only the sound section speaks.
-    const exT = (text, cls) => (t.adv ? `<span class="ex${cls ? ' ' + cls : ''}">${esc(text)}</span>` : exB(text, cls)), fxR = (x, inner) => (t.adv ? `<div class="fx-r">${inner}</div>` : `<button type="button" class="fx-r" data-a="sayG" data-t="${esc(EN.sayable(x.right))}">${inner}</button>`);
+    const words = JSON.stringify(t.steps ? [t.hook, t.glance, t.steps, t.daily, t.talk, t.traps] : [t.hook, t.use, t.when, t.form, t.rules.filter(r => !r.more), t.vs, t.say, t.traps]).split(/\s+/).length, readM = Math.max(2, Math.round(words / 170));
+    // A topic taught in steps has plain examples: only its sound section speaks.
+    const exT = (text, cls) => (t.steps ? `<span class="ex${cls ? ' ' + cls : ''}">${esc(text)}</span>` : exB(text, cls));
     let slow = false;
     const main = t.rules.filter(r => !r.more), more = t.rules.filter(r => r.more), sU = new Set(), sR = new Set(), sT = new Set(), sS = new Set(), sV = new Set(), sF = new Set(), sH = new Set();
     const rule = (r, i) => `<div class="rule"><p class="rt"><b>${i + 1}.</b> ${rich(r.r, sR)}</p><div class="exs">${r.ex.map(e => exT(e)).join('')}</div>${r.not ? `<span class="no small"><span class="strike">${esc(r.not)}</span></span>` : ''}</div>`;
+    const fxR = (x, inner) => (t.steps ? `<div class="fx-r">${inner}</div>` : `<button type="button" class="fx-r" data-a="sayG" data-t="${esc(EN.sayable(x.right))}">${inner}</button>`);
     const trap = (x, i) => (x.habit
       ? `<div class="fx hab" id="m${i + 1}"><span class="hb">Indian English habit</span><div class="fx-h"><small>Often said</small><span>${esc(x.wrong)}</span></div>${fxR(x, `<i>✓</i><span><small>Standard</small>${esc(x.right)}</span>`)}<p>${rich(x.note, sT)}</p></div>`
       : `<div class="fx" id="m${i + 1}"><div class="fx-w"><i>✕</i><span class="strike">${esc(x.wrong)}</span></div>${fxR(x, `<i>✓</i><span>${esc(x.right)}</span>`)}<p>${rich(x.note, sT)}</p></div>`);
@@ -1083,53 +1112,36 @@
       const s = gStat(t), left = tasks.map((_, k) => k).filter(k => !tdone(k)), mainId = !s.done ? 'gpr' : left.length ? 'tbtn' + left[0] : nx ? 'gnext' : 'gpr';
       ['gpr', 'gnext'].concat(tasks.map((_, k) => 'tbtn' + k)).forEach(i => { const n = $(i); if (n) n.classList.toggle('ghost', i !== mainId); });
     };
-    // Basic or advanced: t.adv lists the positions (1 = the first) that daily speaking does not need. Each keeps its position.
-    const adv = t.adv || {}, cut = (list, key, want) => (list || []).map((x, i) => [x, i]).filter(x => (adv[key] || []).includes(x[1] + 1) === want);
-    const split = want => ({ when: cut((t.when || {}).yes, 'when', want), form: cut(t.form, 'form', want).filter(x => !(t.inPick || []).includes(x[1] + 1)), vs: cut(t.vs, 'vs', want), traps: cut(t.traps, 'traps', want) });
-    const B = split(false), V = split(true), hasAdv = Boolean(t.adv) && Boolean(more.length || t.say || V.when.length || V.form.length || V.vs.length || V.traps.length);
-    const whenL = l => `<ol class="when">${l.map(([w]) => `<li><b>${esc(w.name)}</b><p class="rt">${rich(w.r, sU)}</p><div class="exs">${w.ex.map(e => exT(e)).join('')}</div></li>`).join('')}</ol>`;
-    const formT = l => `<div class="ftab${formWide(t) ? ' wide' : ''}">${l.map(([r]) => `<span>${rich(r[0], sF)}</span><span class="f">${esc(r[1])}</span><span class="x">${exT(r[2])}</span>`).join('')}</div>`;
-    const vsC = (v, id) => `<section class="card gsec vs"${id ? ` id="${id}"` : ''}><div><p class="kick">Compare</p><h2>${esc(v.title)}</h2></div><div class="vst"><span class="hd a"><span>${rich(v.cols[0], sV)}</span></span><span class="hd b"><span>${rich(v.cols[1], sV)}</span></span>${v.rows.map(r => `${exT(r[0], 'a')}${exT(r[1], 'b')}<span class="ch">${rich(r[2], sV)}</span>`).join('')}</div>${v.tip ? `<div class="ub-tip">${UI.bulb}<p>${rich(v.tip, sV)}</p></div>` : ''}</section>`;
-    const sayC = cls => (t.say ? `<section class="${cls}" id="sec-say" data-c="sounds"><div class="between"><h2>How it sounds</h2>${A.canListen ? '<button type="button" class="pick slowp" data-a="slow" aria-pressed="false">Slow</button>' : ''}</div>${t.say.map(x => `<div class="sayp"><p class="rt">${rich(x.r, sS)}</p>${x.ex.map(e => `<button type="button" class="sayl" data-a="sayM" data-t="${esc(EN.sayable(e))}">${ICON.play}<span>${esc(e)}</span></button>`).join('')}</div>`).join('')}${/[A-Z]{2,}/.test(JSON.stringify(t.say)) ? PR_KEY : ''}</section>` : '');
-    const pickT = k => `<div class="pickt"><h3>${esc(k.title)}</h3><table><thead><tr>${k.cols.map(c => `<th scope="col">${esc(c)}</th>`).join('')}</tr></thead><tbody>${k.rows.map(r => `<tr>${r.map((c, i) => (i ? `<td data-l="${esc(k.cols[i])}">${esc(c)}</td>` : `<th scope="row">${esc(c)}</th>`)).join('')}</tr>`).join('')}</tbody></table>${k.note ? `<p class="small">${esc(k.note)}</p>` : ''}</div>`;
-    const secs = [t.pick ? ['sec-pick', t.pickName || 'Which word'] : null, t.when ? ['sec-when', 'When'] : null, t.daily ? ['sec-daily', 'Everyday'] : null, ['sec-form', 'Form'], ['sec-rules', 'Rules'], B.vs.length ? ['sec-vs', 'Compare'] : null, !hasAdv && t.say ? ['sec-say', 'Sound'] : null, ['sec-traps', 'Mistakes'], hasAdv ? ['sec-adv', 'Advanced'] : null, ['sec-prac', 'Practice'], tasks.length ? ['task0', 'Now you'] : null].filter(Boolean);
-    paint(`<div data-c="grammar"><p class="kick">${esc(t.name || 'Everyday grammar')}</p><h1>${esc(t.title)}</h1>
+    const secs = [t.when ? ['sec-when', 'When'] : null, ['sec-form', 'Form'], ['sec-rules', 'Rules'], t.vs ? ['sec-vs', 'Compare'] : null, t.say ? ['sec-say', 'Sound'] : null, ['sec-traps', 'Mistakes'], ['sec-prac', 'Practice'], tasks.length ? ['task0', 'Now you'] : null].filter(Boolean);
+    const vsAll = (t.vs || []).map((v, i) => `<section class="card gsec vs"${i ? '' : ' id="sec-vs"'}><div><p class="kick">Compare</p><h2>${esc(v.title)}</h2></div><div class="vst"><span class="hd a"><span>${rich(v.cols[0], sV)}</span></span><span class="hd b"><span>${rich(v.cols[1], sV)}</span></span>${v.rows.map(r => `${exT(r[0], 'a')}${exT(r[1], 'b')}<span class="ch">${rich(r[2], sV)}</span>`).join('')}</div>${v.tip ? `<div class="ub-tip">${UI.bulb}<p>${rich(v.tip, sV)}</p></div>` : ''}</section>`).join(''), sayAll = t.say ? `<section class="card gsec" id="sec-say" data-c="sounds"><div class="between"><h2>How it sounds</h2>${A.canListen ? '<button type="button" class="pick slowp" data-a="slow" aria-pressed="false">Slow</button>' : ''}</div>${t.say.map(x => `<div class="sayp"><p class="rt">${rich(x.r, sS)}</p>${x.ex.map(e => `<button type="button" class="sayl" data-a="sayM" data-t="${esc(EN.sayable(e))}">${ICON.play}<span>${esc(e)}</span></button>`).join('')}</div>`).join('')}${/[A-Z]{2,}/.test(JSON.stringify(t.say)) ? PR_KEY : ''}</section>` : '';
+    paint(`<div data-c="grammar"><p class="kick">${esc(t.steps ? t.title : t.name || 'Everyday grammar')}</p><h1>${esc(t.steps ? t.name : t.title)}</h1>
         <p class="tmeta">${lv ? `<span class="lv ${lv}">${LEVEL[lv][0]}</span>` : ''}<span>${esc(gName(g))}</span><span>about ${readM} minutes to read</span></p></div>
       ${needs.length ? `<p class="needs"><span class="kick">Before this</span>${needs.map(n => { const ok = gStat(n).done || gKnown(n); return `<a href="#grammar/t/${n.id}"${ok ? ' class="ok"' : ''}>${esc(tName(n))}${ok ? ' ✓' : ''}</a>`; }).join('')}</p>` : ''}
       ${t.hook ? `<section class="card hookc" data-c="grammar"><p class="kick">In one line</p><p class="hk">${rich(t.hook, sH)}</p><p class="small">${rich(t.use, sH)}</p></section>` : `<p>${rich(t.use, sH)}</p>`}
-      <nav class="chips" data-c="grammar" aria-label="On this page">${secs.map(x => `<a href="#" data-a="jump" data-to="${x[0]}">${x[1]}</a>`).join('')}</nav>
-      ${t.pick ? `<section class="card gsec" id="sec-pick"><h2>${esc(t.pickName || 'Which word to use')}</h2>${t.pick.map(pickT).join('')}</section>` : ''}
-      ${t.when ? `<section class="card gsec" id="sec-when"><h2>When to use it</h2>${whenL(B.when)}${t.when.words ? `<p class="small"><b>Words that often come with it:</b> ${esc(t.when.words)}</p>` : ''}${t.when.no ? `<div class="whno"><h3>Use another form for</h3>${t.when.no.map(w => { const o = topicOf(w.t); return `<div><b>${esc(w.name)}</b>${exT(w.ex)}${o ? `<a href="#grammar/t/${o.id}">${esc(tName(o))}</a>` : ''}</div>`; }).join('')}</div>` : ''}</section>` : ''}
-      ${t.daily ? `<section class="card gsec" id="sec-daily"><h2>Everyday sentences</h2><div class="daily">${t.daily.map(d => `<div><b>${esc(d.name)}</b><ul>${d.ex.map(e => `<li>${esc(e)}</li>`).join('')}</ul></div>`).join('')}</div></section>` : ''}
+      ${t.steps ? stepsBody(t, { trap, rule, prac, vs: vsAll, say: sayAll, tasks: tasks.map((_, k) => `<div data-c="grammar">${TK.html(k)}</div>`).join('') }) : `<nav class="chips" data-c="grammar" aria-label="On this page">${secs.map(x => `<a href="#" data-a="jump" data-to="${x[0]}">${x[1]}</a>`).join('')}</nav>
+      ${t.when ? `<section class="card gsec" id="sec-when"><h2>When to use it</h2><ol class="when">${t.when.yes.map(w => `<li><b>${esc(w.name)}</b><p class="rt">${rich(w.r, sU)}</p><div class="exs">${w.ex.map(e => exT(e)).join('')}</div></li>`).join('')}</ol>${t.when.words ? `<p class="small"><b>Words that often come with it:</b> ${esc(t.when.words)}</p>` : ''}${t.when.no ? `<div class="whno"><h3>Use another form for</h3>${t.when.no.map(w => { const o = topicOf(w.t); return `<div><b>${esc(w.name)}</b>${exB(w.ex)}${o ? `<a href="#grammar/t/${o.id}">${esc(tName(o))}</a>` : ''}</div>`; }).join('')}</div>` : ''}</section>` : ''}
       ${t.anim ? `<section class="card" id="sec-see"><h2>See it move</h2><p class="small kick" style="margin:0">Tap each tab and watch what changes.</p><div id="anim"></div></section>` : ''}
-      <section class="card gsec" id="sec-form"><h2>${t.inPick ? 'Spelling, questions and short answers' : 'The form'}</h2>${formT(B.form)}${t.adv ? '' : `<p class="small kick">${A.canListen ? 'Tap any example on this page to hear it.' : 'This browser has no voice, so the examples are silent here.'}</p>`}</section>
-      <section class="card gsec" style="gap:0" id="sec-rules"><h2 style="padding-bottom:8px">The rules</h2>${main.map(rule).join('')}${!hasAdv && more.length ? `<details class="mored"><summary>More detail · ${plural(more.length, 'more rule')}</summary><div>${more.map((r, i) => rule(r, main.length + i)).join('')}</div></details>` : ''}</section>
-      ${B.vs.map((x, i) => vsC(x[0], i ? '' : 'sec-vs')).join('')}
-      ${hasAdv ? '' : sayC('card gsec')}
-      <section class="card gsec" id="sec-traps"><h2>Common mistakes</h2>${B.traps.map(x => trap(x[0], x[1])).join('')}</section>
-      ${hasAdv ? `<details class="card advd" id="sec-adv"><summary><span><b>Advanced</b><span class="small">Not needed for daily speaking. Open it when the basics feel easy.</span></span></summary><div class="advb">
-        ${V.when.length ? `<section class="gsec"><h2>More uses</h2>${whenL(V.when)}</section>` : ''}
-        ${V.form.length ? `<section class="gsec"><h2>More forms</h2>${formT(V.form)}</section>` : ''}
-        ${more.length ? `<section class="gsec" style="gap:0"><h2 style="padding-bottom:8px">More rules</h2>${more.map((r, i) => rule(r, main.length + i)).join('')}</section>` : ''}
-        ${V.vs.map(x => vsC(x[0], '')).join('')}
-        ${sayC('gsec')}
-        ${V.traps.length ? `<section class="gsec"><h2>More mistakes</h2>${V.traps.map(x => trap(x[0], x[1])).join('')}</section>` : ''}
-      </div></details>` : ''}
+      <section class="card gsec" id="sec-form"><h2>The form</h2><div class="ftab${formWide(t) ? ' wide' : ''}">${t.form.map(r => `<span>${rich(r[0], sF)}</span><span class="f">${esc(r[1])}</span><span class="x">${exB(r[2])}</span>`).join('')}</div><p class="small kick">${A.canListen ? 'Tap any example on this page to hear it.' : 'This browser has no voice, so the examples are silent here.'}</p></section>
+      <section class="card gsec" style="gap:0" id="sec-rules"><h2 style="padding-bottom:8px">The rules</h2>${main.map(rule).join('')}${more.length ? `<details class="mored"><summary>More detail · ${plural(more.length, 'more rule')}</summary><div>${more.map((r, i) => rule(r, main.length + i)).join('')}</div></details>` : ''}</section>
+      ${vsAll}
+      ${sayAll}
+      <section class="card gsec" id="sec-traps"><h2>Common mistakes</h2>${t.traps.map(trap).join('')}</section>
       <section class="card gsec" id="sec-prac" data-c="grammar">${prac()}</section>
-      ${tasks.map((_, k) => `<div data-c="grammar">${TK.html(k)}</div>`).join('')}
+      ${tasks.map((_, k) => `<div data-c="grammar">${TK.html(k)}</div>`).join('')}`}
       ${see.length ? `<section class="card gsec" style="gap:0"><h2>See also</h2>${seeRows(see)}</section>` : ''}
       ${nx ? `<a class="btn ghost" id="gnext" href="#grammar/t/${nx.id}">Next topic: ${esc(tName(nx))}</a>` : ''}
       <a class="btn ghost" href="#grammar">All grammar</a>`, Object.assign({
-      jump: b => { const n = $(b.dataset.to); if (n) n.scrollIntoView({ behavior: reduced() ? 'auto' : 'smooth', block: 'start' }); },
+      jump: b => { const n = $(b.dataset.to); if (n && n.tagName === 'DETAILS') n.open = true; if (n) n.scrollIntoView({ behavior: reduced() ? 'auto' : 'smooth', block: 'start' }); },
       sayG: b => gHear(b, false, false),
       sayM: b => gHear(b, true, slow),
       slow: b => { slow = !slow; b.setAttribute('aria-pressed', String(slow)); },
       review: () => startReview(),
+      qk: b => quickCheck(t, b),
     }, sayActs, TK.acts));
     promote();
     if (t.anim) EN.anim.draw($('anim'), t.anim);
     // Opened at one place: a common mistake (from search), the rules, or "Now you" (from the end of a practice run).
-    const at = /^m\d+$/.test(sub || '') ? $(sub) : sub === 'task' ? $('task' + Math.max(0, tasks.findIndex((_, k) => !tdone(k)))) : sub === 'rules' ? $('sec-rules') : null;
+    const at = /^m\d+$/.test(sub || '') ? $(sub) : sub === 'task' ? $('task' + Math.max(0, tasks.findIndex((_, k) => !tdone(k)))) : sub === 'rules' ? $(t.steps ? 's1' : 'sec-rules') : null;
     if (at && at.closest('details')) at.closest('details').open = true;
     if (at) { if (/^m\d/.test(sub)) at.classList.add('hit'); setTimeout(() => { if (at.isConnected) at.scrollIntoView({ block: /^m\d/.test(sub) ? 'center' : 'start' }); }, 60); }
     return true;

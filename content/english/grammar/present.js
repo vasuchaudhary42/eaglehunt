@@ -8,52 +8,233 @@ module.exports = {
   needs: [ 'be' ],
   hook: "Use it for habits and facts. I, you, we and they: work, do, have. He, she and it: works, does, has.",
   use: "For what you do every day, what is always true, what you like, need or have, and what a timetable says.",
-  pickName: 'do or does, have or has',
-  pick: [
+  glance: {
+    cols: ['You want to', 'I, you, we, they', 'he, she, it'],
+    rows: [
+      ['Say it', 'I work.', 'She work*s*.'],
+      ['Say no', "I *don't* work.", "She *doesn't* work."],
+      ['Ask', '*Do* you work?', '*Does* she work?'],
+      ['Answer', "Yes, I *do*. No, I *don't*.", "Yes, she *does*. No, she *doesn't*."],
+      ['Use have', 'I *have* a car.', 'She *has* a car.'],
+    ],
+  },
+  steps: [
     {
-      title: 'Where to use do, and where to use does',
-      cols: ['Who', 'Use', 'Ask', 'Say no'],
-      rows: [
-        ['I, you, we, they, my friends', 'do, don\'t', 'Do you work?', "I don't work."],
-        ['He, she, it, Rohan, my phone', 'does, doesn\'t', 'Does she work?', "She doesn't work."],
-      ],
-      note: 'Use do and does to ask and to say no. A plain sentence needs neither: "I work", "She works". After "does" the verb has no -s: "Does she work?"',
+      name: 'When do I use this tense?',
+      say: ['Use it for what is usual or always true. It is not about this moment: "I work in Pune" is true today, last month and next month.'],
+      tables: [{
+        cols: ['Use it for', 'Example'],
+        rows: [
+          ['Something you do again and again', 'I *get* up at seven.'],
+          ['Something always true, or true for a long time', 'My sister *lives* in Delhi.'],
+          ['What you like, think, know, need or have', 'I *need* some help.'],
+          ['A timetable, even for tomorrow', 'The train *leaves* at six tomorrow.'],
+          ['The future after when, if, until, as soon as', "I'll call you when I *get* home."],
+        ],
+      }],
+      not: { wrong: "I'll call you when I will get home.", right: "I'll call you when I get home." },
+      try: { q: '"My father drinks tea." Is he drinking tea now?', options: ['Yes, right now', 'We do not know: it is his habit', 'No, he stopped'], answer: 1, why: 'This tense tells you what he usually does, not what he is doing at this moment.' },
     },
     {
-      title: 'Where to use have, and where to use has',
-      cols: ['Who', 'Use', 'Ask', 'Say no'],
-      rows: [
-        ['I, you, we, they, my friends', 'have: I have a car.', 'Do you have a car?', "I don't have a car."],
-        ['He, she, it, Rohan, my phone', 'has: She has a car.', 'Does she have a car?', "She doesn't have a car."],
+      name: 'When do I add -s to the verb?',
+      say: ['Add -s after he, she and it. After I, you, we and they, the verb stays as it is.'],
+      tables: [
+        {
+          cols: ['Who', 'Verb', 'Example'],
+          rows: [
+            ['I', 'work', 'I work in Pune.'],
+            ['You', 'work', 'You work hard.'],
+            ['We', 'work', 'We work together.'],
+            ['They', 'work', 'They work at night.'],
+            ['He', 'work*s*', 'He works from home.'],
+            ['She', 'work*s*', 'She works in a bank.'],
+            ['It', 'work*s*', 'It works well.'],
+          ],
+        },
+        {
+          title: 'A name or a thing? Change it to he, she, it or they first',
+          cols: ['Who', 'Same as', 'Example'],
+          rows: [
+            ['Rohan, my father', 'he', 'My father cook*s* on Sundays.'],
+            ['Asha, my mother', 'she', 'Asha speak*s* Tamil.'],
+            ['The shop, my phone', 'it', 'The shop open*s* at nine.'],
+            ['Everyone, nobody, one of my friends', 'he or she', 'Everyone know*s* him.'],
+            ['My parents, Asha and Rohan, people', 'they', 'My parents live in Jaipur.'],
+          ],
+        },
       ],
-      note: 'After do, does, don\'t and doesn\'t, always say "have", never "has". This "have" means own something, or have lunch, have a meeting, have a cold.',
+      not: { wrong: 'My sister live in Delhi.', right: 'My sister lives in Delhi.' },
+      try: { q: 'One of my friends ___ in Dubai.', options: ['live', 'lives'], answer: 1, why: '"One of my friends" is one person, so the verb takes -s.' },
     },
     {
-      title: 'do and does, or am, is and are',
-      cols: ['What comes next', 'Use', 'Say no', 'Ask'],
-      rows: [
-        ['An action or a state: work, like, agree, know', 'do, does', "I don't agree.", 'Do you agree?'],
-        ['How or who someone is: ready, busy, a doctor', 'am, is, are', "I'm not ready.", 'Are you ready?'],
-        ['A place: at home, in the office', 'am, is, are', "She isn't at home.", 'Is she at home?'],
-      ],
-      note: 'Never use both together. Say "Do you agree?", not "Are you agree?".',
+      name: 'How do I spell the -s?',
+      say: ['Most verbs only add -s. A few need a small change.'],
+      tables: [{
+        cols: ['The verb', 'What to do', 'Examples'],
+        rows: [
+          ['Most verbs', 'add -s', 'eat, eat*s*. play, play*s*. buy, buy*s*.'],
+          ['Ends in s, sh, ch, x, z or o', 'add -es', 'wash, wash*es*. watch, watch*es*. fix, fix*es*. go, go*es*. do, do*es*.'],
+          ['Ends in a consonant + y', 'change y to -ies', 'study, stud*ies*. try, tr*ies*. carry, carr*ies*.'],
+          ['have', 'has', 'I have, she *has*.'],
+        ],
+        note: 'A consonant is any letter except a, e, i, o and u. So "play" and "buy" only take -s.',
+      }],
+      not: { wrong: 'She studys at night.', right: 'She studies at night.' },
+      try: { q: 'He ___ TV after dinner.', options: ['watches', 'watchs', 'watch'], answer: 0, why: '"Watch" ends in ch, so it takes -es.' },
     },
     {
-      title: 'do as a normal verb',
-      cols: ['Who', 'Say it', 'Say no', 'Ask'],
-      rows: [
-        ['I, you, we, they', 'I do yoga.', "I don't do yoga.", 'Do you do yoga?'],
-        ['He, she, it, one person or thing', 'She does yoga.', "She doesn't do yoga.", 'Does she do yoga?'],
+      name: "How do I say no? don't or doesn't",
+      say: ["Put *don't* or *doesn't* before the verb. The verb after it never has -s, because \"doesn't\" already has it."],
+      tables: [{
+        cols: ['Who', 'Use', 'Example'],
+        rows: [
+          ['I, you, we, they', "*don't*", "I *don't* drink coffee."],
+          ['he, she, it', "*doesn't*", "He *doesn't* eat meat."],
+        ],
+        note: "Don't = do not. Doesn't = does not. In speech, use the short forms.",
+      }],
+      not: { wrong: "She doesn't likes tea.", right: "She doesn't like tea." },
+      try: { q: 'My phone ___ here.', options: ["don't work", "doesn't works", "doesn't work"], answer: 2, why: 'My phone is "it", so use "doesn\'t". After it, the verb has no -s.' },
+    },
+    {
+      name: 'How do I ask a question? do or does',
+      say: ['Put *Do* or *Does* first, then the person, then the verb. The verb has no -s, because "does" already has it.'],
+      tables: [{
+        cols: ['Who', 'Use', 'Question', 'Short answer'],
+        rows: [
+          ['I, you, we, they', '*Do*', '*Do* you live near here?', "Yes, I *do*. / No, I *don't*."],
+          ['he, she, it', '*Does*', '*Does* this bus go to the station?', "Yes, it *does*. / No, it *doesn't*."],
+        ],
+        note: 'A bare "No" can sound rude. "No, I don\'t" is polite and short.',
+      }],
+      not: { wrong: 'Does she works on Sundays?', right: 'Does she work on Sundays?' },
+      try: { q: '___ your brother speak Hindi?', options: ['Do', 'Does', 'Is'], answer: 1, why: 'Your brother is "he", and "speak" is an action, so use "Does".' },
+    },
+    {
+      name: 'How do I ask with where, what, when, why and how?',
+      say: ['Put the question word first. The rest is the same: do or does, then the person, then the verb.'],
+      tables: [
+        {
+          cols: ['Question word', 'do or does', 'Who', 'Verb'],
+          rows: [
+            ['Where', '*do*', 'you', 'live?'],
+            ['What', '*do*', 'you', 'do?'],
+            ['What time', '*does*', 'the shop', 'open?'],
+            ['How much', '*does*', 'it', 'cost?'],
+            ['Why', "*doesn't*", 'it', 'work?'],
+          ],
+          note: '"What do you do?" asks about your job. The first "do" makes the question, and the second "do" is the action.',
+        },
+        {
+          title: 'One exception: asking who or what does the action',
+          cols: ['Question', 'Why there is no do or does'],
+          rows: [
+            ['Who *wants* tea?', '"Who" is the person who wants it. The verb keeps its -s.'],
+            ['Who *knows* the password?', '"Who" is the person who knows it.'],
+            ['What *happens* next?', '"What" is the thing that happens.'],
+          ],
+        },
       ],
-      note: 'Here "do" is the action itself, so a question can have it twice: "What do you do?"',
+      not: { wrong: 'Where you live?', right: 'Where do you live?' },
+      try: { q: 'Which question is right?', options: ['What time the train leaves?', 'What time does the train leaves?', 'What time does the train leave?'], answer: 2, why: 'The question word, then "does", then the train, then the verb with no -s.' },
+    },
+    {
+      name: 'have or has?',
+      say: ["Say *has* only after he, she or it in a plain sentence. After do, does, don't and doesn't, it is always *have*."],
+      tables: [{
+        cols: ['Who', 'Say it', 'Say no', 'Ask'],
+        rows: [
+          ['I, you, we, they', 'I *have* a car.', "I don't *have* a car.", 'Do you *have* a car?'],
+          ['he, she, it', 'She *has* a car.', "She doesn't *have* a car.", 'Does she *have* a car?'],
+        ],
+        note: 'We also use "have" for breakfast, lunch, a bath, a cold, a meeting and a question: "He has lunch at one."',
+      }],
+      not: { wrong: 'Does he has a bike?', right: 'Does he have a bike?' },
+      try: { q: "She ___ a fever today. She doesn't ___ a cough.", options: ['has / has', 'has / have', 'have / have'], answer: 1, why: '"She has" in a plain sentence. After "doesn\'t", always "have".' },
+    },
+    {
+      name: 'do and does, or am, is and are?',
+      say: ['Look at the word that comes next. With an action, or a verb like know and agree, use do or does. With how, who or where someone is, use am, is or are.'],
+      tables: [{
+        cols: ['What comes next', 'Use', 'Question', 'No'],
+        rows: [
+          ['A verb: work, like, know, agree', 'do, does', '*Do* you agree?', "I *don't* agree."],
+          ['How someone is: ready, busy, late', 'am, is, are', '*Are* you ready?', "I'*m not* ready."],
+          ['Who someone is: a doctor, my boss', 'am, is, are', '*Is* he a doctor?', "He *isn't* a doctor."],
+          ['Where someone is: at home, here', 'am, is, are', '*Is* she at home?', "She *isn't* at home."],
+        ],
+        note: 'Never use both together in this tense: not "Are you agree?" and not "Do you ready?"',
+      }],
+      not: { wrong: 'Are you know him?', right: 'Do you know him?' },
+      try: { q: '___ you hungry?', options: ['Do', 'Are', 'Does'], answer: 1, why: '"Hungry" says how someone is. It is not a verb, so use "are".' },
+    },
+    {
+      name: 'Where do I put always, usually and never?',
+      say: ['These words go *before* the verb. With am, is and are, they go *after* it.'],
+      tables: [
+        {
+          cols: ['Word', 'How often', 'Example'],
+          rows: [
+            ['always', 'every time', 'I *always* lock the door.'],
+            ['usually', 'most times', 'She *usually* takes the metro.'],
+            ['often', 'many times', 'We *often* eat out.'],
+            ['sometimes', 'some times', 'He *sometimes* works late.'],
+            ['never', 'not at any time', 'I *never* skip breakfast.'],
+          ],
+          note: 'With am, is and are: "He is *often* late." "I am *never* late."',
+        },
+      ],
+      tip: 'Longer phrases go at the end: "I walk every day." "We meet twice a week." "She works from home on Fridays."',
+      not: { wrong: 'I take usually the metro.', right: 'I usually take the metro.' },
+      try: { q: 'Which sentence is right?', options: ['He is always late.', 'He always is late.', 'Always he is late.'], answer: 0, why: 'With am, is and are, the word comes after: is always.' },
+    },
+    {
+      name: 'When should I use another tense?',
+      say: ['Ask yourself: is it usual, or is it only now? If it is happening now, or only for these days, use am, is or are with -ing.'],
+      tables: [
+        {
+          title: 'Usual, or only now?',
+          cols: ['Usual: I work', 'Now, or these days: I am working'],
+          rows: [
+            ['I *work* in Pune.', "I'*m working* in Delhi this month."],
+            ['She *cooks* every day.', "She'*s cooking* now. Call her later."],
+            ['What *do* you *do*? (your job)', 'What *are* you *doing*? (this minute)'],
+          ],
+        },
+        {
+          title: 'Finished, or from the past until now?',
+          cols: ['What you mean', 'Say'],
+          rows: [
+            ['Finished, at a past time', 'I *worked* late yesterday.'],
+            ['From the past until now', 'I *have worked* here since 2021.'],
+          ],
+        },
+      ],
+      tip: 'Some verbs stay simple even for right now: know, understand, like, love, want, need, agree, and think for an opinion. Say "I need help", not "I am needing help".',
+      not: { wrong: 'I am working here since 2021.', right: 'I have worked here since 2021.' },
+      to: ['doing', 'past', 'have-done'],
+      try: { q: '"Where is Asha?" "She ___ to a client."', options: ['talks', 'is talking'], answer: 1, why: 'It is happening now, so use "is" with -ing.' },
     },
   ],
   daily: [
-    { name: 'About you', ex: ['I live in Pune.', 'I have two brothers.', "I don't eat meat.", 'I speak three languages.'] },
-    { name: 'Your day', ex: ['I get up at seven.', 'My wife works from home.', 'We have dinner at nine.', 'The bus comes every ten minutes.'] },
-    { name: 'Questions you ask', ex: ['Where do you live?', 'What time does the shop open?', 'Do you have a minute?', 'How much does it cost?'] },
+    { name: 'About you', ex: ['I live with my parents.', 'I have two brothers.', "I don't eat meat.", 'I speak three languages.'] },
+    { name: 'Your day', ex: ['I get up at seven.', 'My wife works from home.', 'We have dinner at nine.', "I don't watch much TV."] },
+    { name: 'Out and about', ex: ['How much does this cost?', 'Does this bus stop at the hospital?', 'Do you have a smaller size?', 'What time does the bank close?'] },
     { name: 'At work', ex: ['I have a question.', "It doesn't work on my phone.", 'Who has the password?', "Rohan doesn't have access."] },
   ],
+  talk: {
+    title: 'A short talk: two neighbours meet',
+    lines: [
+      ['Ravi', 'Hi. *Do* you *live* on this floor?'],
+      ['Meera', 'Yes, I *do*. I *live* in 302. What *do* you *do*?'],
+      ['Ravi', 'I *work* for a bank. My wife *teaches* maths.'],
+      ['Meera', 'Nice. *Does* she *work* near here?'],
+      ['Ravi', "No, she *doesn't*. Her school is far, so she *leaves* at seven."],
+      ['Meera', 'How *does* she *get* there?'],
+      ['Ravi', 'She usually *takes* the metro. *Do* you *have* a car?'],
+      ['Meera', "No, I *don't*. I never *drive* in this traffic!"],
+    ],
+  },
   when: {
     yes: [
       {
@@ -159,75 +340,82 @@ module.exports = {
     [ 'every day, twice a week', 'at the end, or at the start', 'We meet the client twice a week.' ]
   ],
   rules: [
-    { r: "After he, she, it, or one person or thing, add -s to the verb. A listener notices at once when it is missing.",
-      ex: ["My sister lives in Delhi.","The shop opens at nine.","Asha leads the team."],
-      not: "My sister live in Delhi." },
-    { r: "To say no, put \"don't\" or \"doesn't\" before the verb. After \"doesn't\" the verb has no -s.",
-      ex: ["I don't drink coffee.","He doesn't eat meat.","The link doesn't open."],
-      not: "The link doesn't opens." },
-    { r: "To ask, start with \"do\" or \"does\", then the person, then the verb. Words like where, when and why go first.",
-      ex: ["Do you live near here?","Does this bus go to the station?","Where do you work?","Why doesn't the page load?"],
-      not: "Where you work?" },
-    { r: "When you ask who or what does the action, use no \"do\" or \"does\". The verb keeps its -s.",
-      ex: ["Who knows the password?","Who wants tea?","What happens after I click Pay?"],
-      not: "Who does know the password?" },
-    { r: "Answer a \"do\" question with \"do\", and a \"does\" question with \"does\". A bare \"No\" can sound sharp.",
-      ex: ["\"Do you have a minute?\" \"Yes, I do.\"","\"Does it work on mobile?\" \"No, it doesn't.\""],
-      not: "\"Do you have access?\" \"No, I don't have.\"" },
-    { r: "Everyone, nobody, each and \"one of the ...\" take the -s form. \"People\" takes the plain verb.",
-      ex: ["Everyone knows the way.","One of my friends lives in London.","One of the servers fails every night.","People say the food is good there."],
-      not: "People says the food is good there." },
-    { r: "Always, usually, often, sometimes and never go before the verb. With am, is and are, they go after it.",
-      ex: ["I usually take the metro.","She never eats breakfast.","He is often late."],
-      not: "I take usually the metro." },
-    { r: "Know, understand, need, want, like, agree and think (an opinion) stay in this form, even for right now. They name a state, not an action.",
-      ex: ["I need some help.","I agree with you.","I think the client is right."],
-      not: "I am thinking the client is right." },
-    { r: "Usually, normally, sometimes and often can also start a sentence, or end it. Always and never do not start an ordinary statement. Longer phrases such as \"every day\" go at the end or the start.",
-      ex: ["Sometimes I work late.","Usually we release on Thursday.","I push my code every day.","Twice a week we meet the client."],
+    {
+      r: "Usually, normally, sometimes and often can also start a sentence, or end it. Always and never do not start an ordinary statement. Longer phrases such as \"every day\" go at the end or the start.",
+      ex: [
+        "Sometimes I work late.",
+        "Usually we release on Thursday.",
+        "I push my code every day.",
+        "Twice a week we meet the client."
+      ],
       not: "I every day push my code.",
-      more: true },
-    { r: "After \"don't\" or \"doesn't\" comes \"always\". \"usually\" and \"often\" go before it or after it, and \"sometimes\" goes before it.",
-      ex: ["It doesn't always fail.","I don't usually work on Sundays.","It sometimes doesn't start."],
-      more: true },
-    { r: "With \"who\" at the start, look for the doer. If another person does the action, \"do\" comes back.",
-      ex: ["Who reports to you? (who is the doer)","Who do you report to? (you are the doer)"],
-      more: true },
-    { r: "A team, a company or a department is one unit: \"the team has\" is always right. British speakers also say \"the team have\". At work, \"the data shows\" is normal; \"the data show\" is formal, scientific style.",
-      ex: ["Our team has a new lead.","The company pays on the last working day.","The data shows a drop in sign-ups."],
-      more: true },
+      more: true
+    },
+    {
+      r: "After \"don't\" or \"doesn't\" comes \"always\". \"usually\" and \"often\" go before it or after it, and \"sometimes\" goes before it.",
+      ex: [
+        "It doesn't always fail.",
+        "I don't usually work on Sundays.",
+        "It sometimes doesn't start."
+      ],
+      more: true
+    },
+    {
+      r: "With \"who\" at the start, look for the doer. If another person does the action, \"do\" comes back.",
+      ex: [
+        "Who reports to you? (who is the doer)",
+        "Who do you report to? (you are the doer)"
+      ],
+      more: true
+    },
+    {
+      r: "A team, a company or a department is one unit: \"the team has\" is always right. British speakers also say \"the team have\". At work, \"the data shows\" is normal; \"the data show\" is formal, scientific style.",
+      ex: [
+        "Our team has a new lead.",
+        "The company pays on the last working day.",
+        "The data shows a drop in sign-ups."
+      ],
+      more: true
+    },
+    {
+      r: "Use it to give steps, or to explain how something works: in a demo, a walkthrough or a document.",
+      ex: [
+        "You click Deploy, and it opens the log.",
+        "First the user logs in. Then the app loads the dashboard."
+      ],
+      more: true
+    }
   ],
   vs: [
     {
-      title: 'I work, or I am working?',
-      cols: [ 'I work: usual, always', 'I am working: now, for a short time' ],
-      rows: [
-        [ 'I work in Pune.', "This month I'm working in Delhi.", 'My normal base. A short stay.' ],
-        [ 'She writes the tests.', "Today she's writing the release notes.", "Her usual job. Today's task." ],
-        [ 'What do you do?', 'What are you doing?', 'Your job. Your action at this moment.' ],
-        [
-          'The build takes ten minutes.',
-          'The build is taking very long today.',
-          'What is normal. What is different today.'
-        ],
-        [ 'We release on Thursdays.', "This week we're releasing on Friday.", 'The rule. One arrangement.' ]
+      title: "A state, or an action? think, see, have",
+      cols: [
+        "A state: this form",
+        "An action: -ing is right"
       ],
-      tip: 'Ask: is it always so, or only now? Every day, usually, always: this form. Now, today, this week: am, is or are with -ing.'
-    },
-    {
-      title: 'A state, or an action? think, see, have',
-      cols: [ 'A state: this form', 'An action: -ing is right' ],
       rows: [
-        [ 'I think we should wait.', "I'm thinking about the design.", 'My opinion. My mind at work on something.' ],
-        [ 'I see what you mean.', "I'm seeing the client at four.", '"See" as understand. "See" as meet.' ],
-        [ 'I have a question.', "I'm having lunch.", 'What is mine. An activity.' ],
         [
-          'I have access to the repo.',
+          "I think we should wait.",
+          "I'm thinking about the design.",
+          "My opinion. My mind at work on something."
+        ],
+        [
+          "I see what you mean.",
+          "I'm seeing the client at four.",
+          "\"See\" as understand. \"See\" as meet."
+        ],
+        [
+          "I have a question.",
+          "I'm having lunch.",
+          "What is mine. An activity."
+        ],
+        [
+          "I have access to the repo.",
           "I'm having trouble with the VPN.",
-          '"Having trouble" and "having problems" are activities too.'
+          "\"Having trouble\" and \"having problems\" are activities too."
         ]
       ],
-      tip: `Test: are you in the middle of doing it? Lunch or a meeting, yes: -ing. An opinion, or a thing you own, no: this form. In casual talk you will hear "I'm thinking we could try X" for an idea that is still forming.`
+      tip: "Test: are you in the middle of doing it? Lunch or a meeting, yes: -ing. An opinion, or a thing you own, no: this form. In casual talk you will hear \"I'm thinking we could try X\" for an idea that is still forming."
     }
   ],
   say: [
@@ -683,6 +871,5 @@ module.exports = {
     'u:sn-ending-s',
     'u:sp-demo'
   ],
-  adv: { when: [6], vs: [2], form: [11, 12, 13], practice: [10, 15, 20, 23, 28, 30] },
-  inPick: [1, 2, 5, 6, 7],
+  advPractice: [10, 15, 20, 23, 28, 30],
 };
