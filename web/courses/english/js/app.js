@@ -804,7 +804,7 @@
 
   /* ---------------- the pages ---------------- */
   const TABS = () => [['home', 'Home', ICON.home], ['library', 'Library', UI.library], ['practice', 'Practice', UI.practice], ['progress', 'Progress', ICON.progress]];
-  const tabs = cur => { $('tabs').innerHTML = TABS().map(([h, name, icon]) => `<a href="#${h}"${h === cur ? ' aria-current="page"' : ''}>${icon}${name}</a>`).join(''); };
+  const tabs = cur => { document.body.toggleAttribute('data-simple', simple()); $('tabs').innerHTML = TABS().map(([h, name, icon]) => `<a href="#${h}"${h === cur ? ' aria-current="page"' : ''}>${icon}${name}</a>`).join(''); };
   const talkDone = id => Boolean(noteOf('r.' + id));
 
   /* ---------------- one sequence: Lesson N of 144 in 24 units ----------------
@@ -902,7 +902,8 @@
   const topicOf = id => TOPICS().find(t => t.id === id) || null;
   const groupOf = t => GR().groups.find(g => g.topics.includes(t)) || null;
   const gName = g => (g ? g.name.replace(/^\d+\. /, '') : '');
-  const tName = t => t.name || t.title;
+  const PLAIN = { present: 'Present simple', ask: 'Questions', doing: 'Present continuous', past: 'Past simple', future: 'Future', 'a-the': 'a, an, the', 'have-done': 'Present perfect', requests: 'Polite requests' };
+  const tName = t => (!A.settings().full && PLAIN[t.id]) || t.name || t.title;
   const LEVEL = { core: ['Core', 'every working day'], next: ['Next', 'builds on the core'], polish: ['Polish', 'senior speech and writing'] };
   const lvOf = t => (t.v === 2 && LEVEL[t.level] ? t.level : null);
   const gStat = t => EN.grStatus(P, t, today());
@@ -911,7 +912,21 @@
   const gGap = t => { const g = gapOf(); return Boolean(g && g.k[t.id] === 0); };
   // Still to study: not practised, and not found known by the gap check. The path is the engine's order without these.
   const gOpen = t => !gStat(t).done && !gKnown(t);
-  const gNext = after => { const path = EN.grPath(GR()), k = after ? path.indexOf(after) : -1; return path.slice(k + 1).find(gOpen) || path.slice(0, Math.max(0, k)).find(gOpen) || null; };
+  // The simple course (the default, 2026-12-24): eight topics that daily speaking needs, one step at a time. Everything
+  // else stays in the app, out of sight, until "Show the whole course" is switched on in Settings (kept on the device).
+  const CORE = ['present', 'ask', 'doing', 'past', 'future', 'a-the', 'have-done', 'requests'];
+  const simple = () => !A.settings().full;
+  const coreTopics = () => CORE.map(topicOf).filter(Boolean);
+  // What is left in a topic: its steps, then its practice, then saying it once about your own life. null when done.
+  const coreLeft = t => {
+    const g = EN.grSteps(P, t), k = (t.tasks || []).findIndex(x => x.kind === 'speak');
+    if (g.next >= 0) return { k: 'step', n: g.next + 1, of: g.n };
+    if (!gStat(t).done) return { k: 'practice' };
+    return k >= 0 && String((P[EN.topicKey(t.id)] || {}).tk || '')[k] !== '1' ? { k: 'say' } : null;
+  };
+  const gNext = after => {
+    if (simple()) { const l = coreTopics(), i = after ? l.indexOf(after) : -1; return l.slice(i + 1).concat(l.slice(0, Math.max(0, i))).find(coreLeft) || null; }
+    const path = EN.grPath(GR()), k = after ? path.indexOf(after) : -1; return path.slice(k + 1).find(gOpen) || path.slice(0, Math.max(0, k)).find(gOpen) || null; };
   const grRef = id => { const m = /^gr\.(.+)\.(\d\d)$/.exec(id || ''), t = m && topicOf(m[1]); return t ? { t, i: Number(m[2]) - 1 } : null; };
   // One answer to a grammar question, wherever it was asked: the topic's mark, and the mistake bank for a wrong one.
   const gMark = (it, ok) => { const r = grRef(it.id); if (r) EN.grAnswer(P, r.t, r.i, ok, today()); if (!ok) EN.bankAdd(P, it.id, today()); saveP(); };
@@ -1050,28 +1065,26 @@
   // An ending such as -ing or -s stays on one line with its hyphen.
   const ends = h => h.replace(/(^|[\s(>])(-[a-z]{1,4})\b/g, '$1<span class="nb">$2</span>');
   function stepsBody(t, x) {
+    const lean = simple(), shown = id => !lean || CORE.includes(id);
     const mk = c => ends(esc(c).replace(/\*([^*]+)\*/g, '<b class="kw">$1</b>'));
     const table = (k, first) => `<div class="stt"><table class="${k.cols.length > 3 && k.rows.some(r => r.some(c => c.replace(/\*/g, '').length > 11)) ? 'stack' : ''}${first ? ' gl' : ''}">${k.title ? `<caption>${esc(k.title)}</caption>` : ''}<thead><tr>${k.cols.map(c => `<th scope="col">${esc(c)}</th>`).join('')}</tr></thead><tbody>${k.rows.map(r => `<tr>${r.map((c, i) => (i ? `<td data-l="${esc(k.cols[i])}">${mk(c)}</td>` : `<th scope="row">${mk(c)}</th>`)).join('')}</tr>`).join('')}</tbody></table>${k.note ? `<p class="small">${mk(k.note)}</p>` : ''}</div>`;
     const step = (p, i) => `<details class="card gstep${x.st.done[i] ? ' ok' : ''}" name="gsteps" id="s${i + 1}"${i === x.st.next ? ' open' : ''}><summary><i>${i + 1}</i><h3>${ends(esc(p.name))}</h3><span class="gdn">${x.st.done[i] ? 'Done' : ''}</span></summary><div class="gsec">${p.say.map(y => `<p>${mk(y)}</p>`).join('')}${(p.tables || []).map(k => table(k)).join('')}${p.ex ? `<ul class="sex">${p.ex.map(e => `<li>${mk(e)}</li>`).join('')}</ul>` : ''}${p.tip ? `<div class="ub-tip">${UI.bulb}<p>${mk(p.tip)}</p></div>` : ''}
       ${p.not ? `<div class="fx"><div class="fx-w"><i>✕</i><span class="strike">${esc(p.not.wrong)}</span></div><div class="fx-r"><i>✓</i><span>${esc(p.not.right)}</span></div></div>` : ''}
-      ${p.to ? `<p class="small">Learn these: ${p.to.map(topicOf).filter(Boolean).map(o => `<a href="#grammar/t/${o.id}">${esc(tName(o))}</a>`).join(' · ')}</p>` : ''}
+      ${(p.to || []).some(shown) ? `<p class="small">Learn these: ${p.to.filter(shown).map(topicOf).filter(Boolean).map(o => `<a href="#grammar/t/${o.id}">${esc(tName(o))}</a>`).join(' · ')}</p>` : ''}
       <div class="qk" id="qk${i}">${quickHtml(t, i, 0, 0)}</div></div></details>`;
-    return `<section class="card lesson" id="lesson" data-c="grammar"></section>
-      <section class="card gsec" id="sec-glance"><h2>The whole topic in one look</h2>${table(t.glance, true)}</section>
-      <h2 class="part">Learn it, one step at a time</h2>
-      <div class="gsteps">${t.steps.map(step).join('')}</div>
-      <h2 class="part">Use it</h2>
-      <div class="gsteps">
-      <details class="card advd" id="sec-daily"><summary><span><b>Everyday sentences</b><span class="small">Ready to use at home, in shops and at work, with a short talk.</span></span></summary><div class="advb"><div class="daily">${t.daily.map(d => `<div><b>${esc(d.name)}</b><ul>${d.ex.map(e => `<li>${esc(e)}</li>`).join('')}</ul></div>`).join('')}</div>
-        <h3>${esc(t.talk.title)}</h3><dl class="talk">${t.talk.lines.map(l => `<div><dt>${esc(l[0])}</dt><dd>${mk(l[1])}</dd></div>`).join('')}</dl></div></details>
-      <details class="card advd" id="sec-traps"><summary><span><b>Common mistakes</b><span class="small">${plural(t.traps.length, 'mistake')} to check yourself against.</span></span></summary><div class="advb">${t.traps.map(x.trap).join('')}</div></details>
-${t.anim ? `<details class="card advd" id="sec-see"><summary><span><b>See the sentence change</b><span class="small">Tap each tab and watch the words move.</span></span></summary><div class="advb"><div id="anim"></div></div></details>` : ''}
-      </div>
-      <section class="card gsec" id="sec-prac" data-c="grammar">${x.prac()}</section>
-      <div class="gsteps">
-${x.tasks ? `<details class="card advd" id="sec-task"><summary><span><b>Your turn</b><span class="small">Write and speak about your own life. This is where it becomes yours.</span></span></summary><div class="advb">${x.tasks}</div></details>` : ''}
-      <details class="card advd" id="sec-adv"><summary><span><b>Advanced</b><span class="small">Not needed for daily speaking. Open it when the steps feel easy.</span></span></summary><div class="advb"><section class="gsec" style="gap:0">${t.rules.map(x.rule).join('')}</section>${x.vs}${x.say}</div></details>
-      </div>`;
+    const part = {
+      glance: `<section class="card gsec" id="sec-glance"><h2>The whole topic in one look</h2>${table(t.glance, true)}</section>`,
+      daily: `<details class="card advd" id="sec-daily"><summary><span><b>Everyday sentences</b><span class="small">Ready to use at home, in shops and at work, with a short talk.</span></span></summary><div class="advb"><div class="daily">${t.daily.map(d => `<div><b>${esc(d.name)}</b><ul>${d.ex.map(e => `<li>${esc(e)}</li>`).join('')}</ul></div>`).join('')}</div>
+        <h3>${esc(t.talk.title)}</h3><dl class="talk">${t.talk.lines.map(l => `<div><dt>${esc(l[0])}</dt><dd>${mk(l[1])}</dd></div>`).join('')}</dl></div></details>`,
+      traps: `<details class="card advd" id="sec-traps"><summary><span><b>Common mistakes</b><span class="small">${plural(t.traps.length, 'mistake')} to check yourself against.</span></span></summary><div class="advb">${t.traps.map(x.trap).join('')}</div></details>`,
+      see: `${t.anim ? `<details class="card advd" id="sec-see"><summary><span><b>See the sentence change</b><span class="small">Tap each tab and watch the words move.</span></span></summary><div class="advb"><div id="anim"></div></div></details>` : ''}`,
+      prac: `<section class="card gsec" id="sec-prac" data-c="grammar">${x.prac()}</section>`,
+      task: `${x.tasks ? `<details class="card advd" id="sec-task"><summary><span><b>Your turn</b><span class="small">Write and speak about your own life. This is where it becomes yours.</span></span></summary><div class="advb">${x.tasks}</div></details>` : ''}`,
+      adv: `<details class="card advd" id="sec-adv"><summary><span><b>Advanced</b><span class="small">Not needed for daily speaking. Open it when the steps feel easy.</span></span></summary><div class="advb"><section class="gsec" style="gap:0">${t.rules.map(x.rule).join('')}</section>${x.vs}${x.say}</div></details>`,
+    }, steps = `<h2 class="part">Learn it, one step at a time</h2><div class="gsteps">${t.steps.map(step).join('')}</div>`, card = '<section class="card lesson" id="lesson" data-c="grammar"></section>';
+    if (lean) return `${card}${steps}${part.prac}<div class="gsteps">${part.task}${part.daily}
+      <details class="card advd" id="sec-more"><summary><span><b>More</b><span class="small">Not needed now: a summary table, common mistakes, the moving sentence, advanced rules.</span></span></summary><div class="advb">${part.glance}<div class="gsteps">${part.traps}${part.see}${part.adv}</div></div></details></div>`;
+    return `${card}${part.glance}${steps}<h2 class="part">Use it</h2><div class="gsteps">${part.daily}${part.traps}${part.see}</div>${part.prac}<div class="gsteps">${part.task}${part.adv}</div>`;
   }
   // The quick checks of a step, one at a time: the answer and the reason at once, nothing saved.
   function quickHtml(t, i, n, right) {
@@ -1090,6 +1103,8 @@ ${x.tasks ? `<details class="card advd" id="sec-task"><summary><span><b>Your tur
     box.querySelector('.qkr').innerHTML = `<p class="small"><b>${ok ? 'Right.' : 'Not this one.'}</b> ${ends(esc(q.why))}</p>${!last ? go('qk', 'Next question', 'pick', `data-s="${i}" data-go="${n + 2}" data-r="${right}"`)
       : `<p class="small"><b>${right} of ${l.length} right.</b> ${pass ? 'This step is done.' : 'Read the step once more, then try again.'}</p><div class="qkn">${pass ? go(onward[0], onward[1], 'btn', onward[2]) + go('qk', 'Try again', 'link', again) : go('qk', 'Try again', 'btn', again) + go(onward[0], 'Go on anyway', 'link', onward[2])}</div>`}`;
   }
+  // Opens every folded part around a place on the page.
+  const openUp = n => { for (let d = n && n.closest('details'); d; d = d.parentElement && d.parentElement.closest('details')) d.open = true; };
   /* ----- a topic ----- */
   function viewTopic(id, sub) {
     const t = topicOf(id); if (!t) return false;
@@ -1130,7 +1145,7 @@ ${x.tasks ? `<details class="card advd" id="sec-task"><summary><span><b>Your tur
     });
     // One main button at each point: practise first, then the learner's own task, then the next topic.
     const promote = () => {
-      const s = gStat(t), left = tasks.map((_, k) => k).filter(k => !tdone(k)), open = t.steps && EN.grSteps(P, t).next >= 0, mainId = open ? '' : !s.done ? 'gpr' : left.length ? 'tbtn' + left[0] : nx ? 'gnext' : 'gpr';
+      const s = gStat(t), left = tasks.map((_, k) => k).filter(k => !tdone(k) && (!simple() || tasks[k].kind === 'speak')), open = t.steps && EN.grSteps(P, t).next >= 0, mainId = open ? '' : !s.done ? 'gpr' : left.length ? 'tbtn' + left[0] : nx ? 'gnext' : 'gpr';
       ['gpr', 'gnext'].concat(tasks.map((_, k) => 'tbtn' + k)).forEach(i => { const n = $(i); if (n) n.classList.toggle('ghost', i !== mainId); });
       if (t.steps && $('lesson')) { $('lesson').innerHTML = lessonCard(s, left); wake(); }
     };
@@ -1140,7 +1155,7 @@ ${x.tasks ? `<details class="card advd" id="sec-task"><summary><span><b>Your tur
       const main = !all ? `<button type="button" class="btn" data-a="ostep" data-i="${st.next + 1}">${st.count ? 'Continue' : 'Start'}: step ${st.next + 1}</button><p class="small kick">${esc(t.steps[st.next].name)}</p>`
         : !s.done ? `<a class="btn" href="#grammar/t/${t.id}/p">${s.seen ? 'Continue the practice' : 'Now practise'}</a>`
         : left.length ? `<a class="btn" href="#sec-task" data-a="jump" data-to="task${left[0]}">Your turn: ${tasks[left[0]].kind === 'speak' ? 'say it' : 'write it'}</a>`
-        : nx ? `<a class="btn" href="#grammar/t/${nx.id}">Next topic: ${esc(tName(nx))}</a>` : '<a class="btn" href="#grammar">All grammar</a>';
+        : nx ? `<a class="btn" href="#grammar/t/${nx.id}">Next topic: ${esc(tName(nx))}</a>` : `<a class="btn" href="${simple() ? '#home">Home' : '#grammar">All grammar'}</a>`;
       return `<div class="between"><h2>${all ? 'All steps done' : 'Your lesson'}</h2><span class="kick">${st.count} of ${st.n} steps</span></div>${bar(st.count, st.n)}${main}`;
     };
     const showStep = n => {
@@ -1156,10 +1171,10 @@ ${x.tasks ? `<details class="card advd" id="sec-task"><summary><span><b>Your tur
     };
     const secs = [t.when ? ['sec-when', 'When'] : null, ['sec-form', 'Form'], ['sec-rules', 'Rules'], t.vs ? ['sec-vs', 'Compare'] : null, t.say ? ['sec-say', 'Sound'] : null, ['sec-traps', 'Mistakes'], ['sec-prac', 'Practice'], tasks.length ? ['task0', 'Now you'] : null].filter(Boolean);
     const vsAll = (t.vs || []).map((v, i) => `<section class="card gsec vs"${i ? '' : ' id="sec-vs"'}><div><p class="kick">Compare</p><h2>${esc(v.title)}</h2></div><div class="vst"><span class="hd a"><span>${rich(v.cols[0], sV)}</span></span><span class="hd b"><span>${rich(v.cols[1], sV)}</span></span>${v.rows.map(r => `${exT(r[0], 'a')}${exT(r[1], 'b')}<span class="ch">${rich(r[2], sV)}</span>`).join('')}</div>${v.tip ? `<div class="ub-tip">${UI.bulb}<p>${rich(v.tip, sV)}</p></div>` : ''}</section>`).join(''), sayAll = t.say ? `<section class="card gsec" id="sec-say" data-c="sounds"><div class="between"><h2>How it sounds</h2>${A.canListen ? '<button type="button" class="pick slowp" data-a="slow" aria-pressed="false">Slow</button>' : ''}</div>${t.say.map(x => `<div class="sayp"><p class="rt">${rich(x.r, sS)}</p>${x.ex.map(e => `<button type="button" class="sayl" data-a="sayM" data-t="${esc(EN.sayable(e))}">${ICON.play}<span>${esc(e)}</span></button>`).join('')}</div>`).join('')}${/[A-Z]{2,}/.test(JSON.stringify(t.say)) ? PR_KEY : ''}</section>` : '';
-    paint(`<div data-c="grammar"><p class="kick">${esc(t.steps ? t.title : t.name || 'Everyday grammar')}</p><h1>${esc(t.steps ? t.name : t.title)}</h1>
-        <p class="tmeta">${lv ? `<span class="lv ${lv}">${LEVEL[lv][0]}</span>` : ''}<span>${esc(gName(g))}</span><span>${t.steps ? `${plural(t.steps.length, 'short step')}` : `about ${readM} minutes to read`}</span></p></div>
-      ${needs.length ? `<p class="needs"><span class="kick">Before this</span>${needs.map(n => { const ok = gStat(n).done || gKnown(n); return `<a href="#grammar/t/${n.id}"${ok ? ' class="ok"' : ''}>${esc(tName(n))}${ok ? ' ✓' : ''}</a>`; }).join('')}</p>` : ''}
-      ${t.hook ? `<section class="card hookc" data-c="grammar"><p class="kick">In one line</p><p class="hk">${rich(t.hook, sH)}</p><p class="small">${rich(t.use, sH)}</p></section>` : `<p>${rich(t.use, sH)}</p>`}
+    paint(`<div data-c="grammar"><p class="kick">${esc(t.steps ? t.title : t.name || 'Everyday grammar')}</p><h1>${esc(t.steps ? tName(t) : t.title)}</h1>
+        ${simple() ? '' : `<p class="tmeta">${lv ? `<span class="lv ${lv}">${LEVEL[lv][0]}</span>` : ''}<span>${esc(gName(g))}</span><span>${t.steps ? `${plural(t.steps.length, 'short step')}` : `about ${readM} minutes to read`}</span></p>`}</div>
+      ${needs.length && !simple() ? `<p class="needs"><span class="kick">Before this</span>${needs.map(n => { const ok = gStat(n).done || gKnown(n); return `<a href="#grammar/t/${n.id}"${ok ? ' class="ok"' : ''}>${esc(tName(n))}${ok ? ' ✓' : ''}</a>`; }).join('')}</p>` : ''}
+      ${t.hook ? `<section class="card hookc" data-c="grammar"><p class="kick">In one line</p><p class="hk">${rich(t.hook, sH)}</p>${simple() ? '' : `<p class="small">${rich(t.use, sH)}</p>`}</section>` : `<p>${rich(t.use, sH)}</p>`}
       ${t.steps ? stepsBody(t, { st: EN.grSteps(P, t), trap, rule, prac, vs: vsAll, say: sayAll, tasks: tasks.map((_, k) => `<div data-c="grammar">${TK.html(k)}</div>`).join('') }) : `<nav class="chips" data-c="grammar" aria-label="On this page">${secs.map(x => `<a href="#" data-a="jump" data-to="${x[0]}">${x[1]}</a>`).join('')}</nav>
       ${t.when ? `<section class="card gsec" id="sec-when"><h2>When to use it</h2><ol class="when">${t.when.yes.map(w => `<li><b>${esc(w.name)}</b><p class="rt">${rich(w.r, sU)}</p><div class="exs">${w.ex.map(e => exT(e)).join('')}</div></li>`).join('')}</ol>${t.when.words ? `<p class="small"><b>Words that often come with it:</b> ${esc(t.when.words)}</p>` : ''}${t.when.no ? `<div class="whno"><h3>Use another form for</h3>${t.when.no.map(w => { const o = topicOf(w.t); return `<div><b>${esc(w.name)}</b>${exB(w.ex)}${o ? `<a href="#grammar/t/${o.id}">${esc(tName(o))}</a>` : ''}</div>`; }).join('')}</div>` : ''}</section>` : ''}
       ${t.anim ? `<section class="card" id="sec-see"><h2>See it move</h2><p class="small kick" style="margin:0">Tap each tab and watch what changes.</p><div id="anim"></div></section>` : ''}
@@ -1170,10 +1185,10 @@ ${x.tasks ? `<details class="card advd" id="sec-task"><summary><span><b>Your tur
       <section class="card gsec" id="sec-traps"><h2>Common mistakes</h2>${t.traps.map(trap).join('')}</section>
       <section class="card gsec" id="sec-prac" data-c="grammar">${prac()}</section>
       ${tasks.map((_, k) => `<div data-c="grammar">${TK.html(k)}</div>`).join('')}`}
-      ${see.length ? `<section class="card gsec" style="gap:0"><h2>See also</h2>${seeRows(see)}</section>` : ''}
+      ${see.length && !simple() ? `<section class="card gsec" style="gap:0"><h2>See also</h2>${seeRows(see)}</section>` : ''}
       ${nx ? `<a class="btn ghost" id="gnext" href="#grammar/t/${nx.id}">Next topic: ${esc(tName(nx))}</a>` : ''}
-      <a class="btn ghost" href="#grammar">All grammar</a>`, Object.assign({
-      jump: b => { const n = $(b.dataset.to); const f = n && n.closest('details'); if (f) f.open = true; if (n) n.scrollIntoView({ behavior: reduced() ? 'auto' : 'smooth', block: 'start' }); },
+      ${simple() ? '' : '<a class="btn ghost" href="#grammar">All grammar</a>'}`, Object.assign({
+      jump: b => { const n = $(b.dataset.to); openUp(n); if (n) n.scrollIntoView({ behavior: reduced() ? 'auto' : 'smooth', block: 'start' }); },
       sayG: b => gHear(b, false, false),
       sayM: b => gHear(b, true, slow),
       slow: b => { slow = !slow; b.setAttribute('aria-pressed', String(slow)); },
@@ -1189,8 +1204,8 @@ ${x.tasks ? `<details class="card advd" id="sec-task"><summary><span><b>Your tur
     // Opening a step closes the one before it, so its top is brought back into view.
     view.querySelectorAll('.gstep>summary').forEach(h => h.addEventListener('click', () => setTimeout(() => { const d = h.parentNode, y = d.getBoundingClientRect().top; if (d.open && (y < 60 || y > innerHeight / 2)) d.scrollIntoView({ behavior: reduced() ? 'auto' : 'smooth', block: 'start' }); }, 0)));
     // Opened at one place: a common mistake (from search), the rules, or "Now you" (from the end of a practice run).
-    const at = /^m\d+$/.test(sub || '') || (t.steps && /^s\d+$/.test(sub || '')) ? $(sub) : sub === 'task' ? $('task' + Math.max(0, tasks.findIndex((_, k) => !tdone(k)))) : sub === 'rules' ? $(t.steps ? 's1' : 'sec-rules') : null;
-    if (at && at.closest('details')) at.closest('details').open = true;
+    const at = /^m\d+$/.test(sub || '') || (t.steps && /^s\d+$/.test(sub || '')) ? $(sub) : sub === 'task' ? $('task' + Math.max(0, tasks.findIndex((x, k) => !tdone(k) && (!simple() || x.kind === 'speak')))) : sub === 'rules' ? $(t.steps ? 's1' : 'sec-rules') : null;
+    openUp(at);
     if (at) { if (/^m\d/.test(sub)) at.classList.add('hit'); setTimeout(() => { if (at.isConnected) at.scrollIntoView({ block: /^m\d/.test(sub) ? 'center' : 'start' }); }, 60); }
     return true;
   }
@@ -1205,13 +1220,13 @@ ${x.tasks ? `<details class="card advd" id="sec-task"><summary><span><b>Your tur
       onFlag: it => { res[it.id] = true; gFlag(it); },
       acts: { more: () => { topicPractice(t); window.scrollTo(0, 0); } },
       done: r => {
-        const s = gStat(t), again = t.steps ? [...new Set(items.filter(it => it.step && res[it.id] === false).map(it => it.step))].sort((p, q) => p - q) : [], key = EN.topicKey(t.id), nx = gNext(t), left = tasks.findIndex((_, k) => String((P[key] || {}).tk || '')[k] !== '1'), next = EN.grRun(t, s.a);
+        const s = gStat(t), again = t.steps ? [...new Set(items.filter(it => it.step && res[it.id] === false).map(it => it.step))].sort((p, q) => p - q) : [], key = EN.topicKey(t.id), nx = gNext(t), left = tasks.findIndex((x, k) => String((P[key] || {}).tk || '')[k] !== '1' && (!simple() || x.kind === 'speak')), next = EN.grRun(t, s.a);
         logIt({ slug: key, k: 'grammar', mins: r.mins, right: r.right, total: r.total });
         if (!before.done && s.done && r.right * 10 >= r.total * 7) celebrate();
         const st1 = segs && items.filter(it => it.stage === 1), weakIdea = st1 && st1.length >= 2 && st1.filter(it => res[it.id]).length / st1.length < 0.6;
         const main = s.low ? '<button type="button" class="btn" data-a="more">Practise again</button>'
           : left >= 0 ? `<a class="btn" href="#grammar/t/${t.id}/task">Now you: ${tasks[left].kind === 'speak' ? 'say it' : 'write it'}</a>`
-          : nx ? `<a class="btn" href="#grammar/t/${nx.id}">Next topic: ${esc(tName(nx))}</a>` : '<a class="btn" href="#grammar">All grammar</a>';
+          : nx ? `<a class="btn" href="#grammar/t/${nx.id}">Next topic: ${esc(tName(nx))}</a>` : `<a class="btn" href="${simple() ? '#home">Home' : '#grammar">All grammar'}</a>`;
         return `${doneHero(r, missLine(r))}
           ${segs ? `<section class="card" data-c="grammar" style="gap:2px">${segs.map(sg => { const own = items.filter(it => it.stage === sg.stage), ok = own.filter(it => res[it.id]).length; return `<div class="prow"><b>${sg.name}</b>${bar(ok, own.length)}<span>${ok}/${own.length}</span></div>`; }).join('')}
             <p class="small kick" style="padding-top:6px">${s.st === 'strong' ? 'This topic is strong now.' : `${s.right} of the topic's ${s.n} questions are right so far.`}${s.low ? ` Fewer than 6 in 10 of your answers are right, so the topic stays open: read the ${t.steps ? 'steps' : 'rules'} once more, then practise again.` : weakIdea ? ` The idea is not firm yet: read the ${t.steps ? 'steps' : 'rules'} once more before you go on.` : ''}</p></section>` : ''}
@@ -1892,18 +1907,21 @@ ${x.tasks ? `<details class="card advd" id="sec-task"><summary><span><b>Your tur
   function viewSettings() {
     const s = A.settings(), voices = A.voices(), isDark = () => (document.documentElement.getAttribute('data-theme') || (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light')) === 'dark';
     const SLOTS = [['name', 'Name'], ['job', 'Job'], ['company', 'Company'], ['city', 'City']];
-    paint(`<div><p class="kick">English for your career</p><h1>Settings</h1></div>
+    paint(`<div><h1>Settings</h1></div>
+      <section class="card"><h2>Course</h2>
+        <label class="ck"><input type="checkbox" id="full"${s.full ? ' checked' : ''}><span>Show the whole course</span></label>
+        <p class="small kick">Off: only the ${CORE.length} topics that daily speaking needs. On: all grammar topics, 144 lessons, words, sounds, lists and games. Your progress is kept either way.</p></section>
       <section class="card"><h2>Voice</h2>
         <label class="rowx"><span class="grow">Accent</span><select class="inp" id="accent"><option value="in"${(s.accent || 'in') === 'in' ? ' selected' : ''}>Indian</option><option value="uk"${s.accent === 'uk' ? ' selected' : ''}>British</option><option value="us"${s.accent === 'us' ? ' selected' : ''}>American</option></select></label>
         ${voices.length ? `<label class="rowx"><span class="grow">Exact voice</span><select class="inp" id="voice" style="max-width:60%"><option value="">Best match</option>${voices.map(v => `<option value="${esc(v.voiceURI)}"${s.voice === v.voiceURI ? ' selected' : ''}>${esc(v.name)} (${esc(v.lang)})</option>`).join('')}</select></label>` : '<p class="msg bad">This browser offers no English voice, so listening steps are silent here.</p>'}
         <label class="rowx"><span class="grow">Speed</span><select class="inp" id="rate"><option value="0.85"${s.rate === 0.85 ? ' selected' : ''}>Slower</option><option value="1"${!s.rate || s.rate === 1 ? ' selected' : ''}>Normal</option><option value="1.1"${s.rate === 1.1 ? ' selected' : ''}>Faster</option></select></label>
         <button type="button" class="btn ghost" data-a="test">${ICON.play} Test the voice</button>
         <p class="small kick">Stories, lessons and interviews use an Indian English voice, since most of your work talk is with Indian colleagues. Sound practice uses a British or American voice, because some Indian device voices say v and w the same way.</p></section>
-      <section class="card"><h2>Word check</h2>
+${s.full ? `      <section class="card"><h2>Word check</h2>
         <label class="ck"><input type="checkbox" id="check"${s.check === false ? '' : ' checked'}><span>Let a machine tell me which words it understood when I read aloud</span></label>
         <p class="small kick">${A.serverReady() ? 'On. Your recording goes to the EagleHunt server to be turned into text, and is not kept there. Recordings themselves stay on this device.' : self.EH && EH.sync.connected() ? 'Sync is on, but you are offline or the check is switched off.' : 'The word check on a phone needs sync: turn it on once on the EagleHunt home page.'}</p></section>
       <section class="card"><h2>My facts</h2><p class="small kick">The speaking steps fill these in, and lesson by lesson they become your interview script.</p>
-        <div class="frames">${SLOTS.map(([k, n]) => `<div class="fl"><span style="width:84px">${n}</span><input class="inp" style="flex:1" data-slot="${k}" aria-label="${n}" value="${esc(noteOf('l.' + k))}" autocomplete="off"></div>`).join('')}</div></section>
+        <div class="frames">${SLOTS.map(([k, n]) => `<div class="fl"><span style="width:84px">${n}</span><input class="inp" style="flex:1" data-slot="${k}" aria-label="${n}" value="${esc(noteOf('l.' + k))}" autocomplete="off"></div>`).join('')}</div></section>` : ''}
       <section class="card"><h2>Answers</h2>
         <label class="ck"><input type="checkbox" id="sfx"${s.sfx === false ? '' : ' checked'}><span>Play a soft sound on a right or a wrong answer</span></label>
         ${navigator.vibrate ? `<label class="ck"><input type="checkbox" id="haptic"${s.haptic === false ? '' : ' checked'}><span>Vibrate on a wrong answer</span></label>` : ''}
@@ -1914,10 +1932,11 @@ ${x.tasks ? `<details class="card advd" id="sec-task"><summary><span><b>Your tur
       test: () => A.speak('We review every Wednesday, and everyone is welcome to give advice.'),
       theme: () => { const n = isDark() ? 'light' : 'dark'; document.documentElement.setAttribute('data-theme', n); try { localStorage.setItem('dsa.theme', JSON.stringify(n)); } catch (e) { /* not kept */ } $('theme').textContent = isDark() ? 'Light mode' : 'Dark mode'; },
     });
+    $('full').addEventListener('change', e => { A.saveSettings({ full: e.target.checked }); route(); toast(e.target.checked ? 'The whole course is on.' : 'Only what you need is shown.'); });
     $('accent').addEventListener('change', e => A.saveSettings({ accent: e.target.value, voice: '' }));
     if ($('voice')) $('voice').addEventListener('change', e => A.saveSettings({ voice: e.target.value }));
     $('rate').addEventListener('change', e => A.saveSettings({ rate: Number(e.target.value) }));
-    $('check').addEventListener('change', e => A.saveSettings({ check: e.target.checked }));
+    if ($('check')) $('check').addEventListener('change', e => A.saveSettings({ check: e.target.checked }));
     $('sfx').addEventListener('change', e => { A.saveSettings({ sfx: e.target.checked }); if (e.target.checked) A.cue(true); });
     if ($('haptic')) $('haptic').addEventListener('change', e => A.saveSettings({ haptic: e.target.checked }));
     $('tilesOn').addEventListener('change', e => A.saveSettings({ tiles: e.target.checked }));
@@ -2047,7 +2066,17 @@ ${x.tasks ? `<details class="card advd" id="sec-task"><summary><span><b>Your tur
     return out;
   }
   const n0 = n => n.toLocaleString();
+  function viewSimple() {
+    const l = coreTopics(), cur = l.find(t => coreLeft(t)), x = cur && coreLeft(cur), i = l.indexOf(cur), due = dueCount(), name = noteOf('l.name').split(' ')[0], hour = new Date().getHours();
+    const hero = !cur
+      ? `<section class="hero gr"><p class="hk">All ${l.length} topics are done</p><h1>Well done</h1><p class="hs">Keep your reviews going. To learn more, switch on the whole course in Settings.</p><a class="btn" href="#settings">Open Settings</a></section>`
+      : `<section class="hero gr"><p class="hk">Topic ${i + 1} of ${l.length} · ${esc(tName(cur))}</p><h1>${x.k === 'step' ? esc(cur.steps[x.n - 1].name) : x.k === 'practice' ? 'Practise it' : 'Now say it'}</h1><p class="hs">${x.k === 'step' ? `Step ${x.n} of ${x.of}. Do 2 or 3 steps a day.` : x.k === 'practice' ? 'All the steps are done. Now a few questions.' : 'A few sentences aloud about your own life.'}</p><a class="btn" href="#grammar/t/${cur.id}/${x.k === 'step' ? 's' + x.n : x.k === 'practice' ? 'p' : 'task'}">${x.k === 'step' && x.n === 1 ? 'Start' : 'Continue'}</a></section>`;
+    paint(`<p class="kick">${hour < 12 ? 'Good morning' : hour < 17 ? 'Good afternoon' : 'Good evening'}${name ? ', ' + esc(name) : ''}</p>${hero}
+      ${due ? `<button type="button" class="btn ghost" data-a="review">Review ${plural(due, 'answer')} from before</button>` : ''}
+      <section class="card" data-c="grammar"><h2>Your ${l.length} topics</h2><div class="lst">${l.map((t, k) => { const y = coreLeft(t), g = EN.grSteps(P, t); return `<a href="#grammar/t/${t.id}"><span class="dn">${k + 1}</span><div class="grow"><b>${esc(tName(t))}</b><div class="small kick">${esc(t.title)}</div></div>${!y ? `<span class="okt">${UI.check}</span>` : g.count ? `<span class="small kick">${y.k === 'step' ? `${g.count} of ${g.n}` : y.k === 'practice' ? 'Practise' : 'Say it'}</span>` : `<span class="chev">${UI.chev}</span>`}</a>`; }).join('')}</div></section>`, { review: () => startReview() });
+  }
   function viewHome() {
+    if (simple()) { viewSimple(); return; }
     const x = nextThing(), info = thingInfo(x), c = EN.counts(P, today()), due = dueCount(), n = EN.currentDay(P), hour = new Date().getHours(), name = noteOf('l.name').split(' ')[0];
     const skipK = SKIP_KEY(x), lastDone = n === null ? EN.TOTAL_DAYS : n - 1, shortDay = lastDone >= 1 && EN.day(lastDone) ? lastDone : null, waiting = c.bank + c.words - c.mastered;
     // A first-time learner sees one thing: the first step. The tiles appear once there is something to review or shorten.
@@ -2484,11 +2513,14 @@ ${x.tasks ? `<details class="card advd" id="sec-task"><summary><span><b>Your tur
     // Old names still work: #today is Home, #more is Settings.
     const V = { home: viewHome, today: viewHome, path: viewPath, day: () => viewDay(p[1]), read: () => viewRead(p[1], p[2]), words: () => viewWords(p[1], p[2]), progress: viewProgress, talk: () => viewTalk(p[1]), settings: viewSettings, more: viewSettings, play: () => viewPlay(p[1]), grammar: () => viewGrammar(p[1], p[2], p[3]), write: () => viewWrite(p[1]), first: viewFirst, library: viewLibrary, lists: viewLists, practice: viewPractice, book: () => viewBook(p[1]) || viewLibrary(), unit: () => viewUnit(p[1]) || viewLibrary(), flash: () => viewFlash(p[1]), find: () => viewFind(p[1]), diary: () => viewDiary(p[1]) || viewPractice(), mission: () => viewMission(p[1]) || viewPath(), interview: () => viewInterview(p[1]) || viewPractice() };
     const TAB = { home: 'home', today: 'home', first: 'progress', progress: 'progress', practice: 'practice', play: 'practice', settings: '', more: '', diary: 'practice', mission: 'library', interview: 'practice', talk: 'practice' };
+    // In the simple course the big lists are not pages of their own: an old link to one of them opens Home.
+    if (simple() && !p[1] && ['library', 'grammar', 'path', 'words', 'lists', 'read', 'practice', 'progress'].includes(p[0])) { location.replace('#home'); return; }
     tabs(V[p[0]] ? (p[0] in TAB ? TAB[p[0]] : 'library') : 'home');
     (V[p[0]] || viewHome)();
     if (location.hash.slice(1).split('/')[0] !== p[0] || document.body.dataset.mode) { /* redirected, or a game */ } else {
       const sub = Boolean(p[1]), LIB = ['#library', 'Library'], bk = p[0] === 'unit' && bookOf(p[1]);
       const BACK = { path: LIB, lists: LIB, book: LIB, find: LIB, grammar: sub ? (p[1] === 'l' ? ['#lists', 'Lists'] : ['#grammar', 'Grammar']) : LIB, words: sub ? ['#words', 'Words'] : LIB, read: sub ? ['#read', 'Read aloud'] : LIB, talk: sub ? ['#talk', 'Talk partner'] : ['#practice', 'Practice'], unit: bk ? ['#book/' + bk.id, bk.name] : LIB, day: ['#path', 'Lessons'], write: ['#path', 'Lessons'], play: sub ? ['#play', 'Games'] : ['#practice', 'Practice'], flash: ['#words', 'Words'], settings: ['#home', 'Home'], more: ['#home', 'Home'], first: ['#progress', 'Progress'], diary: sub ? ['#diary', 'Voice diary'] : ['#practice', 'Practice'], mission: sub ? ['#mission', 'Missions'] : ['#progress', 'Progress'], interview: sub ? ['#interview', 'Mock interview'] : ['#practice', 'Practice'] }[p[0]];
+      if (BACK && simple()) { BACK[0] = '#home'; BACK[1] = 'Home'; }
       if (BACK) view.insertAdjacentHTML('afterbegin', `<a class="back" href="${BACK[0]}">${UI.chev}${esc(BACK[1])}</a>`);
     }
     document.title = `${({ path: 'Lessons · ', day: 'Lesson · ', grammar: 'Grammar · ', write: 'Write · ', first: 'First check · ', read: 'Read aloud · ', words: 'Words · ', progress: 'Progress · ', library: 'Library · ', practice: 'Practice · ', lists: 'Lists · ', book: 'Book · ', unit: 'Unit · ', find: 'Search · ', flash: 'Flashcards · ', talk: 'Talk partner · ', settings: 'Settings · ', more: 'Settings · ', play: 'Games · ', diary: 'Voice diary · ', mission: 'Missions · ', interview: 'Mock interview · ' })[p[0]] || ''}English · EagleHunt`;

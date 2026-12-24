@@ -3,7 +3,7 @@ module.exports = {
   v: 2,
   id: "ask",
   name: "Questions (interrogative sentences)",
-  title: "Questions: Are you, Do you, Why did you, Who did it",
+  title: "Are you ...? Do you ...? Why did you ...?",
   level: "core",
   needs: [
     "be",

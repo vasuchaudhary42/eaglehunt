@@ -30,7 +30,7 @@ const LENGTH = n => n <= 8 ? [60, 100] : n <= 16 ? [90, 140] : [110, 170];      
 ok(PLAN.WEEKS.length === 24, `the plan has ${PLAN.WEEKS.length} weeks, not 24`);
 ok(PLAN.dayOf(24, 6) === EN.TOTAL_DAYS, 'the plan and the engine disagree on the number of days');
 ok(Boolean(reg), 'registry has no english entry');
-if (reg) ok(reg.progress.total === EN.TOTAL_DAYS, `registry progress.total is ${reg.progress.total}, not ${EN.TOTAL_DAYS}`);
+// Its progress is checked with the grammar course below.
 const weekFile = n => `js/weeks/w${String(n).padStart(2, '0')}.js`;
 for (const w of PLAN.WEEKS) {
   ok(w.patterns.length >= 2 && w.sounds.length >= 1 && w.talk, `plan week ${w.n}: needs patterns, sounds and a talk opener`);
@@ -294,6 +294,13 @@ for (const [n, W] of Object.entries(EN.WEEKS)) {
       t.traps.forEach((x, i) => { if (!x.habit) mark(x.wrong, `mistake ${i + 1}`); show(x.right, `mistake ${i + 1}`); const m = /\(Step (\d+)\)/.exec(x.note); if (m && Number(m[1]) > t.steps.length) fail(`grammar ${t.id}: mistake ${i + 1} points to step ${m[1]}, which does not exist`); });
     }
     for (const [k, text, where] of right) if (k.includes(' ') && wrong.has(k)) fail(`grammar: "${text}" is right in ${where} but marked wrong in ${wrong.get(k)}`);
+  }
+  // The home card counts the eight topics of the simple course: the same list as CORE in app.js, all of them real topics.
+  {
+    const core = (/const CORE = \[([^\]]+)\]/.exec(require('fs').readFileSync(require('path').join(__dirname, 'js/app.js'), 'utf8')) || ['', ''])[1].match(/[a-z-]+/g) || [];
+    const all = allT, full = Object.fromEntries(core.map(id => ['h.' + id, { sd: '1'.repeat(((all.find(t => t.id === id) || {}).steps || []).length) }]));
+    ok(core.length === 8 && core.every(id => all.some(t => t.id === id)), 'CORE in app.js: eight ids of real topics');
+    ok(reg.progress.total === core.length && reg.progress.done(full) === core.length && reg.progress.done({}) === 0, 'registry progress does not count the topics in CORE (app.js)');
   }
   // The grammar pages (app.js) lean on these engine rules: the path holds every topic once, a practice run is in stage
   // order and never repeats a question, the gap check asks only real questions, and what is spoken has no sound hint.
