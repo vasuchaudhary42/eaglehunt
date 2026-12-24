@@ -30,7 +30,7 @@ const LENGTH = n => n <= 8 ? [60, 100] : n <= 16 ? [90, 140] : [110, 170];      
 ok(PLAN.WEEKS.length === 24, `the plan has ${PLAN.WEEKS.length} weeks, not 24`);
 ok(PLAN.dayOf(24, 6) === EN.TOTAL_DAYS, 'the plan and the engine disagree on the number of days');
 ok(Boolean(reg), 'registry has no english entry');
-if (reg) ok(reg.progress.total === EN.TOTAL_DAYS, `registry progress.total is ${reg.progress.total}, not ${EN.TOTAL_DAYS}`);
+
 const weekFile = n => `js/weeks/w${String(n).padStart(2, '0')}.js`;
 for (const w of PLAN.WEEKS) {
   ok(w.patterns.length >= 2 && w.sounds.length >= 1 && w.talk, `plan week ${w.n}: needs patterns, sounds and a talk opener`);
@@ -506,6 +506,8 @@ if (reg) for (const k of ['english.p', 'english.notes', 'english.log', 'english.
 /* ---------- "Go deeper" on a lesson page: every link in PLAN.RELATED leads somewhere real ---------- */
 {
   const R = PLAN.RELATED || {}, G = require('./js/grammar.js'), L = require('./js/lists.js'), B = fs.existsSync(path.join(ROOT, 'js/books.js')) ? require('./js/books.js') : [];
+  // Lessons are hidden (see SKILL.md), so the home card counts the Speaking units.
+  if (reg) { const sp = B.find(b => b.id === 'speaking'), ids = sp.parts.flatMap(p => p.units.map(u => u.id)); ok(reg.progress.total === ids.length && ids.every(x => x.startsWith('sp-')), `registry progress.total is ${reg.progress.total}, not the ${ids.length} Speaking units`); }
   const topics = new Set(G.groups.flatMap(g => g.topics.map(t => t.id))), lists = new Set(L.map(l => l.id)), units = new Set(B.flatMap(b => b.parts.flatMap(p => p.units.map(u => u.id))));
   const pats = new Set(Object.values(EN.DAYS).map(d => d.pattern.id)), sounds = new Set(Object.values(EN.DAYS).map(d => d.sound && d.sound.id).filter(Boolean));
   const KIND = { t: topics, l: lists, u: units };
