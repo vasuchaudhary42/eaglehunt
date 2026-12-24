@@ -505,8 +505,10 @@ if (reg) for (const k of ['english.p', 'english.notes', 'english.log', 'english.
 
 /* ---------- the acted-out Speaking units (js/acts.js) ---------- */
 {
-  const X = require('./js/acts.js'), B = require('./js/books.js'), ids = new Set(B.find(b => b.id === 'speaking').parts.flatMap(p => p.units.map(u => u.id)));
-  if (reg) ok(reg.files.includes('js/acts.js'), 'registry does not list js/acts.js');
+  const parts = ['acts', 'acts-life', 'acts-calls', 'acts-work', 'acts-story', 'acts-interview'], X = {}, B = require('./js/books.js'), ids = new Set(B.find(b => b.id === 'speaking').parts.flatMap(p => p.units.map(u => u.id)));
+  const page = fs.readFileSync(path.join(ROOT, 'index.html'), 'utf8');
+  for (const p of parts) { const f = `js/${p}.js`; if (reg) ok(reg.files.includes(f), `registry does not list ${f}`); ok(page.includes(`src="${f}"`), `index.html does not load ${f}`); for (const [k, v] of Object.entries(require('./' + f))) { ok(!X[k], `act ${k}: written twice`); X[k] = v; } }
+  for (const id of ids) ok(X[id], `act ${id}: missing`);
   ok(!/[\u2013\u2014\u0900-\u097F]/.test(JSON.stringify(X)), 'acts: a long dash or Devanagari text');
   for (const [id, a] of Object.entries(X)) {
     const at = `act ${id}`;
