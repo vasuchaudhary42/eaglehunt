@@ -833,7 +833,7 @@
   function nextThing(noResume) {
     const cur = !noResume && resumable();
     if (cur && (LESSONS || cur.kind === 'rev' || cur.kind === 'diag')) return { k: 'resume', cur };
-    if (!LESSONS) { const b = BOOKS().find(x => x.id === 'speaking'), u = b && bUnits(b).find(x => !uDone(x)); return u ? { k: 'unit', b, u } : { k: 'end' }; }
+    if (!LESSONS) { const b = BOOKS().find(x => x.id === 'speaking'), u = b && nextUnit(b); return u ? { k: 'unit', b, u } : { k: 'end' }; }
     const n = EN.currentDay(P);
     if (n === 1 && !EN.isDayDone(P, 1)) {
       if (EN.DIAG && !diagOf() && !skipped('diag')) return { k: 'diag' };
@@ -851,7 +851,7 @@
       const t = c.kind === 'full' ? `Lesson ${d.n}: ${d.title}` : c.kind === 'check' ? `Unit ${c.week} test` : c.kind === 'diag' ? 'The first check' : c.kind === 'rev' ? 'Review' : c.kind === 'short' ? '10-minute session' : 'Reviews';
       return { kick: c.kind === 'full' ? `Unit ${d.week} · ${PLAN.WEEKS[d.week - 1].situation}` : c.kind === 'check' ? `Unit ${c.week} · ${PLAN.WEEKS[c.week - 1].situation}` : 'Picked up again', title: t, sub: `Half done: part ${at} of ${part.length}. Pick up where you stopped.`, c: 'lesson' };
     }
-    if (x.k === 'unit') { const all = bUnits(x.b); return { kick: `Speaking · unit ${all.indexOf(x.u) + 1} of ${all.length}`, title: x.u.title, sub: x.u.goal, c: 'speaking', mins: 10 }; }
+    if (x.k === 'unit') { const all = bUnits(x.b); return { kick: `Speaking · ${all.filter(uDone).length} of ${all.length} units done`, title: x.u.title, sub: actOf(x.u.id) ? 'Learn a few short sentences, then say them in a conversation.' : x.u.goal, c: 'speaking', mins: 10 }; }
     if (x.k === 'lesson') { const d = EN.day(x.n); return { kick: `Unit ${d.week} · ${PLAN.WEEKS[d.week - 1].situation}`, title: `Lesson ${x.n}: ${d.title}`, sub: `About ${Math.round(EN.dayTime(d, warmNow().length).total / 60)} minutes · You learn: ${d.pattern.short || d.pattern.name}`, c: 'lesson', mins: Math.round(EN.dayTime(d, warmNow().length).total / 60) }; }
     if (x.k === 'test') return { kick: `Unit ${x.w} · ${PLAN.WEEKS[x.w - 1].situation}`, title: `Unit ${x.w} test`, sub: 'About 20 minutes: a mixed test of the unit, its first paragraph again, one longer piece of writing', c: 'lesson', mins: 20 };
     if (x.k === 'talk') { const t = PLAN.TALKS.find(y => y.id === x.id); return { kick: `Unit ${x.w} · after the test`, title: `${talkName(t)}: ${PLAN.WEEKS[x.w - 1].situation.replace(/^Stage review: /, '')}`, sub: '10 minutes of real talk with ChatGPT or Claude, then paste its report here', c: 'talk', mins: 10 }; }
@@ -864,7 +864,7 @@
   // The button that opens a next thing (Continue on Home, "Next" on a done screen).
   // Its label says what the tap does; the title is shown above it (on the hero, or as "Up next").
   const startLabel = x => (x.k === 'resume' ? 'Continue where you stopped' : x.k === 'lesson' ? `Start lesson ${x.n}` : x.k === 'test' ? `Start the unit ${x.w} test` : x.k === 'diag' ? 'Start the first check'
-    : x.k === 'diary' ? 'Record your voice diary' : x.k === 'talk' ? 'Open the talk' : x.k === 'mission' ? 'See the mission' : x.k === 'unit' ? 'Open the unit' : 'Start');
+    : x.k === 'diary' ? 'Record your voice diary' : x.k === 'talk' ? 'Open the talk' : x.k === 'mission' ? 'See the mission' : 'Start');
   function nextBtn(x, pre) {
     const i = thingInfo(x), label = `${startLabel(x)}${pre && i.mins ? ` · ${i.mins} min` : ''}`;
     if (x.k === 'talk') return `<a class="btn" href="#talk/${x.id}">${esc(label)}</a>`;
@@ -1985,6 +1985,9 @@ ${!s.simple ? `      <section class="card"><h2>Word check</h2>
   const BOOKS = () => EN.BOOKS || [];
   const bUnits = b => b.parts.flatMap(p => p.units);
   const uDone = u => Boolean(P['b.' + u.id]);
+  const actOf = id => (EN.ACTS || {})[id] || null;
+  // The unit to suggest next: the ones with a talk to act out first, in the order of js/acts.js (everyday talk first), then the rest.
+  const nextUnit = (b, not) => { const all = bUnits(b), open = u => u && !uDone(u) && u.id !== not; return Object.keys(EN.ACTS || {}).map(id => all.find(u => u.id === id)).find(open) || all.find(open) || null; };
   const bookOf = id => BOOKS().find(b => bUnits(b).some(u => u.id === id));
   const strongLine = x => esc(x).replace(/\*(\S+)/g, '<b>$1</b>').replace(/ \| /g, ' <span class="pz">|</span> ');
   const plainLine = x => String(x).replace(/\*/g, '').replace(/ \| /g, ', ');
@@ -2005,18 +2008,91 @@ ${!s.simple ? `      <section class="card"><h2>Word check</h2>
       default: return '';
     }
   }
+  /* ---------------- A Speaking unit you act out (js/acts.js): Try, Learn, Build, Talk, Repeat ----------------
+     One small part on the screen at a time. What the learner types in Build is the note a.<unit id> (JSON), so it is there
+     next time. The other person's lines are spoken by the device voice in Talk only, and can be turned off. */
+  const ACT_ST = {}, ACT_STEPS = ['Try', 'Learn', 'Build', 'Talk', 'Repeat'];
+  function actUI(u, D, b) {
+    const fresh = () => ({ p: 0, done: [0, 0, 0, 0, 0], t: null, l: 0, la: null, set: 0, k: 0, show: false, list: null, again: [], redo: false, end: false, run: 0, secs: 0, take: null, t0: Date.now() });
+    let st = ACT_ST[u.id] || (ACT_ST[u.id] = fresh()), tm = null, my = {};
+    try { my = JSON.parse(noteOf('a.' + u.id) || '{}') || {}; } catch (e) { my = {}; }
+    if (st.run === 1) st.run = 0;
+    const mine = alive + 1, live = () => mine === alive, box = () => $('act');       // + 1: paint() starts a new view
+    const set = () => D.sets[st.set], talk = () => set().talk || D.talk, list = () => st.list || talk().map((x, i) => i);
+    const val = i => { const v = my[st.set] || [], any = v.some(x => String(x || '').trim()); return String(v[i] || '').trim().replace(/[.?!]+$/, '') || (any ? '...' : set().ex[i]); };
+    const fillIn = t => t.replace(/\{(\d)\}/g, (m, i) => val(Number(i))).replace(/\.{4}/g, '...');
+    const line = i => fillIn(set().lines[i]), said = x => (typeof x === 'string' ? fillIn(x) : [].concat(x).map(line).join(' '));
+    const jobs = D.jobs || D.learn.map(x => x.j), go = (t, a) => `<button type="button" class="btn" id="ago" data-a="${a}">${t}</button>`;
+    const lines = (l, js) => `<ol class="alines">${l.map((x, i) => `<li><small>${i + 1}. ${esc(js[i])}</small>${esc(x)}</li>`).join('')}</ol>`, built = () => lines(set().lines.map((x, i) => line(i)), jobs);
+    const note = (ok, head, text) => `<div class="fb ${ok ? 'good' : 'bad'}" role="status"><p style="margin:0"><b>${head}</b> ${esc(text)}</p></div>`;
+    const quiet = () => Boolean(A.settings().actQuiet), hear = () => { if (!quiet() && st.p === 3 && !st.end && !st.show) A.speak(talk()[list()[st.k]].they); };
+    const V = [
+      () => { const c = st.t === null ? null : D.try[st.t], who = D.sets[0].who; return `<p class="ascene">${esc(D.scene)}</p><h2>${esc(D.ask)}</h2><div class="opts">${D.try.map((x, i) => `<button type="button" class="opt${st.t === i ? (x.ok ? ' right' : ' wrong') : ''}" id="at${i}" data-a="aTry" data-i="${i}">${esc(x.s)}</button>`).join('')}</div>${c ? `<div class="tk"><div><small>${esc(who)}</small><p>${esc(c.r)}</p></div></div>${note(c.ok, c.ok ? 'This works.' : 'Not the best start.', c.w)}${c.ok ? go(`Next: learn the ${D.learn.length} parts`, 'aNext') : '<p class="small kick">Try another one.</p>'}` : ''}`; },
+      () => { const q = D.learn[st.l], d = st.la !== null; if (!q) return `<h2>This is all you need</h2>${lines(D.learn.map(x => x.o[x.a]), D.learn.map(x => x.j))}${go('Next: use your own facts', 'aNext')}`; return `<p class="small kick">Part ${st.l + 1} of ${D.learn.length}</p><h2>${esc(q.j)}</h2><p class="small">Which one is better here?</p><div class="opts">${q.o.map((x, i) => `<button type="button" class="opt${d && i === q.a ? ' right' : d && st.la === i ? ' wrong' : ''}" data-a="aPick" data-i="${i}"${d ? ' disabled' : ''}>${esc(x)}</button>`).join('')}</div>${d ? note(st.la === q.a, st.la === q.a ? 'Right.' : 'Not this one.', q.w) + go('Next', 'aLearn') : ''}`; },
+      () => { const seen = new Set(), v = my[st.set] || []; return `<h2>Now use your own facts</h2><p class="small">Fill all the gaps. Or leave them all empty to use the example.</p>${D.sets.length > 1 ? `<div class="chips wrap" role="group" aria-label="Choose a place">${D.sets.map((x, i) => `<button type="button" class="achip" id="as${i}" data-a="aSet" data-i="${i}" aria-pressed="${i === st.set}">${esc(x.name)}</button>`).join('')}</div>` : ''}${set().lines.map(l => `<div class="afill">${l.split(/(\{\d\})/).map(p => { const m = /^\{(\d)\}$/.exec(p); if (!m) return p.trim() && !/^[.,?!: ]+$/.test(p) ? `<span>${esc(p.trim().replace(/^[.,?!:]\s*/, ''))}</span>` : ''; const i = Number(m[1]), ex = set().ex[i]; if (seen.has(i)) return `<b data-ref="${i}">${esc(v[i] || ex)}</b>`; seen.add(i); return `<input class="inp" data-gap="${i}" style="flex:${ex.length < 11 ? '0 1 130px' : '1 1 190px'}" aria-label="Gap, for example: ${esc(ex)}" placeholder="${esc(ex)}" value="${esc(v[i] || '')}" autocomplete="off">`; }).join('')}</div>`).join('')}${go(`Next: talk to ${esc(set().who)}`, 'aNext')}`; },
+      () => { const who = esc(set().who), l = list(); if (st.end) return `<h2>You finished the talk</h2><p>${st.redo ? 'You got stuck, came back and tried again. That is how it gets easier.' : `You answered ${who} every time.`}</p>${go('Next: say it without help', 'aNext')}<button type="button" class="link" data-a="aTalk">Talk to ${who} again</button>`; const x = talk()[l[st.k]], bub = (n, t, me) => `<div class="${me ? 'r' : ''}"><small>${n}</small><p>${esc(t)}</p></div>`, prev = st.k && !st.list ? talk()[l[st.k - 1]] : null; return `<div class="between"><span class="small kick">${st.list ? 'Once more: ' : ''}${st.k + 1} of ${l.length}</span>${A.canListen ? `<button type="button" class="link" id="asnd" data-a="aSound">${quiet() ? 'Sound is off' : 'Sound is on'}</button>` : ''}</div><div class="tk">${prev ? bub(who, prev.they) + bub('You', said(prev.say), 1) : ''}${bub(who, x.they)}${st.show ? bub('You could say', said(x.say), 1) : ''}</div>${st.show ? '<p><b>Did you say something like this?</b></p><div class="two"><button type="button" class="btn ghost" id="ago" data-a="aSaid">Yes</button><button type="button" class="btn ghost" data-a="aStuck">I got stuck</button></div>' : `<div class="acue"><b>Your turn. Say it aloud.</b><br>${esc(x.cue)}</div>${go('I said it. Show the sentence', 'aShow')}`}`; },
+      () => { const who = esc(set().who), nx = nextUnit(b, u.id); if (st.done[4]) return `<div class="donehero">${UI.check}<h2>Unit done</h2></div><p>You can now say:</p>${built()}<p><b>${esc(D.use)}</b></p>${nx ? `<a class="btn" href="#unit/${nx.id}">Next: ${esc(nx.title)}</a>` : ''}<button type="button" class="link" data-a="aRestart">Do this unit again</button>`; if (st.run === 1) return `<h2>Say it all now</h2><p class="aclock" id="aclk" aria-hidden="true">${st.secs}</p><div class="acue">${jobs.map(esc).join('. ')}.</div>${go(A.recording() ? 'Stop recording' : 'I am done', 'aStop')}`; if (st.run === 2) return `<h2>You took ${plural(st.secs, 'second')}</h2>${st.take ? '<button type="button" class="btn ghost" data-a="aPlay">Listen to yourself</button>' : ''}<p>Compare with your sentences:</p>${built()}<div>${D.checks.map(x => `<label class="ck"><input type="checkbox"><span>${esc(x)}</span></label>`).join('')}</div>${go('Finish the unit', 'aFin')}<button type="button" class="link" data-a="aAgain">Say it once more</button>`; return `<h2>Now say it all without help</h2><p>Look away from the screen. Say your sentences to ${who} in one go. It takes about ${esc(D.time)}.</p>${A.canRecord ? `${go(`${ICON.mic} Start and record`, 'aRec')}<button type="button" class="link" data-a="aRun">Start without recording</button>` : go('Start', 'aRun')}`; },
+    ];
+    const draw = focus => {
+      if (!box()) return;
+      if (!(st.p === 4 && st.run === 1)) { clearInterval(tm); tm = null; }
+      box().innerHTML = `<nav class="asteps" aria-label="Steps of this unit">${ACT_STEPS.map((x, i) => `<button type="button" data-a="aStep" data-i="${i}" class="${st.done[i] ? 'ok' : ''}"${i === st.p ? ' aria-current="step"' : ''}>${st.done[i] ? '✓ ' : ''}${x}</button>`).join('')}</nav><section class="card abox" data-c="${b.id}" aria-live="polite">${V[st.p]()}</section>`;
+      const g = $('ago'); if (focus && g) g.focus({ preventScroll: focus === 'top' });
+      if (focus === 'top') { const y = box().getBoundingClientRect().top + scrollY - 70; if (scrollY > y) scrollTo(0, Math.max(0, y)); }
+    };
+    const halt = () => { A.stop(); A.stopPlay(); if (A.recording()) A.recCancel(); if (st.run === 1) st.run = 0; };
+    const talk0 = () => Object.assign(st, { k: 0, show: false, list: null, again: [], redo: false, end: false });
+    const turn = () => { draw('top'); hear(); };
+    const step = () => { st.show = false; st.k++; if (st.k >= list().length) { if (st.again.length) { st.list = st.again; st.again = []; st.k = 0; } else st.end = true; } turn(); };
+    const run = () => { st.run = 1; st.secs = 0; draw('top'); const from = Date.now(); clearInterval(tm); tm = setInterval(() => { if (!live()) { clearInterval(tm); return; } st.secs = Math.round((Date.now() - from) / 1000); const c = $('aclk'); if (c) c.textContent = st.secs; }, 250); };
+    const acts = {
+      aStep: t => { halt(); st.p = Number(t.dataset.i); turn(); },
+      aNext: () => { halt(); st.done[st.p] = 1; st.p++; turn(); },
+      aTry: t => { st.t = Number(t.dataset.i); draw(); ($('ago') || $('at' + st.t)).focus(); },
+      aPick: t => { st.la = Number(t.dataset.i); draw(1); },
+      aLearn: () => { st.la = null; st.l++; draw('top'); },
+      aSet: t => { st.set = Number(t.dataset.i); talk0(); draw(); $('as' + st.set).focus(); },
+      aSound: () => { A.saveSettings({ actQuiet: !quiet() }); if (quiet()) A.stop(); draw(); hear(); $('asnd').focus(); },
+      aShow: () => { A.stop(); st.show = true; draw(1); },
+      aSaid: step,
+      aStuck: () => { st.redo = true; st.again.push(list()[st.k]); step(); },
+      aTalk: () => { talk0(); turn(); },
+      aRun: () => { st.take = null; run(); },
+      async aRec() { st.take = null; try { await A.recStart(); } catch (e) { toast(e.message); } if (!live() || st.p !== 4) { A.recCancel(); return; } run(); },
+      async aStop() { if (A.recording()) { const tk = await A.recStop(); if (!live()) return; st.take = tk || null; } st.run = 2; draw('top'); },
+      aPlay: () => { if (st.take) A.play(st.take.blob); },
+      aAgain: () => { halt(); st.run = 0; draw('top'); },
+      aFin: () => {
+        A.stopPlay(); st.done[4] = 1; const mins = Math.min(60, Math.max(1, Math.round((Date.now() - st.t0) / 60000)));
+        if (!P['b.' + u.id]) { P['b.' + u.id] = { s: true, d: today(), r: true, v: 0, n: null, t: mins }; saveP(); }
+        logIt({ slug: 'b.' + u.id, k: 'speak', mins }); draw('top'); celebrate();
+      },
+      aRestart: () => { halt(); st = ACT_ST[u.id] = fresh(); draw('top'); },
+    };
+    const start = () => {
+      draw();
+      box().addEventListener('input', e => {
+        const t = e.target; if (!t.dataset.gap) return;
+        const v = my[st.set] = my[st.set] || []; v[t.dataset.gap] = t.value.slice(0, 200);
+        box().querySelectorAll(`[data-ref="${t.dataset.gap}"]`).forEach(x => { x.textContent = t.value || set().ex[t.dataset.gap]; });
+        setNote('a.' + u.id, Object.values(my).some(x => x.some(y => y && y.trim())) ? JSON.stringify(my) : '');
+      });
+    };
+    return { acts, start };
+  }
   function viewUnit(id) {
     const b = bookOf(id); if (!b) return false;
     const all = bUnits(b), k = all.findIndex(u => u.id === id), u = all[k], nxt = all[k + 1], st = P['b.' + u.id], part = b.parts.find(p => p.units.includes(u));
     // The unit's task is the shared "Now you" card (taskUI, in the grammar section): the text is the note u.<unit id>.
     const t = u.task, TK = taskUI([t], { saved: () => noteOf('u.' + u.id), onDone: (k, task, text) => { if (task.kind === 'write') setNote('u.' + u.id, text); logIt({ slug: 'b.' + u.id, k: task.kind === 'speak' ? 'speak' : 'write' }); } });
-    const taskCard = TK.html(0);
+    const taskCard = TK.html(0), act = actOf(u.id), AV = act ? actUI(u, act, b) : null;
     paint(`<div data-c="${b.id}"><p class="kick">${esc(b.name)} · ${esc(part.name)} · ${k + 1} of ${all.length}${st && st.k ? ` · best ${st.k[0]} of ${st.k[1]}` : ''}</p><h1>${esc(u.title)}</h1></div>
+      ${AV ? '<div id="act" class="act"></div><details class="more" id="umore"><summary>More on this: examples, common mistakes and questions</summary><div>' : ''}
       ${why1(u.why, b.id)}
       <nav class="glinks onlyph" data-c="${b.id}"><a href="#" data-a="jump" data-to="upr">Practise · ${u.practice.length}</a><a href="#" data-a="jump" data-to="task0">${t.kind === 'speak' ? 'Your turn: say it' : 'Your turn: write it'}</a></nav>
       <div class="unit2" data-c="${b.id}"><div>${u.blocks.map(blockHtml).join('')}</div>
       <div><section class="card ub" id="upr"><h3>Practise</h3><p class="small kick" style="margin:0">${esc(u.goal)}</p><div id="run"><button type="button" class="btn" data-a="practise">Practise · ${plural(u.practice.length, 'question')}</button></div></section>${taskCard}
-      <div class="two">${nxt ? `<a class="btn ghost" href="#unit/${nxt.id}">Next unit</a>` : '<span></span>'}<a class="btn ghost" href="#book/${b.id}">All of ${esc(b.name)}</a></div></div></div>`, Object.assign({
+      <div class="two">${nxt ? `<a class="btn ghost" href="#unit/${nxt.id}">Next unit</a>` : '<span></span>'}<a class="btn ghost" href="#book/${b.id}">All of ${esc(b.name)}</a></div></div></div>${AV ? '</div></details>' : ''}`, Object.assign({
       practise: () => {
         const t0 = Date.now();
         RUN = Runner($('run'), u.practice, { label: 'Question', src: 'book', again: true,
@@ -2031,7 +2107,8 @@ ${!s.simple ? `      <section class="card"><h2>Word check</h2>
           } });
       },
       jump: t => { const n = $(t.dataset.to); if (n) n.scrollIntoView({ behavior: reduced() ? 'auto' : 'smooth', block: 'start' }); },
-    }, sayActs, TK.acts));
+    }, sayActs, TK.acts, AV ? AV.acts : {}));
+    if (AV) AV.start();
     view.querySelectorAll('[data-mouth]').forEach(el => EN.anim.mouth(el, el.dataset.mouth));
     return true;
   }
@@ -2043,14 +2120,14 @@ ${!s.simple ? `      <section class="card"><h2>Word check</h2>
   }
   function viewBook(id) {
     const b = BOOKS().find(x => x.id === id); if (!b) return false;
-    const all = bUnits(b), done = all.filter(uDone).length, nx = all.find(u => !uDone(u)); let n = 0;
+    const all = bUnits(b), done = all.filter(uDone).length, nx = nextUnit(b); let n = 0;
     const trouble = b.id === 'sounds' ? troubleWords() : [];
     paint(`<div data-c="${b.id}"><p class="kick">${done} of ${all.length} units done · about 10 minutes each</p><h1>${esc(b.name)}</h1></div>
       ${why1(b.about, b.id)}
       ${nx ? `<div class="stepz">${stepRow(b.id, UI[b.id], `${done ? 'Continue' : 'Start'}: unit ${all.indexOf(nx) + 1}`, nx.title, `#unit/${nx.id}`)}</div>` : '<p class="msg good">You have done every unit. Open any again: your best score is kept.</p>'}
       ${trouble.length ? `<section class="card" data-c="sounds"><h2>Words a machine did not catch</h2><div class="withs">${trouble.map(([w, k]) => `<span>${esc(w)}${k > 1 ? ` · ${k}` : ''}</span>`).join('')}</div><p class="small kick">From your last readings aloud. Find their sounds below.</p></section>` : ''}
       <div class="chips">${b.parts.map((p, i) => `<a href="#book/${b.id}" data-a="jump" data-i="${i}">${esc(p.name)}</a>`).join('')}</div>
-      ${b.parts.map((p, i) => `<section class="card" style="gap:0" id="part-${i}" data-c="${b.id}"><div style="padding-bottom:4px"><h2>${esc(p.name)}</h2><p class="small kick">${esc(p.note)}</p></div><div class="lst days">${p.units.map(u => { n++; const st = P['b.' + u.id]; return `<a href="#unit/${u.id}"><span class="dn">${n}</span><div class="grow"><b>${esc(u.title)}</b></div>${st ? `<span class="okt">${UI.check}</span>` : ''}</a>`; }).join('')}</div></section>`).join('')}`, {
+      ${b.parts.map((p, i) => `<section class="card" style="gap:0" id="part-${i}" data-c="${b.id}"><div style="padding-bottom:4px"><h2>${esc(p.name)}</h2><p class="small kick">${esc(p.note)}</p></div><div class="lst days">${p.units.map(u => { n++; const st = P['b.' + u.id]; return `<a href="#unit/${u.id}"><span class="dn">${n}</span><div class="grow"><b>${esc(u.title)}</b>${actOf(u.id) ? '<div class="small kick">With a conversation to act out</div>' : ''}</div>${st ? `<span class="okt">${UI.check}</span>` : ''}</a>`; }).join('')}</div></section>`).join('')}`, {
       jump: t => { const el = $('part-' + t.dataset.i); if (el) el.scrollIntoView({ behavior: reduced() ? 'auto' : 'smooth', block: 'start' }); },
     });
     return true;

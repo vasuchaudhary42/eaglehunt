@@ -421,6 +421,13 @@ details.grp.unit>summary{min-height:60px}details.grp.unit>summary b{display:bloc
 .cf{position:fixed;left:0;top:0;width:100%;height:100%;pointer-events:none;z-index:29;overflow:hidden}
 .cf i{position:absolute;top:-12px;width:9px;height:14px;border-radius:2px;animation:cf linear forwards}
 @keyframes cf{to{transform:translate(var(--dx),105vh) rotate(var(--r));opacity:.9}}
+.act{max-width:720px;width:100%;margin:0 auto;display:flex;flex-direction:column;gap:12px}#umore{margin-top:10px}#umore>div{display:flex;flex-direction:column;gap:12px}
+.asteps{display:grid;grid-template-columns:repeat(5,1fr);gap:6px}.asteps button{background:none;border:0;border-top:5px solid var(--line);color:var(--muted);font:inherit;font-size:14.5px;padding:7px 0;min-height:44px;text-align:left;cursor:pointer}.asteps .ok{border-color:var(--good)}.asteps [aria-current]{border-color:var(--p1);color:var(--ink);font-weight:700}
+.abox{gap:14px;font-size:17px}.abox p{margin:0}.abox h2{font-size:21px;line-height:1.25;margin:0}.abox .fb{display:block}.abox .link{align-self:center}.ascene{border-left:4px solid var(--p1);padding-left:12px}.acue{background:var(--t1);border-radius:12px;padding:12px 14px}
+.act .tk p{padding:9px 12px;border-radius:16px 16px 16px 4px;background:var(--soft);line-height:1.4}.act .tk div.r p{border-radius:16px 16px 4px 16px;background:color-mix(in srgb,var(--p1) 16%,var(--surface))}
+.alines{list-style:none;margin:0;padding:0;display:grid;gap:8px}.alines li{background:var(--t1);border-radius:12px;padding:9px 13px}.alines small{display:block;color:var(--muted);font-size:13.5px}
+.achip{min-height:44px;font:inherit;font-size:15px;color:var(--ink);background:var(--surface);border:2px solid var(--line);border-radius:12px;padding:6px 14px;cursor:pointer}.achip[aria-pressed="true"]{border-color:var(--p1);background:var(--t1);font-weight:700}
+.afill{display:flex;flex-wrap:wrap;align-items:center;gap:6px 8px;border-bottom:1px solid var(--line);padding-bottom:12px}.afill .inp{min-width:0;min-height:46px}.aclock{font-size:52px;font-weight:700;text-align:center;line-height:1.1;font-variant-numeric:tabular-nums}
 .donehero{display:flex;flex-direction:column;align-items:center;text-align:center;gap:6px;padding:22px 16px;border-radius:22px;color:#fff;background:linear-gradient(135deg,#12946A,#0E8F9A)}
 .donehero h2{color:#fff;font-size:24px}.donehero svg{width:46px;height:46px}
 @keyframes pop2{0%{transform:scale(.4);opacity:0}60%{transform:scale(1.15)}100%{transform:scale(1);opacity:1}}.donehero svg{animation:pop2 .5s .15s both}
@@ -581,6 +588,7 @@ span.ex,div.fx-r{cursor:text}span.ex:hover{color:inherit}
 <script src="js/lists.js"></script>
 <script src="js/passages.js"></script>
 <script src="js/books.js"></script>
+<script src="js/acts.js"></script>
 <script src="js/confidence.js"></script>
 <script src="js/audio.js"></script>
 <script src="js/anim.js"></script>

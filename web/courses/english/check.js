@@ -503,6 +503,30 @@ if (reg) for (const k of ['english.p', 'english.notes', 'english.log', 'english.
   }
 }
 
+/* ---------- the acted-out Speaking units (js/acts.js) ---------- */
+{
+  const X = require('./js/acts.js'), B = require('./js/books.js'), ids = new Set(B.find(b => b.id === 'speaking').parts.flatMap(p => p.units.map(u => u.id)));
+  if (reg) ok(reg.files.includes('js/acts.js'), 'registry does not list js/acts.js');
+  ok(!/[\u2013\u2014\u0900-\u097F]/.test(JSON.stringify(X)), 'acts: a long dash or Devanagari text');
+  for (const [id, a] of Object.entries(X)) {
+    const at = `act ${id}`;
+    ok(ids.has(id), `${at}: no such Speaking unit`);
+    ok([a.scene, a.ask, a.time, a.use].every(str) && a.checks.length === 3 && a.checks.every(str), `${at}: needs scene, ask, time, use and three checks`);
+    ok(a.try.length === 3 && a.try.filter(x => x.ok).length === 1 && a.try.every(x => str(x.s) && str(x.r) && str(x.w)), `${at}: try needs three openings, one of them ok`);
+    ok(a.learn.length >= 3 && a.learn.every(x => str(x.j) && x.o.length === 2 && (x.a === 0 || x.a === 1) && str(x.w)), `${at}: a learn item is not complete`);
+    ok(new Set(a.learn.map(x => x.a)).size === 2, `${at}: the better sentence is always in the same place`);
+    for (const s of a.sets) {
+      const gaps = new Set([...s.lines.join(' ').matchAll(/\{(\d)\}/g)].map(m => Number(m[1]))), talk = s.talk || a.talk || [];
+      ok(str(s.name) && str(s.who) && s.lines.length === (a.jobs || a.learn).length, `${at}, ${s.name}: one label for each line`);
+      ok(gaps.size === s.ex.length && s.ex.every((x, i) => str(x) && gaps.has(i) && !/[.?!]$/.test(x)), `${at}, ${s.name}: gaps and examples do not match`);
+      const used = new Set(talk.flatMap(t => (typeof t.say === 'string' ? [] : [].concat(t.say))));
+      ok(talk.length >= 4 && talk.every(t => str(t.they) && str(t.cue)) && s.lines.every((x, i) => used.has(i)) && [...used].every(i => s.lines[i]), `${at}, ${s.name}: the talk must use every line once`);
+      talk.filter(t => typeof t.say === 'string').forEach(t => [...t.say.matchAll(/\{(\d)\}/g)].forEach(m => ok(gaps.has(Number(m[1])), `${at}: "${t.say}" uses a gap that is not there`)));
+    }
+  }
+  console.log(`Acted-out Speaking units: ${Object.keys(X).length} of ${ids.size}.`);
+}
+
 /* ---------- "Go deeper" on a lesson page: every link in PLAN.RELATED leads somewhere real ---------- */
 {
   const R = PLAN.RELATED || {}, G = require('./js/grammar.js'), L = require('./js/lists.js'), B = fs.existsSync(path.join(ROOT, 'js/books.js')) ? require('./js/books.js') : [];
