@@ -273,6 +273,28 @@ for (const [n, W] of Object.entries(EN.WEEKS)) {
     ((t.when || {}).no || []).forEach(x => ok(tIds.has(x.t), `grammar ${t.id}: when.no points to "${x.t}", which is not a topic`));
     (t.see || []).forEach(x => { const [k, id] = x.split(':'); ok(k === 't' ? tIds.has(id) : k === 'l' ? listIds.has(id) : unitIds.has(id), `grammar ${t.id}: see "${x}" does not exist`); });
   }
+  // Topics taught in steps: enough practice for each step, no marks where the page does not draw them, and no sentence
+  // that one topic marks wrong (not as a habit) while a topic shows it as right.
+  {
+    const key = x => EN.norm(String(x).replace(/\*/g, '')).replace(/[.?!]/g, ''), wrong = new Map(), right = [];
+    for (const t of allT.filter(x => x.steps)) {
+      const adv = t.advPractice || [], mark = (x, where) => wrong.set(key(x), `${t.id} ${where}`), show = (x, where) => { if (/^[^a-z]*[A-Z]/.test(x)) right.push([key(x), x, `${t.id} ${where}`]); };   // a part of a sentence is not compared
+      t.practice.forEach((x, i) => {
+        if (!adv.includes(i + 1) && !(x.step >= 1 && x.step <= t.steps.length)) fail(`grammar ${t.id}: question ${i + 1} has no step and is not in advPractice`);
+        if (x.t === 'fix') { mark(x.wrong, `question ${i + 1}`); x.answers.forEach(y => show(y, `question ${i + 1}`)); }
+      });
+      t.steps.forEach((x, i) => {
+        const at = `step ${i + 1}`, n = t.practice.filter((q, k) => q.step === i + 1 && !adv.includes(k + 1)).length;
+        if (n < 3) fail(`grammar ${t.id}: ${at} has ${n} practice questions, not 3 or more`);
+        if (/\*/.test(JSON.stringify([x.name, x.try, x.not || '']))) fail(`grammar ${t.id}: ${at}: *word* is not drawn in a name, a quick check or "not"`);
+        if (x.not) { mark(x.not.wrong, at); show(x.not.right, at); }
+        (x.ex || []).concat(...(x.tables || []).map(k => k.rows.flat())).forEach(y => show(y, at));
+      });
+      t.daily.forEach(d => d.ex.forEach(y => show(y, 'daily'))); t.talk.lines.forEach(l => show(l[1], 'talk'));
+      t.traps.forEach((x, i) => { if (!x.habit) mark(x.wrong, `mistake ${i + 1}`); show(x.right, `mistake ${i + 1}`); const m = /\(Step (\d+)\)/.exec(x.note); if (m && Number(m[1]) > t.steps.length) fail(`grammar ${t.id}: mistake ${i + 1} points to step ${m[1]}, which does not exist`); });
+    }
+    for (const [k, text, where] of right) if (k.includes(' ') && wrong.has(k)) fail(`grammar: "${text}" is right in ${where} but marked wrong in ${wrong.get(k)}`);
+  }
   // The grammar pages (app.js) lean on these engine rules: the path holds every topic once, a practice run is in stage
   // order and never repeats a question, the gap check asks only real questions, and what is spoken has no sound hint.
   {

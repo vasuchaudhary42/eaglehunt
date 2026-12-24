@@ -39,11 +39,11 @@ The topic id is saved in progress (`h.<id>`), and each practice item by its posi
 
 ### Steps
 
-The owner's request, 2026-12-24: teach each topic the way an expert would, in a clear order, with everything daily speaking needs explained and the rest folded away. `present` is the model; he looks at it before the others follow. A topic with `steps` shows: `hook`, a card with the next thing to do, `glance`, the steps (one open at a time; done after its quick checks with one miss at most, saved in `sd`), then "Use it": `daily` and `talk`, `traps`, `anim` (folded), practice, tasks, and last "Advanced" (`rules`, `vs`, `say`). A note of a mistake may end in "(Step 3)": it becomes a link. `when` and `form` then serve only the one-page sheet.
+The owner's request, 2026-12-24: teach each topic the way an expert would, in a clear order, with everything daily speaking needs explained and the rest folded away. All 60 topics are taught this way; `present` and `doing` are the models. Say the rule directly, with every person or case in a table. After writing, someone else answers every question without the key: the first blind review found questions with two right answers in nearly every topic. A topic with `steps` shows: `hook`, a card with the next thing to do, `glance`, the steps (one open at a time; done after its quick checks with one miss at most, saved in `sd`), then "Use it": `daily` and `talk`, `traps`, `anim` (folded), practice, tasks, and last "Advanced" (`rules`, `vs`, `say`). A note of a mistake may end in "(Step 3)": it becomes a link. `when` and `form` then serve only the one-page sheet.
 
 - `glance: { cols, rows }`: the whole topic in one table.
 - `steps: [{ name, say: [1 to 4], tables?: [{ title?, cols, rows, note? }], ex?, tip?, not?: { wrong, right }, to?: [topic ids], try: [2 to 4 of { q, options, answer, why }] }]`, 3 to 12. The name is the question a learner would ask. One point a step, meaning first, then form, then question and negative. `*word*` marks the word to notice.
-- Practice: up to 48 items, most of them from life outside the office. Each basic item has `step: n`, the step it tests, and every step has at least 2.
+- Practice: up to 48 items, most of them from life outside the office. Each basic item has `step: n`, the step it tests, and every step has at least 3.
 - `daily: [{ name, ex }]`, `talk: { title, lines: [[who, text]] }`: life outside the office too.
 - `rules` holds only advanced rules (`more: true`). `advPractice: [10]` lists questions that need the advanced part: they come after every basic one.
 - Examples in such a topic are plain text, with no tap-to-hear: he reads English well.

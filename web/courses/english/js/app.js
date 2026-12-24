@@ -1047,10 +1047,12 @@
   /* ----- a topic taught in steps ----- */
   // One lesson from top to bottom: the whole topic in one table, numbered steps that each answer one question and end in
   // a quick check, everyday sentences, mistakes, practice, the learner's own task, and last what daily speaking can skip.
+  // An ending such as -ing or -s stays on one line with its hyphen.
+  const ends = h => h.replace(/(^|[\s(>])(-[a-z]{1,4})\b/g, '$1<span class="nb">$2</span>');
   function stepsBody(t, x) {
-    const mk = c => esc(c).replace(/\*([^*]+)\*/g, '<b class="kw">$1</b>');
-    const table = (k, first) => `<div class="stt"><table class="${k.cols.length > 3 && k.rows.some(r => r.some(c => c.length > 12)) ? 'stack' : ''}${first ? ' gl' : ''}">${k.title ? `<caption>${esc(k.title)}</caption>` : ''}<thead><tr>${k.cols.map(c => `<th scope="col">${esc(c)}</th>`).join('')}</tr></thead><tbody>${k.rows.map(r => `<tr>${r.map((c, i) => (i ? `<td data-l="${esc(k.cols[i])}">${mk(c)}</td>` : `<th scope="row">${mk(c)}</th>`)).join('')}</tr>`).join('')}</tbody></table>${k.note ? `<p class="small">${mk(k.note)}</p>` : ''}</div>`;
-    const step = (p, i) => `<details class="card gstep${x.st.done[i] ? ' ok' : ''}" name="gsteps" id="s${i + 1}"${i === x.st.next ? ' open' : ''}><summary><i>${i + 1}</i><h3>${esc(p.name)}</h3><span class="gdn">${x.st.done[i] ? 'Done' : ''}</span></summary><div class="gsec">${p.say.map(y => `<p>${mk(y)}</p>`).join('')}${(p.tables || []).map(k => table(k)).join('')}${p.ex ? `<ul class="sex">${p.ex.map(e => `<li>${mk(e)}</li>`).join('')}</ul>` : ''}${p.tip ? `<div class="ub-tip">${UI.bulb}<p>${mk(p.tip)}</p></div>` : ''}
+    const mk = c => ends(esc(c).replace(/\*([^*]+)\*/g, '<b class="kw">$1</b>'));
+    const table = (k, first) => `<div class="stt"><table class="${k.cols.length > 3 && k.rows.some(r => r.some(c => c.replace(/\*/g, '').length > 11)) ? 'stack' : ''}${first ? ' gl' : ''}">${k.title ? `<caption>${esc(k.title)}</caption>` : ''}<thead><tr>${k.cols.map(c => `<th scope="col">${esc(c)}</th>`).join('')}</tr></thead><tbody>${k.rows.map(r => `<tr>${r.map((c, i) => (i ? `<td data-l="${esc(k.cols[i])}">${mk(c)}</td>` : `<th scope="row">${mk(c)}</th>`)).join('')}</tr>`).join('')}</tbody></table>${k.note ? `<p class="small">${mk(k.note)}</p>` : ''}</div>`;
+    const step = (p, i) => `<details class="card gstep${x.st.done[i] ? ' ok' : ''}" name="gsteps" id="s${i + 1}"${i === x.st.next ? ' open' : ''}><summary><i>${i + 1}</i><h3>${ends(esc(p.name))}</h3><span class="gdn">${x.st.done[i] ? 'Done' : ''}</span></summary><div class="gsec">${p.say.map(y => `<p>${mk(y)}</p>`).join('')}${(p.tables || []).map(k => table(k)).join('')}${p.ex ? `<ul class="sex">${p.ex.map(e => `<li>${mk(e)}</li>`).join('')}</ul>` : ''}${p.tip ? `<div class="ub-tip">${UI.bulb}<p>${mk(p.tip)}</p></div>` : ''}
       ${p.not ? `<div class="fx"><div class="fx-w"><i>✕</i><span class="strike">${esc(p.not.wrong)}</span></div><div class="fx-r"><i>✓</i><span>${esc(p.not.right)}</span></div></div>` : ''}
       ${p.to ? `<p class="small">Learn these: ${p.to.map(topicOf).filter(Boolean).map(o => `<a href="#grammar/t/${o.id}">${esc(tName(o))}</a>`).join(' · ')}</p>` : ''}
       <div class="qk" id="qk${i}">${quickHtml(t, i, 0, 0)}</div></div></details>`;
@@ -1085,7 +1087,7 @@ ${x.tasks ? `<details class="card advd" id="sec-task"><summary><span><b>Your tur
     const go = (act, text, cls, extra) => `<button type="button" class="${cls}" data-a="${act}" ${extra}>${esc(text)}</button>`, again = `data-s="${i}" data-go="1" data-r="0"`, onward = t.steps[i + 1] ? ['ostep', `Next: step ${i + 2}`, `data-i="${i + 2}"`] : ['jump', 'Go to practice', 'data-to="sec-prac"'];
     // Done with one miss at most; fewer right asks for another look, and the learner may still go on.
     const pass = last && right >= l.length - 1; if (pass) stepDone(i);
-    box.querySelector('.qkr').innerHTML = `<p class="small"><b>${ok ? 'Right.' : 'Not this one.'}</b> ${esc(q.why)}</p>${!last ? go('qk', 'Next question', 'pick', `data-s="${i}" data-go="${n + 2}" data-r="${right}"`)
+    box.querySelector('.qkr').innerHTML = `<p class="small"><b>${ok ? 'Right.' : 'Not this one.'}</b> ${ends(esc(q.why))}</p>${!last ? go('qk', 'Next question', 'pick', `data-s="${i}" data-go="${n + 2}" data-r="${right}"`)
       : `<p class="small"><b>${right} of ${l.length} right.</b> ${pass ? 'This step is done.' : 'Read the step once more, then try again.'}</p><div class="qkn">${pass ? go(onward[0], onward[1], 'btn', onward[2]) + go('qk', 'Try again', 'link', again) : go('qk', 'Try again', 'btn', again) + go(onward[0], 'Go on anyway', 'link', onward[2])}</div>`}`;
   }
   /* ----- a topic ----- */

@@ -22,7 +22,7 @@ module.exports = {
     {
       name: "When do I use this tense?",
       say: [
-        "Use it for what is usual or always true. It is not about this moment: \"I work in Pune\" is true today, last month and next month."
+        "Use it for what is usual or always true. \"I work in Pune\" is true today, last month and next month. It does not say what I am doing at this moment."
       ],
       tables: [
         {
@@ -40,7 +40,7 @@ module.exports = {
               "My sister *lives* in Delhi."
             ],
             [
-              "What you like, think, know, need or have",
+              "What you like, think, know, need or have, even right now",
               "I *need* some help."
             ],
             [
@@ -51,7 +51,8 @@ module.exports = {
               "The future after when, if, until, as soon as",
               "I'll call you when I *get* home."
             ]
-          ]
+          ],
+          note: "When you ask about the future, \"will\" is right after \"when\": \"When will you come?\""
         }
       ],
       not: {
@@ -79,13 +80,13 @@ module.exports = {
           why: "\"After lunch\" here means every day after lunch: a habit."
         },
         {
-          q: "I'll tell her when she ___.",
+          q: "I'll make tea when she ___ home.",
           options: [
             "will come",
             "comes"
           ],
           answer: 1,
-          why: "After \"when\", use this tense, not \"will\"."
+          why: "\"When she comes home\" gives the time for the tea. \"Will\" is already in the other half, so do not say it again."
         }
       ]
     },
@@ -137,7 +138,8 @@ module.exports = {
               "work*s*",
               "It works well."
             ]
-          ]
+          ],
+          note: "After can, will and must there is no -s for anyone: \"She can drive.\""
         },
         {
           title: "A name or a thing? Change it to he, she, it or they first",
@@ -243,7 +245,7 @@ module.exports = {
               "I have, she *has*."
             ]
           ],
-          note: "A consonant is any letter except a, e, i, o and u. So \"play\" and \"buy\" only take -s."
+          note: "A consonant is any letter except a, e, i, o and u. In \"play\" and \"buy\" the letter before y is a or u, so they only take -s."
         }
       ],
       not: {
@@ -330,7 +332,7 @@ module.exports = {
             "don't work"
           ],
           answer: 1,
-          why: "We takes \"don't\"."
+          why: "\"We\" takes \"don't\". \"Doesn't\" is only for he, she and it."
         },
         {
           q: "She ___ my number.",
@@ -401,11 +403,11 @@ module.exports = {
           q: "\"Do your friends know?\" \"Yes, they ___.\"",
           options: [
             "do",
-            "know",
+            "does",
             "are"
           ],
           answer: 0,
-          why: "A \"do\" question gets a \"do\" answer."
+          why: "A \"do\" question gets a \"do\" answer, and \"they\" takes \"do\", not \"does\"."
         }
       ]
     },
@@ -442,6 +444,18 @@ module.exports = {
               "open?"
             ],
             [
+              "When",
+              "*do*",
+              "we",
+              "start?"
+            ],
+            [
+              "How",
+              "*does*",
+              "this",
+              "work?"
+            ],
+            [
               "How much",
               "*does*",
               "it",
@@ -475,7 +489,8 @@ module.exports = {
               "What *happens* next?",
               "\"What\" is the thing that happens."
             ]
-          ]
+          ],
+          note: "If someone else does the action, \"do\" comes back: \"Who *do* you live with?\" Here \"you\" do the action."
         }
       ],
       not: {
@@ -517,7 +532,7 @@ module.exports = {
     {
       name: "have or has?",
       say: [
-        "Say *has* only after he, she or it in a plain sentence. After do, does, don't and doesn't, it is always *have*."
+        "Say *has* after he, she or it. After do, does, don't and doesn't, it is always *have*."
       ],
       tables: [
         {
@@ -544,6 +559,7 @@ module.exports = {
           note: "We also use \"have\" for breakfast, lunch, a bath, a cold, a meeting and a question: \"He has lunch at one.\""
         }
       ],
+      tip: "You will also hear \"I've got a car\", \"She's got a car\" and \"Have you got a minute?\" They mean the same as have and has.",
       not: {
         wrong: "Does he has a bike?",
         right: "Does he have a bike?"
@@ -582,7 +598,7 @@ module.exports = {
     {
       name: "do and does, or am, is and are?",
       say: [
-        "Look at the word that comes next. With an action, or a verb like know and agree, use do or does. With how, who or where someone is, use am, is or are."
+        "Look at the word that comes next. With an action, or a verb like know and agree, use do or does. With how, who or where someone or something is, use am, is or are. With an -ing word too."
       ],
       tables: [
         {
@@ -600,7 +616,7 @@ module.exports = {
               "I *don't* agree."
             ],
             [
-              "How someone is: ready, busy, late",
+              "How someone or something is: ready, late, expensive",
               "am, is, are",
               "*Are* you ready?",
               "I'*m not* ready."
@@ -612,13 +628,19 @@ module.exports = {
               "He *isn't* a doctor."
             ],
             [
-              "Where someone is: at home, here",
+              "Where someone or something is: at home, here",
               "am, is, are",
               "*Is* she at home?",
               "She *isn't* at home."
+            ],
+            [
+              "An -ing word: coming, working",
+              "am, is, are",
+              "*Are* you coming?",
+              "I'*m not* coming."
             ]
           ],
-          note: "Never use both together in this tense: not \"Are you agree?\" and not \"Do you ready?\""
+          note: "Do not mix them: not \"Are you agree?\" and not \"Do you ready?\""
         }
       ],
       not: {
@@ -686,8 +708,13 @@ module.exports = {
             ],
             [
               "sometimes",
-              "some times",
+              "now and then",
               "He *sometimes* works late."
+            ],
+            [
+              "rarely",
+              "not often",
+              "She *rarely* eats sweets."
             ],
             [
               "never",
@@ -695,7 +722,7 @@ module.exports = {
               "I *never* skip breakfast."
             ]
           ],
-          note: "With am, is and are: \"He is *often* late.\" \"I am *never* late.\""
+          note: "With am, is and are: \"He is *often* late.\" \"I am *never* late.\" With don't and do: \"I don't *usually* cook.\" \"Do you *often* cook?\""
         }
       ],
       tip: "Longer phrases go at the end: \"I walk every day.\" \"We meet twice a week.\" \"She works from home on Fridays.\"",
@@ -705,7 +732,7 @@ module.exports = {
       },
       try: [
         {
-          q: "Which sentence is right?",
+          q: "Which is the usual order?",
           options: [
             "He is always late.",
             "He always is late.",
@@ -721,7 +748,7 @@ module.exports = {
             "leaves usually"
           ],
           answer: 0,
-          why: "\"usually\" goes before the verb."
+          why: "\"Usually\" goes before the verb \"leaves\". The time, \"at nine\", stays at the end."
         },
         {
           q: "I am ___ late.",
@@ -762,7 +789,7 @@ module.exports = {
           ]
         },
         {
-          title: "Finished, or from the past until now?",
+          title: "Finished, until now, or a plan?",
           cols: [
             "What you mean",
             "Say"
@@ -773,13 +800,17 @@ module.exports = {
               "I *worked* late yesterday."
             ],
             [
-              "From the past until now",
-              "I *have worked* here since 2021."
+              "From the past until now, with for or since",
+              "I *have worked* here since 2021. Or: I *have been working* here since 2021."
+            ],
+            [
+              "A plan you have already fixed",
+              "I'*m meeting* Asha tomorrow."
             ]
           ]
         }
       ],
-      tip: "Some verbs stay simple even for right now: know, understand, like, love, want, need, agree, and think for an opinion. Say \"I need help\", not \"I am needing help\".",
+      tip: "Some verbs do not name an action, so they take no -ing, even for right now: know, understand, like, love, want, need and agree. The same goes for \"have\" for what is yours, and \"think\" for an opinion. Say \"I need help\", not \"I am needing help\".",
       not: {
         wrong: "I am working here since 2021.",
         right: "I have worked here since 2021."
@@ -787,7 +818,8 @@ module.exports = {
       to: [
         "doing",
         "past",
-        "have-done"
+        "have-done",
+        "have-been-doing"
       ],
       try: [
         {
@@ -806,7 +838,7 @@ module.exports = {
             "need"
           ],
           answer: 1,
-          why: "\"Need\" stays simple, even for right now."
+          why: "\"Need\" does not name an action, so it takes no -ing, even for right now."
         },
         {
           q: "We ___ in this house for ten years, and we still love it.",
@@ -815,7 +847,7 @@ module.exports = {
             "have lived"
           ],
           answer: 1,
-          why: "From the past until now: have lived."
+          why: "\"For ten years\" starts in the past and reaches now: have lived. \"Have been living\" is right too."
         }
       ]
     }
@@ -928,7 +960,7 @@ module.exports = {
     [ 'I, you, we, they', 'the plain verb', 'I work from home on Fridays.' ],
     [ 'he, she, it, one person or thing', 'verb + s', 'Meera works in the Pune office.' ],
     [ 'after s, sh, ch, x, z and o', 'verb + es', 'fixes, pushes, watches, goes, does' ],
-    [ 'a consonant + y (r, l, p + y)', 'y becomes ies', 'try, tries; reply, replies. But: play, plays.' ],
+    [ 'a consonant + y', 'y becomes ies', 'try, tries; reply, replies. But: play, plays.' ],
     [ 'have', 'has', "Rohan has two monitors. (British speech also: he's got)" ],
     [ 'not', "don't / doesn't + plain verb", "I don't use that tool. It doesn't work." ],
     [ 'question', 'do / does + person + verb', 'Do you test on mobile? Does it work?' ],
@@ -1076,7 +1108,7 @@ module.exports = {
     {
       wrong: "I am having a doubt.",
       right: "I have a question.",
-      note: "What you have takes \"have\", not \"am having\". Outside India, a \"doubt\" means you think something may be wrong, so say \"question\".",
+      note: "What is yours takes \"have\". \"Having\" is for an activity: having lunch. Outside India, a \"doubt\" means you think something may be wrong, so say \"question\". (Step 10)",
       habit: true
     },
     {
@@ -1088,12 +1120,12 @@ module.exports = {
     {
       wrong: "I will call you when I will reach the station.",
       right: "I will call you when I reach the station.",
-      note: "After when, if and as soon as, use this tense. \"will\" comes only once, in the other half. (Step 1)"
+      note: "When you give the time or the condition with when, if or as soon as, use this tense. \"will\" comes only once, in the other half. (Step 1)"
     },
     {
       wrong: "I live here since 2021.",
       right: "I have lived here since 2021.",
-      note: "From the past until now, with \"since\" or \"for\", say \"have lived\". (Step 10)"
+      note: "From the past until now, with \"since\" or \"for\", say \"have lived\" or \"have been living\". (Step 10)"
     },
     {
       wrong: "Are you agree?",
@@ -1156,6 +1188,9 @@ module.exports = {
       answers: [
         "Does the doctor come on Sundays?"
       ],
+      also: [
+        "On Sundays does the doctor come?"
+      ],
       why: "\"Does\" first, then the person, then the verb with no -s."
     },
     {
@@ -1183,7 +1218,7 @@ module.exports = {
         "I know him well."
       ],
       answer: 1,
-      why: "\"Know\" is not an action you do for a time, so it takes no -ing."
+      why: "\"Know\" does not name an action, so it takes no -ing."
     },
     {
       t: "fix",
@@ -1261,7 +1296,11 @@ module.exports = {
         "She doesn't understand why the test has failed.",
         "She can't understand why the test fails.",
         "She can't understand why the test is failing.",
-        "She can't understand why the test failed."
+        "She can't understand why the test failed.",
+        "She can't understand why the test has failed.",
+        "She can't understand why the tests fail.",
+        "She can't understand why the tests are failing.",
+        "She didn't understand why the test failed."
       ],
       why: "\"understand\" names a state, so it takes no -ing and \"not\" needs \"doesn't\". \"the test\" is \"it\", so: fails.",
       step: 10
@@ -1350,7 +1389,7 @@ module.exports = {
       t: "fill",
       stage: 2,
       step: 5,
-      q: "\"Does this bus go to the airport?\" \"Yes, it ___.\"",
+      q: "Give the short answer. \"Does this bus go to the airport?\" \"Yes, it ___.\"",
       answers: [
         "does"
       ],
@@ -1743,7 +1782,9 @@ module.exports = {
         "What time does the shop close today?",
         "When does the shop close today?",
         "What time is the shop closing today?",
-        "When is the shop closing today?"
+        "When is the shop closing today?",
+        "What time will the shop close today?",
+        "When will the shop close today?"
       ],
       why: "After the question word comes \"does\", and then the verb loses its -s: does the shop close."
     },
@@ -1772,6 +1813,57 @@ module.exports = {
       ],
       answer: 2,
       why: "\"I don't eat fish\" is about his habit in general, not about today."
+    },
+    {
+      t: "fix",
+      stage: 2,
+      step: 2,
+      wrong: "My son like mangoes.",
+      answers: [
+        "My son likes mangoes.",
+        "My sons like mangoes.",
+        "My son liked mangoes."
+      ],
+      why: "\"My son\" is \"he\", so the verb takes -s: likes."
+    },
+    {
+      t: "fix",
+      stage: 2,
+      step: 2,
+      wrong: "My sister can drives a car.",
+      answers: [
+        "My sister can drive a car.",
+        "My sister drives a car."
+      ],
+      why: "After \"can\" the verb has no -s, also with he, she and it: can drive."
+    },
+    {
+      t: "order",
+      stage: 2,
+      step: 6,
+      tiles: [
+        "who",
+        "do",
+        "you",
+        "live",
+        "with"
+      ],
+      end: "?",
+      answers: [
+        "Who do you live with?"
+      ],
+      why: "\"You\" do the action here, not \"who\", so the question needs \"do\"."
+    },
+    {
+      t: "fix",
+      stage: 3,
+      step: 10,
+      wrong: "I know her since 2019.",
+      answers: [
+        "I have known her since 2019.",
+        "Since 2019 I have known her."
+      ],
+      why: "\"Since 2019\" runs from the past until now: have known. \"Know\" takes no -ing here either."
     }
   ],
   tasks: [
