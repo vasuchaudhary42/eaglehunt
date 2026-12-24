@@ -579,6 +579,18 @@
     }
     return { ids: inOrder(take.slice()), kind: 'new', left: unseen.length - take.length };
   }
+  // The steps of a topic taught in steps, from sd in its record (one mark per step, '1' done): which are done, how many,
+  // and the next one to do (its position, or -1 when every step is done).
+  function grSteps(P, t) {
+    const sd = String((P[topicKey(t.id)] || {}).sd || ''), done = (t.steps || []).map((_, i) => sd[i] === '1');
+    return { done, n: done.length, count: done.filter(Boolean).length, next: done.indexOf(false) };
+  }
+  function grStepDone(P, t, i, today) {
+    if (!(Number.isInteger(i) && i >= 0 && i < (t.steps || []).length)) return null;
+    const key = topicKey(t.id), done = grSteps(P, t).done; done[i] = true;
+    P[key] = Object.assign(P[key] || { s: false, d: today, r: true, v: 0, n: null }, { sd: done.map(x => (x ? '1' : '0')).join('') });
+    return P[key];
+  }
   // The state of a topic, from its marks and the mistake bank: new (nothing answered), started (fewer than ten answers,
   // or fewer than six in ten of them right), practised, strong (four in five of all its questions right at the last
   // try), review (one of its mistakes is due today). done: practised with a real score, so the path moves on; once
@@ -655,7 +667,7 @@
       const head = little ? (phrase(t.name || '') ? 3 : 0) : Math.max(soft(t.name || ''), soft(t.title || '')), body = little ? 0 : Math.max(phrase(t.use || '') ? 1 : 0, phrase(t.hook || '') ? 1 : 0);
       if (head || body) out.push({ t, kind: 'topic', score: head ? head + 4 : body });
       (t.traps || []).forEach((x, i) => { const w = wrongScore(x.wrong, x.right), r = qw.length > 1 && (phrase(x.right) || phrase(x.note)) ? 1 : 0; if (w || r) out.push({ t, kind: 'trap', i, wrong: x.wrong, right: x.right, note: x.note, habit: Boolean(x.habit), score: w ? w + 1 : r }); });
-      (t.steps || []).forEach((x, i) => { const w = x.not ? wrongScore(x.not.wrong, x.not.right) : 0; if (w) out.push({ t, kind: 'rule', i, wrong: x.not.wrong, right: x.not.right, note: x.say[0], score: w + 0.5 }); });
+      (t.steps || []).forEach((x, i) => { const w = x.not ? wrongScore(x.not.wrong, x.not.right) : 0; if (w) out.push({ t, kind: 'rule', step: i + 1, i, wrong: x.not.wrong, right: x.not.right, note: x.say[0], score: w + 0.5 }); });
       (t.rules || []).forEach((x, i) => { const w = x.not ? wrongScore(x.not, x.ex[0]) : 0; if (w) out.push({ t, kind: 'rule', i, wrong: x.not, right: x.ex[0], note: x.r, score: w + 0.5 }); });
       (t.practice || []).forEach((x, i) => { if (x.t !== 'fix') return; const w = wrongScore(x.wrong, x.answers[0]); if (w > 1) out.push({ t, kind: 'drill', i, wrong: x.wrong, right: x.answers[0], note: x.why || '', habit: !x.err, score: w }); });
     }
@@ -1185,7 +1197,7 @@
     TOTAL_DAYS, SECONDS, TYPES, BANK_GAPS, review: R,
     norm, same, esc, cap, parseStory,
     check, answerText, orderText, placeText, accepted, validate, shuffle, clauseSwaps, orderSwaps, wordTiles, POS, POS_HELP, itemSecs, checkLine, checkStep, stepBefore, avoidHit, avoidFails, patternDays, knownDays,
-    WEEKS, DAYS, WORDS, INDEX, dayId, addWeek, addItems, addBank, BANK, BANK_LISTS, bankSlug, checkBankSet, bankItems, checkAnim, checkList, listRows, listItem, checkPassage, BOOK_IDS, BLOCK_KINDS, MOUTH_IDS, checkUnit, unitItems, checkItems, checkKey, topicKey, checkTopic, GR_LEVELS, GR_STAGES, GR_RUN, grLevel, grPath, grItemId, grAnswers, grAnswer, grRun, grStatus, grProbes, grGuessable, termParts, sayable, grFind, checkWriting, dayTime, day: n => DAYS[n] || null, item: id => INDEX[id] || null, word: id => WORDS[id] || null,
+    WEEKS, DAYS, WORDS, INDEX, dayId, addWeek, addItems, addBank, BANK, BANK_LISTS, bankSlug, checkBankSet, bankItems, checkAnim, checkList, listRows, listItem, checkPassage, BOOK_IDS, BLOCK_KINDS, MOUTH_IDS, checkUnit, unitItems, checkItems, checkKey, topicKey, checkTopic, GR_LEVELS, GR_STAGES, GR_RUN, grLevel, grPath, grItemId, grAnswers, grAnswer, grRun, grStatus, grSteps, grStepDone, grProbes, grGuessable, termParts, sayable, grFind, checkWriting, dayTime, day: n => DAYS[n] || null, item: id => INDEX[id] || null, word: id => WORDS[id] || null,
     align, scoreReading, pace, voiced, pausesAtMarks,
     dayKey, isDayDone, currentDay, finishDay, bankAdd, bankResult, bankDrop, wordResult, warmup, counts, streak,
     partnerPrompt, parseReport, reportItem,

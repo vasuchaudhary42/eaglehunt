@@ -39,7 +39,7 @@ The topic id is saved in progress (`h.<id>`), and each practice item by its posi
 
 ### Steps
 
-The owner's request, 2026-12-24: teach each topic the way an expert would, in a clear order, with everything daily speaking needs explained and the rest folded away. `present` is the model; he looks at it before the others follow. A topic with `steps` shows: `hook`, `glance`, the list of steps, `anim`, the steps, `daily` and `talk`, `traps`, practice, tasks, and last a closed "Advanced" part (`rules`, `vs`, `say`). `when` and `form` then serve only the one-page sheet.
+The owner's request, 2026-12-24: teach each topic the way an expert would, in a clear order, with everything daily speaking needs explained and the rest folded away. `present` is the model; he looks at it before the others follow. A topic with `steps` shows: `hook`, a card with the next thing to do, `glance`, the steps (one open at a time; done after its quick checks with one miss at most, saved in `sd`), then "Use it": `daily` and `talk`, `traps`, `anim` (folded), practice, tasks, and last "Advanced" (`rules`, `vs`, `say`). A note of a mistake may end in "(Step 3)": it becomes a link. `when` and `form` then serve only the one-page sheet.
 
 - `glance: { cols, rows }`: the whole topic in one table.
 - `steps: [{ name, say: [1 to 4], tables?: [{ title?, cols, rows, note? }], ex?, tip?, not?: { wrong, right }, to?: [topic ids], try: [2 to 4 of { q, options, answer, why }] }]`, 3 to 12. The name is the question a learner would ask. One point a step, meaning first, then form, then question and negative. `*word*` marks the word to notice.

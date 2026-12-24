@@ -288,6 +288,10 @@ for (const [n, W] of Object.entries(EN.WEEKS)) {
         for (const i of run.ids) { if (seen.has(i)) fail(`grammar ${t.id}: question ${i + 1} comes twice`); seen.add(i); EN.grAnswer(P, t, i, true, '2026-01-01'); }
       }
       if (seen.size !== t.practice.length) fail(`grammar ${t.id}: the practice runs reach ${seen.size} of ${t.practice.length} questions`);
+      if (t.steps) {
+        const S = {}; EN.grStepDone(S, t, 0, '2026-01-01'); EN.grAnswer(S, t, 0, true, '2026-01-01'); EN.grStepDone(S, t, 2, '2026-01-01');
+        const g = EN.grSteps(S, t); if (g.count !== 2 || g.next !== 1 || S[EN.topicKey(t.id)].a[0] !== '1' || EN.grStatus(S, t, '2026-01-01').done) fail(`grammar ${t.id}: steps and answers must be kept side by side`);
+      }
       if (EN.grStatus(P, t, '2026-01-01').st !== 'strong') fail(`grammar ${t.id}: every answer right must read as strong`);
       // Practised needs a real score: ten wrong answers leave the topic open, and a topic once practised stays practised.
       const Q = {}; for (let i = 0; i < Math.min(10, t.practice.length); i++) EN.grAnswer(Q, t, i, i < 5, '2026-01-01');
