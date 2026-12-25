@@ -1991,6 +1991,9 @@ ${!s.simple ? `      <section class="card"><h2>Word check</h2>
   const actOf = id => (EN.ACTS || {})[id] || null;
   // The unit to suggest next: the ones with a talk to act out first, in the order of js/acts.js (everyday talk first), then the rest.
   const nextUnit = (b, not) => bUnits(b).find(u => !uDone(u) && u.id !== not) || null;
+  // A finished unit comes back to be said again after 1, 3, 7, 14 and 30 days (the same schedule as the words, on its own record b.<id>).
+  const sayAgain = () => { const b = BOOKS().find(x => x.id === 'speaking'); return b ? bUnits(b).filter(u => actOf(u.id) && R.isDue(P['b.' + u.id], today())).sort((x, y) => P['b.' + x.id].n.localeCompare(P['b.' + y.id].n)) : []; };
+  const againRow = l => (l.length ? stepRow('speaking', UI.speaking, 'Say it again', `${l[0].title} · 2 minutes`, `#unit/${l[0].id}/again`, l.length > 1 ? `1 of ${l.length}` : '') : '');
   const bookOf = id => BOOKS().find(b => bUnits(b).some(u => u.id === id));
   const strongLine = x => esc(x).replace(/\*(\S+)/g, '<b>$1</b>').replace(/ \| /g, ' <span class="pz">|</span> ');
   const plainLine = x => String(x).replace(/\*/g, '').replace(/ \| /g, ', ');
@@ -2015,10 +2018,13 @@ ${!s.simple ? `      <section class="card"><h2>Word check</h2>
      One small part on the screen at a time. What the learner types in Build is the note a.<unit id> (JSON), so it is there
      next time. The other person's lines are spoken by the device voice in Talk only, and can be turned off. */
   const ACT_ST = {}, ACT_STEPS = ['Try', 'Learn', 'Build', 'Talk', 'Repeat'];
-  function actUI(u, D, b) {
-    const fresh = () => ({ p: 0, done: [0, 0, 0, 0, 0], t: null, l: 0, la: null, set: 0, k: 0, show: false, list: null, again: [], redo: false, end: false, run: 0, secs: 0, take: null, t0: Date.now() });
-    let st = ACT_ST[u.id] || (ACT_ST[u.id] = fresh()), tm = null, my = {};
+  function actUI(u, D, b, again) {
+    const key = u.id + (again ? '/again' : ''), fresh = () => Object.assign({ p: 0, done: [0, 0, 0, 0, 0], t: null, l: 0, la: null, set: 0, k: 0, show: false, list: null, again: [], redo: false, end: false, run: 0, secs: 0, take: null, t0: Date.now() }, again ? { p: 3, done: [1, 1, 1, 0, 0], set: againSet() } : {});
+    let tm = null, my = {}, st;
     try { my = JSON.parse(noteOf('a.' + u.id) || '{}') || {}; } catch (e) { my = {}; }
+    // Saying it again: the places he wrote his own facts for take turns, or all of them if he wrote none.
+    function againSet() { const all = D.sets.map((x, i) => i), own = all.filter(i => (my[i] || []).some(y => String(y || '').trim())), l = own.length ? own : all; return l[((P['b.' + u.id] || {}).v || 0) % l.length]; }
+    st = ACT_ST[key]; if (!st || (again && st.done[4] && R.isDue(P['b.' + u.id], today()))) st = ACT_ST[key] = fresh();
     if (st.run === 1) st.run = 0;
     const mine = alive + 1, live = () => mine === alive, box = () => $('act');       // + 1: paint() starts a new view
     const set = () => D.sets[st.set], talk = () => set().talk || D.talk, list = () => st.list || talk().map((x, i) => i);
@@ -2029,13 +2035,14 @@ ${!s.simple ? `      <section class="card"><h2>Word check</h2>
     const lines = (l, js) => `<ol class="alines">${l.map((x, i) => `<li><small>${i + 1}. ${esc(js[i])}</small>${esc(x)}</li>`).join('')}</ol>`, built = () => lines(set().lines.map((x, i) => line(i)), jobs);
     const note = (ok, head, text) => `<div class="fb ${ok ? 'good' : 'bad'}" role="status"><p style="margin:0"><b>${head}</b> ${esc(text)}</p></div>`;
     const both = q => /^Both are correct/.test(q.w);          // correct English that is only weaker here is not marked red
+    const backOn = () => { const x = P['b.' + u.id] || {}, d = x.n ? Math.round((new Date(`${x.n}T12:00:00`) - new Date(`${today()}T12:00:00`)) / 864e5) : 0; return `<p class="small kick">${d > 0 ? `This talk comes back on Home ${d === 1 ? 'tomorrow' : `in ${d} days`}, for 2 minutes, so that you do not forget it.` : x.r && x.l ? 'You said it on five different days. It stays with you now.' : ''}</p>`; };
     const quiet = () => Boolean(A.settings().actQuiet), hear = () => { if (!quiet() && st.p === 3 && !st.end && !st.show) A.speak(talk()[list()[st.k]].they.replace(/\s*\([^)]*\)/g, ' ').trim()); };
     const V = [
       () => { const c = st.t === null ? null : D.try[st.t], who = D.sets[0].who; return `<p class="ascene">${esc(D.scene)}</p><h2>${esc(D.ask)}</h2><div class="opts">${D.try.map((x, i) => `<button type="button" class="opt${st.t === i ? (x.ok ? ' right' : ' wrong') : ''}" id="at${i}" data-a="aTry" data-i="${i}">${esc(x.s)}</button>`).join('')}</div>${c ? `<div class="tk"><div><small>${esc(who)}</small><p>${esc(c.r)}</p></div></div>${note(c.ok, c.ok ? 'This works.' : 'Not the best start.', c.w)}${c.ok ? go(`Next: learn the ${D.learn.length} parts`, 'aNext') : '<p class="small kick">Try another one.</p>'}` : ''}`; },
       () => { const q = D.learn[st.l], d = st.la !== null; if (!q) return `<h2>Your sentences, all together</h2>${lines(D.learn.map(x => x.o[x.a]), D.learn.map(x => x.j))}${go('Next: use your own facts', 'aNext')}`; return `<p class="small kick">Part ${st.l + 1} of ${D.learn.length}</p><h2>${esc(q.j)}</h2><p class="small">Which one is better here?</p><div class="opts">${q.o.map((x, i) => `<button type="button" class="opt${d && i === q.a ? ' right' : d && st.la === i ? (both(q) ? ' chosen' : ' wrong') : ''}" data-a="aPick" data-i="${i}"${d ? ' disabled' : ''}>${esc(x)}</button>`).join('')}</div>${d ? note(st.la === q.a || both(q), st.la === q.a ? 'Right.' : both(q) ? 'This is correct, but there is a better one here.' : 'Not this one.', st.la === q.a ? q.w : q.w.replace(/^Both are correct\. (?:But )?(.)/, (m, c) => c.toUpperCase())) + go('Next', 'aLearn') : ''}`; },
       () => { const seen = new Set(), v = my[st.set] || []; return `<h2>Now use your own facts</h2><p class="small">Fill all the gaps. Or leave them all empty to use the example.</p>${D.sets.length > 1 ? `<div class="chips wrap" role="group" aria-label="Choose a place">${D.sets.map((x, i) => `<button type="button" class="achip" id="as${i}" data-a="aSet" data-i="${i}" aria-pressed="${i === st.set}">${esc(x.name)}</button>`).join('')}</div>` : ''}${set().lines.map(l => `<div class="afill">${l.split(/(\{\d\})/).map(p => { const m = /^\{(\d)\}$/.exec(p); if (!m) return p.trim() && !/^[.,?!: ]+$/.test(p) ? `<span>${esc(p.trim().replace(/^[.,?!:]\s*/, ''))}</span>` : ''; const i = Number(m[1]), ex = set().ex[i]; if (seen.has(i)) return `<b data-ref="${i}">${esc(v[i] || ex)}</b>`; seen.add(i); return `<input class="inp" data-gap="${i}" style="flex:${ex.length < 11 ? '0 1 130px' : '1 1 190px'}" aria-label="Gap, for example: ${esc(ex)}" placeholder="${esc(ex)}" value="${esc(v[i] || '')}" autocomplete="off">`; }).join('')}</div>`).join('')}${go(`Next: talk to ${esc(set().who)}`, 'aNext')}`; },
       () => { const who = esc(set().who), l = list(); if (st.end) return `<h2>You finished the talk</h2><p>${st.redo ? 'You got stuck, came back and tried again. That is how it gets easier.' : `You answered ${who} every time.`}</p>${go('Next: say it without help', 'aNext')}<button type="button" class="link" data-a="aTalk">Talk to ${who} again</button>`; const x = talk()[l[st.k]], bub = (n, t, me) => `<div class="${me ? 'r' : ''}"><small>${n}</small><p>${esc(t)}</p></div>`, prev = st.k && !st.list ? talk()[l[st.k - 1]] : null; return `<div class="between"><span class="small kick">${st.list ? 'Once more: ' : ''}${st.k + 1} of ${l.length}</span>${A.canListen ? `<button type="button" class="link" id="asnd" data-a="aSound">${quiet() ? 'Sound is off' : 'Sound is on'}</button>` : ''}</div><div class="tk">${prev ? bub(who, prev.they) + bub('You', said(prev.say), 1) : ''}${bub(who, x.they)}${st.show ? bub('You could say', said(x.say), 1) : ''}</div>${st.show ? (typeof x.say === 'string' ? '<p class="small kick">This is only an example. Your own true answer is just as good.</p>' : '') + '<p><b>Did you say something like this?</b></p><div class="two"><button type="button" class="btn ghost" id="ago" data-a="aSaid">Yes</button><button type="button" class="btn ghost" data-a="aStuck">I got stuck</button></div>' : `<div class="acue"><b>Your turn. Say it aloud.</b><br>${esc(x.cue)}</div>${go('I said it. Show the sentence', 'aShow')}`}`; },
-      () => { const who = esc(set().who), nx = nextUnit(b, u.id); if (st.done[4]) return `<div class="donehero">${UI.check}<h2>Unit done</h2></div><p>You can now say:</p>${built()}<p><b>${esc(D.use)}</b></p>${nx ? `<a class="btn" href="#unit/${nx.id}">Next: ${esc(nx.title)}</a>` : ''}<button type="button" class="link" data-a="aRestart">Do this unit again</button>`; if (st.run === 1) return `<h2>Say it all now</h2><p class="aclock" id="aclk" aria-hidden="true">${st.secs}</p><div class="acue">${jobs.map(esc).join('. ')}.</div>${go(A.recording() ? 'Stop recording' : 'I am done', 'aStop')}`; if (st.run === 2) return `<h2>You took ${plural(st.secs, 'second')}</h2>${st.take ? '<button type="button" class="btn ghost" data-a="aPlay">Listen to yourself</button>' : ''}<p>Compare with your sentences:</p>${built()}<div>${D.checks.map(x => `<label class="ck"><input type="checkbox"><span>${esc(x)}</span></label>`).join('')}</div>${go('Finish the unit', 'aFin')}<button type="button" class="link" data-a="aAgain">Say it once more</button>`; return `<h2>Now say it all without help</h2><p>Look away from the screen. Say your sentences to ${who} in one go. It takes about ${esc(D.time)}.</p>${A.canRecord ? `${go(`${ICON.mic} Start and record`, 'aRec')}<button type="button" class="link" data-a="aRun">Start without recording</button>` : go('Start', 'aRun')}`; },
+      () => { const who = esc(set().who), nx = nextUnit(b, u.id); if (st.done[4]) return `<div class="donehero">${UI.check}<h2>${again ? 'You said it again' : 'Unit done'}</h2></div>${backOn()}${again ? '' : `<p>You can now say:</p>${built()}<p><b>${esc(D.use)}</b></p>`}${again && sayAgain().length ? `<a class="btn" href="#unit/${sayAgain()[0].id}/again">Say again: ${esc(sayAgain()[0].title)}</a>` : again ? '<a class="btn" href="#home">Back to Home</a>' : nx ? `<a class="btn" href="#unit/${nx.id}">Next: ${esc(nx.title)}</a>` : ''}<button type="button" class="link" data-a="aRestart">${again ? 'Say it once more' : 'Do this unit again'}</button>`; if (st.run === 1) return `<h2>Say it all now</h2><p class="aclock" id="aclk" aria-hidden="true">${st.secs}</p><div class="acue">${jobs.map(esc).join('. ')}.</div>${go(A.recording() ? 'Stop recording' : 'I am done', 'aStop')}`; if (st.run === 2) return `<h2>You took ${plural(st.secs, 'second')}</h2>${st.take ? '<button type="button" class="btn ghost" data-a="aPlay">Listen to yourself</button>' : ''}<p>Compare with your sentences:</p>${built()}<div>${D.checks.map(x => `<label class="ck"><input type="checkbox"><span>${esc(x)}</span></label>`).join('')}</div>${go(again ? 'Finish' : 'Finish the unit', 'aFin')}<button type="button" class="link" data-a="aAgain">Say it once more</button>`; return `<h2>Now say it all without help</h2><p>Look away from the screen. Say your sentences to ${who} in one go. It takes about ${esc(D.time)}.</p>${A.canRecord ? `${go(`${ICON.mic} Start and record`, 'aRec')}<button type="button" class="link" data-a="aRun">Start without recording</button>` : go('Start', 'aRun')}`; },
     ];
     const draw = focus => {
       if (!box()) return;
@@ -2068,13 +2075,18 @@ ${!s.simple ? `      <section class="card"><h2>Word check</h2>
       aAgain: () => { halt(); st.run = 0; draw('top'); },
       aFin: () => {
         A.stopPlay(); st.done[4] = 1; const mins = Math.min(60, Math.max(1, Math.round((Date.now() - st.t0) / 60000)));
-        if (!P['b.' + u.id]) { P['b.' + u.id] = { s: true, d: today(), r: true, v: 0, n: null, t: mins }; saveP(); }
+        // The first time starts the schedule. On its day, a talk without a stuck turn moves it on; a stuck one brings it back tomorrow.
+        const old = P['b.' + u.id];
+        if (!old) P['b.' + u.id] = R.start({ t: mins }, today());
+        else if (R.isDue(old, today())) R.review(old, !st.redo, today());
+        else if (!old.n && !old.l) R.start(old, today());
+        saveP();
         logIt({ slug: 'b.' + u.id, k: 'speak', mins }); draw('top'); celebrate();
       },
-      aRestart: () => { halt(); st = ACT_ST[u.id] = fresh(); draw('top'); },
+      aRestart: () => { halt(); st = ACT_ST[key] = fresh(); draw('top'); },
     };
     const start = () => {
-      draw();
+      draw(); if (again) hear();
       box().addEventListener('input', e => {
         const t = e.target; if (!t.dataset.gap) return;
         const v = my[st.set] = my[st.set] || []; v[t.dataset.gap] = t.value.slice(0, 200);
@@ -2084,13 +2096,13 @@ ${!s.simple ? `      <section class="card"><h2>Word check</h2>
     };
     return { acts, start };
   }
-  function viewUnit(id) {
+  function viewUnit(id, sub) {
     const b = bookOf(id); if (!b) return false;
     const all = bUnits(b), k = all.findIndex(u => u.id === id), u = all[k], nxt = all[k + 1], st = P['b.' + u.id], part = b.parts.find(p => p.units.includes(u));
     // The unit's task is the shared "Now you" card (taskUI, in the grammar section): the text is the note u.<unit id>.
     const t = u.task, TK = taskUI([t], { saved: () => noteOf('u.' + u.id), onDone: (k, task, text) => { if (task.kind === 'write') setNote('u.' + u.id, text); logIt({ slug: 'b.' + u.id, k: task.kind === 'speak' ? 'speak' : 'write' }); } });
-    const taskCard = TK.html(0), act = actOf(u.id), AV = act ? actUI(u, act, b) : null;
-    paint(`<div data-c="${b.id}"><p class="kick">${esc(b.name)} · ${esc(part.name)} · ${k + 1} of ${all.length}${st && st.k ? ` · best ${st.k[0]} of ${st.k[1]}` : ''}</p><h1>${esc(u.title)}</h1></div>
+    const taskCard = TK.html(0), act = actOf(u.id), AV = act ? actUI(u, act, b, sub === 'again') : null;
+    paint(`<div data-c="${b.id}"><p class="kick">${AV && sub === 'again' ? 'Say it again' : esc(b.name)} · ${esc(part.name)} · ${k + 1} of ${all.length}${st && st.k ? ` · best ${st.k[0]} of ${st.k[1]}` : ''}</p><h1>${esc(u.title)}</h1></div>
       ${AV ? '<div id="act" class="act"></div><details class="more" id="umore"><summary>More on this: examples, common mistakes and questions</summary><div>' : ''}
       ${why1(u.why, b.id)}
       <nav class="glinks onlyph" data-c="${b.id}"><a href="#" data-a="jump" data-to="upr">Practise · ${u.practice.length}</a><a href="#" data-a="jump" data-to="task0">${t.kind === 'speak' ? 'Your turn: say it' : 'Your turn: write it'}</a></nav>
@@ -2104,7 +2116,7 @@ ${!s.simple ? `      <section class="card"><h2>Word check</h2>
           onFlag: it => { EN.bankDrop(P, it.id); saveP(); },
           onEnd: r => {
             RUN = null; const old = P['b.' + u.id], mins = Math.max(1, Math.round((Date.now() - t0) / 60000));
-            if (!old || !old.k || r.right >= old.k[0]) P['b.' + u.id] = { s: true, d: (old && old.d) || today(), r: true, v: 0, n: null, t: mins, k: [r.right, r.total] }; saveP();
+            if (!old || !old.k || r.right >= old.k[0]) P['b.' + u.id] = Object.assign({ s: true, d: today(), r: true, v: 0, n: null }, old, { t: mins, k: [r.right, r.total] }); saveP();
             logIt({ slug: 'b.' + u.id, k: 'unit', mins, right: r.right, total: r.total });
             $('run').innerHTML = `<div class="donehero">${UI.check}<h2>${r.right} of ${r.total}</h2><p>right the first time. The unit is marked done; a wrong answer returns in your reviews.</p></div>`;
             celebrate();
@@ -2185,6 +2197,7 @@ ${!s.simple ? `      <section class="card"><h2>Word check</h2>
       <section class="hero" data-c="${info.c}"><p class="hk">${esc(info.kick)}</p><h1>${esc(info.title)}</h1><p class="hs">${esc(info.sub)}</p>
         ${LESSONS && c.days ? `<div class="hbar" role="img" aria-label="${c.days} of ${EN.TOTAL_DAYS} lessons done"><i style="width:${Math.max(1, Math.round(c.days / EN.TOTAL_DAYS * 100))}%"></i></div><p class="hs sm">${c.days} of ${EN.TOTAL_DAYS} lessons done</p>` : ''}
         ${nextBtn(x)}${skipK ? `<button type="button" class="hskip" data-a="skipThing" data-s="${skipK}">${x.k === 'diag' ? 'Skip it, start lesson 1' : 'Skip for now'}</button>` : ''}</section>
+      ${LESSONS ? '' : againRow(sayAgain())}
       ${fresh ? '' : `<div class="duo">
         <button type="button" class="tile2" data-c="practice" data-a="review"${due ? '' : ' aria-disabled="true"'}><span class="ic">${UI.practice}</span><b>Review</b><span class="big">${n0(due)}</span><span>${due ? `due now${due > REV_RUN ? ` · ${REV_RUN} at a time` : ''}` : waiting ? `Nothing due now. ${n0(waiting)} waiting for later.` : 'Nothing due'}</span></button>
         ${!LESSONS ? `<a class="tile2" data-c="grammar" href="#grammar" style="text-decoration:none"><span class="ic">${UI.grammar}</span><b>Grammar</b><span>One topic, one step at a time</span></a>` : `<button type="button" class="tile2" data-c="read" data-a="short"><span class="ic">${UI.clock}</span><b>Only 10 minutes?</b><span>${shortDay ? `Review, then read and say lesson ${shortDay} again` : 'A short review'}</span></button>`}
@@ -2215,6 +2228,7 @@ ${!s.simple ? `      <section class="card"><h2>Word check</h2>
       ${open.length ? `<details class="grp" data-c="speaking"><summary><span class="grow">Mistakes still to clear</span><span class="kick">${open.length}</span></summary><p class="small kick" style="margin:0 0 4px">Each one leaves after three right answers in your reviews.</p><div class="lst">${open.slice(0, 60).map(o => `<div><div class="grow"><b>${esc(o.t)}</b><div class="small kick">missed ${o.m} ${o.m === 1 ? 'time' : 'times'} · right ${o.v} of 3</div></div></div>`).join('')}</div></details>` : ''}
       <div class="sec"><h2>Speaking</h2></div>
       <div class="stepz">
+        ${againRow(sayAgain())}
         ${CF() ? stepRow('interview', CI.interview, 'Mock interview', `A question spoken aloud, a timer, a surprise follow-up · ${IVG().questions.length} questions`, '#interview') : ''}
         ${stepRow('talk', UI.talk, 'Talk partner', 'Ten minutes of real talk with ChatGPT or Claude, and its report', '#talk')}
         ${CF() ? stepRow('diary', CI.diary, 'Voice diary', LESSONS ? 'The same one-minute talk at the start and after lessons 48, 96 and 144' : 'The same one-minute talk, now and again later', '#diary') : ''}
@@ -2611,7 +2625,7 @@ ${!s.simple ? `      <section class="card"><h2>Word check</h2>
       tabs(''); SCREEN[S.screens[S.i]](); window.scrollTo(0, 0); return;
     }
     // Old names still work: #today is Home, #more is Settings.
-    const V = { home: viewHome, today: viewHome, path: viewPath, day: () => viewDay(p[1]), read: () => viewRead(p[1], p[2]), words: () => viewWords(p[1], p[2]), progress: viewProgress, talk: () => viewTalk(p[1]), settings: viewSettings, more: viewSettings, play: () => viewPlay(p[1]), grammar: () => viewGrammar(p[1], p[2], p[3]), write: () => viewWrite(p[1]), first: viewFirst, library: viewLibrary, lists: viewLists, practice: viewPractice, book: () => viewBook(p[1]) || viewLibrary(), unit: () => viewUnit(p[1]) || viewLibrary(), flash: () => viewFlash(p[1]), find: () => viewFind(p[1]), diary: () => viewDiary(p[1]) || viewPractice(), mission: () => viewMission(p[1]) || viewPath(), interview: () => viewInterview(p[1]) || viewPractice() };
+    const V = { home: viewHome, today: viewHome, path: viewPath, day: () => viewDay(p[1]), read: () => viewRead(p[1], p[2]), words: () => viewWords(p[1], p[2]), progress: viewProgress, talk: () => viewTalk(p[1]), settings: viewSettings, more: viewSettings, play: () => viewPlay(p[1]), grammar: () => viewGrammar(p[1], p[2], p[3]), write: () => viewWrite(p[1]), first: viewFirst, library: viewLibrary, lists: viewLists, practice: viewPractice, book: () => viewBook(p[1]) || viewLibrary(), unit: () => viewUnit(p[1], p[2]) || viewLibrary(), flash: () => viewFlash(p[1]), find: () => viewFind(p[1]), diary: () => viewDiary(p[1]) || viewPractice(), mission: () => viewMission(p[1]) || viewPath(), interview: () => viewInterview(p[1]) || viewPractice() };
     const TAB = { home: 'home', today: 'home', first: 'progress', progress: 'progress', practice: 'practice', play: 'practice', settings: '', more: '', diary: 'practice', mission: 'library', interview: 'practice', talk: 'practice' };
     // In the simple course the big lists are not pages of their own: an old link to one of them opens Home.
     if (simple() && !p[1] && ['library', 'grammar', 'path', 'words', 'lists', 'read', 'practice', 'progress'].includes(p[0])) { location.replace('#home'); return; }
