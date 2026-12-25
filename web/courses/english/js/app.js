@@ -851,7 +851,7 @@
       const t = c.kind === 'full' ? `Lesson ${d.n}: ${d.title}` : c.kind === 'check' ? `Unit ${c.week} test` : c.kind === 'diag' ? 'The first check' : c.kind === 'rev' ? 'Review' : c.kind === 'short' ? '10-minute session' : 'Reviews';
       return { kick: c.kind === 'full' ? `Unit ${d.week} · ${PLAN.WEEKS[d.week - 1].situation}` : c.kind === 'check' ? `Unit ${c.week} · ${PLAN.WEEKS[c.week - 1].situation}` : 'Picked up again', title: t, sub: `Half done: part ${at} of ${part.length}. Pick up where you stopped.`, c: 'lesson' };
     }
-    if (x.k === 'unit') { const all = bUnits(x.b); return { kick: `Speaking · ${all.filter(uDone).length} of ${all.length} units done`, title: x.u.title, sub: actOf(x.u.id) ? 'Learn a few short sentences, then say them in a conversation.' : x.u.goal, c: 'speaking', mins: 10 }; }
+    if (x.k === 'unit') { const all = bUnits(x.b); return { kick: `Speaking · ${all.filter(uDone).length} of ${all.length} units done`, title: x.u.title, sub: CAN[x.u.id] ? CAN[x.u.id] + '.' : x.u.goal, c: 'speaking', mins: 10 }; }
     if (x.k === 'lesson') { const d = EN.day(x.n); return { kick: `Unit ${d.week} · ${PLAN.WEEKS[d.week - 1].situation}`, title: `Lesson ${x.n}: ${d.title}`, sub: `About ${Math.round(EN.dayTime(d, warmNow().length).total / 60)} minutes · You learn: ${d.pattern.short || d.pattern.name}`, c: 'lesson', mins: Math.round(EN.dayTime(d, warmNow().length).total / 60) }; }
     if (x.k === 'test') return { kick: `Unit ${x.w} · ${PLAN.WEEKS[x.w - 1].situation}`, title: `Unit ${x.w} test`, sub: 'About 20 minutes: a mixed test of the unit, its first paragraph again, one longer piece of writing', c: 'lesson', mins: 20 };
     if (x.k === 'talk') { const t = PLAN.TALKS.find(y => y.id === x.id); return { kick: `Unit ${x.w} · after the test`, title: `${talkName(t)}: ${PLAN.WEEKS[x.w - 1].situation.replace(/^Stage review: /, '')}`, sub: '10 minutes of real talk with ChatGPT or Claude, then paste its report here', c: 'talk', mins: 10 }; }
@@ -1983,11 +1983,14 @@ ${!s.simple ? `      <section class="card"><h2>Word check</h2>
 
   /* ---------------- v2: the books (js/books.js): Sounds, Speaking, Writing ---------------- */
   const BOOKS = () => EN.BOOKS || [];
+  // Speaking has one order everywhere (js/acts-list.js): its groups replace the ones in books.js, the units are the same.
+  const CAN = {}, OPENG = {};
+  { const sp = BOOKS().find(b => b.id === 'speaking'), L = EN.ACT_LIST; if (sp && L) { const all = Object.fromEntries(sp.parts.flatMap(p => p.units).map(u => [u.id, u])); sp.parts = L.map(g => ({ name: g.name, note: g.note, units: g.units.map(([id, can]) => { CAN[id] = can; return all[id]; }) })); } }
   const bUnits = b => b.parts.flatMap(p => p.units);
   const uDone = u => Boolean(P['b.' + u.id]);
   const actOf = id => (EN.ACTS || {})[id] || null;
   // The unit to suggest next: the ones with a talk to act out first, in the order of js/acts.js (everyday talk first), then the rest.
-  const nextUnit = (b, not) => { const all = bUnits(b), open = u => u && !uDone(u) && u.id !== not; return Object.keys(EN.ACTS || {}).map(id => all.find(u => u.id === id)).find(open) || all.find(open) || null; };
+  const nextUnit = (b, not) => bUnits(b).find(u => !uDone(u) && u.id !== not) || null;
   const bookOf = id => BOOKS().find(b => bUnits(b).some(u => u.id === id));
   const strongLine = x => esc(x).replace(/\*(\S+)/g, '<b>$1</b>').replace(/ \| /g, ' <span class="pz">|</span> ');
   const plainLine = x => String(x).replace(/\*/g, '').replace(/ \| /g, ', ');
@@ -2119,8 +2122,20 @@ ${!s.simple ? `      <section class="card"><h2>Word check</h2>
     const tally = {}; LOG.hist.filter(e => e.k === 'read').slice(-30).forEach(e => (e.m || []).forEach(w => { if (!SMALLW.has(w)) tally[w] = (tally[w] || 0) + 1; }));
     return Object.entries(tally).sort((a, b) => b[1] - a[1]).slice(0, 12);
   }
+  // The Speaking list: what is next, then the groups, closed except the one he is in.
+  function viewSpeaking(b) {
+    const all = bUnits(b), done = all.filter(uDone).length, nx = nextUnit(b); let n = 0;
+    paint(`<div data-c="speaking"><p class="kick">${done} of ${all.length} units done</p><h1>${esc(b.name)}</h1></div>
+      ${nx ? `<section class="card snext" data-c="speaking"><p class="kick">${done ? 'Next' : 'Start here'} · unit ${all.indexOf(nx) + 1} · about 10 minutes</p><h2>${esc(nx.title)}</h2><p>${esc(CAN[nx.id])}.</p><a class="btn" href="#unit/${nx.id}">${done ? 'Continue' : 'Start'}</a></section>` : '<p class="msg good">You have done every unit. Open any of them again when you need it.</p>'}
+      ${b.parts.map((p, i) => { const k = p.units.filter(uDone).length, open = OPENG[i] === undefined ? p.units.includes(nx) : OPENG[i];
+        return `<details class="grp sgrp" data-c="speaking" data-g="${i}"${open ? ' open' : ''}><summary><span class="grow">${esc(p.name)}</span>${k === p.units.length ? `<span class="okt">${UI.check}</span>` : ''}<span class="kick">${k} of ${p.units.length} done</span></summary><div>${why1(p.note, 'speaking')}<div class="lst days">${p.units.map(u => { n++; return `<a href="#unit/${u.id}"${u === nx ? ' class="nx"' : ''}><span class="dn">${n}</span><div class="grow"><b>${esc(u.title)}</b><div class="small kick">${esc(CAN[u.id])}</div></div>${uDone(u) ? `<span class="okt" role="img" aria-label="Done">${UI.check}</span>` : u === nx ? '<span class="tag">Next</span>' : ''}</a>`; }).join('')}</div></div></details>`; }).join('')}
+      ${why1(b.about, 'speaking')}`, {});
+    view.querySelectorAll('.sgrp > summary').forEach(x => x.addEventListener('click', () => { const g = x.parentNode; OPENG[g.dataset.g] = !g.open; }));
+    return true;
+  }
   function viewBook(id) {
     const b = BOOKS().find(x => x.id === id); if (!b) return false;
+    if (id === 'speaking' && EN.ACT_LIST) return viewSpeaking(b);
     const all = bUnits(b), done = all.filter(uDone).length, nx = nextUnit(b); let n = 0;
     const trouble = b.id === 'sounds' ? troubleWords() : [];
     paint(`<div data-c="${b.id}"><p class="kick">${done} of ${all.length} units done · about 10 minutes each</p><h1>${esc(b.name)}</h1></div>
@@ -2128,7 +2143,7 @@ ${!s.simple ? `      <section class="card"><h2>Word check</h2>
       ${nx ? `<div class="stepz">${stepRow(b.id, UI[b.id], `${done ? 'Continue' : 'Start'}: unit ${all.indexOf(nx) + 1}`, nx.title, `#unit/${nx.id}`)}</div>` : '<p class="msg good">You have done every unit. Open any again: your best score is kept.</p>'}
       ${trouble.length ? `<section class="card" data-c="sounds"><h2>Words a machine did not catch</h2><div class="withs">${trouble.map(([w, k]) => `<span>${esc(w)}${k > 1 ? ` · ${k}` : ''}</span>`).join('')}</div><p class="small kick">From your last readings aloud. Find their sounds below.</p></section>` : ''}
       <div class="chips">${b.parts.map((p, i) => `<a href="#book/${b.id}" data-a="jump" data-i="${i}">${esc(p.name)}</a>`).join('')}</div>
-      ${b.parts.map((p, i) => `<section class="card" style="gap:0" id="part-${i}" data-c="${b.id}"><div style="padding-bottom:4px"><h2>${esc(p.name)}</h2><p class="small kick">${esc(p.note)}</p></div><div class="lst days">${p.units.map(u => { n++; const st = P['b.' + u.id]; return `<a href="#unit/${u.id}"><span class="dn">${n}</span><div class="grow"><b>${esc(u.title)}</b>${actOf(u.id) ? '<div class="small kick">With a conversation to act out</div>' : ''}</div>${st ? `<span class="okt">${UI.check}</span>` : ''}</a>`; }).join('')}</div></section>`).join('')}`, {
+      ${b.parts.map((p, i) => `<section class="card" style="gap:0" id="part-${i}" data-c="${b.id}"><div style="padding-bottom:4px"><h2>${esc(p.name)}</h2><p class="small kick">${esc(p.note)}</p></div><div class="lst days">${p.units.map(u => { n++; const st = P['b.' + u.id]; return `<a href="#unit/${u.id}"><span class="dn">${n}</span><div class="grow"><b>${esc(u.title)}</b></div>${st ? `<span class="okt">${UI.check}</span>` : ''}</a>`; }).join('')}</div></section>`).join('')}`, {
       jump: t => { const el = $('part-' + t.dataset.i); if (el) el.scrollIntoView({ behavior: reduced() ? 'auto' : 'smooth', block: 'start' }); },
     });
     return true;
