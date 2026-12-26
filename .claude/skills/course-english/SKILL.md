@@ -317,3 +317,14 @@ Owner's bar: best-in-industry content, or he takes a paid course. Ten reviewers 
 - No dated pressure ("this week", "today") outside a story scene.
 - After a sweep that touches story text, run the check: a paragraph has a word range and a point a sentence limit, and both moved when "percent" became "per cent".
 
+## The Words page (2026-12-26, v42)
+
+The owner knows basic English, skips days, and did not want to go two levels down to find a word. So: no day plan, no sets to open.
+- **Two lists** in `js/vocab.js` (`EN.VOCAB`): Words (743) and Phrases (237: phrases, idioms, Indian habits, slang). An entry is `<word id>|<topic><level>`; its order is the order "Next 5" gives. The words themselves are in `js/bank.js`. A bank word left out of the lists (basic words, tech terms used at work) is not shown, but is **never deleted**: saved progress on it stays and it still comes back in reviews.
+- **Routes**: `#words`, `#words/phrases`, `#words/next/<list>`, `#words/w/<id>` (search results open here). `#words/s/<set>`, `#words/plan` and `#flash/<set>` redirect to `#words`.
+- **Next 5** (`viewNext`): five new words under the chosen filters. Meet (`EN.meetItem`), choose the word that fits a new sentence (`EN.useItem`), write one true sentence (note `vs.<id>`). A word is saved at its first answer, so stopping loses nothing.
+- **"I know it"** is `w.<id>` with `kn: 1, r: true, n: null`: never asked. Reviews now rotate three questions (`r3` is the second example).
+- **Adding a word**: put it in a set in `bank.js` (two examples, the first with the word in it), then its id in `vocab.js`. `check.js` tests both of its questions.
+- **Too simple is a fault**: "responsible", "temporary", "whether" and "suggest" were rejected by the owner.
+
+**Saving.** Home shows a red bar while progress is only in this browser (`savedHtml`). Until v42 nothing said so, and the owner studied for days at a local address with no key and no database. The course list page has "Move your progress": `EH.sync.saveFile` / `loadFile` carry progress between addresses; loading only adds or takes the copy touched last.

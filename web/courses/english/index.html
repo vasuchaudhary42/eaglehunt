@@ -157,6 +157,17 @@ body[data-mode="session"] .en{padding-bottom:calc(24px + env(safe-area-inset-bot
 .gend{align-items:center;text-align:center}.gscore{font-size:64px;font-weight:700;line-height:1}
 .gmiss{display:flex;flex-direction:column;gap:4px;text-align:left;width:100%}
 body[data-mode="game"] .tabs{display:none}
+/* the Words page */
+.vtabs{display:grid;grid-template-columns:1fr 1fr;gap:4px;padding:4px;background:var(--surface);border:1px solid var(--line);border-radius:14px}
+.vtabs a{min-height:44px;display:grid;place-items:center;border-radius:10px;color:var(--ink);text-decoration:none}.vtabs a[aria-current]{background:var(--p1);color:var(--onp1);font-weight:700}
+.vf{display:flex;flex-wrap:wrap;gap:8px}.vf select{flex:1 1 140px}
+.vf button{min-height:44px;border:2px solid var(--line);border-radius:999px;background:var(--surface);color:var(--ink);font:inherit;font-size:15.5px;padding:4px 14px;cursor:pointer}.vf button[aria-pressed=true]{border-color:var(--p1);background:var(--t1);font-weight:700}
+.vl{padding:0!important;gap:0!important;overflow:hidden}.vl>div+div{border-top:1px solid var(--line)}
+.vr{display:grid;grid-template-columns:22px minmax(0,1fr) auto;gap:10px;align-items:center;width:100%;min-height:58px;text-align:left;background:none;border:0;padding:9px 14px;font:inherit;color:var(--ink);cursor:pointer}
+.vr b,.vr i{display:block}.vr i{font-style:normal;font-size:15px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.vd{width:20px;height:20px;border:2px solid var(--muted);border-radius:50%;display:grid;place-items:center}.vd svg{width:13px;height:13px;stroke-width:3.5}.vd.learn{border-color:var(--p1);background:linear-gradient(90deg,var(--p1) 50%,transparent 50%)}.vd.know{border-color:var(--good);background:var(--good);color:#fff}
+.vo{padding:0 14px 14px 46px;display:flex;flex-direction:column;gap:8px}.vo p{margin:0}
+.savebar{display:flex;flex-wrap:wrap;align-items:center;gap:4px 12px;border:2px solid var(--bad);background:var(--tb);border-radius:14px;padding:10px 14px}.savebar p{margin:0;flex:1 1 220px}.savebar a{font-weight:700;color:var(--ink);min-height:44px;display:inline-flex;align-items:center}
 @media (prefers-reduced-motion:reduce){.pop,.slide,.shake{animation:none}.segs i.now::after{transition:none}}
 .bw{display:flex;flex-direction:column;gap:6px;padding:12px 0;border-top:1px solid var(--line);scroll-margin-top:70px}
 .bw:first-of-type{border-top:0}
@@ -586,6 +597,7 @@ span.ex,div.fx-r{cursor:text}span.ex:hover{color:inherit}
 <script src="js/timelines.js"></script>
 <script src="js/grammar.js"></script>
 <script src="js/bank.js"></script>
+<script src="js/vocab.js"></script>
 <script src="js/lists.js"></script>
 <script src="js/passages.js"></script>
 <script src="js/books.js"></script>

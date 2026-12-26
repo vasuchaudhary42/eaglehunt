@@ -90,7 +90,7 @@
       switch (x.t) {
         case 'choose':
           // The options are shown in a fixed, per-question shuffled order, so the place of the answer gives nothing away.
-          return `<div class="q">${qHtml(x.q)}</div><div class="opts${x.options.every(s => s.length <= 9) ? ' side' : ''}">${EN.shuffle(x.options, x.id || x.q).map(k => `<button type="button" class="opt${mark(k)}" data-a="opt" data-i="${k}"${dis()}>${esc(x.options[k])}</button>`).join('')}</div>`;
+          return `<div class="q">${qHtml(x.q)}</div><div class="opts${x.options.length < 4 && x.options.every(s => s.length <= 9) ? ' side' : ''}">${EN.shuffle(x.options, x.id || x.q).map(k => `<button type="button" class="opt${mark(k)}" data-a="opt" data-i="${k}"${dis()}>${esc(x.options[k])}</button>`).join('')}</div>`;
         case 'hear':
           return `<h2>Which word do you hear?</h2><div class="rowx"><button type="button" class="round big" data-a="hear" aria-label="Play the word again">${ICON.play}</button><div class="opts side grow">${x.options.map((s, k) => `<button type="button" class="opt${mark(k)}" data-a="opt" data-i="${k}"${dis()}>${esc(s)}</button>`).join('')}</div></div>`;
         case 'stress':
@@ -1659,68 +1659,106 @@
 
   /* The Words tab: the word bank (js/bank.js) and the words in review. A word that is started, in a day lesson or here, is the
      unit w.<id> and returns in the warm-up. */
-  const BANKL = () => (EN.BANK_DATA ? EN.BANK_DATA.lists : []);
   const wst = id => { const st = P['w.' + id]; return st && st.s ? st : null; };
   const sayActs = { sayT: t => A.speak(t.dataset.t), hearW: t => A.speak(t.dataset.t, { model: true }) };
   const TAGS = { Easy: 'Easy', Medium: 'Medium', Hard: 'Hard', ok: 'fine at work', casual: 'friends only', avoid: 'not at work' };
-  function bankWordHtml(w) {
-    const st = wst(w.id), state = st ? (st.r ? '<span class="tag ok">mastered</span>' : '<span class="tag on">learning</span>') : '';
-    const tap = (t, cls) => `<button type="button" class="${cls}" data-a="sayT" data-t="${esc(t)}">${esc(t)}</button>`;
-    const head = `<div class="bwh"><button type="button" class="bww" data-a="hearW" data-t="${esc(w.say && w.list === 'global' ? w.say : w.w)}">${w.list === 'global' ? `<span class="hab">${esc(w.w)}</span> → ${esc(w.say)}` : esc(w.w)}</button><span class="small kick">${w.list === 'global' ? '' : esc(w.pos)}${w.pr ? ` · ${esc(w.pr)}` : ''}</span><span class="grow"></span>${w.lv || w.use ? `<span class="tag">${TAGS[w.lv || w.use]}</span>` : ''}${state}</div>`;
-    return `<div class="bw" id="w-${w.id}">${head}<p>${esc(w.m)}</p>${w.list === 'global' ? `<span class="small kick">The habit: ${esc(w.wrong)}</span>` : ''}<div class="exs">${w.ex.map(e => tap(e, 'exb')).join('')}</div>${w.note ? `<p class="small kick">${esc(w.note)}</p>` : ''}${w.lesson ? `<p class="small kick">Taught in <a href="#day/${w.lesson}">lesson ${w.lesson}</a>.</p>` : ''}</div>`;
-  }
-  // The key to the respelling hints (WENZ-day) used by the passages and the word bank. One tap to open; closed by default.
-  const PR_KEY = '<details class="prkey"><summary>How to read the sound hints</summary><p class="small"><b>CAPITALS</b> are the strong part. <b>uh</b> is the weak vowel in "about". <b>UR</b> is the vowel in "work". <b>U</b> is the vowel in "cup". <b>uu</b> is the vowel in "good". <b>dh</b> is the buzzing th in "this". There is no r after a vowel: "car" is KAH.</p></details>';
-  function viewSet(id) {
-    const L = BANKL().find(l => l.sets.some(x => x.id === id)); if (!L) return false;
-    const k = L.sets.findIndex(x => x.id === id), set = L.sets[k], prev = L.sets[k - 1], nxt = L.sets[k + 1];
-    const mine = set.words.filter(w => !w.lesson), fresh = mine.filter(w => !wst(w.id)), started = mine.length - fresh.length;
-    const ROUND = 8;
-    paint(`<div data-c="words"><p class="kick">${esc(L.name)} · set ${k + 1} of ${L.sets.length} · ${started} of ${mine.length} started</p><h1>${esc(set.name)}</h1></div>
-      ${set.why ? why1(set.why, 'words') : ''}
-      <div id="run">${fresh.length ? `<button type="button" class="btn" data-a="learn">Learn the next ${Math.min(ROUND, fresh.length)} words</button>` : '<p class="msg good">Every word of this set is in your reviews. They come back after 1, 3, 7, 14 and 30 days.</p>'}<a class="btn ghost" href="#flash/${set.id}">${UI.cards} Flashcards of this set</a></div>
-      <p class="small kick">Tap a word or a sentence to hear it. Say each sentence aloud once: a word is yours only after you have said it.</p>${set.words.some(w => w.pr) ? PR_KEY : ''}
-      <section class="card bwl" style="gap:0">${set.words.map(bankWordHtml).join('')}</section>
-      <div class="two">${prev ? `<a class="btn ghost" href="#words/s/${prev.id}">Back: ${esc(prev.name)}</a>` : '<span></span>'}${nxt ? `<a class="btn ghost" href="#words/s/${nxt.id}">Next: ${esc(nxt.name)}</a>` : '<span></span>'}</div>`, Object.assign({
-      learn: () => {
-        const batch = set.words.filter(w => !w.lesson && !wst(w.id)).slice(0, ROUND), t0 = Date.now();
-        if (!batch.length) return;
-        $('run').innerHTML = `<section class="card" style="gap:0"><h2 style="padding-bottom:8px">Read these ${batch.length} first</h2>${batch.map(bankWordHtml).join('')}</section><button type="button" class="btn" data-a="quiz">I have read them aloud. Test me</button>`;
-        ACT.quiz = () => {
-          RUN = Runner($('run'), batch.map(w => w.review[0]).concat(batch.map(w => w.review[1])), {
-            label: 'Question', src: 'word', again: true,
-            onEnd: r => {
-              RUN = null;
-              batch.forEach(w => { P['w.' + w.id] = R.start(P['w.' + w.id], today()); });
-              const mins = Math.max(1, Math.round((Date.now() - t0) / 60000));
-              saveP(); logIt({ slug: 'v.' + set.id, k: 'words', mins, right: r.right, total: r.total });
-              $('run').innerHTML = `<p class="msg good"><b>${r.right} of ${r.total}</b> right the first time. These ${batch.length} words are now in your reviews and come back in a day or two.</p><a class="btn" href="#words/s/${set.id}" data-a="again">Continue</a>`;
-            },
-          });
-          $('run').scrollIntoView({ behavior: 'smooth', block: 'start' });
-        };
-        $('run').scrollIntoView({ behavior: 'smooth', block: 'start' });
-      },
-      again: () => { setTimeout(route, 0); },
-    }, sayActs));
-    return true;
-  }
-  // Every word the course teaches (lesson words and the bank), and how many are started: one figure everywhere.
-  const wordTotals = () => ({ all: Object.keys(EN.WORDS).length, started: Object.keys(EN.WORDS).filter(id => wst(id)).length });
-  const nextSet = () => { for (const l of BANKL()) for (const x of l.sets) if (x.words.some(w => !w.lesson && !wst(w.id))) return { l, x }; return null; };
+  /* The Words page (2026-12-26, the owner's request): two lists with filters, like a coding practice site, and "Next 5" on
+     demand. No days: five words whenever the learner asks. The lists are js/vocab.js; the words are js/bank.js.
+     A word is new, learning (w.<id> in reviews) or known (w.<id> with kn: 1, never asked). Filters live in VF until the page is closed. */
+  const VOC = () => EN.VOCAB || [], LV = { 1: 'Must know', 2: 'Useful', 3: 'Advanced' };
+  const VF = { words: { lv: 1, tp: -1, st: '', q: '', n: 40, open: '' }, phrases: { lv: 1, tp: -1, st: '', q: '', n: 40, open: '' } };
+  const vState = id => { const st = wst(id); return !st ? 'new' : st.kn || st.r ? 'know' : 'learn'; };
+  const vMean = w => { const t = String(w.m || w.means || ''); return w.list === 'global' ? `Say "${w.say}". ${t}` : t; };
+  const vHits = (l, any) => {
+    const f = VF[l.id], q = f.q.trim().toLowerCase();
+    const out = l.items.map(x => Object.assign({ w: EN.word(x.id) }, x)).filter(x => x.w && (q ? x.w.w.toLowerCase().includes(q) || vMean(x.w).toLowerCase().includes(q) : !f.lv || x.level === f.lv) && (f.tp < 0 || x.topic === f.tp) && (any || !f.st || vState(x.id) === f.st));
+    return q ? out.sort((a, b) => b.w.w.toLowerCase().startsWith(q) - a.w.w.toLowerCase().startsWith(q)) : out;
+  };
+  // The next five new words under the filters chosen; when that choice is used up, the next ones of the whole list.
+  const vNext = l => { const a = vHits(l, true).filter(x => vState(x.id) === 'new'); return (a.length ? a : l.items.map(x => Object.assign({ w: EN.word(x.id) }, x)).filter(x => x.w && vState(x.id) === 'new')).slice(0, 5); };
+  const wordTotals = () => { const ids = VOC().flatMap(l => l.items); return { all: ids.length, started: ids.filter(x => wst(x.id)).length }; };
+  const vNote = id => noteOf('vs.' + id);
   function viewWords(a, b) {
-    if (a === 's' && viewSet(b)) return;
-    if (a === 'plan' || a === 's') { location.replace('#words'); return; }       // the old day plan; an unknown set
-    const list = Object.values(EN.WORDS).filter(w => wst(w.id)).sort((x, y) => (x.day || 999) - (y.day || 999) || x.w.localeCompare(y.w));
-    const lists = BANKL(), wt = wordTotals(), ns = nextSet();
-    const when = st => (st.r ? 'mastered' : R.isDue(st, today()) ? 'due for review' : `next review ${fmtDay(st.n)}`);
-    paint(`<div data-c="words"><p class="kick">${wt.started.toLocaleString()} of ${wt.all.toLocaleString()} words started</p><h1>Words</h1></div>
-      <p class="small kick">Eight lists, from the most useful for your career to the least. Open a set, read it aloud, then learn it 8 words at a time. Started words come back in your reviews.</p>
-      ${ns ? `<div class="stepz">${stepRow('words', UI.words, `Learn the next 8: ${ns.x.name}`, ns.l.name, `#words/s/${ns.x.id}`)}</div>` : ''}
-      ${list.length ? `<details class="grp" data-c="words"><summary><span class="grow">My words</span><span class="kick">${list.length} started</span></summary><div>${list.map(w => `<details class="more"><summary><span class="grow">${esc(w.w)}</span><span class="kick" style="font-weight:400">${when(wst(w.id))}</span></summary><div>${w.bank ? bankWordHtml(w) : wordHtml(w)}</div></details>`).join('')}</div></details>` : ''}
-      <div class="sec"><h2>The word bank</h2></div>
-      ${lists.map(l => { const mineAll = l.sets.flatMap(x => x.words.filter(w => !w.lesson)), nAll = mineAll.filter(w => wst(w.id)).length; return `<details class="grp" data-c="words"><summary><span class="grow">${esc(l.name)}</span>${l.sets.length && nAll === mineAll.length ? `<span class="okt">${UI.check}</span>` : `<span class="kick">${nAll ? `${nAll} of ${mineAll.length}` : `${l.sets.length} sets`}</span>`}</summary><p class="small kick" style="margin:0 0 4px">${esc(l.about)}</p><div class="lst">${l.sets.length ? l.sets.map(x => { const mine = x.words.filter(w => !w.lesson), n = mine.filter(w => wst(w.id)).length; return `<a href="#words/s/${x.id}"><div class="grow"><b>${esc(x.name)}</b><div class="small kick">${x.words.length} ${l.id === 'phrases' ? 'phrases' : 'words'}${n && n < mine.length ? ` · ${n} started` : ''}</div></div>${n && n === mine.length ? `<span class="okt">${UI.check}</span>` : `<span class="chev">${UI.chev}</span>`}</a>`; }).join('') : '<div><div class="grow"><b class="kick">Being written</b></div><span class="tag">coming</span></div>'}</div></details>`; }).join('')}`, Object.assign({}, wordActs, sayActs));
-    drawBeats();
+    if (a === 'next') { viewNext(VOC().find(l => l.id === b) || VOC()[0]); return; }
+    if (a === 'w') { const l = VOC().find(x => x.items.some(y => y.id === b)); if (l) { Object.assign(VF[l.id], { lv: 0, tp: -1, st: '', q: EN.word(b).w, n: 40, open: b }); location.replace(l.id === 'words' ? '#words' : '#words/' + l.id); return; } }
+    if (a && !VOC().some(l => l.id === a && l.id !== 'words')) { location.replace('#words'); return; }      // old links to sets and plans
+    const l = VOC().find(x => x.id === (a || 'words')), f = VF[l.id], many = l.id;
+    const row = x => {
+      const s = vState(x.id), o = f.open === x.id, w = x.w, mine = vNote(x.id);
+      return `<div><button type="button" class="vr" data-a="open" data-w="${x.id}" aria-expanded="${o}"><span class="vd ${s}" role="img" aria-label="${s === 'know' ? 'I know it' : s === 'learn' ? 'Learning' : 'New'}">${s === 'know' ? UI.check : ''}</span><span><b>${esc(w.w)}</b>${o ? '' : `<i>${esc(vMean(w))}</i>`}</span><span class="small kick">${esc(l.topics[x.topic])}</span></button>
+        ${o ? `<div class="vo"><p>${esc(EN.cap(vMean(w)))}</p>${w.ex.map(e => `<p>"${esc(e)}"</p>`).join('')}${w.use ? `<p class="small kick">${esc(EN.cap(TAGS[w.use]))}</p>` : ''}${w.note ? `<p class="small kick">${esc(w.note)}</p>` : ''}${w.pr ? `<p class="small kick">Sound: ${esc(w.pr)}</p>` : ''}${mine ? `<p class="small"><b>Yours:</b> ${esc(mine)}</p>` : ''}<div class="vf"><button type="button" data-a="set" data-s="learn" aria-pressed="${s === 'learn'}">Learn it</button><button type="button" data-a="set" data-s="know" aria-pressed="${s === 'know'}">I know it</button></div></div>` : ''}</div>`;
+    };
+    const rows = () => {
+      const h = vHits(l);
+      return `<p class="small kick" role="status" style="margin:0">${n0(h.length)} ${h.length === 1 ? l.one : many}${f.q.trim() ? ' found in all levels' : ''}</p>${h.length ? `<section class="card vl">${h.slice(0, f.n).map(row).join('')}</section>${h.length > f.n ? '<button type="button" class="btn ghost" data-a="more">Show more</button>' : ''}` : '<p class="msg">Nothing fits. Change a filter or the search.</p>'}`;
+    };
+    const nx = () => { const n = vNext(l), due = dueCount(); return `${n.length ? `<a class="btn" href="#words/next/${l.id}">Next ${n.length} ${n.length === 1 ? l.one : many}</a>` : `<p class="msg good">You have started every ${l.one} in this list.</p>`}${due ? `<button type="button" class="btn ghost" data-a="review">Review ${n0(Math.min(due, REV_RUN))} from before</button>` : ''}`; };
+    const list = id => { $('vrows').innerHTML = rows(); $('vnext').innerHTML = nx(); if (id) { const e = view.querySelector(`.vr[data-w="${id}"]`); if (e) e.focus({ preventScroll: true }); } };
+    const know = l.items.filter(x => wst(x.id)).length;
+    paint(`<div data-c="words"><p class="kick">${n0(know)} of ${n0(l.items.length)} started</p><h1>${esc(l.name)}</h1></div>
+      <nav class="vtabs" aria-label="Lists">${VOC().map(x => `<a href="${x.id === 'words' ? '#words' : '#words/' + x.id}"${x === l ? ' aria-current="page"' : ''}>${esc(x.name)}</a>`).join('')}</nav>
+      <p class="small kick" style="margin:0">${esc(l.about)}</p>
+      <div id="vnext" style="display:flex;flex-direction:column;gap:8px">${nx()}</div>
+      <input class="inp wide" id="vq" type="search" placeholder="Search a ${l.one} or a meaning" aria-label="Search" value="${esc(f.q)}" ${NOFIX}>
+      <div class="vf" role="group" aria-label="Level">${[1, 2, 3, 0].map(k => `<button type="button" data-a="lv" data-k="${k}" aria-pressed="${f.lv === k}">${k ? LV[k] : 'All'}</button>`).join('')}</div>
+      <div class="vf"><select class="inp" id="vtp" aria-label="Topic"><option value="-1">${l.id === 'words' ? 'All topics' : 'All types'}</option>${l.topics.map((t, k) => `<option value="${k}"${f.tp === k ? ' selected' : ''}>${esc(t)}</option>`).join('')}</select><select class="inp" id="vst" aria-label="Status">${[['', 'Any status'], ['new', 'New'], ['learn', 'Learning'], ['know', 'I know it']].map(([k, t]) => `<option value="${k}"${f.st === k ? ' selected' : ''}>${t}</option>`).join('')}</select></div>
+      <div id="vrows" data-c="words" style="display:flex;flex-direction:column;gap:10px">${rows()}</div>`, {
+      review: () => startReview(),
+      lv: t => { f.lv = Number(t.dataset.k); f.n = 40; f.open = ''; view.querySelectorAll('[data-a="lv"]').forEach(e => e.setAttribute('aria-pressed', String(e === t))); list(); },
+      more: () => { f.n += 40; list(); },
+      open: t => { const id = t.dataset.w; f.open = f.open === id ? '' : id; list(id); },
+      set: t => {
+        const id = f.open, to = t.dataset.s, st = wst(id), on = vState(id) === to;
+        if (on && !(st.l || st.v)) delete P['w.' + id];                              // only marked here, never reviewed: back to new
+        else if (to === 'know' && !on) P['w.' + id] = Object.assign(st || {}, { s: true, d: (st && st.d) || today(), r: true, v: (st && st.v) || 0, n: null, kn: 1 });
+        else { const x = R.start(st, today()); delete x.kn; P['w.' + id] = x; }
+        saveP(); list(id);
+      },
+    });
+    $('vq').addEventListener('input', e => { f.q = e.target.value; f.n = 40; f.open = ''; list(); });
+    $('vtp').addEventListener('change', e => { f.tp = Number(e.target.value); f.n = 40; f.open = ''; list(); });
+    $('vst').addEventListener('change', e => { f.st = e.target.value; f.n = 40; f.open = ''; list(); });
+  }
+  // Five words: meet each in a sentence and choose its meaning (it is saved at once, so stopping loses nothing), then fill
+  // new sentences, then write one true sentence. "Next 5" at the end gives five more.
+  function viewNext(l) {
+    const five = vNext(l), t0 = Date.now(), back = l.id === 'words' ? '#words' : '#words/' + l.id;
+    if (!five.length) { location.replace(back); return; }
+    const ws = five.map(x => x.w), many = ws.length === 1 ? l.one : l.id; let right = 0, total = 0;
+    const head = (k, t) => `<p class="kick">Part ${k} of 3</p><h1>${t}</h1>`;
+    const run = (items, meet, end) => { RUN = Runner($('run'), items, {
+      label: 'Question', src: 'word', again: true,
+      onItem: (it, ok) => { const id = it.id.split('.')[1]; total++; if (ok) right++; if (meet && !wst(id)) P['w.' + id] = R.start(null, today()); saveP(); },
+      onEnd: () => { RUN = null; end(); window.scrollTo(0, 0); },
+    }); };
+    const say = () => {
+      $('vh').innerHTML = head(3, 'Make one true for you');
+      $('run').innerHTML = `<section class="card"><p style="margin:0">Write one sentence about your own life with any of these. Then say it aloud.</p><div class="withs">${ws.map(w => `<span>${esc(w.list === 'global' ? w.say : w.w)}</span>`).join('')}</div><textarea class="inp wide" id="mine" rows="3" aria-label="Your sentence" ${NOFIX}></textarea></section><button type="button" class="btn" data-a="mineOk">Save and finish</button><button type="button" class="link" data-a="skip">Skip</button>`;
+    };
+    const done = text => {
+      const mins = Math.max(1, Math.min(60, Math.round((Date.now() - t0) / 60000)));
+      logIt({ slug: 'v.' + l.id, k: 'words', mins, right, total });
+      const more = vNext(l).length;
+      paint(`<div data-c="words"><p class="kick">${right} of ${total} right</p><h1>${ws.length} ${many} done</h1></div>
+        ${text ? `<section class="card"><p class="kick" style="margin:0">Your sentence</p><p style="margin:0"><b>${esc(text)}</b></p></section>` : ''}
+        <section class="card"><div class="lst">${ws.map(w => `<div><div class="grow"><b>${esc(w.w)}</b><div class="small kick">${esc(vMean(w))}</div></div></div>`).join('')}</div></section>
+        ${more ? `<button type="button" class="btn" data-a="more">Next ${more} ${more === 1 ? l.one : l.id}</button>` : ''}<a class="btn ghost" href="${back}">Back to the list</a>
+        <p class="small kick">They come back in your reviews, in other sentences. If you skip some days, they wait for you.</p>`, { more: () => { viewNext(l); window.scrollTo(0, 0); } });
+      window.scrollTo(0, 0);
+    };
+    paint(`<div data-c="words" id="vh">${head(1, `Meet ${ws.length} ${many}`)}</div><div id="run" style="display:flex;flex-direction:column;gap:12px"></div>`, {
+      skip: () => done(''),
+      mineOk: () => {
+        const v = $('mine').value.trim().slice(0, 300); if (!v) { $('mine').focus(); toast('Write a sentence, or tap Skip'); return; }
+        const w = ws.find(x => v.toLowerCase().includes((x.f || x.w).toLowerCase()) || v.toLowerCase().includes((x.list === 'global' ? x.say : x.w).toLowerCase().replace(/[ .?!,]+$/, ''))) || ws[0];
+        setNote('vs.' + w.id, v); done(v);
+      },
+    });
+    run(ws.map(EN.meetItem), true, () => {
+      $('vh').innerHTML = head(2, 'Which one fits?');
+      const items = ws.map(w => EN.useItem(w, ws)).filter(Boolean);
+      run(EN.shuffle(items, ws[0].id).map(k => items[k]), false, say);
+    });
   }
 
   function myResults() {
@@ -2187,22 +2225,32 @@ ${!s.simple ? `      <section class="card"><h2>Word check</h2>
       ${due ? `<button type="button" class="btn ghost" data-a="review">Review ${plural(due, 'answer')} from before</button>` : ''}
       <section class="card" data-c="grammar"><h2>Your ${l.length} topics</h2><div class="lst">${l.map((t, k) => { const y = coreLeft(t), g = EN.grSteps(P, t); return `<a href="#grammar/t/${t.id}"><span class="dn">${k + 1}</span><div class="grow"><b>${esc(tName(t))}</b><div class="small kick">${esc(t.title)}</div></div>${!y ? `<span class="okt">${UI.check}</span>` : g.count ? `<span class="small kick">${y.k === 'step' ? `${g.count} of ${g.n}` : y.k === 'practice' ? 'Practise' : 'Say it'}</span>` : `<span class="chev">${UI.chev}</span>`}</a>`; }).join('')}</div></section>`, { review: () => startReview() });
   }
+  // Where the progress is kept, said plainly: a red bar while it is only in this browser or the last send failed.
+  const savedHtml = () => {
+    const Y = self.EH && EH.sync; if (!Y) return '';
+    const st = Y.status(), bar1 = (t, l) => `<div class="savebar"><p>${t}</p><a href="../../index.html#sync">${l}</a></div>`;
+    if (!Y.connected() || st.state === 'badkey') return bar1(st.state === 'badkey' ? '<b>Not saved online.</b> Your access key was refused.' : '<b>Not saved online.</b> Your progress is only in this browser.', 'Turn on saving');
+    if (st.state === 'error') return bar1(`<b>Not saved online.</b> ${esc(st.error || '')}`, 'Open');
+    if (st.state === 'offline') return '<p class="small kick" style="margin:0">Offline. Your progress is kept here and sent later.</p>';
+    return `<p class="small kick" style="margin:0">${st.last ? 'Saved online.' : 'Saving online...'}</p>`;
+  };
+  if (self.EH && EH.sync) EH.sync.on(() => { const b = $('saved'); if (b) b.innerHTML = savedHtml(); });
   function viewHome() {
     if (simple()) { viewSimple(); return; }
     const x = nextThing(), info = thingInfo(x), c = EN.counts(P, today()), due = dueCount(), n = EN.currentDay(P), hour = new Date().getHours(), name = noteOf('l.name').split(' ')[0];
     const skipK = SKIP_KEY(x), lastDone = n === null ? EN.TOTAL_DAYS : n - 1, shortDay = lastDone >= 1 && EN.day(lastDone) ? lastDone : null, waiting = c.bank + c.words - c.mastered;
     // A first-time learner sees one thing: the first step. The tiles appear once there is something to review or shorten.
     const fresh = !c.days && !due && !waiting;
-    paint(`<p class="kick">${hour < 12 ? 'Good morning' : hour < 17 ? 'Good afternoon' : 'Good evening'}${name ? ', ' + esc(name) : ''}</p>
+    paint(`<p class="kick">${hour < 12 ? 'Good morning' : hour < 17 ? 'Good afternoon' : 'Good evening'}${name ? ', ' + esc(name) : ''}</p><div id="saved">${savedHtml()}</div>
       <section class="hero" data-c="${info.c}"><p class="hk">${esc(info.kick)}</p><h1>${esc(info.title)}</h1><p class="hs">${esc(info.sub)}</p>
         ${LESSONS && c.days ? `<div class="hbar" role="img" aria-label="${c.days} of ${EN.TOTAL_DAYS} lessons done"><i style="width:${Math.max(1, Math.round(c.days / EN.TOTAL_DAYS * 100))}%"></i></div><p class="hs sm">${c.days} of ${EN.TOTAL_DAYS} lessons done</p>` : ''}
         ${nextBtn(x)}${skipK ? `<button type="button" class="hskip" data-a="skipThing" data-s="${skipK}">${x.k === 'diag' ? 'Skip it, start lesson 1' : 'Skip for now'}</button>` : ''}</section>
       ${LESSONS ? '' : againRow(sayAgain())}
       ${fresh ? '' : `<div class="duo">
         <button type="button" class="tile2" data-c="practice" data-a="review"${due ? '' : ' aria-disabled="true"'}><span class="ic">${UI.practice}</span><b>Review</b><span class="big">${n0(due)}</span><span>${due ? `due now${due > REV_RUN ? ` · ${REV_RUN} at a time` : ''}` : waiting ? `Nothing due now. ${n0(waiting)} waiting for later.` : 'Nothing due'}</span></button>
-        ${!LESSONS ? `<a class="tile2" data-c="grammar" href="#grammar" style="text-decoration:none"><span class="ic">${UI.grammar}</span><b>Grammar</b><span>One topic, one step at a time</span></a>` : `<button type="button" class="tile2" data-c="read" data-a="short"><span class="ic">${UI.clock}</span><b>Only 10 minutes?</b><span>${shortDay ? `Review, then read and say lesson ${shortDay} again` : 'A short review'}</span></button>`}
+        ${!LESSONS ? `<a class="tile2" data-c="words" href="#words/next/words" style="text-decoration:none"><span class="ic">${UI.words}</span><b>Next 5 words</b><span>Any time you want, about 5 minutes</span></a>` : `<button type="button" class="tile2" data-c="read" data-a="short"><span class="ic">${UI.clock}</span><b>Only 10 minutes?</b><span>${shortDay ? `Review, then read and say lesson ${shortDay} again` : 'A short review'}</span></button>`}
       </div>`}
-      <div class="quiets">${LESSONS ? `<a class="quiet" href="#path">All lessons ${UI.chev}</a>` : `<a class="quiet" href="#book/speaking">All speaking units ${UI.chev}</a>`}${LESSONS || fresh ? `<a class="quiet" href="#grammar">Grammar course ${UI.chev}</a>` : ''}</div>`, Object.assign(seqActs(), {
+      <div class="quiets">${LESSONS ? `<a class="quiet" href="#path">All lessons ${UI.chev}</a>` : `<a class="quiet" href="#book/speaking">All speaking units ${UI.chev}</a><a class="quiet" href="#words">All words ${UI.chev}</a>`}${LESSONS || fresh ? `<a class="quiet" href="#grammar">Grammar course ${UI.chev}</a>` : ''}</div>`, Object.assign(seqActs(), {
       review: () => { if (due) startReview(); else toast(waiting ? 'Nothing is due now. Each one comes back on its day.' : 'Nothing to review yet.'); },
       short: () => (shortDay ? startSession(shortDay, 'short') : startReview()),
     }));
@@ -2239,26 +2287,12 @@ ${!s.simple ? `      <section class="card"><h2>Word check</h2>
       review: () => startReview(),
     });
   }
-  function viewFlash(id) {
-    const set = BANKL().flatMap(l => l.sets).find(x => x.id === id); if (!set) { location.replace('#words'); return true; }
-    let i = 0, flip = false; const ws = set.words;
-    const card = () => { const w = ws[i]; return `<div class="fc${flip ? ' flip' : ''}" data-a="flip"><div class="fc-in"><div class="fc-f"><span class="kick">${esc(w.pos)}${w.pr ? ' · ' + esc(w.pr) : ''}</span><h2>${esc(w.w)}</h2><span class="small kick">Say what it means, then tap to turn</span></div><div class="fc-f b"><p><b>${esc(w.m)}</b></p><p class="small">${esc(w.ex[0])}</p>${w.note ? `<p class="small kick">${esc(w.note)}</p>` : ''}</div></div></div>
-      <div class="rowx"><button type="button" class="btn ghost" style="flex:1" data-a="prev"${i ? '' : ' disabled'}>Back</button><button type="button" class="round line" data-a="hear" aria-label="Hear the word">${ICON.play}</button><button type="button" class="btn" style="flex:1" data-a="next">${i === ws.length - 1 ? 'Finish' : 'Next'}</button></div>${bar(i + 1, ws.length)}<p class="small kick" style="text-align:center">${i + 1} of ${ws.length}</p>`; };
-    const draw = () => { $('fcb').innerHTML = card(); wake(); };
-    paint(`<div data-c="words"><p class="kick">Flashcards</p><h1>${esc(set.name)}</h1></div><div id="fcb" data-c="words" style="display:flex;flex-direction:column;gap:12px"></div><a class="btn ghost" href="#words/s/${set.id}">The whole set</a>`, {
-      flip: () => { flip = !flip; view.querySelector('.fc').classList.toggle('flip', flip); },
-      hear: () => A.speak(ws[i].w, { model: true }),
-      prev: () => { if (i) { i--; flip = false; draw(); } },
-      next: () => { if (i === ws.length - 1) { location.hash = `#words/s/${set.id}`; return; } i++; flip = false; draw(); },
-    });
-    draw(); return true;
-  }
   function viewFind(q) {
     const term = decodeURIComponent(q || '').trim(), t = term.toLowerCase(), hit = s => String(s || '').toLowerCase().includes(t), out = [];
     if (t.length >= 2) {
       Object.keys(GR().terms).forEach(k => { if (k.includes(t) || (t.endsWith('s') && k === t.slice(0, -1))) out.push(['grammar', `#grammar/terms/${encodeURIComponent(k)}`, k, GR().terms[k], 'Grammar word']); });
       BOOKS().forEach(b => bUnits(b).forEach(u => { if (hit(u.title) || hit(u.why) || hit(u.goal)) out.push([b.id, `#unit/${u.id}`, u.title, u.goal, b.name]); }));
-      BANKL().forEach(l => l.sets.forEach(s => s.words.forEach(w => { if (hit(w.w) || (t.length > 3 && hit(w.m))) out.push(['words', `#words/s/${s.id}`, w.w, w.m, 'Word']); })));
+      VOC().forEach(l => l.items.map(x => EN.word(x.id)).filter(Boolean).forEach(w => { if (hit(w.w) || (t.length > 3 && hit(vMean(w)))) out.push(['words', `#words/w/${w.id}`, w.w, vMean(w), 'Word']); }));
       LISTS().forEach(l => { if (hit(l.name)) out.push(['lists', `#grammar/l/${l.id}`, l.name, l.about, 'List']); l.groups.forEach(g => g.rows.forEach(r => { if (r.slice(0, 2).some(c => c.toLowerCase().split(/[^a-z'-]+/).includes(t))) out.push(['lists', `#grammar/l/${l.id}`, r.slice(0, l.cols.length - 1).join(' · '), `${l.name}: ${r[r.length - 1]}`, 'List']); })); });
       (EN.PASSAGES || []).forEach(c => c.passages.forEach(x => { if (hit(x.title)) out.push(['read', `#read/p/${x.id}`, x.title, x.focus, 'Reading']); }));
       if (LESSONS) Object.values(EN.DAYS).forEach(d => { if (hit(d.title) || hit(d.pattern.name)) out.push(['lesson', `#day/${d.n}`, `Lesson ${d.n}: ${d.title}`, d.pattern.name, 'Lesson']); });
@@ -2625,7 +2659,7 @@ ${!s.simple ? `      <section class="card"><h2>Word check</h2>
       tabs(''); SCREEN[S.screens[S.i]](); window.scrollTo(0, 0); return;
     }
     // Old names still work: #today is Home, #more is Settings.
-    const V = { home: viewHome, today: viewHome, path: viewPath, day: () => viewDay(p[1]), read: () => viewRead(p[1], p[2]), words: () => viewWords(p[1], p[2]), progress: viewProgress, talk: () => viewTalk(p[1]), settings: viewSettings, more: viewSettings, play: () => viewPlay(p[1]), grammar: () => viewGrammar(p[1], p[2], p[3]), write: () => viewWrite(p[1]), first: viewFirst, library: viewLibrary, lists: viewLists, practice: viewPractice, book: () => viewBook(p[1]) || viewLibrary(), unit: () => viewUnit(p[1], p[2]) || viewLibrary(), flash: () => viewFlash(p[1]), find: () => viewFind(p[1]), diary: () => viewDiary(p[1]) || viewPractice(), mission: () => viewMission(p[1]) || viewPath(), interview: () => viewInterview(p[1]) || viewPractice() };
+    const V = { home: viewHome, today: viewHome, path: viewPath, day: () => viewDay(p[1]), read: () => viewRead(p[1], p[2]), words: () => viewWords(p[1], p[2]), progress: viewProgress, talk: () => viewTalk(p[1]), settings: viewSettings, more: viewSettings, play: () => viewPlay(p[1]), grammar: () => viewGrammar(p[1], p[2], p[3]), write: () => viewWrite(p[1]), first: viewFirst, library: viewLibrary, lists: viewLists, practice: viewPractice, book: () => viewBook(p[1]) || viewLibrary(), unit: () => viewUnit(p[1], p[2]) || viewLibrary(), flash: () => location.replace('#words'), find: () => viewFind(p[1]), diary: () => viewDiary(p[1]) || viewPractice(), mission: () => viewMission(p[1]) || viewPath(), interview: () => viewInterview(p[1]) || viewPractice() };
     const TAB = { home: 'home', today: 'home', first: 'progress', progress: 'progress', practice: 'practice', play: 'practice', settings: '', more: '', diary: 'practice', mission: 'library', interview: 'practice', talk: 'practice' };
     // In the simple course the big lists are not pages of their own: an old link to one of them opens Home.
     if (simple() && !p[1] && ['library', 'grammar', 'path', 'words', 'lists', 'read', 'practice', 'progress'].includes(p[0])) { location.replace('#home'); return; }
@@ -2634,7 +2668,7 @@ ${!s.simple ? `      <section class="card"><h2>Word check</h2>
     (V[p[0]] || viewHome)();
     if (location.hash.slice(1).split('/')[0] !== p[0] || document.body.dataset.mode) { /* redirected, or a game */ } else {
       const sub = Boolean(p[1]), LIB = ['#library', 'Library'], bk = p[0] === 'unit' && bookOf(p[1]);
-      const BACK = { path: LIB, lists: LIB, book: LIB, find: LIB, grammar: sub ? (p[1] === 'l' ? ['#lists', 'Lists'] : ['#grammar', 'Grammar']) : LIB, words: sub ? ['#words', 'Words'] : LIB, read: sub ? ['#read', 'Read aloud'] : LIB, talk: sub ? ['#talk', 'Talk partner'] : ['#practice', 'Practice'], unit: bk ? ['#book/' + bk.id, bk.name] : LIB, day: LESSONS ? ['#path', 'Lessons'] : LIB, write: LESSONS ? ['#path', 'Lessons'] : LIB, play: sub ? ['#play', 'Games'] : ['#practice', 'Practice'], flash: ['#words', 'Words'], settings: ['#home', 'Home'], more: ['#home', 'Home'], first: ['#progress', 'Progress'], diary: sub ? ['#diary', 'Voice diary'] : ['#practice', 'Practice'], mission: sub ? ['#mission', 'Missions'] : ['#progress', 'Progress'], interview: sub ? ['#interview', 'Mock interview'] : ['#practice', 'Practice'] }[p[0]];
+      const BACK = { path: LIB, lists: LIB, book: LIB, find: LIB, grammar: sub ? (p[1] === 'l' ? ['#lists', 'Lists'] : ['#grammar', 'Grammar']) : LIB, words: p[1] === 'next' ? (p[2] === 'phrases' ? ['#words/phrases', 'Phrases'] : ['#words', 'Words']) : LIB, read: sub ? ['#read', 'Read aloud'] : LIB, talk: sub ? ['#talk', 'Talk partner'] : ['#practice', 'Practice'], unit: bk ? ['#book/' + bk.id, bk.name] : LIB, day: LESSONS ? ['#path', 'Lessons'] : LIB, write: LESSONS ? ['#path', 'Lessons'] : LIB, play: sub ? ['#play', 'Games'] : ['#practice', 'Practice'], flash: ['#words', 'Words'], settings: ['#home', 'Home'], more: ['#home', 'Home'], first: ['#progress', 'Progress'], diary: sub ? ['#diary', 'Voice diary'] : ['#practice', 'Practice'], mission: sub ? ['#mission', 'Missions'] : ['#progress', 'Progress'], interview: sub ? ['#interview', 'Mock interview'] : ['#practice', 'Practice'] }[p[0]];
       if (BACK && simple()) { BACK[0] = '#home'; BACK[1] = 'Home'; }
       if (BACK) view.insertAdjacentHTML('afterbegin', `<a class="back" href="${BACK[0]}">${UI.chev}${esc(BACK[1])}</a>`);
     }

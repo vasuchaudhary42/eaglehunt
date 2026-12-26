@@ -41,6 +41,10 @@
   <p class="lede">Your study space for interview preparation. Pick a course. Your progress is saved on this device first, and online once sync is on.</p>
   <div class="courses" id="courses"></div>
   <section class="card sync" id="sync" aria-live="polite"></section>
+  <section class="card sync" id="move"><h2>Move your progress</h2>
+    <p class="muted">For example from your local site to the live one. Save a file there, then load it here. Loading adds to what you have and removes nothing.</p>
+    <div class="acts"><button class="chip" type="button" id="moveSave">Save a file</button><button class="chip" type="button" id="moveLoad">Load a file</button><input type="file" id="moveFile" accept=".json,application/json" hidden></div>
+    <div class="msg" id="moveMsg" role="status"></div></section>
   <div class="cards2"><section class="card sync" id="remind" aria-live="polite"></section><section class="card sync" id="install" hidden></section></div>
 </main>
 <script src="courses/registry.js"></script>
@@ -90,6 +94,18 @@ function renderSync() {
     e.target.disabled = false;
   });
   document.getElementById('syncOff').addEventListener('click', () => { S.disconnect(); renderSync(); });
+}
+{
+  const file = document.getElementById('moveFile'), msg = document.getElementById('moveMsg');
+  const tell = (t, bad) => { msg.className = `msg ${bad ? 'bad' : ''}`; msg.textContent = t; };
+  document.getElementById('moveSave').addEventListener('click', () => { S.saveFile(); tell('Saved: check your downloads.'); });
+  document.getElementById('moveLoad').addEventListener('click', () => file.click());
+  file.addEventListener('change', async () => {
+    const f = file.files[0]; if (!f) return;
+    try { const n = S.loadFile(await f.text()); tell(n ? `Added ${n.toLocaleString()} records.${S.connected() ? ' They are being sent online now.' : ' Turn on sync above to save them online.'}` : 'Nothing new in this file: you already have it all.'); }
+    catch (e) { tell(e.message, true); }
+    file.value = '';
+  });
 }
 S.on(() => renderRemind());
 S.on(st => { const msg = document.getElementById('syncMsg'); if (!msg || !S.connected() || st.state === 'badkey') { renderSync(); return; } msg.className = `msg ${st.state === 'error' || st.state === 'offline' ? 'bad' : ''}`; msg.textContent = say(st); });

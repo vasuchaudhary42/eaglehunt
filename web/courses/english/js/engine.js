@@ -910,7 +910,33 @@
     const use = norm(f).split(' ').length > 2 && words.length >= 4 && words.length <= 12
       ? Object.assign({ t: 'order', tiles: words, answers: [w.ex[0]], why: `"${w.w}": ${w.m}.` }, others.length ? { also: others } : {})
       : { t: 'fill', q: `${w.ex[0].replace(gapRe(f), '$1___')} (${w.m})`, answers: [f].concat(w.also || []), why: `"${f}": ${w.m}.` };
-    return [first, use];
+    // A third question on the second example, so a review does not always bring the same sentence.
+    const out = [first, use], form = [w.w, f].find(x => gapRe(x).test(w.ex[1])), long = w.ex[1].replace(/[.?!,;:"]/g, ' ').split(/\s+/).filter(Boolean);
+    if (form && norm(form).split(' ').length <= 4) out.push({ t: 'fill', q: `${w.ex[1].replace(gapRe(form), '$1___')} (${w.m})`, answers: [form].concat(w.also || []), why: `"${form}": ${w.m}.` });
+    else if (form && long.length >= 4 && long.length <= 12) out.push({ t: 'order', tiles: long, answers: [w.ex[1]], why: `"${w.w}": ${w.m}.` });
+    return out;
+  }
+  /* The two questions "Next 5" asks about a word: meet it in its first example and choose the meaning; then, among the
+     words of the same round, choose the one that fits its second example. Bank words and lesson words alike. */
+  const wordMeaning = w => w.m || w.means || '';
+  function meetItem(w) {
+    const r = w.review && w.review[0];
+    if (w.list === 'global' && r) return Object.assign({}, r, { id: `w.${w.id}.m`, src: 'word' });
+    const q = `${w.ex[0]} What does "${w.w}" mean here?`, mine = wordMeaning(w);
+    const why = [`"${w.w}": ${mine.replace(/[.]$/, '')}.`, w.note || ''].filter(Boolean).join(' ');
+    // A bank word keeps the options of its review question: meanings from its own set, so they are close enough to need thought.
+    if (w.bank && r.t === 'choose') return Object.assign({}, r, { q, why, id: `w.${w.id}.m`, src: 'word' });
+    const near = Object.values(WORDS).filter(x => x !== w && wordMeaning(x) && x.pos === w.pos && x.list === w.list && !same(wordMeaning(x), mine));
+    const wrong = shuffle(near, w.id).slice(0, 2).map(k => wordMeaning(near[k]));
+    return { t: 'choose', q, options: [mine].concat(wrong), answer: 0, why, id: `w.${w.id}.m`, src: 'word' };
+  }
+  function useItem(w, round) {
+    if (w.list === 'global' && w.review) return Object.assign({}, w.review[1], { id: `w.${w.id}.u`, src: 'word' });
+    const hit = [[w.w, 1], [w.f, 1], [w.f, 0], [w.w, 0]].find(([x, k]) => x && gapRe(x).test(w.ex[k]));
+    if (!hit) return w.review && w.review.length ? Object.assign({}, w.review[w.review.length - 1], { id: `w.${w.id}.u`, src: 'word' }) : null;
+    const show = x => x.w.replace(/,? \.\.\.\??$/, '').replace(/[.]$/, ''), others = round.filter(x => x !== w && x.list !== 'global').slice(0, 3).map(show);
+    if (others.length < 2) return Object.assign({}, w.review[1], { id: `w.${w.id}.u`, src: 'word' });
+    return { t: 'choose', q: `${w.ex[hit[1]].replace(gapRe(hit[0]), '$1___')} (${wordMeaning(w).replace(/[.]$/, '')})`, options: [show(w)].concat(others), answer: 0, why: w.ex[hit[1]], id: `w.${w.id}.u`, src: 'word' };
   }
   const BANK = [];
   function addBank(sets) {
@@ -1198,7 +1224,7 @@
     TOTAL_DAYS, SECONDS, TYPES, BANK_GAPS, review: R,
     norm, same, esc, cap, parseStory,
     check, answerText, orderText, placeText, accepted, validate, shuffle, clauseSwaps, orderSwaps, wordTiles, POS, POS_HELP, itemSecs, checkLine, checkStep, stepBefore, avoidHit, avoidFails, patternDays, knownDays,
-    WEEKS, DAYS, WORDS, INDEX, dayId, addWeek, addItems, addBank, BANK, BANK_LISTS, bankSlug, checkBankSet, bankItems, checkAnim, checkList, listRows, listItem, checkPassage, BOOK_IDS, BLOCK_KINDS, MOUTH_IDS, checkUnit, unitItems, checkItems, checkKey, topicKey, checkTopic, GR_LEVELS, GR_STAGES, GR_RUN, grLevel, grPath, grItemId, grAnswers, grAnswer, grRun, grStatus, grSteps, grStepDone, grProbes, grGuessable, termParts, sayable, grFind, checkWriting, dayTime, day: n => DAYS[n] || null, item: id => INDEX[id] || null, word: id => WORDS[id] || null,
+    WEEKS, DAYS, WORDS, INDEX, dayId, addWeek, addItems, addBank, BANK, BANK_LISTS, bankSlug, checkBankSet, bankItems, meetItem, useItem, checkAnim, checkList, listRows, listItem, checkPassage, BOOK_IDS, BLOCK_KINDS, MOUTH_IDS, checkUnit, unitItems, checkItems, checkKey, topicKey, checkTopic, GR_LEVELS, GR_STAGES, GR_RUN, grLevel, grPath, grItemId, grAnswers, grAnswer, grRun, grStatus, grSteps, grStepDone, grProbes, grGuessable, termParts, sayable, grFind, checkWriting, dayTime, day: n => DAYS[n] || null, item: id => INDEX[id] || null, word: id => WORDS[id] || null,
     align, scoreReading, pace, voiced, pausesAtMarks,
     dayKey, isDayDone, currentDay, finishDay, bankAdd, bankResult, bankDrop, wordResult, warmup, counts, streak,
     partnerPrompt, parseReport, reportItem,
