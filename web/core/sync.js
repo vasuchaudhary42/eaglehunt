@@ -15,7 +15,12 @@
 (() => {
   'use strict';
   const KEY = 'eh.key', STATE = 'eh.sync', DIRTY = 'eh.dirty';
-  const API = new URL('../api/', document.currentScript.src).href;
+  const OWN = new URL('../api/', document.currentScript.src).href, LIVE = 'https://eaglehunt.vasuchaudhary42.workers.dev/api/';
+  // On the owner's own computer the local server usually has no database: then the live one is used, so progress made
+  // there is saved with the rest. A local server that is set up (health says so) is used as it is.
+  let base = null;
+  const server = () => (base = base || (!/^(localhost|127\.0\.0\.1)$/.test(location.hostname) ? Promise.resolve(OWN)
+    : fetch(OWN + 'health', { cache: 'no-store' }).then(r => (r.ok ? OWN : LIVE), () => LIVE)));
   const UNIT = /^[a-z0-9][a-z0-9._-]{0,119}$/, DAY = /^\d{4}-\d{2}-\d{2}$/;
 
   const read = (k, d) => { try { const v = localStorage.getItem(k); return v === null ? d : JSON.parse(v); } catch (e) { return d; } };
@@ -36,7 +41,7 @@
 
   class ApiError extends Error { constructor(code, message) { super(message); this.code = code; } }
   async function api(path, opts = {}, key = getKey()) {
-    const res = await fetch(API + path, {
+    const res = await fetch(await server() + path, {
       ...opts, cache: 'no-store',
       headers: { authorization: `Bearer ${key}`, ...(opts.body ? { 'content-type': 'application/json' } : {}) },
     });
@@ -191,42 +196,6 @@
     setTimeout(() => URL.revokeObjectURL(url), 10_000);
   }
 
-  // Progress as one file, for moving it from one address or browser to another without the server.
-  function saveFile() {
-    const keys = {}; for (const k of WATCHED) { const v = read(k, null); if (v !== null) keys[k] = v; }
-    const url = URL.createObjectURL(new Blob([JSON.stringify({ app: 'eaglehunt', v: 1, keys })], { type: 'application/json' }));
-    const a = Object.assign(document.createElement('a'), { href: url, download: `eaglehunt-progress-${new Date().toISOString().slice(0, 10)}.json` });
-    document.body.appendChild(a); a.click(); a.remove();
-    setTimeout(() => URL.revokeObjectURL(url), 10_000);
-  }
-  // Adds what the file has and this browser does not. A unit in both keeps the copy touched last; nothing is removed.
-  function loadFile(text) {
-    let f = null; try { f = JSON.parse(text); } catch (e) { /* said below */ }
-    if (!f || f.app !== 'eaglehunt' || f.v !== 1 || !f.keys || typeof f.keys !== 'object') throw new Error('This is not an EagleHunt progress file.');
-    const last = r => String((r.state && (r.state.l || r.state.d)) || r.first_done || '');
-    const changed = []; let n = 0;
-    for (const c of COURSES_SYNCED) {
-      for (const a of c.sync.state || []) {
-        if (!(a.key in f.keys)) continue;
-        let v = read(a.key, null), had = 0; const here = new Map(a.rows(v).filter(Boolean).map(r => [r.unit, r]));
-        for (const r of a.rows(f.keys[a.key]).filter(Boolean)) {
-          const mine = here.get(r.unit);
-          if (!UNIT.test(r.unit) || (mine && (canon(mine) === canon(r) || last(mine) >= last(r)))) continue;
-          v = a.apply(v, r.unit, r); had++;
-        }
-        if (had) { if (!write(a.key, v)) throw new Error('This browser has no room to save the progress.'); n += had; changed.push(a.key); }
-      }
-      for (const a of c.sync.events || []) {
-        if (!(a.key in f.keys)) continue;
-        const v = read(a.key, null), here = new Set(a.list(v).map(canon)), more = a.list(f.keys[a.key]).filter(e => e && !here.has(canon(e)));
-        if (more.length) { if (!write(a.key, a.add(v, more))) throw new Error('This browser has no room to save the progress.'); n += more.length; changed.push(a.key); }
-      }
-    }
-    changed.forEach(touched);
-    if (changed.length) dispatchEvent(new CustomEvent('eh:changed', { detail: { keys: changed } }));
-    return n;
-  }
-
   // Sync when the page opens, when the network comes back, and when the page is shown again.
   if (getKey()) setTimeout(now, 800);
   addEventListener('online', () => now());
@@ -241,7 +210,7 @@
     connected: () => Boolean(getKey()),
     status: () => status,
     on: fn => { listeners.add(fn); return () => listeners.delete(fn); },
-    now, touched, connect, disconnect, exportData, saveFile, loadFile,
+    now, touched, connect, disconnect, exportData,
     request: (path, opts) => api(path, opts),   // an authorised call to /api/<path>, for other core files
   };
 })();

@@ -319,12 +319,11 @@ Owner's bar: best-in-industry content, or he takes a paid course. Ten reviewers 
 
 ## The Words page (2026-12-26, v42)
 
-The owner knows basic English, skips days, and did not want to go two levels down to find a word. So: no day plan, no sets to open.
-- **Two lists** in `js/vocab.js` (`EN.VOCAB`): Words (743) and Phrases (237: phrases, idioms, Indian habits, slang). An entry is `<word id>|<topic><level>`; its order is the order "Next 5" gives. The words themselves are in `js/bank.js`. A bank word left out of the lists (basic words, tech terms used at work) is not shown, but is **never deleted**: saved progress on it stays and it still comes back in reviews.
-- **Routes**: `#words`, `#words/phrases`, `#words/next/<list>`, `#words/w/<id>` (search results open here). `#words/s/<set>`, `#words/plan` and `#flash/<set>` redirect to `#words`.
-- **Next 5** (`viewNext`): five new words under the chosen filters. Meet (`EN.meetItem`), choose the word that fits a new sentence (`EN.useItem`), write one true sentence (note `vs.<id>`). A word is saved at its first answer, so stopping loses nothing.
-- **"I know it"** is `w.<id>` with `kn: 1, r: true, n: null`: never asked. Reviews now rotate three questions (`r3` is the second example).
-- **Adding a word**: put it in a set in `bank.js` (two examples, the first with the word in it), then its id in `vocab.js`. `check.js` tests both of its questions.
+The owner knows basic English, skips days, and did not want to go two levels down to find a word. So: no day plan, no sets to open, and no "next five" rounds (built, then dropped by the owner the same day).
+- **Two lists** in `js/vocab.js` (`EN.VOCAB`): Words (743) and Phrases (237: phrases, idioms, Indian habits, slang). An entry is `<word id>|<topic><level>`. The words themselves are in `js/bank.js`. A bank word left out of the lists (basic words, tech terms used at work) is not shown, but is **never deleted**: saved progress on it stays and it still comes back in reviews.
+- **The learner's changes are units of `english.p`**, so they reach the database through sync with no migration: `my.<id>` an added word (`EN.addMine` gives it reviews), `rm.<id>` a removed word (holds its old `w.<id>` record, for Put it back), `w.<id>` learning, or known with `kn: 1, r: true, n: null` (never asked). `my.` and `rm.` carry no `s`, so nothing counts them as done or due. After a sync a deleted unit is `{}`, so test a field (`at`, `w`), never the key alone.
+- **Routes**: `#words`, `#words/phrases`, `#words/w/<id>` (search results open here). `#words/s/<set>`, `#words/plan`, `#words/next` and `#flash/<set>` redirect to `#words`.
+- **Reviews** rotate three questions a word (`r3` is the second example).
 - **Too simple is a fault**: "responsible", "temporary", "whether" and "suggest" were rejected by the owner.
 
-**Saving.** Home shows a red bar while progress is only in this browser (`savedHtml`). Until v42 nothing said so, and the owner studied for days at a local address with no key and no database. The course list page has "Move your progress": `EH.sync.saveFile` / `loadFile` carry progress between addresses; loading only adds or takes the copy touched last.
+**Saving.** Home and Words show a red bar while progress is only in this browser (`savedHtml`). The owner studied for days on a local address with no key and no database, where sync could not work. Now a localhost page whose own API is not set up uses the live API (`server()` in `web/core/sync.js`; `LOCAL` in `api/app.mjs` allows only localhost origins, and the key is still needed).

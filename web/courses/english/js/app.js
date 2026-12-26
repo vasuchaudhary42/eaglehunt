@@ -1662,49 +1662,70 @@
   const wst = id => { const st = P['w.' + id]; return st && st.s ? st : null; };
   const sayActs = { sayT: t => A.speak(t.dataset.t), hearW: t => A.speak(t.dataset.t, { model: true }) };
   const TAGS = { Easy: 'Easy', Medium: 'Medium', Hard: 'Hard', ok: 'fine at work', casual: 'friends only', avoid: 'not at work' };
-  /* The Words page (2026-12-26, the owner's request): two lists with filters, like a coding practice site, and "Next 5" on
-     demand. No days: five words whenever the learner asks. The lists are js/vocab.js; the words are js/bank.js.
-     A word is new, learning (w.<id> in reviews) or known (w.<id> with kn: 1, never asked). Filters live in VF until the page is closed. */
+  /* The Words page (2026-12-26, the owner's request): two lists with filters, like a coding practice site. No days and no
+     rounds. The built-in lists are js/vocab.js; the words are js/bank.js. The learner can add words and remove any word.
+     All of it is in english.p, so it is synced to the database:
+       w.<id>   learning (comes back in reviews), or known (kn: 1, never asked)
+       my.<id>  a word the learner added: { w, m, x, l, t, at }
+       rm.<id>  a removed word: { at, w: its w.<id> record, to put back } */
   const VOC = () => EN.VOCAB || [], LV = { 1: 'Must know', 2: 'Useful', 3: 'Advanced' };
   const VF = { words: { lv: 1, tp: -1, st: '', q: '', n: 40, open: '' }, phrases: { lv: 1, tp: -1, st: '', q: '', n: 40, open: '' } };
   const vState = id => { const st = wst(id); return !st ? 'new' : st.kn || st.r ? 'know' : 'learn'; };
   const vMean = w => { const t = String(w.m || w.means || ''); return w.list === 'global' ? `Say "${w.say}". ${t}` : t; };
-  const vHits = (l, any) => {
-    const f = VF[l.id], q = f.q.trim().toLowerCase();
-    const out = l.items.map(x => Object.assign({ w: EN.word(x.id) }, x)).filter(x => x.w && (q ? x.w.w.toLowerCase().includes(q) || vMean(x.w).toLowerCase().includes(q) : !f.lv || x.level === f.lv) && (f.tp < 0 || x.topic === f.tp) && (any || !f.st || vState(x.id) === f.st));
+  const isGone = id => Boolean(P['rm.' + id] && P['rm.' + id].at);
+  const myWord = id => { const r = P['my.' + id]; return r && r.w && r.m ? r : null; };
+  const addMyWords = () => Object.keys(P).filter(u => u.startsWith('my.') && myWord(u.slice(3))).forEach(u => EN.addMine(u.slice(3), myWord(u.slice(3))));
+  // Every word of a list: the learner's own first, newest on top, then the built-in ones. gone: the removed ones instead.
+  const vAll = (l, gone) => {
+    const own = Object.keys(P).filter(u => u.startsWith('my.')).map(u => ({ id: u.slice(3), r: myWord(u.slice(3)) })).filter(x => x.r && x.r.l === l.id && !l.items.some(y => y.id === x.id))
+      .sort((a, b) => (b.r.at || 0) - (a.r.at || 0)).map(x => ({ id: x.id, topic: l.topics[x.r.t] ? x.r.t : 0, level: 1, mine: true, w: { id: x.id, w: x.r.w, m: x.r.m, ex: x.r.x ? [x.r.x] : [] } }));
+    return own.concat(l.items.map(x => Object.assign({ w: EN.word(x.id) }, x)).filter(x => x.w)).filter(x => isGone(x.id) === Boolean(gone));
+  };
+  const vHits = l => {
+    const f = VF[l.id], q = f.q.trim().toLowerCase(), own = f.st === 'mine', gone = f.st === 'gone';
+    const out = vAll(l, gone).filter(x => (q ? x.w.w.toLowerCase().includes(q) || vMean(x.w).toLowerCase().includes(q) : own || gone || !f.lv || x.level === f.lv) && (f.tp < 0 || x.topic === f.tp) && (own ? x.mine : gone || !f.st || vState(x.id) === f.st));
     return q ? out.sort((a, b) => b.w.w.toLowerCase().startsWith(q) - a.w.w.toLowerCase().startsWith(q)) : out;
   };
-  // The next five new words under the filters chosen; when that choice is used up, the next ones of the whole list.
-  const vNext = l => { const a = vHits(l, true).filter(x => vState(x.id) === 'new'); return (a.length ? a : l.items.map(x => Object.assign({ w: EN.word(x.id) }, x)).filter(x => x.w && vState(x.id) === 'new')).slice(0, 5); };
-  const wordTotals = () => { const ids = VOC().flatMap(l => l.items); return { all: ids.length, started: ids.filter(x => wst(x.id)).length }; };
-  const vNote = id => noteOf('vs.' + id);
+  const wordTotals = () => { const ids = VOC().flatMap(l => vAll(l)); return { all: ids.length, started: ids.filter(x => wst(x.id)).length }; };
   function viewWords(a, b) {
-    if (a === 'next') { viewNext(VOC().find(l => l.id === b) || VOC()[0]); return; }
-    if (a === 'w') { const l = VOC().find(x => x.items.some(y => y.id === b)); if (l) { Object.assign(VF[l.id], { lv: 0, tp: -1, st: '', q: EN.word(b).w, n: 40, open: b }); location.replace(l.id === 'words' ? '#words' : '#words/' + l.id); return; } }
+    if (a === 'w') { const l = VOC().find(x => vAll(x).some(y => y.id === b)); if (l) { Object.assign(VF[l.id], { lv: 0, tp: -1, st: '', q: vAll(l).find(y => y.id === b).w.w, n: 40, open: b }); location.replace(l.id === 'words' ? '#words' : '#words/' + l.id); return; } }
     if (a && !VOC().some(l => l.id === a && l.id !== 'words')) { location.replace('#words'); return; }      // old links to sets and plans
-    const l = VOC().find(x => x.id === (a || 'words')), f = VF[l.id], many = l.id;
+    const l = VOC().find(x => x.id === (a || 'words')), f = VF[l.id];
+    let form = null, last = null;                                                  // form: null, or { id } while adding ('' = new) or editing
     const row = x => {
-      const s = vState(x.id), o = f.open === x.id, w = x.w, mine = vNote(x.id);
-      return `<div><button type="button" class="vr" data-a="open" data-w="${x.id}" aria-expanded="${o}"><span class="vd ${s}" role="img" aria-label="${s === 'know' ? 'I know it' : s === 'learn' ? 'Learning' : 'New'}">${s === 'know' ? UI.check : ''}</span><span><b>${esc(w.w)}</b>${o ? '' : `<i>${esc(vMean(w))}</i>`}</span><span class="small kick">${esc(l.topics[x.topic])}</span></button>
-        ${o ? `<div class="vo"><p>${esc(EN.cap(vMean(w)))}</p>${w.ex.map(e => `<p>"${esc(e)}"</p>`).join('')}${w.use ? `<p class="small kick">${esc(EN.cap(TAGS[w.use]))}</p>` : ''}${w.note ? `<p class="small kick">${esc(w.note)}</p>` : ''}${w.pr ? `<p class="small kick">Sound: ${esc(w.pr)}</p>` : ''}${mine ? `<p class="small"><b>Yours:</b> ${esc(mine)}</p>` : ''}<div class="vf"><button type="button" data-a="set" data-s="learn" aria-pressed="${s === 'learn'}">Learn it</button><button type="button" data-a="set" data-s="know" aria-pressed="${s === 'know'}">I know it</button></div></div>` : ''}</div>`;
+      const s = vState(x.id), o = f.open === x.id, w = x.w, gone = isGone(x.id);
+      return `<div><button type="button" class="vr" data-a="open" data-w="${x.id}" aria-expanded="${o}"><span class="vd ${s}" role="img" aria-label="${s === 'know' ? 'I know it' : s === 'learn' ? 'Learning' : 'New'}">${s === 'know' ? UI.check : ''}</span><span><b>${esc(w.w)}</b>${o ? '' : `<i>${esc(vMean(w))}</i>`}</span><span class="small kick">${x.mine ? 'Yours' : esc(l.topics[x.topic])}</span></button>
+        ${o ? `<div class="vo"><p>${esc(EN.cap(vMean(w)))}</p>${w.ex.map(e => `<p>"${esc(e)}"</p>`).join('')}${w.use ? `<p class="small kick">${esc(EN.cap(TAGS[w.use]))}</p>` : ''}${w.note ? `<p class="small kick">${esc(w.note)}</p>` : ''}${w.pr ? `<p class="small kick">Sound: ${esc(w.pr)}</p>` : ''}<div class="vf">${gone ? '<button type="button" data-a="back">Put it back</button>'
+          : `<button type="button" data-a="set" data-s="learn" aria-pressed="${s === 'learn'}">Learn it</button><button type="button" data-a="set" data-s="know" aria-pressed="${s === 'know'}">I know it</button>${x.mine ? '<button type="button" data-a="edit">Edit</button>' : ''}<button type="button" data-a="gone">Remove</button>`}</div>${s === 'learn' && !gone ? '<p class="small kick">It comes back in your reviews.</p>' : ''}</div>` : ''}</div>`;
     };
     const rows = () => {
       const h = vHits(l);
-      return `<p class="small kick" role="status" style="margin:0">${n0(h.length)} ${h.length === 1 ? l.one : many}${f.q.trim() ? ' found in all levels' : ''}</p>${h.length ? `<section class="card vl">${h.slice(0, f.n).map(row).join('')}</section>${h.length > f.n ? '<button type="button" class="btn ghost" data-a="more">Show more</button>' : ''}` : '<p class="msg">Nothing fits. Change a filter or the search.</p>'}`;
+      return `${last ? `<div class="msg" style="display:flex;align-items:center;gap:12px"><span class="grow">Removed "${esc(last.w)}".</span><button type="button" class="link" data-a="undo">Undo</button></div>` : ''}<p class="small kick" role="status" style="margin:0">${n0(h.length)} ${h.length === 1 ? l.one : l.id}${f.q.trim() ? ' found in all levels' : ''}</p>${h.length ? `<section class="card vl">${h.slice(0, f.n).map(row).join('')}</section>${h.length > f.n ? '<button type="button" class="btn ghost" data-a="more">Show more</button>' : ''}` : `<p class="msg">${f.st === 'mine' ? `You have not added a ${l.one} yet.` : f.st === 'gone' ? 'Nothing is removed.' : 'Nothing fits. Change a filter or the search.'}</p>`}`;
     };
-    const nx = () => { const n = vNext(l), due = dueCount(); return `${n.length ? `<a class="btn" href="#words/next/${l.id}">Next ${n.length} ${n.length === 1 ? l.one : many}</a>` : `<p class="msg good">You have started every ${l.one} in this list.</p>`}${due ? `<button type="button" class="btn ghost" data-a="review">Review ${n0(Math.min(due, REV_RUN))} from before</button>` : ''}`; };
-    const list = id => { $('vrows').innerHTML = rows(); $('vnext').innerHTML = nx(); if (id) { const e = view.querySelector(`.vr[data-w="${id}"]`); if (e) e.focus({ preventScroll: true }); } };
-    const know = l.items.filter(x => wst(x.id)).length;
-    paint(`<div data-c="words"><p class="kick">${n0(know)} of ${n0(l.items.length)} started</p><h1>${esc(l.name)}</h1></div>
+    const top = () => {
+      const due = dueCount();
+      if (!form) return `<button type="button" class="btn" data-a="add">Add a ${l.one}</button>${due ? `<button type="button" class="btn ghost" data-a="review">Review ${n0(Math.min(due, REV_RUN))} from before</button>` : ''}`;
+      const r = form.id ? myWord(form.id) : { w: f.q.trim(), m: '', x: '', t: f.tp < 0 ? 0 : f.tp };
+      return `<section class="card"><h2>${form.id ? `Edit "${esc(r.w)}"` : `Add a ${l.one}`}</h2>
+        ${form.id ? '' : `<label>${EN.cap(l.one)}<input class="inp wide" id="aw" maxlength="60" value="${esc(r.w)}" ${NOFIX}></label>`}
+        <label>Meaning<input class="inp wide" id="am" maxlength="200" value="${esc(r.m)}" ${NOFIX}></label>
+        <label>A sentence with it (optional)<textarea class="inp wide" id="ax" rows="2" maxlength="300" ${NOFIX}>${esc(r.x || '')}</textarea></label>
+        <label>${l.id === 'words' ? 'Topic' : 'Type'}<select class="inp wide" id="at">${l.topics.map((t, k) => `<option value="${k}"${r.t === k ? ' selected' : ''}>${esc(t)}</option>`).join('')}</select></label>
+        <p class="msg bad" id="aerr" role="alert" hidden></p><button type="button" class="btn" data-a="save">Save</button><button type="button" class="link" data-a="cancel">Cancel</button></section>`;
+    };
+    const drawTop = () => { $('vtop').innerHTML = top(); };
+    const list = id => { $('vrows').innerHTML = rows(); const all = vAll(l); $('vcount').textContent = `${n0(all.filter(x => wst(x.id)).length)} of ${n0(all.length)} started`; if (id) { const e = view.querySelector(`.vr[data-w="${id}"]`); if (e) e.focus({ preventScroll: true }); } };
+    const putBack = id => { const r = P['rm.' + id]; delete P['rm.' + id]; if (r && r.w && r.w.s) P['w.' + id] = r.w; saveP(); };
+    const show = id => { Object.assign(f, { lv: 0, tp: -1, st: '', q: vAll(l).find(x => x.id === id).w.w, n: 40, open: id }); viewWords(a, b); };
+    paint(`<div data-c="words"><p class="kick" id="vcount"></p><h1>${esc(l.name)}</h1></div><div id="saved">${savedHtml()}</div>
       <nav class="vtabs" aria-label="Lists">${VOC().map(x => `<a href="${x.id === 'words' ? '#words' : '#words/' + x.id}"${x === l ? ' aria-current="page"' : ''}>${esc(x.name)}</a>`).join('')}</nav>
-      <p class="small kick" style="margin:0">${esc(l.about)}</p>
-      <div id="vnext" style="display:flex;flex-direction:column;gap:8px">${nx()}</div>
       <input class="inp wide" id="vq" type="search" placeholder="Search a ${l.one} or a meaning" aria-label="Search" value="${esc(f.q)}" ${NOFIX}>
       <div class="vf" role="group" aria-label="Level">${[1, 2, 3, 0].map(k => `<button type="button" data-a="lv" data-k="${k}" aria-pressed="${f.lv === k}">${k ? LV[k] : 'All'}</button>`).join('')}</div>
-      <div class="vf"><select class="inp" id="vtp" aria-label="Topic"><option value="-1">${l.id === 'words' ? 'All topics' : 'All types'}</option>${l.topics.map((t, k) => `<option value="${k}"${f.tp === k ? ' selected' : ''}>${esc(t)}</option>`).join('')}</select><select class="inp" id="vst" aria-label="Status">${[['', 'Any status'], ['new', 'New'], ['learn', 'Learning'], ['know', 'I know it']].map(([k, t]) => `<option value="${k}"${f.st === k ? ' selected' : ''}>${t}</option>`).join('')}</select></div>
-      <div id="vrows" data-c="words" style="display:flex;flex-direction:column;gap:10px">${rows()}</div>`, {
+      <div class="vf"><select class="inp" id="vtp" aria-label="Topic"><option value="-1">${l.id === 'words' ? 'All topics' : 'All types'}</option>${l.topics.map((t, k) => `<option value="${k}"${f.tp === k ? ' selected' : ''}>${esc(t)}</option>`).join('')}</select><select class="inp" id="vst" aria-label="Status">${[['', 'Any status'], ['new', 'New'], ['learn', 'Learning'], ['know', 'I know it'], ['mine', 'Added by me'], ['gone', 'Removed']].map(([k, t]) => `<option value="${k}"${f.st === k ? ' selected' : ''}>${t}</option>`).join('')}</select></div>
+      <div id="vtop" style="display:flex;flex-direction:column;gap:8px"></div>
+      <div id="vrows" data-c="words" style="display:flex;flex-direction:column;gap:10px"></div>`, {
       review: () => startReview(),
-      lv: t => { f.lv = Number(t.dataset.k); f.n = 40; f.open = ''; view.querySelectorAll('[data-a="lv"]').forEach(e => e.setAttribute('aria-pressed', String(e === t))); list(); },
+      lv: t => { f.lv = Number(t.dataset.k); f.n = 40; f.open = ''; last = null; view.querySelectorAll('[data-a="lv"]').forEach(e => e.setAttribute('aria-pressed', String(e === t))); list(); },
       more: () => { f.n += 40; list(); },
       open: t => { const id = t.dataset.w; f.open = f.open === id ? '' : id; list(id); },
       set: t => {
@@ -1714,51 +1735,34 @@
         else { const x = R.start(st, today()); delete x.kn; P['w.' + id] = x; }
         saveP(); list(id);
       },
-    });
-    $('vq').addEventListener('input', e => { f.q = e.target.value; f.n = 40; f.open = ''; list(); });
-    $('vtp').addEventListener('change', e => { f.tp = Number(e.target.value); f.n = 40; f.open = ''; list(); });
-    $('vst').addEventListener('change', e => { f.st = e.target.value; f.n = 40; f.open = ''; list(); });
-  }
-  // Five words: meet each in a sentence and choose its meaning (it is saved at once, so stopping loses nothing), then fill
-  // new sentences, then write one true sentence. "Next 5" at the end gives five more.
-  function viewNext(l) {
-    const five = vNext(l), t0 = Date.now(), back = l.id === 'words' ? '#words' : '#words/' + l.id;
-    if (!five.length) { location.replace(back); return; }
-    const ws = five.map(x => x.w), many = ws.length === 1 ? l.one : l.id; let right = 0, total = 0;
-    const head = (k, t) => `<p class="kick">Part ${k} of 3</p><h1>${t}</h1>`;
-    const run = (items, meet, end) => { RUN = Runner($('run'), items, {
-      label: 'Question', src: 'word', again: true,
-      onItem: (it, ok) => { const id = it.id.split('.')[1]; total++; if (ok) right++; if (meet && !wst(id)) P['w.' + id] = R.start(null, today()); saveP(); },
-      onEnd: () => { RUN = null; end(); window.scrollTo(0, 0); },
-    }); };
-    const say = () => {
-      $('vh').innerHTML = head(3, 'Make one true for you');
-      $('run').innerHTML = `<section class="card"><p style="margin:0">Write one sentence about your own life with any of these. Then say it aloud.</p><div class="withs">${ws.map(w => `<span>${esc(w.list === 'global' ? w.say : w.w)}</span>`).join('')}</div><textarea class="inp wide" id="mine" rows="3" aria-label="Your sentence" ${NOFIX}></textarea></section><button type="button" class="btn" data-a="mineOk">Save and finish</button><button type="button" class="link" data-a="skip">Skip</button>`;
-    };
-    const done = text => {
-      const mins = Math.max(1, Math.min(60, Math.round((Date.now() - t0) / 60000)));
-      logIt({ slug: 'v.' + l.id, k: 'words', mins, right, total });
-      const more = vNext(l).length;
-      paint(`<div data-c="words"><p class="kick">${right} of ${total} right</p><h1>${ws.length} ${many} done</h1></div>
-        ${text ? `<section class="card"><p class="kick" style="margin:0">Your sentence</p><p style="margin:0"><b>${esc(text)}</b></p></section>` : ''}
-        <section class="card"><div class="lst">${ws.map(w => `<div><div class="grow"><b>${esc(w.w)}</b><div class="small kick">${esc(vMean(w))}</div></div></div>`).join('')}</div></section>
-        ${more ? `<button type="button" class="btn" data-a="more">Next ${more} ${more === 1 ? l.one : l.id}</button>` : ''}<a class="btn ghost" href="${back}">Back to the list</a>
-        <p class="small kick">They come back in your reviews, in other sentences. If you skip some days, they wait for you.</p>`, { more: () => { viewNext(l); window.scrollTo(0, 0); } });
-      window.scrollTo(0, 0);
-    };
-    paint(`<div data-c="words" id="vh">${head(1, `Meet ${ws.length} ${many}`)}</div><div id="run" style="display:flex;flex-direction:column;gap:12px"></div>`, {
-      skip: () => done(''),
-      mineOk: () => {
-        const v = $('mine').value.trim().slice(0, 300); if (!v) { $('mine').focus(); toast('Write a sentence, or tap Skip'); return; }
-        const w = ws.find(x => v.toLowerCase().includes((x.f || x.w).toLowerCase()) || v.toLowerCase().includes((x.list === 'global' ? x.say : x.w).toLowerCase().replace(/[ .?!,]+$/, ''))) || ws[0];
-        setNote('vs.' + w.id, v); done(v);
+      gone: () => { const id = f.open, x = vAll(l).find(y => y.id === id); P['rm.' + id] = { at: Date.now(), w: wst(id) }; delete P['w.' + id]; last = { id, w: x.w.w }; f.open = ''; saveP(); list(); },
+      undo: () => { const id = last.id; last = null; putBack(id); list(id); },
+      back: () => { const id = f.open; f.open = ''; putBack(id); list(); toast('It is back in the list'); },
+      add: () => { form = { id: '' }; drawTop(); ($('aw').value ? $('am') : $('aw')).focus(); },
+      edit: () => { form = { id: f.open }; drawTop(); $('vtop').scrollIntoView({ block: 'center' }); $('am').focus({ preventScroll: true }); },
+      cancel: () => { form = null; drawTop(); },
+      save: () => {
+        const err = (t, el) => { $('aerr').hidden = false; $('aerr').textContent = t; $(el).focus(); };
+        const clean = i => $(i).value.replace(/\s+/g, ' ').trim(), old = form.id ? myWord(form.id) : null, w = old ? old.w : clean('aw'), m = clean('am'), id = old ? form.id : EN.bankSlug(w).slice(0, 80);
+        if (!w) { err(`Write the ${l.one}.`, 'aw'); return; }
+        if (!id) { err('Use English letters.', 'aw'); return; }
+        const there = old ? null : VOC().find(x => vAll(x).some(y => y.id === id) || vAll(x, true).some(y => y.id === id));
+        if (there) {                                                                  // already in a list, or removed before: open it
+          if (isGone(id)) putBack(id);
+          toast(`"${w}" is already in ${there.name}`); form = null;
+          if (there === l) show(id); else location.hash = '#words/w/' + id;
+          return;
+        }
+        if (!m) { err('Write what it means.', 'am'); return; }
+        P['my.' + id] = { w, m, x: clean('ax'), l: l.id, t: Number($('at').value), at: old ? old.at : Date.now() };
+        if (!old && !wst(id)) P['w.' + id] = R.start(null, today());                   // a new word of your own is one you want to learn
+        saveP(); EN.addMine(id, myWord(id)); form = null; toast('Saved'); show(id);
       },
     });
-    run(ws.map(EN.meetItem), true, () => {
-      $('vh').innerHTML = head(2, 'Which one fits?');
-      const items = ws.map(w => EN.useItem(w, ws)).filter(Boolean);
-      run(EN.shuffle(items, ws[0].id).map(k => items[k]), false, say);
-    });
+    drawTop(); list();
+    $('vq').addEventListener('input', e => { f.q = e.target.value; f.n = 40; f.open = ''; last = null; list(); });
+    $('vtp').addEventListener('change', e => { f.tp = Number(e.target.value); f.n = 40; f.open = ''; last = null; list(); });
+    $('vst').addEventListener('change', e => { f.st = e.target.value; f.n = 40; f.open = ''; last = null; list(); });
   }
 
   function myResults() {
@@ -2248,9 +2252,9 @@ ${!s.simple ? `      <section class="card"><h2>Word check</h2>
       ${LESSONS ? '' : againRow(sayAgain())}
       ${fresh ? '' : `<div class="duo">
         <button type="button" class="tile2" data-c="practice" data-a="review"${due ? '' : ' aria-disabled="true"'}><span class="ic">${UI.practice}</span><b>Review</b><span class="big">${n0(due)}</span><span>${due ? `due now${due > REV_RUN ? ` · ${REV_RUN} at a time` : ''}` : waiting ? `Nothing due now. ${n0(waiting)} waiting for later.` : 'Nothing due'}</span></button>
-        ${!LESSONS ? `<a class="tile2" data-c="words" href="#words/next/words" style="text-decoration:none"><span class="ic">${UI.words}</span><b>Next 5 words</b><span>Any time you want, about 5 minutes</span></a>` : `<button type="button" class="tile2" data-c="read" data-a="short"><span class="ic">${UI.clock}</span><b>Only 10 minutes?</b><span>${shortDay ? `Review, then read and say lesson ${shortDay} again` : 'A short review'}</span></button>`}
+        ${!LESSONS ? `<a class="tile2" data-c="words" href="#words" style="text-decoration:none"><span class="ic">${UI.words}</span><b>Words</b><span>Your list. Add or remove any word.</span></a>` : `<button type="button" class="tile2" data-c="read" data-a="short"><span class="ic">${UI.clock}</span><b>Only 10 minutes?</b><span>${shortDay ? `Review, then read and say lesson ${shortDay} again` : 'A short review'}</span></button>`}
       </div>`}
-      <div class="quiets">${LESSONS ? `<a class="quiet" href="#path">All lessons ${UI.chev}</a>` : `<a class="quiet" href="#book/speaking">All speaking units ${UI.chev}</a><a class="quiet" href="#words">All words ${UI.chev}</a>`}${LESSONS || fresh ? `<a class="quiet" href="#grammar">Grammar course ${UI.chev}</a>` : ''}</div>`, Object.assign(seqActs(), {
+      <div class="quiets">${LESSONS ? `<a class="quiet" href="#path">All lessons ${UI.chev}</a>` : `<a class="quiet" href="#book/speaking">All speaking units ${UI.chev}</a>`}${LESSONS || fresh ? `<a class="quiet" href="#grammar">Grammar course ${UI.chev}</a>` : ''}</div>`, Object.assign(seqActs(), {
       review: () => { if (due) startReview(); else toast(waiting ? 'Nothing is due now. Each one comes back on its day.' : 'Nothing to review yet.'); },
       short: () => (shortDay ? startSession(shortDay, 'short') : startReview()),
     }));
@@ -2292,7 +2296,7 @@ ${!s.simple ? `      <section class="card"><h2>Word check</h2>
     if (t.length >= 2) {
       Object.keys(GR().terms).forEach(k => { if (k.includes(t) || (t.endsWith('s') && k === t.slice(0, -1))) out.push(['grammar', `#grammar/terms/${encodeURIComponent(k)}`, k, GR().terms[k], 'Grammar word']); });
       BOOKS().forEach(b => bUnits(b).forEach(u => { if (hit(u.title) || hit(u.why) || hit(u.goal)) out.push([b.id, `#unit/${u.id}`, u.title, u.goal, b.name]); }));
-      VOC().forEach(l => l.items.map(x => EN.word(x.id)).filter(Boolean).forEach(w => { if (hit(w.w) || (t.length > 3 && hit(vMean(w)))) out.push(['words', `#words/w/${w.id}`, w.w, vMean(w), 'Word']); }));
+      VOC().forEach(l => vAll(l).map(x => x.w).forEach(w => { if (hit(w.w) || (t.length > 3 && hit(vMean(w)))) out.push(['words', `#words/w/${w.id}`, w.w, vMean(w), 'Word']); }));
       LISTS().forEach(l => { if (hit(l.name)) out.push(['lists', `#grammar/l/${l.id}`, l.name, l.about, 'List']); l.groups.forEach(g => g.rows.forEach(r => { if (r.slice(0, 2).some(c => c.toLowerCase().split(/[^a-z'-]+/).includes(t))) out.push(['lists', `#grammar/l/${l.id}`, r.slice(0, l.cols.length - 1).join(' · '), `${l.name}: ${r[r.length - 1]}`, 'List']); })); });
       (EN.PASSAGES || []).forEach(c => c.passages.forEach(x => { if (hit(x.title)) out.push(['read', `#read/p/${x.id}`, x.title, x.focus, 'Reading']); }));
       if (LESSONS) Object.values(EN.DAYS).forEach(d => { if (hit(d.title) || hit(d.pattern.name)) out.push(['lesson', `#day/${d.n}`, `Lesson ${d.n}: ${d.title}`, d.pattern.name, 'Lesson']); });
@@ -2668,7 +2672,7 @@ ${!s.simple ? `      <section class="card"><h2>Word check</h2>
     (V[p[0]] || viewHome)();
     if (location.hash.slice(1).split('/')[0] !== p[0] || document.body.dataset.mode) { /* redirected, or a game */ } else {
       const sub = Boolean(p[1]), LIB = ['#library', 'Library'], bk = p[0] === 'unit' && bookOf(p[1]);
-      const BACK = { path: LIB, lists: LIB, book: LIB, find: LIB, grammar: sub ? (p[1] === 'l' ? ['#lists', 'Lists'] : ['#grammar', 'Grammar']) : LIB, words: p[1] === 'next' ? (p[2] === 'phrases' ? ['#words/phrases', 'Phrases'] : ['#words', 'Words']) : LIB, read: sub ? ['#read', 'Read aloud'] : LIB, talk: sub ? ['#talk', 'Talk partner'] : ['#practice', 'Practice'], unit: bk ? ['#book/' + bk.id, bk.name] : LIB, day: LESSONS ? ['#path', 'Lessons'] : LIB, write: LESSONS ? ['#path', 'Lessons'] : LIB, play: sub ? ['#play', 'Games'] : ['#practice', 'Practice'], flash: ['#words', 'Words'], settings: ['#home', 'Home'], more: ['#home', 'Home'], first: ['#progress', 'Progress'], diary: sub ? ['#diary', 'Voice diary'] : ['#practice', 'Practice'], mission: sub ? ['#mission', 'Missions'] : ['#progress', 'Progress'], interview: sub ? ['#interview', 'Mock interview'] : ['#practice', 'Practice'] }[p[0]];
+      const BACK = { path: LIB, lists: LIB, book: LIB, find: LIB, grammar: sub ? (p[1] === 'l' ? ['#lists', 'Lists'] : ['#grammar', 'Grammar']) : LIB, words: LIB, read: sub ? ['#read', 'Read aloud'] : LIB, talk: sub ? ['#talk', 'Talk partner'] : ['#practice', 'Practice'], unit: bk ? ['#book/' + bk.id, bk.name] : LIB, day: LESSONS ? ['#path', 'Lessons'] : LIB, write: LESSONS ? ['#path', 'Lessons'] : LIB, play: sub ? ['#play', 'Games'] : ['#practice', 'Practice'], flash: ['#words', 'Words'], settings: ['#home', 'Home'], more: ['#home', 'Home'], first: ['#progress', 'Progress'], diary: sub ? ['#diary', 'Voice diary'] : ['#practice', 'Practice'], mission: sub ? ['#mission', 'Missions'] : ['#progress', 'Progress'], interview: sub ? ['#interview', 'Mock interview'] : ['#practice', 'Practice'] }[p[0]];
       if (BACK && simple()) { BACK[0] = '#home'; BACK[1] = 'Home'; }
       if (BACK) view.insertAdjacentHTML('afterbegin', `<a class="back" href="${BACK[0]}">${UI.chev}${esc(BACK[1])}</a>`);
     }
@@ -2677,7 +2681,7 @@ ${!s.simple ? `      <section class="card"><h2>Word check</h2>
   }
   addEventListener('hashchange', route);
   // Progress changed by sync (another device) or by another tab: reload it, and redraw unless a session is open.
-  const reloadSaved = keys => { if (!keys.some(k => ['english.p', 'english.notes', 'english.log', 'english.ans'].includes(k))) return; loadSaved(); if (document.body.dataset.mode !== 'session' && !/^(INPUT|TEXTAREA|SELECT)$/.test((document.activeElement || {}).tagName || '')) route(); };
+  const reloadSaved = keys => { if (!keys.some(k => ['english.p', 'english.notes', 'english.log', 'english.ans'].includes(k))) return; loadSaved(); addMyWords(); if (document.body.dataset.mode !== 'session' && !/^(INPUT|TEXTAREA|SELECT)$/.test((document.activeElement || {}).tagName || '')) route(); };
   addEventListener('eh:changed', e => reloadSaved(e.detail.keys));
   addEventListener('storage', e => { if (e.key) reloadSaved([e.key]); });
   { const saved = store.get('dsa.theme', null); if (saved) document.documentElement.setAttribute('data-theme', saved); }   // one theme for the whole site; the key name is historical
@@ -2689,5 +2693,5 @@ ${!s.simple ? `      <section class="card"><h2>Word check</h2>
   TOPICS().forEach(t => EN.addItems(`gr.${t.id}.`, t.practice, 'grammar'));
   BOOKS().forEach(b => bUnits(b).forEach(u => EN.addItems(`bk.${u.id}.`, u.practice, 'book')));
   if (EN.DIAG) { const G = EN.DIAG; EN.addItems('g0.e', G.errors, 'diag'); EN.addItems('g0.w', G.words, 'diag'); EN.addItems('g0.s', G.sounds, 'diag'); EN.addItems('g0.t', G.stress, 'diag'); }
-  Promise.all(PLAN.WEEKS.filter(w => w.ready).map(w => loadWeek(w.n))).then(route, () => { view.innerHTML = '<p class="msg bad">The course could not be loaded. Check your connection and reload the page.</p>'; });
+  Promise.all(PLAN.WEEKS.filter(w => w.ready).map(w => loadWeek(w.n))).then(() => { addMyWords(); route(); }, () => { view.innerHTML = '<p class="msg bad">The course could not be loaded. Check your connection and reload the page.</p>'; });
 })();

@@ -349,18 +349,19 @@ for (const [n, W] of Object.entries(EN.WEEKS)) {
   }
   ok(!/[ऀ-ॿ]/.test(fs.readFileSync(path.join(ROOT, 'js/bank.js'), 'utf8')), 'word bank: contains Devanagari text');
   console.log(`Word bank: ${nWords} words in ${setIds.size} sets.`);
-  // the two lists of the Words page: every entry is a real word, once, and both its "Next 5" questions are sound
-  const V = require('./js/vocab.js'), listed = new Set(); let nq = 0;
+  // the two lists of the Words page: every entry is a real word, once
+  const V = require('./js/vocab.js'), listed = new Set();
   if (!EN.BANK.length) B.lists.forEach(l => EN.addBank(l.sets));
   for (const l of V) for (let i = 0; i < l.items.length; i++) {
     const x = l.items[i], w = EN.word(x.id);
     ok(w, `vocab: ${x.id} is not a word of the course`); if (!w) continue;
     ok(!listed.has(x.id), `vocab: ${x.id} is listed twice`); listed.add(x.id);
     ok(l.topics[x.topic] && [1, 2, 3].includes(x.level), `vocab: ${x.id} has a bad topic or level`);
-    const round = l.items.slice(i - i % 5, i - i % 5 + 5).map(y => EN.word(y.id)).filter(Boolean);
-    [EN.meetItem(w), EN.useItem(w, round)].forEach((it, k) => { if (!it) { fail(`vocab: ${x.id} has no ${k ? 'use' : 'meet'} question`); return; } nq++; EN.validate(it).forEach(m => fail(`vocab ${x.id}: ${k ? 'use' : 'meet'}: ${m}`)); });
   }
-  console.log(`Words page: ${V.map(l => `${l.items.length} ${l.id}`).join(', ')}, ${nq} questions.`);
+  console.log(`Words page: ${V.map(l => `${l.items.length} ${l.id}`).join(', ')}.`);
+  EN.addMine('zz-own', { w: 'zz own', m: 'a test word', x: 'This is a zz own thing.' });
+  ok(EN.word('zz-own').review.length === 3, 'own word: three questions'); EN.word('zz-own').review.forEach(it => EN.validate(it).forEach(m => fail(`own word: ${m}`)));
+  delete EN.WORDS['zz-own']; [1, 2, 3].forEach(k => { delete EN.INDEX[`w.zz-own.r${k}`]; });
 }
 
 /* ---------- reference lists and read-aloud passages ---------- */

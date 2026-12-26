@@ -348,7 +348,18 @@ async function pushTest(db, push) {
   return { devices: subs.length, sent };
 }
 
-export async function handle(request, { db, accessKey, push = null, ai = null }) {
+// A copy of the site on the owner's own computer (npm run dev:hot, with no database of its own) saves to the live API.
+// Only localhost pages may read the answers, and every route but health still needs the access key.
+const LOCAL = /^http:\/\/(localhost|127\.0\.0\.1)(:\d{1,5})?$/;
+export async function handle(request, env) {
+  const origin = request.headers.get('origin') || '', local = LOCAL.test(origin);
+  const cors = { 'access-control-allow-origin': origin, vary: 'origin' };
+  if (request.method === 'OPTIONS' && local) return new Response(null, { status: 204, headers: { ...cors, 'access-control-allow-methods': 'GET, POST, PATCH', 'access-control-allow-headers': 'authorization, content-type', 'access-control-max-age': '86400' } });
+  const res = await answer(request, env);
+  if (local) for (const [k, v] of Object.entries(cors)) res.headers.set(k, v);
+  return res;
+}
+async function answer(request, { db, accessKey, push = null, ai = null }) {
   const url = new URL(request.url);
   const path = url.pathname.replace(/\/+$/, '');
   const m = request.method;

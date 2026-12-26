@@ -2,7 +2,7 @@
 // learning for someone who already knows basic English. A bank word that is not here is not shown on the Words page, but it
 // is never deleted, so saved progress on it stays.
 // One entry is <word id>|<topic><level>: topic = its place in `topics`; level 1 must know, 2 useful, 3 advanced.
-// The order is the order "Next 5" gives them: by level, then five at a time from each topic.
+// The order is the order shown: by level, then five at a time from each topic.
 (function (root) {
   const V = [
     { id: 'words', name: 'Words', one: 'word', about: 'Strong words for work, home, daily life, books and confident speaking.', topics: ["Work","Daily life","Confident speaking","People and feelings","Home","Books and stories"], rows: [

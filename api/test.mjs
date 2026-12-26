@@ -37,6 +37,15 @@ const test = async (name, fn) => {
 await sql`TRUNCATE unit_progress, notes, attempts, practice_rounds, answers, push_subscriptions`;
 await sql`UPDATE profiles SET name = 'Me', target_date = NULL, daily_goal = 3 WHERE is_owner`;
 
+await test('a localhost page may call the API, another site may not', async () => {
+  const ask = (origin, method, key) => handle(new Request(BASE + '/api/me', { method, headers: { origin, ...(key ? { authorization: `Bearer ${key}` } : {}) } }), { db, accessKey: KEY });
+  const pre = await ask('http://localhost:8790', 'OPTIONS');
+  assert.equal(pre.status, 204); assert.equal(pre.headers.get('access-control-allow-origin'), 'http://localhost:8790');
+  assert.equal((await ask('http://127.0.0.1:8797', 'GET', KEY)).headers.get('access-control-allow-origin'), 'http://127.0.0.1:8797');
+  assert.equal((await ask('http://localhost:8790', 'GET')).status, 401);
+  for (const o of ['https://evil.example', 'http://localhost.evil.example', 'https://localhost:8790.evil.example']) assert.equal((await ask(o, 'GET', KEY)).headers.get('access-control-allow-origin'), null);
+});
+
 await test('health needs no key and reports set-up', async () => {
   const r = await call('GET', '/api/health', { key: null });
   assert.equal(r.status, 200); assert.deepEqual(r.body, { ok: true, key_set: true, database: true });
