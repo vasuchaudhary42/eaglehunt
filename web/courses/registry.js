@@ -55,6 +55,7 @@ const COURSES = [
       "js/data.js",
       "js/engine.js",
       "js/algos.js",
+      "js/examples.js",
       "js/labs.js",
       "js/problems/arrays-1.js",
       "js/problems/arrays-2.js",

@@ -10,15 +10,55 @@ const hw = h => `${hrs(h)} ${h === 1 ? 'hour' : 'hours'}`;
 
 // ---- Problems that reuse an existing animation: text only, the code comes from the animation.
 DSA.problem({
-  num: 739, anim: 'ngreater',
+  num: 739,
   ask: 'You get the temperature of each day. For every day, return how many days you must wait for a warmer day. If no warmer day comes, the answer for that day is 0.',
   signals: ['For each position you need the nearest later position with a bigger value.', 'A day cannot be answered when you read it. It must wait for a later day.'],
   hints: ['Checking every later day for every day is O(n²). Which days are still waiting for an answer at any moment?', 'The waiting days always have temperatures that go down. A warm new day answers the coldest waiting days first.', 'Keep a stack of waiting indexes. While the new day is warmer than the day on top, pop that day and write its answer. Then push the new day.'],
   idea: 'A day stays on the stack only while no warmer day has come. So the values on the stack go down from bottom to top. A new day that is warmer than the top is the first warmer day for it, because every day between them was colder.',
-  steps: ['Keep a stack of indexes that still wait for a warmer day.', 'For each day i: while the day on top of the stack is colder than day i, pop it. Call it j.', 'Day i is the answer for day j. The animation stores the value a[i]. This problem stores the distance i − j.', 'Push i.', 'Days left on the stack never get a warmer day. Here their answer is 0.'],
+  steps: ['Keep a stack of indexes that still wait for a warmer day.', 'For each day i: while the day on top of the stack is colder than day i, pop it. Call it j.', 'Day i is the first warmer day for day j. Write the wait, i − j, at index j.', 'Push i.', 'Days left on the stack never get a warmer day. Their answer stays 0.'],
+  key: 'Let each day wait on a stack until a warmer day arrives.',
+  recap: ['Keep a stack of waiting days: store the index, not the temperature.', 'A warmer day comes: take every colder day off the stack. Its answer is the distance between the two days.', 'Put the new day on the stack: now it waits too.', 'Days left at the end: they never get warmer, so their answer stays 0.'],
   cx: 'O(n) time, O(n) space. Each index is pushed once and popped at most once.',
-  traps: ['Storing temperatures on the stack. You need indexes, because the answer is a distance between two days.', 'Popping on an equal temperature. An equal day is not warmer, so the comparison must be strict.', 'The animation fills the result with −1 and stores values. For this problem fill with 0 and store i − j.'],
+  traps: ['Storing temperatures on the stack. You need indexes, because the answer is a distance between two days.', 'Popping on an equal temperature. An equal day is not warmer, so the comparison must be strict.', 'Writing the warmer temperature in place of the wait. The answer is a number of days, i − j.'],
   follow: 'They may ask for O(1) extra space. Walk from the right and use the answers already written to jump forward to the next warmer candidate.',
+  fn: 'dailyTemperatures',
+  code: [
+    'function dailyTemperatures(t) {',
+    '  const days = new Array(t.length).fill(0), st = [];   // st: days still waiting',
+    '  for (let i = 0; i < t.length; i++) {',
+    '    while (st.length && t[st[st.length - 1]] < t[i]) {',
+    '      const j = st.pop();',
+    '      days[j] = i - j;                                 // day i is the first warmer day',
+    '    }',
+    '    st.push(i);',
+    '  }',
+    '  return days;',
+    '}',
+  ],
+  call: (f, d) => f(d.temperatures),
+  presets: [{ temperatures: [73, 74, 75, 71, 69, 72, 76, 73] }, { temperatures: [30, 40, 50, 60] }, { temperatures: [50, 40, 40, 45] }],
+  gen: () => ({ temperatures: R(4 + Math.floor(Math.random() * 5), 30, 45) }),
+  tests: [[{ temperatures: [73, 74, 75, 71, 69, 72, 76, 73] }, [1, 1, 4, 2, 1, 1, 0, 0]], [{ temperatures: [30, 40, 50, 60] }, [1, 1, 1, 0]], [{ temperatures: [30] }, [0]], [{ temperatures: [40, 40, 41] }, [2, 1, 0]]],
+  // Slow and independent: for each day, look for the first later day that is warmer.
+  brute: d => d.temperatures.map((v, i) => { const w = d.temperatures.slice(i + 1).findIndex(x => x > v); return w + 1; }),
+  run(d) {
+    const t = d.temperatures, n = t.length, days = new Array(n).fill(0), st = [], F = [], s = rec(F);
+    const show = (i, j = -1) => [A('temperature of each day', t, { cls: x => (x === i ? 'on' : x === j ? 'hit' : st.includes(x) ? 'sel' : ''), ptrs: i >= 0 && i < n ? [{ n: 'i', i, c: 'p1' }] : [] }), L('days still waiting (day: temperature)', st.map(x => `${x}: ${t[x]}`), 'stack'), A('days to wait', days, { cls: x => (x === j ? 'on' : days[x] ? 'hit' : '') })];
+    s(2, 'Every answer starts at 0. The stack will hold the days that still wait for a warmer day.', show(-1), []);
+    for (let i = 0; i < n; i++) {
+      while (st.length && t[st[st.length - 1]] < t[i]) {
+        const top = st[st.length - 1];
+        s(4, `Day ${i} has ${t[i]}. Day ${top} on top of the stack has ${t[top]}, which is colder. Its wait is over.`, show(i, top), [['i', i], ['top day', top]]);
+        const j = st.pop(); days[j] = i - j;
+        s(6, `Pop day ${j}. It waited from day ${j} to day ${i}: ${i} − ${j} = ${i - j}.`, show(i, j), [['i', i], ['j', j]], { ask: { q: `Day ${j} meets its first warmer day, day ${i}. What is the answer for day ${j}?`, right: `${i - j}`, wrong: [`${t[i]}`, `${i - j + 1}`] } });
+      }
+      const why = st.length ? `Day ${st[st.length - 1]} on top is not colder than ${t[i]}, so it keeps waiting.` : 'Nobody is waiting on the stack.';
+      st.push(i);
+      s(8, `${why} Push day ${i}: it waits for a warmer day too.`, show(i), [['i', i]]);
+    }
+    s(10, `${st.length === 1 ? 'The day left on the stack never gets a warmer day, so its answer stays 0' : `The ${st.length} days left on the stack never get a warmer day, so their answers stay 0`}. Result: [${days.join(', ')}].`, show(-1), [], { end: true });
+    F.res = days; return F;
+  },
 });
 DSA.problem({
   num: 84, anim: 'histo',
@@ -27,6 +67,8 @@ DSA.problem({
   hints: ['Fix one bar as the lowest bar of the rectangle. How far can the rectangle grow to the left and to the right?', 'It grows until it meets a lower bar on each side. So each bar needs its nearest lower bar on the left and on the right.', 'Keep a stack of indexes with rising heights. When a lower bar arrives, pop the top. The new bar is its right border and the new top is its left border.'],
   idea: 'Every rectangle has a lowest bar, so trying each bar as the lowest one covers all rectangles. In a rising stack, the bar under the top is the nearest lower bar on its left. The bar that causes the pop is the nearest lower bar on its right. One pop gives both borders.',
   steps: ['Add a bar of height 0 at the end, so every bar gets popped.', 'Keep a stack of indexes whose heights go up.', 'For each bar i: while the top bar is at least as high as bar i, pop it.', 'Its left border is the new top of the stack, or −1 if the stack is empty.', 'Its width is i − left − 1. Compare height × width with the best area.', 'Push i.'],
+  key: 'For each bar, find the nearest lower bar on both sides. That is how wide it can grow.',
+  recap: ['Keep a stack of rising bars: add a bar of height 0 at the end to clear it.', 'A lower bar comes: take the higher bars off. Their right border is this lower bar.', 'Left border: the bar that is now on top of the stack.', 'Area: height times the width between the two borders. Keep the largest.'],
   cx: 'O(n) time, O(n) space. Each bar is pushed once and popped once.',
   traps: ['Using the popped index as the left edge. The rectangle reaches back to the bar after the new top, so the width is i − left − 1.', 'Forgetting the 0 bar at the end. Bars that only rise are then never popped and never measured.', 'Reading the new top before the pop. Pop first, then look at the top.'],
   follow: 'Maximal Rectangle (85) uses this as a helper. Treat each row of the grid as the ground of a histogram and run this function on every row.',
@@ -38,6 +80,8 @@ DSA.problem({
   hints: ['When you read an operator, which two numbers does it need? Where were they seen?', 'They are the two most recent values not yet used. A result is a new value that later operators can use.', 'Push every number on a stack. For an operator, pop two values, apply it, and push the result. The last value left is the answer.'],
   idea: 'In postfix form an operator always applies to the two newest unused values. A stack gives exactly those two. Pushing the result back makes it a normal value for the operators that follow.',
   steps: ['Make an empty stack.', 'A token that is a number is pushed.', 'For an operator, pop b first and then a.', 'Push a op b. For division, cut the result toward zero.', 'At the end the stack holds one value: the answer.'],
+  key: 'An operator always uses the last two numbers. A stack gives exactly those.',
+  recap: ['Number: put it on the stack.', 'Operator: take two numbers off. The first one off is the right side.', 'Put the result back: cut a division toward zero.', 'At the end: one number is left, and it is the answer.'],
   cx: 'O(n) time, O(n) space.',
   traps: ['Swapping the two values. The first pop is the right side, so 4 2 − means 4 − 2.', 'Using Math.floor for division. −7 / 2 must give −3, and Math.floor gives −4. Use Math.trunc.', 'Testing for a number with the first character only. "-11" starts with a minus sign but is a number.'],
   follow: 'Basic Calculator (224) has brackets and normal order. Keep a running result and a sign, and push both on a stack at each opening bracket.',
@@ -51,6 +95,8 @@ DSA.problem({
   hints: ['Without the circle this is the plain next bigger value problem. What is still missing after one pass?', 'The indexes left on the stack may find their answer at the start of the array. A second walk over the same values can answer them.', 'Run the loop for 2n steps and read index k % n. Pop while the top is smaller. Push an index only during the first n steps.'],
   idea: 'Walking the array twice is the same as walking the circle once from every start. In the second walk each waiting index sees every other value, so it finds its answer if one exists. Pushing only in the first walk means each index is answered once.',
   steps: ['Fill the result with −1 and make an empty stack of indexes.', 'Loop k from 0 to 2n − 1 and set i = k % n.', 'While the value at the top index is smaller than nums[i], pop it and store nums[i] as its answer.', 'If k < n, push i.', 'Indexes still on the stack hold the largest value. They keep −1.'],
+  key: 'Walk the circle twice, so every value sees all the others.',
+  recap: ['Start with −1 everywhere: it means "no greater value".', 'Keep a stack of waiting indexes: go around the array two times.', 'A greater value comes: it answers every smaller value on top of the stack.', 'Push only in the first round: in the second round the waiting ones just get answers.'],
   cx: 'O(n) time, O(n) space. The loop runs 2n times, and each index is pushed once and popped at most once.',
   traps: ['Walking the array only once. An index whose bigger value stands before it in the array then keeps −1 by mistake.', 'Popping on equal values. An equal value is not bigger, so use a strict comparison.', 'Building a real array of length 2n. The index k % n does the same with no copy.'],
   follow: 'Next Greater Element I (496) asks the same for a list of queries. Run the stack once on the big array and store each answer in a map.',
@@ -101,6 +147,8 @@ DSA.problem({
   hints: ['Forget the meetings on the road. If a car drove alone, when would it reach the target?', 'Compare that time with the car in front. A car that would arrive earlier or at the same time gets blocked and joins.', 'Sort the cars by position, nearest to the target first. Keep a stack of fleet arrival times. Push a time only if it is larger than the top.'],
   idea: 'The car nearest the target is never blocked. A car behind it catches up exactly when its own time is not larger than the time of the fleet in front. Then it arrives with that fleet. If its time is larger, it never reaches that fleet and leads a new one.',
   steps: ['For each car, compute the hours it needs alone: the distance left divided by its speed.', 'Sort the cars by start position, nearest to the target first.', 'Keep a stack with the arrival time of each fleet.', 'A car with more hours than the top cannot catch up. Push its hours as a new fleet.', 'Any other car joins the fleet on top, so nothing is pushed.', 'The answer is the size of the stack.'],
+  key: 'A car joins the fleet in front if it would arrive earlier or at the same time.',
+  recap: ['Sort the cars: nearest to the target first.', 'Compute the time each car needs alone: distance left divided by speed.', 'Longer than the fleet in front: it never catches up, so it starts a new fleet.', 'Not longer: it joins that fleet. The number of fleets is the answer.'],
   cx: 'O(n log n) time for the sort, O(n) space.',
   traps: ['Comparing a car with the car right in front of it. Compare with the fleet in front, which may be slower than that car.', 'Using a strict test for joining. Equal times mean they meet exactly at the target, and that counts as one fleet.', 'Rounding the hours to whole numbers. 2.5 hours and 2 hours are different fleets.'],
   follow: 'Only the top of the stack is ever read. So one variable with the slowest time so far is enough, and the extra space besides the sort drops to O(1).',
@@ -148,6 +196,8 @@ DSA.problem({
   hints: ['The span stops at the last earlier day with a higher price. Which earlier days can still be that day for a future price?', 'A day with a price not above today’s can never stop a later span, because today stops it first. Such days can be thrown away.', 'Keep a stack of pairs: a price and its span. Pop every pair with a price not above the new price and add its span. Then push the new pair.'],
   idea: 'A popped day lies inside the span of the new day, and so do all days that the popped day had covered. So its stored span can be added whole. The prices left on the stack go down, and the top is always the nearest earlier higher price.',
   steps: ['Keep a stack of pairs: price and span. The prices go down from bottom to top.', 'For a new price, start with span = 1 for today.', 'While the top price is not above the new price, pop it and add its span.', 'Push the new price with its span.', 'Return the span.'],
+  key: 'A higher price swallows the lower days before it, together with their spans.',
+  recap: ['Keep a stack of prices with their spans: the prices go down toward the top.', 'New price: its span starts at 1 for today.', 'Top price is lower or equal: take it off and add its whole span.', 'Push the new price: with its span, and return the span.'],
   cx: 'O(1) amortised time for each call: every price is pushed once and popped at most once. O(n) space.',
   traps: ['Popping only smaller prices. An equal price belongs to the span, so the test must pop equal prices too.', 'Storing only prices. Without the stored span, the days already popped are lost and the count is too small.', 'Starting span at 0. Today always counts.'],
   follow: 'You can store indexes in place of spans: the span is today’s index minus the index on top after the pops. Both versions are O(1) amortised.',
@@ -214,6 +264,8 @@ DSA.problem({
   hints: ['Turn the question around. Do not ask for the minimum of each subarray. Ask in how many subarrays each value is the minimum.', 'A value is the minimum while the subarray does not reach a smaller value on either side. So it needs a left border and a right border.', 'Keep a stack of indexes with rising values. A popped index has its right border at i and its left border at the new top. Add value × left choices × right choices.'],
   idea: 'Every subarray has one minimum, so counting per value covers each subarray once. A subarray with minimum at mid may start anywhere after the left border and end anywhere before the right border. With equal values, one side stops at an equal value and the other does not, so no subarray is counted twice.',
   steps: ['Keep a stack of indexes whose values go up.', 'Loop i from 0 to n. At i = n use a value below all others, so every index gets popped.', 'While the top value is not below the current value, pop it. Call it mid.', 'The new top is the left border, or −1 if the stack is empty. The right border is i.', 'Add arr[mid] × (mid − left) × (i − mid) to the total, modulo 1e9 + 7.', 'Push i.'],
+  key: 'For each value, count the subarrays in which it is the minimum.',
+  recap: ['Find the nearest smaller value on both sides: a stack with rising values gives both.', 'A value leaves the stack: the new value is its right border, the one below it is its left border.', 'Count its subarrays: choices for the start times choices for the end.', 'Add value times count: use the remainder of 1 000 000 007.'],
   cx: 'O(n) time, O(n) space. Each index is pushed once and popped once.',
   traps: ['Using strict tests on both sides or loose tests on both sides. With equal values, subarrays are then missed or counted twice.', 'Counting the width only. The number of subarrays is left choices times right choices, not their sum.', 'Taking the modulo only at the end. In languages with fixed-size integers the total overflows long before that.'],
   follow: 'Sum of Subarray Ranges (2104) is the sum of maximums minus the sum of minimums. Run this twice, once with the comparisons turned around.',

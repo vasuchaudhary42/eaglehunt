@@ -27,6 +27,8 @@ DSA.problem({
   hints: ['…', '…', '…'],                 // exactly 3, from gentle to nearly the method. No code in the first two
   idea: '…',                              // why the method is correct
   steps: ['…'],                           // the method as numbered steps
+  key: '…',                               // quick revision: the whole trick in one sentence, at most 26 words
+  recap: ['Action: what it does or why'], // quick revision: 2 to 5 plain steps to say from memory
   cx: 'O(n) time, O(1) space.',
   traps: ['…'],                           // real bugs people write
   follow: '…',                            // a likely follow-up question and its short answer
@@ -45,6 +47,19 @@ DSA.problem({
 ```
 
 A problem that already has an animation in `js/algos.js` (`XALG.find(a => a.lc === num)`) uses `anim: '<id>'` in place of everything from `fn` down. Only the text is written; the code comes from the animation.
+
+### What the learner sees as Input and Output
+
+The Examples section, and the Input and Output lines of the Playground, are never typed by hand. `js/examples.js` writes them from the preset and `F.res`, the answer the check has proved.
+
+- The keys of `d` are the names shown, so use the names the problem uses (`nums`, `target`). Short keys of older animations get their name in `SPEC`.
+- `F.res` must be the answer to the question the page asks. When it has another form (a count k, a node index, a joined string), add an `output` for that problem to `SPEC`, and one row typed by hand to `SHOWN` in `check.js`.
+- Class design with `d.ops` becomes a table of calls and results by itself.
+- Give 2 or 3 different presets. Two equal ones fail the check.
+
+### Quick revision
+
+`key` and `recap` make the Quick revision card on the problem page and the Revision sheet (`#revise` for all topics, `#rev-<topic id>` for one). The learner reads them weeks after solving, to get the method back in ten seconds. `key` says the trick ("A clockwise quarter turn is two easy flips"). Each `recap` step is a short action, then ": ", then what it does or why. No code, no variable the reader has not met. The card is open on a solved problem and closed when a review is due, so the learner tries to remember first.
 
 ### Inputs must be plain JSON
 
@@ -108,6 +123,7 @@ Shown spaces: draw a space as `␣` in a cell so the learner can see it.
 - `ask` is our own summary. Never copy the LeetCode statement. Give no long quoted examples; the presets are the examples.
 - Hints go from a question that points the right way, to the key observation, to the method in words. Hints 1 and 2 contain no code. The check treats `;`, `{`, `}`, `=>` and `word(word)` as code, so write "nodes", not "node(s)".
 - `idea` explains why the method is correct, not what the code does line by line.
+- `key` and `recap` are words a friend would say, not a shorter copy of `steps`. The first trap is shown on the revision card as "Common bug", so put the most common one first.
 - `traps` are real mistakes with their cause. Not "be careful with edge cases".
 - Notes in frames use the actual values: "7 is bigger than 5, so pop 5", not "compare and pop".
 - No Hindi and no other second language.
@@ -122,14 +138,14 @@ node tools/check.js dsa --seed 7 --runs 500               other random inputs
 node tools/check.js dsa --strict                          also fail if a problem has no page or no strategy
 ```
 
-For each problem it: compiles `code` (with `uses`), runs it on the literal `tests`, then on presets and 300 seeded random inputs against `brute`; runs the animation on the same inputs and compares `F.res`; checks every frame line, note, question and panel (no `undefined` or `NaN` in the drawing); and checks the writing rules. For the 77 older animations it runs their own `check`. The root `tools/check.js` also checks that every file the course serves is in its registry entry, which is the offline list.
+For each problem it: compiles `code` (with `uses`), runs it on the literal `tests`, then on presets and 300 seeded random inputs against `brute`; runs the animation on the same inputs and compares `F.res`; checks every frame line, note, question and panel (no `undefined` or `NaN` in the drawing); checks the writing rules and the revision card; and builds the Input and Output text for every preset and 20 random inputs. For the 77 older animations it runs their own `check`. The root `tools/check.js` also checks that every file the course serves is in its registry entry, which is the offline list.
 
 What it cannot check, so a reviewer must: that the explanation is correct and clear, that each note matches the highlighted line, and that `brute` is truly independent of `code`.
 
 ## 6. Adding things
 
 - **A problem**: add it to `BANK` and `STRAT`, write `DSA.problem` in the right file (at most 8 problems per file), run the check for that file.
-- **A problem file**: wrap in an IIFE, add a `<script src>` after `js/algos.js` in the course's `index.html` and the file to the DSA entry in `web/courses/registry.js` (the root check fails if you forget).
+- **A problem file**: wrap in an IIFE, add a `<script src>` after `js/examples.js` in the course's `index.html` and the file to the DSA entry in `web/courses/registry.js` (the root check fails if you forget).
 - **A strategy card**: append to `TOPICS[..].strat` in `js/data.js` (`n, when, idea, ex, cx, trap, steps`, optional `tpl` and `anim`). Append only: `STRAT` stores indexes.
 - **A panel type**: add the helper in `js/algos.js` and the drawing branch in `rPanel`; document it in the table above.
 
@@ -144,7 +160,8 @@ What it cannot check, so a reviewer must: that the explanation is correct and cl
 
 - Three older labs remain as stand-alone pages (two pointers, sliding window, prefix sums), each with its own copy of the animation code and practice lists without progress sync. The other 15 lab files are redirects; their chooser and quiz are in `js/labs.js`.
 - The older animations' shown code was repaired by the "Listing fixes" block at the end of `js/algos.js` (a line replaced in place, helpers added after the last line). Change a listing there, not in the animation, and the check runs it on the presets.
-- `#selftest` was last run on 2026-12-11: 323 pages, 916 examples, 0 errors. Run it after any large change.
+- `#selftest` was last run on 2026-12-26: 323 pages, 919 examples, 0 errors. Run it after any large change.
+- The `key` and `recap` texts were written from each page's own idea and steps and re-read once by the same author. The check proves their form, not their meaning.
 - A few problems sit under a strategy that fits loosely (reviewers named 217 and 383). `STRAT` in `js/data.js` is the place to change that.
 - Interview mode judges the topic only, and its timer drifts when the tab is in the background.
 - Re-solve is a single box; there is no 3 / 10 / 30 day review schedule.

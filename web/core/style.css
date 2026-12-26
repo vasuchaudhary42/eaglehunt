@@ -51,7 +51,7 @@ h3{font-size:19px;margin:0 0 6px}
 .strat{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:14px 16px;margin-top:10px}
 .strat h3{font-size:18px}
 .kv{display:grid;grid-template-columns:120px minmax(0,1fr);gap:4px 14px;margin:6px 0 0}
-@media (max-width:700px){.kv{grid-template-columns:1fr}}
+@media (max-width:700px){.kv{grid-template-columns:minmax(0,1fr)}}
 .kv dt{color:var(--muted);font-size:14.5px;font-weight:700}
 .kv dd{margin:0}
 details.tpl{margin-top:10px;position:relative}
@@ -84,7 +84,7 @@ select.sel,input.txt{border:1.5px solid var(--line);background:var(--surface);co
 footer{max-width:1280px;margin:0 auto;padding:20px 20px 60px;color:var(--muted);font-size:14px}
 .lab{margin-top:6px}
 .labgrid{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:16px;margin-top:6px}
-@media (max-width:1000px){.labgrid{grid-template-columns:1fr}}
+@media (max-width:1000px){.labgrid{grid-template-columns:minmax(0,1fr)}}
 .stage{min-width:0;overflow-x:auto}
 .panel{margin-bottom:14px}
 .plab{font-size:13.5px;color:var(--muted);font-weight:700;margin-bottom:5px}
@@ -141,7 +141,7 @@ pre.lcode{padding:8px 0;font-size:12.5px}
 .note.done{border-color:var(--good)}
 .ask{margin-top:10px;border:2px solid var(--p1);border-radius:12px;padding:11px 13px}.ask p{margin:0 0 6px;font-weight:700}
 .smap{font-family:"JetBrains Mono",ui-monospace,Menlo,monospace;margin:10px 0 8px;position:relative}
-.sroot{width:max-content;margin:0 auto;border:1.5px solid var(--ink);border-radius:14px;padding:8px 22px;font-size:15px;background:var(--surface);position:relative}
+.sroot{width:max-content;max-width:100%;box-sizing:border-box;text-align:center;margin:0 auto;border:1.5px solid var(--ink);border-radius:14px;padding:8px 22px;font-size:15px;background:var(--surface);position:relative}
 .sroot::after{content:"";position:absolute;left:50%;top:100%;height:18px;border-left:2px dotted var(--ink)}
 .sfams{display:grid;grid-template-columns:repeat(var(--cols),minmax(0,1fr));gap:16px;margin-top:18px;padding-top:18px;position:relative}
 .sfams::before{content:"";position:absolute;top:0;left:calc(100% / var(--cols) / 2);right:calc(100% / var(--cols) / 2);border-top:2px dotted var(--ink)}
@@ -179,7 +179,7 @@ details.sol{border-width:2px;margin-top:18px}
 .sname2 a{color:var(--muted)}
 .lcx{font-size:12.5px;white-space:nowrap}
 .trains{margin:10px 0 0;font-size:14.5px}
-.trains a{margin-right:10px;white-space:nowrap}
+.trains a{margin-right:10px;display:inline-block;max-width:100%}
 #labEdit textarea{width:100%;min-height:70px;font-family:"JetBrains Mono",ui-monospace,Menlo,monospace;font-size:13px;border:1.5px solid var(--line);border-radius:10px;padding:8px;background:var(--paper);color:var(--ink)}
 .codebox .copy{position:absolute;right:8px;top:8px;z-index:1;font-size:12.5px;padding:2px 8px;background:var(--surface)}
 .codebox pre.code{margin:0;padding-top:34px}
@@ -197,3 +197,26 @@ details.sol{border-width:2px;margin-top:18px}
 .note{width:100%;min-height:96px;box-sizing:border-box;font:inherit;padding:10px 12px;border-radius:12px;border:1.5px solid var(--line);background:var(--surface);color:var(--ink);resize:vertical}
 .revbox{margin-top:10px;line-height:2.1}
 .revbox .chip{margin-right:6px}
+
+.examples{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:12px}
+.examples .card{padding:12px 14px;min-width:0}
+.examples h3{font-size:16px}
+.exio{margin:0}
+.exio dt{color:var(--muted);font-size:13.5px;font-weight:700;margin-top:6px}
+.exio dd{margin:2px 0 0}
+.exio pre{font-family:"JetBrains Mono",ui-monospace,Menlo,monospace;font-size:13px;line-height:1.5;margin:0;padding:7px 10px;border-radius:8px;background:var(--soft);white-space:pre-wrap;overflow-wrap:anywhere}
+.exio pre.out{background:color-mix(in srgb,var(--good) 13%,transparent)}
+.excalls{border-collapse:collapse;width:100%;font-size:13px}
+.excalls th{text-align:left;color:var(--muted);font-size:13.5px;padding:2px 8px 4px 0}
+.excalls td{font-family:"JetBrains Mono",ui-monospace,Menlo,monospace;padding:3px 8px 3px 0;border-top:1px solid var(--line);overflow-wrap:anywhere;vertical-align:top}
+.excalls td+td{color:var(--good);font-weight:600}
+.labio{font-size:14px;margin:8px 0 10px}
+.labio div{display:flex;gap:10px;margin:3px 0}
+.labio b{flex:0 0 54px;color:var(--muted)}
+.labio code{font-family:"JetBrains Mono",ui-monospace,Menlo,monospace;font-size:13px;min-width:0;overflow-wrap:anywhere}
+.rkey{font-size:17.5px;font-weight:700;line-height:1.4;margin:10px 0 8px;max-width:68ch}
+.recap{max-width:68ch}
+.recap li{margin:6px 0}
+.rmeta{margin:8px 0 0;font-size:14.5px;color:var(--muted);max-width:72ch}
+.rgroup{margin:16px 0 2px;font-size:16px;color:var(--muted)}
+details.rev>a,details.quick>a{display:inline-block;margin:10px 0 4px;font-size:14.5px}

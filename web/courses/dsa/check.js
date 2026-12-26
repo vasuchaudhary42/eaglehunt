@@ -31,8 +31,8 @@ function loadLibrary() {
   const math = Object.create(Math); math.random = rnd;
   const ctx = vm.createContext({ console, Math: math, JSON });
   // Same files, same order, as index.html loads them. Top-level names are shared, as in a browser.
-  for (const f of ['js/data.js', 'js/engine.js', 'js/algos.js']) vm.runInContext(fs.readFileSync(path.join(ROOT, f), 'utf8'), ctx, { filename: f, timeout: 30000 });
-  vm.runInContext('globalThis.__X = XALG; globalThis.__TPL = TPL; globalThis.__rPanel = rPanel; globalThis.__BANK = BANK;', ctx);
+  for (const f of ['js/data.js', 'js/engine.js', 'js/algos.js', 'js/examples.js']) vm.runInContext(fs.readFileSync(path.join(ROOT, f), 'utf8'), ctx, { filename: f, timeout: 30000 });
+  vm.runInContext('globalThis.__X = XALG; globalThis.__TPL = TPL; globalThis.__rPanel = rPanel; globalThis.__BANK = BANK; globalThis.__DSA = DSA;', ctx);
   // Templates may use the shared Heap class.
   vm.runInContext(ctx.__TPL.Heap.code + '\n;globalThis.Heap = Heap;', ctx);
   const T = {};
@@ -99,6 +99,45 @@ function loadProblems(ctx, only) {
   return { files: only ? files.filter(f => only.includes(f)) : files, owner, issues };
 }
 
+// The quick revision card: one key idea, then a few steps written as "Action: what it does or why", in plain words.
+const CODE = /[;{}[\]=<>]|\+\+|--|&&|\|\||\w\(\w*\)/;
+function recapIssues(p) {
+  const out = textIssues('key', p.key, 26);
+  if (!Array.isArray(p.recap) || p.recap.length < 2 || p.recap.length > 5) return out.concat('recap must have 2 to 5 steps');
+  p.recap.forEach((x, i) => {
+    out.push(...textIssues(`recap[${i}]`, x, 32));
+    const at = typeof x === 'string' ? x.indexOf(': ') : -1;
+    if (at < 1 || at > x.length - 3) out.push(`recap[${i}] must read "Action: what it does or why"`);
+    else if (words(x.slice(0, at)) > 14) out.push(`recap[${i}]: the action before the colon is over 14 words`);
+  });
+  [p.key, ...p.recap].forEach(x => { if (CODE.test(String(x).replace(/\bO\([^)]*\)/g, ''))) out.push(`the revision card has code in "${String(x).slice(0, 50)}…": say it in words`); });
+  return out;
+}
+// The Examples section: every input must show a readable Input and Output. Answers that js/examples.js
+// writes in another form than F.res are compared with answers typed by hand: [problem, preset, output].
+const SHOWN = [
+  [105, 0, '[3, 9, 20, null, null, 15, 7]'], [105, 1, '[1, 2, 3, 4, 5, null, 6]'], [236, 0, '3'], [236, 1, '5'], [236, 2, '5'],
+  [26, 0, 'k = 4, nums = [0, 1, 2, 3]'], [27, 0, 'k = 5, nums = [0, 1, 3, 0, 4]'], [80, 0, 'k = 5, nums = [1, 1, 2, 2, 3]'], [443, 1, 'k = 4, chars = ["a", "b", "1", "2"]'],
+  [160, 0, 'the shared node with value 8'], [160, 1, 'null (no shared node)'], [117, 0, '[1, #, 2, 3, #, 4, 5, 7, #]'], [48, 1, '[[3, 1],\n [4, 2]]'],
+  [51, 1, '[["Q"]]'], [739, 0, '[1, 1, 4, 2, 1, 1, 0, 0]'], [743, 2, '-1'],
+  [208, 0, 'true|true|false|true|false|false'], [295, 1, '2|2.5|3'], [380, 0, 'true|true|true|true|true|true|false|one of 7, 3'], [155, 0, '3|5|5'], [703, 0, '4|5|5|8|8'],
+];
+function exampleIssues(p, ctx) {
+  const out = [], a = vm.runInContext(`DSA.playable(${p.num})`, ctx); if (!a) return out;
+  a.num = p.num;
+  const inputs = a.presets.map(clone);
+  if (new Set(inputs.map(d => JSON.stringify(d))).size < inputs.length) out.push('two presets are the same');
+  for (let i = 0; i < 20; i++) inputs.push(clone(a.gen()));
+  inputs.forEach((d, k) => {
+    let ex, html;
+    try { const F = a.run(clone(d)); ex = ctx.__DSA.example(a, d, F); html = ctx.__DSA.exampleHTML(ex) + ctx.__DSA.exampleLine(ex, false); } catch (e) { out.push(`example text threw "${e.message}" for ${JSON.stringify(d).slice(0, 90)}`); return; }
+    if (/undefined|NaN|\[object/.test(html)) out.push(`example text has undefined, NaN or an object for ${JSON.stringify(d).slice(0, 90)}`);
+    if (ex.calls ? k < a.presets.length && !ex.calls.some(c => c[1] !== '') : !ex.output || !ex.input.length) out.push(`example without an output for ${JSON.stringify(d).slice(0, 90)}`);
+    for (const [num, preset, want] of SHOWN) if (num === p.num && preset === k) { const got = ex.calls ? ex.calls.map(c => c[1]).filter(Boolean).join('|') : ex.output; if (got !== want) out.push(`example ${k + 1} shows ${got}, expected ${want}`); }
+  });
+  return out;
+}
+
 function checkProblem(p, ctx, rPanel) {
   const out = [], bank = ctx.__BANK.find(b => b.num === p.num);
   if (!bank) return [`${p.num} is not in BANK`];
@@ -108,6 +147,7 @@ function checkProblem(p, ctx, rPanel) {
   if (Array.isArray(p.hints)) p.hints.slice(0, 2).forEach((h, i) => { if (/[;{}]|=>|\w\(\w*\)/.test(h.replace(/\bO\([^)]*\)/g, ''))) out.push(`hints[${i}] contains code; the first two hints must not give the code away`); });
   out.push(...textIssues('idea', p.idea), ...textIssues('cx', p.cx));
   if (p.follow) out.push(...textIssues('follow', p.follow));
+  out.push(...recapIssues(p), ...exampleIssues(p, ctx));
   if (p.anim) { if (!ctx.__X.find(a => a.id === p.anim)) out.push(`anim "${p.anim}" does not exist`); return out; }
   for (const k of ['fn', 'code', 'call', 'presets', 'gen', 'tests', 'brute', 'run']) if (!p[k]) out.push(`${k} is missing`);
   if (out.some(x => x.endsWith('is missing'))) return out;

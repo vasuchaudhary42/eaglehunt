@@ -32,20 +32,70 @@ DSA.problem({
   hints: ['Sorting gives the answer in O(n log n). Which part of that work is wasted?', 'In sorted order the answer sits at index n − k. One partition step puts one pivot at its final index.', 'Partition around a pivot. If the pivot lands on index n − k, return it. Otherwise repeat only on the side that holds that index.'],
   idea: 'After a partition the pivot is at its final sorted index. Smaller values are on its left and all others on its right. So index n − k lies on one known side, and the other side can be dropped without sorting it.',
   steps: ['Set target = n − k, the index of the answer in sorted order.', 'Take the last value of the current range as the pivot.', 'Move every smaller value to the front of the range. w counts them.', 'Swap the pivot to index w. That is its final place.', 'If w is the target, return the pivot. Otherwise keep only the side that holds the target and repeat.'],
+  key: 'Put one value in its final place. Then look only at the side that holds the answer.',
+  recap: ['Work out the place of the answer: in sorted order it is n − k.', 'Pick a pivot: move all smaller values in front of it. Now the pivot is in its final place.', 'Pivot is at the wanted place: return it.', 'Otherwise: repeat on the left or the right side only.'],
   cx: 'O(n) time on average, O(n²) in the worst case. O(1) extra space.',
   traps: ['Always taking the last value as the pivot is O(n²) on sorted input. Swap a random value to the end first.', 'Mixing up k-th largest and k-th smallest. The target index is n − k, not k − 1.', 'The array is reordered. Copy it first if the caller still needs the old order.'],
   follow: 'The other standard answer is a min-heap of size k. Push each value and pop when the size passes k. It costs O(n log k) and also works when values arrive one by one. Problem 703 shows it.',
 });
 DSA.problem({
-  num: 703, anim: 'heapk',
+  num: 703,
   ask: 'Values arrive one at a time. After each new value, report the k-th largest value seen so far.',
   signals: ['The k-th largest is asked again and again while new values keep coming.', 'Only the k biggest values matter. Everything smaller can be forgotten for good.'],
   hints: ['A new value arrives. Which of the old values can still be the k-th largest later?', 'Only the k largest values seen so far matter. Among those k, the answer is the smallest one.', 'Keep a min-heap with at most k values. Push each new value. When the size passes k, pop the smallest. The top is the answer.'],
   idea: 'The heap holds the k largest values seen so far. A popped value has k values above it, and later values cannot change that. So it can never be the k-th largest again. The smallest kept value, on top of the min-heap, is the answer.',
-  steps: ['Make an empty min-heap.', 'Push each new value.', 'If the heap now has more than k values, pop the smallest.', 'The top of the heap is the k-th largest.'],
+  steps: ['Constructor: keep k and an empty min-heap. Send every first value through add.', 'add: push the new value.', 'If the heap now has more than k values, pop the smallest.', 'Return the top of the heap. It is the k-th largest.'],
+  key: 'Keep only the k largest values in a min-heap. The answer is on top.',
+  recap: ['Keep a min-heap: with at most k values.', 'New value: put it in.', 'More than k values: take the smallest one out. It can never be the answer again.', 'Return the top: the smallest of the k largest is the k-th largest.'],
   cx: 'O(log k) time for each value, so O(n log k) for n values. O(k) space.',
-  traps: ['Using a max-heap of all values. Reading the k-th largest then needs k pops every time.', 'Popping when the size equals k, not when it is above k. The heap then keeps only k − 1 values.', 'On LeetCode this is a class. The constructor gets k and the first values, and add returns the top after each push. The animation shows the same loop as one function.'],
+  traps: ['Using a max-heap of all values. Reading the k-th largest then needs k pops every time.', 'Popping when the size equals k, not when it is above k. The heap then keeps only k − 1 values.'],
   follow: 'Why a min-heap for the largest values? The value to throw away is the smallest of the kept ones. A min-heap has exactly that value on top.',
+  fn: 'KthLargest',
+  uses: ['Heap'],
+  code: [
+    'class KthLargest {',
+    '  constructor(k, nums) {',
+    '    this.k = k;',
+    '    this.heap = new Heap((a, b) => a - b);          // min-heap of the k largest',
+    '    for (const x of nums) this.add(x);',
+    '  }',
+    '  add(x) {',
+    '    this.heap.push(x);',
+    '    if (this.heap.size > this.k) this.heap.pop();   // drop the smallest of k + 1',
+    '    return this.heap.peek();                        // the k-th largest so far',
+    '  }',
+    '}',
+  ],
+  call: (C, d) => DSA.ops(C, d),
+  presets: [{ init: [3, [4, 5, 8, 2]], ops: [['add', 3], ['add', 5], ['add', 10], ['add', 9], ['add', 4]] }, { init: [1, []], ops: [['add', 7], ['add', 2], ['add', 9]] }],
+  gen: () => { const k = 1 + Math.floor(Math.random() * 3); return { init: [k, R(k - 1 + Math.floor(Math.random() * 3), 1, 20)], ops: R(4, 1, 20).map(x => ['add', x]) }; },
+  tests: [
+    [{ init: [3, [4, 5, 8, 2]], ops: [['add', 3], ['add', 5], ['add', 10], ['add', 9], ['add', 4]] }, [4, 5, 5, 8, 8]],
+    [{ init: [1, []], ops: [['add', -3], ['add', -2], ['add', -4], ['add', 0]] }, [-3, -2, -2, 0]],
+    [{ init: [2, [0]], ops: [['add', -1], ['add', 1]] }, [-1, 0]],
+  ],
+  // Slow and independent: sort everything seen so far after each new value.
+  brute: d => { const all = d.init[1].slice(); return d.ops.map(([, x]) => { all.push(x); return all.slice().sort((a, b) => b - a)[d.init[0] - 1]; }); },
+  run(d) {
+    const [k, nums] = d.init, kept = [], out = [], F = [], s = rec(F);
+    const show = (x, i = -1) => [A(`min-heap, drawn in sorted order (at most ${k})`, kept, { cls: j => (j === i ? 'on' : j === 0 && kept.length === k ? 'hit' : 'sel') }), L('answers of add', out)];
+    const sort = () => kept.sort((a, b) => a - b);
+    s(4, `Keep only the ${k} largest value${k === 1 ? '' : 's'} seen so far. A min-heap has the smallest of them on top.`, show(), [['k', k]]);
+    const add = (x, first) => {
+      kept.push(x); sort();
+      s(8, `${first ? 'First values: push' : 'add: push'} ${x}. The heap has ${kept.length} value${kept.length === 1 ? '' : 's'}.`, show(x, kept.lastIndexOf(x)), [['x', x], ['size', kept.length]]);
+      if (kept.length > k) {
+        const low = kept.shift();
+        s(9, `${k + 1} values are one too many. Pop the smallest, ${low}: ${k} value${k === 1 ? ' is' : 's are'} at least as large, so it can never be the answer again.`, show(), [['popped', low], ['size', kept.length]], { ask: { q: `The heap holds ${[low].concat(kept).join(', ')}, but k is ${k}. Which value leaves?`, right: `The smallest: ${low}`, wrong: [`The largest: ${kept[kept.length - 1]}`, 'None of them'] } });
+      }
+    };
+    nums.forEach(x => add(x, true));
+    d.ops.forEach(([, x], i) => {
+      add(x, false); out.push(kept[0]);
+      s(10, `The top is ${kept[0]}. That is the ${k === 1 ? 'largest value' : `k-th largest value (k = ${k})`} so far, so add returns ${kept[0]}.`, show(null, 0), [['returned', kept[0]]], Object.assign(i === d.ops.length - 1 ? { end: true } : {}, kept.length > 1 ? { ask: { q: `The heap holds ${kept.join(', ')}. What does add return?`, right: `The smallest kept value: ${kept[0]}`, wrong: [`The largest kept value: ${kept[kept.length - 1]}`] } } : {}));
+    });
+    F.res = out; return F;
+  },
 });
 DSA.problem({
   num: 295, anim: 'median',
@@ -54,6 +104,8 @@ DSA.problem({
   hints: ['A sorted array gives the median at once, but each insert costs O(n). Which values does the median really need?', 'Split the numbers into a smaller half and a larger half. The median needs only the largest of the first and the smallest of the second.', 'Keep the smaller half in a max-heap and the larger half in a min-heap. After each insert, move one value across so the sizes differ by at most one.'],
   idea: 'Every value in lo is at most every value in hi, and lo has the same size as hi or one more. Then the middle of the sorted order is exactly at the two tops. Passing each new value through lo and then to hi keeps the halves in order.',
   steps: ['lo is a max-heap for the smaller half. hi is a min-heap for the larger half.', 'To add x: push x into lo.', 'Move the largest value of lo into hi.', 'If hi is now bigger than lo, move the smallest value of hi back into lo.', 'Median: the top of lo if lo is bigger, otherwise the average of the two tops.'],
+  key: 'Split the numbers into a small half and a large half. The median is where they meet.',
+  recap: ['Keep two heaps: a max-heap for the small half, a min-heap for the large half.', 'New number: put it in the small half, then move the largest of it to the large half.', 'Large half has more numbers: move its smallest one back.', 'Median: the top of the small half, or the average of both tops when they have equal size.'],
   cx: 'O(log n) time for each insert, O(1) for each median. O(n) space.',
   traps: ['Pushing x into the smaller heap only to fix the sizes. A big value can then land in the smaller half.', 'Forgetting to rebalance, so hi grows bigger than lo and the top of lo is no longer the middle.', 'Dividing with integer division in other languages. The average of 2 and 3 is 2.5.'],
   follow: 'If all values are between 0 and 100, keep 101 counters and walk them to the middle. For a sliding window median (480), the two heaps also need lazy deletion of values that left the window.',
@@ -65,6 +117,8 @@ DSA.problem({
   hints: ['With two lists you compare the two front nodes. With k lists, where can the smallest remaining value be?', 'It is always one of the k front nodes. You need a fast way to find the smallest of k values again and again.', 'Put the front node of every list in a min-heap. Pop the smallest, add it to the answer, and push the node after it.'],
   idea: 'Each list is sorted, so its smallest unused value is its front node. The smallest unused value overall is the smallest of the k front nodes. The heap holds exactly those nodes, so each pop gives the next value of the answer.',
   steps: ['Push the head of every list that is not empty into a min-heap ordered by value.', 'Pop the smallest node and add its value to the answer.', 'If that node has a next node, push it.', 'Repeat until the heap is empty.'],
+  key: 'The next value is always one of the k front nodes. A heap finds the smallest of them.',
+  recap: ['Put the first node of every list in a min-heap: skip empty lists.', 'Take the smallest node out: attach it to the result.', 'Put the next node of that list into the heap: if there is one.', 'Repeat: until the heap is empty.'],
   cx: 'O(N log k) time for N nodes in total. O(k) space for the heap.',
   traps: ['Pushing every node of every list at the start. That is a plain sort, O(N log N), and ignores that the lists are sorted.', 'Pushing an empty list. Check that the head is not null first.', 'On LeetCode the answer is a linked list, not an array. Use a dummy head and a tail pointer, and attach each popped node after the tail.'],
   follow: 'Without a heap: merge the lists in pairs, then merge the results in pairs, until one is left. That is also O(N log k), with O(1) extra space.',
@@ -99,6 +153,8 @@ DSA.problem({
   hints: ['You hold k points and one more arrives. Which single point can you throw away safely?', 'It is the farthest of the k + 1 points. So you need fast access to the farthest point you keep, not the nearest.', 'Keep a max-heap ordered by squared distance. Push each point, and pop the top when the heap holds more than k points.'],
   idea: 'The heap always holds the k nearest points seen so far. A popped point has k points that are at least as near, so it is never needed in the answer. The max-heap puts the point to throw away on top.',
   steps: ['Compare points by x² + y². The square root is not needed to compare.', 'Make a max-heap ordered by that squared distance.', 'Push each point.', 'If the heap now holds more than k points, pop the farthest.', 'The points left in the heap are the answer.'],
+  key: 'Keep the k nearest points in a max-heap, with the farthest of them on top.',
+  recap: ['Measure the distance: x times x plus y times y. The root is not needed.', 'Put each point in the heap: the farthest one is on top.', 'More than k points: take the farthest out.', 'At the end: the points in the heap are the answer.'],
   cx: 'O(n log k) time, O(k) space.',
   traps: ['Using a min-heap of size k. It would throw away the nearest point each time. For the k smallest, keep a max-heap.', 'Calling Math.sqrt. It is slower and can give rounding errors. Squared distances keep the same order.', 'Sorting all points. It is correct but O(n log n), and the interviewer will ask for better.'],
   follow: 'Quickselect on the squared distance gives O(n) on average. The heap is better when points arrive as a stream, because it never needs all points at once.',
@@ -156,6 +212,8 @@ DSA.problem({
   hints: ['A ladder covers a climb of any size. For which climbs is a ladder worth the most?', 'Ladders belong on the biggest climbs seen so far. When a bigger climb arrives, an earlier ladder can be traded for bricks.', 'Keep the climbs that use ladders in a min-heap. When it holds more climbs than ladders, pop the smallest and pay it with bricks.'],
   idea: 'To get past a set of climbs, the best plan puts ladders on the largest ones and bricks on the rest. The heap keeps exactly the largest climbs so far, as many as there are ladders. So bricks always pays the smallest possible total.',
   steps: ['Make an empty min-heap for the climbs that use a ladder.', 'For each step, compute the climb. Skip it if it is not above 0.', 'Push the climb into the heap.', 'If the heap holds more climbs than ladders, pop the smallest and subtract it from bricks.', 'If bricks is below 0, return the current index.', 'If the loop ends, return the last index.'],
+  key: 'Ladders go to the highest climbs. Bricks pay for the rest.',
+  recap: ['Walk from building to building: going down costs nothing.', 'Climb: give it a ladder first, and store its height in a min-heap.', 'More climbs than ladders: take the smallest climb out and pay it with bricks.', 'Bricks are below 0: stop. You cannot leave this building.'],
   cx: 'O(n log L) time and O(L) space, where L is the number of ladders.',
   traps: ['Using bricks first and a ladder only when bricks run out. A ladder may then be spent on a small climb.', 'Using a max-heap. The climb to move from a ladder to bricks is the smallest one, so it must be on top.', 'Returning i + 1 when bricks go below 0. Building i + 1 was not reached, so the answer is i.'],
   follow: 'The mirror version keeps the climbs paid with bricks in a max-heap. When bricks run out, it gives a ladder to the largest of them. Binary search on the answer also works, in O(n log² n).',
@@ -214,6 +272,8 @@ DSA.problem({
   hints: ['Two things change at once, the sum and the minimum. What if you fix which index gives the minimum?', 'Sort the indexes by nums2 from large to small. Then the current index always has the smallest nums2 among those read so far.', 'Read in that order. Keep the k largest nums1 values so far in a min-heap, with their sum. With k values, try sum times the current nums2.'],
   idea: 'Take each index as the one with the smallest nums2. The other k − 1 indexes must have nums2 at least as large, so they come earlier in the sorted order. Among those, the largest nums1 values give the best sum. The heap keeps them.',
   steps: ['Sort the indexes by nums2, largest first.', 'For each index in that order, push its nums1 value into a min-heap and add it to sum.', 'If the heap holds more than k values, pop the smallest and subtract it from sum.', 'If the heap holds exactly k values, compare sum × nums2 of the current index with best.', 'Return best.'],
+  key: 'Go from the largest multiplier down and keep the k largest numbers in a min-heap.',
+  recap: ['Sort the pairs by the second array: largest first. The current one is then the smallest multiplier so far.', 'Put its number from the first array in a min-heap: add it to the sum too.', 'More than k numbers: take the smallest out and subtract it.', 'Exactly k numbers: sum times the current multiplier. Keep the best.'],
   cx: 'O(n log n) time for the sort and the heap, O(n) space.',
   traps: ['Sorting each array on its own. The two values of one index must stay together, so sort the indexes.', 'Scoring before the heap holds k values. A choice of fewer than k indexes is not allowed.', 'Adding a special case for when the current value was just popped. It is not needed. The kept values then have a larger minimum, so this score is too low and cannot win wrongly.'],
   follow: 'The same pattern solves 1383 Maximum Performance of a Team: sort by efficiency from large to small and keep the k largest speeds in a min-heap.',
@@ -304,6 +364,8 @@ DSA.problem({
   hints: ['The tweets of one user are already in time order. How many such lists does one feed read from?', 'One list for the user and one for each followed user. The newest tweet overall is the last tweet of one of these lists.', 'Push the newest tweet of each list into a max-heap by time. Pop one, add it to the feed, and push the next older tweet of the same user. Stop at 10.'],
   idea: 'Every list is sorted by time, so its newest unused tweet is at its end. The newest unused tweet overall is the newest among those list ends. The heap holds exactly those, so each pop gives the next tweet of the feed.',
   steps: ['Keep a counter as the clock. Store each tweet as a pair of time and id in the list of its user.', 'Store for each user the set of users they follow.', 'For a feed, collect the user and the followed users.', 'Push the newest tweet of each of them into a max-heap ordered by time, with the user and the position in the list.', 'Pop a tweet, add its id to the feed, and push the tweet just before it from the same list.', 'Stop when the feed has 10 ids or the heap is empty.'],
+  key: 'Each user has a list sorted by time. The feed takes the newest tweet of all lists again and again.',
+  recap: ['Store tweets per user: with a clock number that always grows.', 'Store who follows whom: a set for each user.', 'Feed: put the newest tweet of the user and of each followed user in a max-heap.', 'Take the newest one out: then put in the tweet before it from the same user.', 'Stop: after 10 tweets or when the heap is empty.'],
   cx: 'Post, follow and unfollow are O(1). A feed is O(f log f) for f followed users: f pushes, then at most 10 pops with one push each.',
   traps: ['Leaving the user out of their own feed. Add the user to the set of lists.', 'Collecting all tweets of all followed users and sorting them. That grows with every tweet ever posted.', 'Ordering by tweet id. Ids say nothing about time, so keep your own counter.', 'Unfollowing someone who was never followed. Check that the set exists first.'],
   follow: 'How would it scale? Keep only the 10 newest tweets per user, since no feed needs more. Real systems also build feeds at post time for users with few followers.',
@@ -413,6 +475,8 @@ DSA.problem({
   hints: ['Fix one value of nums1 and pair it with every value of nums2 in order. What can you say about those sums?', 'They only grow. So each value of nums1 gives a sorted row, and the task is to merge these rows and stop after k pairs.', 'Push the first pair of each row into a min-heap by sum. Pop the smallest, add it to the answer, and push the next pair of the same row.'],
   idea: 'Row i is nums1[i] paired with nums2 in order, so its sums only grow. The smallest unused pair overall is the first unused pair of some row. The heap holds exactly one such pair per row, so each pop is the next smallest pair.',
   steps: ['Push the pair of nums1[i] and nums2[0] for the first k values of nums1, each with its sum and its two indexes.', 'Pop the entry with the smallest sum and add its pair to the answer.', 'If the row has a next pair, the same i with j + 1, push it.', 'Stop after k pairs or when the heap is empty.'],
+  key: 'Every number of the first array makes one sorted row of pairs. Take the smallest front each time.',
+  recap: ['Start each row: pair each of the first k numbers with the smallest number of the second array.', 'Put these pairs in a min-heap: ordered by their sum.', 'Take the smallest pair out: save it.', 'Put in the next pair of that row: same first number, next second number. Stop after k pairs.'],
   cx: 'O(k log min(k, n)) time and O(min(k, n)) space, where n is the length of nums1.',
   traps: ['Building all n × m pairs and sorting them. With 100,000 values in each array that is far too many.', 'Pushing both the pair to the right and the pair below after each pop. The same pair then enters twice unless you keep a visited set.', 'Starting more than k rows. A row after the first k can never give one of the k smallest pairs.'],
   follow: 'The same idea finds the k-th smallest value in a sorted matrix (378). Each matrix row is a sorted list, and the heap merges them.',
