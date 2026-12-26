@@ -160,6 +160,7 @@ async function insertEvents(db, pid, table, spec, rows) {
 // ---------- routes ----------
 const PROFILE_COLS = 'id, name, target_date::text AS target_date, daily_goal, updated_at';
 
+// The signed-in user of every request. Today that is always the owner (is_owner); with a login, look the user up here.
 async function ownerId(db) {
   const rows = await db.query('SELECT id FROM profiles WHERE is_owner');
   if (!rows.length) throw new HttpError(503, 'no owner profile: run db/migrations/00001_init.up.sql');
@@ -359,7 +360,15 @@ export async function handle(request, env) {
   if (local) for (const [k, v] of Object.entries(cors)) res.headers.set(k, v);
   return res;
 }
-async function answer(request, { db, accessKey, push = null, ai = null }) {
+// openOwner (OPEN_OWNER in wrangler.jsonc): there is one user, the owner, and every visitor is treated as them; no key.
+// The owner chose this on 2026-12-26. Anyone who knows the address can then read and change the study data, so nothing
+// personal (email, phone) may be returned by any route. Take the setting out and the access key is needed again; a
+// second user needs a real login first. Pages of other websites are refused: without a key they could write here.
+const ownPage = request => {
+  const origin = request.headers.get('origin');
+  return !origin || LOCAL.test(origin) || origin === new URL(request.url).origin;
+};
+async function answer(request, { db, accessKey, push = null, ai = null, openOwner = false }) {
   const url = new URL(request.url);
   const path = url.pathname.replace(/\/+$/, '');
   const m = request.method;
@@ -368,13 +377,14 @@ async function answer(request, { db, accessKey, push = null, ai = null }) {
       const keySet = typeof accessKey === 'string' && accessKey.length >= 16;
       let database = false;
       if (db) { try { await db.query('SELECT 1 FROM profiles WHERE is_owner'); database = true; } catch { database = false; } }
-      return json(keySet && database ? 200 : 503, { ok: keySet && database, key_set: keySet, database });
+      const ok = database && (keySet || openOwner); return json(ok ? 200 : 503, { ok, key_set: keySet, open_owner: openOwner, database });
     }
-    if (typeof accessKey !== 'string' || accessKey.length < 16) throw new HttpError(503, 'ACCESS_KEY is not set (16 characters or more)');
+    if (openOwner && !ownPage(request)) throw new HttpError(403, 'not from this site');
+    if (!openOwner && (typeof accessKey !== 'string' || accessKey.length < 16)) throw new HttpError(503, 'ACCESS_KEY is not set (16 characters or more)');
     if (!db) throw new HttpError(503, 'DATABASE_URL is not set');
     const auth = request.headers.get('authorization') || '';
     const given = auth.startsWith('Bearer ') ? auth.slice(7) : '';
-    if (!given || !(await sameKey(given, accessKey))) throw new HttpError(401, 'wrong or missing access key');
+    if (!openOwner && (!given || !(await sameKey(given, accessKey)))) throw new HttpError(401, 'wrong or missing access key');
 
     if (path === '/api/me' && m === 'GET') return json(200, await getMe(db));
     if (path === '/api/me' && m === 'PATCH') return json(200, await patchMe(db, await readBody(request)));

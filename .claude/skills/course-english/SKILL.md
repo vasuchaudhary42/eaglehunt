@@ -326,4 +326,6 @@ The owner knows basic English, skips days, and did not want to go two levels dow
 - **Reviews** rotate three questions a word (`r3` is the second example).
 - **Too simple is a fault**: "responsible", "temporary", "whether" and "suggest" were rejected by the owner.
 
-**Saving.** Home and Words show a red bar while progress is only in this browser (`savedHtml`). The owner studied for days on a local address with no key and no database, where sync could not work. Now a localhost page whose own API is not set up uses the live API (`server()` in `web/core/sync.js`; `LOCAL` in `api/app.mjs` allows only localhost origins, and the key is still needed).
+**Saving.** There is no access key: one user, always signed in (`OPEN_OWNER`). The live site saves by itself. A localhost copy saves into the live database only after "Save this browser online" is pressed once in that browser (`eh.online`), so tests on a local copy never touch the real progress: **never press it in a test**, and point tests at a local database. Library and Words show a red bar until then (`savedHtml`).
+
+**No Home page** (2026-12-26, the owner: "there is nothing at Home"). Library is the first page: the next speaking unit, Say it again and due reviews as rows, then the parts of the course. `#home` and `#today` open it. Tabs: Library, Practice, Progress.

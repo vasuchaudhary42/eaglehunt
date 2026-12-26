@@ -38,7 +38,7 @@
 <header class="bar"><div class="bar-in"><a class="brand" href="index.html">EagleHunt</a><span class="sp"></span><button class="chip" type="button" id="theme">Dark mode</button></div></header>
 <main class="home">
   <h1>EagleHunt</h1>
-  <p class="lede">Your study space for interview preparation. Pick a course. Your progress is saved on this device first, and online once sync is on.</p>
+  <p class="lede">Your study space for interview preparation. Pick a course. Your progress is saved on this device first, then online.</p>
   <div class="courses" id="courses"></div>
   <section class="card sync" id="sync" aria-live="polite"></section>
   <div class="cards2"><section class="card sync" id="remind" aria-live="polite"></section><section class="card sync" id="install" hidden></section></div>
@@ -60,28 +60,22 @@ addEventListener('storage', renderCourses);
 // ---------- sync card ----------
 const S = EH.sync, box = document.getElementById('sync');
 const ago = t => { const s = Math.round((Date.now() - t) / 1000); return s < 45 ? 'just now' : s < 3600 ? `${Math.round(s / 60)} min ago` : s < 86400 ? `${Math.round(s / 3600)} h ago` : new Date(t).toLocaleDateString(); };
-const say = st => ({ syncing: 'Syncing…', ok: `Synced ${st.last ? ago(st.last) : ''}.`, idle: st.last ? `Last synced ${ago(st.last)}.` : 'Ready to sync.', offline: st.error, error: `Sync failed: ${st.error}`, badkey: st.error })[st.state] || '';
+const say = st => ({ syncing: 'Syncing…', ok: `Synced ${st.last ? ago(st.last) : ''}.`, idle: st.last ? `Last synced ${ago(st.last)}.` : 'Ready to sync.', offline: st.error, error: `Sync failed: ${st.error}`})[st.state] || '';
 function renderSync() {
   const st = S.status();
-  if (!S.connected() || st.state === 'badkey') {
-    box.innerHTML = `<h2>Sync across devices</h2>
-      <p class="muted">Save your progress online and see it on your other devices. Enter your access key once on each device.</p>
-      <form id="syncForm"><input id="syncKey" type="password" autocomplete="off" spellcheck="false" aria-label="Access key" placeholder="Access key" required><button class="chip primary" type="submit">Turn on sync</button></form>
-      <div class="msg ${st.state === 'badkey' ? 'bad' : ''}" id="syncMsg">${st.state === 'badkey' ? esc(st.error) : ''}</div>`;
-    document.getElementById('syncForm').addEventListener('submit', async e => {
-      e.preventDefault();
-      const btn = e.target.querySelector('button'), msg = document.getElementById('syncMsg');
-      btn.disabled = true; msg.className = 'msg'; msg.textContent = 'Checking the key…';
-      try { await S.connect(document.getElementById('syncKey').value); renderSync(); }
-      catch (err) { msg.className = 'msg bad'; msg.textContent = err.message; btn.disabled = false; }
-    });
+  if (!S.connected()) {          // only on a local copy of the site
+    box.innerHTML = `<h2>Not saved online</h2>
+      <p class="muted">This is a copy of the site on your computer. Its progress is only in this browser. Press once to save it with the rest.</p>
+      <div class="acts"><button class="chip primary" type="button" id="syncStart">Save this browser online</button></div><div class="msg" id="syncMsg"></div>`;
+    document.getElementById('syncStart').addEventListener('click', e => { e.target.disabled = true; S.saveOnline().then(renderSync); });
     return;
   }
   const bad = st.state === 'error' || st.state === 'offline';
-  box.innerHTML = `<h2>Sync is on</h2>
-    <p class="muted">Changes are saved here first, then sent online in the background.</p>
-    <div class="acts"><button class="chip" type="button" id="syncNow">Sync now</button><button class="chip" type="button" id="syncExport">Export my data</button><button class="chip" type="button" id="syncOff">Turn off on this device</button></div>
+  box.innerHTML = `<h2>Your progress is saved online</h2>
+    <p class="muted"><span id="who"></span>It is the same on every device.</p>
+    <div class="acts"><button class="chip" type="button" id="syncNow">Sync now</button><button class="chip" type="button" id="syncExport">Export my data</button></div>
     <div class="msg ${bad ? 'bad' : ''}" id="syncMsg">${esc(say(st))}</div>`;
+  S.request('me').then(r => r.json()).then(u => { const w = document.getElementById('who'); if (w && u.name && u.name !== 'Me') w.textContent = `Signed in as ${u.name}. `; }).catch(() => {});
   document.getElementById('syncNow').addEventListener('click', () => S.now());
   document.getElementById('syncExport').addEventListener('click', async e => {
     const msg = document.getElementById('syncMsg'); e.target.disabled = true;
@@ -89,10 +83,9 @@ function renderSync() {
     catch (err) { msg.className = 'msg bad'; msg.textContent = `Export failed: ${err.message}`; }
     e.target.disabled = false;
   });
-  document.getElementById('syncOff').addEventListener('click', () => { S.disconnect(); renderSync(); });
 }
 S.on(() => renderRemind());
-S.on(st => { const msg = document.getElementById('syncMsg'); if (!msg || !S.connected() || st.state === 'badkey') { renderSync(); return; } msg.className = `msg ${st.state === 'error' || st.state === 'offline' ? 'bad' : ''}`; msg.textContent = say(st); });
+S.on(st => { const msg = document.getElementById('syncMsg'); if (!msg || !S.connected() || document.getElementById('syncStart')) { renderSync(); return; } msg.className = `msg ${st.state === 'error' || st.state === 'offline' ? 'bad' : ''}`; msg.textContent = say(st); });
 renderSync();
 
 // ---------- daily reminder card ----------
@@ -107,7 +100,7 @@ async function renderRemind() {
       : '<p class="muted">This browser cannot show reminders. Chrome, Edge, Firefox and Safari can.</p>');
     return;
   }
-  if (!S.connected()) { rbox.innerHTML = head + '<p class="muted">Turn on sync first: the reminder is sent by the server, on days when reviews are due.</p>'; return; }
+  if (!S.connected()) { rbox.innerHTML = head + '<p class="muted">Save this browser online first: the reminder is sent by the server, on days when reviews are due.</p>'; return; }
   const sub = await R.current().catch(() => null), on = sub && R.saved();
   const blocked = Notification.permission === 'denied';
   rbox.innerHTML = head + (on

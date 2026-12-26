@@ -46,9 +46,21 @@ await test('a localhost page may call the API, another site may not', async () =
   for (const o of ['https://evil.example', 'http://localhost.evil.example', 'https://localhost:8790.evil.example']) assert.equal((await ask(o, 'GET', KEY)).headers.get('access-control-allow-origin'), null);
 });
 
+await test('openOwner: no key is needed, other websites are refused, nothing personal is returned', async () => {
+  const ask = (path, { origin, method = 'GET', body } = {}) => handle(new Request(BASE + path, { method, headers: origin ? { origin } : {}, body }), { db, openOwner: true });
+  assert.equal((await ask('/api/me')).status, 200);
+  assert.deepEqual(Object.keys(await (await ask('/api/me')).json()).sort(), ['daily_goal', 'id', 'name', 'target_date', 'updated_at']);
+  assert.equal((await ask('/api/sync', { origin: BASE })).status, 200);
+  assert.equal((await ask('/api/sync', { origin: 'http://localhost:8790' })).status, 200);
+  assert.equal((await ask('/api/sync', { origin: 'https://evil.example', method: 'POST', body: '{}' })).status, 403);
+  assert.equal((await ask('/api/sync', { origin: 'null', method: 'POST', body: '{}' })).status, 403);
+  assert.equal((await (await ask('/api/health')).json()).ok, true);
+  assert.equal((await handle(new Request(BASE + '/api/me'), { db })).status, 503);
+});
+
 await test('health needs no key and reports set-up', async () => {
   const r = await call('GET', '/api/health', { key: null });
-  assert.equal(r.status, 200); assert.deepEqual(r.body, { ok: true, key_set: true, database: true });
+  assert.equal(r.status, 200); assert.deepEqual(r.body, { ok: true, key_set: true, open_owner: false, database: true });
   const none = await handle(new Request(BASE + '/api/health'), { db, accessKey: '' });
   assert.equal(none.status, 503);
 });

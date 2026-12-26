@@ -2,7 +2,7 @@
 // (free, no Worker run); only /api/* reaches this code (see run_worker_first in wrangler.jsonc).
 // Secrets, set in the Cloudflare dashboard, never in the repo:
 //   DATABASE_URL  Neon connection string
-//   ACCESS_KEY    the one key every device sends
+//   ACCESS_KEY    the one key every device sends; not used while OPEN_OWNER is "yes" in wrangler.jsonc
 //   VAPID_PUBLIC_KEY, VAPID_PRIVATE_KEY   reminders (tools/setup-push.mjs makes and stores them)
 // env.AI is the Workers AI binding from wrangler.jsonc (speech to text for the English course; free daily allowance).
 import { neon } from '@neondatabase/serverless';
@@ -24,7 +24,7 @@ export default {
   async fetch(request, env) {
     const { pathname } = new URL(request.url);
     if (pathname === '/api' || pathname.startsWith('/api/')) {
-      return handle(request, { db: dbFor(env.DATABASE_URL), accessKey: env.ACCESS_KEY, push: pushFor(env), ai: env.AI || null });
+      return handle(request, { db: dbFor(env.DATABASE_URL), accessKey: env.ACCESS_KEY, push: pushFor(env), ai: env.AI || null, openOwner: env.OPEN_OWNER === 'yes' });
     }
     return env.ASSETS.fetch(request);
   },

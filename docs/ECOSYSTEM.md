@@ -68,6 +68,8 @@ Why this shape:
 
 One user now. The tables still carry a profile id, so adding another person later needs no change.
 
+**Since 2026-12-26 there is no key** (the owner's decision): one user, the owner, always signed in (`OPEN_OWNER` in `wrangler.jsonc`, `openOwner` in `api/app.mjs`). Anyone who knows the address can read and change the study data, so no route returns the owner's email or phone. A second user needs a login first. The rest of this paragraph is how it works when `OPEN_OWNER` is taken out.
+
 **Keeping strangers out without a password**: the site address is public, so the API needs a key. You set one secret access key once on Cloudflare (as an environment secret). Each of your devices asks for it once and keeps it. Requests without it are refused.
 
 Every table carries `course`, so a new course needs no new table.

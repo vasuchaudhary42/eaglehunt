@@ -14,18 +14,21 @@
 //   the server's copy wins and nothing already online is overwritten by a fresh device.
 (() => {
   'use strict';
-  const KEY = 'eh.key', STATE = 'eh.sync', DIRTY = 'eh.dirty';
+  const LINK = 'eh.online', STATE = 'eh.sync', DIRTY = 'eh.dirty';
   const OWN = new URL('../api/', document.currentScript.src).href, LIVE = 'https://eaglehunt.vasuchaudhary42.workers.dev/api/';
-  // On the owner's own computer the local server usually has no database: then the live one is used, so progress made
-  // there is saved with the rest. A local server that is set up (health says so) is used as it is.
-  let base = null;
-  const server = () => (base = base || (!/^(localhost|127\.0\.0\.1)$/.test(location.hostname) ? Promise.resolve(OWN)
-    : fetch(OWN + 'health', { cache: 'no-store' }).then(r => (r.ok ? OWN : LIVE), () => LIVE)));
+  // One user, the owner, always signed in: no key (OPEN_OWNER in wrangler.jsonc).
+  // The live site saves by itself. On the owner's own computer the local server usually has no database; then the live one
+  // is used, but only after "Save this browser online" is pressed once, so that trying things out on a local copy (a test,
+  // another browser) never writes into the real progress.
+  const HERE = /^(localhost|127\.0\.0\.1)$/.test(location.hostname);
+  const linked = () => { try { return localStorage.getItem(LINK) === '1'; } catch (e) { return false; } };
+  let base = HERE ? null : OWN;                             // null: a local copy that is not saving online
+  const ready = !HERE ? Promise.resolve() : fetch(OWN + 'health', { cache: 'no-store' }).then(r => r.ok, () => false).then(ok => { base = ok ? OWN : linked() ? LIVE : null; });
+  try { localStorage.removeItem('eh.key'); } catch (e) { /* from the time of the access key */ }
   const UNIT = /^[a-z0-9][a-z0-9._-]{0,119}$/, DAY = /^\d{4}-\d{2}-\d{2}$/;
 
   const read = (k, d) => { try { const v = localStorage.getItem(k); return v === null ? d : JSON.parse(v); } catch (e) { return d; } };
   const write = (k, v) => { try { localStorage.setItem(k, JSON.stringify(v)); return true; } catch (e) { return false; } };
-  const getKey = () => { try { return localStorage.getItem(KEY) || ''; } catch (e) { return ''; } };
   // Same text for the same content whatever the key order (the database reorders JSON keys).
   const canon = v => Array.isArray(v) ? `[${v.map(canon).join(',')}]`
     : v && typeof v === 'object' ? `{${Object.keys(v).sort().filter(k => v[k] !== undefined).map(k => `${JSON.stringify(k)}:${canon(v[k])}`).join(',')}}`
@@ -35,15 +38,15 @@
   const WATCHED = new Set(COURSES_SYNCED.flatMap(c => [...(c.sync.state || []), ...(c.sync.events || [])].map(a => a.key)));
 
   // ---------- status, for the page to show ----------
-  let status = { state: getKey() ? 'idle' : 'off', last: read(STATE, {}).last || null, error: null };
+  let status = { state: base ? 'idle' : 'off', last: read(STATE, {}).last || null, error: null };
   const listeners = new Set();
   const setStatus = patch => { status = { ...status, ...patch }; listeners.forEach(f => { try { f(status); } catch (e) { /* a page's listener must not stop sync */ } }); };
 
   class ApiError extends Error { constructor(code, message) { super(message); this.code = code; } }
-  async function api(path, opts = {}, key = getKey()) {
-    const res = await fetch(await server() + path, {
+  async function api(path, opts = {}) {
+    const res = await fetch(base + path, {
       ...opts, cache: 'no-store',
-      headers: { authorization: `Bearer ${key}`, ...(opts.body ? { 'content-type': 'application/json' } : {}) },
+      headers: opts.body ? { 'content-type': 'application/json' } : {},
     });
     if (!res.ok) {
       const body = await res.json().catch(() => ({}));
@@ -144,15 +147,14 @@
   // ---------- running it: one at a time, across tabs too ----------
   let running = null, again = false, timer = null;
   function now() {
-    if (!getKey()) { setStatus({ state: 'off' }); return Promise.resolve(null); }
+    if (!base) { setStatus({ state: 'off' }); return Promise.resolve(null); }
     if (running) { again = true; return running; }
     setStatus({ state: 'syncing', error: null });
     const job = () => syncOnce();
     running = (navigator.locks ? navigator.locks.request('eh-sync', job) : job())
       .then(r => { setStatus({ state: 'ok', last: Date.now(), error: null }); return r; })
       .catch(e => {
-        if (e instanceof ApiError && e.code === 401) setStatus({ state: 'badkey', error: 'The access key was refused. Enter it again.' });
-        else if (e instanceof ApiError) setStatus({ state: 'error', error: e.message });
+        if (e instanceof ApiError) setStatus({ state: 'error', error: e.message });
         else setStatus({ state: 'offline', error: 'Offline. Changes are kept on this device and sent later.' });
         return null;
       })
@@ -163,28 +165,16 @@
   function touched(k) {
     if (!WATCHED.has(k)) return;
     const d = read(DIRTY, {}); d[k] = Date.now(); write(DIRTY, d);
-    if (!getKey()) return;
+    if (!base) return;
     clearTimeout(timer); timer = setTimeout(now, 3000);
   }
 
-  async function connect(key) {
-    key = String(key || '').trim();
-    if (key.length < 16) throw new Error('That is not an access key: it is at least 16 characters.');
-    try { await api('me', {}, key); }
-    catch (e) {
-      if (e instanceof ApiError && e.code === 401) throw new Error('That key was refused. Check it and try again.');
-      if (e instanceof ApiError) throw new Error(`The server said: ${e.message}`);
-      throw new Error('Could not reach the server. Check the connection and try again.');
-    }
-    try { localStorage.setItem(KEY, key); } catch (e) { throw new Error('This browser does not allow saving the key.'); }
+  // A local copy starts saving into the live database. Its progress is added to what is there: see "The very first sync" above.
+  function saveOnline() {
+    try { localStorage.setItem(LINK, '1'); } catch (e) { return Promise.resolve(null); }
+    base = base || LIVE;
     if (navigator.storage && navigator.storage.persist) navigator.storage.persist().catch(() => {});
     return now();
-  }
-
-  // Forget the key and the sync record; the progress itself stays on the device.
-  function disconnect() {
-    try { localStorage.removeItem(KEY); localStorage.removeItem(STATE); localStorage.removeItem(DIRTY); } catch (e) { /* nothing to remove */ }
-    setStatus({ state: 'off', last: null, error: null });
   }
 
   async function exportData() {
@@ -197,20 +187,20 @@
   }
 
   // Sync when the page opens, when the network comes back, and when the page is shown again.
-  if (getKey()) setTimeout(now, 800);
+  ready.then(() => { setStatus({ state: base ? 'idle' : 'off' }); if (base) setTimeout(now, 800); });
   addEventListener('online', () => now());
   document.addEventListener('visibilitychange', () => {
-    if (!getKey()) return;
+    if (!base) return;
     if (document.visibilityState === 'hidden' && Object.keys(read(DIRTY, {})).length) now();
     if (document.visibilityState === 'visible' && Date.now() - (status.last || 0) > 60_000) now();
   });
 
   self.EH = self.EH || {};
   self.EH.sync = {
-    connected: () => Boolean(getKey()),
+    connected: () => Boolean(base),
     status: () => status,
     on: fn => { listeners.add(fn); return () => listeners.delete(fn); },
-    now, touched, connect, disconnect, exportData,
-    request: (path, opts) => api(path, opts),   // an authorised call to /api/<path>, for other core files
+    now, touched, saveOnline, exportData,
+    request: (path, opts) => api(path, opts),   // a call to /api/<path>, for other core files
   };
 })();

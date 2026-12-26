@@ -18,7 +18,7 @@
   }
 
   async function enable(hour) {
-    if (!S.connected()) throw new Error('Turn on sync first: the reminder is sent by the server.');
+    if (!S.connected()) throw new Error('Save this browser online first: the reminder is sent by the server.');
     if (!supported()) throw new Error(isIOS ? 'On iPhone, open EagleHunt from the Home Screen first.' : 'This browser cannot show reminders.');
     const perm = await Notification.requestPermission();
     if (perm !== 'granted') throw new Error('Notifications are blocked for this site. Allow them in the browser settings, then try again.');

@@ -1,0 +1,3 @@
+DROP INDEX IF EXISTS profiles_email_key;
+ALTER TABLE profiles DROP COLUMN IF EXISTS phone;
+ALTER TABLE profiles DROP COLUMN IF EXISTS email;

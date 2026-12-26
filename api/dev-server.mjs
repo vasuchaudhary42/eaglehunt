@@ -1,5 +1,5 @@
 // Local run without Cloudflare or Neon: serves web/ and the API against a local PostgreSQL.
-//   DATABASE_URL=postgres://you@127.0.0.1:5432/eaglehunt ACCESS_KEY=<16+ chars> node api/dev-server.mjs [port]
+//   DATABASE_URL=postgres://you@127.0.0.1:5432/eaglehunt node api/dev-server.mjs [port]
 //   add FAKE_SPEECH="text to return" to try the English word check without Cloudflare
 //   add --hot (npm run dev:hot): the page reloads when a file under web/ changes, and the offline cache is switched off
 // Open http://localhost:<port> and http://127.0.0.1:<port>: two origins, so two separate "devices".
@@ -42,7 +42,7 @@ http.createServer(async (req, res) => {
   if (url.pathname === '/api' || url.pathname.startsWith('/api/')) {
     const chunks = []; for await (const c of req) chunks.push(c);
     const body = chunks.length ? Buffer.concat(chunks) : undefined;
-    const out = await handle(new Request(url, { method: req.method, headers: req.headers, body: ['GET', 'HEAD'].includes(req.method) ? undefined : body }), { db, accessKey: process.env.ACCESS_KEY, push: process.env.VAPID_PUBLIC_KEY ? { publicKey: process.env.VAPID_PUBLIC_KEY, privateJwk: process.env.VAPID_PRIVATE_KEY, subject: 'https://localhost' } : null, ai });
+    const out = await handle(new Request(url, { method: req.method, headers: req.headers, body: ['GET', 'HEAD'].includes(req.method) ? undefined : body }), { db, accessKey: process.env.ACCESS_KEY, openOwner: Boolean(db) && !process.env.ACCESS_KEY, push: process.env.VAPID_PUBLIC_KEY ? { publicKey: process.env.VAPID_PUBLIC_KEY, privateJwk: process.env.VAPID_PRIVATE_KEY, subject: 'https://localhost' } : null, ai });
     res.writeHead(out.status, Object.fromEntries(out.headers)); res.end(Buffer.from(await out.arrayBuffer()));
     return;
   }
