@@ -19,6 +19,22 @@ const tally = list => { const count = {}; for (const x of list) count[x] = (coun
 // ---- A problem that reuses an existing animation: text only, the code comes from the animation.
 DSA.problem({
   num: 1046, anim: 'stones',
+  full: {
+    text: [
+      'You get a list of stones. Each number is the weight of one stone. You play in rounds as long as at least two stones are left. In each round you take the two heaviest stones and smash them together. Say they weigh x and y, with x ≤ y.',
+      ['If x = y, both stones are gone.', 'If x is smaller than y, the stone with weight x is gone. The other stone stays in the game, and its new weight is y − x.'],
+      'At the end, at most one stone is left. Return its weight. If no stone is left, return 0.',
+    ],
+    input: [['stones', 'number[]', 'the weight of each stone, in any order']],
+    output: ['number', 'the weight of the last stone, or 0'],
+    limits: ['1 ≤ stones.length ≤ 30', '1 ≤ stones[i] ≤ 1000'],
+    fits: d => d.st.length >= 1 && d.st.length <= 30 && d.st.every(v => Number.isInteger(v) && v >= 1 && v <= 1000),
+    notes: [
+      '8 and 7 leave 1. Then 4 and 2 leave 2. Then 2 and 1 leave 1. Now three stones of weight 1 are left. Two of them vanish together, and one stays.',
+      'The two stones of weight 6 vanish together, and then the two of weight 3. No stone is left, so the answer is 0.',
+      'There is only one stone, so no round is played. The answer is its weight, 1.',
+    ],
+  },
   ask: 'You have stones with weights. Each turn, smash the two heaviest together. Equal stones both vanish. Otherwise the lighter one vanishes and the heavier one loses that much weight. Return the weight of the last stone, or 0 if none is left.',
   signals: ['Every round needs the largest items of a collection that keeps changing.', 'A new item, the difference, goes back into the collection after each round.'],
   hints: ['Each turn needs the two heaviest stones. How do you find them again after the stones have changed?', 'Sorting again every turn works but is slow. A max-heap gives the heaviest stone in O(log n) and accepts new stones.', 'Push all stones into a max-heap. While two or more are left, pop two. If they differ, push the difference. Return the last stone or 0.'],
@@ -34,6 +50,22 @@ DSA.problem({
 // ---- Problems with their own code and animation.
 DSA.problem({
   num: 502,
+  full: {
+    text: [
+      'A company has some money, its capital w, and a list of projects. Project i needs a capital of at least capital[i] to start, and it brings a profit of profits[i].',
+      ['You do one project after another, at most k in total. Each project can be done only once.', 'You can start a project only when your capital at that moment is at least capital[i].', 'The needed capital is not spent. You must only have it.', 'When a project is done, its profit is added to your capital.'],
+      'Choose the projects so that you end with as much capital as possible, and return this final capital. You may do fewer than k projects, for example when no project is affordable.',
+    ],
+    input: [['k', 'number', 'the largest number of projects you may do'], ['w', 'number', 'the capital you start with'], ['profits', 'number[]', 'the profit of each project'], ['capital', 'number[]', 'the capital each project needs']],
+    output: ['number', 'the largest capital you can end with'],
+    limits: ['1 ≤ k ≤ 10⁵', '0 ≤ w ≤ 10⁹', '1 ≤ number of projects ≤ 10⁵, and profits.length = capital.length', '0 ≤ profits[i] ≤ 10⁴', '0 ≤ capital[i] ≤ 10⁹'],
+    fits: d => d.k >= 1 && d.k <= 1e5 && d.w >= 0 && d.w <= 1e9 && d.profits.length >= 1 && d.profits.length <= 1e5 && d.profits.length === d.capital.length && d.profits.every(v => Number.isInteger(v) && v >= 0 && v <= 1e4) && d.capital.every(v => Number.isInteger(v) && v >= 0 && v <= 1e9),
+    notes: [
+      'With capital 0 only the first project is possible. It brings the capital to 1. Then the project with profit 3 is affordable, and the result is 1 + 3 = 4.',
+      'Start with 1. The project with profit 3 gives 4, and the one with profit 2 gives 6. Now the project that needs 5 is open, and its profit 4 gives 10.',
+      'The cheapest project needs a capital of 2, but you have 0. No project can start, so the capital stays 0.',
+    ],
+  },
   ask: 'You start with capital w and may finish at most k projects, one after another. A project needs some capital to start and adds its profit to your capital when done. Return the largest capital you can end with.',
   signals: ['Options unlock as a number grows, and you always want the best unlocked one.', 'A limit of k picks with "maximise the total" suggests a greedy choice from a heap.'],
   hints: ['Starting a project costs nothing: its capital is only a minimum you must own. So which affordable project is the best one to do next?', 'Take the affordable project with the largest profit. Your capital only grows, so a project that was affordable once stays affordable.', 'Sort projects by capital needed. Before each pick, push the profits of all newly affordable projects into a max-heap. Pop the largest and add it to w.'],
@@ -102,6 +134,22 @@ DSA.problem({
 
 DSA.problem({
   num: 621,
+  full: {
+    text: [
+      'A computer has a list of tasks to run. Each task is a capital letter, and equal letters are tasks of the same kind. Every task takes one time slot. In each slot the computer runs one task or does nothing (it is idle).',
+      ['You may run the tasks in any order.', 'After a task of some kind, at least n other slots must pass before a task of the same kind runs again. These slots can hold other tasks or be idle.', 'Tasks of different kinds do not affect each other.'],
+      'Return the smallest number of slots in which all tasks can be done. Idle slots between tasks count too. Nothing has to wait after the last task.',
+    ],
+    input: [['tasks', 'string[]', 'the tasks, one capital letter each'], ['n', 'number', 'the smallest number of slots between two tasks of the same kind']],
+    output: ['number', 'the smallest number of slots, idle ones included'],
+    limits: ['1 ≤ tasks.length ≤ 10⁴', 'Every task is a letter from A to Z.', '0 ≤ n ≤ 100'],
+    fits: d => d.tasks.length >= 1 && d.tasks.length <= 1e4 && d.tasks.every(t => /^[A-Z]$/.test(t)) && Number.isInteger(d.n) && d.n >= 0 && d.n <= 100,
+    notes: [
+      'One best plan is A, B, idle, A, B, idle, A, B. Between two equal letters there are always 2 other slots. It takes 8 slots.',
+      'The plan A, B, A, C, A has one slot between any two As. No slot is idle, so 5 slots are enough for 5 tasks.',
+      'With n = 0 there is no waiting at all. The three tasks run one after another in 3 slots.',
+    ],
+  },
   ask: 'A CPU runs one task per time slot, or stays idle. Tasks have letters. Two tasks with the same letter need at least n slots between them. Return the smallest number of slots needed to run all tasks.',
   signals: ['The same kind of item must be kept apart by a gap.', 'At every step you choose among the items that are allowed right now.'],
   hints: ['Which letter causes the most idle slots: one with many copies or one with few?', 'The letter with the most copies left is the hardest to fit. Run it as early as you can, and fill its gaps with other letters.', 'Keep counts in a max-heap. Each slot, pop the largest count and run it. Park it in a queue with the slot its cooling ends, then push it back.'],
@@ -189,6 +237,22 @@ DSA.problem({
 
 DSA.problem({
   num: 767,
+  full: {
+    text: [
+      'You get a string s. Put its letters into a new order so that no two equal letters stand next to each other.',
+      ['Use every letter exactly as often as it appears in s. You cannot add or drop letters.', 'If several orders are right, you may return any of them.', 'If no order is right, return an empty string.'],
+      'A string with only one letter is already right.',
+    ],
+    input: [['s', 'string', 'the letters to put into a new order']],
+    output: ['string', 'a right order of the letters, or an empty string'],
+    limits: ['1 ≤ s.length ≤ 500', 's holds only the letters a to z.'],
+    fits: d => d.s.length <= 500 && /^[a-z]+$/.test(d.s),
+    notes: [
+      '"abacba" uses three a, two b and one c, as in s, and no two equal letters touch. Others, such as "ababac", are right too.',
+      'The three a need at least two other letters between them, but there is only one b. So no order works.',
+      'With two a and one b, the b must stand between them. "aba" is the only right order.',
+    ],
+  },
   ask: 'Rearrange the letters of a string so that no two neighbours are the same letter. Return any such arrangement, or an empty string if none exists.',
   signals: ['Equal items must be kept apart.', 'The item with the most copies decides whether an answer exists at all.'],
   hints: ['Which letter is the hardest to place: one with many copies or one with few?', 'Always write the letter with the most copies left. The only exception: it must not be the letter you wrote last.', 'Keep counts in a max-heap. Pop the top and write it. Hold that letter out of the heap for one turn, then push it back if copies remain.'],
@@ -257,6 +321,24 @@ DSA.problem({
 
 DSA.problem({
   num: 2336,
+  full: {
+    text: [
+      'Write a class for a set that at the start holds every positive whole number: 1, 2, 3, 4 and so on without end. Numbers can be taken out and put back.',
+      'It is a set, so each number is either in it or not in it. No number can be in it twice.',
+    ],
+    methods: [
+      ['SmallestInfiniteSet()', 'makes the set with all positive whole numbers'],
+      ['popSmallest()', 'takes the smallest number out of the set and returns it'],
+      ['addBack(num)', 'puts num back into the set; if num is already in the set, nothing changes; it returns nothing'],
+    ],
+    limits: ['1 ≤ num ≤ 1000', 'At most 1000 calls of popSmallest and addBack in all.'],
+    fits: d => d.init.length === 0 && d.ops.length <= 1000 && d.ops.every(o => (o[0] === 'popSmallest' && o.length === 1) || (o[0] === 'addBack' && Number.isInteger(o[1]) && o[1] >= 1 && o[1] <= 1000)),
+    notes: [
+      'addBack(2) changes nothing, because 2 is still in the set. Three pops take out 1, 2 and 3. Then 1 comes back, so the next pop returns 1. After that the smallest number is 4.',
+      'After 1, 2 and 3 are out, 2 comes back. The second addBack(2) changes nothing. Then 1 comes back too. So the next pops return 1, 2 and 4.',
+      'addBack(5) changes nothing, because 5 was never taken out. addBack(1) puts 1 back, so the pops return 1 again and then 2.',
+    ],
+  },
   ask: 'A set starts with every positive whole number. Write a class with two methods. One removes and returns the smallest number in the set. The other puts a number back if it is missing.',
   signals: ['You must return the smallest item again and again while items come back.', 'The set is endless, so you cannot store all of it. Most of it never changes.'],
   hints: ['You cannot store an endless set. Which part of it is still in its starting state after some removals?', 'Numbers leave in order 1, 2, 3 and so on. One counter can stand for "everything from here upward". Only numbers that come back need real storage.', 'Keep a counter next, a min-heap of numbers added back below next, and a set to block doubles. popSmallest takes from the heap first, else returns next++.'],
@@ -343,7 +425,23 @@ DSA.problem({
 
 DSA.problem({
   num: 2462,
-  ask: 'Each worker has a hiring cost. Hire k workers in k rounds. Each round looks at the first c and the last c workers still unhired and hires the cheapest. A tie goes to the smaller index. Return the total cost.',
+  full: {
+    text: [
+      'You get a list called costs: costs[i] is the price for hiring worker i. You want to hire exactly k workers. This takes k rounds, with one new worker in each round.',
+      ['In each round, look at the workers who are not hired yet, in the order of their indexes. You may choose only among the first candidates workers and the last candidates workers of this row.', 'Hire the cheapest of them. If several have the same lowest cost, take the one with the smallest index.', 'If fewer than candidates workers are left, you may choose among all of them.', 'A hired worker leaves the row, and the others move together.'],
+      'Return the sum of the costs of all k hired workers.',
+    ],
+    input: [['costs', 'number[]', 'the cost of each worker'], ['k', 'number', 'how many workers to hire'], ['candidates', 'number', 'how many workers to look at from each end of the row']],
+    output: ['number', 'the total cost of the k hired workers'],
+    limits: ['1 ≤ costs.length ≤ 10⁵', '1 ≤ costs[i] ≤ 10⁵', '1 ≤ k ≤ costs.length', '1 ≤ candidates ≤ costs.length'],
+    fits: d => { const n = d.costs.length; return n >= 1 && n <= 1e5 && d.costs.every(v => Number.isInteger(v) && v >= 1 && v <= 1e5) && d.k >= 1 && d.k <= n && d.candidates >= 1 && d.candidates <= n; },
+    notes: [
+      'Round 1: both ends offer a 2, and the one with the smaller index is hired. Round 2: the other 2 is hired. Round 3: the first four are 17, 12, 10, 7 and the last four 7, 11, 20, 8. So 7 is hired. The total is 11.',
+      'With 3 candidates from each end, all four workers can be chosen. The two with cost 1 are hired first, then the one with cost 2: 1 + 1 + 2 = 4.',
+      'Round 1 offers the first worker (3) and the last one (1), so the 1 is hired. Now both ends cost 3, and the first worker is hired. The cheap worker at index 1 is never offered: 1 + 3 = 4.',
+    ],
+  },
+  ask: 'Each worker has a hiring cost. Hire k workers in k rounds. Each round looks at the first and the last “candidates” workers still unhired and hires the cheapest. A tie goes to the smaller index. Return the total cost.',
   signals: ['Each round takes the smallest item from two ends of a shrinking line.', 'After every pick, one new item joins the group that lost a member.'],
   hints: ['Each round only looks at two small groups. After a hire, how much do those groups change?', 'Only one worker leaves, and at most one new worker joins that same group. So you never need to build the groups again.', 'Keep a min-heap for the front group and one for the back group, with two pointers for the workers between them. Pop the smaller top, then refill that heap.'],
   idea: 'The rules fix the choice: the cheapest worker in the two groups. A min-heap per group gives that worker in O(log c). Two pointers guarantee that no worker is ever in both heaps, even when the groups meet in the middle.',
@@ -377,7 +475,7 @@ DSA.problem({
   ],
   call: (f, d) => f(d.costs, d.k, d.candidates),
   presets: [{ costs: [17, 12, 10, 2, 7, 2, 11, 20, 8], k: 3, candidates: 4 }, { costs: [1, 2, 4, 1], k: 3, candidates: 3 }, { costs: [3, 1, 3, 1], k: 2, candidates: 1 }],
-  gen: () => { const n = 1 + Math.floor(Math.random() * 8); return { costs: R(n, 1, 9), k: 1 + Math.floor(Math.random() * n), candidates: 1 + Math.floor(Math.random() * 4) }; },
+  gen: () => { const n = 1 + Math.floor(Math.random() * 8); return { costs: R(n, 1, 9), k: 1 + Math.floor(Math.random() * n), candidates: 1 + Math.floor(Math.random() * Math.min(4, n)) }; },
   tests: [[{ costs: [17, 12, 10, 2, 7, 2, 11, 20, 8], k: 3, candidates: 4 }, 11], [{ costs: [1, 2, 4, 1], k: 3, candidates: 3 }, 4], [{ costs: [5], k: 1, candidates: 1 }, 5], [{ costs: [3, 1, 3, 1], k: 2, candidates: 1 }, 4], [{ costs: [4, 9, 1, 8, 2], k: 5, candidates: 2 }, 24]],
   // Slow and independent: keep the line of unhired workers and scan both ends in every round.
   brute: d => { const rest = d.costs.slice(); let total = 0; for (let h = 0; h < d.k; h++) { const m = rest.length; let best = -1; rest.forEach((c, p) => { if ((p < d.candidates || p >= m - d.candidates) && (best < 0 || c < rest[best])) best = p; }); total += rest[best]; rest.splice(best, 1); } return total; },
