@@ -13,9 +13,30 @@ const miniHeap = cmp => {
   };
 };
 
+// Used by the fits tests: do the inputs keep the limits of the statement?
+const ints = (q, lo, hi) => q.every(v => Number.isInteger(v) && v >= lo && v <= hi);
+const pairs = (q, lo, hi, strict) => q.every(x => x.length === 2 && ints(x, lo, hi) && (strict ? x[0] < x[1] : x[0] <= x[1]));
+const apart = q => q.every((x, i) => !i || q[i - 1][1] < x[0]);   // ordered by start, no shared point
+
 // ---- Problems that reuse an existing animation: text only, the code comes from the animation.
 DSA.problem({
   num: 253, anim: 'rooms',
+  full: {
+    text: [
+      'You get a list of meetings in any order. Each meeting is a pair [start, end]. Every meeting needs one room from its start to its end.',
+      'Two meetings that run at the same time cannot share a room. A room is free again at the moment its meeting ends. So a meeting from 3 to 5 can use the room of a meeting from 1 to 3.',
+      'Return the smallest number of rooms that is enough for all meetings.',
+    ],
+    input: [['intervals', 'number[][]', 'one pair [start, end] for each meeting, in any order']],
+    output: ['number', 'the smallest number of rooms'],
+    limits: ['1 ≤ intervals.length ≤ 10⁴', '0 ≤ start < end ≤ 10⁶'],
+    fits: d => d.iv.length >= 1 && d.iv.length <= 1e4 && pairs(d.iv, 0, 1e6, true),
+    notes: [
+      'Between 5 and 6, the meetings [1, 6], [4, 8] and [5, 7] all run, so 3 rooms are needed. [4, 8] can take over the room of [2, 4].',
+      '[0, 9] keeps one room for the whole time. The three short meetings never run together, so they share a second room.',
+      'Each meeting starts at or after the end of the one before. One room is enough.',
+    ],
+  },
   ask: 'You get the start and end time of each meeting. Two meetings that overlap need different rooms. Return the smallest number of rooms that fits all meetings. A meeting may start at the moment another one ends.',
   signals: ['They ask for the largest number of things that are active at the same moment.', 'Which meeting sits in which room does not matter. Only the count matters.'],
   hints: ['At one moment in time, how many rooms are busy? When is that number the highest?', 'The number of busy rooms changes only when a meeting starts or ends. A start adds one and an end takes one away.', 'Write every meeting as two events, +1 at the start and −1 at the end. Sort all events by time and keep a running sum. The largest sum is the answer.'],
@@ -29,7 +50,23 @@ DSA.problem({
 });
 DSA.problem({
   num: 57, anim: 'insertiv',
-  ask: 'A list of intervals is sorted by start and no two of them overlap. Add one new interval. Merge whatever it overlaps, so the result is again sorted with no overlaps.',
+  full: {
+    text: [
+      'You get a list of intervals [start, end], ordered by start. No two of them share a point. You also get one new interval.',
+      'Add the new interval to the list. If it shares at least one point with intervals of the list, join all of them into one interval, from the smallest start to the largest end. Touching at one point is enough: [1, 3] and [3, 5] become [1, 5].',
+      'Return the list after this step. It must again be ordered by start, and no two intervals may share a point. You may build a new list. The given list can be empty.',
+    ],
+    input: [['intervals', 'number[][]', 'pairs [start, end], ordered by start, with no shared points'], ['newInterval', 'number[]', 'the pair [start, end] to add']],
+    output: ['number[][]', 'the intervals after the insert, ordered by start'],
+    limits: ['0 ≤ intervals.length ≤ 10⁴', '0 ≤ start ≤ end ≤ 10⁵, also for newInterval', 'The list is ordered by start, and no two of its intervals share a point.'],
+    fits: d => d.iv.length <= 1e4 && pairs(d.iv.concat([d.nw]), 0, 1e5) && apart(d.iv),
+    notes: [
+      '[7, 9] overlaps [6, 8] and touches [9, 10]. The three become [6, 10]. The other intervals do not change.',
+      '[4, 5] lies in the gap between 2 and 8. It touches nothing, so it is added as it is.',
+      'The list is empty, so the result holds only the new interval.',
+    ],
+  },
+  ask: 'A list of intervals is sorted by start and no two of them overlap. Add one new interval. Merge it with everything it overlaps or touches, so the result is again sorted with no overlaps.',
   signals: ['The list is already sorted and free of overlaps. Only one new item arrives.', 'Sorting again would work but wastes the order you were given.'],
   hints: ['Compared with the new interval, an old interval can be in three places. Which three?', 'An old interval is fully to the left, fully to the right, or it overlaps. Because the list is sorted, these three groups come one after the other.', 'Copy the intervals that end before the new one starts. Then merge every interval that starts at or before the new end. Add the merged interval and copy the rest.'],
   idea: 'The list is sorted, so the intervals that overlap the new one form one unbroken block. Everything before the block and after it stays unchanged. The block and the new interval become one interval from the smallest start to the largest end.',
@@ -44,6 +81,22 @@ DSA.problem({
 // ---- Problems with their own code and animation.
 DSA.problem({
   num: 452,
+  full: {
+    text: [
+      'Some balloons hang in the air. For each one you know only its left and right edge, as a pair [start, end] on the x-axis. How high it hangs is not given and does not matter.',
+      'You shoot arrows straight up. An arrow at position x bursts every balloon with start ≤ x ≤ end, so hitting an edge counts. It flies on without a limit and can burst any number of balloons. You choose x freely for each arrow.',
+      'Return the smallest number of arrows that bursts all balloons.',
+    ],
+    input: [['points', 'number[][]', 'one pair [start, end] for each balloon, in any order']],
+    output: ['number', 'the smallest number of arrows'],
+    limits: ['1 ≤ points.length ≤ 10⁵', '−2³¹ ≤ start ≤ end ≤ 2³¹ − 1'],
+    fits: d => d.points.length >= 1 && d.points.length <= 1e5 && pairs(d.points, -(2 ** 31), 2 ** 31 - 1),
+    notes: [
+      'An arrow at 6 bursts [1, 6] and [2, 8]. An arrow at 11 bursts [7, 12] and [10, 16]. One arrow is not enough, because [1, 6] and [10, 16] share no point.',
+      'An arrow at 2 bursts [1, 2] and [2, 3], because edges count. An arrow at 4 bursts [3, 4] and [4, 5].',
+      '[2, 3], [5, 6] and [8, 12] share no points, so each needs its own arrow. The arrow for [2, 3] also bursts [1, 9].',
+    ],
+  },
   ask: 'Each balloon covers a range [start, end] on a line. An arrow shot straight up at position x bursts every balloon whose range contains x, edges included. Return the smallest number of arrows that bursts all balloons.',
   signals: ['One point must hit as many overlapping intervals as possible.', 'The answer is a count, and intervals that touch at one point still count as overlapping.'],
   hints: ['Look at the balloon that ends first. An arrow must hit it somewhere. Which position inside it helps the other balloons most?', 'Its right edge is the best place. No other balloon ends before that edge. So every balloon that overlaps the first one also contains its right edge.', 'Sort by end. Shoot at the end of the first balloon. Skip each balloon that starts at or before that arrow. Shoot again at the end of the first balloon that starts after it.'],
@@ -109,6 +162,22 @@ DSA.problem({
 
 DSA.problem({
   num: 986,
+  full: {
+    text: [
+      'You get two lists of intervals. An interval [start, end] covers all points from start to end, both ends included. Each list is ordered by start, and inside one list no two intervals share a point.',
+      'Find all points that are covered by both lists, and return them as intervals. Each overlap of one interval from the first list with one from the second list gives one result.',
+      'If two intervals share only one point, the result is an interval such as [5, 5]. Return the results in rising order. If the lists have nothing in common, return an empty list.',
+    ],
+    input: [['firstList', 'number[][]', 'pairs [start, end], ordered by start, with no shared points'], ['secondList', 'number[][]', 'a second list with the same rules']],
+    output: ['number[][]', 'the overlaps of the two lists, in rising order'],
+    limits: ['0 ≤ firstList.length, secondList.length ≤ 1000', '0 ≤ start ≤ end ≤ 10⁹', 'Each list is ordered by start, and its own intervals share no point.'],
+    fits: d => [d.first, d.second].every(q => q.length <= 1000 && pairs(q, 0, 1e9) && apart(q)),
+    notes: [
+      '[0, 2] and [1, 5] share [1, 2]. [5, 10] shares only the point 5 with [1, 5], and it shares [8, 10] with [8, 12]. [13, 23] and [15, 24] share [15, 23].',
+      '[1, 9] fully contains [2, 3] and [5, 5]. Of [8, 12] it covers only the part up to 9.',
+      '[3, 5] lies in the gap between 2 and 7, so the two lists share nothing.',
+    ],
+  },
   ask: 'You get two lists of closed intervals. Each list is sorted, and the intervals inside one list do not overlap. Return every range that is covered by an interval from both lists.',
   signals: ['Two inputs are sorted and you need what they share.', 'Each interval can only meet a few neighbours in the other list, so comparing all pairs is wasted work.'],
   hints: ['Take the first interval of each list. How do you find the part they share, if any?', 'The shared part runs from the later start to the earlier end. After that, one of the two intervals is of no more use. Which one?', 'Keep one pointer per list. Record the range from the larger start to the smaller end if it is valid. Then move the pointer whose interval ends first.'],
@@ -177,6 +246,23 @@ DSA.problem({
 
 DSA.problem({
   num: 1851,
+  full: {
+    text: [
+      'You get a list of intervals [left, right] and a list of numbers called queries. An interval contains a number q when left ≤ q ≤ right, so both ends belong to it.',
+      'The size of an interval is right − left + 1: the count of whole numbers it contains. For example, [4, 4] has size 1.',
+      'For each query, look at all intervals that contain it and find the smallest size among them. If no interval contains the query, its answer is −1.',
+      'Return the answers in the same order as the queries. Intervals can overlap, and both intervals and queries can repeat.',
+    ],
+    input: [['intervals', 'number[][]', 'pairs [left, right], in any order'], ['queries', 'number[]', 'the numbers to answer, in any order']],
+    output: ['number[]', 'one size for each query, or −1, in the order of queries'],
+    limits: ['1 ≤ intervals.length, queries.length ≤ 10⁵', '1 ≤ left ≤ right ≤ 10⁷', '1 ≤ queries[i] ≤ 10⁷'],
+    fits: d => d.iv.length >= 1 && d.iv.length <= 1e5 && d.qs.length >= 1 && d.qs.length <= 1e5 && pairs(d.iv, 1, 1e7) && ints(d.qs, 1, 1e7),
+    notes: [
+      '4 is in all four intervals, and [4, 4] has size 1. 2 is in [1, 4] and [2, 4], so 3. 5 is only in [3, 6], so 4. For 3 the smallest is [2, 4], with size 3.',
+      '2 is in [2, 3], which has size 2. 9 lies between 8 and 10, so −1. 5 is in [2, 5] with size 4 and in [1, 8] with size 8. 11 is in [10, 12], with size 3.',
+      '5 is only in [1, 6], with size 6. 2 is also in [2, 3], with size 2. 7 is in no interval, so −1.',
+    ],
+  },
   ask: 'You get a list of closed intervals and a list of query points. The size of [l, r] is r − l + 1. For each query, return the size of the smallest interval that contains the point, or −1 if none does.',
   signals: ['Many queries ask the same kind of question, and the answers may be computed in any order.', 'Each query needs the smallest item among those that are "active" at one point.'],
   hints: ['Checking every interval for every query is too slow. Would it help to answer the queries in another order?', 'Answer the queries from small to large. Then intervals only ever enter the set of candidates by start, and they leave it for good once they end.', 'Sort intervals by start and queries by value. For each query, push the intervals that have started into a min-heap by size. Pop tops that end before the query. The top is the answer.'],

@@ -5,9 +5,29 @@ const iv2 = x => `[${x[0]}, ${x[1]}]`;
 // The time line needs finite ends, also when there are no intervals at all.
 const span = iv => (iv.length ? [Math.min(...iv.map(x => x[0])), Math.max(...iv.map(x => x[1]))] : [0, 1]);
 
+// Used by the fits tests: do the inputs keep the limits of the statement?
+const ints = (q, lo, hi) => q.every(v => Number.isInteger(v) && v >= lo && v <= hi);
+const pairs = (q, lo, hi, strict) => q.every(x => x.length === 2 && ints(x, lo, hi) && (strict ? x[0] < x[1] : x[0] <= x[1]));
+
 // ---- Problems that reuse an existing animation: text only, the code comes from the animation.
 DSA.problem({
   num: 56, anim: 'mergeiv',
+  full: {
+    text: [
+      'You get a list of intervals in any order. An interval [start, end] covers all points from start to end, both ends included.',
+      'Two intervals belong together when they share at least one point. Touching at one point is enough: [1, 3] and [3, 5] become [1, 5]. But [1, 2] and [3, 4] share no point, so they stay apart.',
+      'Join intervals that belong together into one, from the smallest start to the largest end. Go on until no two intervals share a point. Return the result, ordered by start. It must cover exactly the same points as the input.',
+    ],
+    input: [['intervals', 'number[][]', 'pairs [start, end], in any order']],
+    output: ['number[][]', 'the joined intervals, from the smallest start to the largest'],
+    limits: ['1 ≤ intervals.length ≤ 10⁴', '0 ≤ start ≤ end ≤ 10⁴'],
+    fits: d => d.iv.length >= 1 && d.iv.length <= 1e4 && pairs(d.iv, 0, 1e4),
+    notes: [
+      '[5, 9] contains [6, 7] and touches [9, 11], so these three become [5, 11]. [1, 3] and [13, 15] share no point with any other interval.',
+      '[0, 2] and [1, 4] overlap, and [4, 5] touches [1, 4]. Together they become [0, 5]. [6, 7] starts after 5, so it stays alone.',
+      '[1, 10] contains both other intervals, so it is the only one left.',
+    ],
+  },
   ask: 'You get a list of intervals in any order. Join all intervals that overlap or touch, and return the intervals that are left. No two of them may overlap.',
   signals: ['The input is a list of ranges, each with a start and an end.', 'Ranges that share any point must become one range.'],
   hints: ['In a random order, an interval can overlap any other one. Which order would bring overlapping intervals next to each other?', 'Sort by start. Then a new interval can only overlap the last merged interval, never an older one.', 'Sort by start. Keep an output list. If the start is at most the last end, stretch the last end. Otherwise add a new interval.'],
@@ -22,6 +42,22 @@ DSA.problem({
 
 DSA.problem({
   num: 435, anim: 'erase',
+  full: {
+    text: [
+      'You get a list of intervals [start, end] in any order. You may remove some of them.',
+      'After that, no two of the remaining intervals may overlap. Two intervals that only touch, such as [1, 2] and [2, 3], do not overlap. Two equal intervals do overlap.',
+      'Return the smallest number of intervals you must remove. Only the number is asked, not which ones.',
+    ],
+    input: [['intervals', 'number[][]', 'pairs [start, end], in any order']],
+    output: ['number', 'the smallest number of intervals to remove'],
+    limits: ['1 ≤ intervals.length ≤ 10⁵', '−5 × 10⁴ ≤ start < end ≤ 5 × 10⁴'],
+    fits: d => d.iv.length >= 1 && d.iv.length <= 1e5 && pairs(d.iv, -5e4, 5e4, true),
+    notes: [
+      'Remove [2, 5], [5, 12] and [6, 8]. Then [1, 3], [4, 7] and [7, 10] are left, and the last two only touch. No four of the intervals fit together.',
+      '[1, 20] overlaps each of the other three, and those three do not overlap each other. So it is enough to remove [1, 20].',
+      'The intervals only touch at 2 and at 3. Nothing overlaps, so nothing is removed.',
+    ],
+  },
   ask: 'You get a list of intervals. Return the smallest number of intervals to remove so that the rest do not overlap. Intervals that only touch at one point do not overlap.',
   signals: ['Remove as few intervals as possible, which is the same as keeping as many as possible.', 'Only the count is asked, not which intervals stay.'],
   hints: ['Turn the question around. How many intervals can you keep at most without an overlap?', 'Of all intervals, one ends first. Keeping it leaves the most room for the others.', 'Sort by end. Keep an interval when its start is not before the end of the last kept one. The answer is the total minus the number kept.'],
@@ -37,6 +73,24 @@ DSA.problem({
 // ---- Problems with their own code and animation.
 DSA.problem({
   num: 228,
+  full: {
+    text: [
+      'You get an array of different whole numbers in rising order. Describe it as a list of ranges.',
+      'A range is a run of numbers in the array where each one is exactly 1 larger than the one before. Every range must be as long as possible, and every number belongs to exactly one range.',
+      'Each range is written as a text:',
+      ['"a->b" when it goes from a to b and holds at least two numbers', '"a" when it holds only the number a'],
+      'Return the texts from the smallest range to the largest. For an empty array, return an empty list.',
+    ],
+    input: [['nums', 'number[]', 'different whole numbers in rising order']],
+    output: ['string[]', 'the ranges as texts, in rising order'],
+    limits: ['0 ≤ nums.length ≤ 20', '−2³¹ ≤ nums[i] ≤ 2³¹ − 1', 'nums is in rising order, and all values are different.'],
+    fits: d => d.nums.length <= 20 && ints(d.nums, -(2 ** 31), 2 ** 31 - 1) && d.nums.every((v, i) => !i || d.nums[i - 1] < v),
+    notes: [
+      '0, 1, 2 is one run and 4, 5 is another. 3 and 6 are missing, so the runs end there. 7 stands alone.',
+      '0 stands alone because 1 is missing. Then come the run 2, 3, 4, the single 6, and the run 8, 9.',
+      '−2 is exactly 1 larger than −3, so they form one range. The next number is 5, which is not −1, so it stands alone.',
+    ],
+  },
   ask: 'You get a sorted array of different whole numbers. Group every run of neighbours that go up by exactly 1 into one range. Write a range as "a->b", or as "a" when it holds one number.',
   signals: ['The input is sorted and has no repeats.', 'Values that follow each other without a gap must be joined into one range.'],
   hints: ['The array is already sorted. What must be true about two neighbours that belong to the same range?', 'The next value must be exactly one more than the current value. The first pair that breaks this rule ends the range.', 'Remember the first value of the range. Move forward while the next value is one more. Then write the range and start again at the next index.'],
@@ -95,6 +149,22 @@ DSA.problem({
 
 DSA.problem({
   num: 252,
+  full: {
+    text: [
+      'You get a list of meetings in any order. Each meeting is a pair [start, end]. One person wants to go to all of them, from start to end.',
+      'Return true if that is possible, and false if at least two meetings run at the same time.',
+      'A meeting may start at the exact moment another one ends: [1, 3] and [3, 5] are fine together. With no meetings at all, the answer is true.',
+    ],
+    input: [['intervals', 'number[][]', 'one pair [start, end] for each meeting, in any order']],
+    output: ['boolean', 'true if no two meetings overlap'],
+    limits: ['0 ≤ intervals.length ≤ 10⁴', '0 ≤ start < end ≤ 10⁶'],
+    fits: d => d.iv.length <= 1e4 && pairs(d.iv, 0, 1e6, true),
+    notes: [
+      '[11, 14] and [13, 16] both run between 13 and 14, so one person cannot attend both.',
+      'In order of time: 2 to 4, then 4 to 6, then 7 to 10. One starts just when another ends, and that is allowed.',
+      '[7, 10] and [7, 8] start at the same moment, so they overlap.',
+    ],
+  },
   ask: 'Each interval is a meeting with a start time and an end time. One person wants to attend all of them. Return true if no two meetings overlap. A meeting may start at the moment another one ends.',
   signals: ['A yes or no question: does any pair of intervals overlap?', 'Only one person, so there is no need to count rooms.'],
   hints: ['Checking every pair of meetings works but is slow. Which order would put a clashing pair next to each other?', 'Sort by start time. If any two meetings clash, then some meeting also clashes with the one right before it.', 'Sort by start. Walk the list once. If a meeting starts before the previous one ends, return false. If the walk finishes, return true.'],
@@ -138,6 +208,22 @@ DSA.problem({
 
 DSA.problem({
   num: 1288,
+  full: {
+    text: [
+      'You get a list of intervals [start, end] in any order. No two of them are the same.',
+      'Interval [a, b] is covered by interval [c, d] when c ≤ a and b ≤ d. In words: the other one starts at the same point or earlier, and ends at the same point or later.',
+      'Remove every interval that is covered by another single interval of the list. Two intervals that cover it only together do not count. Return how many intervals are left.',
+    ],
+    input: [['intervals', 'number[][]', 'different pairs [start, end], in any order']],
+    output: ['number', 'how many intervals are not covered by another one'],
+    limits: ['1 ≤ intervals.length ≤ 1000', '0 ≤ start < end ≤ 10⁵', 'All intervals are different.'],
+    fits: d => d.iv.length >= 1 && d.iv.length <= 1000 && pairs(d.iv, 0, 1e5, true) && new Set(d.iv.map(String)).size === d.iv.length,
+    notes: [
+      '[2, 8] covers [3, 6] and [5, 7], and [1, 4] covers [1, 2]. The intervals [1, 4] and [2, 8] are left: neither covers the other.',
+      '[1, 4] starts before [2, 3] and ends after it, so [2, 3] is removed.',
+      '[5, 9] covers [6, 8]. [0, 3], [2, 5] and [5, 9] are left, because none of them lies fully inside another one.',
+    ],
+  },
   ask: 'You get a list of different intervals. An interval is covered when another interval starts at or before it and ends at or after it. Remove every covered interval and return how many are left.',
   signals: ['One interval can lie fully inside another one.', 'Only a count is asked, so the intervals do not need to be changed.'],
   hints: ['An interval that covers [a, b] must start at or before a. Which order puts all such intervals before it?', 'Sort by start. Then every earlier interval already starts early enough, so only the end times matter.', 'Sort by start, and for equal starts put the longer one first. Keep the largest end seen. An interval counts only if its end is beyond that.'],
