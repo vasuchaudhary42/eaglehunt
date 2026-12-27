@@ -12,6 +12,23 @@ const at = (p, r, c) => Boolean(p) && p[0] === r && p[1] === c;
 // ---- A problem that reuses an existing animation: text only, the code comes from the animation.
 DSA.problem({
   num: 994, anim: 'rot',
+  full: {
+    text: [
+      'You get a grid that shows a box of oranges. Each cell holds one of these numbers:',
+      ['0: the cell is empty.', '1: a fresh orange.', '2: a rotten orange.'],
+      'In every minute, each fresh orange that has a rotten orange directly on its left, right, above or below becomes rotten. All of this happens at the same moment. An orange that rots in this minute can spread the rot only from the next minute on.',
+      'Return the number of minutes until no fresh orange is left. If there is no fresh orange at the start, return 0. If some orange can never rot, return −1.',
+    ],
+    input: [['grid', 'number[][]', 'the box, one inner array per row, with the numbers 0, 1 and 2']],
+    output: ['number', 'the minutes until no orange is fresh, or −1'],
+    limits: ['1 ≤ number of rows, number of columns ≤ 10', 'Every cell is 0, 1 or 2.'],
+    fits: d => d.g.length >= 1 && d.g.length <= 10 && d.g[0].length >= 1 && d.g[0].length <= 10 && d.g.every(r => r.length === d.g[0].length && r.every(v => v === 0 || v === 1 || v === 2)),
+    notes: [
+      'The rot spreads from the top left corner. The orange at the bottom right is 4 steps away and rots last, in minute 4.',
+      'The orange at the bottom left has only empty cells beside it, so it can never rot. The answer is −1.',
+      'Two oranges are rotten at the start and spread at the same time. The orange at [2, 1] is the last one: it is 3 steps from the top left corner.',
+    ],
+  },
   ask: 'A grid holds empty cells, fresh oranges and rotten oranges. Each minute, every fresh orange next to a rotten one becomes rotten. Return the minutes until no fresh orange is left, or −1 if some orange can never rot.',
   signals: ['Something spreads one step per minute from many starting cells at once.', 'They ask for the time until everything is reached, which is the largest distance from any source.'],
   hints: ['One rotten orange alone is a plain BFS. What changes when several oranges are rotten at the start?', 'Put every rotten orange in the queue before the first step. Then all of them spread together, one ring per minute.', 'Count the fresh oranges first. Process the queue one whole level per minute and lower the count for each orange that rots. At the end, a count above 0 means −1.'],
@@ -27,6 +44,22 @@ DSA.problem({
 // ---- Problems with their own code and animation.
 DSA.problem({
   num: 433,
+  full: {
+    text: [
+      'A gene is written as a string of the letters A, C, G and T. One mutation changes exactly one letter of a gene into another of these four letters.',
+      'You get a start gene, an end gene and a bank, which is the list of valid genes. Every gene you reach by a mutation must be in the bank. This is also true for the end gene. The start gene is always valid, even when it is not in the bank.',
+      'Return the smallest number of mutations that turns the start gene into the end gene. If it is not possible, return −1.',
+    ],
+    input: [['startGene', 'string', 'the gene you start from'], ['endGene', 'string', 'the gene you must reach'], ['bank', 'string[]', 'the valid genes, all different; it may be empty']],
+    output: ['number', 'the smallest number of mutations, or −1 if the end gene cannot be reached'],
+    limits: ['1 ≤ startGene.length ≤ 8, and all genes have the same length', '0 ≤ bank.length ≤ 10', 'All genes use only the letters A, C, G and T.', 'startGene and endGene are different.'],
+    fits: d => d.start.length >= 1 && d.start.length <= 8 && d.start !== d.end && d.bank.length <= 10 && new Set(d.bank).size === d.bank.length && [d.start, d.end, ...d.bank].every(g => g.length === d.start.length && /^[ACGT]+$/.test(g)),
+    notes: [
+      'Change the last T to A: AACCGGTA. Then change the third letter to A: AAACGGTA. Both genes are in the bank. The start and the end differ in 2 letters, so 2 is the smallest number.',
+      'AAAC can go to AACC, then ACCC, then CCCC: 3 mutations. Three letters must change, so fewer is not possible.',
+      'TTTT is in the bank, but it differs from ACGT in three letters and from ACGA in four. No single mutation leads to it, so the answer is −1.',
+    ],
+  },
   ask: 'A gene is a string of the letters A, C, G and T. One mutation changes one letter, and the new gene must be in a given bank. Return the fewest mutations from a start gene to an end gene, or −1.',
   signals: ['The fewest changes from one word to another, where every step in between must be an allowed word.', 'Each change costs the same, so this is a shortest path with edges of cost 1.'],
   hints: ['Think of each gene as a point. Which genes are connected by one move?', 'Two genes are connected when they differ in one letter. The fewest moves between two points is a job for BFS.', 'Start a BFS at the start gene. For each gene, try every letter at every position. Keep a new gene only if it is in the bank and not reached before.'],
@@ -62,7 +95,7 @@ DSA.problem({
   ],
   call: (f, d) => f(d.start, d.end, d.bank),
   presets: [{ start: 'AACCGGTT', end: 'AAACGGTA', bank: ['AACCGGTA', 'AACCGCTA', 'AAACGGTA'] }, { start: 'AAAC', end: 'CCCC', bank: ['AACC', 'CAAC', 'ACCC', 'CCCC', 'GGGG'] }, { start: 'ACGT', end: 'TTTT', bank: ['ACGA', 'TTTT'] }],
-  gen: () => { const g = () => Array.from({ length: 3 }, () => pick(['A', 'C'])).join(''); const bank = [...new Set(Array.from({ length: 2 + Math.floor(Math.random() * 5) }, g))]; return { start: g(), end: Math.random() < 0.85 ? pick(bank) : g(), bank }; },
+  gen: () => { const g = () => Array.from({ length: 3 }, () => pick(['A', 'C'])).join(''); const bank = [...new Set(Array.from({ length: 2 + Math.floor(Math.random() * 5) }, g))]; const start = g(); let end; do end = Math.random() < 0.85 ? pick(bank) : g(); while (end === start); return { start, end, bank }; },
   tests: [[{ start: 'AACCGGTT', end: 'AACCGGTA', bank: ['AACCGGTA'] }, 1], [{ start: 'AACCGGTT', end: 'AAACGGTA', bank: ['AACCGGTA', 'AACCGCTA', 'AAACGGTA'] }, 2], [{ start: 'AAAAACCC', end: 'AACCCCCC', bank: ['AAAACCCC', 'AAACCCCC', 'AACCCCCC'] }, 3], [{ start: 'AACCGGTT', end: 'AACCGGTA', bank: [] }, -1], [{ start: 'AAAA', end: 'CCAA', bank: ['CCAA', 'GAAA'] }, -1]],
   // Independent: no queue. Relax every pair of genes again and again until no distance gets smaller.
   brute: d => {
@@ -107,6 +140,23 @@ DSA.problem({
 
 DSA.problem({
   num: 909,
+  full: {
+    text: [
+      'You play on a board with n rows and n columns. The squares have the numbers 1 to n². Square 1 is at the bottom left. The numbers run to the right in the bottom row, to the left in the row above, and so on. The direction turns around in every row.',
+      'You start on square 1 and want to reach square n². In each move you roll a die with the values 1 to 6 and go forward by that many squares. You may choose the value, but you cannot go past square n².',
+      ['A cell with −1 is a plain square.', 'Any other number is the start of a snake or a ladder. If your roll ends there, you must go to the square with that number at once. This costs no extra roll.', 'You take at most one snake or ladder per roll. If it ends on the start of another one, you stay there.', 'Squares that you only pass during a roll do nothing.'],
+      'Return the smallest number of rolls that brings you to square n². If you can never get there, return −1.',
+    ],
+    input: [['board', 'number[][]', 'the board as you see it, with the top row first; each cell holds −1 or the square it sends you to']],
+    output: ['number', 'the smallest number of rolls, or −1'],
+    limits: ['2 ≤ n ≤ 20, where n is the number of rows and of columns', 'Every cell is −1 or a number from 1 to n².', 'Square 1 and square n² hold −1.'],
+    fits: d => { const b = d.board, n = b.length; return n >= 2 && n <= 20 && b.every(r => r.length === n && r.every(v => v === -1 || (Number.isInteger(v) && v >= 1 && v <= n * n))) && b[n - 1][0] === -1 && b[0][n % 2 ? n - 1 : 0] === -1; },
+    notes: [
+      'Roll 5 to land on square 6. Its ladder goes to square 15. Then roll 1 to reach square 16, the last one. A single roll cannot get there, so the answer is 2.',
+      'Roll 2 to land on square 3, whose ladder goes straight to square 9. That is the last square, so 1 roll is enough.',
+      'Squares 2 to 8 all send you back to square 1. One roll from square 1 reaches at most square 7, so you can never land on square 9.',
+    ],
+  },
   ask: 'Squares are numbered from 1 at the bottom-left, and the direction turns around on every row. A roll moves you 1 to 6 squares. A snake or ladder then sends you to another square. Return the fewest rolls to reach the last square, or −1.',
   signals: ['The fewest moves in a game where every move costs one roll.', 'Each square leads to at most six other squares: a graph you never need to build.'],
   hints: ['Forget the board shape for a moment. Squares are points, and one roll connects a square to at most six others. What do you search for?', 'It is a shortest path where every edge costs 1, so use BFS on square numbers. Only a snake or ladder needs the row and the column.', 'Keep dist for each square and a queue that starts with square 1. For each roll, follow a snake or ladder once, then record the target if it is new.'],
@@ -188,6 +238,22 @@ DSA.problem({
 
 DSA.problem({
   num: 934,
+  full: {
+    text: [
+      'You get a square grid in which 1 is land and 0 is water. Land cells that touch side by side (left, right, up or down) belong to one island. Cells that touch only at a corner are not joined.',
+      'The grid holds exactly two islands. You may turn water cells into land. Do this so that the two islands are joined into one island, side by side and without a gap.',
+      'Return the smallest number of water cells you have to turn into land.',
+    ],
+    input: [['grid', 'number[][]', 'the map, one inner array per row; 1 is land and 0 is water']],
+    output: ['number', 'the smallest number of water cells to change'],
+    limits: ['2 ≤ n ≤ 100, where n is the number of rows and of columns', 'Every cell is 0 or 1.', 'There are exactly two islands.'],
+    fits: d => { const g = d.grid.map(r => r.slice()), n = g.length; if (n < 2 || n > 100 || !g.every(r => r.length === n && r.every(v => v === 0 || v === 1))) return false; let k = 0; for (let i = 0; i < n * n; i++) { if (g[Math.floor(i / n)][i % n] !== 1) continue; k++; const st = [[Math.floor(i / n), i % n]]; while (st.length) { const [r, c] = st.pop(); if (r < 0 || c < 0 || r >= n || c >= n || g[r][c] !== 1) continue; g[r][c] = 0; st.push([r + 1, c], [r - 1, c], [r, c + 1], [r, c - 1]); } } return k === 2; },
+    notes: [
+      'Change [0, 2], [0, 3] and [1, 3]. They lead from the land at [0, 1] to the land at [2, 3]. No way across has fewer than 3 water cells.',
+      'Change [1, 1] and [1, 2]. Then [0, 1] and [2, 2] are joined. One changed cell cannot touch both islands.',
+      'The water cell [0, 1] lies between the two islands and touches both, so changing this one cell is enough.',
+    ],
+  },
   ask: 'A grid of 0 and 1 holds exactly two islands of land. Return the fewest water cells you must turn into land so that the two islands become one.',
   signals: ['The shortest distance between two groups of cells, not between two single cells.', 'Every cell of one group is a possible start: BFS with many sources.'],
   hints: ['The bridge can start at any cell of one island. How do you search from all of them at the same time?', 'First find one whole island and paint it. Then let it grow outward one ring of water at a time.', 'Paint the first island with DFS and push each of its cells with distance 0. Run BFS over water. The first unpainted land cell you touch gives the answer.'],
@@ -285,6 +351,22 @@ DSA.problem({
 
 DSA.problem({
   num: 1091,
+  full: {
+    text: [
+      'You get a square grid. A cell with 0 is free and a cell with 1 is blocked. Find a path from the top left corner to the bottom right corner.',
+      ['The path uses only free cells. The first and the last cell must be free too.', 'From a cell you may step to any of the 8 cells around it: left, right, up, down and the four diagonals.', 'A diagonal step is allowed even when the cells on both sides of it are blocked.'],
+      'The length of a path is the number of its cells, with the first and the last cell included. Return the length of a shortest path. If there is no path, return −1.',
+    ],
+    input: [['grid', 'number[][]', 'the cells, one inner array per row; 0 is free and 1 is blocked']],
+    output: ['number', 'the number of cells on a shortest path, or −1'],
+    limits: ['1 ≤ n ≤ 100, where n is the number of rows and of columns', 'Every cell is 0 or 1.'],
+    fits: d => d.grid.length >= 1 && d.grid.length <= 100 && d.grid.every(r => r.length === d.grid.length && r.every(v => v === 0 || v === 1)),
+    notes: [
+      'The path [0, 0], [0, 1], [1, 2], [2, 2] has 4 cells. A path with 3 cells would need the middle cell, and that one is blocked.',
+      'The path [0, 0], [1, 0], [2, 1], [3, 2], [3, 3] has 5 cells. Only the straight diagonal has 4 cells, but [1, 1] is blocked.',
+      'All three cells around the start are blocked, so you cannot leave it. The answer is −1.',
+    ],
+  },
   ask: 'In a square grid, 0 is a free cell and 1 is blocked. Find the shortest path of free cells from the top-left corner to the bottom-right corner. You may step in all eight directions. Return the number of cells on the path, or −1.',
   signals: ['The shortest path in a grid where every step costs the same.', 'Eight directions, and the answer counts cells, not steps.'],
   hints: ['Every step costs the same. Which search reaches cells in order of distance from the start?', 'BFS from the top-left cell. A cell gets its distance the first time it is reached, and that distance is final.', 'Store the path length in a dist grid, starting with 1 at the top-left. For each cell from the queue, give every free, unreached neighbour of the eight dist + 1.'],
@@ -365,6 +447,22 @@ DSA.problem({
 
 DSA.problem({
   num: 1926,
+  full: {
+    text: [
+      'You get a maze as a grid. A dot (.) is an open cell and a plus sign (+) is a wall. You stand on an open cell called entrance.',
+      ['One step goes to the next cell on the left, right, above or below. You cannot walk into a wall or out of the maze.', 'An exit is an open cell in the first or last row or in the first or last column.', 'The entrance itself never counts as an exit, even when it lies on the border.'],
+      'Return the smallest number of steps from the entrance to an exit. If you cannot reach any exit, return −1.',
+    ],
+    input: [['maze', 'string[][]', 'the cells, one inner array per row; the examples write each row as one string'], ['entrance', 'number[]', 'your start cell as [row, column], both counted from 0']],
+    output: ['number', 'the steps to the nearest exit, or −1'],
+    limits: ['1 ≤ number of rows, number of columns ≤ 100', 'Every cell is "." or "+".', 'entrance lies inside the maze and is an open cell.'],
+    fits: d => { const m = d.maze, [r, c] = d.entrance; return m.length >= 1 && m.length <= 100 && m[0].length >= 1 && m[0].length <= 100 && m.every(x => x.length === m[0].length && /^[.+]+$/.test(x)) && d.entrance.length === 2 && r >= 0 && r < m.length && c >= 0 && c < m[0].length && m[r][c] === '.'; },
+    notes: [
+      'Go 2 steps right, 2 steps down and 1 step right. You reach [3, 4] in the last column, the only exit, after 5 steps.',
+      'The open cell above the entrance lies in the first row, so it is an exit 1 step away. The exit at [1, 0] is 2 steps away.',
+      'The entrance [1, 0] is on the border but does not count. The other end of the row, [1, 2], is an exit and 2 steps away.',
+    ],
+  },
   ask: 'A maze has open cells and walls. You start at a given open cell and move up, down, left or right. An exit is an open cell on the border, but not your start cell. Return the fewest steps to an exit, or −1.',
   signals: ['The nearest of many possible targets in a grid, with steps of equal cost.', 'A target is known by a test on the cell, here: it lies on the border.'],
   hints: ['There are many exits, and you want the nearest one. Do you need one search per exit?', 'One BFS from the start is enough. It reaches cells in order of distance, so the first exit it meets is the nearest.', 'Mark the start as visited before the loop, so it never counts as an exit. Go level by level and return the level number when a new open cell lies on the border.'],
