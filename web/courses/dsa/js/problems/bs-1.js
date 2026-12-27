@@ -406,10 +406,10 @@ DSA.problem({
       ['set(key, value, timestamp)', 'Saves value for key at the given time. It returns nothing.'],
       ['get(key, timestamp)', 'Returns the value that key had at the given time, or "" if there was none.'],
     ],
-    limits: ['1 ≤ key.length, value.length ≤ 100', 'key and value hold only lowercase letters and digits.', '1 ≤ timestamp ≤ 10⁷ for set, and 0 ≤ timestamp ≤ 10⁷ for get', 'The timestamps of set always rise.', 'At most 2 × 10⁵ calls of set and get'],
-    fits: d => { const word = w => /^[a-z0-9]{1,100}$/.test(w), sets = d.ops.filter(o => o[0] === 'set'); return d.ops.length <= 2e5 && d.ops.every(o => (o[0] === 'set' ? o.length === 4 && word(o[2]) : o[0] === 'get' && o.length === 3) && word(o[1])) && ints(sets.map(o => o[3]), 1, 1e7) && ints(d.ops.filter(o => o[0] === 'get').map(o => o[2]), 0, 1e7) && rising(sets.map(o => o[3])); },
+    limits: ['1 ≤ key.length, value.length ≤ 100', 'key and value hold only lowercase letters and digits.', '1 ≤ timestamp ≤ 10⁷, for set and for get', 'The timestamps of set always rise.', 'At most 2 × 10⁵ calls of set and get'],
+    fits: d => { const word = w => /^[a-z0-9]{1,100}$/.test(w), sets = d.ops.filter(o => o[0] === 'set'); return d.ops.length <= 2e5 && d.ops.every(o => (o[0] === 'set' ? o.length === 4 && word(o[2]) : o[0] === 'get' && o.length === 3) && word(o[1])) && ints(sets.map(o => o[3]), 1, 1e7) && ints(d.ops.filter(o => o[0] === 'get').map(o => o[2]), 1, 1e7) && rising(sets.map(o => o[3])); },
     notes: [
-      'temp was saved at the times 1, 4, 6 and 9. For time 5 the latest one not after it is 4, so "mild". At time 9 "hot" was just saved. Time 0 is before all of them, so the answer is "".',
+      'temp was saved at the times 2, 4, 6 and 9. For time 5 the latest one not after it is 4, so "mild". At time 9 "hot" was just saved. Time 1 is before all of them, so the answer is "".',
       'Until time 4 the only value is "bar", so times 1 and 3 both give "bar". After the second set, times 4 and 5 give "bar2".',
       'a had the value "x" from time 2 on. b was set at time 3, which is after 2, so the answer is "". c was never set.',
     ],
@@ -448,11 +448,11 @@ DSA.problem({
   ],
   call: (C, d) => DSA.ops(C, d),
   presets: [
-    { init: [], ops: [['set', 'temp', 'cold', 1], ['set', 'temp', 'mild', 4], ['set', 'temp', 'warm', 6], ['set', 'temp', 'hot', 9], ['get', 'temp', 5], ['get', 'temp', 9], ['get', 'temp', 0]] },
+    { init: [], ops: [['set', 'temp', 'cold', 2], ['set', 'temp', 'mild', 4], ['set', 'temp', 'warm', 6], ['set', 'temp', 'hot', 9], ['get', 'temp', 5], ['get', 'temp', 9], ['get', 'temp', 1]] },
     { init: [], ops: [['set', 'foo', 'bar', 1], ['get', 'foo', 1], ['get', 'foo', 3], ['set', 'foo', 'bar2', 4], ['get', 'foo', 4], ['get', 'foo', 5]] },
     { init: [], ops: [['set', 'a', 'x', 2], ['set', 'b', 'y', 3], ['get', 'a', 3], ['get', 'b', 2], ['get', 'c', 9]] },
   ],
-  gen: () => { const ops = [], n = 4 + Math.floor(Math.random() * 5); let t = 0, made = 0; for (let i = 0; i < n; i++) { const key = pick(['foo', 'foo', 'bar']); if (i === 0 || Math.random() < 0.55) { t += 1 + Math.floor(Math.random() * 3); ops.push(['set', key, 'v' + (++made), t]); } else ops.push(['get', key, Math.floor(Math.random() * (t + 3))]); } return { init: [], ops }; },
+  gen: () => { const ops = [], n = 4 + Math.floor(Math.random() * 5); let t = 0, made = 0; for (let i = 0; i < n; i++) { const key = pick(['foo', 'foo', 'bar']); if (i === 0 || Math.random() < 0.55) { t += 1 + Math.floor(Math.random() * 3); ops.push(['set', key, 'v' + (++made), t]); } else ops.push(['get', key, 1 + Math.floor(Math.random() * (t + 2))]); } return { init: [], ops }; },
   tests: [
     [{ init: [], ops: [['set', 'foo', 'bar', 1], ['get', 'foo', 1], ['get', 'foo', 3], ['set', 'foo', 'bar2', 4], ['get', 'foo', 4], ['get', 'foo', 5]] }, [null, 'bar', 'bar', null, 'bar2', 'bar2']],
     [{ init: [], ops: [['get', 'a', 1]] }, ['']],

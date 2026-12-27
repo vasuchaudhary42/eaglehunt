@@ -89,8 +89,8 @@ DSA.problem({
     ],
     input: [['points', 'number[][]', 'one pair [start, end] for each balloon, in any order']],
     output: ['number', 'the smallest number of arrows'],
-    limits: ['1 ≤ points.length ≤ 10⁵', '−2³¹ ≤ start ≤ end ≤ 2³¹ − 1'],
-    fits: d => d.points.length >= 1 && d.points.length <= 1e5 && pairs(d.points, -(2 ** 31), 2 ** 31 - 1),
+    limits: ['1 ≤ points.length ≤ 10⁵', '−2³¹ ≤ start < end ≤ 2³¹ − 1'],
+    fits: d => d.points.length >= 1 && d.points.length <= 1e5 && pairs(d.points, -(2 ** 31), 2 ** 31 - 1, true),
     notes: [
       'An arrow at 6 bursts [1, 6] and [2, 8]. An arrow at 11 bursts [7, 12] and [10, 16]. One arrow is not enough, because [1, 6] and [10, 16] share no point.',
       'An arrow at 2 bursts [1, 2] and [2, 3], because edges count. An arrow at 4 bursts [3, 4] and [4, 5].',
@@ -123,8 +123,8 @@ DSA.problem({
   ],
   call: (f, d) => f(d.points),
   presets: [{ points: [[10, 16], [2, 8], [1, 6], [7, 12]] }, { points: [[1, 2], [2, 3], [3, 4], [4, 5]] }, { points: [[1, 9], [2, 3], [5, 6], [8, 12]] }],
-  gen: () => ({ points: Array.from({ length: ri(1, 6) }, () => { const a = ri(0, 12); return [a, a + ri(0, 5)]; }) }),
-  tests: [[{ points: [[10, 16], [2, 8], [1, 6], [7, 12]] }, 2], [{ points: [[1, 2], [3, 4], [5, 6], [7, 8]] }, 4], [{ points: [[1, 2], [2, 3], [3, 4], [4, 5]] }, 2], [{ points: [[5, 5]] }, 1], [{ points: [[-5, -1], [-3, 2], [3, 4]] }, 2], [{ points: [[1, 10], [2, 3], [4, 5]] }, 2], [{ points: [[3, 6], [3, 6], [6, 9]] }, 1]],
+  gen: () => ({ points: Array.from({ length: ri(1, 6) }, () => { const a = ri(0, 12); return [a, a + ri(1, 5)]; }) }),
+  tests: [[{ points: [[10, 16], [2, 8], [1, 6], [7, 12]] }, 2], [{ points: [[1, 2], [3, 4], [5, 6], [7, 8]] }, 4], [{ points: [[1, 2], [2, 3], [3, 4], [4, 5]] }, 2], [{ points: [[5, 6]] }, 1], [{ points: [[-5, -1], [-3, 2], [3, 4]] }, 2], [{ points: [[1, 10], [2, 3], [4, 5]] }, 2], [{ points: [[3, 6], [3, 6], [6, 9]] }, 1]],
   // Slow and independent: an arrow at a balloon's end is always enough, so try every set of ends, smallest sets first.
   brute: d => {
     const p = d.points, ends = [...new Set(p.map(x => x[1]))], m = ends.length; let best = m;
@@ -170,11 +170,11 @@ DSA.problem({
     ],
     input: [['firstList', 'number[][]', 'pairs [start, end], ordered by start, with no shared points'], ['secondList', 'number[][]', 'a second list with the same rules']],
     output: ['number[][]', 'the overlaps of the two lists, in rising order'],
-    limits: ['0 ≤ firstList.length, secondList.length ≤ 1000', '0 ≤ start ≤ end ≤ 10⁹', 'Each list is ordered by start, and its own intervals share no point.'],
-    fits: d => [d.first, d.second].every(q => q.length <= 1000 && pairs(q, 0, 1e9) && apart(q)),
+    limits: ['0 ≤ firstList.length, secondList.length ≤ 1000, and at most one of the lists is empty.', '0 ≤ start < end ≤ 10⁹', 'Each list is ordered by start, and its own intervals share no point.'],
+    fits: d => d.first.length + d.second.length >= 1 && [d.first, d.second].every(q => q.length <= 1000 && pairs(q, 0, 1e9, true) && apart(q)),
     notes: [
       '[0, 2] and [1, 5] share [1, 2]. [5, 10] shares only the point 5 with [1, 5], and it shares [8, 10] with [8, 12]. [13, 23] and [15, 24] share [15, 23].',
-      '[1, 9] fully contains [2, 3] and [5, 5]. Of [8, 12] it covers only the part up to 9.',
+      '[1, 9] fully contains [2, 3] and [5, 6]. Of [8, 12] it covers only the part up to 9.',
       '[3, 5] lies in the gap between 2 and 7, so the two lists share nothing.',
     ],
   },
@@ -204,16 +204,16 @@ DSA.problem({
     '}',
   ],
   call: (f, d) => f(d.first, d.second),
-  presets: [{ first: [[0, 2], [5, 10], [13, 23]], second: [[1, 5], [8, 12], [15, 24]] }, { first: [[1, 9]], second: [[2, 3], [5, 5], [8, 12]] }, { first: [[1, 2], [7, 8]], second: [[3, 5]] }],
-  gen: () => { const list = () => { const out = []; let t = ri(0, 3); for (let k = ri(0, 4); k > 0; k--) { const a = t + ri(0, 2), b = a + ri(0, 4); out.push([a, b]); t = b + ri(1, 3); } return out; }; return { first: list(), second: list() }; },
+  presets: [{ first: [[0, 2], [5, 10], [13, 23]], second: [[1, 5], [8, 12], [15, 24]] }, { first: [[1, 9]], second: [[2, 3], [5, 6], [8, 12]] }, { first: [[1, 2], [7, 8]], second: [[3, 5]] }],
+  gen: () => { const list = () => { const out = []; let t = ri(0, 3); for (let k = ri(0, 4); k > 0; k--) { const a = t + ri(0, 2), b = a + ri(1, 4); out.push([a, b]); t = b + ri(1, 3); } return out; }; const first = list(); let second = list(); while (!first.length && !second.length) second = list(); return { first, second }; },
   tests: [
     [{ first: [[0, 2], [5, 10], [13, 23], [24, 25]], second: [[1, 5], [8, 12], [15, 24], [25, 26]] }, [[1, 2], [5, 5], [8, 10], [15, 23], [24, 24], [25, 25]]],
     [{ first: [[1, 3], [5, 9]], second: [] }, []],
     [{ first: [[1, 7]], second: [[3, 10]] }, [[3, 7]]],
     [{ first: [[1, 2]], second: [[3, 4]] }, []],
-    [{ first: [], second: [] }, []],
-    [{ first: [[1, 9]], second: [[2, 3], [5, 5], [9, 12]] }, [[2, 3], [5, 5], [9, 9]]],
-    [{ first: [[1, 4], [6, 8]], second: [[2, 4], [8, 8]] }, [[2, 4], [8, 8]]],
+    [{ first: [], second: [[1, 2]] }, []],
+    [{ first: [[1, 9]], second: [[2, 3], [5, 6], [9, 12]] }, [[2, 3], [5, 6], [9, 9]]],
+    [{ first: [[1, 4], [6, 8]], second: [[2, 4], [8, 9]] }, [[2, 4], [8, 8]]],
   ],
   // Slow and independent: compare every pair, then sort what was found.
   brute: d => { const out = []; d.first.forEach(a => d.second.forEach(b => { if (a[0] <= b[1] && b[0] <= a[1]) out.push([a[0] > b[0] ? a[0] : b[0], a[1] < b[1] ? a[1] : b[1]]); })); return out.sort((x, y) => x[0] - y[0]); },

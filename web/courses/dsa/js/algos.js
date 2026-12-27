@@ -458,7 +458,9 @@ ALG.push({ id: 'jump', topic: 'greedy', name: 'Jump game: furthest reach', lc: 5
   check: (d, F, T) => F.res === T.jumpGame(d.a) });
 ALG.push({ id: 'gas', topic: 'greedy', name: 'Gas station: reset on failure', lc: 134,
   code: ['function canCompleteCircuit(gas, cost) {', '  let total = 0, tank = 0, start = 0;', '  for (let i = 0; i < gas.length; i++) {', '    const d = gas[i] - cost[i];', '    total += d; tank += d;', '    if (tank < 0) { start = i + 1; tank = 0; }   // no start in [start, i] works', '  }', '  return total < 0 ? -1 : start;', '}'],
-  presets: [{ g: [4, 2, 1, 5, 1, 6], c: [2, 3, 4, 2, 3, 4] }, { g: [3, 1, 2], c: [2, 3, 3] }, { g: [4], c: [4] }], gen: () => ({ g: R(6, 0, 6), c: R(6, 0, 6) }),
+  presets: [{ g: [4, 2, 1, 6, 1, 5], c: [2, 3, 4, 2, 3, 4] }, { g: [3, 1, 2], c: [2, 3, 3] }, { g: [4], c: [4] }],
+  // The problem promises at most one answer, so inputs with two working starts are thrown away.
+  gen: () => { for (;;) { const g = R(6, 0, 6), c = R(6, 0, 6); const works = g.filter((_, st) => { let t = 0; return g.every((_, k) => (t += g[(st + k) % 6] - c[(st + k) % 6]) >= 0); }); if (works.length < 2) return { g, c }; } },
   run(d) { const n = d.g.length, F = [], s = rec(F); let total = 0, tank = 0, start = 0;
     const show = i => [A('gas', d.g), A('cost', d.c), A('gain = gas − cost', d.g.map((x, k) => x - d.c[k]), { cls: k => k === i ? 'on' : k < start ? 'out' : k < i ? 'sel' : '', ptrs: [{ n: 'start', i: Math.min(start, n - 1), c: 'p1' }].concat(i >= 0 ? [{ n: 'i', i, c: 'p2' }] : []) })];
     const vars = () => [['start', start], ['tank', tank], ['total', total]], m = x => String(x).replace('-', '−');

@@ -312,8 +312,8 @@ DSA.problem({
     ],
     input: [['weights', 'number[]', 'the weight of each package, in the order of the row'], ['days', 'number', 'the most days you may use']],
     output: ['number', 'the smallest capacity that is enough'],
-    limits: ['1 ≤ weights.length ≤ 5 × 10⁴', '1 ≤ weights[i] ≤ 500', '1 ≤ days ≤ 5 × 10⁴'],
-    fits: d => d.weights.length >= 1 && d.weights.length <= 5e4 && ints(d.weights, 1, 500) && ints([d.days], 1, 5e4),
+    limits: ['1 ≤ weights.length ≤ 5 × 10⁴', '1 ≤ weights[i] ≤ 500', '1 ≤ days ≤ weights.length'],
+    fits: d => d.weights.length >= 1 && d.weights.length <= 5e4 && ints(d.weights, 1, 500) && ints([d.days], 1, d.weights.length),
     notes: [
       'With capacity 6 the days can be 3 + 2, then 2 + 4, then 1 + 4. With capacity 5 four days are needed: 3 + 2, then 2, then 4 + 1, then 4.',
       'With capacity 15: 1 to 5 together, then 6 + 7, then 8, 9 and 10 alone. That is five days. With capacity 14 it takes six.',
@@ -349,8 +349,8 @@ DSA.problem({
   ],
   call: (f, d) => f(d.weights, d.days),
   presets: [{ weights: [3, 2, 2, 4, 1, 4], days: 3 }, { weights: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10], days: 5 }, { weights: [1, 2, 3, 1, 1], days: 4 }],
-  gen: () => { const n = 1 + Math.floor(Math.random() * 7); return { weights: R(n, 1, 9), days: 1 + Math.floor(Math.random() * (n + 1)) }; },
-  tests: [[{ weights: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10], days: 5 }, 15], [{ weights: [3, 2, 2, 4, 1, 4], days: 3 }, 6], [{ weights: [1, 2, 3, 1, 1], days: 4 }, 3], [{ weights: [7], days: 1 }, 7], [{ weights: [2, 5], days: 9 }, 5], [{ weights: [4, 4, 4], days: 1 }, 12]],
+  gen: () => { const n = 1 + Math.floor(Math.random() * 7); return { weights: R(n, 1, 9), days: 1 + Math.floor(Math.random() * n) }; },
+  tests: [[{ weights: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10], days: 5 }, 15], [{ weights: [3, 2, 2, 4, 1, 4], days: 3 }, 6], [{ weights: [1, 2, 3, 1, 1], days: 4 }, 3], [{ weights: [7], days: 1 }, 7], [{ weights: [2, 5], days: 2 }, 5], [{ weights: [4, 4, 4], days: 1 }, 12]],
   brute: d => bestCut(d.weights, 0, d.days),
   run(d) {
     const w = d.weights, days = d.days, F = [], s = rec(F), tried = [];
