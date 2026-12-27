@@ -123,17 +123,21 @@ ALG.push({ id: 'minwin', topic: 'sw', name: 'Minimum window substring', lc: 76,
 // ---------- prefix ----------
 ALG.push({ id: 'subk', topic: 'prefix', name: 'Subarray sum equals k', lc: 560,
   code: ['function subarraySum(a, k) {', '  const seen = new Map([[0, 1]]); let p = 0, count = 0;', '  for (const x of a) {', '    p += x;', '    count += seen.get(p - k) || 0;', '    seen.set(p, (seen.get(p) || 0) + 1);', '  }', '  return count;', '}'],
-  presets: [{ a: [1, 1, 1], k: 2 }, { a: [3, 4, 7, 2, -3, 1, 4, 2], k: 7 }, { a: [1, -1, 0], k: 0 }], gen: () => ({ a: R(7, -3, 5), k: R(1, -2, 6)[0] }),
-  run(d) { const a = d.a, F = [], s = rec(F), seen = new Map([[0, 1]]), pre = []; let p = 0, count = 0;
-    const show = i => [A('a', a, { cls: x => x === i ? 'on' : x < i ? 'pre' : '', ptrs: i >= 0 && i < a.length ? [{ n: 'i', i, c: 'p1' }] : [] }), A('prefix sums so far', pre), L('seen (prefix → count)', [...seen].map(([k, v]) => `${k} → ${v}`), 'map')];
-    s(2, 'A subarray (j, i] sums to k exactly when P[i] − P[j] = k. So for each prefix, count earlier prefixes equal to P[i] − k. The seed {0: 1} covers subarrays that start at index 0.', show(-1), [['k', d.k]]);
+  presets: [{ a: [2, -2, 3, 1, 1], k: 3 }, { a: [1, 1, 1], k: 2 }, { a: [1, -1, 0], k: 0 }], gen: () => ({ a: R(7, -3, 5), k: R(1, -2, 6)[0] }),
+  run(d) { const a = d.a, F = [], s = rec(F), seen = new Map([[0, 1]]), pre = [0]; let p = 0, count = 0;
+    const b = v => v < 0 ? `(${v})` : v, times = c => c === 1 ? 'once' : `${c} times`;
+    // want: the earlier total we look for. Each match in the row of totals is the start of one piece.
+    const show = (i, want) => [A('a', a, { cls: x => x === i ? 'on' : x < i ? 'pre' : '', ptrs: i >= 0 && i < a.length ? [{ n: 'i', i, c: 'p1' }] : [] }), A('running totals (cell 0 is the empty start)', pre, { cls: (x, v) => i >= 0 && i < a.length && x === pre.length - 1 ? 'on' : v === want ? 'hit' : '' }), L('seen (total → how often)', [...seen].map(([k, v]) => `${k} → ${v}`), 'map')];
+    s(2, `The sum of a piece is one running total minus an earlier one. We look for pairs that differ by k = ${d.k}. Total 0 is already seen once: it stands for the empty start.`, show(-1), [['k', d.k], ['count', 0]]);
     a.forEach((x, i) => {
-      p += x; pre.push(p); s(4, `p = ${p}.`, show(i), [['p', p], ['k', d.k], ['count', count]]);
-      const add = seen.get(p - d.k) || 0; count += add;
-      s(5, add ? `${add} earlier prefix(es) equal ${p} − ${d.k} = ${p - d.k}: each one starts a subarray ending here. count = ${count}.` : `No earlier prefix equals ${p - d.k}.`, show(i), [['p', p], ['p − k', p - d.k], ['count', count]]);
-      seen.set(p, (seen.get(p) || 0) + 1); s(6, `Record prefix ${p}.`, show(i), [['count', count]]);
+      const was = p; p += x; pre.push(p); s(4, `Add a[${i}]: the running total is p = ${was} + ${b(x)} = ${p}.`, show(i), [['p', p], ['k', d.k], ['count', count]]);
+      const t = p - d.k, add = seen.get(t) || 0, held = [...seen].map(([k, v]) => `${k} → ${v}`).join(', '); count += add;
+      const from = pre.slice(0, -1).map((v, j) => v === t ? j : -1).filter(j => j >= 0), parts = from.map(j => j === i ? `index ${i}` : `index ${j} to ${i}`).join(', ');
+      s(5, add ? `An earlier total must be ${p} − ${b(d.k)} = ${t}. It was seen ${times(add)}, so ${add === 1 ? 'one piece ends' : `${add} pieces end`} here: ${parts}. count = ${count}.` : `An earlier total must be ${p} − ${b(d.k)} = ${t}. It was never seen, so no piece with sum ${d.k} ends at index ${i}.`, show(i, t), [['p', p], ['p − k', t], ['count', count]],
+        { ask: { q: `p is ${p} and k is ${d.k}. The map holds ${held}. We look up ${t}. What happens to count?`, right: add ? `It grows by ${add}: total ${t} was seen ${times(add)}` : `It stays: total ${t} was never seen`, wrong: add ? ['It stays: no earlier total fits', `It grows by ${add + 1}: the current total counts too`] : [`It grows by 1: the current total is ${p}`] } });
+      seen.set(p, (seen.get(p) || 0) + 1); s(6, `Now store total ${p} for the values that follow. It has been seen ${times(seen.get(p))}.`, show(i), [['p', p], ['count', count]]);
     });
-    s(8, `Return ${count}. One pass, O(n). A sliding window would fail here because negative numbers break monotonicity.`, show(a.length), [['count', count]], { end: true }); F.res = count; return F; },
+    s(8, `Return ${count}. Each value took one lookup and one store. Negative values are no problem, because the map keeps every earlier total.`, show(a.length), [['count', count]], { end: true }); F.res = count; return F; },
   check: (d, F, T) => F.res === T.subarraySumK(d.a, d.k) });
 ALG.push({ id: 'diffarr', topic: 'prefix', name: 'Difference array for range updates', lc: 1109,
   code: ['function applyUpdates(n, updates) {', '  const d = new Array(n + 1).fill(0);', '  for (const [l, r, v] of updates) { d[l] += v; d[r + 1] -= v; }', '  const out = []; let run = 0;', '  for (let i = 0; i < n; i++) { run += d[i]; out.push(run); }', '  return out;', '}'],
