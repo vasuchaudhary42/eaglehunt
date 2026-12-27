@@ -11,6 +11,23 @@ const fmt = v => (v === Infinity ? '∞' : String(Math.round(v * 1000) / 1000));
 
 DSA.problem({
   num: 133,
+  full: {
+    text: [
+      'A graph is made of node objects. Each node has a value, val, and a list called neighbors with the nodes it is joined to. Every edge can be used in both directions, so both nodes have each other in their lists. All nodes are joined in one piece.',
+      'You get only one node of the graph, the node with value 1. Build a complete copy of the whole graph and return the copy of the given node.',
+      ['Every node of the copy must be a new object. The copy must never point to a node of the old graph.', 'The copy has the same values and the same edges, and each neighbour list keeps its order.', 'If the graph is empty, you get null. Then return null.'],
+      'The examples write a graph as a list of lists. The first inner list holds the values of the neighbours of node 1, the second those of node 2, and so on. An empty graph is an empty list.',
+    ],
+    input: [['adjList', 'number[][]', 'the graph in list form; your function gets the node with value 1']],
+    output: ['Node', 'the copy of the given node; the examples write the copied graph in the same list form'],
+    limits: ['0 ≤ number of nodes ≤ 100', 'The nodes have the values 1, 2, 3 and so on, each once.', 'No node is joined to itself, and two nodes share at most one edge.', 'All nodes can be reached from node 1.'],
+    fits: d => { const a = d.adj, n = a.length; if (n > 100 || !a.every((l, i) => new Set(l).size === l.length && l.every(v => Number.isInteger(v) && v >= 1 && v <= n && v !== i + 1 && a[v - 1].includes(i + 1)))) return false; if (!n) return true; const seen = new Set([1]); for (const v of seen) a[v - 1].forEach(w => seen.add(w)); return seen.size === n; },
+    notes: [
+      'The four nodes form a ring. The copy is a ring of four new nodes with the same lists, so its list form looks exactly the same.',
+      'Nodes 1, 2 and 3 are all joined to each other, and node 4 is joined only to node 3. The copy has the same four lists, made of new nodes.',
+      'Two nodes point at each other. In the copy, the new node 1 points at the new node 2 and back, never at an old node.',
+    ],
+  },
   ask: 'You get one node of a connected graph. Each node has a value and a list of neighbours. Build a full copy of the graph out of new nodes, and return the copy of the given node.',
   signals: ['A structure whose nodes point at each other must be copied node by node.', 'The graph has cycles, so the same node is reached more than once.'],
   hints: ['A graph can lead back to a node you already copied. What goes wrong if you make a new copy every time you arrive?', 'Remember, for every original node, which new node is its copy. Look there first each time you reach a node.', 'Keep a map from original to copy. For a new node, create the copy, store it at once, then fill its list by copying each neighbour the same way.'],
@@ -92,6 +109,23 @@ DSA.problem({
 
 DSA.problem({
   num: 332,
+  full: {
+    text: [
+      'You get a list of plane tickets. The ticket [a, b] is good for one flight from airport a to airport b. All tickets belong to one person, whose trip started at the airport JFK.',
+      'Put the airports of the trip in order:',
+      ['The trip starts at JFK.', 'Every ticket is used exactly once. If the same ticket is in the list twice, that flight was made twice.', 'Each flight starts where the flight before it ended.', 'An airport can be visited many times.'],
+      'At least one such trip exists. If there are several, return the one that comes first in alphabetical order. For this, compare two trips airport by airport. At the first place where they differ, the smaller name wins.',
+    ],
+    input: [['tickets', 'string[][]', 'the tickets in any order, each [a, b]: from a to b']],
+    output: ['string[]', 'all airports of the trip in order, beginning with "JFK"'],
+    limits: ['1 ≤ tickets.length ≤ 300', 'Every airport name has 3 capital letters.', 'a ≠ b for every ticket [a, b]', 'All tickets together can be used in one trip from JFK.'],
+    fits: d => { const t = d.tickets; if (t.length < 1 || t.length > 300 || !t.every(([a, b]) => /^[A-Z]{3}$/.test(a) && /^[A-Z]{3}$/.test(b) && a !== b)) return false; const out = {}; t.forEach(([a, b]) => { out[a] = (out[a] || 0) + 1; out[b] = (out[b] || 0) - 1; }); const odd = Object.keys(out).filter(k => out[k] !== 0); if (odd.length && !(odd.length === 2 && out.JFK === 1 && odd.some(k => out[k] === -1))) return false; const seen = new Set(['JFK']); for (const v of seen) t.forEach(([a, b]) => { if (a === v) seen.add(b); }); return t.every(([a]) => seen.has(a)); },
+    notes: [
+      'KUL comes before NRT in the alphabet, but no ticket leaves KUL. Flying there first would leave two tickets unused. So the trip goes to NRT, back to JFK and then to KUL.',
+      'ATL comes before SFO, so the trip goes to ATL first. From there JFK comes before SFO. The other three tickets still fit after that, so all five are used.',
+      'Only one ticket leaves each airport, so there is just one possible trip: JFK, MUC, LHR, SFO, SJC.',
+    ],
+  },
   ask: 'You get plane tickets, each from one airport to another. Build a trip that starts at JFK and uses every ticket exactly once. Such a trip always exists. If several work, return the first in alphabetical order.',
   signals: ['Every ticket, which is an edge, must be used exactly once in one route.', 'The answer is a walk through the whole graph, and the order of choices matters.'],
   hints: ['Always flying to the smallest airport can end at a dead end while tickets are still unused. Try JFK→KUL, JFK→NRT, NRT→JFK.', 'A dead end is not a mistake. The airport where you get stuck is the last stop of the trip. Could you build the trip from its end?', 'Sort the targets of each airport. Walk with DFS and remove each ticket as you use it. Write an airport only when it has no tickets left. Reverse the list at the end.'],
@@ -182,6 +216,22 @@ DSA.problem({
 
 DSA.problem({
   num: 1584,
+  full: {
+    text: [
+      'You get points on a plane, each with whole coordinates [x, y]. You can link any two points. The link between [x1, y1] and [x2, y2] costs |x1 − x2| + |y1 − y2|. This is the difference in x plus the difference in y, both without a minus sign.',
+      'Choose links so that all points are connected. This means that from every point you can get to every other point along the links, directly or through other points.',
+      'Return the smallest total cost of such links. With only one point, no link is needed and the cost is 0.',
+    ],
+    input: [['points', 'number[][]', 'the points, each [x, y]']],
+    output: ['number', 'the smallest total cost that connects all points'],
+    limits: ['1 ≤ points.length ≤ 1000', '−10⁶ ≤ x, y ≤ 10⁶', 'All points are different.'],
+    fits: d => d.points.length >= 1 && d.points.length <= 1000 && new Set(d.points.map(String)).size === d.points.length && d.points.every(p => p.length === 2 && p.every(v => Number.isInteger(v) && Math.abs(v) <= 1e6)),
+    notes: [
+      'The picture shows each point with its index. Link [2, 2] to [0, 0] for 4, to [5, 2] for 3 and to [3, 10] for 9. Link [5, 2] to [7, 0] for 4. The total is 4 + 3 + 9 + 4 = 20.',
+      'The link from [3, 12] to [−2, 5] costs 5 + 7 = 12. The link from [−2, 5] to [−4, 1] costs 2 + 4 = 6. Together that is 18.',
+      'The points are the corners of a square with side 1. Three sides connect all four corners, and each side costs 1.',
+    ],
+  },
   ask: 'You get points on a grid. Linking two points costs the distance between them along the grid lines: the difference in x plus the difference in y. Return the smallest total cost that connects all points.',
   signals: ['Everything must be connected and the total cost must be as small as possible.', 'Every pair of points can be linked, so the graph is dense. A plain array is enough.'],
   hints: ['To connect n points you need n − 1 links and no cycle. Which link is surely safe to take first?', 'Grow one tree from any point. The cheapest link from the tree to a point outside is always part of some best answer.', 'Keep for each point its cheapest link to the tree. Each round, take the outside point with the smallest value, add that cost, then update the others with their distance to the new point.'],
@@ -268,6 +318,23 @@ DSA.problem({
 
 DSA.problem({
   num: 399,
+  full: {
+    text: [
+      'Some names, such as "a" or "bc", stand for unknown numbers greater than 0. You get equations about them: equations[i] = [x, y] together with values[i] means that x ÷ y = values[i].',
+      'You also get queries. The query [p, q] asks for the value of p ÷ q. Return one answer for each query, in the same order.',
+      ['If the value follows from the equations, directly or through several of them, return it.', 'If it does not follow from the equations, return −1.', 'If a name appears in no equation, return −1. This is so even when p and q are the same name.', 'A known name divided by itself is 1.'],
+      'The equations never contradict each other. A small rounding error in an answer is fine: up to 0.00001.',
+    ],
+    input: [['equations', 'string[][]', 'pairs of names [x, y]'], ['values', 'number[]', 'values[i] is the result of x ÷ y for pair i'], ['queries', 'string[][]', 'pairs of names [p, q] to work out']],
+    output: ['number[]', 'one answer for each query; the examples round to 5 decimals'],
+    limits: ['1 ≤ equations.length ≤ 20, and values.length = equations.length', '0 < values[i] ≤ 20', '1 ≤ queries.length ≤ 20', 'A name has 1 to 5 characters: letters a to z and digits.'],
+    fits: d => { const name = s => /^[a-z0-9]{1,5}$/.test(s), v = new Map(); if (d.equations.length < 1 || d.equations.length > 20 || d.values.length !== d.equations.length || !d.values.every(x => x > 0 && x <= 20) || d.queries.length < 1 || d.queries.length > 20 || ![...d.equations, ...d.queries].every(p => p.length === 2 && p.every(name))) return false; for (const [s] of d.equations) { if (v.has(s)) continue; v.set(s, 1); for (let grew = true; grew;) { grew = false; d.equations.forEach(([a, b], i) => { if (v.has(a) !== v.has(b)) { grew = true; if (v.has(a)) v.set(b, v.get(a) / d.values[i]); else v.set(a, v.get(b) * d.values[i]); } }); } } return d.equations.every(([a, b], i) => Math.abs(v.get(a) / v.get(b) - d.values[i]) < 1e-9); },
+    notes: [
+      'In the picture, the arrow from a to b carries a ÷ b. a ÷ c = 2 × 3 = 6, and c ÷ a is 1 ÷ 6. The names e and x appear in no equation, so both queries give −1.',
+      'b ÷ a is 1 ÷ 4 = 0.25. No equation links a with d, so a ÷ d gives −1. The name d is known, so d ÷ d = 1.',
+      'a ÷ d = 6 × 0.5 = 3. So d ÷ a = 1 ÷ 3. With b = a ÷ 2, the value of b ÷ d is 3 ÷ 2 = 1.5.',
+    ],
+  },
   ask: 'You get equations such as a / b = 2 and a list of queries such as a / c. Return the value of each query, or −1 if the equations cannot tell. A name that appears in no equation always gives −1.',
   signals: ['Known ratios between pairs, and new pairs to answer.', 'Ratios chain: a / b times b / c gives a / c. That is a path in a graph.'],
   hints: ['If a / b = 2 and b / c = 3, how do you get a / c? What does the same step look like with a longer chain?', 'Draw each name as a node and each equation as an edge with its value. Add the opposite edge with 1 divided by the value. A query is then a question about a path.', 'For each query, run a DFS from the first name to the second. Multiply the edge values on the way back. Return −1 if a name is unknown or no path exists.'],
@@ -367,7 +434,23 @@ DSA.problem({
 
 DSA.problem({
   num: 841,
-  ask: 'Rooms are numbered from 0. Only room 0 is open. Each room holds keys, and each key opens one other room. Return true if you can enter every room.',
+  full: {
+    text: [
+      'There are n rooms with the numbers 0 to n − 1. Room 0 is open and all other rooms are locked. In every room lie some keys, and each key has the number of the room it opens.',
+      ['When you enter a room, you may take all the keys in it and keep them. A key can be used any number of times.', 'You can walk freely between all rooms that you can open.', 'A room may hold no keys, a key of an open room, or even its own key.'],
+      'You start in room 0. Return true if you can enter every room, and false if at least one room stays locked.',
+    ],
+    input: [['rooms', 'number[][]', 'rooms[i] lists the keys that lie in room i']],
+    output: ['boolean', 'true if every room can be entered'],
+    limits: ['1 ≤ rooms.length ≤ 1000', '0 ≤ rooms[i].length ≤ 1000, and at most 3000 keys in all', 'Every key is a number from 0 to n − 1.', 'No room holds two equal keys.'],
+    fits: d => { const n = d.rooms.length; return n >= 1 && n <= 1000 && d.rooms.reduce((t, r) => t + r.length, 0) <= 3000 && d.rooms.every(r => r.length <= 1000 && new Set(r).size === r.length && r.every(k => Number.isInteger(k) && k >= 0 && k < n)); },
+    notes: [
+      'In the picture, an arrow goes from a room to a room whose key lies in it. You can enter 0, 1 and 3. The only key of room 2 lies inside room 2, so it stays locked.',
+      'Room 0 holds the key of room 1, room 1 the key of room 2, and room 2 the key of room 3. So all four rooms open.',
+      'You can enter rooms 0, 1, 2 and 3. No room holds the key of room 4, so the answer is false.',
+    ],
+  },
+  ask: 'Rooms are numbered from 0. Only room 0 is open. Each room holds keys, and each key opens one room. Return true if you can enter every room.',
   signals: ['Each item lists the items it gives access to: the input already is a list of neighbours.', 'The question is whether everything can be reached from one start.'],
   hints: ['Think of each key as an arrow from the room where it lies to the room it opens. What is the question in terms of arrows?', 'Start in room 0 and keep a set of rooms you have opened. Every key you find either opens a new room or one that is open already.', 'Use a stack that starts with room 0. Pop a room and mark and push every room its keys open that is not seen yet. At the end, compare the seen count with the number of rooms.'],
   idea: 'A room can be entered exactly when a chain of keys leads to it from room 0. The walk follows every key of every room it enters, so it finds all such rooms. The seen set makes sure each room is entered once.',
@@ -396,7 +479,7 @@ DSA.problem({
   call: (f, d) => f(d.rooms),
   presets: [{ rooms: [[1, 3], [3, 0, 1], [2], [0]] }, { rooms: [[1], [2], [3], []] }, { rooms: [[2, 1], [2], [1, 3], [], [0]] }],
   gen: () => { const n = 2 + Math.floor(Math.random() * 5); return { rooms: Array.from({ length: n }, (_, i) => [...new Set(R(Math.floor(Math.random() * 3), 0, n - 1))].filter(k => k !== i || Math.random() < 0.2)) }; },
-  tests: [[{ rooms: [[1], [2], [3], []] }, true], [{ rooms: [[1, 3], [3, 0, 1], [2], [0]] }, false], [{ rooms: [[]] }, true], [{ rooms: [[], [0]] }, false], [{ rooms: [[1, 1, 2], [0], [2]] }, true]],
+  tests: [[{ rooms: [[1], [2], [3], []] }, true], [{ rooms: [[1, 3], [3, 0, 1], [2], [0]] }, false], [{ rooms: [[]] }, true], [{ rooms: [[], [0]] }, false], [{ rooms: [[1, 2], [0], [2]] }, true]],
   // Independent: a table of "can get from i to j", closed through each middle room in turn. No stack, no seen set.
   brute: d => {
     const n = d.rooms.length, can = d.rooms.map((keys, i) => d.rooms.map((_, j) => i === j || keys.includes(j)));
@@ -435,6 +518,22 @@ DSA.problem({
 
 DSA.problem({
   num: 1466,
+  full: {
+    text: [
+      'There are n cities with the numbers 0 to n − 1, and n − 1 roads. If you ignore the directions, there is exactly one way between any two cities. But every road is one-way: the road [a, b] can only be driven from a to b.',
+      'People from every city want to drive to city 0. You can turn a road around, so that [a, b] becomes a road from b to a. You cannot build new roads.',
+      'Return the smallest number of roads you must turn around so that every city can reach city 0. It is always possible.',
+    ],
+    input: [['n', 'number', 'how many cities there are'], ['connections', 'number[][]', 'the roads, each [a, b]: from a to b']],
+    output: ['number', 'the smallest number of roads to turn around'],
+    limits: ['1 ≤ n ≤ 5 × 10⁴', 'connections.length = n − 1', '0 ≤ a, b < n, and a ≠ b', 'Without directions, the roads join all cities.'],
+    fits: d => { const c = d.connections; if (d.n < 1 || d.n > 5e4 || c.length !== d.n - 1 || !c.every(e => e.length === 2 && e[0] !== e[1] && e.every(v => Number.isInteger(v) && v >= 0 && v < d.n))) return false; const seen = new Set([0]); for (const v of seen) c.forEach(([a, b]) => { if (a === v) seen.add(b); if (b === v) seen.add(a); }); return seen.size === d.n; },
+    notes: [
+      'The roads 0 → 1, 1 → 3 and 4 → 5 lead away from city 0 and must be turned. The roads 2 → 3 and 4 → 0 already lead toward it.',
+      'The road 1 → 0 is fine. City 2 can only leave through city 1, so 1 → 2 must be turned. 3 → 2 is fine, but 3 → 4 must be turned for city 4.',
+      'Both roads already lead into city 0, so no road has to be turned.',
+    ],
+  },
   ask: 'There are n cities and n − 1 one-way roads. Without directions the roads form a tree. Return the smallest number of roads whose direction must be turned so that every city can drive to city 0.',
   signals: ['The roads form a tree, so between two cities there is only one path.', 'Each edge has a direction that is right or wrong when seen from one root.'],
   hints: ['Between city 0 and any other city there is exactly one path. So is there any choice about which roads to turn?', 'Walk outward from city 0 and ignore the directions while walking. A road you cross in its own direction points away from 0. Is that road right or wrong?', 'Store each road twice: at its start with a 1, at its end with a 0. Walk from 0 with a stack and a seen list, and add that number for each road you cross to a new city.'],
