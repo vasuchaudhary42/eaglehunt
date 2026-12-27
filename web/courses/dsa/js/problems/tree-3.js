@@ -139,7 +139,7 @@ DSA.problem({
         ans = node;
         const why = v === p || v === q ? `${v} is ${v === p ? 'p' : 'q'} itself, and the other node is below it` : `${Math.min(p, q)} is smaller and ${Math.max(p, q)} is larger, so they go to different sides`;
         s(5, `Neither test is true at ${v}: ${why}. The walk must not go further down.`, show(), vars(), ask);
-        s(6, `Return node ${v}. Every node under it has lost ${v === p || v === q ? `node ${v} itself` : `one of ${p} and ${q}`}, so ${v} is the lowest common ancestor.`, show(), vars(), { end: true });
+        s(6, `Return node ${v}. It is a common ancestor, and no node below it has both ${p} and ${q} in its subtree. So it is the lowest one.`, show(), vars(), { end: true });
         F.res = v; return F;
       }
     }

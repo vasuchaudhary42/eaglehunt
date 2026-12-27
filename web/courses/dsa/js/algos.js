@@ -927,7 +927,7 @@ push({ topic: 'tree', si: 5, id: 'build', name: 'Construct a tree from preorder 
     const part = (lo, hi) => lo > hi ? 'nothing' : `[${d.ino.slice(lo, hi + 1).join(', ')}]`, val = i => i < 0 ? 'null' : nodes[i].v;
     s(2, `The map tells where each value stands in inorder. p = 0 is the next unused place of preorder. Preorder writes a root before its two sides, so ${d.pre[0]} is the root of the whole tree.`, show(-1, -1), [['p', p]]);
     const build = (lo, hi, par, side) => { if (lo > hi) return -1; const v = d.pre[p], m = at.get(v);
-      const wrong = [...new Set([[d.ino[lo], 'the first value of the range'], [d.ino[hi], 'the last value of the range'], [d.pre[d.pre.length - 1], 'the last preorder value']].filter(x => x[0] !== v).map(x => `${x[0]}: ${x[1]}`))].slice(0, 2);
+      const wrong = [...new Set([[d.ino[lo], 'the first value of the range'], [d.ino[hi], 'the last value of the range'], [d.pre[d.pre.length - 1], 'the last preorder value']].filter((x, k, all) => x[0] !== v && all.findIndex(y => y[0] === x[0]) === k).map(x => `${x[0]}: ${x[1]}`))].slice(0, 2);
       const ask = lo < hi ? { ask: { q: `The range to build is ${part(lo, hi)}. Which value is its root?`, right: `${v}: the next unused preorder value`, wrong } } : {};
       nodes.push({ v, l: -1, r: -1 }); const id = nodes.length - 1; if (root < 0) root = id; else nodes[par][side] = id; p++; cur = id;
       const vars = () => [['lo', lo], ['hi', hi], ['m', m], ['p', p]];
@@ -1096,7 +1096,7 @@ push({ topic: 'math', si: 2, id: 'cbits', name: 'Counting bits (bit DP)', lc: 33
     s(2, 'r[0] = 0, because 0 has no 1 bits. Every other i becomes a smaller number when its last binary digit is cut off, and the answer of that number is already in r.', show(0), [['r', '[0]']]);
     for (let i = 1; i <= d.n; i++) { const h = i >> 1, last = i & 1; r.push(r[h] + last);
       const wrong = [...new Set([i - 1, i - 2, h + 1, h - 1])].filter(k => k !== h && k >= 0).slice(0, 2).map(k => `r[${k}]`);
-      s(4, `${i} is ${b2(i)} in binary. ${i > 1 ? `Without its last digit it is ${b2(h)}, which is ${h}.` : 'Without its only digit nothing is left, which counts as 0.'} So r[${i}] = r[${h}] + last digit = ${r[h]} + ${last} = ${r[i]}.`, show(i), [['i', i], ['i >> 1', h], ['i & 1', last]], i >= 4 ? { ask: { q: `i = ${i} is ${b2(i)} in binary. Which older entry already counts all of its digits but the last?`, right: `r[${h}]`, wrong } } : {}); }
+      s(4, `${i} is ${b2(i)} in binary. ${i > 1 ? `Without its last digit it is ${b2(h)}, which is ${h}.` : 'Without its only digit nothing is left, which counts as 0.'} So r[${i}] = r[${h}] + last digit = ${r[h]} + ${last} = ${r[i]}.`, show(i), [['i', i], ['i >> 1', h], ['i & 1', last]], i >= 4 ? { ask: { q: `i = ${i} is ${b2(i)} in binary. Cut off its last digit. Which older entry holds the count for the number that is left?`, right: `r[${h}]`, wrong } } : {}); }
     s(5, `Return [${r.join(', ')}]. ${d.n ? 'Each entry took one lookup and one addition, so the work is O(n).' : 'With n = 0 the loop never runs.'}`, show(-1), [['n', d.n]], { end: true }); F.res = r; return F; },
   check: (d, F, T) => JSON.stringify(F.res) === JSON.stringify(T.countBits(d.n)) });
 push({ topic: 'math', si: 3, id: 'fpow', name: 'Pow(x, n) by fast exponentiation', lc: 50,
@@ -1109,7 +1109,7 @@ push({ topic: 'math', si: 3, id: 'fpow', name: 'Pow(x, n) by fast exponentiation
     s(2, `${d.n < 0 ? `n = ${d.n} is negative, so compute ${base}^${top}: x = 1/${d.x} and n = ${top}.` : `n = ${n} is not negative, so x stays ${d.x}.`}${sum}`, show(), [['x', t(x)], ['n', n]]);
     s(3, `result = 1: nothing is multiplied in yet. x stands for ${base}^1, and each round will square it.`, show(), [['result', result], ['x', t(x)], ['n', n]]);
     while (n > 0) { const take = n & 1, old = result, was = n, sq = x; if (take) result *= x; rows.push(`bit ${take}: ${take ? `result ×= ${t(x)} → ${t(result)}` : 'skip'}`);
-      const yes = 'Yes: n is odd, so x is multiplied in', no = 'No: n is even, so this power is skipped';
+      const yes = 'Yes: x is multiplied into it', no = 'No: this power of x is skipped';
       s(5, take ? `n = ${n} is odd, so its lowest bit is 1. The answer needs ${base}^${pw}, which is in x: result = ${t(old)} × ${t(x)} = ${t(result)}.` : `n = ${n} is even, so its lowest bit is 0. The answer does not need ${base}^${pw}. result stays ${t(result)}.`, show(), [['result', t(result)], ['x', t(x)], ['n', n]], { ask: { q: `n is ${n} and x is ${t(x)}. Does result change in this round?`, right: take ? yes : no, wrong: [take ? no : yes] } });
       x *= x; n = Math.floor(n / 2); pw *= 2; s(7, `Square x: ${t(sq)} × ${t(sq)} = ${t(x)}, which is ${base}^${pw}. Halve n: ${was} becomes ${n}.${n ? '' : ' n is 0, so this last square is not used.'}`, show(), [['result', t(result)], ['x', t(x)], ['n', n]]); }
     s(9, `Return ${t(result)}, which is ${d.x}^${d.n}. ${rows.length ? `n was halved ${rows.length} time${rows.length === 1 ? '' : 's'}, so there were ${rows.length} round${rows.length === 1 ? '' : 's'} and not ${top}.` : 'n is 0, so the loop never ran.'}`, show(), [['answer', t(result)]], { end: true }); F.res = result; return F; },
