@@ -17,7 +17,7 @@ DSA.problem({
   steps: ['Make a table dp of the same size as the grid.', 'The start cell costs its own value.', 'For every other cell, take the smaller of the value above and the value on the left. A missing neighbour counts as infinity.', 'Add the cell’s own cost and store the sum.', 'Return the bottom-right value.'],
   key: 'You enter a cell from above or from the left. Take the cheaper one.',
   recap: ['Start cell: its own cost.', 'Every other cell: its cost plus the smaller of above and left. Outside the grid does not count.', 'Return the bottom right cell: that is the answer.'],
-  cx: 'O(rows × columns) time and space. One row of the table is enough, which gives O(columns) space.',
+  cx: 'O(rows × columns) time and space: each cell compares two values once. One row of the table is enough, which gives O(columns) space.',
   traps: ['Being greedy: always stepping to the cheaper next cell can miss a cheap region further away.', 'Treating a missing neighbour as 0 in the first row or first column. It must be infinity, or the edge cells get the wrong value.', 'Forgetting to add the cost of the start cell.'],
   follow: 'They may ask for O(1) extra space: write the sums into the grid itself. They may also ask for the path: walk back from the end, each time to the cheaper of above and left.',
 });
@@ -32,7 +32,7 @@ DSA.problem({
   steps: ['Make a table dp of zeros with the size of the grid.', 'Visit the cells row by row, left to right.', 'A rock keeps 0.', 'The start cell gets 1, if it is not a rock.', 'Any other free cell gets the value above plus the value on the left. Outside the grid counts as 0.', 'Return the bottom-right value.'],
   key: 'Same as Unique Paths, but a rock has 0 ways.',
   recap: ['Start cell: 1 way, if there is no rock.', 'Cell with a rock: 0 ways.', 'Every other cell: ways of the cell above plus ways of the cell on the left.', 'Return the bottom right cell: that is the answer.'],
-  cx: 'O(rows × columns) time and space. One row of the table is enough, which gives O(columns) space.',
+  cx: 'O(rows × columns) time and space: one addition for each cell. One row of the table is enough, which gives O(columns) space.',
   traps: ['Filling the whole first row and first column with 1. After a rock on an edge, every later edge cell must be 0.', 'Forgetting that the start or the end itself can be a rock. The answer is 0 then.', 'Checking for the start cell before checking for a rock. Then a rock on the start cell gets 1, and the answer is not 0.'],
   follow: 'For O(columns) space, keep one row: dp[j] already holds the value from above, so add dp[j − 1] to it and set it to 0 on a rock.',
   fn: 'uniquePathsWithObstacles',
@@ -73,7 +73,7 @@ DSA.problem({
       dp[i][j] = up + left;
       const ask = i > 0 && j > 0 && asked < 3 ? { ask: { q: `Cell (${i}, ${j}) is free. The cell above holds ${up} and the cell on the left holds ${left}. What is dp[${i}][${j}]?`, right: String(up + left), wrong: others(up + left, [Math.max(up, left), up + left + 1, up * left, 0]) } } : {};
       if (ask.ask) asked++;
-      s(10, `dp[${i}][${j}] = ${i > 0 ? 'above ' + up : 'no row above, so 0'} + ${j > 0 ? 'left ' + left : 'no column on the left, so 0'} = ${dp[i][j]}.${dp[i][j] === 0 ? ' Rocks cut this cell off.' : ''}`, show(i, j, [[i - 1, j], [i, j - 1]]), [['i', i], ['j', j], ['up', up], ['left', left]], ask);
+      s(10, `dp[${i}][${j}] = above ${up} + left ${left} = ${dp[i][j]}.${i === 0 ? ' There is no row above, so that side counts 0.' : j === 0 ? ' There is no column on the left, so that side counts 0.' : ''}${dp[i][j] === 0 ? ' Rocks cut this cell off.' : ''}`, show(i, j, [[i - 1, j], [i, j - 1]]), [['i', i], ['j', j], ['up', up], ['left', left]], ask);
     }
     const res = dp[rows - 1][cols - 1];
     s(13, res ? `The bottom-right cell holds ${res}. That many paths reach the end.` : 'The bottom-right cell holds 0. Rocks block every path.', show(rows - 1, cols - 1), [['answer', res]], { end: true });
@@ -90,7 +90,7 @@ DSA.problem({
   steps: ['Copy the last row into dp. From a bottom cell, the path is the cell alone.', 'Go through the rows above it, from the second last up to the first.', 'In row i, for j from 0 to i: dp[j] = triangle[i][j] + min of dp[j] and dp[j + 1].', 'Return dp[0].'],
   key: 'Start at the bottom. Each cell adds the smaller of its two children.',
   recap: ['Copy the last row: these are the first sums.', 'Go up row by row: each cell is its own value plus the smaller child below.', 'One number is left at the top: that is the answer.'],
-  cx: 'O(n²) time for n rows, O(n) extra space.',
+  cx: 'O(n²) time: a triangle with n rows has about n² / 2 cells, and each is used once. O(n) extra space for one row.',
   traps: ['Being greedy from the top: taking the smaller child each time can miss a small number deeper down.', 'Going top-down with one row and looping j left to right. That overwrites a value the next cell still needs.', 'Forgetting that values can be negative, so you cannot stop early.'],
   follow: 'Why is going left to right safe here? dp[j] is written after reading dp[j] and dp[j + 1], and later cells only read larger indexes. For the path itself, remember which child each cell chose.',
   fn: 'minimumTotal',
@@ -141,7 +141,7 @@ DSA.problem({
   steps: ['Make a table dp of zeros with the size of the grid.', 'Visit the cells row by row. A "0" cell keeps 0.', 'A "1" in the first row or first column gets 1.', 'Any other "1" gets 1 + the smallest of the values above, on the left and on the upper-left diagonal.', 'Keep the largest value seen as side. Return side × side.'],
   key: 'A square can grow only as far as the smallest of its three neighbour squares.',
   recap: ['For each cell: store the side of the largest square that ends here, at its bottom right corner.', 'Cell is 0: the side is 0.', 'Cell is 1: 1 plus the smallest of above, left and diagonal.', 'Return the largest side times itself: the question asks for the area.'],
-  cx: 'O(rows × columns) time and space.',
+  cx: 'O(rows × columns) time: each cell looks at three neighbours. O(rows × columns) space for the table.',
   traps: ['Returning the side and not the area.', 'Comparing with the number 1 when the cells are the characters "0" and "1".', 'Using only the cells above and on the left. Without the diagonal, an L shape of ones is counted as a square.'],
   follow: 'Two rows of dp are enough, or one row plus one saved diagonal value. A harder relative is 85 Maximal Rectangle, which uses a histogram and a stack per row.',
   fn: 'maximalSquare',
@@ -230,7 +230,7 @@ DSA.problem({
     '}',
   ],
   call: (f, d) => f(d.matrix),
-  presets: [{ matrix: [[9, 9, 4], [6, 6, 8], [2, 1, 1]] }, { matrix: [[3, 4, 5], [3, 2, 6], [2, 2, 1]] }, { matrix: [[1, 2], [4, 3]] }],
+  presets: [{ matrix: [[7, 1, 2], [4, 6, 5]] }, { matrix: [[1, 2, 3, 4]] }, { matrix: [[7, 7], [7, 7]] }],
   gen: () => { const r = 1 + rnd(3), c = 1 + rnd(4); return { matrix: Array.from({ length: r }, () => R(c, 0, 9)) }; },
   tests: [[{ matrix: [[1]] }, 1], [{ matrix: [[9, 9, 4], [6, 6, 8], [2, 1, 1]] }, 4], [{ matrix: [[3, 4, 5], [3, 2, 6], [2, 2, 1]] }, 4], [{ matrix: [[7, 7], [7, 7]] }, 1], [{ matrix: [[1, 2], [4, 3]] }, 4], [{ matrix: [[1, 2, 3, 4]] }, 4]],
   // Slow and independent, with no recursion: repeat "a cell is 1 more than its best larger neighbour" until nothing changes.
@@ -281,7 +281,7 @@ DSA.problem({
   steps: ['Set buy1 and buy2 to minus infinity: you cannot hold a stock before any day. Set sell1 and sell2 to 0.', 'For each price p: buy1 = max of buy1 and −p.', 'sell1 = max of sell1 and buy1 + p.', 'buy2 = max of buy2 and sell1 − p.', 'sell2 = max of sell2 and buy2 + p.', 'Return sell2.'],
   key: 'Follow your money through four steps: buy, sell, buy again, sell again.',
   recap: ['Keep four numbers: the most money after each step.', 'Buy: the money from the step before, minus the price.', 'Sell: the money from the step before, plus the price.', 'For each day: keep the old number or take the new one if it is larger. Return the last one.'],
-  cx: 'O(n) time, O(1) space.',
+  cx: 'O(n) time: four updates for each price. O(1) space: four numbers, whatever the number of days.',
   traps: ['Taking the two best separate one-trade profits. They may overlap in time.', 'Starting buy1 and buy2 at 0. That means holding a stock for free, and it gives a profit that does not exist.', 'Writing buy2 = max of buy2 and −p. Then the second trade forgets the first profit, and the answer is only the best single trade.'],
   follow: 'With k trades (188), use arrays buy[t] and sell[t] and the same two lines in a loop over t. Another answer for two trades: best profit on the left of each day plus best profit on its right.',
   fn: 'maxProfit',
@@ -299,7 +299,7 @@ DSA.problem({
     '}',
   ],
   call: (f, d) => f(d.prices),
-  presets: [{ prices: [3, 3, 5, 0, 0, 3, 1, 4] }, { prices: [1, 2, 3, 4, 5] }, { prices: [7, 6, 4, 3, 1] }],
+  presets: [{ prices: [2, 5, 0, 3, 1, 6] }, { prices: [1, 2, 3, 4, 5] }, { prices: [7, 6, 4, 3, 1] }],
   gen: () => ({ prices: R(1 + rnd(8), 0, 9) }),
   tests: [[{ prices: [5] }, 0], [{ prices: [3, 3, 5, 0, 0, 3, 1, 4] }, 6], [{ prices: [1, 2, 3, 4, 5] }, 4], [{ prices: [7, 6, 4, 3, 1] }, 0], [{ prices: [1, 2, 4, 2, 5, 7, 2, 4, 9, 0] }, 13], [{ prices: [2, 1, 4] }, 3], [{ prices: [1, 4, 2, 7] }, 8], [{ prices: [6, 1, 3, 2, 4, 7] }, 7]],
   // Slow and independent: try every first trade, and every second trade that starts after the first one ends.
