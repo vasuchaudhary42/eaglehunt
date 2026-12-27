@@ -12,7 +12,7 @@ DSA.think(525, [
 ]);
 DSA.think(724, [
   { at: 0, q: 'We know the total and the sum on the left of i. What is the sum on the right?', right: 'The total minus the left sum minus the value at i', wrong: ['The total minus the left sum', 'Unknown, until a second loop adds it up from the right'], why: 'Three parts make the total, so two known parts give the third. This saves a second array of sums from the right.' },
-  { at: 6, visit: 3, q: 'The left sum grows and the right sum shrinks. Once the left sum is the larger one, may the loop stop?', right: 'No, a negative value can make them equal later', wrong: ['Yes, from there on the left sum can only grow further', 'Yes, the pivot must be before that index'], why: 'Stopping early needs a direction that never turns. With only positive values that would be true, but here it is not promised.' },
+  { at: 6, visit: 3, q: 'Say the left sum has become larger than the right sum at some index. May the loop stop there?', right: 'No, a negative value can make them equal later', wrong: ['Yes, from there on the left sum can only grow further', 'Yes, the pivot must be before that index'], why: 'Stopping early needs a direction that never turns. With only positive values that would be true, but here it is not promised.' },
   { at: 'end', q: 'A developer starts i at 1, because index 0 has nothing on its left. What does [5] return?', right: '−1', wrong: ['0', '5'], why: 'An empty side has the sum 0, and that is a legal sum. So the first and the last index can both be the pivot.', proof: { swap: ['let i = 0', 'let i = 1'], run: f => f([5]), gives: -1 } },
 ]);
 DSA.think(1732, [

@@ -2,7 +2,7 @@
 (() => {
 DSA.think(238, [
   { at: 0, q: 'Multiplying all other values again for each index is O(n²). Which work can be shared?', right: 'The left part of i + 1 is the left part of i times nums[i]', wrong: ['The answer of i + 1 is the answer of i multiplied by nums[i]', 'The left part of i is equal to the right part of i'], why: 'The full answers of two neighbours have no such step without division. The two parts have one, so we build the parts.' },
-  { at: 10, q: 'Why is out[i] multiplied by right here, and not replaced by it?', right: 'It already holds the product of the values before i', wrong: ['It already holds the finished answer of i', 'It holds nums[i], which must stay in the product'], why: 'The answer array does the work of a second array. The right part needs only one variable, so the extra space is O(1).' },
+  { at: 10, visit: 2, q: 'Why is out[i] multiplied by right here, and not replaced by it?', right: 'It already holds the product of the values before i', wrong: ['It already holds the answer of i, and right only checks it', 'It holds nums[i], which must stay in the product'], why: 'The answer array does the work of a second array. The right part needs only one variable, so the extra space is O(1).' },
   { at: 'end', q: 'The first loop multiplies left by nums[i] first and writes out[i] after that. What does [2, 3] return?', right: '[6, 6]', wrong: ['[3, 2]', '[2, 3]'], why: 'left now holds nums[i] before it is written, so each value is multiplied into its own answer. Write first, then take the value in.', proof: { swap: ['out[i] = left;\n    left *= nums[i];', 'left *= nums[i];\n    out[i] = left;'], run: f => f([2, 3]), gives: [6, 6] } },
 ]);
 DSA.think(560, [
