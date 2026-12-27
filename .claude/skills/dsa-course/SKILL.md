@@ -140,9 +140,29 @@ Rules:
 - The question must name the input, and `right` must say the same result as `gives`.
 - No value reading ("What is dp[2]?"). The frames already ask that.
 - Never ask what cannot be decided from the page. Exactly one option is right; the wrong two are beliefs a real developer has, not jokes, and must be false in every reading.
-- `right` must not stand out by its length. Options are at most 16 words, `q` and `why` at most 45.
+- `right` must not stand out by its length: it may be the longest option in at most one of the three questions. Get there by making `right` shorter or a wrong belief more exact, never by padding. Options are at most 16 words, `q` and `why` at most 45.
+- In example 1 at least one full step passes between question 1 and question 2 (two frames apart). Choose a later line, or add `visit: 2` to ask when the line runs for the second time. The question must then be true at that visit.
 - `why` teaches something the options do not say. Do not repeat the `idea` or a trap word for word.
 - The writing rules of section 4 apply.
+
+## 3c. Weak spots
+
+`node tools/dsa-rate.js [file.js ...]` rates pages and names their weak spots. Every page must have none:
+
+| Code | Weak spot | Limit |
+|---|---|---|
+| `len2`, `len3` | `right` is the longest option too often | at most 1 of 3 questions |
+| `bunch` | questions 1 and 2 stand together | at least 2 frames apart in example 1 |
+| `nostep` | no `ask` in the frames of example 1 | at least 1, at a real decision |
+| `cx` | time and space without a reason | say why for both, over 6 words |
+| `ex` | too few examples | 3 presets, each showing something different (one is an edge case) |
+| `rep` | the same note again and again | at most 10% repeated notes in example 1 |
+| `short` | example 1 is over too soon | at least 7 frames |
+| `longa` | an example is too long to follow | at most 45 frames |
+| `vars` | steps without variables | at most half of the frames of example 1 |
+| `pic` | only lists of chips | a real picture: row, bars, table, tree, chain or graph |
+
+The tool sees form, not meaning. Never satisfy it with filler: no empty frames, no notes reworded only to differ, no example that teaches nothing.
 
 ## 4. Writing rules (the test enforces most of them)
 

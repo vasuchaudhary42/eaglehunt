@@ -1,0 +1,70 @@
+{
+ "1": [
+  "arrays-1.js",
+  "arrays-2.js",
+  "arrays-3.js",
+  "math-2.js",
+  "math-3.js",
+  "greedy-2.js"
+ ],
+ "2": [
+  "hash-1.js",
+  "hash-2.js",
+  "prefix-1.js",
+  "prefix-2.js",
+  "sw-1.js",
+  "sw-2.js",
+  "sw-3.js"
+ ],
+ "3": [
+  "bs-1.js",
+  "bs-2.js",
+  "intervals-1.js",
+  "intervals-2.js",
+  "greedy-1.js"
+ ],
+ "4": [
+  "tp-1.js",
+  "tp-2.js",
+  "tp-3.js",
+  "tp-4.js",
+  "ll-1.js",
+  "ll-2.js",
+  "ll-3.js",
+  "sort-1.js"
+ ],
+ "5": [
+  "bt-1.js",
+  "bt-2.js",
+  "trie-1.js",
+  "stack-1.js",
+  "stack-2.js",
+  "stack-3.js"
+ ],
+ "6": [
+  "tree-1.js",
+  "tree-2.js",
+  "tree-3.js",
+  "tree-4.js",
+  "tree-5.js",
+  "tree-6.js",
+  "math-1.js"
+ ],
+ "7": [
+  "graph-1.js",
+  "graph-2.js",
+  "graph-3.js",
+  "graph-4.js",
+  "graph-5.js",
+  "heap-1.js",
+  "heap-2.js"
+ ],
+ "8": [
+  "dp-1.js",
+  "dp-2.js",
+  "dp-3.js",
+  "dp-4.js",
+  "dp-5.js",
+  "dp-6.js"
+ ]
+}

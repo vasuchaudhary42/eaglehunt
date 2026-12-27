@@ -33,11 +33,13 @@ const DSA = {
   // whose first frame the question stands before; 0 = before the first step, 'end' = before the last one.
   thinks: {},
   think(num, list) { if (DSA.thinks[num]) throw new Error('DSA.think: ' + num + ' is registered twice'); DSA.thinks[num] = list; },
+  // The frame where `line` runs for the n-th time (default the first), or its last run when there are fewer; -1 if never.
+  visit(F, line, n = 1) { const at = F.map((f, k) => k > 0 && f.line === line ? k : -1).filter(k => k > 0); return at.length ? at[Math.min(n, at.length) - 1] : -1; },
   // Every question of one run: frame index -> list. All developer questions, and at most three "what happens
   // next" questions of the frames, each with a different kind of answer, so the same one is not asked ten times.
   questions(num, F) {
     const out = {}, add = (i, q) => (out[i] = out[i] || []).push(q), kinds = new Set(), last = F.length - 1;
-    for (const t of DSA.thinks[num] || []) { const i = t.at === 0 ? Math.min(1, last) : t.at === 'end' ? last : F.findIndex((f, k) => k > 0 && f.line === t.at); if (i > 0) add(i, t); }
+    for (const t of DSA.thinks[num] || []) { const i = t.at === 0 ? Math.min(1, last) : t.at === 'end' ? last : DSA.visit(F, t.at, t.visit); if (i > 0) add(i, t); }
     F.forEach((f, i) => {
       if (!i || !f.ask) return;
       const right = f.ask.right !== undefined ? f.ask.right : f.ask.opts[f.ask.ans], kind = String(right).replace(/"[^"]*"|[-−]?\d+/g, '#');
