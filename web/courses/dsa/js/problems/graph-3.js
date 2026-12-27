@@ -33,6 +33,22 @@ const miniHeap = cmp => {
 // ---- Problems that reuse an existing animation: text only, the code comes from the animation.
 DSA.problem({
   num: 210, anim: 'kahn',
+  full: {
+    text: [
+      'There are numCourses courses with the numbers 0 to numCourses − 1. Some courses need another course first. You get these rules as pairs.',
+      ['The pair [a, b] means: you must finish course b before you can start course a.', 'A course can stand in many pairs, so it can need several other courses. All of them must be finished first.'],
+      'You take one course after another. Return an order in which you can take all the courses, with every course in it exactly once. If several orders are possible, you may return any of them. If no order is possible, return an empty list.',
+    ],
+    input: [['numCourses', 'number', 'how many courses there are'], ['prerequisites', 'number[][]', 'the rules, each a pair [a, b]: b comes before a']],
+    output: ['number[]', 'all courses in a possible order, or an empty list'],
+    limits: ['1 ≤ numCourses ≤ 2000', '0 ≤ prerequisites.length ≤ numCourses × (numCourses − 1)', '0 ≤ a, b < numCourses, and a ≠ b', 'No pair stands in the list twice.'],
+    fits: d => d.n >= 1 && d.n <= 2000 && d.pre.length <= d.n * (d.n - 1) && new Set(d.pre.map(String)).size === d.pre.length && d.pre.every(p => p.length === 2 && p[0] !== p[1] && p.every(v => Number.isInteger(v) && v >= 0 && v < d.n)),
+    notes: [
+      'In the picture, an arrow goes from a course to a course that needs it. Course 0 comes first, then 1 and 2, then 3, then 4 and 5. The order 0, 2, 1, 3, 5, 4 is right too.',
+      'Course 1 needs 0, course 2 needs 1, and course 0 needs 2. No course of this circle can start, so the answer is an empty list.',
+      'Courses 1 and 2 need each other, so neither can ever be taken. Courses 0 and 4 are possible, but the order must hold all five courses.',
+    ],
+  },
   ask: 'There are n courses, numbered from 0. Each pair [a, b] says that course b must be taken before course a. Return one order in which all courses can be taken, or an empty list if no such order exists.',
   signals: ['Some items must come before other items, and you must output a full order.', 'The words "prerequisite", "depends on" or "build order".', 'An order may not exist: that means the rules form a cycle.'],
   hints: ['Which courses can you take right now, before anything else? What do they have in common?', 'A course with no missing prerequisites is safe to take. Taking it removes one missing prerequisite from each course that needs it.', 'Count the incoming edges of every course. Put the courses with a count of 0 in a queue. Take one, lower the counts of its followers, and add any that reach 0.'],
@@ -46,6 +62,22 @@ DSA.problem({
 });
 DSA.problem({
   num: 743,
+  full: {
+    text: [
+      'A network has n nodes with the numbers 1 to n. They are joined by links. The link [u, v, w] carries a signal from node u to node v in w units of time. It works only in this direction.',
+      'At time 0, node k sends out a signal. Each node that receives the signal passes it on at once through all of its own links. A node may be reached in several ways. The earliest arrival counts.',
+      'Return the time at which the last node receives the signal for the first time. Node k has it from the start, at time 0. If some node can never receive the signal, return −1.',
+    ],
+    input: [['times', 'number[][]', 'the links, each [from, to, time]'], ['n', 'number', 'how many nodes there are'], ['k', 'number', 'the node that sends the signal']],
+    output: ['number', 'the time until every node has the signal, or −1'],
+    limits: ['1 ≤ k ≤ n ≤ 100', '0 ≤ times.length ≤ 6000', '1 ≤ u, v ≤ n, and u ≠ v', '0 ≤ w ≤ 100', 'There is at most one link from u to v.'],
+    fits: d => d.n >= 1 && d.n <= 100 && d.k >= 1 && d.k <= d.n && d.times.length <= 6000 && new Set(d.times.map(t => t[0] + ',' + t[1])).size === d.times.length && d.times.every(([u, v, w]) => u !== v && [u, v].every(x => Number.isInteger(x) && x >= 1 && x <= d.n) && w >= 0 && w <= 100),
+    notes: [
+      'Node 1 gets the signal at time 1. Node 3 gets it through node 1 at 1 + 2 = 3, earlier than the direct link with 4. Node 4 gets it last, at 3 + 1 = 4.',
+      'Node 3 has the signal at 2 and node 2 at 2 + 3 = 5. Then node 4 has it at 5 + 1 = 6, and node 5 at 6 + 2 = 8. The direct link from 3 to 5 would bring it only at 11.',
+      'Node 3 has a link that leaves it, but no link leads to it. It never gets the signal, so the answer is −1.',
+    ],
+  },
   ask: 'A network has n nodes and one-way links, each with a travel time. A signal starts at node k. Return the time until every node has received it, or −1 if some node never gets it.',
   signals: ['Shortest travel time from one start node to all other nodes.', 'Every edge has a weight, and no weight is negative.', 'The answer is built from the distances: here, the largest one.'],
   hints: ['When does the last node receive the signal? Which single number about each node do you need to answer that?', 'You need the shortest time from the start to every node. The closest node that is not finished yet can never get a better time later.', 'Run Dijkstra from k with a min-heap of pairs: time, node. Skip an entry that is worse than the recorded time. The answer is the largest recorded time, or −1 if one is still infinite.'],
@@ -121,6 +153,23 @@ DSA.problem({
 // ---- Problems with their own code and animation.
 DSA.problem({
   num: 207,
+  full: {
+    text: [
+      'There are numCourses courses with the numbers 0 to numCourses − 1. Some courses need another course first. You get these rules as pairs.',
+      ['The pair [a, b] means: you must finish course b before you can start course a.', 'A course can stand in many pairs, so it can need several other courses. All of them must be finished first.', 'A course that stands first in no pair can be taken at any time.'],
+      'You take one course after another. Return true if it is possible to finish all the courses. Return false if the rules make this impossible.',
+    ],
+    input: [['numCourses', 'number', 'how many courses there are'], ['prerequisites', 'number[][]', 'the rules, each a pair [a, b]: b comes before a']],
+    output: ['boolean', 'true if all courses can be finished'],
+    limits: ['1 ≤ numCourses ≤ 2000', '0 ≤ prerequisites.length ≤ 5000', '0 ≤ a, b < numCourses, and a ≠ b', 'No pair stands in the list twice.'],
+    fits: d => d.n >= 1 && d.n <= 2000 && d.pre.length <= 5000 && new Set(d.pre.map(String)).size === d.pre.length && d.pre.every(p => p.length === 2 && p[0] !== p[1] && p.every(v => Number.isInteger(v) && v >= 0 && v < d.n)),
+    notes: [
+      'The order 0, 1, 2, 3, 4 works. Courses 1 and 2 need course 0, course 3 needs both of them, and course 4 needs course 3.',
+      'Course 2 needs 1, course 3 needs 2, and course 1 needs 3. Each of the three waits for another one, so none of them can ever start.',
+      'Course 1 needs course 0, and course 0 needs course 1. Neither of them can be taken first.',
+    ],
+    pic: false,
+  },
   ask: 'There are n courses, numbered from 0. Each pair [a, b] says that course b must be taken before course a. Return true if it is possible to finish all courses.',
   signals: ['Items depend on other items, and the question is whether everything can be finished.', 'Only yes or no is asked, so the real question is: does the graph have a cycle?'],
   hints: ['When is it impossible to finish? Think of two courses that each need the other one first.', 'Finishing is possible exactly when no group of courses waits in a circle. Start with the courses that need nothing and see how far you get.', 'Count the incoming edges of every course. Take courses with a count of 0 from a queue, lower the counts of their followers, and count how many courses you took. Compare that with n.'],
@@ -161,7 +210,7 @@ DSA.problem({
     for (let a = 0; a < n; a++) for (let b = 0; b < n; b++) if (a !== b && pre.length < 7 && Math.random() < (b < a ? 0.3 : back)) pre.push([a, b]);
     return { n, pre };
   },
-  tests: [[{ n: 1, pre: [] }, true], [{ n: 2, pre: [[1, 0]] }, true], [{ n: 2, pre: [[1, 0], [0, 1]] }, false], [{ n: 4, pre: [[1, 0], [2, 1], [3, 2], [1, 3]] }, false], [{ n: 3, pre: [] }, true], [{ n: 3, pre: [[0, 1], [0, 2], [1, 2]] }, true], [{ n: 3, pre: [[1, 2], [2, 1]] }, false], [{ n: 4, pre: [[1, 0], [1, 0], [2, 1], [3, 1]] }, true]],
+  tests: [[{ n: 1, pre: [] }, true], [{ n: 2, pre: [[1, 0]] }, true], [{ n: 2, pre: [[1, 0], [0, 1]] }, false], [{ n: 4, pre: [[1, 0], [2, 1], [3, 2], [1, 3]] }, false], [{ n: 3, pre: [] }, true], [{ n: 3, pre: [[0, 1], [0, 2], [1, 2]] }, true], [{ n: 3, pre: [[1, 2], [2, 1]] }, false], [{ n: 4, pre: [[1, 0], [2, 0], [2, 1], [3, 1]] }, true]],
   // Slow and independent: work out which course can reach which. A course that reaches itself is on a cycle.
   brute: d => {
     const n = d.n, reach = Array.from({ length: n }, () => new Array(n).fill(false));
@@ -206,6 +255,25 @@ DSA.problem({
 
 DSA.problem({
   num: 269,
+  full: {
+    text: [
+      'A foreign language uses the letters a to z, but its alphabet has another order that you do not know. You get a list of words from this language. It is meant to be sorted like a dictionary, by that unknown order.',
+      ['Two words are compared at the first place where their letters differ. The word whose letter comes earlier in the alphabet stands first.', 'If one word is the beginning of the other, the shorter word stands first.', 'The same word may stand in the list more than once.'],
+      'Return a string with every letter that appears in the words, each exactly once, in an order that fits the sorted list. Often the list does not settle the full order. Then any order that fits is right.',
+      'If no order of the letters can explain the list, return an empty string.',
+    ],
+    input: [['words', 'string[]', 'the words, in the order of the unknown alphabet']],
+    output: ['string', 'the letters in a fitting order, or an empty string'],
+    limits: ['1 ≤ words.length ≤ 100', '1 ≤ words[i].length ≤ 100', 'The words use only the letters a to z.'],
+    fits: d => d.words.length >= 1 && d.words.length <= 100 && d.words.every(w => w.length <= 100 && /^[a-z]+$/.test(w)),
+    notes: [
+      'wrt before wrf means t before f. wrf before er means w before e. er before ett means r before t. ett before rftt means e before r. Together they give w, e, r, t, f.',
+      'ba before bc means a before c. bc before ac means b before a. ac before cab says a before c again. So the order is b, a, c.',
+      'The first two words say z before x, and the last two say x before z. Both cannot be true, so the answer is an empty string.',
+      'abc starts with ab, so the shorter word ab must stand first. The list has them the other way round, and no alphabet allows that.',
+    ],
+    pic: false,
+  },
   ask: 'A list of words is sorted by the rules of an unknown alphabet. Work out an order of the letters that fits the list. Return the letters as one string, or an empty string if no order fits.',
   signals: ['You get examples of a sorted order and must find the rule behind it.', 'Each pair of neighbour words gives at most one fact: this letter comes before that letter.', 'Facts of the form "x before y" are edges, and a full order of the letters is a topological order.'],
   hints: ['Take two words that stand next to each other in the list. What exactly decides which one comes first?', 'Only the first position where the two words differ matters. It says that one letter comes before another. The letters after it say nothing.', 'Make one edge per neighbour pair, from the first differing letter of the upper word to that of the lower word. Then run Kahn on the letters. A longer word before its own prefix is not valid.'],
@@ -311,6 +379,22 @@ DSA.problem({
 
 DSA.problem({
   num: 778,
+  full: {
+    text: [
+      'You get a square grid. The number in a cell is the height of the ground there. It starts to rain, and at time t the water stands at height t everywhere.',
+      ['You can swim from a cell to the next cell on the left, right, above or below when the heights of both cells are at most t.', 'Swimming takes no time. You can cross any number of cells at the same moment.', 'You cannot leave the grid. You may wait in a cell as long as you like.'],
+      'You start in the top left cell at time 0. Return the earliest time at which you can be in the bottom right cell. If the grid has only one cell, the answer is the height of that cell.',
+    ],
+    input: [['grid', 'number[][]', 'the heights, one inner array per row']],
+    output: ['number', 'the earliest time at which you can reach the bottom right cell'],
+    limits: ['1 ≤ n ≤ 50, where n is the number of rows and of columns', 'The grid holds each number from 0 to n² − 1 exactly once.'],
+    fits: d => { const n = d.grid.length, all = d.grid.flat(); return n >= 1 && n <= 50 && d.grid.every(r => r.length === n) && new Set(all).size === n * n && all.every(v => Number.isInteger(v) && v >= 0 && v < n * n); },
+    notes: [
+      'At time 5 you can swim over the cells 0, 1, 3, 4, 5. The last cell has height 5, so it cannot be earlier.',
+      'The bottom right cell has height 3. It is under water only at time 3, and then the way 0, 1, 3 is open.',
+      'The way 3, 1, 2, 4, 0 opens at time 4. The last cell can be entered only from the 7 or from the 4, so no earlier time works.',
+    ],
+  },
   ask: 'A square grid gives the height of each cell. At time t you may swim between side neighbours whose heights are both at most t. Return the earliest time at which you can get from the top left to the bottom right.',
   signals: ['The cost of a path is its largest value, not the sum of its values.', 'You want the path whose largest value is as small as possible.', 'Grid, four directions, non-negative costs: Dijkstra with a changed cost rule.'],
   hints: ['Forget the time. Look at one fixed path from start to end: at what time does the whole path become usable?', 'A path is usable once the water reaches its highest cell. So you want the path whose highest cell is as low as possible.', 'Run Dijkstra where the cost to reach a cell is the highest cell on the way. Pop the lowest cost from a min-heap. A neighbour costs the larger of the current cost and its own height.'],
@@ -395,6 +479,23 @@ DSA.problem({
 
 DSA.problem({
   num: 787,
+  full: {
+    text: [
+      'There are n cities with the numbers 0 to n − 1. The flight [from, to, price] goes from one city to another for this price. It goes only in this direction.',
+      'Find the cheapest way to fly from city src to city dst. The price of a route is the sum of the prices of its flights.',
+      ['A stop is a city between src and dst where you change planes. src and dst are not stops.', 'You may have at most k stops. With k = 0, only a direct flight is allowed.'],
+      'Return the lowest price of a route with at most k stops. If there is no such route, return −1.',
+    ],
+    input: [['n', 'number', 'how many cities there are'], ['flights', 'number[][]', 'the flights, each [from, to, price]'], ['src', 'number', 'the city where you start'], ['dst', 'number', 'the city you want to reach'], ['k', 'number', 'the largest number of stops allowed']],
+    output: ['number', 'the lowest price with at most k stops, or −1'],
+    limits: ['2 ≤ n ≤ 100', '0 ≤ flights.length ≤ n × (n − 1) ÷ 2', '0 ≤ from, to, src, dst < n', 'from ≠ to, and src ≠ dst', '1 ≤ price ≤ 10⁴', '0 ≤ k < n', 'There is at most one flight from one city to another in each direction.'],
+    fits: d => { const city = c => Number.isInteger(c) && c >= 0 && c < d.n; return d.n >= 2 && d.n <= 100 && d.flights.length <= d.n * (d.n - 1) / 2 && city(d.src) && city(d.dst) && d.src !== d.dst && d.k >= 0 && d.k < d.n && new Set(d.flights.map(f => f[0] + ',' + f[1])).size === d.flights.length && d.flights.every(([a, b, p]) => city(a) && city(b) && a !== b && p >= 1 && p <= 1e4); },
+    notes: [
+      'The route 0, 2, 3 has one stop and costs 5 + 1 = 6. The route 0, 1, 3 costs 1 + 6 = 7. The route 0, 1, 2, 3 costs only 3, but it has two stops.',
+      'With k = 0 only the direct flight for 5 is allowed. The route over city 1 costs 2, but it has a stop.',
+      'The only route is 0, 1, 2, 3. It has two stops and only one is allowed, so the answer is −1.',
+    ],
+  },
   ask: 'Cities are joined by one-way flights, each with a price. Find the cheapest price from src to dst using at most k stops on the way, which means at most k + 1 flights. Return −1 if there is no such route.',
   signals: ['Cheapest path, but with a limit on the number of edges.', 'Plain Dijkstra keeps one best cost per node. Here a more expensive route with fewer flights can still be needed.', 'The limit is small and counts edges: relax all edges once per allowed flight.'],
   hints: ['Why can the cheapest way to reach a city be useless here? Think about how many flights it has used.', 'Ask a smaller question first: what is the cheapest price to each city with at most one flight? Then with at most two flights?', 'Keep a cost list. Repeat k + 1 times: copy the list, then try every flight from the old list into the copy. The copy becomes the new list.'],
@@ -432,7 +533,7 @@ DSA.problem({
     for (let a = 0; a < n; a++) for (let b = a + 1; b < n; b++) if (flights.length < 7 && Math.random() < 0.55) flights.push(Math.random() < 0.7 ? [a, b, 1 + Math.floor(Math.random() * 9)] : [b, a, 1 + Math.floor(Math.random() * 9)]);
     flights.sort(() => Math.random() - 0.5);
     const src = Math.floor(Math.random() * n); let dst = Math.floor(Math.random() * n); if (dst === src) dst = (src + 1) % n;
-    return { n, flights, src, dst, k: Math.floor(Math.random() * 3) };
+    return { n, flights, src, dst, k: Math.floor(Math.random() * Math.min(3, n)) };
   },
   tests: [
     [{ n: 4, flights: [[0, 1, 100], [1, 2, 100], [2, 0, 100], [1, 3, 600], [2, 3, 200]], src: 0, dst: 3, k: 1 }, 700],
@@ -440,7 +541,7 @@ DSA.problem({
     [{ n: 3, flights: [[0, 1, 100], [1, 2, 100], [0, 2, 500]], src: 0, dst: 2, k: 0 }, 500],
     [{ n: 2, flights: [], src: 0, dst: 1, k: 0 }, -1],
     [{ n: 4, flights: [[0, 1, 2], [1, 2, 2], [2, 3, 2]], src: 0, dst: 3, k: 1 }, -1],
-    [{ n: 2, flights: [[1, 0, 5]], src: 0, dst: 1, k: 3 }, -1],
+    [{ n: 2, flights: [[1, 0, 5]], src: 0, dst: 1, k: 1 }, -1],
   ],
   // Slow and independent: follow every route of at most k + 1 flights from src and keep the cheapest that ends at dst.
   brute: d => {
