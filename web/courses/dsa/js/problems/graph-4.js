@@ -26,6 +26,23 @@ const miniHeap = cmp => {
 // ---- Problems that reuse an existing animation: text only, the code comes from the animation.
 DSA.problem({
   num: 684, anim: 'dsu',
+  full: {
+    text: [
+      'A tree is a graph in which all nodes are joined and there is no cycle. Someone took a tree with n nodes, numbered 1 to n, and added one more edge between two of its nodes. This edge was not there before.',
+      'You get all n edges of the new graph as a list, in some order. An edge [a, b] can be used in both directions. You do not know which edge was added.',
+      'Return an edge that can be removed so that a tree with all n nodes is left. Several edges may work. Then return the one that stands last in the list.',
+    ],
+    input: [['edges', 'number[][]', 'all edges of the graph, each a pair of nodes']],
+    output: ['number[]', 'the edge to remove, written as in the list'],
+    limits: ['3 ≤ n ≤ 1000, and edges.length = n', '1 ≤ a < b ≤ n for every edge [a, b]', 'No edge stands in the list twice.', 'All nodes are joined.'],
+    fits: d => { const n = d.e.length; if (n < 3 || n > 1000 || new Set(d.e.map(String)).size !== n || !d.e.every(([a, b]) => Number.isInteger(a) && Number.isInteger(b) && a >= 1 && a < b && b <= n)) return false; const seen = new Set([1]); for (let grew = true; grew;) { grew = false; for (const [a, b] of d.e) if (seen.has(a) !== seen.has(b)) { seen.add(a); seen.add(b); grew = true; } } return seen.size === n; },
+    notes: [
+      'The edges 1–2, 2–3, 3–4 and 1–4 form the cycle, and any of them could go. [1, 4] is the last of these in the list. [1, 5] stands later, but without it node 5 would be cut off.',
+      'All three edges are on the cycle 1, 2, 3, so each could be removed. [2, 3] stands last.',
+      'The cycle goes 1, 2, 4, 3 and back to 1. Of its four edges, [1, 3] stands last in the list. The edge [4, 5] is not on the cycle.',
+    ],
+    pic: false,
+  },
   ask: 'A tree with n nodes got one extra edge, so the graph now has exactly one cycle. Return an edge that can be removed to make it a tree again. If several edges work, return the one that comes last in the input.',
   signals: ['Edges arrive one by one and you must notice the first one that closes a cycle.', 'The question is only "are these two nodes already joined?", never "what is the path?".'],
   hints: ['Add the edges one at a time. For which edge is the answer already clear at the moment you add it?', 'An edge is extra when its two ends were already joined by earlier edges. You need a fast way to ask "same group or not?".', 'Keep a parent array. For each edge, find the leaders of both ends. Same leader: return this edge. Different leaders: point one leader at the other.'],
@@ -39,6 +56,22 @@ DSA.problem({
 });
 DSA.problem({
   num: 785, anim: 'bipart',
+  full: {
+    text: [
+      'You get a graph with n nodes, numbered 0 to n − 1. The input is a list called graph: graph[i] holds the numbers of all nodes that are joined to node i by an edge.',
+      'The graph is bipartite when you can split its nodes into two groups that keep one rule: no edge has both ends in the same group.',
+      'The graph need not be in one piece, and a node may have no edges at all. Return true if the graph is bipartite, and false if not.',
+    ],
+    input: [['graph', 'number[][]', 'graph[i] lists the neighbours of node i']],
+    output: ['boolean', 'true if the nodes can be split in this way'],
+    limits: ['1 ≤ n ≤ 100, where n = graph.length', 'graph[i] holds numbers from 0 to n − 1, never i itself and no number twice.', 'If j is in graph[i], then i is in graph[j].'],
+    fits: d => d.n >= 1 && d.n <= 100 && new Set(d.e.map(e => Math.min(...e) + ',' + Math.max(...e))).size === d.e.length && d.e.every(e => e.length === 2 && e[0] !== e[1] && e.every(v => Number.isInteger(v) && v >= 0 && v < d.n)),
+    notes: [
+      'The groups {0, 2, 4} and {1, 3, 5} work: each of the five edges joins an even number with an odd one.',
+      'Nodes 0, 1 and 2 are all joined to each other. With only two groups, two of them must share a group, so the answer is false.',
+      'Nodes 1 to 5 form a ring. Neighbours must change groups at every step, so 1, 3 and 5 land in one group. But 5 and 1 are joined, so it is not possible.',
+    ],
+  },
   ask: 'An undirected graph is given as a list of neighbours for each node. Decide whether the nodes can be split into two groups so that every edge joins nodes from different groups.',
   signals: ['Things must be split into two sides, and each link forbids putting its two ends on the same side.', 'The words "two groups", "two teams" or "bipartite".'],
   hints: ['Put one node in group A. What does that force for each of its neighbours?', 'Every neighbour must go to the other group, and their neighbours back to the first. Keep going and watch for a node that is forced into both groups.', 'Colour with BFS. An uncoloured neighbour gets the opposite colour and joins the queue. A neighbour with the same colour as the current node means the answer is false.'],
@@ -54,6 +87,22 @@ DSA.problem({
 // ---- Problems with their own code and animation.
 DSA.problem({
   num: 1631,
+  full: {
+    text: [
+      'You get a grid of heights. You start in the top left cell and want to walk to the bottom right cell. One step goes to the next cell on the left, right, above or below. You cannot leave the grid.',
+      'Each step has a height difference: how much the two cells differ, no matter whether you go up or down. The effort of a path is the largest height difference of any single step on it. It is not the sum of the differences.',
+      'Return the smallest effort that a path from the start to the end can have. If the grid has only one cell, no step is needed and the effort is 0.',
+    ],
+    input: [['heights', 'number[][]', 'the height of each cell, one inner array per row']],
+    output: ['number', 'the smallest possible effort'],
+    limits: ['1 ≤ number of rows, number of columns ≤ 100', '1 ≤ heights[r][c] ≤ 10⁶'],
+    fits: d => d.heights.length >= 1 && d.heights.length <= 100 && d.heights[0].length >= 1 && d.heights[0].length <= 100 && d.heights.every(r => r.length === d.heights[0].length && r.every(v => Number.isInteger(v) && v >= 1 && v <= 1e6)),
+    notes: [
+      'The path 1, 3, 5, 3, 5 has the differences 2, 2, 2, 2, so its effort is 2. The path 1, 2, 2, 2, 5 is flat at first, but its last step is 3.',
+      'The path 1, 2, 3, 4, 5 changes the height by only 1 in each step, so its effort is 1. The first step already costs at least 1, so 0 is not possible.',
+      'The path 4, 5, 6, 7, 3 has the differences 1, 1, 1, 4, so its effort is 4. Every way through the 1 in the top row has a step of at least 6.',
+    ],
+  },
   ask: 'Each cell of a grid has a height. Walk from the top-left cell to the bottom-right cell in four directions. The effort of a path is the largest height difference of one step on it. Return the smallest possible effort.',
   signals: ['A cheapest path is asked for, and steps have different costs.', 'The cost of a path is its worst step, not the sum of its steps.'],
   hints: ['BFS finds the fewest steps, but here a long flat path beats a short steep one. Which search handles steps with different costs?', 'Dijkstra works when a path can never get cheaper by growing longer. The largest step so far has that property.', 'Run Dijkstra over the cells with a min-heap. The effort for a neighbour is the larger of the effort so far and the height difference of that step.'],
@@ -150,6 +199,23 @@ DSA.problem({
 
 DSA.problem({
   num: 323,
+  full: {
+    text: [
+      'You get a graph with n nodes, numbered 0 to n − 1, and a list of edges. An edge [a, b] joins the nodes a and b and can be used in both directions.',
+      'Two nodes belong to the same component when you can get from one to the other along the edges, directly or through other nodes. A node without any edge is a component of its own.',
+      'Return the number of components in the graph.',
+    ],
+    input: [['n', 'number', 'how many nodes there are'], ['edges', 'number[][]', 'the edges, each a pair of nodes; the list may be empty']],
+    output: ['number', 'how many components the graph has'],
+    limits: ['1 ≤ n ≤ 2000', '0 ≤ edges.length ≤ 5000', '0 ≤ a, b < n, and a ≠ b', 'Each edge is given once. If [a, b] is in the list, [b, a] is not.'],
+    fits: d => d.n >= 1 && d.n <= 2000 && d.edges.length <= 5000 && new Set(d.edges.map(e => Math.min(...e) + ',' + Math.max(...e))).size === d.edges.length && d.edges.every(e => e.length === 2 && e[0] !== e[1] && e.every(v => Number.isInteger(v) && v >= 0 && v < d.n)),
+    notes: [
+      'The components are {0, 1, 2}, {3, 4} and {5}. Node 5 has no edge, so it is a component alone.',
+      'Node 3 is joined to 1, 2 and 4, and node 1 is joined to 0. So all five nodes are in one component.',
+      'There are no edges, so each of the 4 nodes is a component of its own.',
+    ],
+    pic: false,
+  },
   ask: 'A graph has n nodes, numbered from 0, and a list of undirected edges. Nodes that are joined by a path belong to one group. Return the number of groups.',
   signals: ['You must count groups of joined things, and the links come as a plain list of pairs.', 'Nobody asks for a path or a distance, only for "how many groups".'],
   hints: ['With no edges there are n groups. What does one edge do to that number?', 'An edge lowers the number by one, but only when its two ends are in different groups. You need to know the group of each node.', 'Keep a parent array where every group has one leader. For each edge, find both leaders. If they differ, point one at the other and lower the count.'],
@@ -224,6 +290,22 @@ DSA.problem({
 
 DSA.problem({
   num: 547,
+  full: {
+    text: [
+      'There are n cities with the numbers 0 to n − 1. A square table called isConnected says which cities have a direct road between them.',
+      ['isConnected[i][j] is 1 when a road joins city i and city j, and 0 when there is none.', 'Roads go both ways, so isConnected[i][j] and isConnected[j][i] are always equal.', 'isConnected[i][i] is always 1. This is not a road.'],
+      'Two cities belong to the same province when you can drive from one to the other, directly or through other cities. A city without roads is a province of its own. Return the number of provinces.',
+    ],
+    input: [['isConnected', 'number[][]', 'the table with n rows and n columns; row i belongs to city i']],
+    output: ['number', 'how many provinces there are'],
+    limits: ['1 ≤ n ≤ 200', 'Every value is 0 or 1.', 'isConnected[i][i] = 1 and isConnected[i][j] = isConnected[j][i]'],
+    fits: d => d.m.length >= 1 && d.m.length <= 200 && d.m.every((r, i) => r.length === d.m.length && r[i] === 1 && r.every((v, j) => (v === 0 || v === 1) && v === d.m[j][i])),
+    notes: [
+      'Cities 0, 1 and 3 have roads to each other, and city 2 has a road to city 3. That is one province. City 4 has no road and is the second.',
+      'The roads 0–3, 3–2 and 2–1 join the first four cities into one province. City 4 is alone, so there are 2.',
+      'The only 1s are those of each city with itself. There are no roads, so each of the 3 cities is a province.',
+    ],
+  },
   ask: 'There are n cities. A square table says which pairs of cities have a direct road. A province is a set of cities joined by roads, directly or through other cities. Return the number of provinces.',
   signals: ['The links come as a table of 0 and 1, and you must count groups.', 'Being joined passes on: if a reaches b and b reaches c, all three are one group.'],
   hints: ['The table is the same on both sides of its diagonal. Which cells do you really need to read?', 'Read only the cells above the diagonal. Each 1 there is a road, and a road between two different groups makes them one.', 'Use union-find. Start with n groups. For every 1 above the diagonal, find both leaders and join them if they differ. Put the smaller group under the larger.'],
@@ -307,6 +389,22 @@ DSA.problem({
 
 DSA.problem({
   num: 721,
+  full: {
+    text: [
+      'You get a list of accounts. Each account is a list of strings: first the name of a person, then one or more email addresses of that person.',
+      ['Two accounts belong to the same person when they have at least one email in common.', 'This also works through other accounts. If A shares an email with B, and B shares one with C, then all three belong to one person.', 'The same name alone proves nothing: two different people can have the same name.', 'All accounts of one person have the same name.'],
+      'Merge the accounts of each person into one. A merged account holds the name first, then all emails of that person. Each email appears once, and the emails are sorted from small to large as strings. The merged accounts may stand in any order.',
+    ],
+    input: [['accounts', 'string[][]', 'the accounts, each with the name first and the emails after it']],
+    output: ['string[][]', 'one merged account for each person'],
+    limits: ['1 ≤ accounts.length ≤ 1000', '2 ≤ accounts[i].length ≤ 10', '1 ≤ length of a name or an email ≤ 30', 'An email can stand twice in the same account.'],
+    fits: d => { const who = new Map(); return d.accounts.length >= 1 && d.accounts.length <= 1000 && d.accounts.every(a => a.length >= 2 && a.length <= 10 && a.every(x => typeof x === 'string' && x.length >= 1 && x.length <= 30) && a.slice(1).every(m => { if (!who.has(m)) who.set(m, a[0]); return m.includes('@') && who.get(m) === a[0]; })); },
+    notes: [
+      'The first and the last account share js@m.co, so they belong to one John. The John with jb@m.co shares no email with them, so he stays separate. Mary stays as she is.',
+      'The last account shares a2@m.co with the first and a4@m.co with the second. So all three Ann accounts are one person. Bob stays alone.',
+      'Both accounts have the name Kim, but no email in common. They count as two different people.',
+    ],
+  },
   ask: 'Each account is a list: a name, then some emails. Two accounts belong to one person when they share an email. Different people can have the same name. Merge the accounts of each person and return the name with the emails in sorted order.',
   signals: ['Records must be grouped, and sharing one item is enough to put two records together.', 'Sharing passes on: A shares with B and B shares with C, so all three are one group.'],
   hints: ['Two accounts with the same name can be two people. What is the only safe proof that two accounts are one person?', 'A shared email is the proof. Remember for each email which account had it first. Seeing it again links two accounts.', 'Use union-find over the account numbers, and a map from email to its first account. Join on every repeat. At the end, collect the emails under each leader and sort them.'],
@@ -406,6 +504,23 @@ DSA.problem({
 
 DSA.problem({
   num: 261,
+  full: {
+    text: [
+      'You get a graph with n nodes, numbered 0 to n − 1, and a list of edges. An edge [a, b] joins the nodes a and b and can be used in both directions.',
+      'Decide whether this graph is a tree. It is a tree when both of these rules hold:',
+      ['All nodes are joined: from every node you can reach every other node along the edges.', 'There is no cycle. A cycle is a way that uses no edge twice and comes back to the node where it began.'],
+      'A single node without edges is a tree. Return true if the graph is a tree, and false if not.',
+    ],
+    input: [['n', 'number', 'how many nodes there are'], ['edges', 'number[][]', 'the edges, each a pair of nodes']],
+    output: ['boolean', 'true if the graph is a tree'],
+    limits: ['1 ≤ n ≤ 2000', '0 ≤ edges.length ≤ 5000', '0 ≤ a, b < n, and a ≠ b', 'Each edge is given once. If [a, b] is in the list, [b, a] is not.'],
+    fits: d => d.n >= 1 && d.n <= 2000 && d.edges.length <= 5000 && new Set(d.edges.map(e => Math.min(...e) + ',' + Math.max(...e))).size === d.edges.length && d.edges.every(e => e.length === 2 && e[0] !== e[1] && e.every(v => Number.isInteger(v) && v >= 0 && v < d.n)),
+    notes: [
+      'Nodes 1, 2 and 3 hang on node 0, and node 4 hangs on node 1. All five nodes are joined and there is no cycle, so it is a tree.',
+      'Nodes 0, 1 and 2 form a cycle. Also, nodes 3 and 4 are not joined to them. Each of these two facts alone is enough for false.',
+      'All nodes are joined, but 1, 2 and 3 form a cycle. So this is not a tree.',
+    ],
+  },
   ask: 'A graph has n nodes, numbered from 0, and a list of undirected edges. Decide whether the graph is a tree: all nodes are joined, and there is no cycle.',
   signals: ['The question is whether a set of edges forms a tree.', 'Two things must hold at once: everything is joined, and nothing loops.'],
   hints: ['How many edges does a tree with n nodes have? Count them in a few small trees.', 'It always has n − 1 edges. A joined graph with exactly that many edges has no edge to spare for a cycle.', 'First return false if the number of edges is not n − 1. Then run a BFS from node 0 and count the nodes it reaches. The answer is whether it reached all n.'],
