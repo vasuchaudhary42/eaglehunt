@@ -360,7 +360,7 @@ DSA.problem({
         let run = 0; while (i + run < pts.length && skips(pts[i + run])) run++;
         if (run > 1) {
           const some = pts.slice(i, i + run), self = some.some(q => q[0] === qx && q[1] === qy); group = run - 1;
-          s(15, `List entries ${i} to ${i + run - 1} cannot be the opposite corner. For each, the distances in x and in y differ${self ? ', or it is the query point itself' : ''}. Skip them.`, show((cx, cy) => (cx === qx && cy === qy ? 'sel' : some.some(q => q[0] === cx && q[1] === cy) ? 'out' : '')), [['skipped', some.map(q => `[${q.join(', ')}]`).join(' ')], ['total', total]]);
+          s(15, `List entries ${i} ${run === 2 ? 'and' : 'to'} ${i + run - 1} cannot be the opposite corner. For each, the distances in x and in y differ${self ? ', or it is the query point itself' : ''}. Skip them.`, show((cx, cy) => (cx === qx && cy === qy ? 'sel' : some.some(q => q[0] === cx && q[1] === cy) ? 'out' : '')), [['skipped', some.map(q => `[${q.join(', ')}]`).join(' ')], ['total', total]]);
           return;
         }
         const dx = Math.abs(x - qx), dy = Math.abs(y - qy), base = (cx, cy) => (cx === qx && cy === qy ? 'sel' : cx === x && cy === y ? 'on' : '');
