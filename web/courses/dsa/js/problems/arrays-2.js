@@ -67,6 +67,23 @@ DSA.problem({
 
 DSA.problem({
   num: 289,
+  full: {
+    text: [
+      'You get a grid called board. Every cell is alive (1) or dead (0). The cells around a cell are its neighbours: up to 8 of them, left, right, up, down and on the four diagonals. A cell at the border has fewer.',
+      'The board moves to its next state by these rules:',
+      ['A live cell with 0 or 1 live neighbours dies.', 'A live cell with 2 or 3 live neighbours stays alive.', 'A live cell with 4 or more live neighbours dies.', 'A dead cell with exactly 3 live neighbours becomes alive. Every other dead cell stays dead.'],
+      'All cells change at the same moment, so every count uses the board as it was before the step. Write the next state into the same board, without a second grid.',
+    ],
+    input: [['board', 'number[][]', 'the current state, one inner array per row; 1 is alive and 0 is dead']],
+    output: ['number[][]', 'the same board, now holding the next state'],
+    limits: ['1 ≤ number of rows, number of columns ≤ 25', 'Every cell is 0 or 1.'],
+    fits: d => d.board.length >= 1 && d.board.length <= 25 && d.board[0].length >= 1 && d.board[0].length <= 25 && d.board.every(r => r.length === d.board[0].length && r.every(v => v === 0 || v === 1)),
+    notes: [
+      'The middle cell has 2 live neighbours, so it lives. The cells above and below it have only 1, so they die. The dead cells left and right of the middle have 3, so they become alive.',
+      'In the top row, the live cell has 1 live neighbour and dies. The first cell of the second row is dead with 3 live neighbours, so it becomes alive.',
+      'The dead corner has exactly 3 live neighbours and becomes alive. Each live cell has 2, so nothing dies.',
+    ],
+  },
   ask: 'A grid holds live cells (1) and dead cells (0). Compute the next step inside the same grid, all cells at once. A live cell survives with 2 or 3 live neighbours out of eight. A dead cell is born with exactly 3.',
   signals: ['Every cell changes at the same moment, but you can only write one cell at a time.', 'The new value of a cell depends on the old values around it, and no second grid is allowed.'],
   hints: ['If you write the new value at once, the next cell counts a wrong neighbour. What must a changed cell still remember?', 'A cell can hold more than 0 and 1. Pick two new numbers that mean "was alive, now dead" and "was dead, now alive".', 'Write 2 for a live cell that dies and 3 for a dead cell that is born. Count 1 and 2 as live neighbours. In a second pass, turn 2 into 0 and 3 into 1.'],

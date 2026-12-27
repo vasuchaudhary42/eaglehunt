@@ -11,6 +11,7 @@ function weakSpots(DSA, num) {
   const runs = p.presets.map(d => p.run(JSON.parse(JSON.stringify(d)))), F = runs[0], last = F.length - 1;
   const at = t => t.at === 0 ? Math.min(1, last) : t.at === 'end' ? last : DSA.visit(F, t.at, t.visit);
   const long = T.filter(t => String(t.right).length > Math.max(...t.wrong.map(x => String(x).length))).length;
+  if (!w.full) out.push('full');
   if (long > 1) out.push('len' + long);
   if (T.length > 1 && at(T[1]) - at(T[0]) < 2) out.push('bunch');
   if (!F.some((f, i) => i && f.ask)) out.push('nostep');

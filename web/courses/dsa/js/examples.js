@@ -89,7 +89,7 @@ DSA.example = (a, d, F) => {
   const input = spec.input ? spec.input(d) : Object.keys(d).map(k => [names[k] || k, d[k]]);
   // An answer with the shape of an input grid is a grid too.
   const grid = (n, v) => !spec.flat && isGrid(n, v), like = input.find(([n, v]) => grid(n, v) && Array.isArray(res) && res.length === v.length && res.every((r, i) => r !== null && r.length === v[i].length));
-  return { input: input.map(([n, v]) => [n, grid(n, v) ? gridText(v) : wide(v)]), output: spec.output ? spec.output(d, res, F) : like ? gridText(res) : wide(res) };
+  return { raw: input, input: input.map(([n, v]) => [n, grid(n, v) ? gridText(v) : wide(v)]), output: spec.output ? spec.output(d, res, F) : like ? gridText(res) : wide(res) };
 };
 // The same as HTML, for the Examples section of a problem page.
 DSA.exampleHTML = ex => {

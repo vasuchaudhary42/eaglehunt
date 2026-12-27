@@ -115,6 +115,30 @@ Other helpers: `R(n, lo, hi)` random integers, `pick(array)`, `rec(F)`, `randLev
 
 Shown spaces: draw a space as `␣` in a cell so the learner can see it.
 
+## 3a. The full problem statement
+
+`full` stands right after `num` in every `DSA.problem`. With it a learner can solve the problem without opening another site. `js/problems/arrays-2.js`, problem 289, is the model.
+
+```js
+full: {
+  text: ['…', ['rule', 'rule'], '…'],               // the whole task; an inner array is shown as a list
+  input: [['board', 'number[][]', 'what it holds']], // one row per input, with the names the examples show
+  output: ['number[][]', 'what to return'],
+  methods: [['get(key)', 'what it does and returns']], // class problems only, in place of input and output; the constructor too
+  limits: ['1 ≤ nums.length ≤ 10⁵', '…'],
+  fits: d => …,                                      // true when d keeps every limit; run on all presets, tests and random inputs
+  notes: ['why example 1 gives its output', '…'],    // one per preset, in the same order
+  pic: false,                                        // only when the graph in the first frame is not the input
+},
+```
+
+- `text` (30 to 260 words) says what is given, what to find, and every rule: what a special word means, ties, what to return when there is no answer, any order or a fixed order, in place or not, whether an item may be used twice, what is promised about the input, and a required time or space when the problem asks for one.
+- Write it in our own words from what the problem is. Never copy or lightly reword LeetCode's sentences, stories or example explanations.
+- No spoilers: the statement never names the method.
+- `limits` are the usual interview limits, and they must be true for this page: when our tests include an empty input, the limit starts at 0.
+- `notes` show how the output follows from the rules with the real values, not how the code finds it.
+- `ask` stays: it is the short version.
+
 ## 3b. Developer questions
 
 `js/think/<file>.js` holds three questions for every problem in `js/problems/<file>.js`. The Playground stops and asks them while the code runs. `js/think/arrays-1.js` is the model: read it before writing. `node tools/dsa-show.js <file>.js` prints what an author needs: idea, traps, numbered code, the first example and the code lines its frames visit.
@@ -152,6 +176,7 @@ Rules:
 
 | Code | Weak spot | Limit |
 |---|---|---|
+| `full` | no full problem statement | section 3a |
 | `len2`, `len3` | `right` is the longest option too often | at most 1 of 3 questions |
 | `bunch` | questions 1 and 2 stand together | at least 2 frames apart in example 1 |
 | `nostep` | no `ask` in the frames of example 1 | at least 1, at a real decision |

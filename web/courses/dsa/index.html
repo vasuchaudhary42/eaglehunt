@@ -399,7 +399,22 @@ function viewSelftest() {
 /* ---------------- examples and quick revision ---------------- */
 // Input and output of one example. The answer comes from the same run that the Playground plays.
 const exampleOf = (a, d, html) => html(DSA.example(a, d, a.run(JSON.parse(JSON.stringify(d)))));
-const examplesHTML = a => `<h2>Examples</h2><div class="examples">${a.presets.map((d, k) => `<div class="card"><h3>Example ${k + 1}</h3>${exampleOf(a, d, DSA.exampleHTML)}</div>`).join('')}</div>`;
+// Trees and graphs are hard to read as text, so an example also draws them: trees from the input itself, a graph from
+// the first frame. No colours or labels, because they would give the method away. full.pic: false hides a graph that is not the input.
+const examplePic = (a, d, full) => {
+  const F = a.run(JSON.parse(JSON.stringify(d))), trees = (DSA.example(a, d, F).raw || []).filter(([n, v]) => /root/i.test(n) && Array.isArray(v) && v.length && v[0] !== null);
+  const ps = trees.map(([n, v]) => TR(n, buildTree(v))).concat(full && full.pic === false ? [] : F[0].panels.filter(p => p.t === 'graph').map(p => GR('the graph', p.nodes.map(n => ({ ...n, c: '', lab: '' })), p.edges.map(e => ({ ...e, c: '' })))));
+  return ps.map(rPanel).join('');
+};
+// The full statement: the task and its rules, what goes in, what comes out, and the limits.
+const statementHTML = w => {
+  const f = w.full; if (!f) return `<h2>Problem</h2><div class="card"><p style="margin:0">${tip(esc(w.ask))}</p></div>`;
+  const rows = xs => `<dl class="ptable">${xs.map(([n, t, m]) => `<dt><code>${esc(n)}</code>${t ? `<span>${esc(t)}</span>` : ''}</dt><dd>${esc(m)}</dd>`).join('')}</dl>`;
+  return `<h2>Problem</h2><div class="card problem">${f.text.map(x => Array.isArray(x) ? `<ul>${x.map(y => `<li>${esc(y)}</li>`).join('')}</ul>` : `<p>${esc(x)}</p>`).join('')}
+    ${f.methods ? `<h3>Methods to write</h3>${rows(f.methods.map(([c, m]) => [c, '', m]))}` : `<h3>Input</h3>${rows(f.input)}<h3>Output</h3>${rows([['return', f.output[0], f.output[1]]])}`}
+    <h3>Limits</h3><ul>${f.limits.map(x => `<li>${esc(x)}</li>`).join('')}</ul></div>`;
+};
+const examplesHTML = (a, full) => `<h2>Examples</h2><div class="examples">${a.presets.map((d, k) => `<div class="card"><h3>Example ${k + 1}</h3>${exampleOf(a, d, DSA.exampleHTML)}${examplePic(a, d, full)}${full ? `<p class="exwhy"><b>Why:</b> ${esc(full.notes[k])}</p>` : ''}</div>`).join('')}</div>`;
 // The key idea and the method in plain words: "Action: what it does or why".
 function recapHTML(w) {
   const step = x => { const i = x.indexOf(': '); return `<li><b>${esc(x.slice(0, i + 1))}</b> ${esc(x.slice(i + 2))}</li>`; };
@@ -440,11 +455,12 @@ function viewProblem(slug) {
   <h1 style="margin-top:6px">${p.num}. ${esc(p.title)}</h1>
   <div class="pmeta"><span class="diff ${p.diff}">${p.diff}</span>${badge(p)}<span class="muted">${esc(listsText(p))}</span>${p.prem ? '<span class="prem">Premium</span>' : ''}
     <label><input type="checkbox" data-slug="${p.slug}" data-f="s" ${st.s ? 'checked' : ''}> Solved</label><label title="No more reviews"><input type="checkbox" data-slug="${p.slug}" data-f="r" ${st.r ? 'checked' : ''}> Mastered</label>
-    <a class="chip" href="https://leetcode.com/problems/${p.slug}/" target="_blank" rel="noopener">Full statement on LeetCode ↗</a></div>
+    <a class="chip" href="https://leetcode.com/problems/${p.slug}/" target="_blank" rel="noopener">Solve it on LeetCode ↗</a></div>
   ${st.s ? `<div class="card revbox">${isDue(st) ? `<b>Review due.</b> Solve it again on LeetCode without opening the solution, then record how it went: <button class="chip primary" type="button" data-review="${p.slug}" data-ok="1">Solved it alone</button> <button class="chip" type="button" data-review="${p.slug}" data-ok="0">Needed help</button>` : dueOn(st) ? `Next review: <b>${fmtDay(dueOn(st))}</b> (review ${(st.v || 0) + 1} of ${INTERVALS.length}).` : 'Mastered: no more reviews for this one.'}</div>` : ''}
-  ${w ? `<div class="grid2"><div class="card"><h3>The problem in short</h3><p style="margin:0">${tip(esc(w.ask))}</p></div><div class="card"><h3>How to spot it</h3>${li(w.signals)}</div></div>` : ''}
-  ${algos.length ? examplesHTML(algos[0]) : ''}
+  ${w ? statementHTML(w) : ''}
+  ${algos.length ? examplesHTML(algos[0], w && w.full) : ''}
   ${w ? `<h2>Try it first</h2><p class="lede">Give it 20 minutes on LeetCode before you read on. Stuck? Open one hint at a time.</p>
+  <details class="hint"><summary>How to spot this kind of problem</summary>${li(w.signals)}</details>
   ${w.hints.map((x, i) => `<details class="hint"><summary>Hint ${i + 1}</summary><p style="margin:8px 0 0">${tip(esc(x))}</p></details>`).join('')}` : `<p class="lede">The written explanation for this problem is not here yet.${so ? ' Its strategy card explains the idea.' : ''}</p>`}
   ${w ? `<details class="sol quick" ${st.s && !isDue(st) ? 'open' : ''}><summary>Quick revision: the method in ${w.recap.length} plain steps</summary>${recapHTML(w)}<a href="#rev-${p.topic}">Revise the whole topic</a></details>` : ''}
   ${labHTML(algos)}

@@ -144,6 +144,33 @@ function exampleIssues(p, ctx) {
 }
 
 // Developer questions (js/think/*.js). A `proof` is run: the shown code, with the swap made, must give exactly `gives`.
+// The full problem statement: what a reader needs to solve it without opening another site.
+function fullIssues(p, ctx) {
+  const w = p.full, out = []; if (!w) return out;
+  const a = vm.runInContext(`DSA.playable(${p.num})`, ctx); if (!a) return out;
+  const text = (w.text || []).flat(), n = text.reduce((t, x) => t + words(x), 0);
+  if (n < 30 || n > 260) out.push(`full.text has ${n} words; it must have 30 to 260`);
+  text.forEach((x, i) => out.push(...textIssues(`full.text[${i}]`, x)));
+  const ex = ctx.__DSA.example(a, clone(a.presets[0]), a.run(clone(a.presets[0])));
+  if (ex.calls) {
+    if (!Array.isArray(w.methods) || w.input) out.push('full: a class problem has methods [[call, meaning], ...] and no input');
+    else { const have = new Set(w.methods.map(m => m[0].split('(')[0].trim())); ex.calls.forEach(([c]) => { const m = c.replace(/^new /, '').split('(')[0]; if (!have.has(m)) out.push(`full.methods does not describe ${m}`); }); w.methods.forEach((m, i) => out.push(...textIssues(`full.methods[${i}]`, m[1]))); }
+  } else {
+    const names = ex.input.map(x => x[0]).join(', '), said = (w.input || []).map(x => x[0]).join(', ');
+    if (names !== said) out.push(`full.input describes "${said}", the examples show "${names}"`);
+    (w.input || []).forEach((x, i) => { if (x.length !== 3) out.push(`full.input[${i}] must be [name, type, meaning]`); else out.push(...textIssues(`full.input[${i}]`, x[2])); });
+    if (!Array.isArray(w.output) || w.output.length !== 2) out.push('full.output must be [type, meaning]'); else out.push(...textIssues('full.output', w.output[1]));
+  }
+  if (!Array.isArray(w.limits) || !w.limits.length) out.push('full.limits is missing');
+  if (!Array.isArray(w.notes) || w.notes.length !== a.presets.length) out.push('full.notes needs one explanation per example');
+  else w.notes.forEach((x, i) => { out.push(...textIssues(`full.notes[${i}]`, x, 70)); if (words(x) < 6) out.push(`full.notes[${i}] is too short to explain the answer`); });
+  if (typeof w.fits !== 'function') return out.concat('full.fits is missing: d => true when d keeps the limits');
+  const inputs = a.presets.concat((p.tests || []).map(t => t[0])).map(clone); for (let i = 0; i < RUNS; i++) inputs.push(clone(a.gen()));
+  let ok = true; const bad = inputs.find(d => { try { return w.fits(clone(d)) !== true; } catch (e) { ok = false; return true; } });
+  if (bad) out.push(`full.fits ${ok ? 'says no' : 'throws'} for ${JSON.stringify(bad).slice(0, 100)}: the limits and the inputs disagree`);
+  return out;
+}
+
 function thinkIssues(p, ctx) {
   const list = ctx.__DSA.thinks[p.num], out = []; if (!list) return out;
   const a = vm.runInContext(`DSA.playable(${p.num})`, ctx), src = a.code.join('\n'), name = p.fn || (src.match(/^(?:async )?(?:function\*?|class) +(\w+)/m) || [])[1];
@@ -180,7 +207,7 @@ function checkProblem(p, ctx, rPanel) {
   if (Array.isArray(p.hints)) p.hints.slice(0, 2).forEach((h, i) => { if (/[;{}]|=>|\w\(\w*\)/.test(h.replace(/\bO\([^)]*\)/g, ''))) out.push(`hints[${i}] contains code; the first two hints must not give the code away`); });
   out.push(...textIssues('idea', p.idea), ...textIssues('cx', p.cx));
   if (p.follow) out.push(...textIssues('follow', p.follow));
-  out.push(...recapIssues(p), ...exampleIssues(p, ctx), ...thinkIssues(p, ctx));
+  out.push(...recapIssues(p), ...exampleIssues(p, ctx), ...fullIssues(p, ctx), ...thinkIssues(p, ctx));
   if (p.anim) { if (!ctx.__X.find(a => a.id === p.anim)) out.push(`anim "${p.anim}" does not exist`); return out; }
   for (const k of ['fn', 'code', 'call', 'presets', 'gen', 'tests', 'brute', 'run']) if (!p[k]) out.push(`${k} is missing`);
   if (out.some(x => x.endsWith('is missing'))) return out;
