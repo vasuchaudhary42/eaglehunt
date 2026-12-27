@@ -315,7 +315,7 @@ ALG.push({ id: 'subsets', topic: 'bt', name: 'Subsets: include or exclude', lc: 
   run(d) { const a = d.a, F = [], s = rec(F), out = [], path = [], calls = [];
     const show = i => [A('a', a, { cls: x => x < i ? 'pre' : '', ptrs: i < a.length ? [{ n: 'i', i, c: 'p1' }] : [] }), L('call stack (newest call on top)', calls.slice(), 'stack'), L('path', path), L('results', out.map(x => `[${x.join(',')}]`))];
     const P = () => `[${path.join(', ')}]`;
-    s(2, `Every number is either in or out of a subset. Answer that for each number, and one subset is ready. ${a.length ? `${a.length} numbers give ${2 ** a.length} lists of answers.` : 'Here there is no number to ask about.'}`, show(0), [['n', a.length]]);
+    s(2, `Every number is either in or out of a subset. Answer that for each number, and one subset is ready. ${a.length ? `${a.length === 1 ? '1 number gives' : `${a.length} numbers give`} ${2 ** a.length} lists of answers.` : 'Here there is no number to ask about.'}`, show(0), [['n', a.length]]);
     const go = i => { calls.push(`go(${i})  path=[${path.join(',')}]`);
       if (i === a.length) { out.push([...path]); s(4, `i = ${i}: every number has its answer. Save a copy of ${P()}.${a.length ? ' A copy, because the path will change again.' : ''}`, show(i), [['i', i], ['subsets', out.length]]); calls.pop(); return; }
       path.push(a[i]); s(5, `Take ${a[i]}: the path is ${P()}. ${i + 1 < a.length ? `go(${i + 1}) now decides about ${a[i + 1]}` : 'That was the last number'}.`, show(i), [['i', i]]); go(i + 1); path.pop();
