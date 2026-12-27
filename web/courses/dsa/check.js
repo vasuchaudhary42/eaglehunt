@@ -13,6 +13,7 @@
 const fs = require('fs');
 const path = require('path');
 const vm = require('vm');
+const { weakSpots } = require('../../../tools/dsa-rate.js');
 
 const ROOT = __dirname;   // the course folder: courses/dsa
 const arg = (name, dflt) => { const i = process.argv.indexOf('--' + name); return i > 0 ? process.argv[i + 1] : dflt; };
@@ -146,7 +147,7 @@ function exampleIssues(p, ctx) {
 // Developer questions (js/think/*.js). A `proof` is run: the shown code, with the swap made, must give exactly `gives`.
 // The full problem statement: what a reader needs to solve it without opening another site.
 function fullIssues(p, ctx) {
-  const w = p.full, out = []; if (!w) return out;
+  const w = p.full, out = []; if (!w) return ['full is missing: the page needs a full problem statement'];
   const a = vm.runInContext(`DSA.playable(${p.num})`, ctx); if (!a) return out;
   const text = (w.text || []).flat(), n = text.reduce((t, x) => t + words(x), 0);
   if (n < 30 || n > 260) out.push(`full.text has ${n} words; it must have 30 to 260`);
@@ -187,6 +188,7 @@ function thinkIssues(p, ctx) {
     if (!Array.isArray(t.wrong) || t.wrong.length !== 2) { out.push(L + ' needs exactly 2 wrong answers'); return; }
     const opts = [t.right, ...t.wrong]; opts.forEach(o => out.push(...textIssues(L + ' option', o, 16)));
     if (new Set(opts).size < 3) out.push(L + ' has two equal options');
+    if (t.visit && F.filter((f, k) => k > 0 && f.line === t.at).length < t.visit) out.push(`${L}: example 1 runs line ${t.at} fewer than ${t.visit} times`);
     if (t.at !== 0 && t.at !== 'end' && !F.some((f, k) => k > 0 && f.line === t.at)) out.push(`${L}: example 1 never reaches line ${t.at} after its first step`);
     if (!t.proof) return;
     const { swap, run, gives } = t.proof, want = JSON.stringify(gives); let code = src;
@@ -207,6 +209,7 @@ function checkProblem(p, ctx, rPanel) {
   if (Array.isArray(p.hints)) p.hints.slice(0, 2).forEach((h, i) => { if (/[;{}]|=>|\w\(\w*\)/.test(h.replace(/\bO\([^)]*\)/g, ''))) out.push(`hints[${i}] contains code; the first two hints must not give the code away`); });
   out.push(...textIssues('idea', p.idea), ...textIssues('cx', p.cx));
   if (p.follow) out.push(...textIssues('follow', p.follow));
+  if (ctx.__DSA.thinks[p.num] && ctx.__DSA.playable(p.num)) { const weak = weakSpots(ctx.__DSA, p.num).filter(x => x !== 'full'); if (weak.length) out.push(`weak spots: ${weak.join(' ')} (section 3c of the dsa-course skill)`); }
   out.push(...recapIssues(p), ...exampleIssues(p, ctx), ...fullIssues(p, ctx), ...thinkIssues(p, ctx));
   if (p.anim) { if (!ctx.__X.find(a => a.id === p.anim)) out.push(`anim "${p.anim}" does not exist`); return out; }
   for (const k of ['fn', 'code', 'call', 'presets', 'gen', 'tests', 'brute', 'run']) if (!p[k]) out.push(`${k} is missing`);
