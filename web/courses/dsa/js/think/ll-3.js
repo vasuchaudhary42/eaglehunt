@@ -12,7 +12,7 @@ DSA.think(143, [
 ]);
 DSA.think(146, [
   { at: 0, q: 'You could store a time with every key and remove the key with the oldest time. Why keep the keys in order of use?', right: 'The key to remove is then always in front', wrong: ['Times cannot show which key was used first', 'A Map cannot hold both a value and a time'], why: 'With times, each removal reads all keys to find the oldest: O(capacity). In a list ordered by use, the oldest key is always at the front.' },
-  { at: 10, q: 'get only reads a value. Why does it delete the key and add it again?', right: 'The read makes this key the newest one', wrong: ['The delete frees the space of the old value', 'It makes later reads of this key faster'], why: 'In this cache, a read changes state. In other languages, the same move is done with a hash map and a doubly linked list.' },
+  { at: 10, q: 'get only reads a value. Why does it delete the key and add it again?', right: 'The read makes it the last used key', wrong: ['The delete frees the space of the old value', 'It makes later reads of this key faster'], why: 'In this cache, a read changes state. In other languages, the same move is done with a hash map and a doubly linked list.' },
   { at: 'end', q: 'put no longer deletes the old entry first. Capacity is 2: put(1, 1), put(2, 2), put(1, 5), put(3, 3). What does get(1) return?', right: '−1: key 1 kept its old place and was removed', wrong: ['5, as before', '1: the old value is kept'], why: 'set on an existing key changes the value but not the order. Key 1 still looks like the oldest, although it was just updated.', proof: { swap: ['this.map.delete(key);        // an old entry', '// an old entry'], run: f => DSA.ops(f, { init: [2], ops: [['put', 1, 1], ['put', 2, 2], ['put', 1, 5], ['put', 3, 3], ['get', 1]] }).pop(), gives: -1 } },
 ]);
 DSA.think(148, [
@@ -22,7 +22,7 @@ DSA.think(148, [
 ]);
 DSA.think(234, [
   { at: 0, q: 'Why not reverse the whole list in place and compare it with the original?', right: 'The original order is gone after that', wrong: ['Reversing the whole list takes O(n²) time', 'The middle node would lose its place'], why: 'A reversal in place changes the only copy there is. One half forward and one half backward is all that a palindrome test needs.' },
-  { at: 14, q: 'The list has 5 nodes, and the middle node 3 went into the reversed half. Why does it need no special code?', right: 'left and right stand on it at the same time', wrong: ['The loop stops before it reaches the middle', 'The first loop already compared it'], why: 'The first half still links into the middle node. So the odd case costs one harmless comparison and no extra if.' },
+  { at: 14, q: 'In a list of 5 nodes, the middle node goes into the reversed half. Why does it need no special code?', right: 'left and right stand on it at the same time', wrong: ['The loop stops before it reaches the middle', 'The first loop already compared it'], why: 'The first half still links into the middle node. So the odd case costs one harmless comparison and no extra if.' },
   { at: 'end', q: 'The test becomes left !== right, without .val. What does 1 → 1 return?', right: 'false: they are two different nodes', wrong: ['true, as before', 'It throws an error'], why: '!== on objects asks "is it the same object?". For a cycle that is the right question, but a palindrome is about values.', proof: { swap: ['left.val !== right.val', 'left !== right'], run: f => f(DSA.ll.from([1, 1])), gives: false } },
 ]);
 DSA.think(2130, [

@@ -51,7 +51,7 @@ DSA.problem({
       const left = h[l] < h[r], a = h[l], b = h[r];
       const ask = a === b || asked++ >= 5 ? {} : { ask: { q: `The left wall is ${a} and the right wall is ${b}. Which pointer moves inward?`, right: left ? 'l, on the left wall' : 'r, on the right wall', wrong: [left ? 'r, on the right wall' : 'l, on the left wall', 'Both pointers'] } };
       if (left) { l++; s(6, `The left wall ${a} is shorter than ${b}. No narrower pair can do better with it, so l moves to index ${l}.`, show(), vars(), ask); }
-      else { r--; s(7, a === b ? `Both walls are ${a}. A narrower pair with either of them holds less, so either one may move. The code moves r, to index ${r}.` : `The right wall ${b} is shorter than ${a}. No narrower pair can do better with it, so r moves to index ${r}.`, show(), vars(), ask); }
+      else { r--; s(7, a === b ? `Both walls are ${a}. No narrower pair with either of them can hold more, so either one may move. The code moves r, to index ${r}.` : `The right wall ${b} is shorter than ${a}. No narrower pair can do better with it, so r moves to index ${r}.`, show(), vars(), ask); }
     }
     s(9, best ? `l and r met, so every useful pair was checked. The answer is ${best}, from the walls at indexes ${bl} and ${br}.` : 'l and r met. No pair holds any water, so the answer is 0.', show(), [['best', best]], { end: true });
     F.res = best; return F;

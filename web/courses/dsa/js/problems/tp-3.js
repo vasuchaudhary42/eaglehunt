@@ -175,7 +175,7 @@ DSA.problem({
   key: 'Compare with the value two places back in the kept part. If it is equal, two copies are already there.',
   recap: ['Keep the first two values: they are always allowed.', 'Look two places back in the kept part: equal means this would be a third copy, so skip it.', 'Different: write the value and move the write place right.', 'Return the write place: it is the new length.'],
   cx: 'O(n) time: every value is read once and tested with one comparison. O(1) extra space: no counters and no second array.',
-  traps: ['Comparing with nums[r − 2] instead of nums[w − 2]. Places behind r may already be overwritten, so the test reads the wrong value.', 'Comparing with nums[w − 1], as in problem 26. That test lets only one copy of each value through.', 'The judge returns only the count and then reads the first w places of nums. This page returns those places as a list.'],
+  traps: ['Comparing with nums[r − 2] instead of nums[w − 2]. Places behind r may already be overwritten, so the test reads the wrong value.', 'Comparing with nums[w − 1], as in problem 26. [1, 1, 2, 2] then keeps 1, 1, 2, and the second 2 is lost.', 'The judge returns only the count and then reads the first w places of nums. This page returns those places as a list.'],
   follow: 'For "at most k copies", replace 2 with k: keep nums[r] when w < k or when it differs from nums[w − k].',
   fn: 'removeDuplicates',
   code: [
@@ -222,7 +222,7 @@ DSA.problem({
   steps: ['Set w = 0.', 'Let r go over every index.', 'If nums[r] is not 0, swap nums[w] and nums[r], then add 1 to w.', 'If it is 0, do nothing.', 'When r reaches the end, all zeroes are behind the other values.'],
   key: 'Swap every non-zero value to the front. The zeroes move back on their own.',
   recap: ['Mark the write place: it starts at the first index.', 'Read every value: skip the zeroes.', 'Found a non-zero value: swap it with the write place, then move that place right.'],
-  cx: 'O(n) time: every value is read once and swapped at most once. O(1) extra space: the swaps stay inside the array.',
+  cx: 'O(n) time: every value is read once, with at most one swap for it. O(1) extra space: the swaps stay inside the array.',
   traps: ['Swapping each zero with the last value. The zeroes reach the end, but the order of the other values is lost.', 'Copying instead of swapping and forgetting the second loop that fills the tail with zeroes.', 'Removing zeroes with splice and pushing them at the end. Each splice shifts the array, so the time becomes O(n²).'],
   follow: 'They may ask for the fewest writes. Then copy non-zero values forward only when w and r differ, and fill the tail with zeroes in a second loop.',
   fn: 'moveZeroes',

@@ -2,7 +2,7 @@
 (() => {
 DSA.think(31, [
   { at: 0, q: 'The next arrangement should be larger, but as little as possible. Where should the change be?', right: 'As far right as possible', wrong: ['As far left as possible', 'At the smallest value, wherever it stands'], why: 'It works like counting up: 199 becomes 200, because the last places are already at their largest. A place further left weighs more.' },
-  { at: 9, q: 'After the swap the tail is [5, 3, 2]. The array is already larger. Why is it not finished?', right: 'A smaller tail gives a closer arrangement', wrong: ['The tail must return to its old order', 'The tail must go down so that the array is larger'], why: 'The swap made the front larger, so the tail can be reset to its smallest order. Counting does the same: after 199 the last digits are 00, not 99.' },
+  { at: 9, q: 'In 1, 3, 5, 4, 2 the swap gives 1, 4, 5, 3, 2. That is already larger. Why is it not finished?', right: 'A smaller tail gives a closer arrangement', wrong: ['The tail must return to its old order', 'The tail must go down so that the array is larger'], why: 'The swap made the front larger, so the tail can be reset to its smallest order. Counting does the same: after 199 the last digits are 00, not 99.' },
   { at: 'end', q: 'The second scan uses < instead of <=, so it stops at an equal value. What does [2, 3, 2] become?', right: '[2, 2, 3], which is smaller than before', wrong: ['[3, 2, 2], which is still correct', '[2, 3, 2], with no change'], why: 'The dip 2 is swapped with an equal 2, so the front does not grow. The reversal then makes the tail smaller.', proof: { swap: ['nums[j] <= nums[i]', 'nums[j] < nums[i]'], run: f => { const a = [2, 3, 2]; f(a); return a; }, gives: [2, 2, 3] } },
 ]);
 DSA.think(88, [
@@ -12,7 +12,7 @@ DSA.think(88, [
 ]);
 DSA.think(392, [
   { at: 0, q: 't may hold the needed letter several times. Which copy should be used?', right: 'The first one: it leaves more of t for the rest', wrong: ['The last one, because it is closest to the next letter', 'It depends, so every copy must be tried'], why: 'If the rest of s fits after a later copy, it also fits after an earlier one. This argument shows that a greedy choice is safe.' },
-  { at: 5, visit: 3, q: 'The letter c is matched and i has moved. Why must j move as well?', right: 'A letter of t may be used only once', wrong: ['The next letter of s stands right after it in t', 'i and j must stay on the same index'], why: 'If j stayed, "aa" would be found in "a". In every round one letter of t is used up, whether it matched or not.' },
+  { at: 5, visit: 3, q: 'When a letter is matched, i moves. Why must j move as well?', right: 'A letter of t may be used only once', wrong: ['The next letter of s stands right after it in t', 'i and j must stay on the same index'], why: 'If j stayed, "aa" would be found in "a". In every round one letter of t is used up, whether it matched or not.' },
   { at: 'end', q: 'A developer adds else i = 0 for letters that differ. What does s = "ac" and t = "abc" return?', right: 'false: the b throws away the matched a', wrong: ['true: a new start does no harm', 'It never ends, because i goes back'], why: 'A restart belongs to the search for a substring, where letters must be neighbours. In a subsequence, gaps are allowed.', proof: { swap: ['if (s[i] === t[j]) i++;', 'if (s[i] === t[j]) i++; else i = 0;'], run: f => f('ac', 'abc'), gives: false } },
 ]);
 DSA.think(443, [
@@ -22,7 +22,7 @@ DSA.think(443, [
 ]);
 DSA.think(532, [
   { at: 0, q: 'In Two Sum on a sorted array, the pointers start at both ends. Why is that a bad start for a gap?', right: 'Either move makes the gap smaller, so none is clearly right', wrong: ['The first and the last value may be equal, so the gap is 0', 'The gap between the two ends would be negative'], why: 'Two pointers need one move that makes the value bigger and one that makes it smaller. For a gap, both must walk in the same direction.' },
-  { at: 11, q: 'The pair (1, 3) is counted, and there is a second 1. Why may i pass over it?', right: 'With this k, a 1 can only pair with a 3', wrong: ['The second 1 was already used as a right value', 'Its gap to every other value is too small'], why: 'The left value and k fix the right value. So counting different pairs is the same as counting different left values that have a partner.' },
+  { at: 11, q: 'A pair is counted, and the next left values may be copies of nums[i]. Why may i pass over them?', right: 'With the same k, a copy needs the same partner value', wrong: ['The copies are tested later, as right values', 'With a copy on the left, the gap would no longer be k'], why: 'The left value and k fix the right value. So counting different pairs is the same as counting different left values that have a partner.' },
   { at: 'end', q: 'The test i === j is removed. What does [1, 2] with k = 0 return?', right: '1: the 2 is paired with itself', wrong: ['0: the values are different', '2: each value is paired with itself'], why: 'i moves because the gap 1 is too big, and lands on j. The gap is then 0, which looks like a match for k = 0.', proof: { swap: ['i === j || ', ''], run: f => f([1, 2], 0), gives: 1 } },
 ]);
 DSA.think(1768, [
