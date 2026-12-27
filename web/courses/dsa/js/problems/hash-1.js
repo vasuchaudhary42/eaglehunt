@@ -10,6 +10,22 @@ const countTable = (label, letters, count, on, cls) => G(label, [letters.length 
 // ---- Problems that reuse an existing animation: text only, the code comes from the animation.
 DSA.problem({
   num: 1, anim: 'twosum',
+  full: {
+    text: [
+      'You get an array of whole numbers called nums and a number called target. Find two values in the array that add up to exactly target, and return the indexes where they stand.',
+      ['The two indexes must be different: one position may not be used twice.', 'The two values may be equal, when the array holds that value at two positions.', 'There is always exactly one pair that works, so you never have to handle "no answer".', 'The two indexes may be returned in any order.'],
+      'Indexes start at 0. The array is in no special order.',
+    ],
+    input: [['nums', 'number[]', 'the values, in no special order'], ['target', 'number', 'the sum the two values must have']],
+    output: ['number[]', 'the two indexes, in any order'],
+    limits: ['2 ≤ nums.length ≤ 10⁴', '−10⁹ ≤ nums[i] ≤ 10⁹', '−10⁹ ≤ target ≤ 10⁹', 'Exactly one pair of positions adds up to target.'],
+    fits: d => { let n = 0; d.a.forEach((x, i) => d.a.forEach((y, j) => { if (i < j && x + y === d.t) n++; })); return d.a.length >= 2 && d.a.length <= 1e4 && d.a.concat(d.t).every(v => Number.isInteger(v) && Math.abs(v) <= 1e9) && n === 1; },
+    notes: [
+      'The value 2 stands at index 0 and the value 7 at index 2. Together they make 9.',
+      '8 + 2 = 10, and they stand at indexes 1 and 2. The value 5 at index 0 does not help: 5 + 5 is also 10, but there is only one 5.',
+      'Both values are 3, but they stand at two different positions, so the pair is allowed. 3 + 3 = 6.',
+    ],
+  },
   ask: 'Find two different positions in an array whose values add up to a target. Return the two indexes.',
   signals: ['You need a pair, and one member of the pair fixes what the other must be.', 'The array is not sorted, and they want better than checking every pair.'],
   hints: ['Fix one value. What exact value must its partner have?', 'The partner is target minus the value. You need to know quickly whether that number came earlier, and at which index.', 'Walk once with a map from value to index. For each value, look up target minus it. If it is there, return both indexes. Otherwise store the current value.'],
@@ -23,6 +39,22 @@ DSA.problem({
 });
 DSA.problem({
   num: 49, anim: 'anagrams',
+  full: {
+    text: [
+      'You get a list of words called strs. Two words are anagrams of each other when one can be made by putting the letters of the other in a new order. Every letter must be used exactly as often in both.',
+      'Put the words into groups, so that two words are in the same group exactly when they are anagrams of each other.',
+      ['Every word of the input stands in exactly one group. A word that appears twice in the input also appears twice in its group.', 'A word without any anagram in the list forms a group of its own.', 'The empty word "" is allowed. Its only anagram is another empty word.', 'The groups may come in any order, and so may the words inside a group.'],
+    ],
+    input: [['strs', 'string[]', 'the words; the same word may appear more than once']],
+    output: ['string[][]', 'the groups, each one a list of words, in any order'],
+    limits: ['1 ≤ strs.length ≤ 10⁴', '0 ≤ strs[i].length ≤ 100', 'The words use only the lowercase letters a to z.'],
+    fits: d => d.w.length >= 1 && d.w.length <= 1e4 && d.w.every(w => w.length <= 100 && /^[a-z]*$/.test(w)),
+    notes: [
+      '"eat", "tea" and "ate" use one a, one e and one t. "tan" and "nat" use one a, one n and one t. No other word has the letters of "bat", so it stands alone.',
+      'Both words use only b and c, and both have 12 letters. But the first has one b and eleven c, and the second has eleven b and one c. So they are not anagrams.',
+      'The two empty words are equal, so they share a group. "b" has a letter and cannot join them.',
+    ],
+  },
   ask: 'Put words that are anagrams of each other into the same group. Two words are anagrams when they use the same letters the same number of times. Return the groups in any order.',
   signals: ['Things count as equal when their order is ignored.', 'You must group many items, not compare only two.'],
   hints: ['Comparing every word with every other word is slow. What could you compute from one word alone?', 'Compute something that is the same for every anagram of a word and different for all other words. Then equal words meet in a map.', 'For each word, count its 26 letters and join the counts into a string. Use that string as the map key and push the word into the list stored under it.'],
@@ -36,6 +68,22 @@ DSA.problem({
 });
 DSA.problem({
   num: 128, anim: 'consec',
+  full: {
+    text: [
+      'You get an array of whole numbers called nums, in no special order. A run is a set of values from the array that follow each other without a gap, such as 4, 5, 6, 7. Return how many values the longest run has.',
+      ['The values of a run may stand anywhere in the array. They do not have to be neighbours or in the right order.', 'A value that appears several times counts only once in a run.', 'A single value is a run of length 1.', 'If the array is empty, return 0.'],
+      'Your solution must run in O(n) time, where n is the length of the array.',
+    ],
+    input: [['nums', 'number[]', 'whole numbers in no special order; values may repeat']],
+    output: ['number', 'the length of the longest run'],
+    limits: ['0 ≤ nums.length ≤ 10⁵', '−10⁹ ≤ nums[i] ≤ 10⁹'],
+    fits: d => d.a.length <= 1e5 && d.a.every(v => Number.isInteger(v) && Math.abs(v) <= 1e9),
+    notes: [
+      'The values 1, 2, 3 and 4 are all in the array, so there is a run of 4. The values 100 and 200 have no neighbour and form runs of length 1.',
+      'Every value from 0 to 8 is in the array. That is a run of 9 values. The 0 appears twice but counts once.',
+      'The array is empty, so there is no run at all and the answer is 0.',
+    ],
+  },
   ask: 'In an unsorted array, find the length of the longest run of numbers that follow each other, such as 1, 2, 3, 4. The numbers can be anywhere in the array. It must run in O(n) time.',
   signals: ['Consecutive values, but O(n) is demanded, so sorting is not allowed.', 'You only need to ask "is this number present?" many times.'],
   hints: ['A set answers "is x present?" in one step. Which questions would you ask it to follow a run?', 'Counting a run from every number repeats work. From which single number of a run is it enough to count?', 'Put all numbers in a set. For each x whose x − 1 is not in the set, count upward while the next number is in the set. Keep the longest count.'],
@@ -49,6 +97,22 @@ DSA.problem({
 });
 DSA.problem({
   num: 347, anim: 'topk',
+  full: {
+    text: [
+      'You get an array of whole numbers called nums and a number k. Return the k different values that appear most often in the array.',
+      ['Return the values themselves, not how often they appear.', 'The k values may be returned in any order.', 'The answer is always clear: a tie never decides which value belongs to the best k. Two values inside the answer may appear equally often.'],
+      'Your solution must be faster than O(n log n), where n is the length of the array.',
+    ],
+    input: [['nums', 'number[]', 'whole numbers in no special order'], ['k', 'number', 'how many different values to return']],
+    output: ['number[]', 'the k most frequent values, in any order'],
+    limits: ['1 ≤ nums.length ≤ 10⁵', '−10⁴ ≤ nums[i] ≤ 10⁴', '1 ≤ k ≤ number of different values in nums', 'Only one set of k values is correct.'],
+    fits: d => { const n = [...new Set(d.a)].map(x => d.a.filter(y => y === x).length).sort((p, q) => q - p); return d.a.length >= 1 && d.a.length <= 1e5 && d.a.every(v => Number.isInteger(v) && Math.abs(v) <= 1e4) && d.k >= 1 && d.k <= n.length && (d.k === n.length || n[d.k - 1] > n[d.k]); },
+    notes: [
+      '1 appears 3 times, 2 appears 2 times and 3 appears once. The best two are 1 and 2.',
+      '4 and 6 both appear 3 times, while 5 and 7 appear once. k is 2, so both 4 and 6 are in the answer.',
+      'There is only one different value, and k is 1. So the answer is 5, returned in a list.',
+    ],
+  },
   ask: 'Return the k values that appear most often in an array. The order of the answer does not matter.',
   signals: ['"Most frequent" or "top k" by how often something appears.', 'They ask for better than O(n log n), so sorting all counts is not the goal.'],
   hints: ['First you need to know how often each value appears. Which structure gives that in one pass?', 'A count can never be larger than n. So the counts are small numbers, and small numbers can be array indexes.', 'Count with a map. Make n + 1 buckets and put each value into the bucket with its count as index. Read buckets from the highest index down until you have k values.'],
@@ -62,6 +126,27 @@ DSA.problem({
 });
 DSA.problem({
   num: 380, anim: 'rset',
+  full: {
+    text: [
+      'Write a class called RandomizedSet that stores a collection of whole numbers without duplicates. It can add a value, remove a value and return a random stored value.',
+      ['insert and remove also report whether they changed anything.', 'getRandom does not remove the value it returns. Every stored value must have the same chance to be returned.', 'getRandom is only called while at least one value is stored.'],
+      'Each of the three methods must take O(1) time on average, however many values are stored.',
+      'The result of getRandom can differ from run to run, so the examples list the values it may return.',
+    ],
+    methods: [
+      ['RandomizedSet()', 'creates an empty set'],
+      ['insert(x)', 'adds x and returns true; if x is already stored, changes nothing and returns false'],
+      ['remove(x)', 'takes x out and returns true; if x is not stored, changes nothing and returns false'],
+      ['getRandom()', 'returns one stored value, each with the same chance'],
+    ],
+    limits: ['−2³¹ ≤ x ≤ 2³¹ − 1', 'At most 2 × 10⁵ calls are made in total.', 'The set is not empty when getRandom is called.'],
+    fits: d => { const has = new Set(); d.ops.forEach(([m, x]) => (m === 'insert' ? has.add(x) : has.delete(x))); return d.ops.length < 2e5 && d.ops.every(([m, x]) => (m === 'insert' || m === 'remove') && Number.isInteger(x) && x >= -(2 ** 31) && x < 2 ** 31) && has.size > 0; },
+    notes: [
+      'After removing 5 and 1, the values 3 and 7 are stored. The last insert(3) returns false, because 3 is still there. getRandom returns 3 or 7, each with a chance of one half.',
+      '9, 4 and 6 go in, then 9 and 6 go out. Only 4 is left, so getRandom must return 4.',
+      'The first remove(4) works. The second one finds no 4 and returns false. After that, 4 can be inserted again, and it is the only stored value.',
+    ],
+  },
   ask: 'Design a set with three operations: insert a value, remove a value, and return a random value. Each must take O(1) time on average. Every stored value must be equally likely to be returned.',
   signals: ['A design question where every operation must be O(1).', 'Random pick needs positions, but search and delete need a hash map: two structures must work together.'],
   hints: ['A hash set gives fast insert and remove. Why can it not give a fair random value in one step?', 'An array gives a random value by index. Its weak point is deleting from the middle. From which place is deleting cheap?', 'Keep the values in an array and a map from value to its index. To remove, copy the last value into the hole, update its index in the map, then pop the array.'],
@@ -77,6 +162,21 @@ DSA.problem({
 // ---- Problems with their own code and animation.
 DSA.problem({
   num: 219,
+  full: {
+    text: [
+      'You get an array of whole numbers called nums and a number k. Decide whether the array holds the same value at two different positions that are close enough to each other.',
+      ['Close enough means that the difference of the two indexes is at most k. A difference of exactly k is allowed.', 'The two positions must be different. So when k is 0, the answer is always false.', 'One such pair is enough. If there is none, return false.'],
+    ],
+    input: [['nums', 'number[]', 'the values to look at'], ['k', 'number', 'the largest allowed difference between the two indexes']],
+    output: ['boolean', 'true if two equal values stand at most k apart, otherwise false'],
+    limits: ['1 ≤ nums.length ≤ 10⁵', '−10⁹ ≤ nums[i] ≤ 10⁹', '0 ≤ k ≤ 10⁵'],
+    fits: d => d.nums.length >= 1 && d.nums.length <= 1e5 && d.nums.every(v => Number.isInteger(v) && Math.abs(v) <= 1e9) && Number.isInteger(d.k) && d.k >= 0 && d.k <= 1e5,
+    notes: [
+      'Every value appears twice, but the two copies are always 3 positions apart. That is more than k = 2.',
+      'The two zeros stand at indexes 1 and 2. Their difference is 1, and k is 1.',
+      'The value 4 stands at indexes 0 and 3. The difference is 3, which is exactly k, so it is allowed.',
+    ],
+  },
   ask: 'Decide whether an array holds two equal values whose indexes are at most k apart. Return true or false.',
   signals: ['You look for a pair of equal values with a limit on how far apart they are.', 'For each value only its nearest earlier copy can matter.'],
   hints: ['Stand on one value. Which earlier copy of it is the best partner to test?', 'The closest earlier copy is the latest one. If that one is too far, every older copy is even farther.', 'Keep a map from value to its latest index. For each value, compare the current index with the stored one. Return true if the gap is at most k, otherwise store the current index.'],
@@ -127,6 +227,21 @@ DSA.problem({
 
 DSA.problem({
   num: 242,
+  full: {
+    text: [
+      'You get two strings called s and t. Decide whether t is an anagram of s. That is the case when you can put the letters of s in a new order and get exactly t.',
+      ['Every letter of s must be used, and each one exactly once. So both strings need the same letters, each the same number of times.', 'Strings of different lengths are never anagrams of each other.', 'A string is also an anagram of itself.'],
+    ],
+    input: [['s', 'string', 'the first word'], ['t', 'string', 'the second word']],
+    output: ['boolean', 'true if t is an anagram of s, otherwise false'],
+    limits: ['1 ≤ s.length, t.length ≤ 5 × 10⁴', 'Both strings use only the lowercase letters a to z.'],
+    fits: d => [d.s, d.t].every(w => w.length <= 5e4 && /^[a-z]+$/.test(w)),
+    notes: [
+      'Both words use one e, one i, one l, one n, one s and one t. Only the order is different.',
+      '"car" needs a c, but "rat" has none. And the t of "rat" would be left over.',
+      'Both strings use the letters a and b, but not equally often. "aab" has two a and one b, while "abb" has one a and two b.',
+    ],
+  },
   ask: 'Decide whether one string is an anagram of another. That means both use the same letters, each the same number of times, in any order. The strings hold lowercase letters only.',
   signals: ['Two things are equal if you ignore the order of their parts.', 'The alphabet is small and fixed, so a count per letter fits in a short array.'],
   hints: ['Order does not matter here. What is left of a word when you ignore the order of its letters?', 'Only how many times each letter appears. Two words are anagrams when these counts are equal for all 26 letters.', 'Return false if the lengths differ. Count the letters of the first string in an array of 26. For each letter of the second, return false if its count is 0, otherwise subtract 1.'],
@@ -184,6 +299,21 @@ DSA.problem({
 
 DSA.problem({
   num: 2352,
+  full: {
+    text: [
+      'You get a square grid of numbers: it has as many rows as columns. Compare every row with every column. Count the pairs of one row and one column that are equal.',
+      ['A row is read from left to right and a column from top to bottom.', 'They are equal when they hold the same values in the same order.', 'Each pair of a row number and a column number counts on its own. If two equal rows match the same column, that makes 2 pairs.', 'A row is only compared with columns, never with another row.'],
+    ],
+    input: [['grid', 'number[][]', 'the square grid, one inner array per row']],
+    output: ['number', 'how many pairs of a row and a column are equal'],
+    limits: ['1 ≤ n ≤ 200, where n is the number of rows and also of columns', '1 ≤ grid[r][c] ≤ 10⁵'],
+    fits: d => d.grid.length >= 1 && d.grid.length <= 200 && d.grid.every(r => r.length === d.grid.length && r.every(v => Number.isInteger(v) && v >= 1 && v <= 1e5)),
+    notes: [
+      'The last row is 2, 7, 7. The middle column, read from top to bottom, is also 2, 7, 7. No other row and column are equal.',
+      'The first row equals the first column: 3, 1, 2, 2. The last two rows are both 2, 4, 2, 2, and the third column is the same. That adds 2 pairs, so there are 3.',
+      'Both rows and both columns are 1, 1. Each of the 2 rows matches each of the 2 columns, which makes 4 pairs.',
+    ],
+  },
   ask: 'In a square grid of numbers, count the pairs of one row and one column that hold the same values in the same order.',
   signals: ['Whole rows and columns are compared, not single cells.', 'Many rows can be equal, so each equal one must be counted.'],
   hints: ['Comparing every row with every column cell by cell is O(n³). What could you prepare from the rows first?', 'Turn each row into one value that equal rows share. Then a map can tell how many rows look like a given column.', 'Join each row into a string and count the strings in a map. Build the same string for each column and add the count stored for it.'],
@@ -240,6 +370,21 @@ DSA.problem({
 
 DSA.problem({
   num: 217,
+  full: {
+    text: [
+      'You get an array of whole numbers called nums. Decide whether some value stands in it more than once.',
+      ['Return true as soon as at least one value appears two or more times. It does not matter which value it is or where its copies stand.', 'Return false if all values are different from each other.', 'An empty array or an array with a single value has no duplicate, so the answer is false.'],
+    ],
+    input: [['nums', 'number[]', 'whole numbers in no special order']],
+    output: ['boolean', 'true if a value appears at least twice, otherwise false'],
+    limits: ['0 ≤ nums.length ≤ 10⁵', '−10⁹ ≤ nums[i] ≤ 10⁹'],
+    fits: d => d.nums.length <= 1e5 && d.nums.every(v => Number.isInteger(v) && Math.abs(v) <= 1e9),
+    notes: [
+      'The value 8 stands at index 1 and again at index 4. One repeated value is enough.',
+      'The values 4, 9, 2 and 7 are all different, so nothing is repeated.',
+      'The array has only two values, and both are 6.',
+    ],
+  },
   ask: 'Decide whether any value appears more than once in an array. Return true if it does and false if all values are different.',
   signals: ['The only question is "have I met this value before?".', 'No order, position or count is needed, so a set is enough.'],
   hints: ['Comparing every pair is O(n²). What do you need to remember about the values you have passed?', 'Only which values they were. A set stores exactly that and answers "is it here?" in one step.', 'Walk the array with an empty set. If the current value is already in the set, return true. Otherwise add it. If the walk ends, return false.'],
@@ -289,6 +434,22 @@ DSA.problem({
 
 DSA.problem({
   num: 383,
+  full: {
+    text: [
+      'You want to write a note by cutting single letters out of a magazine. You get the text of the note, ransomNote, and all the letters of the magazine as one string, magazine.',
+      'Decide whether the magazine has enough letters for the whole note.',
+      ['Each letter in the magazine can be cut out and used only once. If the note needs a letter twice, the magazine must hold it at least twice.', 'The order of the letters in the magazine does not matter.', 'Letters of the magazine may be left over.'],
+    ],
+    input: [['ransomNote', 'string', 'the text you want to write'], ['magazine', 'string', 'the letters you may cut out']],
+    output: ['boolean', 'true if the note can be written, otherwise false'],
+    limits: ['1 ≤ ransomNote.length, magazine.length ≤ 10⁵', 'Both strings use only the lowercase letters a to z.'],
+    fits: d => [d.note, d.magazine].every(w => w.length <= 1e5 && /^[a-z]+$/.test(w)),
+    notes: [
+      'The note needs two a and one b. The magazine "baca" has exactly two a and one b, and the c is left over.',
+      'The note needs two b, but the magazine "acab" has only one.',
+      'The note needs an a, and the magazine holds only a b.',
+    ],
+  },
   ask: 'Decide whether a note can be written using only letters cut from a magazine. Each letter of the magazine can be used once. Both strings hold lowercase letters only.',
   signals: ['One string must be built from the letters of another, each used at most once.', 'Only how many of each letter matters, not where they are.'],
   hints: ['The order of the letters in the magazine does not matter. What about it does matter?', 'How many copies of each letter it has. The note needs, for every letter, no more copies than the magazine holds.', 'Count the magazine letters in an array of 26. For each letter of the note, return false if its count is 0. Otherwise subtract 1.'],

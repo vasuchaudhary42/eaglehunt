@@ -34,7 +34,22 @@ const pairWalk = (F, X, Y, o) => {
 
 DSA.problem({
   num: 205,
-  ask: 'Two strings have the same length. Decide whether you can turn the first into the second by replacing letters. Each letter must always become the same letter, and two different letters may not become the same one.',
+  full: {
+    text: [
+      'You get two strings of the same length called s and t. You may replace the characters of s by a fixed plan: the plan says for each character what it becomes. Decide whether some plan turns s into t.',
+      ['All copies of one character must become the same character.', 'Two different characters may not become the same character.', 'A character may stay as it is.', 'The order of the characters does not change. The first character of s becomes the first character of t, and so on.'],
+    ],
+    input: [['s', 'string', 'the string to change'], ['t', 'string', 'the string to reach; it is as long as s']],
+    output: ['boolean', 'true if such a plan exists, otherwise false'],
+    limits: ['1 ≤ s.length ≤ 5 × 10⁴', 't.length = s.length', 'The strings may hold any ASCII characters, so digits and signs are possible too.'],
+    fits: d => d.s.length >= 1 && d.s.length <= 5e4 && d.s.length === d.t.length && [...(d.s + d.t)].every(c => c.charCodeAt(0) < 128),
+    notes: [
+      'The plan is p to t, a to i, e to l and r to e. Both copies of p become t, and no two characters become the same one.',
+      'The first character says that b stays b. The third one would need d to become b as well, and two characters may not become the same one.',
+      'The first o would have to become a, and the second o would have to become r. One character cannot become two different ones.',
+    ],
+  },
+  ask: 'Two strings have the same length. Decide whether you can turn the first into the second by replacing characters. Each character must always become the same one, and two different characters may not become the same one.',
   signals: ['Two sequences must have the same shape, whatever the actual letters are.', 'The words "every a becomes the same b" and "no two share one" describe a one-to-one mapping.'],
   hints: ['Walk both strings together. The letters at one position form a pair. When can a new pair disagree with an earlier one?', 'A letter of s may meet a different partner than before. But a letter of t may also get claimed by a second letter of s.', 'Keep two maps, s to t and t to s. At each position, return false if either map already holds a different partner. Otherwise record the pair in both.'],
   idea: 'A valid replacement is a rule that works in both directions. The first map proves each letter of s has one partner. The second proves no letter of t is used by two letters of s. If no position breaks either map, the rule exists.',
@@ -79,6 +94,22 @@ DSA.problem({
 
 DSA.problem({
   num: 290,
+  full: {
+    text: [
+      'You get a string of letters called pattern and a sentence called s. The sentence is a list of words with one space between them. Decide whether the words follow the pattern.',
+      'The first letter belongs to the first word, the second letter to the second word, and so on. The words follow the pattern when all these rules hold:',
+      ['There are as many words as letters.', 'The same letter always stands for the same word.', 'Two different letters always stand for two different words.'],
+    ],
+    input: [['pattern', 'string', 'one letter for each word'], ['s', 'string', 'the words, with one space between two words']],
+    output: ['boolean', 'true if the words follow the pattern, otherwise false'],
+    limits: ['1 ≤ pattern.length ≤ 300', '1 ≤ s.length ≤ 3000', 'pattern and the words use only the lowercase letters a to z.', 's has no space at the start or the end, and never two spaces in a row.'],
+    fits: d => /^[a-z]{1,300}$/.test(d.pattern) && d.s.length <= 3000 && /^[a-z]+( [a-z]+)*$/.test(d.s),
+    notes: [
+      'The letter a stands for "dog" at both places, and b stands for "cat" at both places.',
+      'a and b are different letters, but both would stand for "dog". That is not allowed.',
+      'The pattern has 3 letters, but the sentence has only 2 words. The last letter has no word.',
+    ],
+  },
   ask: 'You get a pattern of letters and a sentence of words separated by single spaces. Decide whether the words follow the pattern: the same letter always stands for the same word, and different letters stand for different words.',
   signals: ['Letters on one side and words on the other must pair up position by position.', 'The pairing must hold in both directions, which means a one-to-one mapping.'],
   hints: ['Cut the sentence into words. What must be true about the number of words before anything else?', 'Pair letter number i with word number i. A letter must keep its word, and a word must keep its letter.', 'Split the sentence and compare the lengths. Then keep two maps, letter to word and word to letter. Return false when either map holds a different partner.'],
@@ -114,7 +145,7 @@ DSA.problem({
     const m = r < 0.6 ? 1 + Math.floor(Math.random() * 5) : n;
     return { pattern, s: Array.from({ length: m }, () => pick(w)).join(' ') };
   },
-  tests: [[{ pattern: 'abba', s: 'dog cat cat dog' }, true], [{ pattern: 'abba', s: 'dog cat cat fish' }, false], [{ pattern: 'aaaa', s: 'dog cat cat dog' }, false], [{ pattern: 'abba', s: 'dog dog dog dog' }, false], [{ pattern: 'a', s: 'dog' }, true], [{ pattern: 'aaa', s: 'dog dog' }, false], [{ pattern: 'ab', s: 'constructor toString' }, true]],
+  tests: [[{ pattern: 'abba', s: 'dog cat cat dog' }, true], [{ pattern: 'abba', s: 'dog cat cat fish' }, false], [{ pattern: 'aaaa', s: 'dog cat cat dog' }, false], [{ pattern: 'abba', s: 'dog dog dog dog' }, false], [{ pattern: 'a', s: 'dog' }, true], [{ pattern: 'aaa', s: 'dog dog' }, false], [{ pattern: 'ab', s: 'constructor dog' }, true]],
   // Slow and independent: turn both sides into "index of first appearance" shapes and compare them.
   brute: d => { const ws = d.s.split(' '), ls = d.pattern.split(''); const shape = list => list.map(x => list.indexOf(x)).join(','); return ws.length === ls.length && shape(ws) === shape(ls); },
   run(d) {
@@ -134,6 +165,22 @@ DSA.problem({
 
 DSA.problem({
   num: 36,
+  full: {
+    text: [
+      'You get a Sudoku board with 9 rows and 9 columns. Some cells hold a digit from 1 to 9, and the others are empty. Decide whether the digits on the board follow the rules so far:',
+      ['No digit appears twice in the same row.', 'No digit appears twice in the same column.', 'No digit appears twice in the same box. The 9 boxes have 3 × 3 cells and cover the board without overlap. The first box holds rows 0 to 2 and columns 0 to 2.'],
+      'Only the digits that are already there count. Empty cells never break a rule. The board does not need to have a solution, and you do not have to fill anything in.',
+    ],
+    input: [['board', 'string[]', 'the 9 rows from top to bottom, each a string of 9 characters; a dot means an empty cell']],
+    output: ['boolean', 'true if no rule is broken, otherwise false'],
+    limits: ['The board has exactly 9 rows, and every row has exactly 9 characters.', 'Every character is a digit from 1 to 9 or a dot.'],
+    fits: d => d.board.length === 9 && d.board.every(r => /^[1-9.]{9}$/.test(r)),
+    notes: [
+      'The digit 7 stands in row 4, column 6 and in row 5, column 7, counted from 0. The rows and columns are different, but both cells lie in the same box, the right one in the middle.',
+      'The digit 5 stands on the board nine times. Each one has its own row, its own column and its own box, so no rule is broken.',
+      'The first column holds the digit 8 twice, in row 0 and in row 3. These cells are in different rows and boxes, but one broken rule is enough.',
+    ],
+  },
   ask: 'A 9 × 9 Sudoku board is partly filled with digits. Decide whether it is valid so far. No digit may repeat in a row, in a column or in one of the nine 3 × 3 boxes. Empty cells are ignored.',
   signals: ['Every item belongs to several groups at once, and no group may hold a repeat.', 'You only check the rules. You do not have to solve the puzzle.'],
   hints: ['Each filled cell sits in exactly three groups. Which three?', 'One pass is enough if you remember what each row, each column and each box has seen so far.', 'Keep 9 sets for rows, 9 for columns and 9 for boxes. The box number is floor(r / 3) × 3 + floor(c / 3). A digit already in one of its three sets means false.'],
@@ -241,6 +288,22 @@ DSA.problem({
 
 DSA.problem({
   num: 2215,
+  full: {
+    text: [
+      'You get two arrays of whole numbers, nums1 and nums2. Return two lists:',
+      ['The first list holds every value that is in nums1 but not in nums2.', 'The second list holds every value that is in nums2 but not in nums1.'],
+      'A value stands at most once in a list, even if the array holds it several times. The values inside each list may come in any order. But the list for nums1 must come first. A list can be empty.',
+    ],
+    input: [['nums1', 'number[]', 'the first array; values may repeat'], ['nums2', 'number[]', 'the second array; values may repeat']],
+    output: ['number[][]', 'exactly two lists: the values only in nums1, then the values only in nums2'],
+    limits: ['1 ≤ nums1.length, nums2.length ≤ 1000', '−1000 ≤ every value ≤ 1000'],
+    fits: d => [d.nums1, d.nums2].every(a => a.length >= 1 && a.length <= 1000 && a.every(v => Number.isInteger(v) && Math.abs(v) <= 1000)),
+    notes: [
+      'The arrays share the value 2. So 1 and 3 are only in nums1, and 4 and 6 are only in nums2. The 3 appears twice but is listed once.',
+      '1 and 2 are in both arrays. Only 3 is left for the first list, and nothing is left for the second.',
+      'Both arrays hold only the value 5. How often it appears does not matter, so both lists are empty.',
+    ],
+  },
   ask: 'Given two arrays of numbers, return two lists. The first holds the different values that are in the first array but not in the second. The second list holds the opposite. A value appears at most once in each list.',
   signals: ['The question is about which values each collection holds, not about order or how often.', 'You need a fast "is this value in the other array?" check, many times.'],
   hints: ['Repeats do not matter here. Which structure throws repeats away for you?', 'Turn each array into a set. Then one question per value is enough: does the other set have it?', 'Build set1 and set2. Walk set1 and keep the values that set2 lacks. Walk set2 and keep the values that set1 lacks.'],
@@ -298,6 +361,21 @@ DSA.problem({
 
 DSA.problem({
   num: 1207,
+  full: {
+    text: [
+      'You get an array of whole numbers called arr. For each different value, look at how many times it appears in the array. Decide whether all these counts are different from each other.',
+      ['Return true if no two different values appear the same number of times.', 'Return false if at least two different values have the same count.', 'If the array holds only one different value, there is nothing to compare, so the answer is true.'],
+    ],
+    input: [['arr', 'number[]', 'whole numbers in no special order']],
+    output: ['boolean', 'true if every value has its own count, otherwise false'],
+    limits: ['1 ≤ arr.length ≤ 1000', '−1000 ≤ arr[i] ≤ 1000'],
+    fits: d => d.arr.length >= 1 && d.arr.length <= 1000 && d.arr.every(v => Number.isInteger(v) && Math.abs(v) <= 1000),
+    notes: [
+      '1 appears 3 times, 2 appears 2 times and 3 appears once. The counts 3, 2 and 1 are all different.',
+      '4 and 7 both appear 2 times, so two values share a count.',
+      'Only the value 3 is in the array. Its count has nothing to be equal to.',
+    ],
+  },
   ask: 'Count how many times each value appears in an array. Return true if all these counts are different from each other, and false if two values appear the same number of times.',
   signals: ['The answer depends only on how often each value appears, not on where.', 'After counting, the question is "are these numbers all different?", which a set answers.'],
   hints: ['Forget the positions. Which numbers does the question really compare?', 'First count each value with a map. Then look only at the counts and ask whether any count repeats.', 'Count with a map. Put each count into a set. If a count is already in the set, return false. If all go in, return true.'],
@@ -356,6 +434,23 @@ DSA.problem({
 
 DSA.problem({
   num: 1657,
+  full: {
+    text: [
+      'You get two words, word1 and word2. You may change word1 with two kinds of moves:',
+      ['Pick two positions and let their letters change places. For example, "train" can become "nrait".', 'Pick two letters that are both in the word and exchange them everywhere. Every copy of the first becomes the second, and every copy of the second becomes the first. For example, with a and n, "banana" becomes "bnanan".'],
+      'You may use each kind as often as you like, in any order, or not at all. Decide whether word1 can become equal to word2.',
+      'No move can add a letter, remove a letter or bring in a letter that is not yet in the word.',
+    ],
+    input: [['word1', 'string', 'the word to change'], ['word2', 'string', 'the word to reach']],
+    output: ['boolean', 'true if word1 can become word2, otherwise false'],
+    limits: ['1 ≤ word1.length, word2.length ≤ 10⁵', 'Both words use only the lowercase letters a to z. Their lengths may differ.'],
+    fits: d => [d.word1, d.word2].every(w => w.length <= 1e5 && /^[a-z]+$/.test(w)),
+    notes: [
+      'Exchange a and c everywhere: "cabbba" becomes "acbbbc". Then exchange b and c: it becomes "abcccb". Now change the places of the letters until it reads "abbccc".',
+      '"aabb" has two copies of each letter. New places do not change that, and neither does exchanging a and b. So a word with one a and three b cannot be reached.',
+      '"ccd" needs the letters c and d, but "aab" has neither. A move can only use letters that are already in the word.',
+    ],
+  },
   ask: 'You may change a word in two ways, as often as you like. Swap any two of its letters. Or pick two letters it contains and exchange them everywhere. Decide whether the first word can become the second.',
   signals: ['The allowed moves let you reorder freely, so positions do not matter at all.', 'Moves act on whole letters at once, so think about letter counts, not single characters.'],
   hints: ['The first move lets you reach any order. So what is left to describe a word?', 'Only its letter counts are left. The second move hands the count of one letter to another letter, but creates no new letter.', 'Count the letters of both words. They must use the same set of letters. Then sort the two lists of counts and compare them.'],
