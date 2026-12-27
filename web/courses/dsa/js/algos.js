@@ -309,26 +309,32 @@ ALG.push({ id: 'floydll', topic: 'll', name: 'Cycle detection and cycle start', 
 // ---------- backtracking ----------
 ALG.push({ id: 'subsets', topic: 'bt', name: 'Subsets: include or exclude', lc: 78,
   code: ['function subsets(a) {', '  const out = [], path = [];', '  const go = i => {', '    if (i === a.length) { out.push([...path]); return; }', '    path.push(a[i]); go(i + 1); path.pop();   // include a[i]', '    go(i + 1);                                // exclude a[i]', '  };', '  go(0);', '  return out;', '}'],
-  presets: [{ a: [1, 2, 3] }, { a: [4, 5] }], gen: () => ({ a: R(3, 1, 9) }),
+  presets: [{ a: [1, 2, 3] }, { a: [4, 5] }, { a: [] }], gen: () => ({ a: R(3, 1, 9) }),
   run(d) { const a = d.a, F = [], s = rec(F), out = [], path = [], calls = [];
-    const show = i => [A('a', a, { cls: x => x < i ? 'pre' : '', ptrs: i <= a.length ? [{ n: 'i', i: Math.min(i, a.length - 1), c: 'p1' }] : [] }), L('call stack (depth: decision so far)', calls.slice(), 'stack'), L('path', path), L('results', out.map(x => `[${x.join(',')}]`))];
-    s(2, 'Each element is either in or out: a binary decision tree with 2ⁿ leaves. Every leaf is one subset.', show(0), []);
+    const show = i => [A('a', a, { cls: x => x < i ? 'pre' : '', ptrs: i < a.length ? [{ n: 'i', i, c: 'p1' }] : [] }), L('call stack (newest call on top)', calls.slice(), 'stack'), L('path', path), L('results', out.map(x => `[${x.join(',')}]`))];
+    const P = () => `[${path.join(', ')}]`;
+    s(2, `Every number is either in or out of a subset. Answer that for each number, and one subset is ready. ${a.length} numbers give ${2 ** a.length} lists of answers.`, show(0), [['n', a.length]]);
     const go = i => { calls.push(`go(${i})  path=[${path.join(',')}]`);
-      if (i === a.length) { out.push([...path]); s(4, `i = n: record [${path.join(', ')}]. Copy it, or later pops would change it.`, show(i), [['depth', i], ['subsets', out.length]]); calls.pop(); return; }
-      path.push(a[i]); s(5, `Choose: include ${a[i]}.`, show(i), [['depth', i]]); go(i + 1); path.pop(); s(5, `Unchoose: remove ${a[i]} again.`, show(i), [['depth', i]]);
-      s(6, `Now the branch without ${a[i]}.`, show(i), [['depth', i]]); go(i + 1); calls.pop(); };
-    go(0); s(9, `${out.length} subsets = 2^${a.length}. O(n · 2ⁿ) including the copies.`, show(a.length + 1), [], { end: true }); F.res = out; return F; },
+      if (i === a.length) { out.push([...path]); s(4, `i = ${i}: every number has its answer. Save a copy of ${P()}. A copy, because the path will change again.`, show(i), [['i', i], ['subsets', out.length]]); calls.pop(); return; }
+      path.push(a[i]); s(5, `Take ${a[i]}: the path is ${P()}. ${i + 1 < a.length ? `go(${i + 1}) now decides about ${a[i + 1]}` : 'That was the last number'}.`, show(i), [['i', i]]); go(i + 1); path.pop();
+      s(5, `Back from go(${i + 1}). Take ${a[i]} out again: the path is ${P()}, as it was before ${a[i]} was added.`, show(i), [['i', i]], i === a.length - 1 ? { ask: { q: `[${path.concat(a[i]).join(', ')}] is saved and the call has returned. What happens next?`, right: `Remove ${a[i]}, then go on without it`, wrong: [`Empty the path and start again without ${a[0]}`, 'Go back to the first number and take it again'] } } : {});
+      const later = a.length - 1 - i;
+      s(6, `Leave ${a[i]} out. go(${i + 1}) runs with the path ${P()}.`, show(i), [['i', i]], later === 1 ? { ask: { q: `The path is ${P()}, ${a[i]} is left out, and only ${a[i + 1]} is still open. How many subsets will this call save?`, right: '2: with the last number and without it', wrong: ['1: the path as it is now', `${2 ** a.length}: all subsets of the input`] } } : {}); go(i + 1); calls.pop(); };
+    go(0); s(9, a.length ? `${out.length} subsets: ${a.map(() => 2).join(' × ')} = ${out.length}, two answers for each number.` : 'No numbers means no choice to make. The one subset is the empty one, so the answer is [[]] and not [].', show(a.length), [['subsets', out.length]], { end: true }); F.res = out; return F; },
   check: (d, F, T) => JSON.stringify(F.res) === JSON.stringify(T.subsets(d.a)) });
 ALG.push({ id: 'combsum', topic: 'bt', name: 'Combination sum with pruning', lc: 39,
   code: ['function combinationSum(c, target) {', '  c.sort((x, y) => x - y); const out = [], path = [];', '  const go = (start, rem) => {', '    if (rem === 0) { out.push([...path]); return; }', '    for (let i = start; i < c.length && c[i] <= rem; i++) {   // prune', '      path.push(c[i]); go(i, rem - c[i]); path.pop();        // i, not i + 1: reuse allowed', '    }', '  };', '  go(0, target);', '  return out;', '}'],
-  presets: [{ c: [2, 3, 6, 7], t: 7 }, { c: [2, 3, 5], t: 8 }], gen: () => ({ c: [...new Set(R(3, 2, 6))], t: R(1, 5, 10)[0] }),
+  presets: [{ c: [2, 3, 6, 7], t: 7 }, { c: [2, 3, 5], t: 8 }, { c: [5, 3], t: 4 }], gen: () => ({ c: [...new Set(R(3, 2, 6))], t: R(1, 5, 10)[0] }),
   run(d) { const c = d.c.slice().sort((x, y) => x - y), F = [], s = rec(F), out = [], path = [];
     const show = (i, rem) => [A('candidates (sorted)', c, { cls: x => x === i ? 'on' : rem !== undefined && c[x] > rem ? 'out' : '' }), L('path', path), L('results', out.map(x => `[${x.join(',')}]`))];
-    s(2, 'Sort first. A start index stops the same combination appearing in different orders; sorting lets the loop stop as soon as a candidate is bigger than what is left.', show(-1), [['target', d.t]]);
-    const go = (start, rem) => { if (rem === 0) { out.push([...path]); s(4, `Remaining is 0: record [${path.join(', ')}].`, show(-1, rem), [['rem', rem]]); return; }
-      for (let i = start; i < c.length; i++) { if (c[i] > rem) { s(5, `${c[i]} > remaining ${rem}: every later candidate is larger too, so stop the loop here (pruning).`, show(i, rem), [['rem', rem]]); break; }
-        path.push(c[i]); s(6, `Take ${c[i]}; remaining ${rem - c[i]}. Recurse with start = ${i}, so ${c[i]} can be reused.`, show(i, rem - c[i]), [['rem', rem - c[i]]]); go(i, rem - c[i]); path.pop(); s(6, `Back out: remove ${c[i]}.`, show(i, rem), [['rem', rem]]); } };
-    go(0, d.t); s(10, `${out.length} combination(s).`, show(-1), [], { end: true }); F.res = out; return F; },
+    const P = () => `[${path.join(', ')}]`; let stops = 0;
+    s(2, `Sort first: [${c.join(', ')}]. In rising order, one candidate that is too big proves that all later ones are too big.`, show(-1), [['target', d.t]]);
+    const go = (start, rem) => { if (rem === 0) { out.push([...path]); s(4, `Nothing is missing any more: ${path.join(' + ')} = ${d.t}. Save a copy of ${P()}.`, show(-1, rem), [['start', start], ['rem', rem]]); return; }
+      for (let i = start; i < c.length; i++) { if (c[i] > rem) { s(5, `The path is ${P()} and ${rem} is missing. ${c[i]} is bigger than ${rem}${i < c.length - 1 ? ', and so is every later candidate' : ''}. Stop this loop.`, show(i, rem), [['start', start], ['i', i], ['rem', rem]], i > start && i < c.length - 1 && !stops++ ? { ask: { q: `The path is ${P()}, ${rem} is missing, and the next candidate is ${c[i]}. What happens?`, right: 'The loop stops, later candidates are too big as well', wrong: [`${c[i]} is skipped and the loop tries ${c[i + 1]}`, 'The path is saved, because nothing more fits'] } } : {}); break; }
+        path.push(c[i]); const left = rem - c[i];
+        s(6, `Take ${c[i]}: the path is ${P()} and ${left ? `${left} is still missing. The next call starts at index ${i} again, so ${c[i]} may come once more` : 'nothing is missing'}.`, show(i, left), [['start', start], ['i', i], ['rem', left]], path.length === 2 && i === start && i < c.length - 1 ? { ask: { q: `${path[0]} was just taken and ${rem} is missing. Which candidate does the next call try first?`, right: `${c[i]} again, because reuse is allowed`, wrong: [`${c[i + 1]}, the one after it`, `${c[c.length - 1]}, the biggest one`] } } : {});
+        go(i, left); path.pop(); s(6, `Back from that call. Remove ${c[i]}: the path is ${P()} and ${rem} is missing again.`, show(i, rem), [['start', start], ['i', i], ['rem', rem]]); } };
+    go(0, d.t); s(10, out.length ? `${out.length} group${out.length === 1 ? '' : 's'} with sum ${d.t}: ${out.map(x => `[${x.join(', ')}]`).join(', ')}.` : `No group adds up to ${d.t}, so the answer is an empty list.`, show(-1), [['groups', out.length]], { end: true }); F.res = out; return F; },
   check: (d, F, T) => JSON.stringify(F.res) === JSON.stringify(T.combinationSum(d.c, d.t)) });
 
 
@@ -855,24 +861,35 @@ push({ topic: 'll', si: 2, id: 'nthend', name: 'Remove the n-th node from the en
 // ---------- backtracking ----------
 push({ topic: 'bt', si: 1, id: 'perm', name: 'Permutations (choose any unused)', lc: 46,
   code: ['function permute(a) {', '  const out = [], path = [], used = new Array(a.length).fill(false);', '  const go = () => {', '    if (path.length === a.length) { out.push([...path]); return; }', '    for (let i = 0; i < a.length; i++) {', '      if (used[i]) continue;', '      used[i] = true; path.push(a[i]);   // choose', '      go();                              // explore', '      path.pop(); used[i] = false;       // unchoose', '    }', '  };', '  go();', '  return out;', '}'],
-  presets: [{ a: [1, 2, 3] }, { a: [5, 7] }], gen: () => ({ a: [...new Set(R(3, 1, 9))] }),
+  presets: [{ a: [1, 2, 3] }, { a: [5, 7] }, { a: [4] }], gen: () => ({ a: [...new Set(R(3, 1, 9))] }),
   run(d) { const a = d.a, F = [], s = rec(F), out = [], path = [], used = new Array(a.length).fill(false);
     const show = i => [A('a (violet = used in the current path)', a, { cls: k => k === i ? 'on' : used[k] ? 'sel' : '' }), L('path', path), L('results', out.map(x => `[${x.join(',')}]`))];
-    s(2, `Each level of the recursion picks one unused value. n choices, then n − 1, …: n! = ${[1, 1, 2, 6, 24][a.length]} leaves.`, show(-1), []);
-    const go = () => { if (path.length === a.length) { out.push([...path]); s(4, `Full length: record [${path.join(', ')}].`, show(-1), [['results', out.length]]); return; }
-      for (let i = 0; i < a.length; i++) { if (used[i]) continue; used[i] = true; path.push(a[i]); s(7, `Choose ${a[i]} (depth ${path.length}).`, show(i), []); go(); path.pop(); used[i] = false; s(9, `Unchoose ${a[i]}: it is free again for the next branch.`, show(i), []); } };
-    go(); s(13, `${out.length} permutations. O(n · n!).`, show(-1), [], { end: true }); F.res = out; return F; },
+    const P = () => `[${path.join(', ')}]`, vars = i => [['place', path.length + 1], ['i', i]];
+    s(2, `Each call fills one place with a number that is still free. That gives ${a.map((_, i) => a.length - i).join(' × ')} = ${[1, 1, 2, 6, 24][a.length]} ordering${a.length > 1 ? 's' : ''}.`, show(-1), [['n', a.length]]);
+    const go = () => { if (path.length === a.length) { out.push([...path]); s(4, `All ${a.length} place${a.length > 1 ? 's are' : ' is'} filled. Save a copy of ${P()}.`, show(-1), [['results', out.length]]); return; }
+      for (let i = 0; i < a.length; i++) { if (used[i]) continue;
+        const was = path.length ? a.indexOf(path[path.length - 1]) : -1, before = P(), v = vars(i), back = i < was && was + 1 < a.length;
+        used[i] = true; path.push(a[i]);
+        s(7, `Put ${a[i]} in place ${path.length}: the path is ${P()}.${i < was ? ` Index ${i} is left of the last choice, and that is allowed here.` : ''}`, show(i), v, back ? { ask: { q: `The path is ${before}. Which number does the loop try first for the next place?`, right: `${a[i]}, because the loop starts at index 0 again`, wrong: [`${a[was + 1]}, because it comes after ${a[was]} in the array`, `${a[was]}, because it was used last`] } } : {});
+        go(); path.pop(); used[i] = false;
+        const more = a.some((_, k) => k > i && !used[k]);
+        s(9, `Take ${a[i]} out of place ${path.length + 1}, so it is free again. The path is ${P()}. ${more ? 'The loop goes on with the next free number.' : 'No free number is left in this loop, so this call ends.'}`, show(i), v); } };
+    go(); s(13, `${out.length === 1 ? 'Only 1 ordering is' : `All ${out.length} orderings are`} found, and none was built twice.`, show(-1), [['results', out.length]], { end: true }); F.res = out; return F; },
   check: (d, F, T) => JSON.stringify(F.res) === JSON.stringify(T.permute(d.a)) });
 push({ topic: 'bt', si: 3, id: 'subdup', name: 'Subsets II (skip duplicate siblings)', lc: 90,
   code: ['function subsetsWithDup(a) {', '  a.sort((x, y) => x - y); const out = [], path = [];', '  const go = start => {', '    out.push([...path]);                         // every node is a subset', '    for (let i = start; i < a.length; i++) {', '      if (i > start && a[i] === a[i - 1]) continue;   // same value, same branch', '      path.push(a[i]); go(i + 1); path.pop();', '    }', '  };', '  go(0);', '  return out;', '}'],
-  presets: [{ a: [1, 2, 2] }, { a: [4, 4, 4, 1] }], gen: () => ({ a: R(4, 1, 3) }),
+  presets: [{ a: [1, 2, 2] }, { a: [4, 4, 4, 1] }, { a: [5, 5] }], gen: () => ({ a: R(4, 1, 3) }),
   run(d) { const a = d.a.slice().sort((x, y) => x - y), F = [], s = rec(F), out = [], path = [];
     const show = (i, st) => [A('a (sorted)', a, { cls: k => k === i ? 'on' : st !== undefined && k < st ? 'out' : '' }), L('path', path), L('subsets', out.map(x => `[${x.join(',')}]`))];
-    s(2, 'Sort so equal values sit together. At one depth, taking the second copy of a value would rebuild exactly the branch the first copy already built, so skip it.', show(-1), []);
-    const go = st => { out.push([...path]); s(4, `Record [${path.join(', ')}].`, show(-1, st), []);
-      for (let i = st; i < a.length; i++) { if (i > st && a[i] === a[i - 1]) { s(6, `a[${i}] = ${a[i]} equals the previous sibling: skip. (i > start, not i > 0, so a value can still be used deeper.)`, show(i, st), []); continue; }
-        path.push(a[i]); s(7, `Choose ${a[i]}.`, show(i, st), []); go(i + 1); path.pop(); } };
-    go(0); s(11, `${out.length} unique subsets.`, show(-1), [], { end: true }); F.res = out; return F; },
+    const P = () => `[${path.join(', ')}]`;
+    s(2, `Sort: [${a.join(', ')}]. Equal values are neighbours now, so a repeated choice is easy to see.`, show(-1), [['n', a.length]]);
+    const go = st => { out.push([...path]); s(4, `Every path is a subset. Save a copy of ${P()}. ${st < a.length ? `Now try to add a number from index ${st} on.` : 'No number is left to add.'}`, show(-1, st), [['start', st], ['subsets', out.length]]);
+      for (let i = st; i < a.length; i++) { const vars = [['start', st], ['i', i]];
+        if (i > st && a[i] === a[i - 1]) { s(6, `Index ${i} holds ${a[i]} again. This loop has already added ${a[i]} to ${P()}, so the same subsets would come out. Skip it.`, show(i, st), vars); continue; }
+        const twin = i > 0 && a[i] === a[i - 1], before = P(); path.push(a[i]);
+        s(7, `Add a[${i}] = ${a[i]}: the path is ${P()}.${twin ? ` It equals a[${i - 1}], but it is the first choice of this loop, so it is a new subset.` : ''}`, show(i, st), vars, twin ? { ask: { q: `The path is ${before}. This loop starts at index ${i}, which holds another ${a[i]}. What happens?`, right: 'It is added: this loop has not tried it yet', wrong: ['It is skipped: it equals the value on its left', 'The loop stops: no new value is left'] } } : {});
+        go(i + 1); path.pop(); s(7, `Back from the call. Remove a[${i}] = ${a[i]}, so the path is ${P()} again.`, show(i, st), vars); } };
+    go(0); s(11, `${out.length} different subsets.${out.length < 2 ** a.length ? ` Without the skip there would be ${2 ** a.length}, and some of them would be equal.` : ' No value repeats here, so nothing was skipped.'}`, show(-1), [['subsets', out.length]], { end: true }); F.res = out; return F; },
   check: d => F => { const set = new Set(); const a = d.a.slice().sort((x, y) => x - y); for (let m = 0; m < 1 << a.length; m++) set.add(a.filter((_, i) => m >> i & 1).join(',')); return F.res.length === set.size && new Set(F.res.map(x => x.join(','))).size === set.size; } });
 push({ topic: 'bt', si: 4, id: 'queens', name: 'N-Queens (constraint backtracking)', lc: 51,
   code: ['function solveNQueens(n) {', '  const cols = new Set(), d1 = new Set(), d2 = new Set(), qs = [], boards = [];', '  const place = r => {', "    if (r === n) { boards.push(qs.map(c => '.'.repeat(c) + 'Q' + '.'.repeat(n - c - 1))); return; }", '    for (let c = 0; c < n; c++) {', '      if (cols.has(c) || d1.has(r - c) || d2.has(r + c)) continue;   // attacked', '      cols.add(c); d1.add(r - c); d2.add(r + c); qs.push(c);', '      place(r + 1);', '      cols.delete(c); d1.delete(r - c); d2.delete(r + c); qs.pop();', '    }', '  };', '  place(0);', '  return boards;', '}'],

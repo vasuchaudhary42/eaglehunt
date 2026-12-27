@@ -45,7 +45,7 @@ DSA.problem({
   steps: ['Sort the candidates.', 'Recurse with a start index and the remaining amount.', 'If the remaining amount is 0, save a copy of the path and return.', 'Loop i from start. Stop the loop when the candidate at i is bigger than the remaining amount.', 'Add the candidate, recurse with the same i and a smaller amount, then remove it.'],
   key: 'Pick numbers in sorted order, and allow the same number again.',
   recap: ['Sort the numbers: this makes it possible to stop early.', 'Pick a number: subtract it from the amount and go deeper. The same number may be picked again.', 'Never pick an earlier number: this keeps out the same group in another order.', 'Amount is 0: save a copy. Number is bigger than the amount: stop this loop.'],
-  cx: 'Exponential time: about O(n^(t/m)), where t is the target and m is the smallest candidate. O(t/m) extra space for the path and the stack.',
+  cx: 'Exponential time, at most about O(n^(t/m)): a path has at most t/m numbers, and each place has up to n choices. Here t is the target and m the smallest candidate. O(t/m) extra space for the path and the stack.',
   traps: ['Recursing with i + 1. That forbids reuse and solves a different problem.', 'Starting each loop from 0. The same group then appears in every order.', 'Stopping early without sorting first. A smaller candidate may still come later.'],
   follow: 'If only the number of groups is asked, it becomes a dynamic programming problem like Coin Change II. If each number may be used once and the input has repeats, it is 40.',
 });
@@ -59,7 +59,7 @@ DSA.problem({
   key: 'Sort, and never start two branches at the same place with the same value.',
   recap: ['Sort the numbers: equal values stand together.', 'Save the list at every call: each call is one subset.', 'Try each number that comes after: add it, go deeper, remove it.', 'Same value as the one just tried in this loop: skip it.'],
   cx: 'O(n × 2ⁿ) time in the worst case, plus O(n log n) for the sort. O(n) extra space for the path and the stack.',
-  traps: ['Writing i > 0 where i > start is needed. That also blocks the second copy in deeper calls, so [2, 2] is lost.', 'Forgetting to sort. Equal values are then not neighbours and the skip misses them.', 'Removing duplicates afterwards with a set of strings. It works but does far more work than needed.'],
+  traps: ['Writing i > 0 where i > start is needed. That also blocks the second copy in deeper calls, so [2, 2] is lost.', 'Forgetting to sort. Equal values are then not neighbours and the skip misses them.', 'Removing repeats with a set of strings but without sorting. From [1, 2, 1] the set keeps both "1,2" and "2,1", although they are the same subset.'],
   follow: 'The same skip rule solves 40 Combination Sum II. They may ask you to explain the difference between i > start and i > 0 with a small example such as 1, 2, 2.',
 });
 
@@ -97,13 +97,13 @@ DSA.problem({
     '}',
   ],
   call: (f, d) => f(d.nums),
-  presets: [{ nums: [1, 1, 2] }, { nums: [2, 1, 2, 1] }, { nums: [3, 3, 3] }],
+  presets: [{ nums: [1, 1, 2] }, { nums: [2, 1, 2] }, { nums: [3, 3, 3] }],
   gen: () => ({ nums: R(1 + Math.floor(Math.random() * 4), 1, 3) }),
   tests: [[{ nums: [1] }, [[1]]], [{ nums: [1, 1, 2] }, [[1, 1, 2], [1, 2, 1], [2, 1, 1]]], [{ nums: [2, 2] }, [[2, 2]]], [{ nums: [3, 1, 2] }, [[1, 2, 3], [1, 3, 2], [2, 1, 3], [2, 3, 1], [3, 1, 2], [3, 2, 1]]], [{ nums: [0, 1, 0] }, [[0, 0, 1], [0, 1, 0], [1, 0, 0]]]],
   // Slow and independent: insert each value at every position of every shorter ordering, then drop repeats with a set.
   brute: d => { let all = [[]]; for (const v of d.nums) { const next = []; for (const p of all) for (let k = 0; k <= p.length; k++) next.push(p.slice(0, k).concat([v], p.slice(k))); all = next; } const seen = new Set(); return all.filter(p => { const key = p.join(','); if (seen.has(key)) return false; seen.add(key); return true; }).sort(lex); },
   run(d) {
-    const a = d.nums.slice().sort((x, y) => x - y), n = a.length, F = [], s = rec(F), out = [], path = [], used = new Array(n).fill(false); let asks = 0;
+    const a = d.nums.slice().sort((x, y) => x - y), n = a.length, F = [], s = rec(F), out = [], path = [], used = new Array(n).fill(false); let skips = 0;
     const show = i => [A('nums, sorted (violet = in the path)', a, { cls: k => (k === i ? 'on' : used[k] ? 'sel' : ''), ptrs: i >= 0 ? [{ n: 'i', i, c: 'p1' }] : [] }), L('path', path), results(out)];
     s(2, `Sort first: ${fmt(a)}. Equal values are neighbours now, so a repeated choice is easy to see.`, show(-1), []);
     const go = () => {
@@ -111,7 +111,7 @@ DSA.problem({
       for (let i = 0; i < n; i++) {
         if (used[i]) continue;
         const twin = i > 0 && a[i] === a[i - 1], skip = twin && !used[i - 1];
-        const ask = twin && asks++ < 4 ? { ask: { q: `Index ${i} holds ${a[i]}, the same value as index ${i - 1}. Index ${i - 1} is ${skip ? 'not in the path' : 'in the path'}. What happens?`, right: skip ? `Skip index ${i}` : `Choose index ${i}`, wrong: [skip ? `Choose index ${i}` : `Skip index ${i}`, 'Stop the whole loop'] } } : {};
+        const ask = twin && (!skip || skips++) ? { ask: { q: `Index ${i} holds ${a[i]}, the same value as index ${i - 1}. Index ${i - 1} is ${skip ? 'not in the path' : 'in the path'}. What happens?`, right: skip ? `Skip index ${i}` : `Choose index ${i}`, wrong: [skip ? `Choose index ${i}` : `Skip index ${i}`, 'Stop the whole loop'] } } : {};
         if (skip) { s(9, `nums[${i}] = ${a[i]} equals nums[${i - 1}], and index ${i - 1} is free. So this loop already tried ${a[i]} at position ${path.length} of the path. Skip this copy.`, show(i), [['i', i], ['depth', path.length]], ask); continue; }
         used[i] = true; path.push(a[i]);
         s(10, `Choose nums[${i}] = ${a[i]} for position ${path.length - 1} of the path.${twin ? ` The copy at index ${i - 1} is already in the path, so this is not a repeat.` : ''}`, show(i), [['i', i], ['depth', path.length]], ask);
@@ -136,7 +136,7 @@ DSA.problem({
   key: 'Pick numbers in rising order until you have k of them.',
   recap: ['Pick a number: then pick only from the larger ones.', 'You have k numbers: save a copy.', 'Not enough numbers left to reach k: stop early.', 'Undo: remove the number and try the next one.'],
   cx: 'O(k × C(n, k)) time: every result is copied once, and the early stop means no branch is wasted. O(k) extra space for the path and the stack.',
-  traps: ['Recursing with start + 1 where i + 1 is needed. Smaller numbers come back and groups repeat.', 'Looping all the way to n. It is still correct but explores many branches that cannot be completed.', 'Getting the limit wrong by one. With need numbers missing, the last useful value is n − need + 1.'],
+  traps: ['Recursing with start + 1 where i + 1 is needed. Used and smaller numbers come back, so wrong groups like [2, 2] and [3, 2] appear.', 'Looping all the way to n. It is still correct but explores many branches that cannot be completed.', 'Getting the limit wrong by one. With need numbers missing, the last useful value is n − need + 1.'],
   follow: 'They may ask what the early stop saves. Without it, the recursion visits paths that are too short to finish. 216 adds a sum rule on top of the same start-value pattern.',
   fn: 'combine',
   code: [
@@ -156,7 +156,7 @@ DSA.problem({
     '}',
   ],
   call: (f, d) => f(d.n, d.k),
-  presets: [{ n: 4, k: 2 }, { n: 5, k: 3 }, { n: 4, k: 4 }],
+  presets: [{ n: 4, k: 2 }, { n: 4, k: 3 }, { n: 4, k: 4 }],
   gen: () => { const n = 1 + Math.floor(Math.random() * 6); return { n, k: 1 + Math.floor(Math.random() * n) }; },
   tests: [[{ n: 1, k: 1 }, [[1]]], [{ n: 4, k: 2 }, [[1, 2], [1, 3], [1, 4], [2, 3], [2, 4], [3, 4]]], [{ n: 3, k: 3 }, [[1, 2, 3]]], [{ n: 3, k: 1 }, [[1], [2], [3]]], [{ n: 5, k: 4 }, [[1, 2, 3, 4], [1, 2, 3, 5], [1, 2, 4, 5], [1, 3, 4, 5], [2, 3, 4, 5]]]],
   // Slow and independent: try every one of the 2ⁿ yes/no patterns and keep those with exactly k numbers.
@@ -168,7 +168,7 @@ DSA.problem({
     const go = start => {
       if (path.length === k) { out.push([...path]); s(4, `The path has ${plural(k, 'number')}. Save a copy: ${fmt(path)}.`, show(0, start, 0), [['results', out.length]]); return; }
       const need = k - path.length, last = n - need + 1;
-      const ask = asks++ < 3 ? { ask: { q: `The path is ${fmt(path)} and needs ${need} more. The numbers end at ${n}. What is the largest value worth trying next?`, right: String(last), wrong: [...new Set([n, last - 1, last + 1])].filter(x => x !== last).slice(0, 2).map(String) } } : {};
+      const ask = (path.length || need === n) && asks++ < 3 ? { ask: { q: `The path is ${fmt(path)} and needs ${need} more. The numbers end at ${n}. What is the largest value worth trying next?`, right: String(last), wrong: [...new Set([n, last - 1, last + 1])].filter(x => x !== last).slice(0, 2).map(String) } } : {};
       s(5, need === 1 ? `need = ${k} − ${path.length} = 1. Only one number is missing, so ${start === n ? `${n}, the last number, may be tried` : `every number from ${start} to ${n} may be tried`}.` : `need = ${k} − ${path.length} = ${need}. The next number can be at most ${n} − ${need} + 1 = ${last}, so that ${plural(need - 1, 'larger number')} can still follow it.`, show(0, start, last), [['start', start], ['need', need]], ask);
       for (let i = start; i <= last; i++) {
         path.push(i);
@@ -194,8 +194,8 @@ DSA.problem({
   steps: ['Recurse with a start value and the remaining amount.', 'If the path has k numbers: save a copy when the remaining amount is 0, then return in both cases.', 'Loop i from start. Stop when i is past 9 or i is bigger than the remaining amount.', 'Add i, recurse with i + 1 and the amount minus i, then remove i.', 'Begin with start = 1 and the amount n.'],
   key: 'Pick k different digits from 1 to 9 in rising order that add up to n.',
   recap: ['Pick a digit: then pick only from the larger ones.', 'Subtract it from the amount: stop the loop when a digit is bigger than what is left.', 'You have k digits: save a copy only if the amount is exactly 0.', 'Undo: remove the digit and try the next one.'],
-  cx: 'At most C(9, k) groups are tried, so the work is bounded by a small constant: O(k × C(9, k)). O(k) extra space.',
-  traps: ['Saving the path when the amount is 0 but the path is shorter than k. Check the size first.', 'Recursing with i, which allows the same number twice. Use i + 1.', 'Forgetting to return when the path is full. The recursion then builds groups that are too long.'],
+  cx: 'O(k × 2⁹) time at most: each of the 9 digits is in or out, so there are at most 512 paths, and saving one costs k steps. O(k) extra space for the path and the stack.',
+  traps: ['Saving the path when the amount is 0 but the path is shorter than k. Check the size first.', 'Recursing with i, which allows the same number twice. Use i + 1.', 'Forgetting to return when the path is full. The answer stays right, but the search wastes time on paths that are too long to be saved.'],
   follow: 'They may ask for more pruning: stop when even the k largest numbers cannot reach n. With only nine numbers, a loop over all 512 bit masks is also a fair answer.',
   fn: 'combinationSum3',
   code: [
@@ -217,13 +217,13 @@ DSA.problem({
     '}',
   ],
   call: (f, d) => f(d.k, d.n),
-  presets: [{ k: 3, n: 7 }, { k: 3, n: 9 }, { k: 2, n: 18 }],
+  presets: [{ k: 2, n: 5 }, { k: 3, n: 6 }, { k: 3, n: 5 }],
   gen: () => { const k = 2 + Math.floor(Math.random() * 3); return { k, n: k + Math.floor(Math.random() * 10) }; },
   tests: [[{ k: 1, n: 1 }, [[1]]], [{ k: 3, n: 7 }, [[1, 2, 4]]], [{ k: 3, n: 9 }, [[1, 2, 6], [1, 3, 5], [2, 3, 4]]], [{ k: 4, n: 1 }, []], [{ k: 2, n: 18 }, []], [{ k: 3, n: 24 }, [[7, 8, 9]]], [{ k: 2, n: 17 }, [[8, 9]]]],
   // Slow and independent: all 512 yes/no patterns over 1..9, keep those with k numbers and sum n.
   brute: d => pickSome([1, 2, 3, 4, 5, 6, 7, 8, 9], p => p.length === d.k && p.reduce((x, y) => x + y, 0) === d.n),
   run(d) {
-    const { k, n } = d, nums = [1, 2, 3, 4, 5, 6, 7, 8, 9], F = [], s = rec(F), out = [], path = []; let stopAsks = 0, takeAsks = 0;
+    const { k, n } = d, nums = [1, 2, 3, 4, 5, 6, 7, 8, 9], F = [], s = rec(F), out = [], path = []; let stopAsks = 0, takeAsks = 0, shortAsks = 0;
     const show = (i, start, rem) => [A('numbers 1 to 9 (grey = not allowed here)', nums, { cls: x => (x + 1 === i ? 'on' : path.includes(x + 1) ? 'sel' : x + 1 < start || x + 1 > rem ? 'out' : ''), ptrs: i >= 1 && i <= 9 ? [{ n: 'i', i: i - 1, c: 'p1' }] : [] }), L('path', path), results(out)];
     s(2, `Find ${plural(k, 'number')} from 1 to 9 with sum ${n}. The path grows in rising order, and rem is the amount still missing.`, show(0, 0, 9), [['k', k], ['n', n]]);
     const go = (start, rem) => {
@@ -235,14 +235,14 @@ DSA.problem({
       }
       let i = start;
       for (; i <= 9 && i <= rem; i++) {
-        const ask = path.length >= 1 && takeAsks++ < 2 ? { ask: { q: `The path is ${fmt(path)} and rem is ${rem}. The next number is ${i}. What happens?`, right: `Choose ${i}`, wrong: ['Stop this loop', `Skip ${i} and try ${i + 1}`] } } : {};
+        const ask = path.length >= 1 && i > start && takeAsks++ < 2 ? { ask: { q: `The path is ${fmt(path)} and rem is ${rem}. The next number is ${i}. What happens?`, right: `Choose ${i}`, wrong: ['Stop this loop', `Skip ${i} and try ${i + 1}`] } } : {};
         path.push(i);
         s(9, `Choose ${i}. Still missing: ${rem} − ${i} = ${rem - i}.`, show(i, start, rem), vars(i), ask);
         go(i + 1, rem - i);
         path.pop();
         s(11, `Back from the call. Remove ${i}. The path is ${fmt(path)} and rem is ${rem} again.`, show(i, start, rem), vars(i));
       }
-      const ask = i <= 9 && stopAsks++ < 3 ? { ask: { q: `The path is ${fmt(path)} and rem is ${rem}. The next number is ${i}. What happens?`, right: 'Stop this loop', wrong: [`Choose ${i}`, `Skip ${i} and try ${i + 1}`] } } : {};
+      const ask = rem === 0 ? (shortAsks++ < 1 ? { ask: { q: `The path ${fmt(path)} already has the sum ${n}, but only ${path.length} of ${k} numbers. What happens?`, right: 'Nothing is saved, the size is wrong', wrong: ['The path is saved, the sum is right', 'The loop goes on until the size is right'] } } : {}) : i <= 9 && stopAsks++ < 3 ? { ask: { q: `The path is ${fmt(path)} and rem is ${rem}. The next number is ${i}. What happens?`, right: 'Stop this loop', wrong: [`Choose ${i}`, `Skip ${i} and try ${i + 1}`] } } : {};
       s(8, i > 9 ? 'There is no number after 9. This loop is finished.' : rem === 0 ? `rem is 0, but the path has only ${path.length} of ${k} numbers. ${i} is bigger than 0, so stop this loop. This path is a dead end.` : `${i} is bigger than rem = ${rem}. Every later number is bigger too, so stop this loop.`, show(i, start, rem), vars(i <= 9 ? i : 0), ask);
     };
     go(1, n);
@@ -260,7 +260,7 @@ DSA.problem({
   steps: ['Sort the candidates.', 'Recurse with a start index and the remaining amount.', 'If the remaining amount is 0, save a copy of the path and return.', 'Loop i from start. Stop when the candidate is bigger than the remaining amount.', 'Skip index i if i is past start and its value equals the value before it.', 'Add the candidate, recurse with i + 1, then remove it.'],
   key: 'Like Combination Sum, but each number is used once and equal values are tried once per place.',
   recap: ['Sort the numbers: equal values stand together.', 'Pick a number and go deeper: continue with the numbers after it.', 'Same value as the one just tried in this loop: skip it, or groups will repeat.', 'Amount is 0: save a copy. Number is bigger than the amount: stop this loop.'],
-  cx: 'O(n × 2ⁿ) time in the worst case, plus the sort. In practice the early stop cuts most of it. O(n) extra space.',
+  cx: 'O(n × 2ⁿ) time in the worst case: each position is in or out of a group, and saving a group costs up to n. The early stop cuts most of it in practice. O(n) extra space for the path and the stack.',
   traps: ['Writing i > 0 where i > start is needed. Then a group such as 1, 1, 6 is never built.', 'Recursing with i, as in 39. That uses one list position many times.', 'Removing equal groups afterwards with a set. With many equal candidates this is far too slow.', 'Skipping the sort. Both the duplicate check and the early stop depend on it.'],
   follow: 'They may ask you to compare 39, 40 and 216: the only changes are i or i + 1 in the call, and the skip of equal neighbours. Explaining i > start with a small example is a common request.',
   fn: 'combinationSum2',
@@ -288,7 +288,7 @@ DSA.problem({
   // Slow and independent: every yes/no pattern over the sorted list, keep the right sums, drop repeats with a set.
   brute: d => pickSome(d.c.slice().sort((x, y) => x - y), p => p.length > 0 && p.reduce((x, y) => x + y, 0) === d.target),
   run(d) {
-    const c = d.c.slice().sort((x, y) => x - y), n = c.length, F = [], s = rec(F), out = [], path = [], at = []; let asks = 0;
+    const c = d.c.slice().sort((x, y) => x - y), n = c.length, F = [], s = rec(F), out = [], path = [], at = []; let skips = 0;
     const show = (i, start, rem) => [A('c, sorted (violet = in the path, grey = not allowed here)', c, { cls: x => (x === i ? 'on' : at.includes(x) ? 'sel' : x < start || c[x] > rem ? 'out' : ''), ptrs: i >= 0 && i < n ? [{ n: 'i', i, c: 'p1' }] : [] }), L('path', path), results(out)];
     s(2, `Sort first: ${fmt(c)}. Equal values are neighbours, and the loop can stop at the first value that is too big.`, show(-1, 0, d.target), [['target', d.target]]);
     const go = (start, rem) => {
@@ -297,8 +297,8 @@ DSA.problem({
       let i = start;
       for (; i < n && c[i] <= rem; i++) {
         const twin = i > 0 && c[i] === c[i - 1], skip = twin && i > start;
-        const ask = twin && asks++ < 4 ? { ask: { q: `Index ${i} holds ${c[i]}, the same value as index ${i - 1}. This loop started at index ${start}. What happens?`, right: skip ? `Skip index ${i}` : `Choose index ${i}`, wrong: [skip ? `Choose index ${i}` : `Skip index ${i}`, 'Stop this loop'] } } : {};
-        if (skip) { s(7, `c[${i}] = ${c[i]} equals c[${i - 1}], and this loop already tried the value ${c[i]}. The same value at this position gives the same groups, so skip it.`, show(i, start, rem), vars(i), ask); continue; }
+        const ask = twin && (!skip || skips++) ? { ask: { q: `Index ${i} holds ${c[i]}, the same value as index ${i - 1}. This loop started at index ${start}. What happens?`, right: skip ? `Skip index ${i}` : `Choose index ${i}`, wrong: [skip ? `Choose index ${i}` : `Skip index ${i}`, 'Stop this loop'] } } : {};
+        if (skip) { s(7, `c[${i}] = ${c[i]} equals c[${i - 1}]. This loop already tried ${c[i]} after the path ${fmt(path)}, so the same groups would come again. Skip it.`, show(i, start, rem), vars(i), ask); continue; }
         path.push(c[i]); at.push(i);
         s(8, `Choose c[${i}] = ${c[i]}. Still missing: ${rem} − ${c[i]} = ${rem - c[i]}.${twin ? ` It equals c[${i - 1}], but i is start here, so this is a second copy inside one group.` : ''}`, show(i, start, rem), vars(i), ask);
         go(i + 1, rem - c[i]);
