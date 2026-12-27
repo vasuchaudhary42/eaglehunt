@@ -27,6 +27,22 @@ const others = (right, list, spare) => { const out = [...new Set(list)].filter(x
 // ---- Problems that reuse an existing animation: text only, the code comes from the animation.
 DSA.problem({
   num: 215, anim: 'qsel',
+  full: {
+    text: [
+      'You get an array of numbers in any order and a number k. Imagine the array sorted from large to small. Return the value that stands at place k, where the largest value has place 1.',
+      'Equal values count one by one. In 5, 5, 4 the largest value is 5, the second largest is also 5, and the third largest is 4.',
+      'Sorting the whole array gives the answer, but it does more work than needed. Try to find a way without a full sort.',
+    ],
+    input: [['nums', 'number[]', 'the values, in any order'], ['k', 'number', 'which place to return, counted from 1 for the largest']],
+    output: ['number', 'the k-th largest value'],
+    limits: ['1 ≤ k ≤ nums.length ≤ 10⁵', '−10⁴ ≤ nums[i] ≤ 10⁴'],
+    fits: d => d.k >= 1 && d.k <= d.a.length && d.a.length <= 1e5 && d.a.every(v => Number.isInteger(v) && Math.abs(v) <= 1e4),
+    notes: [
+      'From large to small the values are 6, 5, 4, 3, 2, 1. The value at place 2 is 5.',
+      'From large to small the values begin with 6, 5, 5, 4. Both 5s count, so the value at place 4 is 4.',
+      'There are 5 values, so the 5th largest is the smallest one: 1.',
+    ],
+  },
   ask: 'Return the k-th largest value of an unsorted array. Equal values count separately: it is the value at place k when the array is sorted from large to small.',
   signals: ['Only one place of the sorted order is needed, not the whole order.', 'The words "k-th largest" or "top k" with no need for the other values in order.'],
   hints: ['Sorting gives the answer in O(n log n). Which part of that work is wasted?', 'In sorted order the answer sits at index n − k. One partition step puts one pivot at its final index.', 'Partition around a pivot. If the pivot lands on index n − k, return it. Otherwise repeat only on the side that holds that index.'],
@@ -40,6 +56,24 @@ DSA.problem({
 });
 DSA.problem({
   num: 703,
+  full: {
+    text: [
+      'Write a class that watches a growing collection of numbers. It gets a fixed number k and some start values. Later, more values are added one at a time.',
+      'After every new value, the class must say which value is the k-th largest of all values so far. This is the value at place k when all values are sorted from large to small. The largest value has place 1.',
+      'Equal values count one by one. In 8, 8, 5 the second largest value is 8. No value is ever removed from the collection.',
+    ],
+    methods: [
+      ['KthLargest(k, nums)', 'makes the object with the number k and the start values nums, which can be an empty list'],
+      ['add(val)', 'adds val to the collection and returns the k-th largest value after that'],
+    ],
+    limits: ['1 ≤ k ≤ 10⁴', '0 ≤ nums.length ≤ 10⁴', '−10⁴ ≤ nums[i], val ≤ 10⁴', 'nums has at least k − 1 values, so after every add a k-th largest value exists.', 'At most 10⁴ calls of add.'],
+    fits: d => { const [k, nums] = d.init, ok = v => Number.isInteger(v) && Math.abs(v) <= 1e4; return k >= 1 && k <= 1e4 && nums.length <= 1e4 && nums.length >= k - 1 && nums.every(ok) && d.ops.length <= 1e4 && d.ops.every(o => o[0] === 'add' && ok(o[1])); },
+    notes: [
+      'With 3 added, the values are 8, 5, 4, 3, 2, and the third largest is 4. With another 5 they begin 8, 5, 5, so it is 5. After 10 and 9 they begin 10, 9, 8, so it is 8.',
+      'With k = 1 the answer is always the largest value so far: first 7, still 7 after 2, then 9.',
+      'After the second 6, the values are 6, 6, and the second largest is 6. Adding 3 changes nothing. With 8 the values begin 8, 6, so the answer is still 6.',
+    ],
+  },
   ask: 'Values arrive one at a time. After each new value, report the k-th largest value seen so far.',
   signals: ['The k-th largest is asked again and again while new values keep coming.', 'Only the k biggest values matter. Everything smaller can be forgotten for good.'],
   hints: ['A new value arrives. Which of the old values can still be the k-th largest later?', 'Only the k largest values seen so far matter. Among those k, the answer is the smallest one.', 'Keep a min-heap with at most k values. Push each new value. When the size passes k, pop the smallest. The top is the answer.'],
@@ -99,6 +133,25 @@ DSA.problem({
 });
 DSA.problem({
   num: 295, anim: 'median',
+  full: {
+    text: [
+      'Numbers arrive one after another. Write a class that stores them and can give the median of all numbers so far at any moment.',
+      'The median is the middle value when the numbers are sorted. With an odd count there is one middle value. With an even count there are two, and the median is their average, which may have a decimal part.',
+      'Equal numbers count one by one. Many numbers can arrive, and the median can be asked after each of them. So a full sort for every question is too slow.',
+    ],
+    methods: [
+      ['MedianFinder()', 'makes an empty object with no numbers'],
+      ['addNum(num)', 'adds the number num; it returns nothing'],
+      ['findMedian()', 'returns the median of all numbers added so far; an error of up to 0.00001 is fine'],
+    ],
+    limits: ['−10⁵ ≤ num ≤ 10⁵', 'findMedian is called only when at least one number was added.', 'At most 5 × 10⁴ calls of addNum and findMedian in all.'],
+    fits: d => d.xs.length >= 1 && 2 * d.xs.length <= 5e4 && d.xs.every(v => Number.isInteger(v) && Math.abs(v) <= 1e5),
+    notes: [
+      'After 5 and 15 the median is (5 + 15) ÷ 2 = 10. After 1 the sorted numbers are 1, 5, 15, so it is 5. At the end they are 1, 3, 5, 7, 8, 15, and (5 + 7) ÷ 2 = 6.',
+      'One number is its own median: 2. For 2 and 3 the average is 2.5. For 2, 3, 4 the middle value is 3.',
+      'The two 6s count one by one, so the median stays 6. With all four numbers sorted, −4, −4, 6, 6, the middle values are −4 and 6. Their average is 1.',
+    ],
+  },
   ask: 'Design a structure that takes numbers one at a time and can return the median of all numbers so far. With an even count, the median is the average of the two middle numbers.',
   signals: ['The middle value is asked while values keep arriving.', 'Only the one or two middle values are needed, never the full sorted order.'],
   hints: ['A sorted array gives the median at once, but each insert costs O(n). Which values does the median really need?', 'Split the numbers into a smaller half and a larger half. The median needs only the largest of the first and the smallest of the second.', 'Keep the smaller half in a max-heap and the larger half in a min-heap. After each insert, move one value across so the sizes differ by at most one.'],
@@ -112,6 +165,22 @@ DSA.problem({
 });
 DSA.problem({
   num: 23, anim: 'kmerge',
+  full: {
+    text: [
+      'You get an array of k linked lists. In each list the values are sorted from small to large, and equal values are allowed. A list can also be empty.',
+      'Merge all of them into one linked list that holds every node of every list, sorted from small to large. If a value appears several times, it also appears that many times in the result.',
+      'Return the head of the merged list. If there are no lists, or if all lists are empty, return an empty list. The examples write each linked list as an array of its values.',
+    ],
+    input: [['lists', 'ListNode[]', 'the heads of the sorted lists; an empty list is null']],
+    output: ['ListNode', 'the head of the merged, sorted list'],
+    limits: ['0 ≤ k ≤ 10⁴, where k = lists.length', '0 ≤ length of each list ≤ 500', 'All lists together have at most 10⁴ nodes.', '−10⁴ ≤ value ≤ 10⁴', 'Every list is sorted from small to large.'],
+    fits: d => d.ls.length <= 1e4 && d.ls.reduce((t, l) => t + l.length, 0) <= 1e4 && d.ls.every(l => l.length <= 500 && l.every((v, i) => Number.isInteger(v) && Math.abs(v) <= 1e4 && (i === 0 || l[i - 1] <= v))),
+    notes: [
+      'The three lists have 3 + 3 + 2 = 8 nodes, so the result has 8. The values 1 and 4 appear in two lists, so each of them stands twice in the result.',
+      'The lists have different lengths. All 8 values stand in one sorted list. The smallest one, 1, comes from the third list.',
+      'The first list is empty and adds nothing. The other two give 1, 3, 5.',
+    ],
+  },
   ask: 'You get k linked lists, each sorted from small to large. Merge them into one sorted list.',
   signals: ['Many sorted inputs must become one sorted output.', 'At any moment, the next value of the answer is the front of one of the lists.'],
   hints: ['With two lists you compare the two front nodes. With k lists, where can the smallest remaining value be?', 'It is always one of the k front nodes. You need a fast way to find the smallest of k values again and again.', 'Put the front node of every list in a min-heap. Pop the smallest, add it to the answer, and push the node after it.'],
@@ -148,6 +217,21 @@ const sameClosest = (got, want, d) => {
 };
 DSA.problem({
   num: 973,
+  full: {
+    text: [
+      'You get points on a plane, each written as [x, y], and a number k. Return the k points that are nearest to the origin, the point [0, 0].',
+      ['The distance is the straight line between a point and the origin: the square root of x² + y².', 'You may return the points in any order.', 'If several points are equally far away and not all of them fit, any choice among them is right.', 'The same point can stand in the list more than once. Each one counts.'],
+    ],
+    input: [['points', 'number[][]', 'the points, each [x, y]'], ['k', 'number', 'how many points to return']],
+    output: ['number[][]', 'the k nearest points'],
+    limits: ['1 ≤ k ≤ points.length ≤ 10⁴', '−10⁴ ≤ x, y ≤ 10⁴'],
+    fits: d => d.k >= 1 && d.k <= d.points.length && d.points.length <= 1e4 && d.points.every(p => p.length === 2 && p.every(v => Number.isInteger(v) && Math.abs(v) <= 1e4)),
+    notes: [
+      'The values of x² + y² are 18, 5, 26, 4 and 1. The two smallest are 4 and 1, from [−2, 0] and [0, 1].',
+      'For [1, 3] the value of x² + y² is 1 + 9 = 10. For [−2, 2] it is 4 + 4 = 8, so this point is nearer.',
+      'The values of x² + y² are 8, 2, 16, 9, 1 and 18. The three smallest are 1, 2 and 8, from [1, 0], [−1, 1] and [2, 2].',
+    ],
+  },
   ask: 'You get points on a plane and a number k. Return the k points nearest to the origin (0, 0), in any order.',
   signals: ['The k smallest or k nearest items are asked, in any order.', 'k can be much smaller than n, so a full sort does more work than needed.'],
   hints: ['You hold k points and one more arrives. Which single point can you throw away safely?', 'It is the farthest of the k + 1 points. So you need fast access to the farthest point you keep, not the nearest.', 'Keep a max-heap ordered by squared distance. Push each point, and pop the top when the heap holds more than k points.'],
@@ -207,6 +291,22 @@ const buildingCode = [
 ];
 DSA.problem({
   num: 1642,
+  full: {
+    text: [
+      'You stand on building 0 and walk from each building to the next one, from left to right. You have some bricks and some ladders.',
+      ['If the next building is lower or has the same height, you can go there for free.', 'If the next building is higher by h, you need h bricks or one ladder. You cannot mix them for one climb.', 'One ladder is enough for any climb, however high.', 'Bricks and ladders are used up. You cannot take them along again.'],
+      'You choose at each climb what to use. Return the index of the furthest building you can reach when you choose in the best way. Buildings are counted from 0, and you cannot skip one.',
+    ],
+    input: [['heights', 'number[]', 'the heights of the buildings from left to right'], ['bricks', 'number', 'how many bricks you have'], ['ladders', 'number', 'how many ladders you have']],
+    output: ['number', 'the index of the furthest building you can reach'],
+    limits: ['1 ≤ heights.length ≤ 10⁵', '1 ≤ heights[i] ≤ 10⁶', '0 ≤ bricks ≤ 10⁹', '0 ≤ ladders ≤ 10⁵'],
+    fits: d => d.heights.length >= 1 && d.heights.length <= 1e5 && d.heights.every(v => Number.isInteger(v) && v >= 1 && v <= 1e6) && d.bricks >= 0 && d.bricks <= 1e9 && d.ladders >= 0 && d.ladders <= 1e5,
+    notes: [
+      'The climbs are 5, 3 and 5. Use the ladder for the first and 3 bricks for the second. You reach building 4. The next climb needs 5 bricks, and only 2 are left.',
+      'The climbs are 4, 1, 6, 1 and 7. Use the two ladders for 6 and 7. The others need 4 + 1 + 1 = 6 bricks, exactly what you have. So you reach the last building.',
+      'The first climb is 6. You have only 2 bricks and no ladder, so you stay on building 0.',
+    ],
+  },
   ask: 'You walk over buildings from left to right. A step down or level is free. A step up of h costs h bricks or one ladder. Given the bricks and ladders you have, return the index of the furthest building you can reach.',
   signals: ['A few free passes exist, and they should go to the most expensive steps.', 'You do not know the later steps yet, so earlier choices must be changeable.'],
   hints: ['A ladder covers a climb of any size. For which climbs is a ladder worth the most?', 'Ladders belong on the biggest climbs seen so far. When a bigger climb arrives, an earlier ladder can be traded for bricks.', 'Keep the climbs that use ladders in a min-heap. When it holds more climbs than ladders, pop the smallest and pay it with bricks.'],
@@ -267,6 +367,22 @@ const scoreCode = [
 ];
 DSA.problem({
   num: 2542,
+  full: {
+    text: [
+      'You get two arrays, nums1 and nums2, of the same length, and a number k. Choose exactly k different indexes. The same indexes are used for both arrays.',
+      ['Add up the values of nums1 at the chosen indexes.', 'Find the smallest value of nums2 at the chosen indexes.', 'The score is the sum times this smallest value.'],
+      'Return the largest score that any choice of k indexes can give. The indexes need not stand next to each other.',
+    ],
+    input: [['nums1', 'number[]', 'the values that are added up'], ['nums2', 'number[]', 'the values whose minimum is the factor'], ['k', 'number', 'how many indexes to choose']],
+    output: ['number', 'the largest possible score'],
+    limits: ['1 ≤ k ≤ n ≤ 10⁵, where n = nums1.length = nums2.length', '0 ≤ nums1[i], nums2[i] ≤ 10⁵'],
+    fits: d => d.k >= 1 && d.k <= d.nums1.length && d.nums1.length <= 1e5 && d.nums1.length === d.nums2.length && d.nums1.concat(d.nums2).every(v => Number.isInteger(v) && v >= 0 && v <= 1e5),
+    notes: [
+      'Choose the indexes 0, 2 and 3. The sum is 1 + 3 + 2 = 6, the smallest nums2 value is 2, and 6 × 2 = 12.',
+      'With k = 1 the score is nums1[i] × nums2[i]. Index 2 gives 3 × 10 = 30, more than 4 × 7 = 28 at index 0.',
+      'The indexes 0 and 2 give (2 + 14) × 11 = 176. The two largest nums1 values, 14 and 12, give only 26 × 6 = 156.',
+    ],
+  },
   ask: 'Two arrays have the same length. Choose k indexes. The score is the sum of the chosen nums1 values times the smallest chosen nums2 value. Return the largest score.',
   signals: ['The score is a sum times a minimum, taken over the same chosen items.', 'Fixing the minimum turns the rest into "take the k largest", which is a heap of size k.'],
   hints: ['Two things change at once, the sum and the minimum. What if you fix which index gives the minimum?', 'Sort the indexes by nums2 from large to small. Then the current index always has the smallest nums2 among those read so far.', 'Read in that order. Keep the k largest nums1 values so far in a min-heap, with their sum. With k values, try sum times the current nums2.'],
@@ -359,6 +475,27 @@ const twitterCode = [
 const tweetOps = n => ({ init: [], ops: Array.from({ length: n }, (_, i) => ['postTweet', 1, 100 + i]).concat([['getNewsFeed', 1]]) });
 DSA.problem({
   num: 355,
+  full: {
+    text: [
+      'Write a class for a very small version of Twitter. Users have numbers. They can post tweets, follow other users and stop following them. Every tweet has its own id.',
+      'The news feed of a user shows tweets of that user and of all users that this user follows at that moment. It shows the newest tweets first, and never more than 10. A later call of postTweet always makes a newer tweet.',
+      'A user does not have to be created first. A user who has never posted or followed anyone has an empty feed.',
+    ],
+    methods: [
+      ['Twitter()', 'makes the object, with no tweets and no one following anyone'],
+      ['postTweet(userId, tweetId)', 'the user posts a new tweet with this id; it returns nothing'],
+      ['getNewsFeed(userId)', 'returns the ids of the newest tweets in the feed of this user: at most 10, newest first'],
+      ['follow(followerId, followeeId)', 'the first user now follows the second; if this was already so, nothing changes'],
+      ['unfollow(followerId, followeeId)', 'the first user stops following the second; if there was nothing to stop, nothing changes'],
+    ],
+    limits: ['1 ≤ userId, followerId, followeeId ≤ 500', '0 ≤ tweetId ≤ 10⁴, and no id is used twice', 'A user never follows or unfollows themselves.', 'At most 3 × 10⁴ calls in all.'],
+    fits: d => { const ids = d.ops.filter(o => o[0] === 'postTweet').map(o => o[2]), user = u => Number.isInteger(u) && u >= 1 && u <= 500; return d.init.length === 0 && d.ops.length <= 3e4 && new Set(ids).size === ids.length && ids.every(t => t >= 0 && t <= 1e4) && d.ops.every(o => user(o[1]) && (!/follow/.test(o[0]) || (user(o[2]) && o[1] !== o[2]))); },
+    notes: [
+      'User 1 follows user 2, so the first feed holds the tweets of both, newest first: 7, 6, 5. After unfollow, tweet 6 is gone from the feed. The new tweet 9 stands at the front.',
+      'User 3 follows users 1 and 2 and also sees the own tweet 13. So all five tweets are in the feed. User 2 follows nobody and sees only 14 and 12.',
+      'At the first call user 2 has not posted anything, so the feed is empty. After tweet 8, user 1 sees it, because user 1 follows user 2.',
+    ],
+  },
   ask: 'Design a small Twitter. Users post tweets, follow and unfollow other users. The news feed of a user returns the 10 newest tweet ids from that user and the users they follow, newest first.',
   signals: ['Each user has a list of tweets that is already sorted by time.', 'The feed needs only the 10 newest items across several sorted lists.'],
   hints: ['The tweets of one user are already in time order. How many such lists does one feed read from?', 'One list for the user and one for each followed user. The newest tweet overall is the last tweet of one of these lists.', 'Push the newest tweet of each list into a max-heap by time. Pop one, add it to the feed, and push the next older tweet of the same user. Stop at 10.'],
@@ -470,6 +607,22 @@ const samePairs = (got, want, d) => {
 };
 DSA.problem({
   num: 373,
+  full: {
+    text: [
+      'You get two arrays, nums1 and nums2. Both are sorted from small to large. A pair [u, v] takes one value u from nums1 and one value v from nums2. Its sum is u + v.',
+      ['Every place of nums1 can be combined with every place of nums2. A value may be used in many pairs.', 'If an array holds a value twice, both places count. So the result can hold two pairs that look the same.'],
+      'Return the k pairs with the smallest sums, beginning with the smallest sum. Pairs with equal sums may stand in any order. If equal sums compete for the last places, any choice among them is right.',
+    ],
+    input: [['nums1', 'number[]', 'the first sorted array'], ['nums2', 'number[]', 'the second sorted array'], ['k', 'number', 'how many pairs to return']],
+    output: ['number[][]', 'the k pairs, each [value from nums1, value from nums2]'],
+    limits: ['1 ≤ nums1.length, nums2.length ≤ 10⁵', '−10⁹ ≤ nums1[i], nums2[i] ≤ 10⁹', 'Both arrays are sorted from small to large; equal values are allowed.', '1 ≤ k ≤ 10⁴, and k ≤ nums1.length × nums2.length'],
+    fits: d => [d.nums1, d.nums2].every(a => a.length >= 1 && a.length <= 1e5 && a.every((v, i) => Number.isInteger(v) && Math.abs(v) <= 1e9 && (i === 0 || a[i - 1] <= v))) && d.k >= 1 && d.k <= 1e4 && d.k <= d.nums1.length * d.nums2.length,
+    notes: [
+      'The sums of the five pairs are 2, 3, 4, 5 and 5. The next smallest sum is 6, from [1, 5], so it is not needed.',
+      'The three pairs with 1 have the sums 3, 5 and 7. The next smallest sum is 7 + 2 = 9.',
+      'nums1 holds the value 1 twice, so [1, 1] appears twice with sum 2. The third pair has sum 3. [2, 1] also has sum 3 and would be right too.',
+    ],
+  },
   ask: 'Two arrays are sorted from small to large. A pair takes one value from each array. Return the k pairs with the smallest sums.',
   signals: ['Both inputs are sorted, and only the k smallest of n × m combinations are needed.', 'Each value of the first array gives its own sorted row of pairs.'],
   hints: ['Fix one value of nums1 and pair it with every value of nums2 in order. What can you say about those sums?', 'They only grow. So each value of nums1 gives a sorted row, and the task is to merge these rows and stop after k pairs.', 'Push the first pair of each row into a min-heap by sum. Pop the smallest, add it to the answer, and push the next pair of the same row.'],
