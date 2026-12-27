@@ -332,7 +332,7 @@ DSA.problem({
   full: {
     text: [
       'You get a list of strings called strs. Return the longest text that every string in the list starts with.',
-      'The text must stand at the very beginning of each string. A shared piece in the middle does not count. It can be a whole string from the list.',
+      'The text must stand at the very beginning of each string. A shared piece in the middle does not count. The shared text can also be a whole string from the list.',
       'If the strings do not even share their first letter, return the empty string "". If the list has only one string, return that string.',
     ],
     input: [['strs', 'string[]', 'the strings to compare']],

@@ -319,7 +319,7 @@ DSA.problem({
   num: 1071,
   full: {
     text: [
-      'We say that a string t divides a string s when s is t written one or more times in a row, with nothing left over. For example, "AB" divides "ABAB", but it does not divide "ABA". Every string divides itself.',
+      'A string t divides a string s when you can build s by writing t one or more times in a row, with nothing left over. For example, "AB" divides "ABAB", but it does not divide "ABA". Every string divides itself.',
       'You get two strings, str1 and str2. Return the longest string that divides both of them.',
       'If no string divides both, return the empty string "".',
     ],

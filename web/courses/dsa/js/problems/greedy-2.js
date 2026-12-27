@@ -153,7 +153,7 @@ DSA.problem({
   full: {
     text: [
       'A triplet is a list of three numbers. You get a list of triplets and one more triplet called target.',
-      'In one step you pick two different triplets of the list and merge them. The merged triplet has, in each of its three positions, the larger of the two values there. It takes the place of one of the two, and the other one stays as it is.',
+      'In one step you pick two triplets at different places in the list and merge them. Their values may be equal. The merged triplet has, in each of its three positions, the larger of the two values there. It takes the place of one of the two, and the other one stays as it is.',
       'For example, merging [1, 6, 2] and [3, 4, 2] gives [3, 6, 2]. You can do as many steps as you want, also none.',
       'Return true if the target can become one of the triplets in the list. Otherwise return false.',
     ],
