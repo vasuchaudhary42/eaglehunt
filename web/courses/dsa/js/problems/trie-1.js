@@ -19,6 +19,22 @@ const spot = prefix => (prefix === '' ? 'the root' : `the node for "${prefix}"`)
 // ---- Problems that reuse an existing animation: text only, the code comes from the animation.
 DSA.problem({
   num: 208, anim: 'trie',
+  full: {
+    text: [
+      'A trie, also called a prefix tree, is a tree that stores words letter by letter. Words with the same first letters share the start of their path.',
+      'Write a class Trie that stores words and answers two kinds of questions: was exactly this word inserted, and does any inserted word start with these letters?',
+      'A prefix of a word is its first letters, as many as you like. The whole word is also a prefix of itself.',
+      'The calls come in any order, so a question can come before the first insert. A question sees only the words that were inserted before it. Inserting the same word again changes nothing. Words are never removed.',
+    ],
+    methods: [['Trie()', 'makes an empty trie'], ['insert(word)', 'stores word; returns nothing'], ['search(word)', 'returns true if exactly this word was inserted before, else false'], ['startsWith(prefix)', 'returns true if at least one inserted word starts with prefix, else false']],
+    limits: ['1 ≤ word.length, prefix.length ≤ 2000', 'word and prefix hold only small English letters.', 'At most 3 × 10⁴ calls are made in total.'],
+    fits: d => d.words.concat(d.q).every(w => /^[a-z]{1,2000}$/.test(w)) && d.words.length + 2 * d.q.length <= 30000,
+    notes: [
+      '"app" was inserted, so both answers are true. "ap" was never inserted as a word, but "app" starts with it. No word starts with "bad", because "bat" differs in the third letter.',
+      '"te" and "in" are only the start of inserted words, so search says false and startsWith says true. "ten" is an inserted word and also a prefix of itself.',
+      '"app" is only the start of "apple". "apples" is longer than the only word, so nothing starts with it. "apple" itself was inserted.',
+    ],
+  },
   ask: 'Build a trie, a tree that stores words letter by letter. It must insert a word, tell whether a whole word was inserted, and tell whether any inserted word starts with a given prefix.',
   signals: ['Many words are stored, and the questions are about prefixes.', 'A hash set can answer "is this word stored" but not "does any word start with this".'],
   hints: ['The words "app" and "apple" start with the same three letters. How could they share storage?', 'Make a tree where each step down is one letter. A path from the root spells a prefix. You also need a mark for where a whole word ends.', 'Each node is an object from letter to child node. To insert, walk and create missing children, then set an end mark. To search, walk and check the end mark. For a prefix, the walk alone is enough.'],
@@ -32,6 +48,23 @@ DSA.problem({
 });
 DSA.problem({
   num: 212, anim: 'wsearch2',
+  full: {
+    text: [
+      'You get a grid of letters called board, and a list words. Find out which words of the list can be found in the grid.',
+      'A word is found when a path through the grid spells it, one letter per cell, in the right order:',
+      ['The path may start at any cell.', 'Each move goes one cell up, down, left or right. Diagonal moves are not allowed.', 'One word may not use the same cell twice. Another word may use that cell again.'],
+      'Return the words that can be found, in any order. Each word is returned once, even when several paths spell it. If no word can be found, return an empty list.',
+    ],
+    input: [['board', 'string[][]', 'the grid, one inner array per row; each cell holds one letter'], ['words', 'string[]', 'the words to look for, all different']],
+    output: ['string[]', 'the words of the list that can be found, in any order'],
+    limits: ['1 ≤ number of rows, number of columns ≤ 12', '1 ≤ words.length ≤ 3 × 10⁴', '1 ≤ words[i].length ≤ 10', 'All words are different.', 'board and words hold only small English letters.'],
+    fits: d => d.b.length >= 1 && d.b.length <= 12 && d.b[0].length >= 1 && d.b[0].length <= 12 && d.b.every(r => r.length === d.b[0].length && /^[a-z]+$/.test(r)) && d.w.length >= 1 && d.w.length <= 30000 && d.w.every(w => /^[a-z]{1,10}$/.test(w)) && new Set(d.w).size === d.w.length,
+    notes: [
+      '"oath" starts in the top left corner: o, right to a, down to t, down to h. "eat" starts at the right end of the second row and goes left. There is no p for "pea", and no a stands next to the r for "rain".',
+      'The letters a, b, c and d stand in a circle, so "ab", "abc" and "abcd" can be walked in this order. "cb" goes up from c to b.',
+      '"ba" goes from b to a. "aba" needs two a cells, but the grid has only one, and a cell may not be used twice.',
+    ],
+  },
   ask: 'You get a grid of letters and a list of words. A word is made by moving up, down, left or right, and no cell is used twice in one word. Return every word of the list that can be made.',
   signals: ['Many words must be searched in the same grid.', 'The words share prefixes, so one walk over the grid can test all of them together.'],
   hints: ['Searching the grid once per word works, but it repeats the same walks. What do words with the same start have in common?', 'Put all words in a trie. Then walk the grid and the trie together. If the trie has no child for the next letter, no word can continue that way.', 'Start a DFS from every cell with the trie root. Step to the child for the letter of the cell, or stop. Report a word stored on that node once. Mark the cell, visit four neighbours, restore it.'],
@@ -45,6 +78,24 @@ DSA.problem({
 });
 DSA.problem({
   num: 1268, anim: 'suggest',
+  full: {
+    text: [
+      'A shop has a list of product names. A person types searchWord into the search box, one letter at a time.',
+      'After each letter, the shop suggests products that start with all the letters typed so far:',
+      ['If more than three products fit, suggest the three that come first in dictionary order.', 'If three or fewer fit, suggest all of them.', 'If no product fits, the suggestion is an empty list.'],
+      'Dictionary order compares letter by letter. When one name is the start of another, the shorter one comes first.',
+      'Return one list for each letter of searchWord, in the order of typing. The products inside each list must be in dictionary order.',
+    ],
+    input: [['products', 'string[]', 'the product names, all different, in any order'], ['searchWord', 'string', 'the word that is typed letter by letter']],
+    output: ['string[][]', 'one list of at most three names for each typed letter'],
+    limits: ['1 ≤ products.length ≤ 1000', '1 ≤ products[i].length ≤ 3000', 'All product names together have at most 2 × 10⁴ letters.', 'All product names are different.', '1 ≤ searchWord.length ≤ 1000', 'All names hold only small English letters.'],
+    fits: d => d.p.length >= 1 && d.p.length <= 1000 && d.p.every(w => /^[a-z]{1,3000}$/.test(w)) && d.p.join('').length <= 20000 && new Set(d.p).size === d.p.length && /^[a-z]{1,1000}$/.test(d.w),
+    notes: [
+      'All five names start with "m" and "mo", so the first three in dictionary order are taken. From "mou" on, only "mouse" and "mousepad" fit.',
+      'Four names start with "b", and "box" is the last of them, so it is left out. Three start with "ba", two with "bag", and only "bags" fits the whole word.',
+      'Both names start with "c", and "car" comes before "cat". No name starts with "co", so the last two lists are empty.',
+    ],
+  },
   ask: 'You get a list of product names and a search word. After each typed letter of the search word, suggest at most three products that start with the text typed so far. Choose the three smallest in dictionary order.',
   signals: ['Words must be listed by a prefix that grows one letter at a time.', 'Only the first few matches in sorted order are wanted.'],
   hints: ['After one more typed letter, the matches are a part of the earlier matches. Which structure moves one step per letter?', 'In a trie, the node for the typed text has every matching product below it. Typing a letter moves one level down.', 'Build a trie of the products. For each typed letter, step to that child. From there run a DFS that visits children in letter order and stops after three words. If the child is missing, all later lists are empty.'],
@@ -60,6 +111,21 @@ DSA.problem({
 // ---- Problems with their own code and animation.
 DSA.problem({
   num: 211,
+  full: {
+    text: [
+      'Write a class that stores words and can search for them. A search may hold dots. A dot stands for any one letter.',
+      'A search matches a stored word when both have the same length and agree at every place. At a place with a dot, every letter agrees. A dot never stands for an empty place or for two letters.',
+      'The calls come in any order. A search sees only the words added before it, and it must match a whole word, not only the start of one. Adding the same word again changes nothing.',
+    ],
+    methods: [['WordDictionary()', 'makes an empty store'], ['addWord(word)', 'stores word; returns nothing'], ['search(word)', 'returns true if at least one stored word matches, else false; word may hold dots']],
+    limits: ['1 ≤ word.length ≤ 25', 'In addWord, word holds only small English letters.', 'In search, word holds small English letters and any number of dots.', 'At most 10⁴ calls are made.'],
+    fits: d => d.ops.length <= 10000 && d.ops.every(([m, w]) => (m === 'addWord' ? /^[a-z]{1,25}$/ : /^[a-z.]{1,25}$/).test(w)),
+    notes: [
+      'No stored word is "pad". For ".ad", the dot can be b, d or m, so all three words match. "b.." needs three letters starting with b, and "bad" fits.',
+      '"a" is only the start of the stored words, so it does not match. ".n" matches "an". "a.d." has four places, but no stored word has four letters.',
+      '"c.t" matches "cat" with the dot as a. ".." needs a word with two letters, and both stored words have three.',
+    ],
+  },
   ask: 'Design a word store with two calls. One adds a word. The other searches for a word in which a dot can stand for any one letter, and returns true if some added word matches.',
   signals: ['Words are added and searched many times, letter by letter.', 'A wildcard can match any letter, so one search may have to follow more than one path.'],
   hints: ['Without dots this is a plain trie search. What is different at a dot?', 'At a dot you do not know which child to take, so every child is a candidate. The search branches there.', 'Search with a recursive function that takes an index and a trie node. For a letter, go to that child or fail. For a dot, try every child. At the end of the word, check the end mark.'],
@@ -167,6 +233,23 @@ DSA.problem({
 
 DSA.problem({
   num: 648,
+  full: {
+    text: [
+      'You get a list of short words called roots, and a sentence. A root fits a word when the word starts with this root. A word that is equal to a root fits too.',
+      'Go through the sentence and change its words by these rules:',
+      ['If one root fits the word, put the root in place of the whole word.', 'If several roots fit, use the shortest one.', 'If no root fits, keep the word as it is.'],
+      'Return the new sentence. The words stay in the same order, with one space between them.',
+    ],
+    input: [['dictionary', 'string[]', 'the roots, in any order'], ['sentence', 'string', 'words with one space between them']],
+    output: ['string', 'the sentence after all replacements'],
+    limits: ['1 ≤ dictionary.length ≤ 1000', '1 ≤ dictionary[i].length ≤ 100', '1 ≤ sentence.length ≤ 10⁶', 'sentence has 1 to 1000 words, each with 1 to 1000 letters, and no space at the start or the end.', 'All words hold only small English letters.'],
+    fits: d => d.dict.length >= 1 && d.dict.length <= 1000 && d.dict.every(w => /^[a-z]{1,100}$/.test(w)) && d.s.length <= 1000000 && d.s.split(' ').length <= 1000 && d.s.split(' ').every(w => /^[a-z]{1,1000}$/.test(w)),
+    notes: [
+      '"cattle" starts with "cat", "rattled" with "rat" and "battery" with "bat". The other words do not start with a root, so they stay.',
+      '"about" starts with "a" and with "ab", and "a" is shorter. "boat" becomes "bo". "be" starts with b, but no root fits it.',
+      '"car" starts with "ca". "cares" starts with "care" and with "ca", and "ca" is shorter. "c" is shorter than every root, so it stays.',
+    ],
+  },
   ask: 'You get a list of short root words and a sentence. Replace each word of the sentence by a root that it starts with. If several roots fit, use the shortest. Words without a fitting root stay unchanged.',
   signals: ['Each word is compared with a list of possible prefixes.', 'The shortest matching prefix wins, so the search can stop at the first match.'],
   hints: ['A root fits a word when the word starts with it. How do you test all roots at once while reading the word once?', 'Put the roots in a trie and read the word from the root of the trie. The first end mark you meet belongs to the shortest root.', 'Insert every root. For each word, walk the trie letter by letter. If a child is missing, keep the word. If the node has an end mark, return the letters read so far.'],
@@ -238,7 +321,23 @@ DSA.problem({
 
 DSA.problem({
   num: 421,
-  ask: 'Given an array of non-negative whole numbers, return the largest value of a XOR b, where a and b are any two numbers of the array.',
+  full: {
+    text: [
+      'You get an array nums of whole numbers that are 0 or bigger.',
+      'XOR compares two numbers in binary, bit by bit. A bit of the result is 1 when the two bits are different, and 0 when they are equal. For example, 5 is 101 and 1 is 001, so 5 XOR 1 is 100, which is 4.',
+      'Choose two positions of the array and take the XOR of their numbers. Return the largest result that is possible. Both positions may be the same one, and this gives 0. So the answer for an array with one number is 0.',
+    ],
+    input: [['nums', 'number[]', 'the numbers to choose from; repeats are allowed']],
+    output: ['number', 'the largest XOR of two numbers of the array'],
+    limits: ['1 ≤ nums.length ≤ 2 × 10⁵', '0 ≤ nums[i] ≤ 2³¹ − 1'],
+    fits: d => d.nums.length >= 1 && d.nums.length <= 200000 && d.nums.every(v => Number.isInteger(v) && v >= 0 && v <= 2147483647),
+    notes: [
+      '10 is 1010 and 5 is 0101. All four bits are different, so the XOR is 1111, which is 15.',
+      '6 is 110 and 1 is 001. All three bits are different, so the XOR is 111, which is 7.',
+      'Two equal numbers have no different bit, so every XOR in this array is 0.',
+    ],
+  },
+  ask: 'Given an array of non-negative whole numbers, return the largest value of a XOR b, where a and b are any two numbers of the array. They may be the same one, which gives 0.',
   signals: ['The words "maximum" and "XOR" together, for a pair of numbers.', 'Trying all pairs is too slow, but every number has only about 31 bits.'],
   hints: ['A high bit is worth more than all lower bits together. So which bit of the answer should be decided first?', 'The best partner for x differs from x in the highest bit, if any number allows that. Then in the next bit, and so on. Which structure tells you whether a number with given top bits exists?', 'Store each number as a path of bits in a trie, highest bit first. For each x, walk from the root. Take the opposite bit when that child exists, and set that bit in the result.'],
   idea: 'A 1 in a higher place beats any pattern in the lower places. So the greedy choice is safe: take the opposite bit whenever some stored number allows it. The trie node holds exactly the numbers that agree with the choices made so far. Each walk gives the best partner for x.',

@@ -12,6 +12,23 @@ const pickSome = (a, ok) => { const seen = new Set(), out = []; for (let m = 0; 
 // ---- Problems that reuse an existing animation: text only, the code comes from the animation.
 DSA.problem({
   num: 78, anim: 'subsets',
+  full: {
+    text: [
+      'You get an array nums. All its numbers are different.',
+      'A subset is any choice of numbers from the array: none of them, some of them, or all of them. Each number is either in the subset or not, so it is never used twice.',
+      'Return a list of all subsets. Every subset must be in the list exactly once. The empty subset [] is always one of them, even when nums itself is empty.',
+      'The order of the subsets does not matter, and the order of the numbers inside a subset does not matter.',
+    ],
+    input: [['nums', 'number[]', 'the numbers to choose from, all different']],
+    output: ['number[][]', 'all subsets, in any order'],
+    limits: ['0 ≤ nums.length ≤ 10', '−10 ≤ nums[i] ≤ 10', 'All numbers in nums are different.'],
+    fits: d => d.a.length <= 10 && d.a.every(v => Number.isInteger(v) && v >= -10 && v <= 10) && new Set(d.a).size === d.a.length,
+    notes: [
+      'There is one subset with three numbers, three with two numbers, three with one number, and the empty one. That makes 8.',
+      'You can take both numbers, only 4, only 5, or nothing. That makes 4 subsets.',
+      'There is no number to choose. The only possible choice is to take nothing, so the list holds one subset, the empty one.',
+    ],
+  },
   ask: 'Given an array of different numbers, return every possible subset. The empty subset and the full array both count. The order of the subsets does not matter.',
   signals: ['The words "all subsets" or "every combination of any size".', 'The array is small, about 10 to 20 values, so 2ⁿ answers are expected.'],
   hints: ['Look at one number only. How many things can a subset do with it?', 'A number is either in the subset or not in it. Making that choice for every number, one after another, builds one subset.', 'Recurse on the index i. First add a[i] to the path and go to i + 1. Then remove it and go to i + 1 again. When i reaches the end, save a copy of the path.'],
@@ -25,6 +42,22 @@ DSA.problem({
 });
 DSA.problem({
   num: 46, anim: 'perm',
+  full: {
+    text: [
+      'You get an array nums. All its numbers are different.',
+      'A permutation is one way to put all the numbers in a row. It uses every number of the array exactly once. Two permutations are different when at least one place holds a different number, so [1, 2] and [2, 1] are two answers.',
+      'Return a list of all permutations of nums. Each one must be in the list exactly once. The list itself may be in any order.',
+    ],
+    input: [['nums', 'number[]', 'the numbers to put in order, all different']],
+    output: ['number[][]', 'all permutations, in any order'],
+    limits: ['1 ≤ nums.length ≤ 6', '−10 ≤ nums[i] ≤ 10', 'All numbers in nums are different.'],
+    fits: d => d.a.length >= 1 && d.a.length <= 6 && d.a.every(v => Number.isInteger(v) && v >= -10 && v <= 10) && new Set(d.a).size === d.a.length,
+    notes: [
+      'Each of the three numbers can stand first, and the other two can then follow in two orders. That gives 6 permutations.',
+      'Two numbers have two orders: 5 before 7, or 7 before 5.',
+      'One number has only one order.',
+    ],
+  },
   ask: 'Given an array of different numbers, return every possible ordering of them. Each ordering uses every number exactly once.',
   signals: ['The words "all orderings" or "all arrangements".', 'Order matters: [1, 2] and [2, 1] are two different answers.', 'The array is very small, at most about 8 values, because there are n! answers.'],
   hints: ['Think about the first place of an ordering. Which numbers may stand there?', 'Any number may stand first. After that, any number not used yet may stand second. So you must remember which numbers are in use.', 'Keep a path and a used flag per index. At each level, loop over all indexes and skip the used ones. Choose one, recurse, then undo the choice.'],
@@ -38,6 +71,23 @@ DSA.problem({
 });
 DSA.problem({
   num: 39, anim: 'combsum',
+  full: {
+    text: [
+      'You get an array candidates of different positive numbers, and a positive number target.',
+      'Find every group of candidates whose sum is exactly target. The same candidate may be used in a group as many times as you like.',
+      'Two groups are the same when they use every number the same number of times. The order does not count: [2, 3, 3] and [3, 2, 3] are one group, and it may be in the answer only once.',
+      'Return all different groups. The groups may come in any order, and so may the numbers inside a group. If no group has the right sum, return an empty list.',
+    ],
+    input: [['candidates', 'number[]', 'the numbers you may use, all different, in any order'], ['target', 'number', 'the sum that each group must have']],
+    output: ['number[][]', 'all different groups with sum target, or [] if there are none'],
+    limits: ['1 ≤ candidates.length ≤ 30', '2 ≤ candidates[i] ≤ 40', 'All candidates are different.', '1 ≤ target ≤ 40'],
+    fits: d => d.c.length >= 1 && d.c.length <= 30 && d.c.every(v => Number.isInteger(v) && v >= 2 && v <= 40) && new Set(d.c).size === d.c.length && Number.isInteger(d.t) && d.t >= 1 && d.t <= 40,
+    notes: [
+      '2 + 2 + 3 = 7, where the 2 is used twice. The 7 alone is a group too. No other group has the sum 7.',
+      'Four times 2 is 8, 2 + 3 + 3 is 8, and 3 + 5 is 8.',
+      '5 is already bigger than 4. One 3 is too small and two of them make 6, so no group has the sum 4.',
+    ],
+  },
   ask: 'You get different positive numbers and a target. Return every group of these numbers that adds up to the target. A number may be used many times. Two groups with the same numbers in another order count as one.',
   signals: ['All groups that reach a sum, not only the count of them.', 'The same number may be reused without limit.', 'Order inside a group does not matter, so each group must appear once.'],
   hints: ['How can you make sure that 2, 2, 3 and 3, 2, 2 are not both produced?', 'Build each group in rising order only. After you choose a number, never go back to a smaller one. And if the numbers are sorted, when can a loop stop early?', 'Sort. Recurse with a start index and the amount still needed. Loop from start, stop when a number is bigger than the amount, and recurse with the same index to allow reuse.'],
@@ -51,6 +101,23 @@ DSA.problem({
 });
 DSA.problem({
   num: 90, anim: 'subdup',
+  full: {
+    text: [
+      'You get an array nums. The same number may stand in it more than once.',
+      'A subset is any choice of positions of the array: none, some or all of them. It holds the numbers from these positions, so a number can be in a subset at most as often as it is in nums.',
+      'Two subsets are the same when they hold the same numbers, each the same number of times. It does not matter which positions the numbers come from, and their order does not matter.',
+      'Return all different subsets, each exactly once. The empty subset counts. The list may be in any order.',
+    ],
+    input: [['nums', 'number[]', 'the numbers to choose from; repeats are allowed']],
+    output: ['number[][]', 'all different subsets, in any order'],
+    limits: ['1 ≤ nums.length ≤ 10', '−10 ≤ nums[i] ≤ 10'],
+    fits: d => d.a.length >= 1 && d.a.length <= 10 && d.a.every(v => Number.isInteger(v) && v >= -10 && v <= 10),
+    notes: [
+      'The subset [1, 2] can be made with either of the two 2s, but it is listed once. [1, 2, 2] uses both of them.',
+      'A subset can hold zero, one, two or three 4s, each time with or without the 1. That makes 4 × 2 = 8 subsets.',
+      'You can take no 5, one 5 or both. It does not matter which 5 is taken, so there are 3 subsets.',
+    ],
+  },
   ask: 'Given an array that may contain equal numbers, return every different subset. Two subsets with the same values count as one, so [1, 2] must appear only once.',
   signals: ['The input has repeated values but the answer must not have repeated results.', 'It looks like Subsets with one extra rule about duplicates.'],
   hints: ['With the input 1, 2, 2, why does the plain subsets code produce the subset 1, 2 twice?', 'One loop takes the first 2 in one turn and the second 2 in the next turn. Both branches then build the same results. If equal values sit side by side, the repeat is easy to see.', 'Sort. Save the path at every call. In the loop from start, skip index i when i > start and a[i] equals a[i − 1].'],
@@ -66,6 +133,23 @@ DSA.problem({
 // ---- Problems with their own code and animation.
 DSA.problem({
   num: 47,
+  full: {
+    text: [
+      'You get an array nums. The same number may stand in it more than once.',
+      'A permutation is one way to put all the numbers of the array in a row, with every array position used exactly once. So a number that is in nums twice is also in every permutation twice.',
+      'If two equal numbers change places, the row looks the same as before. Such rows count as one permutation.',
+      'Return all different permutations, each exactly once. The list may be in any order.',
+    ],
+    input: [['nums', 'number[]', 'the numbers to put in order; repeats are allowed']],
+    output: ['number[][]', 'all different permutations, in any order'],
+    limits: ['1 ≤ nums.length ≤ 8', '−10 ≤ nums[i] ≤ 10'],
+    fits: d => d.nums.length >= 1 && d.nums.length <= 8 && d.nums.every(v => Number.isInteger(v) && v >= -10 && v <= 10),
+    notes: [
+      'The 2 can stand in the third, the second or the first place, and the two 1s fill the rest. That makes 3 permutations.',
+      'The array holds one 1 and two 2s. Only the place of the 1 can differ: first, second or third.',
+      'All three numbers are equal, so every order looks the same. There is only one permutation.',
+    ],
+  },
   ask: 'Given an array that may contain equal numbers, return every different ordering of it. Each ordering uses every array position once, and the same ordering must not appear twice.',
   signals: ['All orderings, but the input has repeated values.', 'The result must contain no duplicates, and a set of strings is seen as a weak answer.'],
   hints: ['With the input 1, 1, 2, how many times does the plain permutations code produce 1, 1, 2? Why?', 'It puts the first 1 in front in one branch and the second 1 in front in another. So at one place of the ordering, each value should be tried only once.', 'Sort, then keep a used flag per index. Skip an index if it is used. Also skip it if it equals the index before it and that index is not used.'],
@@ -128,6 +212,22 @@ DSA.problem({
 
 DSA.problem({
   num: 77,
+  full: {
+    text: [
+      'You get two whole numbers, n and k. Look at the numbers 1, 2, 3 and so on up to n.',
+      'Pick exactly k different numbers from them. The order of a pick does not count: [1, 2] and [2, 1] are the same pick.',
+      'Return all possible picks, each exactly once. The picks may come in any order, and so may the numbers inside a pick. Because k is never bigger than n, there is always at least one pick.',
+    ],
+    input: [['n', 'number', 'the numbers to pick from are 1 to n'], ['k', 'number', 'how many numbers each pick has']],
+    output: ['number[][]', 'all picks of k numbers, in any order'],
+    limits: ['1 ≤ n ≤ 20', '1 ≤ k ≤ n'],
+    fits: d => Number.isInteger(d.n) && Number.isInteger(d.k) && d.n >= 1 && d.n <= 20 && d.k >= 1 && d.k <= d.n,
+    notes: [
+      'The 1 can be paired with 2, 3 or 4, the 2 with 3 or 4, and the 3 with 4. That makes 6 pairs.',
+      'Three of four numbers are picked, so each pick leaves one number out. There are 4 numbers to leave out, so there are 4 picks.',
+      'All four numbers must be picked, and that is possible in one way only.',
+    ],
+  },
   ask: 'Given n and k, return every way to pick k different numbers from 1 to n. The order inside a pick does not matter, so [1, 2] and [2, 1] are the same pick.',
   signals: ['Choose k items out of n, and list all the ways.', 'Order does not matter, so each group must appear once.'],
   hints: ['How can you write each group in one fixed way, so that it cannot appear twice?', 'Write each group in rising order. After choosing a number, only larger numbers may follow. What is the largest number worth trying when you still need three more?', 'Recurse with a start value. Loop i from start, add i, recurse with i + 1, remove i. Stop the loop at n − need + 1, where need is how many numbers are still missing.'],
@@ -187,6 +287,24 @@ DSA.problem({
 
 DSA.problem({
   num: 216,
+  full: {
+    text: [
+      'You get two whole numbers, k and n. You may use the numbers from 1 to 9.',
+      'Find every group that follows all of these rules:',
+      ['The group has exactly k numbers.', 'All its numbers are different.', 'The sum of its numbers is exactly n.'],
+      'The order inside a group does not count: [1, 4] and [4, 1] are the same group, and it may be in the answer only once.',
+      'Return all such groups, in any order. If there is none, return an empty list.',
+    ],
+    input: [['k', 'number', 'how many numbers each group has'], ['n', 'number', 'the sum that each group must have']],
+    output: ['number[][]', 'all groups that follow the rules, or [] if there are none'],
+    limits: ['1 ≤ k ≤ 9', '1 ≤ n ≤ 60'],
+    fits: d => Number.isInteger(d.k) && Number.isInteger(d.n) && d.k >= 1 && d.k <= 9 && d.n >= 1 && d.n <= 60,
+    notes: [
+      '1 + 4 = 5 and 2 + 3 = 5. No other two different numbers from 1 to 9 have the sum 5.',
+      '1 + 2 + 3 = 6. Any other three different numbers have a bigger sum.',
+      'The smallest sum of three different numbers is 1 + 2 + 3 = 6. That is already more than 5, so there is no group.',
+    ],
+  },
   ask: 'Find every group of exactly k different numbers from 1 to 9 that adds up to n. Each number may be used once per group, and each group must appear once.',
   signals: ['Two rules at the same time: a fixed group size and a fixed sum.', 'The pool is tiny, only 1 to 9, so trying all groups is fine.', 'Each number is used at most once and order does not matter.'],
   hints: ['If you build each group in rising order, what do you need to remember besides the path?', 'Remember the next start value and the amount still missing. If the next number is already bigger than that amount, can any later number work?', 'Recurse with start and the remaining amount. When the path has k numbers, save it only if the amount is 0. Loop i from start while i ≤ 9 and i ≤ the amount.'],
@@ -253,6 +371,23 @@ DSA.problem({
 
 DSA.problem({
   num: 40,
+  full: {
+    text: [
+      'You get an array candidates of positive numbers, and a positive number target. The same number may stand in candidates more than once.',
+      'Find every group of candidates whose sum is exactly target. Each position of the array may be used at most once in a group. So a number can be in a group at most as often as it is in the array.',
+      'Two groups are the same when they hold the same numbers, each the same number of times. The order and the positions do not count. Each different group may be in the answer only once.',
+      'Return the groups in any order. If no group has the right sum, return an empty list.',
+    ],
+    input: [['candidates', 'number[]', 'the numbers you may use, in any order; repeats are allowed'], ['target', 'number', 'the sum that each group must have']],
+    output: ['number[][]', 'all different groups with sum target, or [] if there are none'],
+    limits: ['1 ≤ candidates.length ≤ 100', '1 ≤ candidates[i] ≤ 50', '1 ≤ target ≤ 30'],
+    fits: d => d.c.length >= 1 && d.c.length <= 100 && d.c.every(v => Number.isInteger(v) && v >= 1 && v <= 50) && Number.isInteger(d.target) && d.target >= 1 && d.target <= 30,
+    notes: [
+      '1 + 2 + 2 = 5, and the 5 alone is a group. The array has three 2s, but [1, 2, 2] is listed only once.',
+      '1 + 1 + 6 = 8 uses both 1s. 1 + 7 = 8 can be made with either 1, but it is one group.',
+      'One 3 is too small and two of them already make 6, so no group has the sum 5.',
+    ],
+  },
   ask: 'You get a list of positive numbers, with repeats allowed, and a target. Return every different group that adds up to the target. Each list position may be used once per group.',
   signals: ['All groups with a given sum, where each item is used at most once.', 'The input has equal values, but the output must have no equal groups.'],
   hints: ['With candidates 1, 1, 6 and target 7, the group 1, 6 can be built from either 1. How do you build it only once?', 'Sort so equal values are neighbours. Inside one loop, two equal values start the same set of groups. Only the first of them needs to be tried.', 'Recurse with start and the amount left. In the loop, skip index i when i > start and its value equals the one before. Recurse with i + 1. Stop when a value is bigger than the amount.'],

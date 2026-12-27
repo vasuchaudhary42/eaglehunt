@@ -8,6 +8,23 @@ const once = ask => () => { const a = ask; ask = null; return a ? { ask: a } : {
 // ---- A problem that reuses an existing animation: text only, the code comes from the animation.
 DSA.problem({
   num: 51, anim: 'queens',
+  full: {
+    text: [
+      'You get a number n. Think of a chess board with n rows and n columns. Place n queens on it so that no queen attacks another one.',
+      'A queen attacks every square in her row, in her column and on both diagonals through her square, at any distance. So two queens must never share a row, a column or a diagonal.',
+      'Return every full board that works. Two boards are different when at least one queen stands on a different square, so a mirrored or turned board counts as another board.',
+      'Write each board as a list of n strings, one per row from top to bottom. In a string, "Q" is a queen and "." is an empty square. The boards may come in any order. If no board works, return an empty list.',
+    ],
+    input: [['n', 'number', 'the number of rows, of columns and of queens']],
+    output: ['string[][]', 'all boards that work, each as n strings of length n'],
+    limits: ['1 ≤ n ≤ 9'],
+    fits: d => Number.isInteger(d.n) && d.n >= 1 && d.n <= 9,
+    notes: [
+      'Two boards work. Counting columns from 0, the queens stand in columns 1, 3, 0, 2 on the first board and in 2, 0, 3, 1 on the second.',
+      'The board has one square. One queen stands there, and there is no other queen to attack.',
+      'With a queen in the middle of the first row, the whole second row is attacked. With a queen in a corner, the second row has one free square, but then the whole third row is attacked.',
+    ],
+  },
   ask: 'Put n queens on an n × n chess board so that no two queens share a row, a column or a diagonal. Return every board that works.',
   signals: ['Items must be placed on a grid, and each new item must not break a rule with the earlier ones.', 'n is very small (up to 9), so trying placements with early stops is expected.'],
   hints: ['Two queens can never share a row. So how many queens does each row get?', 'Go row by row and pick a column. Reject a square at once if an earlier queen attacks it.', 'Keep three sets: used columns, used r − c diagonals and used r + c diagonals. Add to them when you place, and delete when you come back.'],
@@ -23,6 +40,22 @@ DSA.problem({
 // ---- Problems with their own code and animation.
 DSA.problem({
   num: 22,
+  full: {
+    text: [
+      'You get a number n. Write strings that hold exactly n opening brackets "(" and n closing brackets ")", and nothing else.',
+      'Such a string is well formed when every closing bracket closes an earlier opening bracket, and each opening bracket is closed once. Reading from left to right, there are never more closing than opening brackets. So "(())" is well formed, and "())(" is not.',
+      'Return all well-formed strings, each exactly once, in any order.',
+    ],
+    input: [['n', 'number', 'the number of bracket pairs in each string']],
+    output: ['string[]', 'all well-formed strings of length 2 × n, in any order'],
+    limits: ['1 ≤ n ≤ 8'],
+    fits: d => Number.isInteger(d.n) && d.n >= 1 && d.n <= 8,
+    notes: [
+      'Three pairs can all be nested, all stand side by side, or mix both. There are 5 well-formed strings in total.',
+      'The second pair stands either inside the first pair or after it.',
+      'One pair can be written in one way only. ")(" has the right brackets, but it starts with a closing one.',
+    ],
+  },
   ask: 'Given n, return every string made of n opening and n closing round brackets that is correctly nested. For n = 2 the answers are (()) and ()().',
   signals: ['You must list every valid string, not count them.', 'The string is built one character at a time, and a rule says which characters are allowed next.'],
   hints: ['Building all strings and testing each one wastes time. Can you avoid ever writing a wrong bracket?', 'Count the opening and closing brackets used so far. These two numbers decide what may come next.', 'Add an opening bracket while fewer than n are used. Add a closing bracket while fewer are closed than opened. Save the string at length 2n.'],
@@ -97,6 +130,22 @@ DSA.problem({
 
 DSA.problem({
   num: 52,
+  full: {
+    text: [
+      'You get a number n. Think of a chess board with n rows and n columns. Place n queens on it so that no queen attacks another one.',
+      'A queen attacks every square in her row, in her column and on both diagonals through her square, at any distance. So two queens must never share a row, a column or a diagonal.',
+      'Return how many different boards work. You need only the number, not the boards. Two boards are different when at least one queen stands on a different square. A mirrored or turned board counts as another board. If no board works, return 0.',
+    ],
+    input: [['n', 'number', 'the number of rows, of columns and of queens']],
+    output: ['number', 'how many boards work'],
+    limits: ['1 ≤ n ≤ 9'],
+    fits: d => Number.isInteger(d.n) && d.n >= 1 && d.n <= 9,
+    notes: [
+      'Counting columns from 0, the queens can stand in columns 1, 3, 0, 2 from top to bottom, or in columns 2, 0, 3, 1. No other board works.',
+      'A queen in the middle of the first row attacks the whole second row. A queen in a corner leaves one square in the second row, but then the whole third row is attacked.',
+      'One queen on one square has no other queen to attack, so there is 1 board.',
+    ],
+  },
   ask: 'Count the ways to put n queens on an n × n chess board so that no two queens attack each other. Queens attack along rows, columns and diagonals.',
   signals: ['Only the number of valid boards is asked, and n is at most 9.', 'Each placement limits the next ones, so wrong partial boards can be dropped early.'],
   hints: ['Each row holds exactly one queen. What is left to choose for a row?', 'Before placing in a square, you must know if an earlier queen attacks it. Scanning the board each time is slow.', 'Keep three true/false arrays: one for columns, one for each diagonal direction. Mark on placing, count when row n is reached, clear on the way back.'],
@@ -171,6 +220,23 @@ DSA.problem({
 
 DSA.problem({
   num: 79,
+  full: {
+    text: [
+      'You get a grid of letters called board, and a string word. Decide if the word can be found in the grid.',
+      'To find it, choose any cell as the start and move from cell to cell. The letters of the visited cells, in the order of the visit, must spell the whole word.',
+      ['Each move goes one cell up, down, left or right. Diagonal moves are not allowed.', 'The path may turn as often as it likes.', 'No cell may be visited twice for the same word.', 'Capital and small letters are different: "A" is not "a".'],
+      'Return true if at least one such path exists, and false if there is none.',
+    ],
+    input: [['board', 'string[][]', 'the grid, one inner array per row; each cell holds one letter'], ['word', 'string', 'the word to look for']],
+    output: ['boolean', 'true if the word can be found, else false'],
+    limits: ['1 ≤ number of rows, number of columns ≤ 6', '1 ≤ word.length ≤ 15', 'board and word hold only English letters, capital or small.'],
+    fits: d => d.board.length >= 1 && d.board.length <= 6 && d.board[0].length >= 1 && d.board[0].length <= 6 && d.board.every(r => r.length === d.board[0].length && r.every(x => /^[A-Za-z]$/.test(x))) && /^[A-Za-z]{1,15}$/.test(d.word),
+    notes: [
+      'Start at the top left A, go right to B and C, down to the C below, down to E, and left to D. No cell is used twice.',
+      'A, B and C can be found in the first row. The word then needs a second B, but the grid has only one, and it is already used.',
+      'Start at the A on the right, go left to the other A, then down to B.',
+    ],
+  },
   ask: 'A grid holds one letter per cell. Decide if a word can be spelled by a path that moves up, down, left or right from cell to cell. No cell may be used twice.',
   signals: ['A path on a grid must match a sequence, and a cell cannot be used again on the same path.', 'The grid is tiny (at most 6 × 6), so trying every path with early stops is expected.'],
   hints: ['The word can start at any cell. What must be true of a start cell?', 'From a cell that matches letter k, only a neighbour holding letter k + 1 can continue. Stop a path at its first wrong letter.', 'Run a depth-first search from every cell. Overwrite a matched cell with a mark before visiting its neighbours, and write the letter back after.'],
@@ -264,6 +330,23 @@ DSA.problem({
 
 DSA.problem({
   num: 131,
+  full: {
+    text: [
+      'You get a string s. Cut it into pieces so that every piece is a palindrome.',
+      'A palindrome is a string that reads the same from left to right and from right to left, such as "abba". A single letter is always a palindrome.',
+      'The pieces must not be empty. Put together in order, they must give s again, so no letter is left out or moved. Making no cut is allowed when s itself is a palindrome.',
+      'Return all ways to cut s like this. Each way is the list of its pieces, in the order they stand in s. The ways may come in any order.',
+    ],
+    input: [['s', 'string', 'the string to cut']],
+    output: ['string[][]', 'all ways, each as a list of pieces from left to right'],
+    limits: ['1 ≤ s.length ≤ 16', 's holds only small English letters.'],
+    fits: d => /^[a-z]{1,16}$/.test(d.s),
+    notes: [
+      'Three single letters always work. "aa" is a palindrome too, so "aa" and "b" is the second way. "ab" and "aab" are not palindromes.',
+      'All single letters, "bb" kept in the middle, or the whole string "abba" as one piece. No other cut has only palindromes.',
+      'No piece with two or three letters reads the same in both directions, so only single letters are left.',
+    ],
+  },
   ask: 'Cut a string into pieces so that every piece is a palindrome, a string that reads the same in both directions. Return every way to do it.',
   signals: ['A string must be split into parts that each pass a test, and every way is wanted.', 'The string is short (up to 16), so trying each cut position is expected.'],
   hints: ['Think only about the first piece. Where can it end?', 'The first piece can end at any index, if it is a palindrome. After it, the rest is the same problem on a shorter string.', 'From a start index, try each end index. If the piece is a palindrome, add it, solve from end + 1, then remove it. Save the pieces when start reaches the end.'],
@@ -329,6 +412,23 @@ DSA.problem({
 
 DSA.problem({
   num: 17,
+  full: {
+    text: [
+      'On old phones, each number key also stands for some letters. You get a string of digits. Each digit is meant as one of the letters on its key:',
+      ['2 is a, b, c', '3 is d, e, f', '4 is g, h, i', '5 is j, k, l', '6 is m, n, o', '7 is p, q, r, s', '8 is t, u, v', '9 is w, x, y, z'],
+      'Choose one letter for every digit and keep the order of the digits. This gives a string that is as long as digits. When a digit comes twice, each of the two may stand for a different letter.',
+      'Return all strings that can be made this way, in any order. If digits is empty, return an empty list.',
+    ],
+    input: [['digits', 'string', 'the keys that were pressed, in order']],
+    output: ['string[]', 'all possible letter strings, in any order'],
+    limits: ['0 ≤ digits.length ≤ 4', 'digits holds only the digits 2 to 9.'],
+    fits: d => /^[2-9]{0,4}$/.test(d.digits),
+    notes: [
+      'The first letter is a, b or c, and the second is d, e or f. That makes 3 × 3 = 9 strings.',
+      'Key 7 has four letters, and each one is an answer of length 1.',
+      'No key was pressed. The rule for an empty input says to return an empty list, not a list with an empty string.',
+    ],
+  },
   ask: 'On an old phone keypad, each digit from 2 to 9 stands for three or four letters. Given a string of digits, return every letter string the digits could mean.',
   signals: ['Each position has its own small list of options.', 'Every combination is wanted, and the input is short (up to 4 digits).'],
   hints: ['How many letters does the answer string have, and where does each letter come from?', 'Letter number i must come from the key of digit number i. Fix the first letter, and the rest is the same problem on the other digits.', 'Recurse on the position. For each letter of the current key: add it, fill the next position, remove it. Save the string when every position has a letter.'],
