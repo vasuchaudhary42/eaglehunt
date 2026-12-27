@@ -53,24 +53,24 @@ ALG.push({ id: 'spiral', topic: 'arrays', name: 'Spiral matrix', lc: 54,
 // ---------- hash ----------
 ALG.push({ id: 'twosum', topic: 'hash', name: 'Two Sum with a hash map', lc: 1,
   code: ['function twoSum(a, target) {', '  const seen = new Map();', '  for (let i = 0; i < a.length; i++) {', '    const need = target - a[i];', '    if (seen.has(need)) return [seen.get(need), i];', '    seen.set(a[i], i);', '  }', '  return null;', '}'],
-  presets: [{ a: [2, 7, 11, 15], t: 9 }, { a: [3, 2, 4, 8, 1], t: 9 }, { a: [5, 1, 4, 2], t: 20 }], gen: () => { const a = R(6, 1, 12); return { a, t: a[Math.floor(Math.random() * 3)] + a[3 + Math.floor(Math.random() * 3)] }; },
+  presets: [{ a: [2, 11, 7, 15], t: 9 }, { a: [5, 8, 2, 1], t: 10 }, { a: [3, 3], t: 6 }], gen: () => { const a = R(6, 1, 12); return { a, t: a[Math.floor(Math.random() * 3)] + a[3 + Math.floor(Math.random() * 3)] }; },
   run(d) { const a = d.a, F = [], s = rec(F), seen = new Map();
     const show = (i, hit) => [A('a', a, { cls: x => hit && hit.includes(x) ? 'hit' : x < i ? 'pre' : '', ptrs: i < a.length ? [{ n: 'i', i, c: 'p1' }] : [] }), L('seen (value → index)', [...seen].map(([k, v]) => `${k} → ${v}`), 'map')];
-    s(2, 'For each value, ask the map whether its complement has already appeared. One pass, O(1) per lookup.', show(0), [['target', d.t]]);
+    s(2, `Each value has only one possible partner: ${d.t} minus the value. The map will remember the values already passed, so asking for a partner is one lookup.`, show(0), [['target', d.t]]);
     for (let i = 0; i < a.length; i++) {
       const need = d.t - a[i];
-      s(4, `need = ${d.t} − ${a[i]} = ${need}.`, show(i), [['i', i], ['a[i]', a[i]], ['need', need]]);
+      s(4, `At index ${i} stands ${a[i]}. Its partner must be ${d.t} − ${a[i]} = ${need}.`, show(i), [['i', i], ['a[i]', a[i]], ['need', need]]);
       const has = seen.has(need);
       const ask = { q: `Is ${need} already in the map?`, opts: ['Yes: return the pair', 'No: store a[i] and continue'], ans: has ? 0 : 1 };
-      if (has) { s(5, `${need} was seen at index ${seen.get(need)}. Return [${seen.get(need)}, ${i}].`, show(i, [seen.get(need), i]), [['need', need]], { ask, end: true }); F.res = [seen.get(need), i]; return F; }
-      s(5, `${need} is not in the map yet.`, show(i), [['need', need]], { ask });
-      seen.set(a[i], i); s(6, `Store ${a[i]} → ${i}. Checking before storing stops a value from pairing with itself.`, show(i), [['need', need]]);
+      if (has) { s(5, `${need} is in the map with index ${seen.get(need)}, and ${need} + ${a[i]} = ${d.t}. Return [${seen.get(need)}, ${i}].`, show(i, [seen.get(need), i]), [['i', i], ['need', need]], { ask, end: true }); F.res = [seen.get(need), i]; return F; }
+      s(5, need === a[i] ? `${need} is not in the map. This ${a[i]} is not stored yet, so it cannot pair with itself.` : `${need} is not in the map, so no earlier value is the partner of ${a[i]}.`, show(i), [['i', i], ['need', need]], { ask });
+      seen.set(a[i], i); s(6, `Store ${a[i]} → ${i}. If a ${need} comes later, its lookup will find this ${a[i]}.`, show(i), [['i', i], ['need', need]]);
     }
     s(8, 'No pair found. Return null.', show(a.length), [], { end: true }); F.res = null; return F; },
   check: (d, F, T) => JSON.stringify(F.res) === JSON.stringify(T.twoSum(d.a, d.t)) });
 ALG.push({ id: 'consec', topic: 'hash', name: 'Longest consecutive sequence', lc: 128,
   code: ['function longestConsecutive(a) {', '  const s = new Set(a); let best = 0;', '  for (const x of s) {', '    if (s.has(x - 1)) continue;', '    let y = x;', '    while (s.has(y + 1)) y++;', '    best = Math.max(best, y - x + 1);', '  }', '  return best;', '}'],
-  presets: [{ a: [100, 4, 200, 1, 3, 2] }, { a: [0, 3, 7, 2, 5, 8, 4, 6, 0, 1] }], gen: () => ({ a: R(8, 0, 12) }),
+  presets: [{ a: [100, 4, 200, 1, 3, 2] }, { a: [0, 3, 7, 2, 5, 8, 4, 6, 0, 1] }, { a: [] }], gen: () => ({ a: R(8, 0, 12) }),
   run(d) { const set = new Set(d.a), xs = [...set], sorted = [...set].sort((p, q) => p - q), F = [], s = rec(F); let best = 0;
     const show = (cur, run) => [A('set (shown sorted)', sorted, { cls: (_, v) => run && v >= run[0] && v <= run[1] ? 'sel' : v === cur ? 'on' : '' })];
     s(2, 'Put every value in a set. Only start counting at x when x − 1 is missing: then each run is walked once.', show(), [['best', 0]]);
@@ -81,7 +81,7 @@ ALG.push({ id: 'consec', topic: 'hash', name: 'Longest consecutive sequence', lc
       let y = x; while (set.has(y + 1)) { y++; s(6, `${y} is in the set, so the run grows to ${x}..${y}.`, show(x, [x, y]), [['x', x], ['y', y], ['best', best]]); }
       best = Math.max(best, y - x + 1); s(7, `Run ${x}..${y} has length ${y - x + 1}. best = ${best}.`, show(x, [x, y]), [['best', best]]);
     }
-    s(9, `Return ${best}. Every value is visited at most twice, so this is O(n) without sorting.`, show(), [['best', best]], { end: true }); F.res = best; return F; },
+    s(9, `Return ${best}. The loop meets each number once, and a run is walked only from its start, so this is O(n) without sorting.`, show(), [['best', best]], { end: true }); F.res = best; return F; },
   check: (d, F, T) => F.res === T.longestConsecutive(d.a) });
 // ---------- sliding window ----------
 ALG.push({ id: 'lsub', topic: 'sw', name: 'Longest substring without repeats', lc: 3,
@@ -615,35 +615,49 @@ push({ topic: 'arrays', si: 4, id: 'bm', name: 'Majority element (Boyer–Moore 
 // ---------- hash ----------
 push({ topic: 'hash', si: 1, id: 'anagrams', name: 'Group anagrams (canonical key)', lc: 49,
   code: ['function groupAnagrams(words) {', '  const g = new Map();', '  for (const w of words) {', '    const c = new Array(26).fill(0);', '    for (const ch of w) c[ch.charCodeAt(0) - 97]++;', '    const key = c.join("#");                // same letters, same key', '    if (!g.has(key)) g.set(key, []);', '    g.get(key).push(w);', '  }', '  return [...g.values()];', '}'],
-  presets: [{ w: ['eat', 'tea', 'tan', 'ate', 'nat', 'bat'] }, { w: ['ab', 'ba', 'abc', 'cab', 'a'] }], gen: () => ({ w: Array.from({ length: 6 }, () => R(2 + Math.floor(Math.random() * 2), 0, 2).map(x => 'abc'[x]).join('')) }),
+  presets: [{ w: ['eat', 'tea', 'tan', 'ate', 'nat', 'bat'] }, { w: ['bccccccccccc', 'bbbbbbbbbbbc'] }, { w: ['', 'b', ''] }], gen: () => ({ w: Array.from({ length: 6 }, () => R(2 + Math.floor(Math.random() * 2), 0, 2).map(x => 'abc'[x]).join('')) }),
   run(d) { const F = [], s = rec(F), g = new Map(), readable = c => c.map((v, i) => v ? String.fromCharCode(97 + i) + v : '').join('');
-    const show = (i, key) => [A('words', d.w, { cls: k => k === i ? 'on' : k < i ? 'pre' : '' }), L('groups (key → words)', [...g].map(([k, v]) => `${readable(k.split('#').map(Number))} → ${v.join(', ')}`), 'map')];
-    s(2, 'Anagrams contain the same letters the same number of times. Turn each word into its letter counts: that is a key every anagram shares.', show(-1), []);
-    d.w.forEach((w, i) => { const c = new Array(26).fill(0); for (const ch of w) c[ch.charCodeAt(0) - 97]++; const key = c.join('#'); const isNew = !g.has(key); if (isNew) g.set(key, []); g.get(key).push(w);
-      s(isNew ? 7 : 8, `"${w}" → key ${readable(c)}. ${isNew ? 'A new group.' : 'Joins an existing group.'} The # separator stops counts like [1, 11] and [11, 1] colliding.`, show(i), [['word', w]]); });
-    s(10, `${g.size} group(s). O(n · k) with count keys, against O(n · k log k) for sorted keys.`, show(d.w.length), [], { end: true }); F.res = [...g.values()]; return F; },
+    const letters = [...new Set(d.w.join(''))].sort(), name = k => readable(k.split('#').map(Number)) || 'all zeroes';
+    const show = (i, key) => [G('letter counts (only the letters that appear)', d.w.map((w, k) => (letters.length ? letters : ['–']).map(ch => ({ v: k <= i ? w.split(ch).length - 1 : '·', c: k === i ? 'on' : k < i ? 'pre' : '' }))), { rh: d.w.map(w => `"${w}"`), ch: letters.length ? letters : ['–'] }), L('groups (key → words)', [...g].map(([k, v]) => `${k === key ? '▶ ' : ''}${name(k)} → ${v.map(w => `"${w}"`).join(', ')}`), 'map')];
+    s(2, 'Anagrams use the same letters the same number of times. So the letter counts of a word can be the name of its group.', show(-1), [['words', d.w.length]]);
+    d.w.forEach((w, i) => { const c = new Array(26).fill(0); for (const ch of w) c[ch.charCodeAt(0) - 97]++; const key = c.join('#'), isNew = !g.has(key), nm = name(key), join = v => `Join the group of "${v[0]}"`, others = [...g].filter(([k]) => k !== key).map(([, v]) => join(v)).slice(0, isNew ? 2 : 1), vars = [['w', `"${w}"`], ['key', nm]];
+      s(6, `Count the letters of "${w}" and join the 26 counts with "#". The key in short form, without zeroes, is ${nm}.${i ? '' : ' The "#" keeps the counts 1, 11 apart from 11, 1.'}`, show(i), vars, i ? { ask: { q: `"${w}" has the key ${nm}. The map holds ${[...g].map(([k, v]) => `${name(k)} (group of "${v[0]}")`).join(', ')}. What happens?`, right: isNew ? 'Start a new group' : join(g.get(key)), wrong: isNew ? others : ['Start a new group', ...others] } } : {});
+      if (isNew) { g.set(key, []); s(7, `No earlier word had the key ${nm}, so make an empty group for it.`, show(i, key), vars); }
+      g.get(key).push(w); const v = g.get(key); s(8, v.length === 1 ? `"${w}" is the first word of its group.` : `"${w}" has the same counts as "${v[0]}", so it joins that group. The group now has ${v.length} words.`, show(i, key), vars); });
+    s(10, `Return the ${g.size === 1 ? 'one group' : `${g.size} groups`}. Each letter was counted once, and no two words were compared with each other.`, show(d.w.length), [['groups', g.size]], { end: true }); F.res = [...g.values()]; return F; },
   check: d => F => { const key = w => w.split('').sort().join(''); const ex = new Map(); d.w.forEach(w => { if (!ex.has(key(w))) ex.set(key(w), []); ex.get(key(w)).push(w); }); return JSON.stringify(F.res.map(x => x.join()).sort()) === JSON.stringify([...ex.values()].map(x => x.join()).sort()); } });
 push({ topic: 'hash', si: 3, id: 'topk', name: 'Top k frequent (bucket by frequency)', lc: 347,
   code: ['function topKFrequent(a, k) {', '  const cnt = new Map(); for (const x of a) cnt.set(x, (cnt.get(x) || 0) + 1);', '  const bucket = Array.from({ length: a.length + 1 }, () => []);', '  for (const [x, c] of cnt) bucket[c].push(x);     // index = frequency', '  const out = [];', '  for (let c = a.length; c > 0 && out.length < k; c--) out.push(...bucket[c]);', '  return out.slice(0, k);', '}'],
-  presets: [{ a: [1, 1, 1, 2, 2, 3], k: 2 }, { a: [4, 4, 5, 6, 6, 6, 4, 7], k: 2 }], gen: () => ({ a: R(9, 1, 5), k: 1 + Math.floor(Math.random() * 2) }),
+  presets: [{ a: [1, 1, 1, 2, 2, 3], k: 2 }, { a: [4, 4, 5, 6, 6, 6, 4, 7], k: 2 }, { a: [5, 5, 5], k: 1 }], gen: () => ({ a: R(9, 1, 5), k: 1 + Math.floor(Math.random() * 2) }),
   run(d) { const a = d.a, F = [], s = rec(F), cnt = new Map(), bucket = Array.from({ length: a.length + 1 }, () => []), out = [];
-    const show = c => [A('a', a), L('counts (value → frequency)', [...cnt].map(([x, v]) => `${x} → ${v}`), 'map'), G('buckets: index = frequency', [bucket.map((b, i) => ({ v: b.join(',') || '·', c: i === c ? 'on' : '' }))], { ch: bucket.map((_, i) => i) }), L('output', out)];
-    s(2, 'Count each value. Frequencies are at most n, so they can index an array of buckets: no sorting needed.', show(-1), []);
-    for (const x of a) cnt.set(x, (cnt.get(x) || 0) + 1); s(2, 'Counting done in one pass.', show(-1), []);
-    for (const [x, c] of cnt) { bucket[c].push(x); s(4, `Put ${x} into bucket ${c}.`, show(c), []); }
-    for (let c = a.length; c > 0 && out.length < d.k; c--) { if (bucket[c].length) { out.push(...bucket[c]); s(6, `Bucket ${c}: take [${bucket[c].join(', ')}].`, show(c), [['taken', out.length]]); } }
-    const res = out.slice(0, d.k); s(7, `Top ${d.k}: [${res.join(', ')}]. O(n) with buckets, against O(n log k) with a heap.`, show(-1), [], { end: true }); F.res = res; return F; },
+    let made = false; const n = a.length, k = d.k, t = c => `${c} time${c === 1 ? '' : 's'}`;
+    const show = (c, x) => [A('a', a, { cls: i => a[i] === x ? 'on' : '' }), L('counts (value → frequency)', [...cnt].map(([x, v]) => `${x} → ${v}`), 'map')].concat(made ? [G('buckets: index = frequency', [bucket.map((b, i) => ({ v: b.join(', ') || '·', c: i === c ? 'on' : '' }))], { ch: bucket.map((_, i) => i) })] : [], [L('out', out)]);
+    for (const x of a) cnt.set(x, (cnt.get(x) || 0) + 1);
+    s(2, `One pass over the array counts each value: ${[...cnt].map(([x, c]) => `${x} appears ${t(c)}`).join(', ')}.`, show(-1), [['n', n], ['k', k]]);
+    made = true; s(3, `There are ${n} values, so no count can be above ${n}. Make buckets 0 to ${n}: the index is the count.`, show(-1), [['n', n], ['k', k]]);
+    for (const [x, c] of cnt) { bucket[c].push(x); s(4, `${x} appears ${t(c)}, so it goes into bucket ${c}.${bucket[c].length > 1 ? ' Values with the same count share a bucket.' : ''}`, show(c, x), [['x', x], ['c', c]]); }
+    for (let c = n; c > 0 && out.length < k; c--) {
+      const from = c; while (c > 0 && !bucket[c].length) c--;
+      if (from > c) s(6, `${from - c > 1 ? `Buckets ${from} down to ${c + 1} are` : `Bucket ${from} is`} empty: no value appears that often.`, show(c + 1), [['c', c + 1], ['out.length', out.length], ['k', k]]);
+      if (c < 1) break;
+      out.push(...bucket[c]); const m = out.length;
+      s(6, `Bucket ${c} gives ${bucket[c].join(' and ')}. No unread value appears more often. out has ${m} of ${k}${m < k ? ', so go on down' : ', so the walk stops'}.`, show(c), [['c', c], ['out.length', m], ['k', k]], { ask: { q: `out has ${m - bucket[c].length} of k = ${k} values. Bucket ${c} holds ${bucket[c].join(' and ')}. What happens after taking this bucket?`, right: m < k ? 'Go on down: more values are needed' : 'Stop: enough values are found', wrong: [m < k ? 'Stop: lower buckets never matter' : 'Go on down: a lower bucket may be better'] } });
+    }
+    const res = out.slice(0, k); s(7, `Return [${res.join(', ')}]. The buckets gave the order by count, so nothing was sorted.`, show(-1), [['k', k]], { end: true }); F.res = res; return F; },
   check: d => F => { const c = new Map(); d.a.forEach(x => c.set(x, (c.get(x) || 0) + 1)); const fr = [...c.values()].sort((x, y) => y - x).slice(0, d.k); return F.res.length === d.k && JSON.stringify(F.res.map(x => c.get(x)).sort((x, y) => y - x)) === JSON.stringify(fr); } });
 push({ topic: 'hash', si: 4, id: 'rset', name: 'Insert, delete, getRandom in O(1)', lc: 380,
   code: ['class RandomizedSet {', '  insert(x) { if (this.pos.has(x)) return false; this.pos.set(x, this.vals.length); this.vals.push(x); return true; }', '  remove(x) {', '    if (!this.pos.has(x)) return false;', '    const i = this.pos.get(x), last = this.vals.at(-1);', '    this.vals[i] = last; this.pos.set(last, i);    // move the last value into the hole', '    this.vals.pop(); this.pos.delete(x); return true;', '  }', '  getRandom() { return this.vals[Math.floor(Math.random() * this.vals.length)]; }', '}'],
-  presets: [{ ops: [['insert', 1], ['insert', 5], ['insert', 3], ['remove', 5], ['insert', 7], ['remove', 1], ['insert', 3]] }], gen: () => ({ ops: Array.from({ length: 8 }, () => [Math.random() < 0.6 ? 'insert' : 'remove', R(1, 1, 9)[0]]) }),
+  presets: [{ ops: [['insert', 1], ['insert', 5], ['insert', 3], ['remove', 5], ['insert', 7], ['remove', 1], ['insert', 3]] }, { ops: [['insert', 9], ['insert', 4], ['insert', 6], ['remove', 9], ['remove', 6]] }, { ops: [['insert', 4], ['remove', 4], ['remove', 4], ['insert', 4]] }], gen: () => ({ ops: Array.from({ length: 8 }, () => [Math.random() < 0.6 ? 'insert' : 'remove', R(1, 1, 9)[0]]) }),
   run(d) { const vals = [], pos = new Map(), F = [], s = rec(F), log = [];
     const show = hl => [A('vals (array: random access)', vals, { cls: i => hl && hl.includes(i) ? 'on' : '' }), L('pos (value → index)', [...pos].map(([k, v]) => `${k} → ${v}`), 'map'), L('operations', log)];
-    s(1, 'The array gives O(1) random picks; the map gives O(1) lookups of where each value lives. Deleting from the middle of an array is O(n), so swap the value with the last one and pop instead.', show(), []);
-    for (const [op, x] of d.ops) { if (op === 'insert') { const ok = !pos.has(x); if (ok) { pos.set(x, vals.length); vals.push(x); } log.push(`insert(${x}) → ${ok}`); s(2, ok ? `insert(${x}): append at index ${vals.length - 1} and record it.` : `insert(${x}): already present, return false.`, show(ok ? [vals.length - 1] : null), []); }
-      else { if (!pos.has(x)) { log.push(`remove(${x}) → false`); s(4, `remove(${x}): not present.`, show(), []); continue; } const i = pos.get(x), last = vals[vals.length - 1]; vals[i] = last; pos.set(last, i); vals.pop(); pos.delete(x); log.push(`remove(${x}) → true`);
-        s(6, `remove(${x}): move the last value ${last} into index ${i}, update its position, then pop. No shifting, so O(1).`, show([i]), []); } }
-    s(9, 'getRandom picks any index of vals uniformly. Every operation is O(1) on average.', show(), [], { end: true }); F.res = vals.slice(); F.pos = pos; return F; },
+    const list = () => vals.length ? `vals is [${vals.join(', ')}]` : 'vals is empty';
+    s(1, 'The array makes a random pick easy: take any index. The map tells at which index each value stands, so nobody has to search the array.', show(), [['size', 0]]);
+    for (const [op, x] of d.ops) { if (op === 'insert') { const ok = !pos.has(x), opts = ['Add it at the end, return true', 'Change nothing, return false'], ask = { q: `insert(${x}): ${list()}. What happens?`, right: opts[ok ? 0 : 1], wrong: [opts[ok ? 1 : 0]] }; if (ok) { pos.set(x, vals.length); vals.push(x); } log.push(`insert(${x}) → ${ok}`); s(2, ok ? `insert(${x}): it is new. Put it at the end of the array and store its index ${vals.length - 1} in the map.` : `insert(${x}): the map already has ${x} at index ${pos.get(x)}. A second copy would make ${x} twice as likely, so return false.`, show(ok ? [vals.length - 1] : [pos.get(x)]), [['x', x], ['size', vals.length]], { ask }); }
+      else { if (!pos.has(x)) { log.push(`remove(${x}) → false`); s(4, `remove(${x}): the map has no ${x}, so there is nothing to remove. Return false.`, show(), [['x', x], ['size', vals.length]]); continue; } const i = pos.get(x), last = vals[vals.length - 1], vars = [['x', x], ['i', i], ['last', last]], before = vals.join(', ');
+        s(5, `remove(${x}): the map says ${x} stands at index ${i}. The last value is ${last}${last === x ? ', the same one' : ''}.`, show([i, vals.length - 1]), vars);
+        vals[i] = last; pos.set(last, i); s(6, last === x ? `${x} is already the last value, so it is written over itself. The same code works, with no special case.` : `Write ${last} over ${x} at index ${i}, and store the new index ${i} for ${last}. Now ${last} stands in two places, and the last place is not needed.`, show([i]), vars, last === x ? {} : { ask: { q: `vals is [${before}] and ${x} at index ${i} must go. What happens to index ${i}?`, right: `The last value, ${last}, is written there`, wrong: ['It stays empty', 'All later values move one place left'] } });
+        vals.pop(); pos.delete(x); log.push(`remove(${x}) → true`); s(7, `Cut off the last place and delete ${x} from the map. ${vals.length ? 'The array has no hole, and no other value moved' : 'The set is empty again'}. Return true.`, show(), [['x', x], ['size', vals.length]]); } }
+    s(9, vals.length ? `getRandom picks one of ${vals.length === 1 ? 'the 1 index' : `the ${vals.length} indexes`}, each with the same chance. No index is empty, so every value has a fair chance.` : 'The set is empty now, so there is nothing to pick. getRandom is only called when a value is stored.', show(), [['size', vals.length]], { end: true }); F.res = vals.slice(); F.pos = pos; return F; },
   check: d => F => { const set = new Set(); for (const [op, x] of d.ops) op === 'insert' ? set.add(x) : set.delete(x); return F.res.length === set.size && F.res.every((v, i) => set.has(v) && F.pos.get(v) === i); } });
 // ---------- sorting ----------
 push({ topic: 'sort', si: 0, id: 'hidx', name: 'H-index (sort, then scan)', lc: 274,

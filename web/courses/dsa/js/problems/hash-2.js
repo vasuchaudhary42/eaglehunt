@@ -41,7 +41,7 @@ DSA.problem({
   steps: ['Make two empty maps: st for s to t and ts for t to s.', 'For each position, read a from s and b from t.', 'If st has a with a partner other than b, return false.', 'If ts has b with a partner other than a, return false.', 'Record a → b and b → a.', 'If the loop ends, return true.'],
   key: 'Each letter needs one fixed partner, and the rule must hold in both directions.',
   recap: ['Keep two maps: one from the first string to the second, one back.', 'Read both strings together: one pair of letters at a time.', 'A letter already has another partner: return false. Check both maps.', 'No clash until the end: return true.'],
-  cx: 'O(n) time. O(k) space, where k is the number of different characters.',
+  cx: 'O(n) time: two lookups and two stores per position. O(k) space for k different characters, because each is stored once per map.',
   traps: ['Using one map only. "ab" and "aa" pass the s to t check, but a and b both become a.', 'Comparing how often each letter appears. "aba" and "baa" have the same counts but different shapes.', 'Assuming only lowercase letters. The input can hold any ASCII character, so use a Map, not 26 slots.'],
   follow: 'A second way needs no pair of maps. For each position, store the last index where each character was seen. Two characters match when their last indexes are equal.',
   fn: 'isIsomorphic',
@@ -86,8 +86,8 @@ DSA.problem({
   steps: ['Split the sentence at spaces.', 'If the number of words differs from the number of letters, return false.', 'For each position, read letter c and word w.', 'If c already has a different word, return false.', 'If w already has a different letter, return false.', 'Record c → w and w → c. Return true after the loop.'],
   key: 'Letters and words must pair up one to one, so check in both directions.',
   recap: ['Split the sentence into words: the number of words must equal the number of letters.', 'Keep two maps: letter to word, and word to letter.', 'Check each pair: if either side already has a different partner, return false.', 'No clash until the end: return true.'],
-  cx: 'O(n) time and O(n) space, where n is the length of the sentence.',
-  traps: ['Skipping the length check. "aaa" with "dog dog" then reads a missing word and may wrongly pass.', 'Using one map only. "abba" with "dog dog dog dog" passes the letter to word check.', 'Using a plain object for words. A word such as "constructor" is already a key there. Use a Map.'],
+  cx: 'For a sentence of n characters: O(n) time, because split and the maps read each word a fixed number of times. O(n) space for the list of words.',
+  traps: ['Skipping the length check. The loop runs over the words, so "aab" with "dog dog" passes: the b is never read.', 'Using one map only. "abba" with "dog dog dog dog" passes the letter to word check.', 'Using a plain object for words. A word such as "constructor" is already a key there. Use a Map.'],
   follow: 'Word Pattern II (291) gives the sentence without spaces. Then you must try every way to cut it, with backtracking and the same two maps.',
   fn: 'wordPattern',
   code: [
@@ -168,7 +168,7 @@ DSA.problem({
   call: (f, d) => f(d.board.map(row => row.split(''))),
   presets: [
     { board: ['5...7....', '.6.......', '..9....6.', '....6...3', '4.....7..', '.......7.', '.........', '.........', '.........'] },
-    { board: ['53..7....', '6..195...', '.98....6.', '8...6...3', '4..8.3..1', '7...2...6', '.6....28.', '...419..5', '....8..79'] },
+    { board: ['5........', '...5.....', '......5..', '.5.......', '....5....', '.......5.', '..5......', '.....5...', '........5'] },   // the same digit nine times, and still valid
     { board: ['8...7....', '.6.1.....', '..9....6.', '8...6....', '.........', '.........', '.........', '.........', '.........'] },
   ],
   gen: () => {
@@ -248,7 +248,7 @@ DSA.problem({
   steps: ['Build set1 from nums1 and set2 from nums2.', 'For each value in set1, add it to the first list if set2 does not have it.', 'For each value in set2, add it to the second list if set1 does not have it.', 'Return both lists.'],
   key: 'Turn both arrays into sets, then ask each set what the other one lacks.',
   recap: ['Make two sets: repeated values disappear.', 'First list: values of set 1 that set 2 does not have.', 'Second list: values of set 2 that set 1 does not have.'],
-  cx: 'O(m + n) time and O(m + n) space, where m and n are the two lengths.',
+  cx: 'O(m + n) time for lengths m and n: each value goes into a set once and is looked up once. O(m + n) space for the two sets.',
   traps: ['Walking the arrays in place of the sets. A value that repeats in nums1 then lands in the answer twice.', 'Using includes on the other array. Each check is a full scan, so the total is O(m × n).', 'Returning only the values that differ from one side. Both directions are asked for.'],
   follow: 'If both arrays are sorted, two pointers find the same lists in O(1) extra space. Move the pointer at the smaller value and skip repeats.',
   fn: 'findDifference',
@@ -305,7 +305,7 @@ DSA.problem({
   steps: ['Count each value with a map.', 'Make an empty set called seen.', 'For each count in the map: if seen has it, return false.', 'Otherwise add the count to seen.', 'Return true after the loop.'],
   key: 'First count the values. Then check that no two counts are equal.',
   recap: ['Count every value: use a map.', 'Put the counts in a set: look before you add.', 'A count is already there: two values share it, so return false. Otherwise return true.'],
-  cx: 'O(n) time, O(k) space for k different values.',
+  cx: 'O(n) time: one pass over the array and one over the counts. O(k) space for k different values, one count each.',
   traps: ['Putting the values into the set in place of the counts. The values in a map are always different, so that check says nothing.', 'Writing count.get(v) + 1 for a new value. That gives NaN, so start from 0 first.', 'Comparing only neighbours without sorting. Equal counts can sit far apart in the map.'],
   follow: 'A one-line ending: build a set from all the counts and compare its size with the size of the map. A related problem, 1647, asks how many deletions make the counts different.',
   fn: 'uniqueOccurrences',
