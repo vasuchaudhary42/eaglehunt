@@ -231,7 +231,7 @@ DSA.problem({
     text: [
       'Build an iterator over a binary search tree. In such a tree, everything in the left subtree of a node is smaller than the node, and everything in its right subtree is larger.',
       'The iterator hands out the values of the tree one by one, from the smallest to the largest. Each value is handed out exactly once.',
-      'Required cost: next and hasNext take O(1) time on average over many calls. The iterator may use O(h) memory, where h is the height of the tree. So it must not store all values.',
+      'Required cost: next and hasNext take O(1) time on average over many calls. The iterator may use O(h) memory, where h is the height of the tree. So copying all values into a list first is not allowed.',
     ],
     methods: [['BSTIterator(root)', 'The constructor. It gets the root of the tree, or null for an empty tree. The iterator starts before the smallest value. The examples write the tree level by level, with null for a missing child.'], ['next()', 'Moves to the next larger value and returns it. The first call returns the smallest value. It is called only when a value is left.'], ['hasNext()', 'Returns true if at least one value has not been handed out yet, otherwise false. It does not move the iterator.']],
     limits: ['0 ≤ number of nodes ≤ 10⁵', '0 ≤ value of a node ≤ 10⁶', 'All values are different, and the tree is a valid binary search tree.', 'At most 10⁵ calls to next and hasNext.', 'next is never called when no value is left.'],
