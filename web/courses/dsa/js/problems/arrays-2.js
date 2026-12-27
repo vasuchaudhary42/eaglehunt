@@ -139,7 +139,7 @@ DSA.problem({
       const opts = cell === 1 ? ['Stays alive: keep 1', 'Dies: write 2', 'Dies: write 0'] : ['Stays dead: keep 0', 'Is born: write 3', 'Is born: write 1'];
       const right = opts[dies || born ? 1 : 0];
       const ask = asks++ < 6 ? { ask: { q: `Cell (${r}, ${c}) is ${cell === 1 ? 'alive' : 'dead'} with ${plural(live, 'live neighbour')}. What does the code do?`, right, wrong: opts.filter(o => o !== right) } } : {};
-      if (dies) { b[r][c] = 2; s(12, `${plural(live, 'live neighbour')} ${live < 2 ? 'is too few' : 'are too many'}, so cell (${r}, ${c}) dies. Write 2, not 0, so later cells still count it as alive.`, show(r, c), [['r', r], ['c', c], ['live', live]], ask); }
+      if (dies) { b[r][c] = 2; s(12, `${plural(live, 'live neighbour')} ${live === 1 ? 'is' : 'are'} ${live < 2 ? 'too few' : 'too many'}, so cell (${r}, ${c}) dies. Write 2, not 0, so later cells still count it as alive.`, show(r, c), [['r', r], ['c', c], ['live', live]], ask); }
       else if (born) { b[r][c] = 3; s(13, `Exactly 3 live neighbours, so cell (${r}, ${c}) is born. Write 3, not 1, so later cells still count it as dead.`, show(r, c), [['r', r], ['c', c], ['live', live]], ask); }
       else s(13, cell === 1 ? `A live cell needs 2 or 3 live neighbours, and cell (${r}, ${c}) has ${live}. It stays alive and keeps 1.` : `A dead cell needs exactly 3 live neighbours, and cell (${r}, ${c}) has ${live}. It stays dead and keeps 0.`, show(r, c), [['r', r], ['c', c], ['live', live]], ask);
     }

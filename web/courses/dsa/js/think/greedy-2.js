@@ -17,7 +17,7 @@ DSA.think(678, [
 ]);
 DSA.think(763, [
   { at: 0, q: 'What does end tell us while we are inside a part?', right: 'The part cannot stop before this index', wrong: ['The part will stop exactly at this index', 'The current letter has its last copy at this index'], why: 'end is only a lower limit. Any letter on the way can push it further, so the cut is certain only when i arrives there.' },
-  { at: 10, q: 'i has reached end. How do we know that no letter of this part comes later?', right: 'Every letter in the part has pushed end to its last copy', wrong: ['The code has searched the rest of the text for them', 'The letter at this index is the only one that could return'], why: 'If a letter came again at index 12, end would be at least 12. So one number answers for all letters of the part.' },
+  { at: 10, q: 'i has reached end. How do we know that no letter of this part comes later?', right: 'Every letter in the part has pushed end to its last copy', wrong: ['The code searches the rest of the text again at every cut', 'The letter at this index is the only one that could return'], why: 'If a letter came again at index 12, end would be at least 12. So one number answers for all letters of the part.' },
   { at: 'end', q: 'Someone writes end = last[s[i]] without Math.max. What does "abba" return?', right: '[3, 1]', wrong: ['[4]', '[1, 2, 1]'], why: 'The a sets end to 3, but the b pulls it back to 2. The part is cut there although the a comes again.', proof: { swap: ['Math.max(end, last[s[i]])', 'last[s[i]]'], run: f => f('abba'), gives: [3, 1] } },
 ]);
 DSA.think(1899, [

@@ -42,10 +42,10 @@ ALG.push({ id: 'spiral', topic: 'arrays', name: 'Spiral matrix', lc: 54,
     while (top <= bot && lft <= rgt) {
       walk(span(lft, rgt).map(j => [top, j]), 5, `Top row, left to right`, () => `top moves down to ${++top}`);
       walk(top <= bot ? span(top, bot).map(i => [i, rgt]) : [], 6, 'Right column, downwards', () => `rgt moves left to ${--rgt}`, 'The corner was the only cell of the right column, and it was read already. rgt moves left.');
-      const row = check(top <= bot, `top is ${top} and bot is ${bot}. What comes after the right column?`, 'A row is left: walk the bottom row back', 'No row is left: skip the bottom row');
+      const row = top <= bot && lft > rgt ? {} : check(top <= bot, `top is ${top} and bot is ${bot}. What comes after the right column?`, 'A row is left: walk the bottom row back', 'No row is left: skip the bottom row');
       if (top <= bot) walk(lft <= rgt ? span(rgt, lft).map(j => [bot, j]) : [], 7, 'Bottom row, right to left', () => `bot moves up to ${--bot}`, 'The corner was the only cell of the bottom row, and it was read already. bot moves up.', row);
       else s(7, `top is ${top} and bot is ${bot}, so no row is left. Without this check, the row just read would be read again backwards.`, show(), vars(), row);
-      if (lft <= rgt) walk(top <= bot ? span(bot, top).map(i => [i, lft]) : [], 8, 'Left column, upwards', () => `lft moves right to ${++lft}`, 'The corners were the only cells of the left column, and they were read already. lft moves right.');
+      if (lft <= rgt) walk(top <= bot ? span(bot, top).map(i => [i, lft]) : [], 8, 'Left column, upwards', () => `lft moves right to ${++lft}`, 'Every cell of the left column is a corner, and it was read already. lft moves right.');
       else s(8, `lft is ${lft} and rgt is ${rgt}, so no column is left. Skip the left column.`, show(), vars());
     }
     s(10, `The borders have crossed, so all ${d.r * d.c} cells were read, each exactly once.`, show(), vars(), { end: true }); F.res = out; return F; },
@@ -592,10 +592,10 @@ push({ topic: 'arrays', si: 4, id: 'bm', name: 'Majority element (Boyer–Moore 
   run(d) { const a = d.a, F = [], s = rec(F); let cand = null, count = 0;
     const show = i => [A('a', a, { cls: k => k === i ? 'on' : k < i ? (a[k] === cand ? 'sel' : 'pre') : '' })];
     s(2, 'Pair off two different values and cancel them. Because the majority has more than half the elements, it cannot be fully cancelled, so it is the candidate left at the end.', show(-1), [['cand', 'null'], ['count', 0]]);
-    a.forEach((x, i) => { const reset = count === 0, moves = ['It becomes the new candidate', 'The count goes up', 'The count goes down'], now = reset ? 0 : x === cand ? 1 : 2;
+    a.forEach((x, i) => { const reset = count === 0, moves = ['It becomes the new candidate, with count 1', 'The candidate stays and the count goes up', 'The candidate stays and the count goes down'], same = reset && x === cand, now = reset ? 0 : x === cand ? 1 : 2;
       const ask = { q: `The candidate is ${cand} and the count is ${count}. The next value is ${x}. What happens?`, right: moves[now], wrong: moves.filter((_, k) => k !== now) };
       if (reset) cand = x; count += x === cand ? 1 : -1;
-      s(reset ? 4 : 5, `Index ${i}: ${reset ? `the count was 0, so ${x} becomes the candidate with count 1.` : x === cand ? `${x} is the candidate again. The count goes up to ${count}.` : `${x} is not ${cand}. The two cancel each other, and the count goes down to ${count}.`}`, show(i), [['cand', cand], ['count', count]], i ? { ask } : {}); });
+      s(reset ? 4 : 5, `Index ${i}: ${reset ? `the count was 0, so ${x} becomes the candidate with count 1.` : x === cand ? `${x} is the candidate again. The count goes up to ${count}.` : `${x} is not ${cand}. The two cancel each other, and the count goes down to ${count}.`}`, show(i), [['cand', cand], ['count', count]], i && !same ? { ask } : {}); });
     s(7, `${cand} is left, so it is the majority. If a majority were not promised, a second pass would have to count ${cand}.`, show(a.length), [['answer', cand]], { end: true }); F.res = cand; return F; },
   check: d => F => d.a.filter(x => x === F.res).length > d.a.length / 2 });
 // ---------- hash ----------

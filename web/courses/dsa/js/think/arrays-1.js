@@ -7,7 +7,7 @@ DSA.think(13, [
 ]);
 DSA.think(28, [
   { at: 0, q: 'What do i and j each stand for in this code?', right: 'i is the start in hay, j counts the letters matched', wrong: ['i walks in hay and j walks in needle, and neither goes back', 'i is the start and j is the end of the match in hay'], why: 'The letter to compare is always hay[i + j] against needle[j]. That is why j is also the length of the match so far.' },
-  { at: 4, visit: 3, q: 'A start has failed, perhaps after some letters matched. Where does this code try next?', right: 'One place further, with j back at 0', wrong: ['At the letter that did not match', 'One place further, with j kept as it is'], why: 'A match may begin inside the letters just read. In "mississippi", start 1 fails at index 5, but "issip" begins at index 4.' },
+  { at: 4, visit: 3, q: 'Suppose a start fails after 4 matching letters. Where does this code try next?', right: 'One place further, with j back at 0', wrong: ['At the letter that did not match', 'One place further, with j kept as it is'], why: 'A match may begin inside the letters just read. In "mississippi", start 1 fails at index 5, but "issip" begins at index 4.' },
   { at: 'end', q: 'The loop condition loses its equals sign. What is returned for hay "ab" and needle "b"?', right: '−1: the last start is never tried', wrong: ['1, as before: b still matches there', '0: the count of starts moves by one'], why: 'The last possible start is hay.length − needle.length, and it must be included.', proof: { swap: ['i + needle.length <= hay.length', 'i + needle.length < hay.length'], run: f => f('ab', 'b'), gives: -1 } },
 ]);
 DSA.think(48, [
@@ -17,12 +17,12 @@ DSA.think(48, [
 ]);
 DSA.think(54, [
   { at: 0, q: 'What do the four borders describe at the start of every round?', right: 'The rectangle of cells not visited yet', wrong: ['The cells visited in the last round', 'The next cell to visit and its direction'], why: 'With this promise, no visited table is needed. Four numbers replace rows × columns flags.' },
-  { at: 6, q: 'The top row is done. Why does the right side start one row lower?', right: 'The corner was already read, and top has moved past it', wrong: ['The corner belongs to the next round', 'The right side is one cell shorter in every matrix'], why: 'Each border moves right after its side is read. The next side then starts at the correct cell without any extra −1 or +1.' },
+  { at: 6, q: 'The top row is done. Why does the right side start one row lower?', right: 'The corner was already read, and top has moved past it', wrong: ['The corner belongs to the next round', 'The top row has no cell in the right column'], why: 'Each border moves right after its side is read. The next side then starts at the correct cell without any extra −1 or +1.' },
   { at: 'end', q: 'The check before the bottom row is removed. What does the matrix [[1, 2, 3]] give?', right: '[1, 2, 3, 2, 1]', wrong: ['[1, 2, 3]', '[1, 2, 3, 3, 2, 1]'], why: 'After the top row, no rows are left. Without the check, the same row is read again from right to left.', proof: { swap: ['if (top <= bot) {', '{'], run: f => f([[1, 2, 3]]), gives: [1, 2, 3, 2, 1] } },
 ]);
 DSA.think(58, [
   { at: 0, q: 'Splitting on spaces also works. What does reading from the right improve?', right: 'It needs no extra memory and stops after the last word', wrong: ['It is the only way to handle spaces at the end', 'It changes the worst case from O(n²) to O(n)'], why: 'Split builds every word although only the last one matters. The worst case is O(n) for both.' },
-  { at: 5, q: 'The first loop has ended. What do we know about i before we count?', right: 'It is on the last letter of the last word', wrong: ['It is on the first letter of the last word', 'It is on the space before the last word'], why: 'Knowing what is true after each loop lets the second loop only count. It does not have to think about spaces at the end.' },
+  { at: 5, q: 'Take "go home  ". The first loop has ended. Where is i before we count?', right: 'On the last letter of "home"', wrong: ['On the first letter of "home"', 'On the space before "home"'], why: 'Knowing what is true after each loop lets the second loop only count. It does not have to think about spaces at the end.' },
   { at: 'end', q: 'The line that skips spaces is deleted. What does "hi " return?', right: '0', wrong: ['2', '3'], why: 'The counting loop meets the space at once and stops with len = 0.', proof: { swap: ["while (s[i] === ' ') i--;", ''], run: f => f('hi '), gives: 0 } },
 ]);
 DSA.think(73, [
@@ -47,7 +47,7 @@ DSA.think(169, [
 ]);
 DSA.think(189, [
   { at: 0, q: 'A second array makes this easy. What do three reversals give you?', right: 'The same O(n) time with O(1) extra space', wrong: ['Less time, because each value moves only once', 'Both less time and less space'], why: 'Every value moves about twice, so it is not faster. The gain is only memory, and that is what the interviewer asks for.' },
-  { at: 4, q: 'The whole array is reversed. What is true about the first k places now?', right: 'They hold the right values, in backward order', wrong: ['They hold the right values, in the right order', 'They still hold the old first k values'], why: 'The last k values came to the front, but turned around. One more reversal of only this part repairs the order.' },
+  { at: 4, q: 'Take [1, 2, 3, 4, 5] and k = 2. The whole array is reversed. What is true about the first 2 places now?', right: 'They hold the right values, in backward order', wrong: ['They hold the right values, in the right order', 'They still hold the old first 2 values'], why: 'The last k values came to the front, but turned around. One more reversal of only this part repairs the order.' },
   { at: 'end', q: 'The line k %= a.length is removed. What does [1, 2] with k = 3 become?', right: '[undefined, 1, 2]: the array has grown', wrong: ['[2, 1]: still right, only with extra swaps', '[1, 2]: nothing changes'], why: 'reverse(a, 0, 2) touches index 2, which does not exist. Turning by the length changes nothing, so only the remainder of k matters.', proof: { swap: ['k %= a.length;', ''], run: f => { const a = [1, 2]; f(a, 3); return a; }, gives: [null, 1, 2] } },
 ]);
 DSA.think(448, [

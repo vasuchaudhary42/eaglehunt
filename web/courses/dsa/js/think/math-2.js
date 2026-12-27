@@ -12,7 +12,7 @@ DSA.think(43, [
 ]);
 DSA.think(66, [
   { at: 0, q: 'The code has no variable for the carry. How does it know that there is one?', right: 'If the loop is still running, the carry is 1', wrong: ['It looks at the 0 written to the right', 'It looks for a digit above 9'], why: 'The function returns as soon as the carry is used up. A place in the code can store a fact, so no variable is needed.' },
-  { at: 4, q: 'This digit is below 9. Why can the code finish here without looking at the digits on its left?', right: 'A digit below 9 takes the carry and sends none on', wrong: ['The digits on the left were checked before the loop', 'All digits on the left are below 9 as well'], why: 'Even a 9 further left stays as it is. Most inputs end after one step, and only all nines need the full walk.' },
+  { at: 4, q: 'This digit is below 9. Why can the code finish here without looking at the digits on its left?', right: 'A digit below 9 takes the carry and sends none on', wrong: ['The digits on the left were checked before the loop', 'Only the last digit of a number can ever change'], why: 'Even a 9 further left stays as it is. Most inputs end after one step, and only all nines need the full walk.' },
   { at: 'end', q: 'A teammate writes digits[0] = 1 in place of unshift. What does [9, 9] return?', right: '[1, 0]', wrong: ['[1, 0, 0]', '[1, 9]'], why: 'The first place already holds the 0 from 9 + 1. The result 100 needs one more place, so the array itself must grow.', proof: { swap: ['digits.unshift(1)', 'digits[0] = 1'], run: f => f([9, 9]), gives: [1, 0] } },
 ]);
 DSA.think(67, [
@@ -27,7 +27,7 @@ DSA.think(137, [
 ]);
 DSA.think(190, [
   { at: 0, q: 'The lowest bit of n must end at the very top. When does it get there?', right: 'Step by step, as res shifts in the later rounds', wrong: ['At once, in the round that reads it from n', 'In the last line, when >>> 0 turns the bits'], why: 'No round has to calculate a target place. The number of rounds still to come is exactly how far a bit must move.' },
-  { at: 7, q: 'All 32 bits are in place. Why is >>> 0 still needed?', right: 'The top bit would be read as a minus sign', wrong: ['The bits are still one place too low', 'The bits above place 32 must still be cut off'], why: '>>> 0 moves no bit. It only tells JavaScript to read the same 32 bits as an unsigned number.' },
+  { at: 7, q: 'All 32 bits are in place. Why does the code still end with >>> 0?', right: 'A 1 at the top would count as a minus sign', wrong: ['The bits are still one place too low', 'The bits above place 32 must still be cut off'], why: '>>> 0 moves no bit. It only tells JavaScript to read the same 32 bits as an unsigned number.' },
   { at: 'end', q: 'Someone stops the loop when n is 0. What does n = 2 return?', right: '1', wrong: ['1073741824, as before', '2'], why: 'Only the two digits 10 are turned around, which gives 01. The other 30 shifts are missing.', proof: { swap: ['i < 32', 'n !== 0'], run: f => f(2), gives: 1 } },
 ]);
 })();
