@@ -49,7 +49,7 @@ DSA.problem({
   steps: ['serialize: walk the tree in preorder.', 'For a missing node write # and return.', 'For a node write its value, then walk its left side, then its right side.', 'Join all pieces with commas.', 'deserialize: split the text at the commas and keep an index p.', 'build reads piece p and moves p forward. For # it returns null.', 'For a value it makes a node, builds the left side, builds the right side and returns the node.'],
   key: 'Write the tree in preorder and put a mark for every empty place.',
   recap: ['Write: the value, then the left side, then the right side. An empty place becomes #.', 'Join with commas: this is the text.', 'Read: take the pieces one by one, in the same order.', 'Piece is #: empty place. Otherwise make a node, build its left side, then its right side.'],
-  cx: 'O(n) time and O(n) space for both functions.',
+  cx: 'O(n) time for both functions: a tree of n nodes gives 2n + 1 pieces, and each piece is written once and read once. O(n) space for the pieces.',
   traps: ['Leaving out the null markers. Without them, many different trees give the same list of values.', 'Taking the next piece with shift on the array. It can cost O(n) each time; keep an index instead.', 'Joining without a separator. The values 1 and 23 then look the same as 12 and 3.', 'Forgetting Number when reading. The values come back as strings, and "5" is not 5.'],
   follow: 'On LeetCode the two functions are methods of a Codec class. A level-order version with a queue also works; it is the format LeetCode shows. For a binary search tree (449) no markers are needed: the preorder values and the search tree rule fix the shape.',
   fn: 'codec',
@@ -134,7 +134,7 @@ DSA.problem({
   steps: ['If both nodes are missing, return true.', 'If only one is missing, return false.', 'If the two values differ, return false.', 'Return: the left children are the same AND the right children are the same.'],
   key: 'Two trees are the same if the roots are equal and both sides are the same.',
   recap: ['Both are empty: true.', 'Only one is empty, or the values differ: false.', 'Compare left with left and right with right: both must be true.'],
-  cx: 'O(n) time, where n is the size of the smaller tree. O(h) space for the recursion, where h is the height.',
+  cx: 'O(n) time, where n is the size of the smaller tree: a pair is compared only once. O(h) space for the recursion, where h is the height.',
   traps: ['Reading p.val before the null checks. Reading a field of a missing node throws an error.', 'Comparing two traversal lists without null markers. Trees of different shape can give the same list.', 'Returning true when only one node is missing. Only "both missing" is true.'],
   follow: 'Without recursion: keep a stack of node pairs and run the same three checks on each pair. Subtree of Another Tree (572) calls this function from every node of the big tree.',
   fn: 'isSameTree',
@@ -188,7 +188,7 @@ DSA.problem({
   steps: ['An empty tree is symmetric.', 'Call mirror on the left and right children of the root.', 'mirror: both nodes missing gives true. Only one missing gives false.', 'Different values give false.', 'Otherwise return: the outer pair mirrors AND the inner pair mirrors.'],
   key: 'The left side must be the mirror image of the right side.',
   recap: ['Compare two nodes at a time: start with the two children of the root.', 'Both empty: true. Only one empty or different values: false.', 'Compare the outer children with each other: and the inner children with each other.'],
-  cx: 'O(n) time. O(h) space for the recursion, where h is the height of the tree.',
+  cx: 'O(n) time: each node is in at most one pair. O(h) space for the call stack, where h is the height of the tree.',
   traps: ['Comparing a.left with b.left. That tests "same tree", not "mirror image".', 'Comparing the values of each level without the empty places. The tree [1, 2, 2, null, 3, null, 3] passes that test and is not symmetric.', 'Checking only that every node has two equal children. The pairs that matter sit on opposite sides of the tree.'],
   follow: 'The iterative version keeps pairs in a queue. Start with the two children of the root. For each pair, run the same checks and add its outer pair and its inner pair.',
   fn: 'isSymmetric',
@@ -247,7 +247,7 @@ DSA.problem({
   steps: ['If the node is missing, return 0.', 'Get L, the depth of the left child.', 'Get R, the depth of the right child.', 'Return 1 + max(L, R).'],
   key: 'The depth of a node is 1 plus the depth of its deeper child.',
   recap: ['Empty place: depth 0.', 'Ask both children: how deep are you?', 'Return 1 plus the larger answer: the 1 is the node itself.'],
-  cx: 'O(n) time. O(h) space for the recursion, where h is the height of the tree.',
+  cx: 'O(n) time: each node is visited once and gets a fixed amount of work. O(h) space for the call stack, where h is the height of the tree.',
   traps: ['Returning 1 for a missing node. Every answer is then too big by 1.', 'Adding L and R. The path goes down one side only, so take the larger one.', 'Writing max(depth(left), depth(right)) and forgetting the + 1 for the node itself.'],
   follow: 'Counting levels with a queue gives the same answer without recursion. Minimum Depth (111) looks alike, but there a missing child must not count as a leaf.',
   fn: 'maxDepth',
@@ -281,7 +281,7 @@ DSA.problem({
         s(4, n.r >= 0 ? `Back at ${nm(i)}: its right side returned ${r}, so R = ${r}.` : `${cap(nm(i))} has no right child. A missing node returns 0, so R = 0.`, show(i), [['node', n.v], ['L', l], ['R', r]]);
       }
       D[i] = 1 + Math.max(l, r);
-      s(5, `Return 1 + max(${l}, ${r}) = ${D[i]}. ${leaf ? 'A leaf is one level by itself.' : `${l === r ? 'Both sides are equally deep' : `The deeper side is the ${l > r ? 'left' : 'right'} one`}, and this node adds one level on top.`}`, show(i), [['node', n.v], ['L', l], ['R', r]], { ask: { q: `At ${nm(i)}: L = ${l} and R = ${r}. What does this call return?`, right: String(D[i]), wrong: others(D[i], [l + r + 1, Math.max(l, r), l + r, D[i] + 1]) } });
+      s(5, `${cap(nm(i))} returns 1 + max(${l}, ${r}) = ${D[i]}. ${leaf ? 'A leaf is one level by itself.' : `${l === r ? 'Both sides are equally deep' : `The deeper side is the ${l > r ? 'left' : 'right'} one`}, and this node adds one level on top.`}`, show(i), [['node', n.v], ['L', l], ['R', r]], { ask: { q: `At ${nm(i)}: L = ${l} and R = ${r}. What does this call return?`, right: String(D[i]), wrong: others(D[i], [l + r + 1, Math.max(l, r), l + r, D[i] + 1]) } });
       return D[i];
     };
     const res = go(tr.root);
@@ -295,11 +295,11 @@ DSA.problem({
   ask: 'An array is sorted in rising order with no repeated values. Build a height-balanced binary search tree from it. Balanced means: at every node, the heights of the two subtrees differ by at most 1.',
   signals: ['Sorted input and a search tree: the sorted order is the inorder of the tree.', 'Balanced means both sides of every node need about the same number of values.'],
   hints: ['In a search tree, smaller values go left of the root and larger values go right. Which value must be the root so that both sides get equally many values?', 'The middle value. Then the part of the array left of it must become the left subtree, and the part right of it the right subtree. That is the same problem again, only smaller.', 'Write build for a range from lo to hi. An empty range gives null. Otherwise the middle index becomes the node. The range left of it builds the left child, the range right of it the right child.'],
-  idea: 'The middle value splits the other values into two groups whose sizes differ by at most 1. Building each group the same way gives two subtrees whose heights differ by at most 1. All values left of the middle are smaller, so the search tree rule holds as well.',
+  idea: 'The middle value splits the other values into two groups whose sizes differ by at most 1. A tree built this way is as low as possible, so its height depends only on how many values it has. One value more adds at most one level, so the two heights differ by at most 1. All values left of the middle are smaller, so the search tree rule holds as well.',
   steps: ['build(lo, hi) makes a tree from nums[lo..hi].', 'If lo > hi, the range is empty: return null.', 'Take mid = the middle index and make a node from nums[mid].', 'The left child is build(lo, mid − 1).', 'The right child is build(mid + 1, hi).', 'Return the node. The answer is build(0, n − 1).'],
   key: 'The middle value becomes the root. Then both halves have almost the same size.',
   recap: ['Take the middle value: it is the root of this part.', 'Build the left side: from the values before the middle.', 'Build the right side: from the values after the middle.', 'No values left: empty place.'],
-  cx: 'O(n) time. O(log n) space for the recursion, besides the tree itself.',
+  cx: 'O(n) time: each value becomes one node, and its place is found in one step. O(log n) space for the recursion, because every range is half of the one before.',
   traps: ['Slicing the array in every call. It works, but it copies values again and again. Pass lo and hi instead.', 'Giving a child a range that still contains mid. The ranges are lo to mid − 1 and mid + 1 to hi; otherwise the recursion never ends.', 'Expecting one fixed answer. With an even number of values, either of the two middle values is a valid root.'],
   follow: 'For a sorted linked list (109) there is no index. Find the middle with a slow and a fast pointer, or build the tree in inorder while walking the list once.',
   fn: 'sortedArrayToBST',

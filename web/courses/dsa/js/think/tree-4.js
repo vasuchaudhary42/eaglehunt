@@ -7,7 +7,7 @@ DSA.think(100, [
 ]);
 DSA.think(101, [
   { at: 0, q: 'Most tree functions take one node. Why does mirror take two?', right: 'The two places it compares can lie in different halves', wrong: ['One is the parent and the other is its child', 'It must compare the two children of one node each time'], why: 'A call with one node sees only what is below it. The partner of a node is on the other side of the tree, so both must walk down together.' },
-  { at: 5, q: 'Suppose these two nodes have equal values. Which children must be compared next?', right: 'The left child of one with the right child of the other', wrong: ['Left with left, and right with right', 'The left and the right child of the same node'], why: 'Think of a real mirror: the outer places face each other, and so do the inner places. In the code, a.left and b.right are the outer pair.' },
+  { at: 5, visit: 3, q: 'Now a right child of the left side meets a left child of the right side. Why are these two partners?', right: 'They are equally far from the mirror line', wrong: ['They are children of the same parent node', 'All nodes on the same level must have equal values'], why: 'A mirror swaps left and right but keeps the distance: outer places face outer places, inner places face inner ones. Comparing right with right would test "same tree".' },
   { at: 'end', q: 'The line that handles "only one missing" is deleted. What does the tree [1, 2] do?', right: 'It throws, because one of the two nodes is null', wrong: ['It returns false, because the values differ', 'It returns true, because no pair was compared'], why: 'The two null tests work as a team. After both of them, and only then, it is safe to read a.val and b.val.', proof: { swap: ['if (!a || !b) return false;', ''], run: f => f(DSA.tree.from([1, 2])), gives: 'throws' } },
 ]);
 DSA.think(104, [
@@ -17,7 +17,7 @@ DSA.think(104, [
 ]);
 DSA.think(108, [
   { at: 0, q: 'You could insert the sorted values one by one into an empty search tree. What goes wrong?', right: 'Each value goes to the right, so the tree becomes a chain', wrong: ['The result breaks the order rule of a search tree', 'It works only if the largest value is inserted first'], why: 'The order rule allows many shapes for the same values. The choice of the root decides the shape, so that choice is the whole problem.' },
-  { at: 7, q: 'The same function also built this smaller part. Which fact makes that possible?', right: 'A part of a sorted array is also sorted', wrong: ['All parts have the same length', 'Each part was copied and sorted again'], why: 'The smaller task has the same form as the big one. Only the borders lo and hi change, and that is a good sign for recursion.' },
+  { at: 7, q: 'The same function also built this smaller part. Which fact makes that possible?', right: 'A part of a sorted array is sorted', wrong: ['All parts have the same length', 'Each part was copied and sorted again'], why: 'The smaller task has the same form as the big one. Only the borders lo and hi change, and that is a good sign for recursion.' },
   { at: 'end', q: 'The stop test becomes lo >= hi. Which nodes does the array [1, 2, 3] give?', right: 'Only the node 2', wrong: ['The nodes 1, 2 and 3', 'No nodes: the result is null'], why: 'A range with one value has lo = hi. It is now treated as empty, so 1 and 3 are never created.', proof: { swap: ['lo > hi', 'lo >= hi'], run: f => f([1, 2, 3]), gives: { val: 2, left: null, right: null } } },
 ]);
 DSA.think(297, [
