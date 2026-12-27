@@ -136,6 +136,7 @@ Think as a developer who can code but does not see yet why this method works. Th
 Rules:
 
 - `at` is a code line that example 1 reaches after its first frame. The question stands before that frame, so it must make sense with what the learner sees at that moment.
+- Questions 1 and 2 are asked on every example, not only the first. They must be true in each one: do not name values of example 1, or let the question name its own small input.
 - `proof` is run by the check. `swap: [old, new]`: `old` stands exactly once in the code. `run: f => …` calls the function (or `new f(…)` for a class) and returns plain JSON; for code that changes its input, return the input. `DSA.ll`, `DSA.tree` and `DSA.ops` may be used. `gives` is the exact broken result, or `'throws'`, or `'loops'` for a loop that never ends (never one that also fills memory). Leave `swap` out to prove a limit of the correct code on an input outside its promise.
 - The question must name the input, and `right` must say the same result as `gives`.
 - No value reading ("What is dp[2]?"). The frames already ask that.
