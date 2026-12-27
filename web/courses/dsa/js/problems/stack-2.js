@@ -25,7 +25,7 @@ DSA.problem({
     notes: [
       'After 73 comes 74, so the first answer is 1. Day 2 has 75, and the first warmer day is day 6 with 76: 6 − 2 = 4. After the 76 no day is warmer, so the last two answers are 0.',
       'Each day is followed by a warmer one, so the answer is 1. The last day has no later day, so it gets 0.',
-      'Day 0 has 50, and no later day is warmer. Day 1 has 40. Day 2 is equal and does not count, so it waits 2 days for the 45. Day 2 waits 1 day.',
+      'Day 0 has 50, and no later day is warmer. Day 1 has 40. Day 2 is equal and does not count, so day 1 waits 2 days for the 45. Day 2 waits 1 day.',
     ],
   },
   ask: 'You get the temperature of each day. For every day, return how many days you must wait for a warmer day. If no warmer day comes, the answer for that day is 0.',
@@ -214,7 +214,7 @@ DSA.problem({
   full: {
     text: [
       'Some cars drive on a road with one lane to the same target. Car i starts at position[i] and drives at speed[i]. All cars start at the same moment and drive toward target.',
-      ['A car can never pass another car.', 'A faster car that reaches a slower car in front stays right behind it and drives at its speed from then on.', 'Cars that drive together like this are one fleet. A car alone is a fleet too.', 'When a car reaches a fleet exactly at the target, it still belongs to this fleet.'],
+      ['A car can never pass another car.', 'A faster car that reaches a slower car in front stays with it and drives at the speed of the slower car from then on.', 'Cars that drive together like this are one fleet. A car alone is a fleet too.', 'When a car reaches a fleet exactly at the target, it still belongs to this fleet.'],
       'Return how many fleets arrive at the target. Cars have no length: cars in one fleet are at the same place.',
     ],
     input: [['target', 'number', 'the place where the road ends'], ['position', 'number[]', 'the start place of each car, in any order'], ['speed', 'number[]', 'the speed of each car, in the same order as position']],
@@ -222,8 +222,8 @@ DSA.problem({
     limits: ['1 ≤ number of cars ≤ 10⁵', '1 ≤ target ≤ 10⁶', '0 ≤ position[i] < target', 'No two cars start at the same place.', '1 ≤ speed[i] ≤ 10⁶', 'position and speed have the same length.'],
     fits: d => d.position.length >= 1 && d.position.length <= 100000 && d.position.length === d.speed.length && Number.isInteger(d.target) && d.target >= 1 && d.target <= 1000000 && d.position.every(v => Number.isInteger(v) && v >= 0 && v < d.target) && new Set(d.position).size === d.position.length && d.speed.every(v => Number.isInteger(v) && v >= 1 && v <= 1000000),
     notes: [
-      'The cars from 10 and 8 meet exactly at the target after 1 hour: one fleet. The car from 3 reaches the slow car from 5: the second fleet. The car from 0 reaches nobody: the third fleet.',
-      'The car from 4 is slow and needs 6 hours. The cars from 2 and 0 are faster and reach it on the way, so all three arrive together.',
+      'The cars from 10 and 8 meet exactly at the target at time 1: one fleet. The car from 3 reaches the slow car from 5: the second fleet. The car from 0 reaches nobody: the third fleet.',
+      'The car from 4 is slow and arrives at time 6. The cars from 2 and 0 are faster and reach it on the way, so all three arrive together.',
       'There is only one car, and a car alone is one fleet.',
     ],
   },

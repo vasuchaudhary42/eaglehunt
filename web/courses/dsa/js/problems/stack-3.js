@@ -13,7 +13,7 @@ DSA.problem({
     text: [
       'You get a string s that holds a calculation. Work out its value.',
       'It is built from these parts:',
-      ['whole numbers with one or more digits, never with a sign inside', '"+" and "-" between two values', 'round brackets, which may stand inside each other; the part inside is worked out first', 'a "-" in front of the first value of the string or of a bracket, which turns its sign', 'spaces between the parts, which mean nothing'],
+      ['whole numbers with one or more digits, never with a sign inside', '"+" and "-" between two values', 'round brackets, which may stand inside each other; the part inside is worked out first', 'a "-" before the first value of the whole string, or before the first value inside a bracket. It turns the sign of that value. The value can be a number or a bracket', 'spaces between the parts, which mean nothing'],
       'There is no multiplication and no division. Without brackets, work from left to right.',
       'The calculation is always correct, and two operators never follow each other directly. You may not use a ready-made function that runs text as code, such as eval.',
     ],
