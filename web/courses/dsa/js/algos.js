@@ -136,17 +136,18 @@ ALG.push({ id: 'diffarr', topic: 'prefix', name: 'Difference array for range upd
 // ---------- sorting ----------
 ALG.push({ id: 'msort', topic: 'sort', name: 'Merge sort, bottom-up', lc: 912,
   code: ['function mergeSort(a) {', '  for (let w = 1; w < a.length; w *= 2)', '    for (let lo = 0; lo < a.length - w; lo += 2 * w)', '      merge(a, lo, lo + w, Math.min(lo + 2 * w, a.length));', '  return a;', '}', 'function merge(a, lo, mid, hi) {', '  const L = a.slice(lo, mid), R = a.slice(mid, hi);', '  let i = 0, j = 0, k = lo;', '  while (i < L.length && j < R.length) a[k++] = L[i] <= R[j] ? L[i++] : R[j++];', '  while (i < L.length) a[k++] = L[i++];', '  while (j < R.length) a[k++] = R[j++];', '}'],
-  presets: [{ a: [38, 27, 43, 3, 9, 82, 10] }, { a: [5, 1, 4, 2, 8, 6] }], gen: () => ({ a: R(8, 1, 50) }),
-  run(d) { const a = d.a.slice(), n = a.length, F = [], s = rec(F);
+  presets: [{ a: [38, 27, 43, 3, 9, 82, 10] }, { a: [5, 1, 4, 2, 8, 6] }, { a: [2, 1, 2] }], gen: () => ({ a: R(8, 1, 50) }),
+  run(d) { const a = d.a.slice(), n = a.length, F = [], s = rec(F); let passes = 0;
     const show = (lo, mid, hi, k) => [A('a', a, { cls: x => x >= lo && x < mid ? 'sel' : x >= mid && x < hi ? 'r2' : '', ptrs: k !== undefined ? [{ n: 'k', i: k, c: 'p1' }] : [] })];
-    s(2, 'Width 1: every single element is a sorted run. Each pass merges neighbouring runs into runs twice as long.', show(-1, -1, -1), [['w', 1]]);
-    for (let w = 1; w < n; w *= 2) { for (let lo = 0; lo < n - w; lo += 2 * w) { const mid = lo + w, hi = Math.min(lo + 2 * w, n);
+    s(2, 'Start with width w = 1: one value alone is a sorted run. Each pass merges neighbouring runs into runs twice as long.', show(-1, -1, -1), [['w', 1]]);
+    for (let w = 1; w < n; w *= 2) { passes++; for (let lo = 0; lo < n - w; lo += 2 * w) { const mid = lo + w, hi = Math.min(lo + 2 * w, n);
       const Lf = a.slice(lo, mid), Rt = a.slice(mid, hi); let i = 0, j = 0, k = lo;
-      s(4, `Merge the runs [${Lf.join(', ')}] and [${Rt.join(', ')}].`, show(lo, mid, hi), [['w', w], ['lo', lo], ['mid', mid], ['hi', hi]]);
-      while (i < Lf.length && j < Rt.length) { const tk = Lf[i] <= Rt[j]; a[k] = tk ? Lf[i++] : Rt[j++]; s(10, `Take ${a[k]} from the ${tk ? 'left' : 'right'} run${tk ? ' (<= keeps equal values in order: stable)' : ''}.`, show(lo, mid, hi, k), [['w', w], ['i', i], ['j', j]]); k++; }
-      while (i < Lf.length) { a[k] = Lf[i++]; s(11, `Copy the rest of the left run: ${a[k]}.`, show(lo, mid, hi, k), [['w', w]]); k++; }
-      while (j < Rt.length) { a[k] = Rt[j++]; s(12, `Copy the rest of the right run: ${a[k]}.`, show(lo, mid, hi, k), [['w', w]]); k++; } } }
-    s(5, `Sorted: [${a.join(', ')}]. log n passes of O(n) each: O(n log n).`, [A('a', a, { cls: () => 'hit' })], [], { end: true }); F.res = a; return F; },
+      s(4, `w = ${w}: merge the sorted runs [${Lf.join(', ')}] and [${Rt.join(', ')}] into indexes ${lo} to ${hi - 1}.`, show(lo, mid, hi), [['w', w], ['lo', lo], ['mid', mid], ['hi', hi]]);
+      while (i < Lf.length && j < Rt.length) { const x = Lf[i], y = Rt[j], tk = x <= y, ask = { q: `The front values are ${x} in the left run and ${y} in the right run. Which one is written at index ${k}?`, opts: [`${x} from the left run`, `${y} from the right run`], ans: tk ? 0 : 1 };
+        a[k] = tk ? Lf[i++] : Rt[j++]; s(10, x === y ? `Both fronts are ${x}. The left one goes to index ${k} first, so equal values keep their order. That is a stable sort.` : `The fronts are ${x} and ${y}. ${a[k]} is the smallest value left in both runs, so it goes to index ${k}.`, show(lo, mid, hi, k), [['w', w], ['i', i], ['j', j], ['k', k]], { ask }); k++; }
+      while (i < Lf.length) { a[k] = Lf[i++]; s(11, `The right run is used up. ${a[k]} is left in the left run, so copy it to index ${k}.`, show(lo, mid, hi, k), [['w', w], ['i', i], ['j', j], ['k', k]]); k++; }
+      while (j < Rt.length) { a[k] = Rt[j++]; s(12, `The left run is used up. ${a[k]} is left in the right run, so copy it to index ${k}.`, show(lo, mid, hi, k), [['w', w], ['i', i], ['j', j], ['k', k]]); k++; } } }
+    s(5, passes ? `One run covers the whole array: [${a.join(', ')}]. It took ${passes} pass${passes === 1 ? '' : 'es'} over ${n} values.` : `Nothing to merge. The answer is [${a.join(', ')}].`, [A('a', a, { cls: () => 'hit' })], [], { end: true }); F.res = a; return F; },
   check: (d, F, T) => JSON.stringify(F.res) === JSON.stringify(T.mergeSort(d.a)) });
 ALG.push({ id: 'qsel', topic: 'sort', name: 'Quickselect: k-th largest', lc: 215,
   code: ['function findKthLargest(a, k) {', '  let lo = 0, hi = a.length - 1; const target = a.length - k;', '  while (true) {', '    const p = a[hi]; let w = lo;', '    for (let i = lo; i < hi; i++)', '      if (a[i] < p) { [a[i], a[w]] = [a[w], a[i]]; w++; }', '    [a[w], a[hi]] = [a[hi], a[w]];', '    if (w === target) return a[w];', '    if (w < target) lo = w + 1; else hi = w - 1;', '  }', '}'],
@@ -615,21 +616,25 @@ push({ topic: 'hash', si: 4, id: 'rset', name: 'Insert, delete, getRandom in O(1
 // ---------- sorting ----------
 push({ topic: 'sort', si: 0, id: 'hidx', name: 'H-index (sort, then scan)', lc: 274,
   code: ['function hIndex(c) {', '  c.sort((a, b) => b - a);                    // most cited first', '  let h = 0;', '  while (h < c.length && c[h] >= h + 1) h++;  // h + 1 papers with ≥ h + 1 citations?', '  return h;', '}'],
-  presets: [{ c: [3, 0, 6, 1, 5] }, { c: [1, 3, 1] }], gen: () => ({ c: R(7, 0, 9) }),
+  presets: [{ c: [5, 9, 1, 6, 3, 8, 5] }, { c: [10, 8, 9] }, { c: [0, 0] }], gen: () => ({ c: R(7, 0, 9) }),
   run(d) { const c = d.c.slice().sort((x, y) => y - x), F = [], s = rec(F); let h = 0;
     const show = () => [A('citations, sorted descending', c, { cls: i => i < h ? 'hit' : i === h ? 'on' : '' })];
-    s(2, 'After sorting from most cited, the first h + 1 papers are the best candidates for an h-index of h + 1, so one scan finds the answer.', show(), []);
-    while (h < c.length && c[h] >= h + 1) { h++; s(4, `Paper ${h} has ${c[h - 1]} citation${c[h - 1] === 1 ? '' : 's'}, and ${c[h - 1]} ≥ ${h}. So ${h} paper${h === 1 ? ' has' : 's have'} at least ${h}. h = ${h}.`, show(), [['h', h]]); }
-    s(5, h < c.length ? `Paper ${h + 1} has only ${c[h]} citation${c[h] === 1 ? '' : 's'}, and ${c[h]} < ${h + 1}: stop. h-index = ${h}.` : `Every paper qualifies: h-index = ${h}.`, show(), [['answer', h]], { end: true }); F.res = h; return F; },
+    const cites = k => `${k} citation${k === 1 ? '' : 's'}`, look = () => ({ ask: { q: `h is ${h}. Paper ${h + 1} in this order has ${cites(c[h])}. What happens to h?`, opts: [`It grows to ${h + 1}`, `It stays ${h}, and the loop stops`, `It stays ${h}, and the next paper is tested`], ans: c[h] >= h + 1 ? 0 : 1 } });
+    s(2, 'Sort from most cited to least cited. The first k papers are now the k best ones, so they are the best candidates for an h-index of k.', show(), [['papers', c.length]]);
+    while (h < c.length && c[h] >= h + 1) { const ask = look(); h++; s(4, `Paper ${h} has ${cites(c[h - 1])}, and ${c[h - 1]} ≥ ${h}. ${h === 1 ? 'So 1 paper has at least 1 citation.' : `The papers before it have at least as many, so ${h} papers have ${h} or more.`} h = ${h}.`, show(), [['h', h], ['citations', c[h - 1]]], ask); }
+    s(5, h < c.length ? `Paper ${h + 1} has ${cites(c[h])}, and ${c[h]} < ${h + 1}, so the loop stops. No later paper has more citations. The h-index is ${h}.` : `No paper is left to test. The h-index cannot be larger than the number of papers, so it is ${h}.`, show(), [['answer', h]], Object.assign({ end: true }, h < c.length ? look() : {})); F.res = h; return F; },
   check: d => F => { let b = 0; for (let h = 0; h <= d.c.length; h++) if (d.c.filter(x => x >= h).length >= h) b = h; return F.res === b; } });
 push({ topic: 'sort', si: 1, id: 'largestnum', name: 'Largest number (a custom comparator)', lc: 179,
   code: ['function largestNumber(nums) {', '  const s = nums.map(String);', '  s.sort((a, b) => ((b + a) > (a + b) ? 1 : (b + a) < (a + b) ? -1 : 0));  // a first if a + b is larger', '  const out = s.join("");', '  return out[0] === "0" ? "0" : out;', '}'],
   presets: [{ a: [3, 30, 34, 5, 9] }, { a: [10, 2] }, { a: [0, 0] }], gen: () => ({ a: R(5, 0, 99) }),
   run(d) { const s0 = d.a.map(String), arr = s0.slice(), F = [], s = rec(F);
     const show = (i, j) => [A('strings (shown as an insertion sort; the engine’s sort uses the same comparator)', arr, { cls: k => k === i || k === j ? 'on' : '' })];
-    s(3, 'Compare by concatenation: a goes first when a + b > b + a. This is a valid total order, so any sort that uses it gives the largest number.', show(-1, -1), []);
-    for (let i = 1; i < arr.length; i++) { let j = i; while (j > 0) { const a = arr[j - 1], b = arr[j], sw = b + a > a + b; s(3, `Compare "${a}${b}" with "${b}${a}": ${sw ? `"${b}" should come first, swap` : `"${a}" stays first`}.`, show(j - 1, j), [['a + b', a + b], ['b + a', b + a]]); if (!sw) break; [arr[j - 1], arr[j]] = [arr[j], arr[j - 1]]; j--; } }
-    const out = arr.join(''), res = out[0] === '0' ? '0' : out; s(5, `Result "${res}"${out[0] === '0' ? ': all zeros collapse to "0"' : ''}. O(n log n) comparisons, each O(digits).`, show(-1, -1), [['answer', res]], { end: true }); F.res = res; return F; },
+    s(3, 'To order two numbers, join them both ways. a goes first when a + b is larger than b + a. The sort applies this rule to pairs until every pair is right.', show(-1, -1), []);
+    for (let i = 1; i < arr.length; i++) { let j = i; while (j > 0) { const a = arr[j - 1], b = arr[j], sw = b + a > a + b, same = a + b === b + a, win = sw ? b : a, lose = sw ? a : b;
+      const why = Number(lose) > Number(win) ? `${lose} is the bigger number` : lose.length < win.length ? 'it has fewer digits' : 'it came first in the input';
+      const ask = same ? {} : { ask: { q: `"${a}" stands in front of "${b}". Which one should go first?`, opts: [`"${win}", because "${win + lose}" is larger than "${lose + win}"`, `"${lose}", because ${why}`, 'It makes no difference'], ans: 0 } };
+      s(3, same ? `Both ways give "${a + b}", so the order of these two does not matter. They stay.` : `Joined both ways, "${a}" and "${b}" give "${a + b}" and "${b + a}". "${win + lose}" is larger, so "${win}" ${sw ? 'moves in front' : 'stays in front'}.`, show(j - 1, j), [['a + b', a + b], ['b + a', b + a]], ask); if (!sw) break; [arr[j - 1], arr[j]] = [arr[j], arr[j - 1]]; j--; } }
+    const out = arr.join(''), res = out[0] === '0' ? '0' : out; s(5, out[0] === '0' ? `Joined, this is "${out}". It starts with 0, so every number is 0. Return "0".` : `Every pair is in the right order. Join the texts: "${res}".`, show(-1, -1), [['answer', res]], { end: true }); F.res = res; return F; },
   check: d => F => { const s = d.a.map(String).sort((a, b) => (b + a > a + b ? 1 : b + a < a + b ? -1 : 0)).join(''); return F.res === (s[0] === '0' ? '0' : s); } });
 push({ topic: 'sort', si: 4, id: 'countsort', name: 'Relative sort array (counting sort)', lc: 1122,
   code: ['function relativeSortArray(a, order) {', '  const cnt = new Array(1001).fill(0);', '  for (const x of a) cnt[x]++;                                     // count each value', '  const out = [];', '  for (const x of order) while (cnt[x]-- > 0) out.push(x);          // values in the given order', '  for (let v = 0; v <= 1000; v++) while (cnt[v]-- > 0) out.push(v);  // the rest ascending', '  return out;', '}'],
