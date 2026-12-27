@@ -16,7 +16,7 @@ DSA.problem({
   steps: ['Keep curMax and curMin: the largest and the smallest run that ends at the current value.', 'For each value x: curMax = max(curMax + x, x) and curMin = min(curMin + x, x).', 'Update best with curMax and worst with curMin. Add x to total.', 'If best is below 0, every value is negative: return best.', 'Otherwise return max(best, total − worst).'],
   key: 'A part that wraps around is everything except one piece in the middle.',
   recap: ['Find the largest part: the normal way.', 'Find the smallest part: in the same walk.', 'Wrapped result: total minus the smallest part.', 'All values are negative: return the largest part. Otherwise return the better of the two.'],
-  cx: 'O(n) time, O(1) space.',
+  cx: 'O(n) time: one walk that updates both runs. O(1) space: five numbers, whatever the length.',
   traps: ['All values negative: worst is then the whole array, and total − worst is 0 for an empty run. Return best in that case.', 'Starting best at 0. It must start at the first value, or an all-negative array gives 0.', 'Running Kadane on the array written twice. A run could then be longer than n and use values twice.'],
   follow: 'The plain version is 53 Maximum Subarray: the same loop without curMin and total. A second way here uses prefix sums of the doubled array with a deque, but it needs O(n) space.',
   fn: 'maxSubarraySumCircular',
@@ -112,7 +112,7 @@ DSA.problem({
     const str = d.s, n = str.length, words = new Set(d.words), dp = new Array(n + 1).fill(false), F = [], s = rec(F); let asks = 0;
     const show = (i, j) => [A('s', str.split(''), { cls: x => (j >= 0 && x >= j && x < i ? 'sel' : j >= 0 && x < j ? 'pre' : '') }), A('dp (index = how many letters of s)', dp.map(v => (v ? 'T' : 'F')), { cls: x => (dp[x] ? 'hit' : x > i ? '' : 'out'), ptrs: [].concat(j >= 0 ? [{ n: 'j', i: j, c: 'p2' }] : [], i >= 0 ? [{ n: 'i', i, c: 'p1' }] : []) }), L('words', d.words)];
     dp[0] = true;
-    s(4, 'dp[0] = true: zero letters need no words. Every other entry starts as false.', show(-1, -1), []);
+    s(4, 'dp[0] = true: zero letters need no words. Every other entry starts as false. A cut point j with dp[j] false cannot help, so those steps are not shown.', show(-1, -1), []);
     for (let i = 1; i <= n; i++) {
       const cuts = []; for (let j = 0; j < i; j++) if (dp[j]) cuts.push(j);
       for (let c = 0; c < cuts.length; c++) {
@@ -136,7 +136,7 @@ DSA.problem({
   steps: ['Build [start, end, profit] triples and sort them by end time.', 'dp[0] = 0. dp[i] is the best profit using only the first i jobs.', 'For job i, binary search the earlier jobs for lo: how many of them end at or before its start.', 'dp[i] = max(dp[i − 1], dp[lo] + profit).', 'Return dp[n].'],
   key: 'For each job: skip it, or take it and add the best that is over when it starts.',
   recap: ['Sort the jobs: by end time.', 'Skip the job: the best stays the same as before.', 'Take the job: binary search how many jobs are over when it starts. Add their best profit.', 'Keep the larger one: the last result is the answer.'],
-  cx: 'O(n log n) time for the sort and the n binary searches. O(n) space.',
+  cx: 'O(n log n) time for the sort and the n binary searches. O(n) space for the sorted jobs and dp.',
   traps: ['Searching for jobs that end strictly before the start. A job that ends at 3 fits in front of a job that starts at 3.', 'Sorting the three input arrays one by one. Build triples first, or each job loses its own profit.', 'Looking back with a plain loop to find the last job that fits. That is O(n²) and too slow for 50,000 jobs.'],
   follow: 'A second well-known version sorts by start time and uses a heap of finished jobs ordered by end time. If every profit is 1, it becomes 435 and greedy by end time is enough.',
   fn: 'jobScheduling',
@@ -173,16 +173,16 @@ DSA.problem({
     const show = (i, lo, hi, mid, done) => [
       TM('jobs sorted by end time (# = position, + = profit)', jobs.map((j, x) => ({ a: j[0], b: j[1], c: x === i - 1 ? 'on' : i < 1 || x > i - 1 ? '' : x === mid ? 'r2' : x < lo ? 'hit' : x >= hi ? 'out' : '', lab: `#${x}: ${j[0]}–${j[1]}, +${j[2]}` })), t0, t1, i >= 1 ? jobs[i - 1][0] : null),
       A('dp (index = how many sorted jobs are allowed)', dp.map((v, x) => (x <= filled ? v : '?')), { cls: x => (x === i && x <= filled ? 'on' : x <= filled ? 'pre' : ''), ptrs: i >= 1 ? [{ n: 'i', i, c: 'p1' }].concat(done ? [{ n: 'lo', i: lo, c: 'p2' }] : []) : [] })];
-    s(3, `The ${plural(n, 'job')} ${n === 1 ? 'is' : 'are'} sorted by end time. Now the jobs that fit in front of any job are always the first few.`, show(0, 0, 0, -1), [['n', n]]);
+    s(3, `The ${plural(n, 'job')} ${n === 1 ? 'is' : 'are'} sorted by end time. Each job keeps its own start and profit.`, show(0, 0, 0, -1), [['n', n]]);
     filled = 0;
-    s(5, 'dp[0] = 0: with no jobs allowed the profit is 0. dp[i] will be the best profit from the first i jobs.', show(0, 0, 0, -1), [['n', n]]);
+    s(5, 'Thanks to the sort, the jobs that fit in front of a job are always the first few. So dp[i] will be the best profit from the first i jobs. dp[0] = 0: no jobs, no profit.', show(0, 0, 0, -1), [['n', n]]);
     for (let i = 1; i <= n; i++) {
       const [start, end, gain] = jobs[i - 1]; let lo = 0, hi = i - 1;
       s(8, `Job #${i - 1} runs ${start}–${end} and pays ${gain}. ${i === 1 ? 'No job comes before it, so lo = hi = 0 and there is nothing to search.' : `${i === 2 ? 'Only job #0 comes before it. Does it end' : `Search jobs #0 to #${i - 2}: how many end`} at or before ${start}? lo = 0, hi = ${hi}.`}`, show(i, lo, hi, -1), [['i', i], ['start', start], ['gain', gain], ['lo', lo], ['hi', hi]]);
       while (lo < hi) {
         const mid = (lo + hi) >> 1, e = jobs[mid][1];
-        if (e <= start) { lo = mid + 1; s(11, `mid = ${mid}. Job #${mid} ends at ${e}, not after ${start}. It fits in front, and so does every job before it. lo = ${lo}.`, show(i, lo, hi, mid), [['i', i], ['start', start], ['mid', mid], ['lo', lo], ['hi', hi]]); }
-        else { hi = mid; s(12, `mid = ${mid}. Job #${mid} ends at ${e}, after ${start}. It overlaps, and so does every later job. hi = ${hi}.`, show(i, lo, hi, mid), [['i', i], ['start', start], ['mid', mid], ['lo', lo], ['hi', hi]]); }
+        if (e <= start) { lo = mid + 1; s(11, `mid = ${mid}. Job #${mid} ends at ${e}, not after ${start}, so it fits in front of job #${i - 1}, and so does every job before it. lo = ${lo}.`, show(i, lo, hi, mid), [['i', i], ['start', start], ['mid', mid], ['lo', lo], ['hi', hi]]); }
+        else { hi = mid; s(12, `mid = ${mid}. Job #${mid} ends at ${e}, after ${start}, so it overlaps with job #${i - 1}, and so does every later job. hi = ${hi}.`, show(i, lo, hi, mid), [['i', i], ['start', start], ['mid', mid], ['lo', lo], ['hi', hi]]); }
       }
       const skip = dp[i - 1], take = dp[lo] + gain; dp[i] = Math.max(skip, take); filled = i;
       const ask = asks++ < 5 ? { ask: { q: `Skip job #${i - 1}: dp[${i - 1}] = ${skip}. Take it: dp[${lo}] + ${gain} = ${take}. What is dp[${i}]?`, right: String(dp[i]), wrong: others(dp[i], [Math.min(skip, take), skip + gain, skip + take], String(dp[i] + 1)) } } : {};
@@ -221,7 +221,7 @@ DSA.problem({
     '}',
   ],
   call: (f, d) => f(d.s),
-  presets: [{ s: 'babad' }, { s: 'cbbd' }, { s: 'aacabb' }],
+  presets: [{ s: 'babad' }, { s: 'cbbd' }, { s: 'abc' }],
   gen: () => ({ s: Array.from({ length: 1 + Math.floor(Math.random() * 8) }, () => pick(['a', 'b', 'c'])).join('') }),
   tests: [[{ s: 'babad' }, 'bab'], [{ s: 'cbbd' }, 'bb'], [{ s: 'a' }, 'a'], [{ s: 'ac' }, 'a'], [{ s: 'abba' }, 'abba'], [{ s: 'abb' }, 'bb'], [{ s: 'aaaa' }, 'aaaa']],
   // Independent: look at every piece of the string, longest first, and return the first that equals its reverse.
@@ -260,7 +260,7 @@ DSA.problem({
   steps: ['Loop c from 0 to 2n − 2.', 'Set l to c divided by 2, rounded down. Set r = l for an even c and r = l + 1 for an odd c.', 'While l and r are inside and s[l] equals s[r]: count one palindrome, then move l left and r right.', 'Return the count.'],
   key: 'Grow from every middle and count each step that works.',
   recap: ['Try every middle: one letter, and also the gap between two letters.', 'Both ends are equal: count one palindrome and grow by one.', 'Letters differ or the text ends: go to the next middle.'],
-  cx: 'O(n²) time, O(1) space.',
+  cx: 'O(n²) time: 2n − 1 centres, and each grows at most n steps. O(1) space: only two ends and a counter.',
   traps: ['Using only the n letter centres. Palindromes of even length such as "aa" are then missed.', 'Counting different palindromes with a set. The question counts positions, so "aaa" gives 6, not 3.', 'Testing s[l] === s[r] before the range checks. With l = −1 both sides can be undefined and the loop goes on.'],
   follow: 'Longest Palindromic Substring (5) uses the same growth and keeps the longest piece. The table dp[i][j] also counts them in O(n²), but it needs O(n²) space.',
   fn: 'countSubstrings',
