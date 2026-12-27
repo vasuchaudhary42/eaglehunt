@@ -11,9 +11,29 @@ const bestCut = (a, from, parts) => {
   return best;
 };
 
+// Used by the fits tests: do the inputs keep the limits of the statement?
+const ints = (q, lo, hi) => q.every(v => Number.isInteger(v) && v >= lo && v <= hi);
+const rotatedRising = q => q.filter((v, i) => v <= q[(i || q.length) - 1]).length <= 1;
+
 // ---- Problems that reuse an existing animation: text only, the code comes from the animation.
 DSA.problem({
   num: 875, anim: 'koko',
+  full: {
+    text: [
+      'There are some piles of bananas. piles[i] is the number of bananas in pile i. Koko has h hours to eat all of them.',
+      'She first chooses a speed k, a whole number of bananas per hour, and keeps it. In each hour she chooses one pile and eats k bananas from it. If the pile has fewer than k left, she eats those and does nothing else in that hour. She cannot start another pile before the next hour.',
+      'Return the smallest speed k with which she can finish every pile within h hours. She may finish early.',
+    ],
+    input: [['piles', 'number[]', 'the number of bananas in each pile'], ['h', 'number', 'the hours she has']],
+    output: ['number', 'the smallest speed that is fast enough'],
+    limits: ['1 ≤ piles.length ≤ 10⁴', '1 ≤ piles[i] ≤ 10⁹', 'piles.length ≤ h ≤ 10⁹, so there is always an answer.'],
+    fits: d => d.p.length >= 1 && d.p.length <= 1e4 && ints(d.p, 1, 1e9) && ints([d.h], d.p.length, 1e9),
+    notes: [
+      'At speed 8 the piles take 1 + 1 + 2 + 1 = 5 hours, which is within 6. At speed 7 they take 2 + 1 + 2 + 2 = 7 hours, which is too long.',
+      'Three piles in three hours means one hour for each pile. The pile of 9 then needs speed 9.',
+      'At speed 1 she needs 3 + 5 + 2 = 10 hours, and she has 20. No whole speed is smaller than 1.',
+    ],
+  },
   ask: 'Koko eats bananas at a fixed speed of k per hour. Each hour she eats from one pile only. If fewer than k bananas are left there, the hour is still used up. Find the smallest k that finishes all piles within h hours.',
   signals: ['They ask for the smallest value that still works, and checking one value is easy.', 'If a speed works, every faster speed works too. So the answers form a row of "no" followed by "yes".'],
   hints: ['Suppose someone gives you a speed. How would you check whether it is fast enough?', 'A pile of size p takes p divided by the speed, rounded up. If one speed is fast enough, so is every higher speed.', 'Binary search the speed between 1 and the largest pile. If the hours at mid fit in h, keep mid and try slower. Otherwise go faster.'],
@@ -27,6 +47,22 @@ DSA.problem({
 });
 DSA.problem({
   num: 33, anim: 'rotated',
+  full: {
+    text: [
+      'Someone took an array of different whole numbers in rising order and may have rotated it. That means: a block from the front was moved to the end, in the same order. For example, [1, 2, 3, 4] can become [3, 4, 1, 2]. It can also be unchanged.',
+      'You get the array after this step, and a number called target. You are not told where the array was cut.',
+      'Return the index of target in the array you got, or −1 if it is not there. Indexes start at 0. The required time is O(log n).',
+    ],
+    input: [['nums', 'number[]', 'the array after the rotation; all values are different'], ['target', 'number', 'the value to find']],
+    output: ['number', 'the index of target in nums, or −1 if it is missing'],
+    limits: ['1 ≤ nums.length ≤ 5000', '−10⁴ ≤ nums[i], target ≤ 10⁴', 'All values are different, and nums is a rising array that may be rotated.'],
+    fits: d => d.a.length >= 1 && d.a.length <= 5000 && ints(d.a.concat(d.x), -1e4, 1e4) && rotatedRising(d.a),
+    notes: [
+      '0 stands at index 4 of the rotated array.',
+      '3 is not one of the seven values, so the answer is −1.',
+      '6 is the very first value, at index 0.',
+    ],
+  },
   ask: 'A sorted array of different values was cut at some point, and the two pieces were swapped. Find the index of a target value in O(log n) time, or return −1 if it is missing.',
   signals: ['The array is sorted but rotated, and they ask for O(log n).', 'Any cut in the middle leaves at least one half fully sorted.'],
   hints: ['Cut the array at the middle. Can both halves contain the place where the values drop?', 'Only one half can hold the drop, so the other half is sorted. Compare the first value of the range with the middle value to see which one.', 'In the sorted half, check whether the target lies between its two end values. If yes, search there. If not, search the other half.'],
@@ -40,6 +76,22 @@ DSA.problem({
 });
 DSA.problem({
   num: 162, anim: 'peak',
+  full: {
+    text: [
+      'You get an array of whole numbers in no special order. The only promise is that two neighbours are never equal.',
+      'A peak is a value that is larger than the value on its left and the value on its right. The places just outside the array count as lower than every number. So the first value needs to be larger only than the second one, and the last value only than the one before it.',
+      'Return the index of a peak. The array can have several peaks; the index of any one of them is a correct answer, and it need not be the largest value. Indexes start at 0. The required time is O(log n).',
+    ],
+    input: [['nums', 'number[]', 'whole numbers; neighbours are always different']],
+    output: ['number', 'the index of any one peak'],
+    limits: ['1 ≤ nums.length ≤ 1000', '−2³¹ ≤ nums[i] ≤ 2³¹ − 1', 'nums[i] ≠ nums[i + 1] for all neighbours'],
+    fits: d => d.a.length >= 1 && d.a.length <= 1000 && ints(d.a, -(2 ** 31), 2 ** 31 - 1) && d.a.every((v, i) => !i || v !== d.a[i - 1]),
+    notes: [
+      'The 7 at index 2 is larger than its neighbours 4 and 5. Index 5 is also a correct answer, because 9 is larger than 3 and 2.',
+      'The values only rise. The last one, 8 at index 4, is larger than 5, and the place after it counts as lower.',
+      'There is one value and both sides are outside the array, so index 0 is a peak.',
+    ],
+  },
   ask: 'A peak is a value larger than both of its neighbours. Outside the array counts as lower than everything, and neighbours are never equal. Return the index of any peak in O(log n) time.',
   signals: ['The array is not sorted, but they still ask for O(log n).', 'Any one valid answer is accepted, so you only need a side that surely contains one.'],
   hints: ['Stand on any index and look at the value to its right. Are you walking uphill or downhill?', 'If the right neighbour is higher, keep walking right. The values must come down at some point, because the edge counts as lowest. A peak is there.', 'Binary search: compare a[mid] with a[mid + 1]. If a[mid] is smaller, set lo = mid + 1. Otherwise set hi = mid. Stop when lo meets hi.'],
@@ -53,6 +105,23 @@ DSA.problem({
 });
 DSA.problem({
   num: 4, anim: 'median2',
+  full: {
+    text: [
+      'You get two arrays of whole numbers. Each one is sorted from small to large, and they can have different lengths. One of them can be empty, but not both.',
+      'Imagine all values of both arrays in one sorted list. Return the median of that list:',
+      ['With an odd number of values, the median is the value in the middle.', 'With an even number of values, it is the average of the two values in the middle, so it can end in .5.'],
+      'Equal values all count. The required time is O(log(m + n)), where m and n are the two lengths.',
+    ],
+    input: [['nums1', 'number[]', 'the first sorted array, with m values'], ['nums2', 'number[]', 'the second sorted array, with n values']],
+    output: ['number', 'the median of all m + n values'],
+    limits: ['0 ≤ m, n ≤ 1000', '1 ≤ m + n', '−10⁶ ≤ every value ≤ 10⁶', 'Both arrays are sorted from small to large.'],
+    fits: d => d.A.length <= 1000 && d.B.length <= 1000 && d.A.length + d.B.length >= 1 && [d.A, d.B].every(q => ints(q, -1e6, 1e6) && q.every((v, i) => !i || q[i - 1] <= v)),
+    notes: [
+      'Together: 1, 3, 7, 8, 9, 11, 15, 18, 19, 21, 25. There are 11 values, and the sixth one is 11.',
+      'Together: 1, 2, 3, 4. The two in the middle are 2 and 3, and their average is 2.5.',
+      'Together: 5, 7, 9, 14, 20. The middle one of the five values is 9.',
+    ],
+  },
   ask: 'Given two sorted arrays, return the median of all their values together. The time must be O(log (m + n)), so merging the arrays is too slow.',
   signals: ['Two sorted arrays and a required time with a logarithm in it.', 'The median only needs a correct left half. The order inside each half does not matter.'],
   hints: ['The median splits all values into a left half and a right half. How many values does the left half hold?', 'If the left half takes i values from A, the count from B is fixed. So there is only one number to search for.', 'Binary search i in the shorter array, with j = half − i. The cut is right when A[i − 1] ≤ B[j] and B[j − 1] ≤ A[i]. If A[i − 1] is too big, take fewer from A.'],
@@ -68,6 +137,23 @@ DSA.problem({
 // ---- Problems with their own code and animation.
 DSA.problem({
   num: 2300,
+  full: {
+    text: [
+      'You get the strengths of some spells, the strengths of some potions, and a number called success.',
+      'A spell and a potion make a successful pair when the product of their two strengths is at least success. A product equal to success counts too.',
+      'For every spell, count the potions that make a successful pair with it. Each spell is counted on its own, so the same potion can count for many spells. Two potions of the same strength count as two.',
+      'Return the counts in the same order as the spells.',
+    ],
+    input: [['spells', 'number[]', 'the strength of each spell'], ['potions', 'number[]', 'the strength of each potion, in any order'], ['success', 'number', 'the smallest product that counts as a success']],
+    output: ['number[]', 'one count for each spell, in the order of spells'],
+    limits: ['1 ≤ spells.length, potions.length ≤ 10⁵', '1 ≤ spells[i], potions[i] ≤ 10⁵', '1 ≤ success ≤ 10¹⁰'],
+    fits: d => [d.spells, d.potions].every(q => q.length >= 1 && q.length <= 1e5 && ints(q, 1, 1e5)) && ints([d.success], 1, 1e10),
+    notes: [
+      'Spell 5 gives 5, 10, 15, 20, 25, and four of them are at least 7. Spell 1 gives at most 5, so none. Spell 3 gives 3, 6, 9, 12, 15, so three.',
+      'Spell 3 gives 24, 15, 24: two are at least 16. Spell 1 gives at most 8. Spell 2 gives 16, 10, 16, and a product of exactly 16 counts, so two.',
+      'Spell 2 gives 8, 2, 12, 4, and only 12 is enough. Spell 9 gives 36, 9, 54, 18, and three are at least 12.',
+    ],
+  },
   ask: 'Each spell and each potion has a strength. A pair works when spell × potion is at least a given number called success. For every spell, count the potions that work with it.',
   signals: ['For each item of one list, count the items of a second list that pass a limit.', 'After sorting the second list, the items that pass form one block at the end.'],
   hints: ['If a potion works with a spell, what about every stronger potion?', 'Sort the potions. For one spell, the potions that fail are all on the left and the ones that work are all on the right.', 'For each spell, binary search the first potion with spell × potion ≥ success. The count is the number of potions from that index to the end.'],
@@ -128,6 +214,22 @@ DSA.problem({
 
 DSA.problem({
   num: 410,
+  full: {
+    text: [
+      'You get an array of whole numbers, none of them negative, and a number k. Cut the array into exactly k parts.',
+      'Each part is a block of neighbours with at least one number. The order never changes, and every number belongs to exactly one part.',
+      'Add up the numbers of each part, and look at the largest of these k sums. Different cuts give different largest sums. Return the smallest one that is possible.',
+    ],
+    input: [['nums', 'number[]', 'the numbers, in a fixed order'], ['k', 'number', 'how many parts to make']],
+    output: ['number', 'the smallest possible value of the largest part sum'],
+    limits: ['1 ≤ nums.length ≤ 1000', '0 ≤ nums[i] ≤ 10⁶', '1 ≤ k ≤ 50, and k is not larger than nums.length.'],
+    fits: d => d.nums.length >= 1 && d.nums.length <= 1000 && ints(d.nums, 0, 1e6) && ints([d.k], 1, Math.min(50, d.nums.length)),
+    notes: [
+      'Cut into [7, 2, 5] and [10, 8]. The sums are 14 and 18, so the largest is 18. Every other cut has a part with a sum over 18.',
+      'Cut into [1, 2, 3] and [4, 5]. The sums are 6 and 9. A cut one place later gives 10 and 5, and an earlier cut makes the second part larger than 9.',
+      'Three numbers in three parts leave each number alone. The sums are 1, 4 and 4, and the largest is 4.',
+    ],
+  },
   ask: 'Cut an array of numbers that are not negative into exactly k parts. Each part is a run of neighbours and is not empty. Make the largest part sum as small as possible, and return that sum.',
   signals: ['The words "minimize the largest" or "maximize the smallest".', 'Guessing the answer is hard, but checking one guess takes a single pass.'],
   hints: ['Suppose someone gives you a limit for every part sum. How would you check whether k parts are enough?', 'Fill each part from the left until the next number would break the limit. That uses the fewest parts. A bigger limit never needs more parts.', 'Binary search the limit between the largest number and the total sum. If the greedy cut needs at most k parts, try a smaller limit. Otherwise try a bigger one.'],
@@ -202,6 +304,22 @@ DSA.problem({
 
 DSA.problem({
   num: 1011,
+  full: {
+    text: [
+      'Packages wait in a row, and one ship carries them over the sea. weights[i] is the weight of package i.',
+      'The ship leaves once a day. Each day it takes some packages from the front of the row. The order may not change, and a package cannot be split. The total weight of one day may not be larger than the capacity of the ship, which is the same every day.',
+      'Return the smallest capacity with which all packages are shipped within the given number of days. It is fine to finish early.',
+    ],
+    input: [['weights', 'number[]', 'the weight of each package, in the order of the row'], ['days', 'number', 'the most days you may use']],
+    output: ['number', 'the smallest capacity that is enough'],
+    limits: ['1 ≤ weights.length ≤ 5 × 10⁴', '1 ≤ weights[i] ≤ 500', '1 ≤ days ≤ 5 × 10⁴'],
+    fits: d => d.weights.length >= 1 && d.weights.length <= 5e4 && ints(d.weights, 1, 500) && ints([d.days], 1, 5e4),
+    notes: [
+      'With capacity 6 the days can be 3 + 2, then 2 + 4, then 1 + 4. With capacity 5 four days are needed: 3 + 2, then 2, then 4 + 1, then 4.',
+      'With capacity 15: 1 to 5 together, then 6 + 7, then 8, 9 and 10 alone. That is five days. With capacity 14 it takes six.',
+      'The package of weight 3 needs a capacity of at least 3. With 3 the days are 1 + 2, then 3, then 1 + 1, so one day is left over.',
+    ],
+  },
   ask: 'Packages on a belt must be shipped in the given order. Each day the ship takes some packages from the front, and their total weight must not pass its capacity. Find the smallest capacity that ships everything within the given number of days.',
   signals: ['They ask for the smallest capacity, speed or size that meets a deadline.', 'A bigger capacity never needs more days, so the answers are "no" up to a point and "yes" after it.'],
   hints: ['For one fixed capacity, how many days does the shipping take? That is easy to count.', 'Load each day from the front until the next package does not fit. Count the days. A bigger capacity never takes longer.', 'Binary search the capacity between the heaviest package and the total weight. If the days needed fit, try a smaller capacity. Otherwise try a bigger one.'],
@@ -272,6 +390,21 @@ DSA.problem({
 
 DSA.problem({
   num: 153,
+  full: {
+    text: [
+      'Someone took an array of different whole numbers in rising order and may have rotated it. That means: a block from the front was moved to the end, in the same order. For example, [1, 2, 3, 4] can become [3, 4, 1, 2]. It can also be unchanged.',
+      'You get only the array after this step. Return its smallest value, not the index of that value. The required time is O(log n).',
+    ],
+    input: [['nums', 'number[]', 'the array after the rotation; all values are different']],
+    output: ['number', 'the smallest value in nums'],
+    limits: ['1 ≤ nums.length ≤ 5000', '−5000 ≤ nums[i] ≤ 5000', 'All values are different, and nums is a rising array that may be rotated.'],
+    fits: d => d.nums.length >= 1 && d.nums.length <= 5000 && ints(d.nums, -5000, 5000) && rotatedRising(d.nums),
+    notes: [
+      'The rising array was [2, 3, 5, 6, 7, 8, 9], and its smallest value is 2.',
+      'The rising array was [1, 2, 3, 4, 5]. The block 1, 2 now stands at the end, and the smallest value is 1.',
+      'This array still rises from start to end, so the smallest value is the first one, 11.',
+    ],
+  },
   ask: 'A sorted array of different values was rotated: a block from the front was moved to the back. Return the smallest value in O(log n) time.',
   signals: ['Sorted, then rotated, and O(log n) is required.', 'You are not looking for a given value. You are looking for the place where the values drop.'],
   hints: ['In a rotated array the values rise, drop once, and rise again. The smallest value sits right after the drop.', 'Compare the middle value with the last value of the range. If the middle is larger, the drop must be to its right.', 'If nums[mid] > nums[hi], set lo = mid + 1. Otherwise mid to hi is sorted, so set hi = mid. When lo meets hi, it is on the smallest value.'],
@@ -318,6 +451,22 @@ DSA.problem({
 
 DSA.problem({
   num: 540,
+  full: {
+    text: [
+      'You get an array of whole numbers, sorted from small to large. Every value stands in it exactly twice, except one value that stands in it only once.',
+      'Return the value that has no partner. There is always exactly one.',
+      'The required time is O(log n), and the extra space must be O(1).',
+    ],
+    input: [['nums', 'number[]', 'sorted whole numbers; all but one of them come in pairs']],
+    output: ['number', 'the value that appears only once'],
+    limits: ['1 ≤ nums.length ≤ 10⁵', '0 ≤ nums[i] ≤ 10⁵', 'nums is sorted. One value appears once, and all others appear exactly twice.'],
+    fits: d => { const count = new Map(); d.nums.forEach(v => count.set(v, (count.get(v) || 0) + 1)); const c = [...count.values()]; return d.nums.length <= 1e5 && ints(d.nums, 0, 1e5) && d.nums.every((v, i) => !i || d.nums[i - 1] <= v) && c.filter(v => v === 1).length === 1 && c.every(v => v === 1 || v === 2); },
+    notes: [
+      '1, 3, 4, 7 and 9 each appear twice. Only 6 appears once.',
+      '5 and 8 appear twice. The first value, 2, appears once.',
+      'The array has a single value, 5, so it has no partner.',
+    ],
+  },
   ask: 'In a sorted array every value appears exactly twice, except one value that appears once. Find that single value in O(log n) time and O(1) space.',
   signals: ['Sorted input, pairs, and a required O(log n). XOR over everything would be O(n).', 'One odd item shifts the pattern of everything after it.'],
   hints: ['Before the single value, at which indexes does each pair start: even or odd? And after it?', 'Before the single value, a pair starts at an even index. After it, every pair is shifted by one and starts at an odd index.', 'Binary search with mid made even. If nums[mid] equals nums[mid + 1], the single value is further right: lo = mid + 2. Otherwise hi = mid.'],

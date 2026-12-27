@@ -13,9 +13,29 @@ const span = (label, from, to, lo, hi, mid, show = v => v) => (to - from > 24
 // A Predict question with two possible answers.
 const which = (q, yes, yesText, noText) => ({ ask: { q, right: yes ? yesText : noText, wrong: [yes ? noText : yesText] } });
 
+// Used by the fits tests: do the inputs keep the limits of the statement?
+const ints = (q, lo, hi) => q.every(v => Number.isInteger(v) && v >= lo && v <= hi);
+const rising = q => q.every((v, i) => !i || q[i - 1] < v);
+
 // ---- A problem that reuses an existing animation: text only, the code comes from the animation.
 DSA.problem({
   num: 35, anim: 'lbound',
+  full: {
+    text: [
+      'You get an array of whole numbers in rising order, with no value repeated, and one more number called target.',
+      'If target is in the array, return its index. If it is missing, return the index it would get when you insert it so that the array stays in rising order. That can be index 0, or one place after the last value.',
+      'Do not change the array. Indexes start at 0. The required time is O(log n).',
+    ],
+    input: [['nums', 'number[]', 'different whole numbers in rising order'], ['target', 'number', 'the value to find or to insert']],
+    output: ['number', 'the index of target, or the index where it belongs'],
+    limits: ['1 ≤ nums.length ≤ 10⁴', '−10⁴ ≤ nums[i], target ≤ 10⁴', 'nums is in rising order, and all values are different.'],
+    fits: d => d.a.length >= 1 && d.a.length <= 1e4 && ints(d.a.concat(d.x), -1e4, 1e4) && rising(d.a),
+    notes: [
+      '4 is not in the array. It belongs between 3 and 5, so it would get index 2.',
+      '9 is larger than all four values. It belongs after the last one, at index 4.',
+      '5 is in the array, at index 2.',
+    ],
+  },
   ask: 'A sorted array has no repeated values. Return the index of the target. If the target is missing, return the index where it must be inserted to keep the array sorted.',
   signals: ['The array is sorted and they ask for O(log n).', 'The answer is a position even when the value is missing: "where to insert".'],
   hints: ['If the target is missing, which value sits at the place where it should go?', 'The answer is the first index whose value is not smaller than the target. Every index before it holds a smaller value.', 'Keep lo = 0 and hi = n. Look at the middle. If its value is at least the target, set hi to the middle. Otherwise set lo one past it.'],
@@ -31,6 +51,22 @@ DSA.problem({
 // ---- Problems with their own code and animation.
 DSA.problem({
   num: 704,
+  full: {
+    text: [
+      'You get an array of whole numbers in rising order, with no value repeated, and a number called target.',
+      'Return the index where target stands. Indexes start at 0. If target is not in the array, return −1.',
+      'The required time is O(log n), so looking at every value is too slow.',
+    ],
+    input: [['nums', 'number[]', 'different whole numbers in rising order'], ['target', 'number', 'the value to find']],
+    output: ['number', 'the index of target, or −1 if it is missing'],
+    limits: ['1 ≤ nums.length ≤ 10⁴', '−10⁴ < nums[i], target < 10⁴', 'nums is in rising order, and all values are different.'],
+    fits: d => d.nums.length >= 1 && d.nums.length <= 1e4 && ints(d.nums.concat(d.target), -9999, 9999) && rising(d.nums),
+    notes: [
+      '9 is in the array. It stands at index 4.',
+      'The array goes from 0 straight to 3. There is no 2, so the answer is −1.',
+      'The largest value is 14, so 20 is not in the array and the answer is −1.',
+    ],
+  },
   ask: 'Find a target value in a sorted array of different numbers. Return its index, or −1 if it is not there. The search must take O(log n) time.',
   signals: ['The input is sorted and the required time is O(log n).', 'One comparison with a middle value tells you which half cannot hold the answer.'],
   hints: ['You open a dictionary in the middle. What does the word you see tell you about the half you can ignore?', 'Find the first index whose value is not smaller than the target. If the target exists at all, it sits exactly there.', 'Keep lo = 0 and hi = n. If the middle value is at least the target, set hi to the middle; otherwise set lo one past it. At the end, compare nums[lo] with the target.'],
@@ -77,6 +113,22 @@ DSA.problem({
 
 DSA.problem({
   num: 34,
+  full: {
+    text: [
+      'You get an array of whole numbers in sorted order, from small to large, and a number called target. The same value can stand in the array many times.',
+      'Find the first index and the last index where target stands, and return them as a pair [first, last]. If target stands there only once, both numbers are the same. If it is not in the array, return [−1, −1].',
+      'Indexes start at 0. The array can be empty. The required time is O(log n), also when all values are equal.',
+    ],
+    input: [['nums', 'number[]', 'whole numbers from small to large; values can repeat'], ['target', 'number', 'the value to look for']],
+    output: ['number[]', 'the pair [first, last], or [−1, −1] if target is missing'],
+    limits: ['0 ≤ nums.length ≤ 10⁵', '−10⁹ ≤ nums[i], target ≤ 10⁹', 'nums is sorted from small to large.'],
+    fits: d => d.nums.length <= 1e5 && ints(d.nums.concat(d.target), -1e9, 1e9) && d.nums.every((v, i) => !i || d.nums[i - 1] <= v),
+    notes: [
+      '8 stands at the indexes 5, 6 and 7. The first is 5 and the last is 7.',
+      'The array has 5, 7, 8 and 10, but no 6. So the answer is [−1, −1].',
+      'All four values are 2, so the copies run from index 0 to index 3.',
+    ],
+  },
   ask: 'A sorted array can hold the same value many times. Return the first and the last index of the target as a pair. Return [−1, −1] if the target is not in the array. The time must be O(log n).',
   signals: ['Sorted input with repeated values, and they ask for the first or the last position.', 'O(log n) is required, so walking left and right from one match is not allowed.'],
   hints: ['Finding any one copy is not enough. With a thousand equal values, how many steps does walking to the edge take?', 'The first copy is the first index whose value is at least the target. The last copy sits just before the first value that is larger than the target.', 'Write one helper that returns the first index with a value ≥ x. Call it with the target, check that the target is really there, then call it with target + 1 and subtract 1.'],
@@ -146,6 +198,22 @@ DSA.problem({
 
 DSA.problem({
   num: 69,
+  full: {
+    text: [
+      'You get a whole number x that is not negative. Return its square root, rounded down to a whole number.',
+      'In other words, return the largest whole number r for which r × r is not larger than x.',
+      'You may not use a built-in square root or power function, such as Math.sqrt or the ** operator.',
+    ],
+    input: [['x', 'number', 'a whole number, zero or more']],
+    output: ['number', 'the square root of x, rounded down'],
+    limits: ['0 ≤ x ≤ 2³¹ − 1'],
+    fits: d => ints([d.x], 0, 2 ** 31 - 1),
+    notes: [
+      '2 × 2 = 4 is not larger than 8, but 3 × 3 = 9 is. The exact root is about 2.83, and rounded down it is 2.',
+      '4 × 4 is exactly 16, so nothing has to be rounded.',
+      '1 × 1 = 1 fits, and 2 × 2 = 4 is too large.',
+    ],
+  },
   ask: 'Return the square root of a whole number x that is not negative, rounded down. Do not call a built-in root or power function.',
   signals: ['The answer is a whole number in a known range, here 0 to x.', 'A candidate is cheap to test, and once candidates are too big they stay too big.'],
   hints: ['Take any number m. How can you tell with one multiplication whether m is above the answer?', 'Squares grow as m grows. So "m × m is larger than x" is no for small m and yes for every larger m.', 'Search the first m whose square is larger than x, between 0 and x + 1. The answer is that m minus 1.'],
@@ -192,6 +260,22 @@ DSA.problem({
 
 DSA.problem({
   num: 74,
+  full: {
+    text: [
+      'You get a grid of whole numbers called matrix, and a number called target. The grid follows two rules:',
+      ['Inside a row, the values rise from left to right.', 'The first value of a row is larger than the last value of the row above it.'],
+      'Return true if target is somewhere in the grid, and false if it is not. The required time is O(log(rows × columns)).',
+    ],
+    input: [['matrix', 'number[][]', 'the grid, one inner array for each row; all rows have the same length'], ['target', 'number', 'the value to look for']],
+    output: ['boolean', 'true if target is in the grid'],
+    limits: ['1 ≤ number of rows, number of columns ≤ 100', '−10⁴ ≤ matrix[i][j], target ≤ 10⁴', 'The two rules above always hold.'],
+    fits: d => { const m = d.matrix; return m.length >= 1 && m.length <= 100 && m[0].length >= 1 && m[0].length <= 100 && m.every(r => r.length === m[0].length) && ints(m.flat().concat(d.target), -1e4, 1e4) && rising(m.flat()); },
+    notes: [
+      '16 is in the second row, in the third column.',
+      '13 would have to stand between 11 and 16 in the second row, but no value is between them.',
+      'The largest value of the grid is 12, so 15 cannot be in it.',
+    ],
+  },
   ask: 'In a matrix, every row is sorted from left to right. The first value of each row is larger than the last value of the row above. Say whether a target value is in the matrix, in O(log(rows × columns)) time.',
   signals: ['Read row after row, the whole matrix is one sorted list.', 'The required time is the logarithm of the number of cells.'],
   hints: ['Write the rows one after another on a single line. What do you notice about that line?', 'The line is sorted, so a normal binary search works on it. You only need a way from a position on the line back to a row and a column.', 'With c columns, position i is in row floor(i / c) and column i % c. Search the first position whose value is at least the target, then compare that cell with the target.'],
@@ -245,6 +329,24 @@ DSA.problem({
 
 DSA.problem({
   num: 374,
+  full: {
+    text: [
+      'Someone has picked a secret whole number from 1 to n. You must find it by asking about numbers.',
+      'You ask by calling the ready-made function guess(num). It gives one of three replies:',
+      ['0 means that num is the picked number.', '−1 means that the picked number is lower than num.', '1 means that the picked number is higher than num.'],
+      'Return the picked number. n can be about two billion, so asking about every number is too slow. The number of questions must be O(log n).',
+      'Here your function gets n and guess as its inputs. The examples also show the hidden pick, but your code cannot see it.',
+    ],
+    input: [['n', 'number', 'the largest number that can be picked'], ['pick (hidden)', 'number', 'the secret number; you only learn about it from guess(num)']],
+    output: ['number', 'the picked number'],
+    limits: ['1 ≤ pick ≤ n ≤ 2³¹ − 1'],
+    fits: d => ints([d.n, d.pick], 1, 2 ** 31 - 1) && d.pick <= d.n,
+    notes: [
+      'guess(5) replies 1, and guess(7) replies −1. Only 6 lies between them, and guess(6) replies 0.',
+      'The pick is the smallest number allowed. guess replies −1 for every number from 2 to 16, and 0 for 1.',
+      'The pick is n itself. guess replies 1 for every number from 1 to 6, and 0 for 7.',
+    ],
+  },
   ask: 'A number between 1 and n was picked in secret. You may ask about any number. The reply says whether the picked number is lower, higher or equal. Find the picked number with few questions.',
   signals: ['You cannot see the data. You can only ask about one number and get lower, higher or equal.', 'n can be about two billion, so asking number by number is far too slow.'],
   hints: ['Which number should you ask about first, so that the reply removes as many numbers as possible?', 'Ask about the middle. "Not higher" means the pick is the middle or left of it. "Higher" means it is strictly right of it.', 'Keep lo = 1 and hi = n. If the pick is not higher than the middle, set hi to the middle; otherwise set lo one past it. When lo equals hi, that number is the pick.'],
@@ -292,6 +394,26 @@ DSA.problem({
 
 DSA.problem({
   num: 981,
+  full: {
+    text: [
+      'Build a class that remembers old values. A key does not have just one value: every value is saved together with the time when it was set, and older values stay available.',
+      'You can ask for the value a key had at some time. That is the value saved at the latest time that is not after the asked time. The asked time does not have to be one of the saved times.',
+      'If the key was never set, or all its values were saved after the asked time, the answer is an empty string.',
+      'Every call of set has a larger timestamp than the call of set before it, for all keys together.',
+    ],
+    methods: [
+      ['TimeMap()', 'Creates an empty store.'],
+      ['set(key, value, timestamp)', 'Saves value for key at the given time. It returns nothing.'],
+      ['get(key, timestamp)', 'Returns the value that key had at the given time, or "" if there was none.'],
+    ],
+    limits: ['1 ≤ key.length, value.length ≤ 100', 'key and value hold only lowercase letters and digits.', '1 ≤ timestamp ≤ 10⁷ for set, and 0 ≤ timestamp ≤ 10⁷ for get', 'The timestamps of set always rise.', 'At most 2 × 10⁵ calls of set and get'],
+    fits: d => { const word = w => /^[a-z0-9]{1,100}$/.test(w), sets = d.ops.filter(o => o[0] === 'set'); return d.ops.length <= 2e5 && d.ops.every(o => (o[0] === 'set' ? o.length === 4 && word(o[2]) : o[0] === 'get' && o.length === 3) && word(o[1])) && ints(sets.map(o => o[3]), 1, 1e7) && ints(d.ops.filter(o => o[0] === 'get').map(o => o[2]), 0, 1e7) && rising(sets.map(o => o[3])); },
+    notes: [
+      'temp was saved at the times 1, 4, 6 and 9. For time 5 the latest one not after it is 4, so "mild". At time 9 "hot" was just saved. Time 0 is before all of them, so the answer is "".',
+      'Until time 4 the only value is "bar", so times 1 and 3 both give "bar". After the second set, times 4 and 5 give "bar2".',
+      'a had the value "x" from time 2 on. b was set at time 3, which is after 2, so the answer is "". c was never set.',
+    ],
+  },
   ask: 'Build a store where one key keeps many values, each saved with a timestamp. get returns the value saved at the latest timestamp that is not after the asked one, or an empty string. Timestamps of set calls only grow.',
   signals: ['Each key has a history, and a query asks for the newest entry at or before a given time.', 'Entries arrive in growing time order, so each history is already sorted.'],
   hints: ['The set calls come with growing timestamps. If you append each entry to a list for its key, what is true about that list?', 'The list is sorted by time. The entry you want is the last one that is not too new, which sits just before the first entry that is too new.', 'Keep a map from key to a list of pairs. In get, search the first pair whose time is larger than the asked time. Return the value one place before it, or an empty string at place 0.'],
