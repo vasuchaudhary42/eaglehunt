@@ -29,7 +29,7 @@ DSA.problem({
   steps: ['Set prev = null and cur = head.', 'Save next = cur.next.', 'Set cur.next = prev.', 'Move prev to cur and cur to next.', 'Repeat while cur is not null, then return prev.'],
   key: 'Turn one arrow at a time. Always save the next node before you turn.',
   recap: ['Use two pointers: the node before, empty at first, and the current node.', 'Save the next node: otherwise the rest of the list is lost.', 'Turn the arrow: current now points to the node before.', 'Move both one step: at the end, the node before is the new head.'],
-  cx: 'O(n) time, O(1) space.',
+  cx: 'O(n) time: each arrow is turned once. O(1) space: only the pointers prev, cur and next.',
   traps: ['Setting cur.next = prev before saving cur.next. The rest of the list is lost.', 'Returning cur at the end. cur is null then; the new head is prev.', 'Starting prev at head instead of null. The old head must end up pointing at null.'],
   follow: 'They often ask for the recursive version too: reverse the rest, then set head.next.next = head and head.next = null. It uses O(n) stack space.',
 });
@@ -42,7 +42,7 @@ DSA.problem({
   steps: ['Make a dummy node and set tail to it.', 'While both lists have nodes, attach the smaller front node after tail and step forward in that list.', 'Move tail to the node just attached.', 'Attach whatever is left of the list that is not empty.', 'Return dummy.next.'],
   key: 'Always attach the smaller of the two front nodes.',
   recap: ['Start with a dummy node: then the first node needs no special case.', 'Compare the two fronts: attach the smaller one and move on in that list.', 'One list is empty: attach the rest of the other in one step.', 'Return the node after the dummy: it is the real head.'],
-  cx: 'O(m + n) time, O(1) extra space. m and n are the two lengths.',
+  cx: 'O(m + n) time for lengths m and n: each round attaches one node. O(1) extra space: the given nodes are reused.',
   traps: ['Forgetting to attach the rest when one list ends. Those nodes are lost.', 'Returning dummy instead of dummy.next.', 'Forgetting to move tail after attaching a node. The next node then overwrites the same link.'],
   follow: 'Merge k Sorted Lists (23) is next. Keep the front node of every list in a min-heap, or merge the lists in pairs.',
 });
@@ -57,7 +57,7 @@ DSA.problem({
   steps: ['Put a dummy node in front of the head.', 'Move a pointer called before left − 1 steps from the dummy.', 'Reverse right − left + 1 nodes starting at before.next, with prev starting at null.', 'Point the old first node, which is still before.next, at cur.', 'Point before at prev.', 'Return dummy.next.'],
   key: 'Walk to the node before the part, reverse the part, then repair the two outer links.',
   recap: ['Put a dummy node in front: the part may start at the head.', 'Walk to the node just before the part: and stay there.', 'Reverse the nodes of the part: the normal way, one arrow at a time.', 'Repair two links: the node before points to the new first, and the old first points to the rest.'],
-  cx: 'O(n) time in one pass, O(1) extra space.',
+  cx: 'O(n) time: one pass, and each node of the part turns one link. O(1) extra space: only four pointers and the dummy.',
   traps: ['No dummy head: when left is 1 there is no node in front of the part, and the code needs a special case.', 'Fixing the outer links in the wrong order. Setting before.next first loses the old first node.', 'Counting wrong by one. The loop must run right − left + 1 times.'],
   follow: 'A second way moves one node at a time to the front of the part and needs no fixing step. Both are one pass. The next question is often 25, which reverses every group of k.',
   fn: 'reverseBetween',
@@ -123,7 +123,7 @@ DSA.problem({
   steps: ['Put a dummy node in front. groupPrev = dummy is the node in front of the next group.', 'Walk k nodes from groupPrev to find kth. If the list ends first, stop.', 'Remember groupNext = kth.next.', 'Reverse the group with prev = groupNext and cur = groupPrev.next, until cur reaches groupNext.', 'Save the old first node, point groupPrev at kth, and make the old first node the new groupPrev.', 'Return dummy.next.'],
   key: 'Take k nodes, reverse them, connect both ends, and go to the next group.',
   recap: ['Put a dummy node in front: it is the node before the first group.', 'Find the last node of the group: if fewer than k nodes are left, stop.', 'Reverse the group: its old first node must point to the node after the group.', 'Connect the node before: to the new first node of the group.', 'Move on: the old first node is now the node before the next group.'],
-  cx: 'O(n) time, O(1) extra space. Each node is visited twice: once to count, once to reverse.',
+  cx: 'O(n) time: each node is visited twice, once to count and once to reverse. O(1) extra space: only links change.',
   traps: ['Starting prev at null, as in the plain reversal. Then the group is cut off from the rest of the list.', 'Reversing the last group when it has fewer than k nodes. Count first, then reverse.', 'Reading groupPrev.next after setting it to kth. Save the old first node before that line.'],
   follow: 'They may ask for the recursive version: reverse the first k nodes, then call the function on the rest. It is shorter but uses O(n / k) stack space.',
   fn: 'reverseKGroup',
@@ -168,7 +168,7 @@ DSA.problem({
       for (let i = 0; i < k && kth !== -1; i++) { kth = nx[kth]; if (kth !== -1) steps++; }
       phase = 1;
       if (kth !== -1) group = walk(nx, nx[gp]).slice(0, k);
-      const ask = round === 1 || kth === -1 ? { ask: { q: `Nodes left after ${N(gp)}: ${steps}. k is ${k}. What happens?`, right: kth !== -1 ? `Reverse the next ${plural(k, 'node')}` : 'Stop: the rest stays as it is', wrong: [kth !== -1 ? 'Stop: the rest stays as it is' : steps ? `Reverse the last ${plural(steps, 'node')}` : 'Reverse one more group'] } } : {};
+      const ask = round === 1 || kth === -1 ? { ask: { q: kth !== -1 ? `kth walked ${plural(k, 'step')} from ${N(gp)} and still stands on a node. What happens?` : `kth tried to walk ${plural(k, 'step')} from ${N(gp)}, but ${steps ? `only ${plural(steps, 'node')} ${steps === 1 ? 'is' : 'are'}` : 'no node is'} left. What happens?`, right: kth !== -1 ? `Reverse the next ${plural(k, 'node')}` : 'Stop: the rest stays as it is', wrong: [kth !== -1 ? 'Stop: the rest stays as it is' : steps ? `Reverse the last ${plural(steps, 'node')}` : 'Reverse one more group'] } } : {};
       s(6, kth !== -1 ? `kth walked ${plural(k, 'step')} from ${N(gp)} and stands on node ${vals[kth]}. So a full group of ${k} exists.` : `kth walked from ${N(gp)} and fell off the end after ${plural(steps, 'node')}. That is fewer than ${k}.`, show(), vars(), ask);
       if (kth === -1) { s(7, steps ? `kth is null, so the loop stops. ${steps === 1 ? 'The last node stays where it is.' : 'The last ' + steps + ' nodes keep their order.'}` : 'kth is null and no nodes are left, so the loop stops.', show(), vars()); break; }
       gNext = nx[kth];
@@ -202,11 +202,11 @@ DSA.problem({
   ask: 'Two numbers are stored as linked lists, one digit per node, with the ones digit first. Add them and return the sum as a list in the same form.',
   signals: ['The digits are stored in reverse order, so each list starts where adding on paper starts.', 'The result is built node by node, so a dummy head removes the special case for its first node.'],
   hints: ['How do you add two numbers on paper? Where do you start, and what do you take along to the next column?', 'The lists already start at the ones digit. Walk both together, add the two digits and the carry, and write one digit.', 'Loop while either list has a node or the carry is not 0. A finished list counts as 0. Attach sum % 10 after a tail pointer and carry Math.floor(sum / 10).'],
-  idea: 'This is addition on paper, column by column, starting at the ones digit. Each column needs only its two digits and the carry from the column before. So one pass with one carry value gives every digit of the sum.',
+  idea: 'This is addition on paper, column by column, starting at the ones digit. Each column needs only its two digits and the carry from the column before. The largest sum is 9 + 9 + 1 = 19, so the carry is always 0 or 1. So one pass with one carry value gives every digit of the sum.',
   steps: ['Make a dummy node, set tail to it, and set carry = 0.', 'While l1 or l2 has a node, or carry is not 0: add the two digits and the carry. A missing digit is 0.', 'The new carry is the sum divided by 10, rounded down.', 'Attach a new node with sum % 10 after tail and move tail to it.', 'Step forward in each list that still has nodes.', 'Return dummy.next.'],
   key: 'Add like on paper: digit by digit, with a carry.',
   recap: ['Start with a dummy node and carry 0: the lists already begin with the ones digit.', 'Add the two digits and the carry: a missing digit counts as 0.', 'Write the last digit of the sum: as a new node. The rest is the next carry.', 'Go on while there is a node or a carry: a last carry gives one more node.'],
-  cx: 'O(max(m, n)) time. O(1) extra space besides the answer list.',
+  cx: 'O(max(m, n)) time: one round for each column, plus one for a last carry. O(1) extra space besides the answer list.',
   traps: ['Stopping when both lists end and forgetting the last carry. 5 + 5 must give 0 → 1.', 'Reading val from a list that has already ended. Use 0 for the missing digit.', 'Turning the lists into numbers first. A long list does not fit into a normal number.'],
   follow: 'In 445 the highest digit comes first. Push the digits of both lists on two stacks, or reverse both lists, and then add the same way.',
   fn: 'addTwoNumbers',
@@ -264,11 +264,11 @@ DSA.problem({
   ask: 'A sorted linked list may hold the same value several times. Remove every node whose value appears more than once, so only values that appear exactly once remain. Return the head.',
   signals: ['The list is sorted, so equal values sit next to each other.', 'The head itself may be removed, so a dummy head helps.'],
   hints: ['Equal values sit side by side. Standing on one node, how can you tell that its value is repeated?', 'Compare a node with the node after it. If they are equal, the whole run of that value must go, not only the extra copies.', 'Keep prev on the last node you are sure to keep, starting on a dummy. On a repeated value, move cur past the whole run and set prev.next = cur. Otherwise move prev forward.'],
-  idea: 'prev always stands on the last node that is known to stay. Because the list is sorted, a value is repeated exactly when a node equals the node after it. Linking prev past the whole run removes it in one step, even when the run starts at the head.',
+  idea: 'prev always stands on the last node that is known to stay. cur always starts on the first node of a value. Because the list is sorted, that value is repeated exactly when the next node is equal. Linking prev past the whole run removes it in one step, even when the run starts at the head.',
   steps: ['Put a dummy node in front. Set prev = dummy and cur = head.', 'If cur and cur.next have the same value, remember that value.', 'Move cur forward while it has that value.', 'Set prev.next = cur to cut the run out. Do not move prev.', 'Otherwise the value appears once: move prev to cur and cur one step forward.', 'Return dummy.next.'],
   key: 'Stand on the last safe node and cut out every group of equal values.',
   recap: ['Put a dummy node in front: the head may be removed too.', 'Next two values are equal: walk past all nodes with this value.', 'Link the safe node to the node after them: but do not move the safe node yet.', 'Value appears once: the safe node moves onto it.'],
-  cx: 'O(n) time, O(1) extra space.',
+  cx: 'O(n) time: cur passes each node once and never goes back. O(1) extra space: only links change.',
   traps: ['Moving prev after cutting out a run. The node cur stands on is not checked yet and may start another run.', 'Keeping one copy of each repeated value. That is problem 83, not this one.', 'No dummy head: a list such as 1 → 1 → 2 loses its head and needs special code.'],
   follow: 'In 83 one copy of each value stays, so prev is not needed: unlink cur.next while it equals cur. If the list is not sorted, count the values in a map first.',
   fn: 'deleteDuplicates',
@@ -333,7 +333,7 @@ DSA.problem({
   steps: ['Make two dummy nodes, small and big, with tail pointers s and b.', 'Walk the list. A node below x goes after s, and s moves onto it.', 'Any other node goes after b, and b moves onto it.', 'Set b.next = null, because the last big node may still point into the old list.', 'Set s.next = big.next to join the two lists.', 'Return small.next.'],
   key: 'Build two lists, small and big, then join them.',
   recap: ['Make two dummy nodes: one for the small list, one for the big list.', 'Walk the list: add each node to the end of its list. The order stays the same.', 'End the big list: its last node must point to nothing.', 'Join them: the small list first, then the big one.'],
-  cx: 'O(n) time, O(1) extra space. No new nodes besides the two dummies.',
+  cx: 'O(n) time: each node is looked at once. O(1) extra space: no new nodes besides the two dummies.',
   traps: ['Forgetting b.next = null. The last big node can still point at a small node, and then the list runs in a circle.', 'Using ≤ instead of <. Nodes equal to x belong to the big list.', 'Joining with s.next = big instead of big.next. That puts the dummy node into the answer.'],
   follow: 'The same two-list idea solves 328 Odd Even Linked List. There the test is the position of a node, not its value.',
   fn: 'partition',
