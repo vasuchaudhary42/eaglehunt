@@ -173,7 +173,7 @@ DSA.problem({
     let count = 0, maxEnd = -Infinity, far = -1;
     const show = cur => [TM('intervals, sorted by start (same start: longer first)', iv.map((x, k) => ({ a: x[0], b: x[1], c: k === cur ? 'on' : state[k] === 'keep' ? 'hit' : state[k] === 'cov' ? 'pre' : '', lab: iv2(x) + (state[k] === 'cov' ? ' covered' : '') })), lo, hi, maxEnd === -Infinity ? null : maxEnd)];
     const vars = () => [['count', count], ['maxEnd', maxEnd === -Infinity ? '−∞' : maxEnd]];
-    s(2, 'Sort by start. With equal starts the longer interval goes first. Now every earlier interval starts early enough to cover a later one.', show(-1), []);
+    s(2, 'Sort by start. With equal starts the longer interval goes first. Now one walk from left to right is enough.', show(-1), []);
     s(3, 'count = 0. maxEnd is the largest end seen so far. It starts at minus infinity.', show(-1), vars());
     iv.forEach(([a, b], k) => {
       const keep = b > maxEnd;
