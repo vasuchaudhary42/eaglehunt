@@ -41,7 +41,7 @@ const SPEC = {
   39: { names: { c: 'candidates', t: 'target' } }, 40: { names: { c: 'candidates' } }, 200: { names: { g: 'grid' } }, 994: { names: { g: 'grid' } },
   417: { names: { h: 'heights' } }, 210: { names: { n: 'numCourses', pre: 'prerequisites' } }, 207: { names: { n: 'numCourses', pre: 'prerequisites' } },
   684: { names: { e: 'edges' } }, 198: { names: nums }, 322: { names: { c: 'coins', amt: 'amount' } }, 300: { names: nums },
-  1143: { names: { s: 'text1', t: 'text2' } }, 309: { names: { p: 'prices' } }, 72: { names: { s: 'word1', t: 'word2' } }, 55: { names: nums }, 45: { names: nums },
+  309: { names: { p: 'prices' } }, 55: { names: nums }, 45: { names: nums },
   134: { names: { g: 'gas', c: 'cost' } }, 57: { names: { iv: 'intervals', nw: 'newInterval' } }, 56: { names: intervals }, 435: { names: intervals },
   252: { names: intervals }, 253: { names: intervals }, 1288: { names: intervals }, 1851: { names: { iv: 'intervals', qs: 'queries' } },
   73: { names: { m: 'matrix' } }, 48: { names: { m: 'matrix' } }, 136: { names: nums }, 191: { names: { x: 'n' } }, 169: { names: nums }, 189: { names: nums },
