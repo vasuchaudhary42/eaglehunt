@@ -45,16 +45,18 @@ DSA.problem({
     const t = d.temperatures, n = t.length, days = new Array(n).fill(0), st = [], F = [], s = rec(F);
     const show = (i, j = -1) => [A('temperature of each day', t, { cls: x => (x === i ? 'on' : x === j ? 'hit' : st.includes(x) ? 'sel' : ''), ptrs: i >= 0 && i < n ? [{ n: 'i', i, c: 'p1' }] : [] }), L('days still waiting (day: temperature)', st.map(x => `${x}: ${t[x]}`), 'stack'), A('days to wait', days, { cls: x => (x === j ? 'on' : days[x] ? 'hit' : '') })];
     s(2, 'Every answer starts at 0. The stack will hold the days that still wait for a warmer day.', show(-1), []);
+    let fresh = 0;
     for (let i = 0; i < n; i++) {
+      const wait = st.slice(), done = wait.filter(x => t[x] < t[i]).length;   // who waits when day i arrives
       while (st.length && t[st[st.length - 1]] < t[i]) {
         const top = st[st.length - 1];
-        s(4, `Day ${i} has ${t[i]}. Day ${top} on top of the stack has ${t[top]}, which is colder. Its wait is over.`, show(i, top), [['i', i], ['top day', top]]);
+        s(4, `Day ${i} has ${t[i]}. Day ${top} on top of the stack has ${t[top]}, which is colder. Its wait is over.`, show(i, top), [['i', i], ['top day', top]], done > 1 && done < wait.length && !fresh++ ? { ask: { q: `Day ${i} has ${t[i]}. Waiting are ${wait.map(x => `day ${x} (${t[x]})`).join(', ')}. Which of them get their answer now?`, right: `Days ${wait.slice(-done).reverse().join(' and ')}`, wrong: [`Only day ${wait[wait.length - 1]}, the one on top`, `All ${wait.length} of them`] } } : {});
         const j = st.pop(); days[j] = i - j;
         s(6, `Pop day ${j}. It waited from day ${j} to day ${i}: ${i} − ${j} = ${i - j}.`, show(i, j), [['i', i], ['j', j]], { ask: { q: `Day ${j} meets its first warmer day, day ${i}. What is the answer for day ${j}?`, right: `${i - j}`, wrong: [`${t[i]}`, `${i - j + 1}`] } });
       }
       const why = st.length ? `Day ${st[st.length - 1]} on top is not colder than ${t[i]}, so it keeps waiting.` : 'Nobody is waiting on the stack.';
       st.push(i);
-      s(8, `${why} Push day ${i}: it waits for a warmer day too.`, show(i), [['i', i]]);
+      s(8, `${why} Push day ${i}: now it waits for a warmer day.`, show(i), [['i', i]]);
     }
     s(10, `${st.length === 1 ? 'The day left on the stack never gets a warmer day, so its answer stays 0' : `The ${st.length} days left on the stack never get a warmer day, so their answers stay 0`}. Result: [${days.join(', ')}].`, show(-1), [], { end: true });
     F.res = days; return F;
@@ -65,7 +67,7 @@ DSA.problem({
   ask: 'Bars of width 1 stand next to each other, each with its own height. Find the area of the largest rectangle that fits inside the bars.',
   signals: ['For each bar you need the nearest lower bar on both sides.', 'The best rectangle always has the full height of its lowest bar.'],
   hints: ['Fix one bar as the lowest bar of the rectangle. How far can the rectangle grow to the left and to the right?', 'It grows until it meets a lower bar on each side. So each bar needs its nearest lower bar on the left and on the right.', 'Keep a stack of indexes with rising heights. When a lower bar arrives, pop the top. The new bar is its right border and the new top is its left border.'],
-  idea: 'Every rectangle has a lowest bar, so trying each bar as the lowest one covers all rectangles. In a rising stack, the bar under the top is the nearest lower bar on its left. The bar that causes the pop is the nearest lower bar on its right. One pop gives both borders.',
+  idea: 'Every rectangle has a lowest bar, so trying each bar as the lowest one covers all rectangles. In a rising stack, the bar under the top is the nearest lower bar on its left. The bar that causes the pop is the nearest lower bar on its right. One pop gives both borders. An equal bar also causes a pop: that area may be too small, but the last of the equal bars is measured with the full width.',
   steps: ['Add a bar of height 0 at the end, so every bar gets popped.', 'Keep a stack of indexes whose heights go up.', 'For each bar i: while the top bar is at least as high as bar i, pop it.', 'Its left border is the new top of the stack, or −1 if the stack is empty.', 'Its width is i − left − 1. Compare height × width with the best area.', 'Push i.'],
   key: 'For each bar, find the nearest lower bar on both sides. That is how wide it can grow.',
   recap: ['Keep a stack of rising bars: add a bar of height 0 at the end to clear it.', 'A lower bar comes: take the higher bars off. Their right border is this lower bar.', 'Left border: the bar that is now on top of the stack.', 'Area: height times the width between the two borders. Keep the largest.'],
@@ -82,7 +84,7 @@ DSA.problem({
   steps: ['Make an empty stack.', 'A token that is a number is pushed.', 'For an operator, pop b first and then a.', 'Push a op b. For division, cut the result toward zero.', 'At the end the stack holds one value: the answer.'],
   key: 'An operator always uses the last two numbers. A stack gives exactly those.',
   recap: ['Number: put it on the stack.', 'Operator: take two numbers off. The first one off is the right side.', 'Put the result back: cut a division toward zero.', 'At the end: one number is left, and it is the answer.'],
-  cx: 'O(n) time, O(n) space.',
+  cx: 'O(n) time: each token does one push and at most two pops. O(n) space, because the numbers can all come before the operators.',
   traps: ['Swapping the two values. The first pop is the right side, so 4 2 − means 4 − 2.', 'Using Math.floor for division. −7 / 2 must give −3, and Math.floor gives −4. Use Math.trunc.', 'Testing for a number with the first character only. "-11" starts with a minus sign but is a number.'],
   follow: 'Basic Calculator (224) has brackets and normal order. Keep a running result and a sign, and push both on a stack at each opening bracket.',
 });
@@ -98,7 +100,7 @@ DSA.problem({
   key: 'Walk the circle twice, so every value sees all the others.',
   recap: ['Start with −1 everywhere: it means "no greater value".', 'Keep a stack of waiting indexes: go around the array two times.', 'A greater value comes: it answers every smaller value on top of the stack.', 'Push only in the first round: in the second round the waiting ones just get answers.'],
   cx: 'O(n) time, O(n) space. The loop runs 2n times, and each index is pushed once and popped at most once.',
-  traps: ['Walking the array only once. An index whose bigger value stands before it in the array then keeps −1 by mistake.', 'Popping on equal values. An equal value is not bigger, so use a strict comparison.', 'Building a real array of length 2n. The index k % n does the same with no copy.'],
+  traps: ['Walking the array only once. An index whose bigger value stands before it in the array then keeps −1 by mistake.', 'Popping on equal values. An equal value is not bigger, so use a strict comparison.', 'Reading nums[k] in place of nums[k % n]. In the second round that value does not exist, so no waiting index gets its answer.'],
   follow: 'Next Greater Element I (496) asks the same for a list of queries. Run the stack once on the big array and store each answer in a map.',
   fn: 'nextGreaterElements',
   code: [
@@ -135,7 +137,7 @@ DSA.problem({
       if (k < n) { st.push(i); s(6, `${popped ? '' : top0 >= 0 ? `${a[top0]} on top is not smaller than ${a[i]}, so nothing is popped. ` : 'The stack is empty, so nothing is popped. '}k < n: push index ${i}. It now waits for a bigger value.`, show(i), [['k', k], ['i', i]], first ? ask : {}); }
       else s(6, `${popped ? '' : top0 >= 0 ? `${a[top0]} on top is not smaller than ${a[i]}, so nothing is popped. ` : 'The stack is empty. '}k = ${k} is not below n = ${n}, so index ${i} is not pushed a second time.`, show(i), [['k', k], ['i', i]], first ? ask : {});
     }
-    s(8, st.length ? `${st.length === 1 ? '1 index' : st.length + ' indexes'} stayed on the stack. They hold the largest value, so no value in the circle is bigger and res keeps −1 there. Return [${res.join(', ')}].` : `Return [${res.join(', ')}].`, show(-1), [], { end: true });
+    s(8, st.length ? `${st.length === 1 ? '1 index stayed on the stack. It holds' : st.length + ' indexes stayed on the stack. They hold'} the largest value, so no value in the circle is bigger and res keeps −1 there. Return [${res.join(', ')}].` : `Return [${res.join(', ')}].`, show(-1), [], { end: true });
     F.res = res; return F;
   },
 });
@@ -149,7 +151,7 @@ DSA.problem({
   steps: ['For each car, compute the hours it needs alone: the distance left divided by its speed.', 'Sort the cars by start position, nearest to the target first.', 'Keep a stack with the arrival time of each fleet.', 'A car with more hours than the top cannot catch up. Push its hours as a new fleet.', 'Any other car joins the fleet on top, so nothing is pushed.', 'The answer is the size of the stack.'],
   key: 'A car joins the fleet in front if it would arrive earlier or at the same time.',
   recap: ['Sort the cars: nearest to the target first.', 'Compute the time each car needs alone: distance left divided by speed.', 'Longer than the fleet in front: it never catches up, so it starts a new fleet.', 'Not longer: it joins that fleet. The number of fleets is the answer.'],
-  cx: 'O(n log n) time for the sort, O(n) space.',
+  cx: 'O(n log n) time: the sort costs the most, and the loop after it is O(n). O(n) space for the sorted cars and the stack.',
   traps: ['Comparing a car with the car right in front of it. Compare with the fleet in front, which may be slower than that car.', 'Using a strict test for joining. Equal times mean they meet exactly at the target, and that counts as one fleet.', 'Rounding the hours to whole numbers. 2.5 hours and 2 hours are different fleets.'],
   follow: 'Only the top of the stack is ever read. So one variable with the slowest time so far is enough, and the extra space besides the sort drops to O(1).',
   fn: 'carFleet',
@@ -233,14 +235,14 @@ DSA.problem({
   // Independent: keep every price and count backward from today.
   brute: d => { const seen = []; return d.ops.map(op => { seen.push(op[1]); let count = 0; for (let j = seen.length - 1; j >= 0 && seen[j] <= op[1]; j--) count++; return count; }); },
   run(d) {
-    const prices = d.ops.map(op => op[1]), F = [], s = rec(F), st = [], out = [];
+    const prices = d.ops.map(op => op[1]), F = [], s = rec(F), st = [], out = []; let pops = 0;
     const show = (day, span) => [B('prices, one call to next for each day', prices, { cls: x => (x === day ? 'on' : x < day && x > day - span ? 'sel' : x < day || day < 0 ? 'pre' : ''), ptrs: day >= 0 && day < prices.length ? [{ n: 'today', i: day, c: 'p1' }] : [] }), L('stack (price × span)', st.map(p => `${p[0]} × ${p[1]}`), 'stack'), L('returned spans', out)];
     s(3, 'The constructor makes an empty stack. It will hold pairs of a price and its span.', show(prices.length ? 0 : -1, 0).slice(1), []);
     prices.forEach((price, day) => {
       let span = 1, first = true;
       s(6, `next(${price}): today always counts, so span = 1.`, show(day, span), [['price', price], ['span', span]]);
       const top0 = st.length ? st[st.length - 1] : null;
-      const ask = top0 && day <= 5 ? { ask: { q: `The new price is ${price}. The top of the stack is price ${top0[0]} with span ${top0[1]}. What happens?`, right: top0[0] <= price ? `Pop it and add ${top0[1]} to span` : 'It stays: the span stops here', wrong: others(top0[0] <= price ? `Pop it and add ${top0[1]} to span` : 'It stays: the span stops here', ['It stays: the span stops here', `Pop it and add ${top0[1]} to span`, 'Pop it and add 1 to span', 'Pop it and add nothing']) } } : {};
+      const ask = top0 && day <= 5 && (top0[0] > price || pops++) ? { ask: { q: `The new price is ${price}. The top of the stack is price ${top0[0]} with span ${top0[1]}. What happens?`, right: top0[0] <= price ? `Pop it and add ${top0[1]} to span` : 'It stays: the span stops here', wrong: others(top0[0] <= price ? `Pop it and add ${top0[1]} to span` : 'It stays: the span stops here', ['It stays: the span stops here', `Pop it and add ${top0[1]} to span`, 'Pop it and add 1 to span', 'Pop it and add nothing']) } } : {};
       while (st.length && st[st.length - 1][0] <= price) {
         const p = st.pop(); span += p[1];
         s(8, `${p[0]} is not above ${price}. Pop it and take over the ${plural(p[1], 'day')} it covered: span = ${span}.`, show(day, span), [['price', price], ['span', span]], first ? ask : {});
@@ -302,7 +304,7 @@ DSA.problem({
       s(5, i < n ? `cur = arr[${i}] = ${cur}.` : `i = ${n} is past the end. cur is below every value, so everything left on the stack gets popped.`, show(i, -1, -1), [['i', i], ['cur', i < n ? cur : '−∞'], ['total', total]]);
       while (st.length && a[st[st.length - 1]] >= cur) {
         const mid = st.pop(), left = st.length ? st[st.length - 1] : -1, lc = mid - left, rc = i - mid, cnt = lc * rc;
-        const ask = asked < 3 && (cnt > 1 || first) ? { ask: { q: `Index ${mid} (value ${a[mid]}) is popped. A subarray with this minimum can start in ${plural(lc, 'place')} and end in ${plural(rc, 'place')}. How many subarrays is that?`, right: String(cnt), wrong: others(cnt, [lc + rc, i - left - 1, cnt + 1, cnt + 2]) } } : {};
+        const ask = asked < 3 && !first && cnt > 1 ? { ask: { q: `Index ${mid} (value ${a[mid]}) is popped. A subarray with this minimum can start in ${plural(lc, 'place')} and end in ${plural(rc, 'place')}. How many subarrays is that?`, right: String(cnt), wrong: others(cnt, [lc + rc, i - left - 1, cnt + 1, cnt + 2]) } } : {};
         if (ask.ask) asked++; first = false;
         total = (total + a[mid] * lc * rc) % MOD; parts.push(`${a[mid]} × ${cnt}`);
         s(9, `Pop index ${mid}, value ${a[mid]}. Left border ${left === -1 ? '−1 (none)' : left}, right border ${i}: it is the minimum of ${lc} × ${rc} = ${plural(cnt, 'subarray')} inside the marked cells. Add ${a[mid]} × ${cnt} = ${a[mid] * cnt}. total = ${total}.`, show(i, mid, left), [['i', i], ['mid', mid], ['left', left], ['total', total]], ask);

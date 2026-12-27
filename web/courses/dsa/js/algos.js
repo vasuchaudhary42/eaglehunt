@@ -253,15 +253,17 @@ ALG.push({ id: 'ngreater', topic: 'stack', name: 'Next greater element (monotoni
   check: (d, F, T) => JSON.stringify(F.res) === JSON.stringify(T.nextGreater(d.a)) });
 ALG.push({ id: 'histo', topic: 'stack', name: 'Largest rectangle in a histogram', lc: 84,
   code: ['function largestRectangleArea(h) {', '  const st = [], H = h.concat([0]); let best = 0;  // 0 flushes the stack', '  for (let i = 0; i < H.length; i++) {', '    while (st.length && H[st[st.length - 1]] >= H[i]) {', '      const top = H[st.pop()];', '      const left = st.length ? st[st.length - 1] : -1;', '      best = Math.max(best, top * (i - left - 1));', '    }', '    st.push(i);', '  }', '  return best;', '}'],
-  presets: [{ h: [2, 1, 5, 6, 2, 3] }, { h: [2, 4] }, { h: [3, 6, 5, 7, 4, 8, 1, 0] }], gen: () => ({ h: R(7, 0, 7) }),
+  presets: [{ h: [2, 1, 5, 6, 2, 3] }, { h: [2, 4] }, { h: [3, 3, 3] }], gen: () => ({ h: R(7, 0, 7) }),
   run(d) { const H = d.h.concat([0]), F = [], s = rec(F), st = []; let best = 0, bestR = null;
-    const show = (i, rect) => [B('heights (last bar 0 is a sentinel)', H, { cls: x => rect && x > rect[0] && x < rect[1] ? 'sel' : bestR && x > bestR[0] && x < bestR[1] ? 'best' : x === i ? 'on' : '', ptrs: i < H.length ? [{ n: 'i', i, c: 'p1' }] : [] }), L('stack (index: height)', st.map(x => `${x}: ${H[x]}`), 'stack')];
-    s(2, 'The stack keeps bars in increasing height. When a lower bar arrives, each taller bar on top learns its right boundary (i) and its left boundary (the new top).', show(-1), [['best', 0]]);
-    for (let i = 0; i < H.length; i++) { s(3, `Bar ${i}, height ${H[i]}.`, show(i), [['i', i], ['best', best]]);
-      while (st.length && H[st[st.length - 1]] >= H[i]) { const j = st.pop(), top = H[j], left = st.length ? st[st.length - 1] : -1, area = top * (i - left - 1); if (area > best) { best = area; bestR = [left, i]; }
-        s(7, `Pop bar ${j} (height ${top}). It extends from ${left + 1} to ${i - 1}: width ${i - left - 1}, area ${area}. best = ${best}.`, show(i, [left, i]), [['i', i], ['area', area], ['best', best]]); }
-      st.push(i); s(9, `Push bar ${i}.`, show(i), [['best', best]]); }
-    s(11, `Largest area = ${best}. Each bar is pushed and popped once: O(n).`, show(H.length), [['best', best]], { end: true }); F.res = best; return F; },
+    const show = (i, rect) => [B('heights (the last bar, 0, was added by the code)', H, { cls: x => rect && x > rect[0] && x < rect[1] ? 'sel' : bestR && x > bestR[0] && x < bestR[1] ? 'best' : x === i ? 'on' : '', ptrs: i < H.length ? [{ n: 'i', i, c: 'p1' }] : [] }), L('stack (index: height)', st.map(x => `${x}: ${H[x]}`), 'stack')];
+    let asks = 0;
+    s(2, 'Add a bar of height 0 at the end. The stack will hold bars whose rectangle can still grow to the right.', show(-1), [['best', 0]]);
+    for (let i = 0; i < H.length; i++) { const t0 = st.length ? st[st.length - 1] : -1;
+      s(3, `Bar ${i} has height ${H[i]}. ${t0 < 0 ? 'No bar is waiting on the stack.' : H[t0] >= H[i] ? `Bar ${t0} on top has height ${H[t0]}, so ${H[t0] > H[i] ? 'its rectangle cannot go past this lower bar' : 'the two are equal, and bar ' + i + ' can take over'}.` : `Bar ${t0} on top is lower (${H[t0]}), so its rectangle can go on through bar ${i}.`}`, show(i), [['i', i], ['best', best]]);
+      while (st.length && H[st[st.length - 1]] >= H[i]) { const j = st.pop(), top = H[j], left = st.length ? st[st.length - 1] : -1, area = top * (i - left - 1), better = area > best; if (better) { best = area; bestR = [left, i]; }
+        s(7, `Pop bar ${j}, height ${top}. ${left < 0 ? 'Nothing is left below it on the stack, so it reaches back to bar 0' : `The new top is bar ${left}, so it starts at bar ${left + 1}`} and ends at bar ${i - 1}. Area ${top} × ${i - left - 1} = ${area}. ${better ? 'That is a new best.' : `best stays ${best}.`}`, show(i, [left, i]), [['i', i], ['left', left], ['area', area], ['best', best]], i - left - 1 > 1 && left >= 0 && !asks++ ? { ask: { q: `Bar ${j} (height ${top}) is popped because of bar ${i}. The new top is bar ${left}. Which bars does its rectangle cover?`, right: `Bars ${left + 1} to ${i - 1}: both borders stay outside`, wrong: [`Bars ${left} to ${i}: both borders count too`, `Only bar ${j}: the one that was popped`] } } : {}); }
+      st.push(i); s(9, i === H.length - 1 ? `Push bar ${i}, the extra one. The loop is over.` : `Push bar ${i}. ${st.length > 1 ? `The heights on the stack rise: ${st.map(x => H[x]).join(', ')}.` : 'It is alone on the stack.'} It waits for a lower bar.`, show(i), [['i', i], ['best', best]]); }
+    s(11, `Every bar was measured once at its full height. The largest area is ${best}.`, show(H.length), [['best', best]], { end: true }); F.res = best; return F; },
   check: (d, F, T) => F.res === T.largestRect(d.h) });
 ALG.push({ id: 'wmax', topic: 'stack', name: 'Sliding window maximum (monotonic deque)', lc: 239,
   code: ['function maxSlidingWindow(a, k) {', '  const dq = [], out = []; let head = 0;          // indices, values decreasing', '  for (let i = 0; i < a.length; i++) {', '    while (dq.length > head && a[dq[dq.length - 1]] <= a[i]) dq.pop();', '    dq.push(i);', '    if (dq[head] <= i - k) head++;               // front left the window', '    if (i >= k - 1) out.push(a[dq[head]]);', '  }', '  return out;', '}'],
@@ -826,14 +828,17 @@ push({ topic: 'stack', si: 0, id: 'parens', name: 'Valid parentheses', lc: 20,
   check: d => F => { let t = d.s, p; do { p = t; t = t.replace(/\(\)|\[\]|\{\}/g, ''); } while (t !== p); return F.res === (t === ''); } });
 push({ topic: 'stack', si: 4, id: 'rpn', name: 'Evaluate reverse Polish notation', lc: 150,
   code: ['function evalRPN(tokens) {', '  const st = [];', '  for (const t of tokens) {', '    if (!"+-*/".includes(t)) { st.push(Number(t)); continue; }', '    const b = st.pop(), a = st.pop();          // order matters for − and /', '    st.push(t === "+" ? a + b : t === "-" ? a - b : t === "*" ? a * b : Math.trunc(a / b));', '  }', '  return st[0];', '}'],
-  presets: [{ t: ['2', '1', '+', '3', '*'] }, { t: ['4', '13', '5', '/', '+'] }, { t: ['10', '6', '9', '3', '+', '-11', '*', '/', '*', '17', '+', '5', '+'] }],
+  presets: [{ t: ['2', '1', '+', '3', '*'] }, { t: ['5', '1', '2', '+', '-'] }, { t: ['4', '-7', '2', '/', '+'] }],
   gen: () => { const t = [], st = []; const push2 = () => { const v = R(1, 1, 9)[0]; t.push(String(v)); st.push(v); }; push2(); push2(); for (let k = 0; k < 4; k++) { if (Math.random() < 0.5) push2(); while (st.length >= 2 && Math.random() < 0.7) { const b = st.pop(), a = st.pop(); let op = '+-*/'[Math.floor(Math.random() * 4)]; if (op === '/' && b === 0) op = '+'; t.push(op); st.push(op === '+' ? a + b : op === '-' ? a - b : op === '*' ? a * b : Math.trunc(a / b)); } } while (st.length >= 2) { const b = st.pop(), a = st.pop(); t.push('+'); st.push(a + b); } return { t }; },
   run(d) { const F = [], s = rec(F), st = [];
     const show = i => [A('tokens', d.t, { cls: k => k === i ? 'on' : k < i ? 'pre' : '' }), L('operand stack', st, 'stack')];
-    s(2, 'In postfix, every operator applies to the two most recent values. A stack keeps exactly those.', show(-1), []);
-    d.t.forEach((t, i) => { if (!'+-*/'.includes(t) || (t === '-' && false)) { st.push(Number(t)); s(4, `${t} is a number: push it.`, show(i), []); return; }
-      const b = st.pop(), a = st.pop(), v = t === '+' ? a + b : t === '-' ? a - b : t === '*' ? a * b : Math.trunc(a / b); st.push(v); s(6, `${t}: pop b = ${b}, then a = ${a}; push ${a} ${t} ${b} = ${v}${t === '/' ? ' (Math.trunc rounds toward zero)' : ''}.`, show(i), []); });
-    s(8, `Result ${st[0]}. O(n).`, show(d.t.length), [['answer', st[0]]], { end: true }); F.res = st[0]; return F; },
+    const all = () => st.join(', '); let ops = 0;
+    s(2, 'The stack will hold every value that no operator has used yet. The newest one is on top.', show(-1), [['tokens', d.t.length]]);
+    d.t.forEach((t, i) => { if (!'+-*/'.includes(t) || (t === '-' && false)) { st.push(Number(t)); s(4, `Token ${i} is the number ${t}. Push it. Waiting values: ${all()}.`, show(i), [['i', i], ['t', t]]); return; }
+      const was = st.slice();
+      const b = st.pop(), a = st.pop(), v = t === '+' ? a + b : t === '-' ? a - b : t === '*' ? a * b : Math.trunc(a / b); st.push(v);
+      s(6, `"${t}" takes the two newest values: first b = ${b}, then a = ${a}. ${a} ${t} ${b < 0 ? `(${b})` : b} = ${v}${t === '/' && a % b !== 0 ? ', cut toward zero' : ''}. Push ${v}.`, show(i), [['i', i], ['t', t], ['a', a], ['b', b]], ops++ ? { ask: { q: `"${t}" arrives, and the stack holds [${was.join(', ')}]. What does it hold after this step?`, right: `[${was.slice(0, -2).concat(v).join(', ')}]`, wrong: [`[${was.concat(v).join(', ')}]`, `[${was.slice(0, -1).concat(v).join(', ')}]`] } } : {}); });
+    s(8, `All tokens are read. The one value left on the stack, ${st[0]}, is the answer.`, show(d.t.length), [['answer', st[0]]], { end: true }); F.res = st[0]; return F; },
   check: d => F => { const st = []; for (const t of d.t) { if (!'+-*/'.includes(t) || /^-?\d+$/.test(t)) { if (/^-?\d+$/.test(t)) { st.push(Number(t)); continue; } } const b = st.pop(), a = st.pop(); st.push(t === '+' ? a + b : t === '-' ? a - b : t === '*' ? a * b : Math.trunc(a / b)); } return F.res === st[0]; } });
 // ---------- linked lists ----------
 push({ topic: 'll', si: 1, id: 'merge2', name: 'Merge two sorted lists (dummy head)', lc: 21,
