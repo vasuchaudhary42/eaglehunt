@@ -6,6 +6,23 @@ const chars = s => s.split('').map(c => (c === ' ' ? '␣' : c));
 // ---- Problems that reuse an existing animation: text only, the code comes from the animation.
 DSA.problem({
   num: 189, anim: 'rotate',
+  full: {
+    text: [
+      'You get an array called nums and a whole number k. Rotate the array to the right by k steps.',
+      'One step moves every value to the next index. The value at the last index has no next index, so it goes to index 0. Do this step k times.',
+      'k can be larger than the array. With k = 0 nothing moves.',
+      'Change nums itself and use only O(1) extra memory. The original task returns nothing. Here the changed array is shown as the output.',
+    ],
+    input: [['nums', 'number[]', 'the values to rotate; repeats are allowed'], ['k', 'number', 'how many steps to the right']],
+    output: ['number[]', 'the same array nums, after k steps'],
+    limits: ['1 ≤ nums.length ≤ 10⁵', '−2³¹ ≤ nums[i] ≤ 2³¹ − 1', '0 ≤ k ≤ 10⁵'],
+    fits: d => d.a.length >= 1 && d.a.length <= 1e5 && d.a.every(v => Number.isInteger(v) && v >= -(2 ** 31) && v < 2 ** 31) && Number.isInteger(d.k) && d.k >= 0 && d.k <= 1e5,
+    notes: [
+      'The steps give [7, 1, 2, 3, 4, 5, 6], then [6, 7, 1, 2, 3, 4, 5], then [5, 6, 7, 1, 2, 3, 4].',
+      'The first four steps give [4, 1, 2, 3], [3, 4, 1, 2], [2, 3, 4, 1] and [1, 2, 3, 4]. Steps five and six give [4, 1, 2, 3] and [3, 4, 1, 2].',
+      'The three steps give [2, 5, 8], [8, 2, 5] and [5, 8, 2]. The array looks the same as at the start.',
+    ],
+  },
   ask: 'Move every value of an array k places to the right. Values that fall off the end come back at the front. Do it inside the same array.',
   signals: ['The words "rotate" and "in place" together.', 'A block from the end must move to the front without a second array.'],
   hints: ['After the rotation, which values sit at the front? Look at where they were before.', 'Reversing the whole array brings those last k values to the front, but in the wrong order.', 'Reverse the whole array, then reverse the first k values, then reverse the rest.'],
@@ -19,6 +36,22 @@ DSA.problem({
 });
 DSA.problem({
   num: 54, anim: 'spiral',
+  full: {
+    text: [
+      'You get a grid of numbers called matrix. Return all its values in one list, in the order of a spiral that starts at the top left cell and turns clockwise:',
+      ['go right along the top row', 'go down the last column', 'go left along the bottom row', 'go up the first column, and stop below the top row', 'continue in the same way with the cells that are left inside'],
+      'Every cell appears in the list exactly once, also when only one row or one column is left. The matrix does not have to be square.',
+    ],
+    input: [['matrix', 'number[][]', 'the grid, one inner array per row; all rows have the same length']],
+    output: ['number[]', 'every value of the matrix, in spiral order'],
+    limits: ['1 ≤ number of rows, number of columns ≤ 10', '−100 ≤ matrix[i][j] ≤ 100'],
+    fits: d => d.r >= 1 && d.r <= 10 && d.c >= 1 && d.c <= 10 && d.r * d.c <= 100,
+    notes: [
+      'The outer ring gives 1, 2, 3, 4, then 8, 12, then 11, 10, 9, then 5. The cells left inside are 6 and 7.',
+      'The outer ring gives 1, 2, 3, 4, 8, 12, 16, 15, 14, 13, 9, 5. The inner square then gives 6, 7, 11, 10.',
+      'There is only one column. The top row is the 1, and then the way goes down over 2 and 3. No cell is left for the way back.',
+    ],
+  },
   ask: 'Return all values of a matrix in spiral order. Go along the top row, down the right side, back along the bottom and up the left side. Then do the same for the inner part.',
   signals: ['You must visit a grid layer by layer, from the outside in.', 'The path turns each time it reaches an edge or a visited cell.'],
   hints: ['Think of the cells not yet visited as a rectangle. What changes after you walk its top row?', 'Keep four numbers: top, bottom, left and right. Each walk along one side moves one of them inward.', 'Walk top row, right column, bottom row, left column. Before the last two walks, check that a row or column is still left.'],
@@ -32,6 +65,22 @@ DSA.problem({
 });
 DSA.problem({
   num: 73, anim: 'zeroes',
+  full: {
+    text: [
+      'You get a grid of numbers called matrix. For every cell that is 0 in the given matrix, set all cells of its row and all cells of its column to 0.',
+      'Only the zeroes of the given matrix count. A cell that you change to 0 on the way does not clear another row or column. All other cells keep their value.',
+      'Change the matrix itself. The best answer uses only O(1) extra memory. The original task returns nothing. Here the changed matrix is shown as the output.',
+    ],
+    input: [['matrix', 'number[][]', 'the grid, one inner array per row; all rows have the same length']],
+    output: ['number[][]', 'the same matrix, with the rows and columns cleared'],
+    limits: ['1 ≤ number of rows, number of columns ≤ 200', '−2³¹ ≤ matrix[i][j] ≤ 2³¹ − 1'],
+    fits: d => d.m.length >= 1 && d.m.length <= 200 && d.m[0].length >= 1 && d.m[0].length <= 200 && d.m.every(r => r.length === d.m[0].length && r.every(v => Number.isInteger(v) && v >= -(2 ** 31) && v < 2 ** 31)),
+    notes: [
+      'Counted from 0, the zeroes are at row 0, column 2 and at row 2, column 1. So rows 0 and 2 and columns 1 and 2 are cleared. Only the 5 and the 8 are in none of them.',
+      'Both zeroes are in row 0, one in column 0 and one in column 3. That row and those two columns are cleared. The cells 4, 5, 3 and 1 keep their values.',
+      'The only 0 is in the middle. The middle row and the middle column are cleared, and the four corners stay 1.',
+    ],
+  },
   ask: 'If a cell of a matrix is 0, set its whole row and whole column to 0. Change the matrix itself.',
   signals: ['You must remember facts about rows and columns but may not use extra arrays.', 'Changing cells too early would create new zeroes that were not in the input.'],
   hints: ['If you set zeroes while scanning, later cells see zeroes that you created. So first remember, then change.', 'You need one mark per row and one per column. The first row and first column have exactly that many cells.', 'Use the first row and column as the marks. Keep two extra flags to remember whether they themselves had a zero.'],
@@ -45,6 +94,22 @@ DSA.problem({
 });
 DSA.problem({
   num: 169, anim: 'bm',
+  full: {
+    text: [
+      'You get an array called nums with n values. One value fills more than half of the array: it appears more than n / 2 times. Return that value.',
+      'Such a value always exists, so you do not have to handle an input without one. There can be only one, because two values cannot both fill more than half.',
+      'The values are in no special order. Try to use O(n) time and O(1) extra memory.',
+    ],
+    input: [['nums', 'number[]', 'the values, in any order']],
+    output: ['number', 'the value that appears more than n / 2 times'],
+    limits: ['1 ≤ nums.length ≤ 5 × 10⁴', '−10⁹ ≤ nums[i] ≤ 10⁹', 'One value appears more than nums.length / 2 times.'],
+    fits: d => d.a.length >= 1 && d.a.length <= 5e4 && d.a.every(v => Number.isInteger(v) && Math.abs(v) <= 1e9) && d.a.some(v => d.a.filter(x => x === v).length > d.a.length / 2),
+    notes: [
+      'The value 2 appears 4 times in 7 places, and half of 7 is 3.5. The value 1 appears only 3 times.',
+      'The value 4 appears 3 times in 5 places, and half of 5 is 2.5.',
+      'The array has one place, and 6 fills it. One is more than half of one.',
+    ],
+  },
   ask: 'Find the value that appears more than half the time in an array. Such a value always exists.',
   signals: ['One value is guaranteed to fill more than half of the array.', 'They ask for O(1) extra space, so a counting map is not enough.'],
   hints: ['A map of counts works in O(n) space. How could different values cancel each other instead?', 'Pair each copy of the majority value with a different value and remove both. Some majority copies are always left.', 'Keep one candidate and a count. Same value: count up. Different value: count down. At zero, take the current value as the new candidate.'],
@@ -58,6 +123,22 @@ DSA.problem({
 });
 DSA.problem({
   num: 448, anim: 'disap',
+  full: {
+    text: [
+      'You get an array called nums of length n. Every value in it is a whole number from 1 to n. Some values may appear more than once, so others may not appear at all.',
+      'Return all numbers from 1 to n that do not appear in nums. If every number is there, return an empty list. Any order is accepted; here the list goes from small to large.',
+      'Try to use O(n) time and no extra memory besides the returned list. You may change nums.',
+    ],
+    input: [['nums', 'number[]', 'n values between 1 and n, in any order']],
+    output: ['number[]', 'the numbers from 1 to n that are missing in nums'],
+    limits: ['1 ≤ n ≤ 10⁵, where n = nums.length', '1 ≤ nums[i] ≤ n'],
+    fits: d => d.a.length >= 1 && d.a.length <= 1e5 && d.a.every(v => Number.isInteger(v) && v >= 1 && v <= d.a.length),
+    notes: [
+      'There are 8 values, so the numbers 1 to 8 are asked for. 1, 2, 3, 4, 7 and 8 appear. 5 and 6 do not.',
+      'There are 2 values, so the numbers are 1 and 2. Only 1 appears.',
+      'There are 3 values, and 1, 2 and 3 all appear. Nothing is missing, so the list is empty.',
+    ],
+  },
   ask: 'An array of length n holds values from 1 to n, some of them more than once. Return the values from 1 to n that never appear.',
   signals: ['Values are in the range 1 to n and the array has n places.', 'They ask for no extra space, so a set is not allowed.'],
   hints: ['Each value v can point at one place in the same array. Which place?', 'Value v points at index v − 1. You can leave a mark there without losing the number stored there.', 'Make the number at index v − 1 negative. In a second pass, every index that is still positive was never pointed at.'],
@@ -73,6 +154,22 @@ DSA.problem({
 // ---- Problems with their own code and animation.
 DSA.problem({
   num: 151,
+  full: {
+    text: [
+      'You get a text s made of words and spaces. A word is a run of characters without a space. Return the same words in the opposite order: the last word comes first.',
+      'The input may have spaces before the first word, after the last word, and more than one space between two words. The result must not. It has exactly one space between two words, and no space at the start or at the end.',
+      'The letters inside each word keep their order.',
+    ],
+    input: [['s', 'string', 'the text; it may have extra spaces']],
+    output: ['string', 'the words in opposite order, joined by single spaces'],
+    limits: ['1 ≤ s.length ≤ 10⁴', 's holds letters, digits, punctuation marks and spaces.', 's has at least one word.'],
+    fits: d => d.s.length >= 1 && d.s.length <= 1e4 && /^[\x20-\x7e]*$/.test(d.s) && /[^ ]/.test(d.s),
+    notes: [
+      'The words are the, sky, is, blue. From last to first they are blue, is, sky, the.',
+      'The words are hello and world. The spaces at both ends and the double space in the middle are not kept.',
+      'There is only one word, so the result is that word.',
+    ],
+  },
   ask: 'Return the words of a sentence in reverse order, joined by single spaces. The input can have extra spaces at the start, at the end and between words.',
   signals: ['Word order is reversed but the letters inside each word stay the same.', 'Extra spaces must disappear from the result.'],
   hints: ['The last word of the input is the first word of the answer. From which end should you read?', 'Reading from the right, skip spaces until you hit a letter. That letter is the end of a word.', 'Keep moving left until the next space to find where the word starts. Copy the word, then repeat from there.'],
@@ -127,6 +224,22 @@ DSA.problem({
 
 DSA.problem({
   num: 121,
+  full: {
+    text: [
+      'You get an array called prices. prices[i] is the price of one share of a stock on day i.',
+      'You may buy one share on one day and sell it on a later day. You cannot sell before you buy, and you can do this only once. The profit is the selling price minus the buying price.',
+      'Return the largest profit you can make. You may also do nothing, so the answer is 0 when no trade makes a profit.',
+    ],
+    input: [['prices', 'number[]', 'the price of each day, in the order of the days']],
+    output: ['number', 'the largest profit from one buy and one later sale, or 0'],
+    limits: ['1 ≤ prices.length ≤ 10⁵', '0 ≤ prices[i] ≤ 10⁴'],
+    fits: d => d.prices.length >= 1 && d.prices.length <= 1e5 && d.prices.every(v => Number.isInteger(v) && v >= 0 && v <= 1e4),
+    notes: [
+      'Buy at 2 and sell at 8 two days later: 8 − 2 = 6. The price 1 is lower, but no day comes after it.',
+      'Buy at 3 and sell at 9 on the next day: 9 − 3 = 6. Buying at 1 and selling at 5 gives only 4. Buying at 1 and selling at 9 is not possible, because the 9 comes first.',
+      'The price falls every day, so every trade loses money. The best choice is no trade, with profit 0.',
+    ],
+  },
   ask: 'You get the price of a stock for each day. Buy on one day and sell on a later day. Return the largest profit you can make, or 0 if no profit is possible.',
   signals: ['You need the best pair where the first item comes before the second.', 'One pass should be enough, because only the smallest earlier value matters.'],
   hints: ['If you sell on day i, which earlier day is the best one to have bought on?', 'It is the cheapest day so far. You do not need to remember any other day.', 'Walk left to right. Keep the lowest price seen so far, and compare today’s price minus that with the best profit.'],
@@ -169,6 +282,24 @@ DSA.problem({
 
 DSA.problem({
   num: 13,
+  full: {
+    text: [
+      'You get a Roman numeral as a string s. Return the number it stands for.',
+      'Each letter has a value: I is 1, V is 5, X is 10, L is 50, C is 100, D is 500 and M is 1000. Normally the letters go from large to small, and their values are added. So VIII is 5 + 1 + 1 + 1 = 8.',
+      'Six pairs are different. In them a smaller letter stands before a larger one and is subtracted:',
+      ['IV is 4 and IX is 9', 'XL is 40 and XC is 90', 'CD is 400 and CM is 900'],
+      'The input is always a correct Roman numeral, so you do not have to check it.',
+    ],
+    input: [['s', 'string', 'a correct Roman numeral in capital letters']],
+    output: ['number', 'the value of the numeral'],
+    limits: ['1 ≤ s.length ≤ 15', 's holds only the letters I, V, X, L, C, D and M.', 's is a correct numeral for a number from 1 to 3999.'],
+    fits: d => d.s.length >= 1 && d.s.length <= 15 && /^M{0,3}(CM|CD|D?C{0,3})(XC|XL|L?X{0,3})(IX|IV|V?I{0,3})$/.test(d.s),
+    notes: [
+      'M is 1000, CM is 900, XC is 90 and IV is 4. Together that is 1994.',
+      'L is 50, V is 5, and the three letters I add 3. Together that is 58.',
+      'I stands before the larger X, so this is the pair for 9.',
+    ],
+  },
   ask: 'Turn a Roman numeral such as "MCMXCIV" into a number. A smaller letter in front of a bigger one is subtracted, as in IV = 4.',
   signals: ['Each symbol has a fixed value: a lookup table.', 'One special rule depends only on the next symbol.'],
   hints: ['Most letters are added. When is a letter subtracted instead?', 'A letter is subtracted when the letter right after it is worth more.', 'Walk left to right with a table of values. Compare each value with the next one: smaller means subtract, otherwise add.'],
@@ -215,6 +346,22 @@ DSA.problem({
 
 DSA.problem({
   num: 28,
+  full: {
+    text: [
+      'You get two strings, haystack and needle. Find the first place where needle appears inside haystack as one piece, with all its letters next to each other.',
+      'Return the index in haystack where that piece begins, counted from 0. If needle appears more than once, return the smallest index. If it does not appear at all, return −1.',
+      'needle may be longer than haystack. Then the answer is −1.',
+    ],
+    input: [['haystack', 'string', 'the text to search in'], ['needle', 'string', 'the text to look for']],
+    output: ['number', 'the index of the first match, or −1'],
+    limits: ['1 ≤ haystack.length, needle.length ≤ 10⁴', 'Both strings hold only lowercase English letters.'],
+    fits: d => [d.hay, d.needle].every(x => x.length >= 1 && x.length <= 1e4 && /^[a-z]+$/.test(x)),
+    notes: [
+      'The letters at the indexes 4 to 8 are i, s, s, i, p. At index 1 the text goes "issis", so that is not a match.',
+      'From index 1 the letters are a, a, b. From index 0 they are a, a, a, which is different.',
+      'haystack has no letter o, so needle cannot appear in it.',
+    ],
+  },
   ask: 'Return the first index where the string needle appears inside the string haystack, or −1 if it never appears.',
   signals: ['Find one string inside another.', 'The inputs are small, so checking every start position is accepted.'],
   hints: ['At how many positions can needle start inside haystack?', 'Try each start position. Compare letter by letter and stop at the first letter that differs.', 'Stop trying starts when fewer letters remain than needle has. Return the first start where all letters match.'],
@@ -257,6 +404,21 @@ DSA.problem({
 
 DSA.problem({
   num: 58,
+  full: {
+    text: [
+      'You get a text s made of words and spaces. A word is a run of letters without a space. Return how many letters the last word has.',
+      'There may be spaces before the first word, after the last word, and more than one space between two words. Spaces are never counted. The text always has at least one word.',
+    ],
+    input: [['s', 'string', 'the text, with letters and spaces']],
+    output: ['number', 'the number of letters in the last word'],
+    limits: ['1 ≤ s.length ≤ 10⁴', 's holds only English letters and spaces.', 's has at least one word.'],
+    fits: d => d.s.length >= 1 && d.s.length <= 1e4 && /^[a-zA-Z ]*$/.test(d.s) && /[a-zA-Z]/.test(d.s),
+    notes: [
+      'The last word is "moon", and it has 4 letters. The two spaces after it do not count.',
+      'The last word is "World", and it has 5 letters.',
+      'The only word is "a", so it is also the last one. It has 1 letter.',
+    ],
+  },
   ask: 'Return the length of the last word in a string. Words are separated by spaces, and the string may end with spaces. There is at least one word.',
   signals: ['Only the end of the string matters.', 'Spaces at the end must be ignored.'],
   hints: ['You do not need the earlier words. From which end should you read?', 'From the right, first step over the spaces at the end.', 'Then count letters while moving left, until a space or the start of the string.'],
@@ -296,6 +458,22 @@ DSA.problem({
 
 DSA.problem({
   num: 48,
+  full: {
+    text: [
+      'You get a square grid of numbers called matrix, with n rows and n columns. Turn it a quarter turn (90 degrees) clockwise, like a picture that you turn to the right.',
+      'After the turn, the old top row is the right column, read from top to bottom. The old left column is the top row, read from right to left.',
+      'Change the matrix itself, and do not build a second one. The original task returns nothing. Here the turned matrix is shown as the output.',
+    ],
+    input: [['matrix', 'number[][]', 'a square grid, one inner array per row']],
+    output: ['number[][]', 'the same matrix, after the quarter turn'],
+    limits: ['1 ≤ n ≤ 20, where n is the number of rows and also of columns', '−1000 ≤ matrix[i][j] ≤ 1000'],
+    fits: d => d.m.length >= 1 && d.m.length <= 20 && d.m.every(r => r.length === d.m.length && r.every(v => Number.isInteger(v) && Math.abs(v) <= 1000)),
+    notes: [
+      'The top row 1, 2, 3 is now the right column. The left column 1, 4, 7 is now the top row, as 7, 4, 1. The 5 in the middle stays.',
+      'Each value moves to the next corner in clockwise order: 1 to the top right and 2 to the bottom right. 4 goes to the bottom left and 3 to the top left.',
+      'The top row 5, 1, 9, 11 is now the right column. The left column 5, 2, 13, 15 is now the top row, as 15, 13, 2, 5.',
+    ],
+  },
   ask: 'Turn a square matrix a quarter turn clockwise. Change the matrix itself; do not build a second one.',
   signals: ['A square grid must be turned or mirrored in place.', 'Every value moves to a new cell that you can compute from its row and column.'],
   hints: ['Look at where the first row ends up after the turn. It becomes a column.', 'Swapping rows with columns is a flip over the main diagonal. What is still wrong after that flip?', 'After the flip, each row is in reverse order. Reverse every row to finish.'],

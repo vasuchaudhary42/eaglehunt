@@ -10,6 +10,22 @@ const others = (right, list, spare) => { const out = [...new Set(list.map(String
 
 DSA.problem({
   num: 68,
+  full: {
+    text: [
+      'You get a list of words and a number maxWidth. Set the words as lines of text, in the given order, so that every line has exactly maxWidth characters.',
+      ['Fill the lines from the first to the last. Put as many words on each line as fit, with at least one space between two words.', 'Then add spaces between the words until the line has maxWidth characters. Spread them as evenly as possible.', 'If they cannot be spread evenly, the gaps on the left get one space more than the gaps on the right.', 'A line with only one word has the word at the left, and spaces after it.', 'The last line is different: one space between two words, and all other spaces at the end.'],
+      'A word is never cut. Every word fits on a line of its own.',
+    ],
+    input: [['words', 'string[]', 'the words, in the order of the text'], ['maxWidth', 'number', 'the exact number of characters in each line']],
+    output: ['string[]', 'the finished lines, from first to last'],
+    limits: ['1 ≤ words.length ≤ 300', '1 ≤ words[i].length ≤ 20', 'A word has no spaces, only letters and other visible characters.', '1 ≤ maxWidth ≤ 100', 'No word is longer than maxWidth.'],
+    fits: d => d.words.length >= 1 && d.words.length <= 300 && d.words.every(w => w.length >= 1 && w.length <= 20 && w.length <= d.maxWidth && /^[\x21-\x7e]+$/.test(w)) && Number.isInteger(d.maxWidth) && d.maxWidth >= 1 && d.maxWidth <= 100,
+    notes: [
+      'The first line has 8 letters, so 8 spaces go into 2 gaps: 4 and 4. The second line has 13 letters. Its 3 spaces go into 2 gaps: 2 on the left, 1 on the right. The last line gets 2 spaces at the end.',
+      'The first line has 10 letters and 6 spaces, 3 in each gap. "acknowledgment" is alone on its line, so its 2 spaces come after it. The last line keeps one space between the words and has 8 at the end.',
+      'Four words would need 4 letters and 3 spaces, which is 7. So three words go on the first line. Its 3 spaces go into 2 gaps: 2 on the left, 1 on the right.',
+    ],
+  },
   ask: 'Break a list of words into lines of exactly maxWidth characters. Put as many words on a line as fit. Spread the extra spaces between the words, with the left gaps getting more. The last line is left-justified.',
   signals: ['The answer is a list of strings that you build word by word.', 'There is no clever trick. The work is careful counting of letters, gaps and spaces.'],
   hints: ['Split the job in two. First decide which words go on a line. Only then decide where the spaces go.', 'A line with some words needs at least one space in every gap. So count the letters and add the number of gaps to see if one more word fits.', 'Middle line: divide the spaces by the gaps and round down. Every gap gets that many, and the remainder goes to the leftmost gaps, one each. Last line or single word: single spaces, then pad on the right.'],
@@ -127,6 +143,23 @@ DSA.problem({
 
 DSA.problem({
   num: 271,
+  full: {
+    text: [
+      'Write a class Codec with two methods. encode takes a list of strings and returns one single string. decode takes that string and returns the original list.',
+      'The list that comes back must be exactly the one that went in: the same strings, in the same order, and also the empty ones. An empty list must come back as an empty list.',
+      'The strings can hold any character, also the ones you may want to use as a mark. decode sees only the text that encode returned. The two methods must not share data in any other way.',
+      'How the text in the middle looks is your choice. Do not use a ready-made function such as JSON.stringify or eval.',
+    ],
+    input: [['strs', 'string[]', 'the list that is given to encode']],
+    output: ['string[]', 'what decode returns for the text from encode; it must equal strs'],
+    limits: ['0 ≤ strs.length ≤ 200', '0 ≤ strs[i].length ≤ 200', 'strs[i] can hold any of the 256 characters of extended ASCII.'],
+    fits: d => d.strs.length <= 200 && d.strs.every(x => x.length <= 200 && [...x].every(ch => ch.codePointAt(0) < 256)),
+    notes: [
+      'Four strings go in, and the same four come out. The third one is empty and must not be lost.',
+      'The strings hold marks such as "#" and "!". They are normal characters here and come back unchanged.',
+      'Two empty strings go in, so two must come out. One empty string or an empty list would be wrong.',
+    ],
+  },
   ask: 'Write encode, which packs a list of strings into one string, and decode, which gets the exact list back from that string. The strings may hold any characters, and some may be empty.',
   signals: ['You design both directions yourself, and the round trip must be exact.', 'Any character can appear in the data, so no character is safe as a plain separator.'],
   hints: ['A comma between the strings fails when a string holds a comma. Can any separator character be safe?', 'No character is safe. But if the reader knows how long the next string is, it never has to search for where that string ends.', 'Write each string as its length, then "#", then the string. To decode, read digits up to the first "#", then take exactly that many characters. Repeat from there.'],
@@ -206,6 +239,24 @@ DSA.problem({
 
 DSA.problem({
   num: 12,
+  full: {
+    text: [
+      'You get a whole number num from 1 to 3999. Return it as a Roman numeral.',
+      'The letters have these values: I is 1, V is 5, X is 10, L is 50, C is 100, D is 500 and M is 1000. Write the thousands first, then the hundreds, the tens and the ones. Leave out a place that is 0.',
+      'In each place, letters are added from large to small, such as VIII for 8 and LX for 60. I, X, C and M may stand at most three times in a row. V, L and D are never repeated.',
+      'For a 4 or a 9 in a place, a smaller letter stands before a larger one and is subtracted. There are only six such pairs:',
+      ['IV is 4 and IX is 9', 'XL is 40 and XC is 90', 'CD is 400 and CM is 900'],
+    ],
+    input: [['num', 'number', 'the number to write']],
+    output: ['string', 'the Roman numeral in capital letters'],
+    limits: ['1 ≤ num ≤ 3999'],
+    fits: d => Number.isInteger(d.num) && d.num >= 1 && d.num <= 3999,
+    notes: [
+      '1000 is M, 900 is CM, 90 is XC and 4 is IV.',
+      '50 is L and 8 is VIII. There are no thousands and no hundreds.',
+      '3000 is MMM, 700 is DCC, 40 is XL and 9 is IX.',
+    ],
+  },
   ask: 'Write a number from 1 to 3999 as a Roman numeral. For example, 1994 is "MCMXCIV". Six special pairs such as IV (4) and CM (900) put a smaller letter in front of a bigger one.',
   signals: ['A translation between two fixed systems: a small table of values and symbols.', 'The number is built from the biggest parts first.'],
   hints: ['How would you pay 1994 with as few coins as possible? Which coin do you take first?', 'Take the largest value that still fits, write its symbol and subtract it. The pairs such as CM = 900 become easy if they are table entries too.', 'Make a table of 13 entries from 1000 (M) down to 1 (I), with 900, 400, 90, 40, 9 and 4 included. Walk it once. While the number is at least the value, add the symbol and subtract the value.'],
@@ -266,6 +317,22 @@ DSA.problem({
 
 DSA.problem({
   num: 1071,
+  full: {
+    text: [
+      'We say that a string t divides a string s when s is t written one or more times in a row, with nothing left over. For example, "AB" divides "ABAB", but it does not divide "ABA". Every string divides itself.',
+      'You get two strings, str1 and str2. Return the longest string that divides both of them.',
+      'If no string divides both, return the empty string "".',
+    ],
+    input: [['str1', 'string', 'the first string'], ['str2', 'string', 'the second string']],
+    output: ['string', 'the longest string that divides both, or ""'],
+    limits: ['1 ≤ str1.length, str2.length ≤ 1000', 'Both strings hold only capital English letters.'],
+    fits: d => [d.str1, d.str2].every(x => x.length >= 1 && x.length <= 1000 && /^[A-Z]+$/.test(x)),
+    notes: [
+      '"AB" written 5 times is str1, and written 3 times it is str2. A longer string such as "ABAB" does not divide str2, because two letters are left over.',
+      '"ABC" written twice is str1, and written once it is str2. Nothing longer can divide str2.',
+      'A string that divides both would have to begin with L for "LEET" and with C for "CODE". That is not possible.',
+    ],
+  },
   ask: 'A string t divides a string s when s is t written one or more times in a row. Given two strings, return the longest string that divides both, or an empty string if there is none.',
   signals: ['A string is made of one block repeated some number of times.', 'The length of the block must divide the length of the string, so gcd of the lengths appears.'],
   hints: ['If a block builds both strings, what must be true about its length and the two lengths?', 'The block length divides both lengths, so the longest block can be at most their gcd long. Also, if both strings are repeats of one block, joining them in either order gives the same text.', 'Compare str1 + str2 with str2 + str1. If they differ, return an empty string. Otherwise return the first g letters of str1, where g is the gcd of the two lengths.'],

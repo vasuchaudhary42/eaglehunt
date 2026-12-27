@@ -6,6 +6,22 @@ const num = v => String(v).replace('-', '−');                // a real minus s
 
 DSA.problem({
   num: 41,
+  full: {
+    text: [
+      'You get an array called nums with whole numbers in no special order. Return the smallest positive whole number that is not in it. The positive whole numbers are 1, 2, 3 and so on.',
+      'nums can hold negative numbers, zeroes and repeated values. The answer itself does not have to be close to any value in the array.',
+      'Your solution must use O(n) time and only O(1) extra memory. You may change nums.',
+    ],
+    input: [['nums', 'number[]', 'whole numbers in any order']],
+    output: ['number', 'the smallest number from 1 upwards that is missing in nums'],
+    limits: ['1 ≤ nums.length ≤ 10⁵', '−2³¹ ≤ nums[i] ≤ 2³¹ − 1'],
+    fits: d => d.nums.length >= 1 && d.nums.length <= 1e5 && d.nums.every(v => Number.isInteger(v) && v >= -(2 ** 31) && v < 2 ** 31),
+    notes: [
+      '1 is in the array, but 2 is not. So the answer is 2, although 3 and 4 are there.',
+      'The smallest positive whole number is 1, and it is not in the array.',
+      '1, 2 and 3 are all in the array. 4 is the first one that is missing.',
+    ],
+  },
   ask: 'Find the smallest positive whole number that is not in an unsorted array. The array can hold negatives, zeroes and repeats. Use O(n) time and no extra array.',
   signals: ['They ask for a missing number and forbid both sorting and extra space.', 'With n values, the answer is always between 1 and n + 1.'],
   hints: ['The array has n places. How large can the answer be at most? Think about the best case, 1 to n all present.', 'Only values from 1 to n matter. Each of them can have a home inside the array: value v lives at index v − 1.', 'Swap the value at index i into its home. Repeat while the new value there still has a free home. Then the first index i not holding i + 1 gives the answer.'],
@@ -155,6 +171,22 @@ DSA.problem({
 
 DSA.problem({
   num: 1431,
+  full: {
+    text: [
+      'Some kids have candies: candies[i] is the number that kid i has. You also hold extraCandies more.',
+      'For each kid, imagine that you give all the extra candies to this one kid, and nothing to the others. Would this kid then have the most candies of all? Having as many as another kid at the top also counts.',
+      'Each kid is a separate question. The candies are never really given away. Return one true or false for each kid, in the order of the kids.',
+    ],
+    input: [['candies', 'number[]', 'how many candies each kid has'], ['extraCandies', 'number', 'the extra candies that one kid would get']],
+    output: ['boolean[]', 'for each kid, true if no other kid would have more'],
+    limits: ['2 ≤ candies.length ≤ 100', '1 ≤ candies[i] ≤ 100', '1 ≤ extraCandies ≤ 50'],
+    fits: d => d.candies.length >= 2 && d.candies.length <= 100 && d.candies.every(v => Number.isInteger(v) && v >= 1 && v <= 100) && Number.isInteger(d.extra) && d.extra >= 1 && d.extra <= 50,
+    notes: [
+      'With 3 more, the kids would have 5, 6, 8, 4 and 6. The most that a kid has now is 5. Only 4 is below it, so only that kid gets false.',
+      'With 1 more, the kids would have 5, 3, 2, 2 and 3. The first kid passes everybody. The others stay below the 4 of the first kid.',
+      'With 10 more, the first and the last kid would have 22. The middle kid would have 11, which is still less than 12.',
+    ],
+  },
   ask: 'Each kid has some candies, and you have a few extra ones. For each kid, say whether getting all the extra candies would give that kid the most candies. A tie for first place counts.',
   signals: ['Every item is compared with the largest value of the whole array.', 'The largest value does not change between questions, so find it once.'],
   hints: ['To decide for one kid, do you need to look at every other kid again?', 'A kid only has to reach the kid with the most candies. Everyone else is passed at the same time.', 'Find the largest pile in one pass. Then, for each kid, test whether their pile plus the extra candies reaches that largest pile.'],
@@ -179,8 +211,8 @@ DSA.problem({
   ],
   call: (f, d) => f(d.candies, d.extra),
   presets: [{ candies: [2, 3, 5, 1, 3], extra: 3 }, { candies: [4, 2, 1, 1, 2], extra: 1 }, { candies: [12, 1, 12], extra: 10 }],
-  gen: () => ({ candies: R(1 + Math.floor(Math.random() * 7), 1, 9), extra: 1 + Math.floor(Math.random() * 5) }),
-  tests: [[{ candies: [5], extra: 1 }, [true]], [{ candies: [2, 3, 5, 1, 3], extra: 3 }, [true, true, true, false, true]], [{ candies: [4, 2, 1, 1, 2], extra: 1 }, [true, false, false, false, false]], [{ candies: [12, 1, 12], extra: 10 }, [true, false, true]]],
+  gen: () => ({ candies: R(2 + Math.floor(Math.random() * 6), 1, 9), extra: 1 + Math.floor(Math.random() * 5) }),
+  tests: [[{ candies: [5, 5], extra: 1 }, [true, true]], [{ candies: [2, 3, 5, 1, 3], extra: 3 }, [true, true, true, false, true]], [{ candies: [4, 2, 1, 1, 2], extra: 1 }, [true, false, false, false, false]], [{ candies: [12, 1, 12], extra: 10 }, [true, false, true]]],
   // Independent: compare each kid with every other kid, one pair at a time.
   brute: d => d.candies.map((c, i) => d.candies.every((o, j) => j === i || c + d.extra >= o)),
   run(d) {
@@ -207,6 +239,23 @@ DSA.problem({
 
 DSA.problem({
   num: 6,
+  full: {
+    text: [
+      'You get a string s and a number numRows. Write the characters of s one by one into numRows rows, in a zigzag:',
+      ['The first character goes into the top row.', 'Each next character goes one row lower, until the bottom row is reached.', 'Then each next character goes one row higher, until the top row is reached. After that it goes down again, and so on.'],
+      'Each new character stands to the right of the ones before it, or straight below. Now read the top row from left to right, then the second row, and so on. Return these characters as one string, without gaps.',
+      'With numRows = 1 all characters are in the same row, so the result is s.',
+    ],
+    input: [['s', 'string', 'the text to write in a zigzag'], ['numRows', 'number', 'how many rows the zigzag has']],
+    output: ['string', 'the characters read row by row, from the top row to the bottom row'],
+    limits: ['1 ≤ s.length ≤ 1000', 's holds only English letters, commas and full stops.', '1 ≤ numRows ≤ 1000'],
+    fits: d => d.s.length >= 1 && d.s.length <= 1000 && /^[a-zA-Z,.]+$/.test(d.s) && Number.isInteger(d.numRows) && d.numRows >= 1 && d.numRows <= 1000,
+    notes: [
+      'P goes to the top row, A to the middle and Y to the bottom. The next P is in the middle again, and the next A at the top. The three rows are PAHN, APLSIIG and YIR.',
+      'A, B, C, D go down the four rows. E and F go up again, and G is back at the top. The rows are AG, BFH, CEI and DJ.',
+      'With two rows the characters go up and down in turns. The top row gets H, L, O and the bottom row gets E, L.',
+    ],
+  },
   ask: 'Write a string in a zigzag over a given number of rows: straight down, then up along a diagonal, then down again. Return the rows read one after another from top to bottom.',
   signals: ['Letters are spread over rows in a pattern that moves down and up.', 'The answer reads row by row, so only the row of each letter matters, not its column.'],
   hints: ['Do you need the real picture with its gaps? Ask what the answer keeps from it.', 'Only the row of each letter matters. Inside one row, letters keep the order in which they were read.', 'Keep one string per row, a current row and a direction. Add each letter to the current row. Flip the direction at the top row and at the bottom row.'],
@@ -280,6 +329,22 @@ DSA.problem({
 
 DSA.problem({
   num: 14,
+  full: {
+    text: [
+      'You get a list of strings called strs. Return the longest text that every string in the list starts with.',
+      'The text must stand at the very beginning of each string. A shared piece in the middle does not count. It can be a whole string from the list.',
+      'If the strings do not even share their first letter, return the empty string "". If the list has only one string, return that string.',
+    ],
+    input: [['strs', 'string[]', 'the strings to compare']],
+    output: ['string', 'the longest shared beginning, or ""'],
+    limits: ['1 ≤ strs.length ≤ 200', '0 ≤ strs[i].length ≤ 200', 'The strings hold only lowercase English letters. A string can be empty.'],
+    fits: d => d.strs.length >= 1 && d.strs.length <= 200 && d.strs.every(x => x.length <= 200 && /^[a-z]*$/.test(x)),
+    notes: [
+      'All three strings start with "plan". The second string ends there, so nothing longer is shared.',
+      'All three strings start with "sun", and "sun" itself is the whole first string.',
+      'The first letters are d, r and c. They differ, so the strings share no beginning.',
+    ],
+  },
   ask: 'Return the longest piece of text that every string in a list starts with. Return an empty string if they share no start.',
   signals: ['All strings must agree, position by position, from the left.', 'The answer can never be longer than the shortest string.'],
   hints: ['Write the strings under each other. In which direction do you read to compare them?', 'Read column by column. The prefix grows while every string has the same letter in that column.', 'Take the letters of the first string one by one. Compare each with the same position in every other string. Stop at the first difference or when a string ends.'],
