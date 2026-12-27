@@ -23,8 +23,8 @@ DSA.problem({
   steps: ['Set lo = 0 and hi = n. The first yes is somewhere from lo to hi; hi = n means "no yes at all".', 'Take mid = (lo + hi) >> 1.', 'If a[mid] ≥ x, mid may be the first yes: set hi = mid.', 'Otherwise mid and everything left of it is a no: set lo = mid + 1.', 'When lo equals hi, return lo.'],
   key: 'Find the first place whose value is at least the target.',
   recap: ['Keep a range that may also end after the last value: the target can be larger than all.', 'Middle value is at least the target: it may be the answer, so keep it and go left.', 'Middle value is smaller: go right of it.', 'Range is one place: this is the index of the target or the place to insert it.'],
-  cx: 'O(log n) time, O(1) space.',
-  traps: ['Starting hi at n − 1. Then the answer n, "insert after the last value", can never be returned.', 'Writing hi = mid − 1 in this form. That can throw away the first yes.', 'Using lo <= hi together with hi = mid. When lo equals hi nothing changes any more, and the loop never ends.'],
+  cx: 'O(log n) time, because each step halves the range. O(1) space: only lo, hi and mid are kept.',
+  traps: ['Starting hi at n − 1. Then the answer n, "insert after the last value", can never be returned.', 'Writing hi = mid − 1 in this form. That can throw away the first yes.', 'Using lo <= hi together with hi = mid. When lo and hi meet on a yes, hi = mid changes nothing, and the loop never ends.'],
   follow: 'They may ask for the first index with a value greater than the target (upper bound). Change the test from ≥ to >. Nothing else changes.',
 });
 
@@ -38,7 +38,7 @@ DSA.problem({
   steps: ['Set lo = 0 and hi = n.', 'While lo < hi, take mid = (lo + hi) >> 1.', 'If nums[mid] ≥ target, set hi = mid. Otherwise set lo = mid + 1.', 'After the loop, return lo if nums[lo] equals the target, and −1 if not.'],
   key: 'Ask the middle value a yes or no question and throw away half each time.',
   recap: ['Keep a range: at first it is the whole array.', 'Look at the middle: is this value at least the target?', 'Yes: keep the left half with the middle. No: keep only the part to its right.', 'One place is left: check if it really holds the target. If not, return −1.'],
-  cx: 'O(log n) time, O(1) space.',
+  cx: 'O(log n) time, because each comparison halves the range. O(1) space: only three indexes are kept.',
   traps: ['Returning lo without the last comparison. lo is only the place where the target should be.', 'Mixing two styles: a loop with lo <= hi needs hi = mid − 1, and a loop with lo < hi needs hi = mid.', 'In languages with fixed-size integers, lo + hi can overflow. Write lo + (hi − lo) / 2 there.'],
   follow: 'The other common version uses lo <= hi and three cases: return mid on a match, else lo = mid + 1 or hi = mid − 1. It can stop early, but it does not find the first copy when values repeat.',
   fn: 'search',
@@ -84,7 +84,7 @@ DSA.problem({
   steps: ['Write lowerBound for x: the first index whose value is at least x, or n if there is none.', 'first = lowerBound of the target.', 'If nums[first] is not the target, return [−1, −1].', 'last = lowerBound of target + 1, minus 1.', 'Return [first, last].'],
   key: 'Run the same search twice: once for the target, once for the next bigger number.',
   recap: ['Write one helper: it finds the first place with a value of at least x.', 'First position: call it with the target. If the target is not there, return −1, −1.', 'Last position: call it with target + 1 and step one back.'],
-  cx: 'O(log n) time for two searches, O(1) space.',
+  cx: 'O(log n) time: there are two searches, and each step halves the range. O(1) space: only a few indexes are kept.',
   traps: ['Finding one copy and then walking outwards. That is O(n) when all values are equal.', 'Skipping the check after the first search. lowerBound also returns an index when the target is missing.', 'Stopping the loop when nums[mid] equals the target. That copy can be anywhere inside the run of equal values.'],
   follow: 'They may ask how many times the target appears. It is last − first + 1, or the difference of the two lowerBound results. With decimal values, target + 1 does not work; write a second helper that tests > instead of ≥.',
   fn: 'searchRange',
@@ -106,7 +106,7 @@ DSA.problem({
     '}',
   ],
   call: (f, d) => f(d.nums, d.target),
-  presets: [{ nums: [5, 7, 7, 8, 8, 8, 10], target: 8 }, { nums: [5, 7, 7, 8, 8, 10], target: 6 }, { nums: [2, 2, 2, 2], target: 2 }],
+  presets: [{ nums: [1, 3, 5, 6, 7, 8, 8, 8, 10], target: 8 }, { nums: [5, 7, 7, 8, 8, 10], target: 6 }, { nums: [2, 2, 2, 2], target: 2 }],
   gen: () => { const nums = R(Math.floor(Math.random() * 9), 1, 6).sort((p, q) => p - q); return { nums, target: R(1, 0, 7)[0] }; },
   tests: [[{ nums: [5, 7, 7, 8, 8, 10], target: 8 }, [3, 4]], [{ nums: [5, 7, 7, 8, 8, 10], target: 6 }, [-1, -1]], [{ nums: [], target: 0 }, [-1, -1]], [{ nums: [1], target: 1 }, [0, 0]], [{ nums: [2, 2], target: 3 }, [-1, -1]], [{ nums: [1, 2, 2, 2], target: 2 }, [1, 3]], [{ nums: [2, 2, 2, 2], target: 2 }, [0, 3]], [{ nums: [1, 3, 5], target: 9 }, [-1, -1]], [{ nums: [1, 3, 5], target: 0 }, [-1, -1]]],
   brute: d => [d.nums.indexOf(d.target), d.nums.lastIndexOf(d.target)],
@@ -129,12 +129,13 @@ DSA.problem({
     const done = cls => [A('nums (sorted)', a.concat(['end']), { cls })];
     const first = lowerBound(t, `First search: x = ${t}, the target.`);
     known.push(['first', first]);
+    const check = { ask: { q: `The first search ended at index ${first}. What must be checked before the second search?`, right: `Whether that place really holds ${t}`, wrong: [`Whether the place before it holds ${t} too`, `Nothing: the search ended, so ${t} was found`] } };
     s(11, `lo and hi meet at ${first}, so first = ${first}. ${first === n ? `No value is at least ${t}.` : `nums[${first}] = ${a[first]} is the first value that is at least ${t}.`}`, done(i => (i === first ? 'on' : i < first ? 'out' : '')), known.slice());
     if (a[first] !== t) {
-      s(12, `${first === n ? 'Index ' + first + ' is past the end' : 'nums[' + first + '] is ' + a[first] + ', not ' + t}. The target is not in the array, so return [−1, −1].`, done(i => (i === first ? 'bad' : 'out')), [['answer', '[-1, -1]']], { end: true });
+      s(12, `${first === n ? 'Index ' + first + ' is past the end' : 'nums[' + first + '] is ' + a[first] + ', not ' + t}. The target is not in the array, so return [−1, −1].`, done(i => (i === first ? 'bad' : 'out')), [['answer', '[-1, -1]']], Object.assign({ end: true }, check));
       F.res = [-1, -1]; return F;
     }
-    s(12, `nums[${first}] is ${t}, so the target exists and its first copy is at index ${first}.`, done(i => (i === first ? 'hit' : i < first ? 'out' : '')), known.slice(), { ask: { q: `The first copy of ${t} is at index ${first}. How do we find the last copy with the same helper?`, right: `Search the first value ≥ ${t + 1}, then step back by 1`, wrong: [`Search the first value ≥ ${t - 1}, then step forward by 1`, `Search the first value ≥ ${t} again, then add 1`] } });
+    s(12, `nums[${first}] is ${t}, so the target exists and its first copy is at index ${first}.`, done(i => (i === first ? 'hit' : i < first ? 'out' : '')), known.slice(), check);
     const after = lowerBound(t + 1, `Second search: x = ${t + 1}. The first value that is at least ${t + 1} comes right after the last ${t}.`), last = after - 1;
     known.push(['last', last]);
     s(13, `lo and hi meet at ${after}${after === n ? ', past the end' : ''}. The last ${t} is one place before that: last = ${after} − 1 = ${last}.`, done(i => (i === after ? 'on' : i >= first && i <= last ? 'hit' : 'out')), known.slice());
@@ -152,7 +153,7 @@ DSA.problem({
   steps: ['Set lo = 0 and hi = x + 1. The square of x + 1 is always too big.', 'While lo < hi, take the middle m.', 'If m × m > x, set hi = m. Otherwise set lo = m + 1.', 'lo is now the first number that is too big. Return lo − 1.'],
   key: 'Search for the first number whose square is too big. The answer is one before it.',
   recap: ['Set the range: from 0 to x + 1.', 'Take the middle: is its square bigger than x?', 'Yes: keep the left part with the middle. No: go to the right of it.', 'One number is left: it is the first one too big. Return the number before it.'],
-  cx: 'O(log x) time, O(1) space.',
+  cx: 'O(log x) time, because each test halves the range 0 to x + 1. O(1) space: no list is built, only two bounds.',
   traps: ['Returning lo instead of lo − 1. lo is the first number that is too big.', 'Starting hi at x. For x = 0 and x = 1 the first number that is too big is x + 1.', 'Writing (lo + hi) >> 1 in JavaScript. The shift works on 32-bit numbers and breaks when lo + hi passes about 2 billion.', 'In Java or C++, mid * mid overflows an int. Compare mid with x / mid, or use a long.'],
   follow: 'They may ask for Newton’s method. Start with r = x. While r × r > x, replace r with (r + x / r) / 2, rounded down. It needs fewer steps, but the binary search is easier to prove.',
   fn: 'mySqrt',
@@ -198,7 +199,7 @@ DSA.problem({
   steps: ['Number the cells 0 to rows × cols − 1 in reading order.', 'Cell i is at row floor(i / cols), column i % cols.', 'Set lo = 0 and hi = rows × cols. Find the first cell with a value ≥ target.', 'Return true only if lo is inside the matrix and that cell equals the target.'],
   key: 'The rows continue each other, so read the matrix as one long sorted list.',
   recap: ['Number the cells: from 0, row by row.', 'Turn a number into a cell: divide by the number of columns. The result is the row, the remainder is the column.', 'Do a normal binary search: on these numbers.', 'Check the last cell: it must hold the target.'],
-  cx: 'O(log(rows × cols)) time, O(1) space.',
+  cx: 'O(log(rows × cols)) time, because each step halves the number of cells left. O(1) space: the long list is only imagined, never built.',
   traps: ['Dividing by the number of rows instead of the number of columns when turning i into a row.', 'Reading cell lo when lo equals rows × cols. That row does not exist, so check the range first.', 'Copying the matrix into one array first. That costs O(rows × cols) and loses the point of the search.'],
   follow: 'A second way does two searches: first find the row, then search inside it. In 240, each row and each column is sorted, but a row does not continue the row above. This trick fails there; start at the top right corner and walk.',
   fn: 'searchMatrix',
@@ -251,7 +252,7 @@ DSA.problem({
   steps: ['Set lo = 1 and hi = n. The pick is always inside lo..hi.', 'Ask about mid, the middle of lo and hi.', 'Reply 0 or −1 means the pick is mid or lower: set hi = mid.', 'Reply 1 means the pick is higher: set lo = mid + 1.', 'When lo equals hi, return lo.'],
   key: 'Every reply throws away half of the numbers.',
   recap: ['Keep a range: from 1 to n.', 'Guess the middle: read the reply.', 'The pick is higher: keep only the numbers above the middle.', 'Otherwise: keep the middle and everything below it. The last number left is the pick.'],
-  cx: 'O(log n) time and questions, O(1) space.',
+  cx: 'O(log n) questions, because each reply halves the range. Time is the same. O(1) space: only two bounds are kept.',
   traps: ['Reading the reply the wrong way round. −1 means your number is too high, so the pick is lower.', 'Using (lo + hi) >> 1. With n near 2 billion the sum does not fit in 32 bits. Use Math.floor, or lo + (hi − lo) / 2 in other languages.', 'On LeetCode, guess is a ready-made global function and your function takes only n. Here it is passed in as a second argument so that the page can run it.'],
   follow: 'A version with three cases returns mid as soon as the reply is 0. It can stop early, but in the worst case it asks the same number of questions.',
   fn: 'guessNumber',
@@ -298,7 +299,7 @@ DSA.problem({
   steps: ['Keep a map from key to a list of [timestamp, value] pairs.', 'set: append the pair to the list of its key.', 'get: take the list of the key, or an empty list.', 'Search the first index whose timestamp is larger than the asked one, with lo = 0 and hi = length.', 'If that index is 0, nothing is old enough: return an empty string. Otherwise return the value at index − 1.'],
   key: 'Times only grow, so each key has a sorted list. Search the last time that is not too late.',
   recap: ['Set: add the time and the value at the end of the list of this key.', 'Get: binary search the first time that is later than the asked time.', 'Step one back: that entry is the newest one allowed.', 'Nothing before it: return an empty text.'],
-  cx: 'set is O(1). get is O(log m) for m entries under that key. Space is O(total entries).',
+  cx: 'set is O(1), one push at the end. get is O(log m), a binary search over the m entries of that key. Space is O(total entries), because nothing is deleted.',
   traps: ['Looking only for an exact timestamp. The query time is usually between two saved times.', 'Returning list[lo]. lo is the first entry that is too new; the answer is at lo − 1.', 'Forgetting the two empty cases: an unknown key, and a query time before the first entry.'],
   follow: 'If set calls could come in any time order, appending would break the sorting. Then insert each pair at its sorted position, or use a balanced tree for each key.',
   fn: 'TimeMap',
@@ -359,7 +360,7 @@ DSA.problem({
       s(11, `get("${key}", ${x}): ${store.has(key) ? `the list of "${key}" has ${list.length} entr${list.length === 1 ? 'y' : 'ies'}` : `"${key}" was never set, so the list is empty`}. Search the first entry with a timestamp larger than ${x}: lo = 0, hi = ${hi}.`, show(), [opVar, ['lo', lo], ['hi', hi]]);
       while (lo < hi) {
         const mid = (lo + hi) >> 1, tm = times[mid], newer = tm > x;
-        s(13, `mid = (${lo} + ${hi}) >> 1 = ${mid}. The entry there was saved at time ${tm}.`, show(mid), [opVar, ['lo', lo], ['hi', hi], ['mid', mid]]);
+        s(13, `mid = (${lo} + ${hi}) >> 1 = ${mid}. That entry was saved at time ${tm}, and we ask for time ${x}.`, show(mid), [opVar, ['lo', lo], ['hi', hi], ['mid', mid]]);
         const ask = which(`The entry at index ${mid} has time ${tm}. The asked time is ${x}. Which bound moves?`, newer, `hi = ${mid}: this entry is too new`, `lo = ${mid + 1}: this entry is old enough`);
         if (newer) { hi = mid; s(14, `${tm} is later than ${x}, so this entry is too new. It may be the first one that is too new: hi = ${hi}.`, show(), [opVar, ['lo', lo], ['hi', hi]], ask); }
         else { lo = mid + 1; s(15, `${tm} is not later than ${x}, so this entry is allowed. The first entry that is too new is right of it: lo = ${lo}.`, show(), [opVar, ['lo', lo], ['hi', hi]], ask); }
