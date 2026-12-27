@@ -26,7 +26,7 @@ DSA.problem({
   steps: ['The root is an empty object.', 'insert: start at the root. For each letter, go to that child and create it first if it is missing.', 'After the last letter, set end = true on the node.', 'walk: follow the letters from the root and return null as soon as a child is missing.', 'search: the walk must succeed and the last node must have the end mark.', 'startsWith: the walk must succeed. The end mark does not matter.'],
   key: 'A tree of letters: words with the same beginning share the same path.',
   recap: ['Insert: walk letter by letter and make missing nodes. Mark the last node as a word end.', 'Search: walk letter by letter. The last node must have the mark.', 'startsWith: walk letter by letter. Reaching the last letter is enough.'],
-  cx: 'O(L) time for each call, where L is the length of the word. Space is O(total letters inserted).',
+  cx: 'O(L) time for each call: one step per letter of a word of length L, however many words are stored. O(total letters inserted) space, because each letter makes at most one new node.',
   traps: ['No end mark: after inserting only "apple", search for "app" wrongly returns true.', 'Returning the node itself from search. Turn it into true or false.', 'Writing the walk three times. One shared walk helper serves both search and startsWith.'],
   follow: 'They may ask how to delete a word: clear the end mark, then remove nodes that have no children and no mark, from the bottom up. They may also ask for an array of 26 children in place of an object.',
 });
@@ -39,7 +39,7 @@ DSA.problem({
   steps: ['Build a trie of the words. Store the full word on the node where it ends.', 'dfs gets a cell and a trie node. Read the letter of the cell and take that child. If the cell is outside or the child is missing, return.', 'If the child holds a word, add it to the answer and clear it.', 'Mark the cell as used, call dfs for the four neighbours with the child node, then put the letter back.', 'Call dfs from every cell with the root.'],
   key: 'Put all words in one trie and walk the grid and the trie together.',
   recap: ['Build a trie from the words: store the word at its last node.', 'Start at every cell: go on only if the trie has a child for this letter.', 'Node holds a word: save it, and remove it from the node so it is not found twice.', 'Mark the cell, visit the four neighbours, then put the letter back: as in Word Search.'],
-  cx: 'O(rows × columns × 4 × 3^(L − 1)) time in the worst case, where L is the longest word. The trie needs O(total letters) space.',
+  cx: 'O(rows × columns × 4 × 3^(L − 1)) time in the worst case, where L is the longest word. A path has 4 ways from its start cell and then at most 3, because it cannot step back. The trie needs O(total letters) space.',
   traps: ['Not putting the letter back after the four calls. Later paths then see a blocked cell.', 'Not clearing a found word. The same word is reported again from another path.', 'Looking for a stored word only at the start of the next call, after the test for leaving the grid. A word that ends on a cell with no free neighbour is then never reported.'],
   follow: 'A common follow-up is more pruning: after a word is found, delete trie nodes that have no children left. The search gets faster as words are found.',
 });
@@ -52,7 +52,7 @@ DSA.problem({
   steps: ['Insert every product into a trie.', 'Start with node = root.', 'For each letter of the search word, move node to the child for that letter. A missing child makes node empty for good.', 'If node exists, collect up to three words below it with a DFS in letter order. Otherwise add an empty list.', 'Return the list of lists.'],
   key: 'All products with the same beginning are under one trie node.',
   recap: ['Put all products in a trie: letter by letter.', 'Type one letter: go down to that child.', 'Collect the first three words below: visit the children in letter order.', 'Child is missing: this letter and all later ones get an empty list.'],
-  cx: 'O(total letters) to build the trie. Each typed letter costs one step down plus a short DFS that stops at three words.',
+  cx: 'O(total letters) time and space to build the trie, one node per letter at most. Each typed letter costs one step down plus a short DFS that stops at three words.',
   traps: ['Visiting children in insertion order. The suggestions are then not in dictionary order.', 'Not stopping the DFS at three words. It then walks the whole subtree for every letter.', 'Continuing from the root after a missing child. Once the walk breaks, every later list must be empty.'],
   follow: 'Say the simpler way too: sort the products and keep two pointers, or binary search for the prefix. The three suggestions are the next three sorted names that match. It costs O(n log n) and needs no trie.',
 });
