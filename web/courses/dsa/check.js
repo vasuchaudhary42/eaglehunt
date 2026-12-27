@@ -121,7 +121,7 @@ function recapIssues(p) {
 // The Examples section: every input must show a readable Input and Output. Answers that js/examples.js
 // writes in another form than F.res are compared with answers typed by hand: [problem, preset, output].
 const SHOWN = [
-  [105, 0, '[3, 9, 20, null, null, 15, 7]'], [105, 1, '[1, 2, 3, 4, 5, null, 6]'], [236, 0, '3'], [236, 1, '5'], [236, 2, '5'],
+  [105, 0, '[3, 9, 20, null, null, 15, 7]'], [105, 1, '[1, 2, 3, 4, 5, null, 6]'], [105, 2, '[1, null, 2, null, 3]'], [236, 0, '5'], [236, 1, '5'], [236, 2, '3'],
   [26, 0, 'k = 4, nums = [0, 1, 2, 3]'], [27, 0, 'k = 5, nums = [0, 1, 3, 0, 4]'], [80, 0, 'k = 5, nums = [1, 1, 2, 2, 3]'], [443, 1, 'k = 4, chars = ["a", "b", "1", "2"]'],
   [160, 0, 'the shared node with value 8'], [160, 1, 'null (no shared node)'], [117, 0, '[1, #, 2, 3, #, 4, 5, 7, #]'], [48, 1, '[[3, 1],\n [4, 2]]'],
   [51, 1, '[["Q"]]'], [739, 0, '[1, 1, 4, 2, 1, 1, 0, 0]'], [743, 2, '-1'],

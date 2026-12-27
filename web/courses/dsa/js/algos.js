@@ -342,26 +342,32 @@ const randLevel = (n, lo, hi) => { const a = [R(1, lo, hi)[0]]; for (let i = 1; 
 const bstLevel = () => { const vals = [...new Set(R(7, 1, 30))]; let root = null; const ins = (n, v) => n ? (v < n.v ? (n.l = ins(n.l, v), n) : (n.r = ins(n.r, v), n)) : { v, l: null, r: null }; vals.forEach(v => root = ins(root, v)); const out = [], q = [root]; while (q.length) { const n = q.shift(); out.push(n ? n.v : null); if (n) q.push(n.l, n.r); } while (out[out.length - 1] === null) out.pop(); if (Math.random() < 0.5 && out.length > 2) { const i = 1 + Math.floor(Math.random() * (out.length - 1)); if (out[i] !== null) out[i] = R(1, 1, 30)[0]; } return out; };
 ALG.push({ id: 'level', topic: 'tree', name: 'Level order traversal (BFS)', lc: 102,
   code: ['function levelOrder(root) {', '  if (!root) return [];', '  const out = []; let q = [root];', '  while (q.length) {', '    out.push(q.map(n => n.val));', '    const next = [];', '    for (const n of q) { if (n.left) next.push(n.left); if (n.right) next.push(n.right); }', '    q = next;', '  }', '  return out;', '}'],
-  presets: [{ lv: [3, 9, 20, null, null, 15, 7] }, { lv: [1, 2, 3, 4, 5, null, 6, 7] }], gen: () => ({ lv: randLevel(9, 1, 9) }),
-  run(d) { const tr = buildTree(d.lv), F = [], s = rec(F), out = []; let q = tr.root >= 0 ? [tr.root] : [], depth = 0;
-    const show = (cur, nextq) => [TR('tree', tr, i => cur && cur.includes(i) ? 'on' : nextq && nextq.includes(i) ? 'sel' : out.flat().length && done.has(i) ? 'pre' : ''), L('current level (queue)', (cur || []).map(i => tr.nodes[i].v), 'queue'), L('output', out.map(x => `[${x.join(',')}]`))];
-    const done = new Set();
-    s(3, 'Process the tree one level at a time. The queue holds exactly one level; its children become the next level.', show(q), []);
-    while (q.length) { out.push(q.map(i => tr.nodes[i].v)); q.forEach(i => done.add(i)); s(5, `Level ${depth}: [${q.map(i => tr.nodes[i].v).join(', ')}]. (The last value of each level is the right side view.)`, show(q), [['depth', depth]]);
+  presets: [{ lv: [3, 9, 20, null, null, 15, 7] }, { lv: [1, 2, 3, 4, 5, null, 6, 7] }, { lv: [] }], gen: () => ({ lv: randLevel(9, 1, 9) }),
+  run(d) { const tr = buildTree(d.lv), F = [], s = rec(F), out = [], done = new Set(); let q = tr.root >= 0 ? [tr.root] : [], depth = 0;
+    const list = ids => `[${ids.map(i => tr.nodes[i].v).join(', ')}]`;
+    const show = (cur, nextq) => [TR('tree', tr, i => cur && cur.includes(i) ? 'on' : nextq && nextq.includes(i) ? 'sel' : done.has(i) ? 'pre' : ''), L('current level (queue)', (cur || []).map(i => tr.nodes[i].v), 'queue'), L('output', out.map(x => `[${x.join(',')}]`))];
+    if (!q.length) { s(2, 'The root is missing, so the tree has no levels. Return an empty list.', show(q), [], { end: true }); F.res = out; return F; }
+    s(3, `The queue starts with only the root ${tr.nodes[q[0]].v}. It will always hold exactly one whole level, from left to right.`, show(q), [['depth', 0]]);
+    while (q.length) { out.push(q.map(i => tr.nodes[i].v)); q.forEach(i => done.add(i)); s(5, `The queue holds all of level ${depth}. Save its values as one list: ${list(q)}.`, show(q), [['depth', depth]]);
       const next = []; for (const i of q) { if (tr.nodes[i].l >= 0) next.push(tr.nodes[i].l); if (tr.nodes[i].r >= 0) next.push(tr.nodes[i].r); }
-      s(7, next.length ? `Collect the children: [${next.map(i => tr.nodes[i].v).join(', ')}].` : 'No children: this was the last level.', show(q, next), [['depth', depth]]); q = next; depth++; }
-    s(10, `${out.length} levels. Every node is queued once: O(n).`, show([]), [], { end: true }); F.res = out; return F; },
+      const right = list(next), wrong = [...new Set([list(next.slice().reverse()), list(q.concat(next)), list(q), '[]'])].filter(x => x !== right).slice(0, 2);
+      s(7, next.length ? `Collect the children of ${list(q)}, parent by parent: ${right}. They are exactly level ${depth + 1}.` : `No node on level ${depth} has a child. The next level is empty, so the loop stops.`, show(q, next), [['depth', depth], ['next', right]], next.length ? { ask: { q: `Level ${depth} is ${list(q)}. Which nodes will the queue hold in the next round?`, right, wrong } } : {}); q = next; depth++; }
+    s(10, `Return the ${out.length} level${out.length === 1 ? '' : 's'}. Each node was in the queue once, so the work is O(n).`, show([]), [['levels', out.length]], { end: true }); F.res = out; return F; },
   check: (d, F, T) => JSON.stringify(F.res) === JSON.stringify(T.levelOrder(toObj(buildTree(d.lv)))) });
 ALG.push({ id: 'diam', topic: 'tree', name: 'Diameter: return one thing, update another', lc: 543,
   code: ['function diameterOfBinaryTree(root) {', '  let best = 0;', '  const height = n => {', '    if (!n) return 0;', '    const L = height(n.left), R = height(n.right);', '    best = Math.max(best, L + R);     // path through n uses both sides', '    return 1 + Math.max(L, R);        // a parent can extend only one side', '  };', '  height(root);', '  return best;', '}'],
-  presets: [{ lv: [1, 2, 3, 4, 5] }, { lv: [1, 2, null, 3, 4, 5, null, null, 6, 7] }], gen: () => ({ lv: randLevel(10, 1, 9) }),
+  presets: [{ lv: [1, 2, 3, 4, 5] }, { lv: [1, 2, null, 3, 4, 5, null, null, 6, 7] }, { lv: [1, null, 2, null, 3] }], gen: () => ({ lv: randLevel(10, 1, 9) }),
   run(d) { const tr = buildTree(d.lv), F = [], s = rec(F), H = {}; let best = 0, bestAt = -1;
     const show = cur => [TR('tree (label = height returned)', tr, i => i === cur ? 'on' : i === bestAt ? 'hit' : H[i] !== undefined ? 'pre' : '', i => H[i] !== undefined ? `h=${H[i]}` : '')];
-    s(2, 'Contract: height(n) returns the longest downward path from n, and updates best with the path that bends at n: left height + right height.', show(-1), [['best', 0]]);
-    const h = i => { if (i < 0) return 0; s(4, `Visit ${tr.nodes[i].v}.`, show(i), [['best', best]]); const l = h(tr.nodes[i].l), r = h(tr.nodes[i].r);
-      if (l + r > best) { best = l + r; bestAt = i; } H[i] = 1 + Math.max(l, r);
-      s(7, `At ${tr.nodes[i].v}: left ${l}, right ${r}. Path through it = ${l + r} edges; best = ${best}. Return height ${H[i]}.`, show(i), [['L', l], ['R', r], ['best', best]]); return H[i]; };
-    h(tr.root); s(10, `Diameter = ${best} edges. Each node is visited once: O(n).`, show(-1), [['best', best]], { end: true }); F.res = best; return F; },
+    s(2, 'height(n) will return the number of levels from n down. On the way, every node also tests the longest path that bends there: left height + right height.', show(-1), [['best', 0]]);
+    const h = i => { if (i < 0) return 0; const v = tr.nodes[i].v, leaf = tr.nodes[i].l < 0 && tr.nodes[i].r < 0;
+      s(4, `Visit node ${v}. ${leaf ? 'It has no children, so both sides have height 0.' : 'Its two sides must report their heights first.'}`, show(i), [['best', best]]); const l = h(tr.nodes[i].l), r = h(tr.nodes[i].r), old = best;
+      if (l + r > best) { best = l + r; bestAt = i; }
+      const wrong = [...new Set([l + r + 1, old, Math.max(l, r), best + 2])].filter(x => x !== best).slice(0, 2).map(String);
+      s(6, `Node ${v} has left height ${l} and right height ${r}. The path that bends here has ${l} + ${r} = ${l + r} edges. ${best > old ? `That beats ${old}, so best = ${best}.` : `best stays ${best}.`}`, show(i), [['L', l], ['R', r], ['best', best]], leaf ? {} : { ask: { q: `Node ${v} has left height ${l} and right height ${r}. best is ${old}. What is best after this line?`, right: String(best), wrong } });
+      H[i] = 1 + Math.max(l, r);
+      s(7, `Node ${v} returns 1 + max(${l}, ${r}) = ${H[i]}. ${i === tr.root ? 'It has no parent, so nobody uses this height. The answer is in best.' : 'A path through its parent can use only one side, so the larger height counts.'}`, show(i), [['L', l], ['R', r], ['best', best]]); return H[i]; };
+    h(tr.root); s(10, `Return best = ${best}. The longest path has ${best} edge${best === 1 ? '' : 's'}. Each node was visited once, so the work is O(n).`, show(-1), [['best', best]], { end: true }); F.res = best; return F; },
   check: (d, F, T) => F.res === T.diameter(toObj(buildTree(d.lv))) });
 ALG.push({ id: 'isbst', topic: 'tree', name: 'Validate a BST with bounds', lc: 98,
   code: ['function isValidBST(n, lo = -Infinity, hi = Infinity) {', '  if (!n) return true;', '  if (n.val <= lo || n.val >= hi) return false;', '  return isValidBST(n.left, lo, n.val)    // left: below n.val', '      && isValidBST(n.right, n.val, hi);  // right: above n.val', '}'],
@@ -370,12 +376,12 @@ ALG.push({ id: 'isbst', topic: 'tree', name: 'Validate a BST with bounds', lc: 9
     const fmt = x => x === Infinity ? '∞' : x === -Infinity ? '−∞' : x;
     const show = cur => [TR('tree (label = allowed range)', tr, i => i === bad ? 'bad' : i === cur ? 'on' : B2[i] ? 'pre' : '', i => B2[i] ? `(${fmt(B2[i][0])}, ${fmt(B2[i][1])})` : '')];
     s(1, 'Every node must lie strictly inside a range inherited from all its ancestors, not just its parent.', show(-1), []);
-    const go = (i, lo, hi) => { if (i < 0) return true; B2[i] = [lo, hi]; const v = tr.nodes[i].v, ok = v > lo && v < hi;
+    const go = (i, lo, hi, par, left) => { if (i < 0) return true; B2[i] = [lo, hi]; const v = tr.nodes[i].v, ok = v > lo && v < hi;
       const ask = { q: `Node ${v}, allowed range (${fmt(lo)}, ${fmt(hi)}). Valid?`, opts: ['Yes, inside the range', 'No, outside the range'], ans: ok ? 0 : 1 };
-      if (!ok) { bad = i; s(3, `${v} is outside (${fmt(lo)}, ${fmt(hi)}): not a valid BST. A parent-only check would miss this.`, show(i), [['val', v]], { ask }); return false; }
-      s(3, `${v} is inside (${fmt(lo)}, ${fmt(hi)}). Left children must be below ${v}; right children above it.`, show(i), [['val', v]], { ask });
-      return go(tr.nodes[i].l, lo, v) && go(tr.nodes[i].r, v, hi); };
-    const res = go(tr.root, -Infinity, Infinity); s(5, res ? 'Every node is inside its range: valid BST. O(n).' : 'Return false.', show(-1), [['valid', res]], { end: true }); F.res = res; return F; },
+      if (!ok) { bad = i; s(3, `${v} is outside (${fmt(lo)}, ${fmt(hi)}), so this is not a valid search tree. ${(left ? v < par : v > par) ? `Compared only with its parent ${par}, it would look right.` : `Even its parent ${par} shows the mistake.`}`, show(i), [['val', v], ['lo', fmt(lo)], ['hi', fmt(hi)]], { ask }); return false; }
+      s(3, `${v} is inside (${fmt(lo)}, ${fmt(hi)}). ${tr.nodes[i].l < 0 && tr.nodes[i].r < 0 ? 'It has no children, so nothing below it must be checked.' : `Everything on its left must be below ${v}, and everything on its right above ${v}.`}`, show(i), [['val', v], ['lo', fmt(lo)], ['hi', fmt(hi)]], { ask });
+      return go(tr.nodes[i].l, lo, v, v, true) && go(tr.nodes[i].r, v, hi, v, false); };
+    const res = go(tr.root, -Infinity, Infinity); s(5, res ? 'Every node is inside its range, so this is a valid search tree. Each node was checked once: O(n).' : `Node ${tr.nodes[bad].v} broke its range, so the answer is false. && stops, and the other nodes are not checked.`, show(-1), [['valid', res]], { end: true }); F.res = res; return F; },
   check: (d, F, T) => F.res === T.isBST(toObj(buildTree(d.lv))) });
 // heap
 ALG.push({ id: 'heapk', topic: 'heap', name: 'K-th largest with a size-k min-heap', lc: 703,
@@ -560,22 +566,30 @@ ALG.push({ id: 'trie', topic: 'trie', name: 'Trie: insert and search', lc: 208,
 const bits = (x, w = 8) => (x >>> 0).toString(2).padStart(w, '0').slice(-w).split('');
 ALG.push({ id: 'xor', topic: 'math', name: 'Single number with XOR', lc: 136,
   code: ['function singleNumber(a) {', '  let acc = 0;', '  for (const x of a) acc ^= x;   // pairs cancel: x ^ x = 0', '  return acc;', '}'],
-  presets: [{ a: [4, 1, 2, 1, 2] }, { a: [7, 3, 5, 3, 7] }], gen: () => { const u = [...new Set(R(4, 1, 15))]; const a = u.slice(0, -1).flatMap(x => [x, x]).concat([u[u.length - 1]]); return { a: a.sort(() => Math.random() - 0.5) }; },
-  run(d) { const F = [], s = rec(F); let acc = 0; const rows = [];
-    const show = i => [A('a', d.a, { cls: k => k === i ? 'on' : k < i ? 'pre' : '' }), G('bits', rows.concat([{ lab: `acc = ${acc}`, b: bits(acc) }]).map(r => r.b.map(v => ({ v, c: v === '1' ? 'sel' : '' }))), { rh: rows.map(r => r.lab).concat([`acc = ${acc}`]), ch: [7, 6, 5, 4, 3, 2, 1, 0].map(b => `2^${b}`) })];
-    s(2, 'x ^ x = 0 and x ^ 0 = x, in any order. XOR everything: every pair cancels, and the single value is left.', show(-1), []);
-    d.a.forEach((x, i) => { rows.push({ lab: `^ ${x}`, b: bits(x) }); acc ^= x; s(3, `acc ^= ${x} → ${acc}. Each bit flips where x has a 1.`, show(i), [['acc', acc]]); });
-    s(4, `Return ${acc}. O(n) time, O(1) space.`, show(d.a.length), [['answer', acc]], { end: true }); F.res = acc; return F; },
+  presets: [{ a: [4, 1, 2, 1, 2] }, { a: [7, 3, 5, 3, 7] }, { a: [9] }], gen: () => { const u = [...new Set(R(4, 1, 15))]; const a = u.slice(0, -1).flatMap(x => [x, x]).concat([u[u.length - 1]]); return { a: a.sort(() => Math.random() - 0.5) }; },
+  run(d) { const F = [], s = rec(F); let acc = 0, open = []; const rows = [];
+    const show = i => [A('a', d.a, { cls: k => k === i ? 'on' : k < i ? 'pre' : '' }), G('bits', rows.concat([{ lab: `acc = ${acc}`, b: bits(acc) }]).map(r => r.b.map(v => ({ v, c: v === '1' ? 'sel' : '' }))), { rh: rows.map(r => r.lab).concat([`acc = ${acc}`]), ch: [7, 6, 5, 4, 3, 2, 1, 0].map(b => `2^${b}`) }), L('values without a partner so far', open)];
+    s(2, 'acc starts at 0, because 0 ^ x = x: the first value goes in unchanged. x ^ x = 0, so a value that comes twice will disappear again.', show(-1), [['acc', acc]]);
+    d.a.forEach((x, i) => { const old = acc, twin = open.includes(x); rows.push({ lab: `^ ${x}`, b: bits(x) }); acc ^= x; open = twin ? open.filter(y => y !== x) : open.concat([x]);
+      const wrong = [...new Set([old + x, old, x, acc + 1])].filter(y => y !== acc).slice(0, 2).map(String);
+      s(3, `${old} ^ ${x} = ${acc}. ${twin ? `This is the second ${x}. It flips the same bits back, so nothing of ${x} is left in acc.` : `This is the first ${x}. It flips the bits where ${x} has a 1, and it has no partner yet.`}`, show(i), [['x', x], ['acc', acc]], twin ? { ask: { q: `acc is ${old}, and now ${x} comes for the second time. What is acc after this step?`, right: String(acc), wrong } } : {}); });
+    s(4, `Return ${acc}. ${d.a.length > 1 ? `Every pair has cancelled, and only ${acc} never met a partner.` : 'It is the only value, so there was nothing to cancel.'}`, show(d.a.length), [['answer', acc]], { end: true }); F.res = acc; return F; },
   check: (d, F, T) => F.res === T.singleNumber(d.a) });
 ALG.push({ id: 'pop', topic: 'math', name: 'Count set bits with x & (x − 1)', lc: 191,
   code: ['function hammingWeight(x) {', '  let count = 0;', '  while (x) {', '    x &= x - 1;    // clears the lowest set bit', '    count++;', '  }', '  return count;', '}'],
-  presets: [{ x: 11 }, { x: 128 }, { x: 237 }], gen: () => ({ x: R(1, 1, 255)[0] }),
-  run(d) { const F = [], s = rec(F); let x = d.x, count = 0; const rows = [];
-    const show = low => [G('bits of x, one row per step', rows.concat([bits(x)]).map((b, ri) => b.map((v, k) => ({ v, c: ri === rows.length && k === low ? 'on' : v === '1' ? 'sel' : '' }))), { rh: rows.map((_, i) => `step ${i}`).concat([`x = ${x}`]), ch: [7, 6, 5, 4, 3, 2, 1, 0].map(b => `2^${b}`) })];
-    const lowIdx = v => { const b = bits(v); return b.lastIndexOf('1'); };
-    s(2, 'x − 1 flips the lowest 1-bit and every 0 below it. ANDing with x clears exactly that one bit, so the loop runs once per set bit.', show(lowIdx(x)), [['x', x], ['count', 0]]);
-    while (x) { rows.push(bits(x)); x &= x - 1; count++; s(4, `x &= x − 1 → ${x}. count = ${count}.`, show(lowIdx(x)), [['x', x], ['count', count]]); }
-    s(7, `${count} set bit(s). O(number of set bits). Use x >>> 0 first for negative numbers in JavaScript.`, show(-1), [['answer', count]], { end: true }); F.res = count; return F; },
+  presets: [{ x: 22 }, { x: 128 }, { x: 237 }], gen: () => ({ x: R(1, 1, 255)[0] }),
+  run(d) { const F = [], s = rec(F); let x = d.x, count = 0; const rows = [], b2 = v => v.toString(2);
+    const lowIdx = v => bits(v).lastIndexOf('1');
+    // Old values of x with the bit that was removed, then x itself, and x − 1 while the two are compared.
+    const show = minus => { const low = x ? lowIdx(x) : 8, all = rows.map(v => [`was ${v}`, v, lowIdx(v), 'bad']).concat([[`x = ${x}`, x, low, 'on']], minus ? [[`x − 1 = ${x - 1}`, x - 1, -1, '']] : []);
+      return [G('x in binary', all.map(([, v, at, c], ri) => bits(v).map((b, k) => ({ v: b, c: k === at ? c : minus && ri === all.length - 1 && k >= low ? 'r2' : b === '1' ? 'sel' : '' }))), { rh: all.map(r => r[0]), ch: [7, 6, 5, 4, 3, 2, 1, 0].map(b => `2^${b}`) })]; };
+    s(2, `count starts at 0. x = ${x} is ${b2(x)} in binary. Each round will remove one 1 bit from x, so the number of rounds is the answer.`, show(false), [['x', x], ['count', 0]]);
+    while (x) { const old = x, m = x - 1, low = x & -x;
+      s(3, `x = ${x} is not 0. x − 1 = ${m}. Only the orange part differs: the lowest 1 bit became 0${low > 1 ? ', and the zeros below it became ones' : ''}.`, show(true), [['x', x], ['x − 1', m], ['count', count]]);
+      rows.push(x); x &= x - 1; count++;
+      const wrong = [...new Set([m, old | m, old >> 1, x + 1])].filter(y => y !== x).slice(0, 2).map(String);
+      s(5, `${old} & ${m} = ${x}. The lowest 1 bit of ${old}, worth ${low}, is gone and all other bits are as before. count = ${count}.`, show(false), [['x', x], ['count', count]], { ask: { q: `x is ${old}, binary ${b2(old)}, and x − 1 is ${m}, binary ${b2(m)}. What is x & (x − 1)?`, right: String(x), wrong } }); }
+    s(7, `x is 0, so no 1 bit is left. Return ${count}: ${count === 1 ? 'one round removed the only 1 bit' : `${count} rounds removed ${count} bits`}.`, show(false), [['x', 0], ['answer', count]], { end: true }); F.res = count; return F; },
   check: (d, F, T) => F.res === T.popcount(d.x) });
 const NEW1 = (() => {
 const NEW = [];
@@ -875,37 +889,55 @@ const randLv = (n) => { const a = [R(1, 1, 9)[0]]; for (let i = 1; i < n; i++) a
 const bstLv = () => { const vals = [...new Set(R(8, 1, 30))]; let root = null; const ins = (n, v) => n ? (v < n.v ? (n.l = ins(n.l, v), n) : (n.r = ins(n.r, v), n)) : { v, l: null, r: null }; vals.forEach(v => root = ins(root, v)); const out = [], q = [root]; while (q.length) { const x = q.shift(); out.push(x ? x.v : null); if (x) q.push(x.l, x.r); } while (out[out.length - 1] === null) out.pop(); return out; };
 push({ topic: 'tree', si: 3, id: 'lca', name: 'Lowest common ancestor (return-value contract)', lc: 236,
   code: ['function lowestCommonAncestor(root, p, q) {', '  if (!root || root === p || root === q) return root;', '  const L = lowestCommonAncestor(root.left, p, q);', '  const R = lowestCommonAncestor(root.right, p, q);', '  if (L && R) return root;     // p and q are on different sides', '  return L || R;               // pass up whichever side found something', '}'],
-  presets: [{ lv: [3, 5, 1, 6, 2, 0, 8, null, null, 7, 4], p: 1, q: 2 }, { lv: [3, 5, 1, 6, 2, 0, 8, null, null, 7, 4], p: 1, q: 8 }, { lv: [3, 5, 1, 6, 2, 0, 8, null, null, 7, 4], p: 3, q: 7 }], gen: () => { const lv = randLv(10), tr = buildTree(lv); const n = tr.nodes.length; return { lv, p: Math.floor(Math.random() * n), q: Math.floor(Math.random() * n) }; },
+  presets: [{ lv: [3, 5, 1, 6, 2, 0, 8, null, null, 7, 4], p: 3, q: 7 }, { lv: [3, 5, 1, 6, 2, 0, 8, null, null, 7, 4], p: 1, q: 8 }, { lv: [3, 5, 1, 6, 2, 0, 8, null, null, 7, 4], p: 1, q: 2 }], gen: () => { const lv = randLv(10), tr = buildTree(lv); const n = tr.nodes.length; return { lv, p: Math.floor(Math.random() * n), q: Math.floor(Math.random() * n) }; },
   run(d) { const tr = buildTree(d.lv), F = [], s = rec(F), ret = {}; const P = Math.min(d.p, tr.nodes.length - 1), Q = Math.min(d.q, tr.nodes.length - 1);
     const lab = i => ret[i] === undefined ? (i === P ? 'p' : i === Q ? 'q' : '') : ret[i] === -1 ? '→ null' : `→ ${tr.nodes[ret[i]].v}`;
     const show = cur => [TR('tree (label = what each call returns)', tr, i => i === cur ? 'on' : i === P || i === Q ? 'r2' : ret[i] !== undefined && ret[i] !== -1 ? 'sel' : '', lab)];
-    s(1, `p = node ${tr.nodes[P].v}, q = node ${tr.nodes[Q].v} (orange). Contract: a call returns p or q if its subtree contains one of them, the LCA if it contains both, and null otherwise.`, show(-1), []);
-    const go = i => { if (i < 0) return -1; if (i === P || i === Q) { ret[i] = i; s(2, `Node ${tr.nodes[i].v} is ${i === P ? 'p' : 'q'}: return it. Anything below cannot be a lower common ancestor that includes this node.`, show(i), []); return i; }
-      const l = go(tr.nodes[i].l), r = go(tr.nodes[i].r); if (l >= 0 && r >= 0) { ret[i] = i; s(5, `Both sides found something: node ${tr.nodes[i].v} is the lowest common ancestor. Return it.`, show(i), []); return i; }
-      ret[i] = l >= 0 ? l : r; s(6, ret[i] >= 0 ? `Only one side found something: pass ${tr.nodes[ret[i]].v} up.` : `Neither side found p or q: return null.`, show(i), []); return ret[i]; };
-    const res = go(tr.root); s(6, `LCA = node ${tr.nodes[res].v}. Each node is visited once: O(n).`, show(res), [['answer', tr.nodes[res].v]], { end: true }); F.res = res; F.tr = tr; F.P = P; F.Q = Q; return F; },
+    const nm = i => i < 0 ? 'null' : `node ${tr.nodes[i].v}`;
+    s(1, `p is ${nm(P)} and q is ${nm(Q)} (orange). Every call reports what it found in its subtree: p, q, or the node where they meet. It reports null if it found nothing.`, show(-1), [['p', tr.nodes[P].v], ['q', tr.nodes[Q].v]]);
+    const go = i => { if (i < 0) return -1; const n = tr.nodes[i], v = n.v;
+      if (i === P || i === Q) { ret[i] = i; s(2, `This is ${i === P ? 'p' : 'q'}, node ${v}. Return it at once. If the other node is below it, node ${v} is the answer anyway, so nothing below must be searched.`, show(i), [['root', v]]); return i; }
+      const leaf = n.l < 0 && n.r < 0;
+      if (!leaf) s(2, `Node ${v} is not p and not q. Ask its left side and then its right side what they found.`, show(i), [['root', v]]);
+      const l = go(n.l), r = go(n.r), vars = [['root', v], ['L', l < 0 ? 'null' : tr.nodes[l].v], ['R', r < 0 ? 'null' : tr.nodes[r].v]], one = l >= 0 ? l : r;
+      const own = `Node ${v} itself`, up = one >= 0 ? `The report from below: ${nm(one)}` : '', both = l >= 0 && r >= 0;
+      const ask = one >= 0 ? { ask: { q: `At node ${v}, the left side reported ${nm(l)} and the right side reported ${nm(r)}. What does node ${v} return?`, right: both ? own : up, wrong: [both ? up : own, 'null'] } } : {};
+      if (both) { ret[i] = i; s(5, `Both sides of node ${v} found something: ${nm(l)} on the left and ${nm(r)} on the right. So p and q split here. Return node ${v}: it is the answer.`, show(i), vars, ask); return i; }
+      ret[i] = one; s(6, one >= 0 ? `Only the ${l >= 0 ? 'left' : 'right'} side of node ${v} found something. Pass ${nm(one)} up unchanged.` : leaf ? `Node ${v} is not p and not q, and it has no children. Return null.` : `Neither side of node ${v} found p or q. Return null.`, show(i), vars, ask); return one; };
+    const res = go(tr.root), rt = tr.root; s(rt === P || rt === Q ? 2 : res === rt ? 5 : 6, `The first call returned node ${tr.nodes[res].v}, the lowest common ancestor. Each node was visited at most once, so the work is O(n).`, show(res), [['answer', tr.nodes[res].v]], { end: true }); F.res = res; F.tr = tr; F.P = P; F.Q = Q; return F; },
   check: d => F => { const tr = F.tr, par = {}; tr.nodes.forEach((n, i) => { if (n.l >= 0) par[n.l] = i; if (n.r >= 0) par[n.r] = i; }); const anc = x => { const s = []; while (x !== undefined) { s.push(x); x = par[x]; } return s; }; const ap = anc(F.P), aq = new Set(anc(F.Q)); return F.res === ap.find(x => aq.has(x)); } });
 push({ topic: 'tree', si: 4, id: 'kth', name: 'K-th smallest in a BST (iterative inorder)', lc: 230,
   code: ['function kthSmallest(root, k) {', '  const st = []; let cur = root;', '  while (cur || st.length) {', '    while (cur) { st.push(cur); cur = cur.left; }   // go as far left as possible', '    cur = st.pop();                                 // next value in sorted order', '    if (--k === 0) return cur.val;', '    cur = cur.right;', '  }', '}'],
-  presets: [{ lv: [5, 3, 6, 2, 4, null, null, 1], k: 3 }, { lv: [3, 1, 4, null, 2], k: 1 }], gen: () => { const lv = bstLv(); return { lv, k: 1 + Math.floor(Math.random() * lv.filter(x => x !== null).length) }; },
-  run(d) { const tr = buildTree(d.lv), F = [], s = rec(F), st = [], seen = []; let cur = tr.root, k = d.k;
-    const show = c => [TR('BST', tr, i => i === c ? 'on' : seen.includes(i) ? 'pre' : st.includes(i) ? 'sel' : ''), L('stack (path of pending ancestors)', st.map(i => tr.nodes[i].v), 'stack'), L('visited in order', seen.map(i => tr.nodes[i].v))];
-    s(2, 'An inorder traversal of a BST visits values in increasing order, so the k-th node visited is the k-th smallest. The explicit stack lets it stop early.', show(-1), [['k', d.k]]);
-    while (cur >= 0 || st.length) { while (cur >= 0) { st.push(cur); s(4, `Push ${tr.nodes[cur].v} and go left.`, show(cur), [['k left', k]]); cur = tr.nodes[cur].l; }
-      cur = st.pop(); seen.push(cur); k--; s(5, `Pop ${tr.nodes[cur].v}: the next value in sorted order (visit ${seen.length}).`, show(cur), [['k left', k]]);
-      if (k === 0) { s(6, `That is the ${d.k}-th smallest: ${tr.nodes[cur].v}. O(h + k), without visiting the whole tree.`, show(cur), [['answer', tr.nodes[cur].v]], { end: true }); F.res = tr.nodes[cur].v; return F; } cur = tr.nodes[cur].r; s(7, 'Continue with its right subtree.', show(cur), []); } },
+  presets: [{ lv: [5, 3, 6, 2, 4, null, null, 1], k: 3 }, { lv: [4, 2, 8, 1, 3, 6, 9, null, null, null, null, 5, 7], k: 5 }, { lv: [3, 1, 4, null, 2], k: 1 }], gen: () => { const lv = bstLv(); return { lv, k: 1 + Math.floor(Math.random() * lv.filter(x => x !== null).length) }; },
+  run(d) { const tr = buildTree(d.lv), F = [], s = rec(F), st = [], seen = [], V = i => tr.nodes[i].v; let cur = tr.root, k = d.k;
+    const show = c => [TR('BST', tr, i => i === c ? 'on' : seen.includes(i) ? 'pre' : st.includes(i) ? 'sel' : ''), L('stack (nodes that wait for their left side)', st.map(V), 'stack'), L('visited in order', seen.map(V))];
+    s(2, `The order left, node, right visits a search tree from the smallest value to the largest. So visit number ${k} is the answer. The stack is empty, and cur is the root ${V(cur)}.`, show(-1), [['k', k]]);
+    while (cur >= 0 || st.length) { while (cur >= 0) { const l = tr.nodes[cur].l; st.push(cur); s(4, `Push ${V(cur)}. ${l >= 0 ? `Smaller values are on its left, so go left to ${V(l)} first.` : 'It has no left child, so nothing smaller is waiting below it.'}`, show(cur), [['k', k], ['cur', V(cur)]]); cur = l; }
+      cur = st.pop(); seen.push(cur); s(5, `Pop ${V(cur)}. All smaller values were visited before, so this is value number ${seen.length} in sorted order.`, show(cur), [['k', k], ['cur', V(cur)]]); k--;
+      if (k === 0) { const rest = tr.nodes.length - seen.length; s(6, `k is now 0, so ${V(cur)} is the answer: value number ${d.k} in sorted order.${rest ? ` The walk stops early. ${rest} other node${rest === 1 ? ' was' : 's were'} never visited.` : ''}`, show(cur), [['k', 0], ['answer', V(cur)]], { end: true }); F.res = V(cur); return F; }
+      const from = cur, r = tr.nodes[cur].r, opts = ['From the left end of its right side', 'From the top of the stack'], right = opts[r >= 0 ? 0 : 1]; cur = r;
+      s(7, `k is now ${k}, not 0. ${r >= 0 ? `Node ${V(from)} has a right child, ${V(r)}. The next larger values are on that side, so go there.` : `Node ${V(from)} has no right child. The next larger value waits on top of the stack: ${V(st[st.length - 1])}.`}`, show(r), [['k', k], ['cur', r >= 0 ? V(r) : 'null']], { ask: { q: `Node ${V(from)} is visited, and it has ${r >= 0 ? `the right child ${V(r)}` : 'no right child'}. Where does the next larger value come from?`, right, wrong: [opts[r >= 0 ? 1 : 0], 'From the root of the tree again'] } }); } },
   check: d => F => F.res === d.lv.filter(x => x !== null).sort((p, q) => p - q)[d.k - 1] });
 push({ topic: 'tree', si: 5, id: 'build', name: 'Construct a tree from preorder and inorder', lc: 105,
   code: ['function buildTree(pre, ino) {', '  const at = new Map(ino.map((v, i) => [v, i])); let p = 0;', '  const build = (lo, hi) => {                 // build from ino[lo..hi]', '    if (lo > hi) return null;', '    const root = { val: pre[p++] };           // preorder: the next value is the root', '    const m = at.get(root.val);               // inorder: left of m / right of m', '    root.left = build(lo, m - 1);', '    root.right = build(m + 1, hi);', '    return root;', '  };', '  return build(0, ino.length - 1);', '}'],
-  presets: [{ pre: [3, 9, 20, 15, 7], ino: [9, 3, 15, 20, 7] }, { pre: [1, 2, 4, 5, 3, 6], ino: [4, 2, 5, 1, 3, 6] }], gen: () => { const vals = [...new Set(R(7, 1, 20))]; let root = null; const ins = (n, v) => n ? (Math.random() < 0.5 ? (n.l = ins(n.l, v), n) : (n.r = ins(n.r, v), n)) : { v, l: null, r: null }; vals.forEach(v => root = ins(root, v)); const pre = [], ino = []; const po = n => { if (!n) return; pre.push(n.v); po(n.l); po(n.r); }; const io = n => { if (!n) return; io(n.l); ino.push(n.v); io(n.r); }; po(root); io(root); return { pre, ino }; },
-  run(d) { const at = new Map(d.ino.map((v, i) => [v, i])), F = [], s = rec(F), nodes = []; let p = 0, root = -1;
+  presets: [{ pre: [3, 9, 20, 15, 7], ino: [9, 3, 15, 20, 7] }, { pre: [1, 2, 4, 5, 3, 6], ino: [4, 2, 5, 1, 3, 6] }, { pre: [1, 2, 3], ino: [1, 2, 3] }], gen: () => { const vals = [...new Set(R(7, 1, 20))]; let root = null; const ins = (n, v) => n ? (Math.random() < 0.5 ? (n.l = ins(n.l, v), n) : (n.r = ins(n.r, v), n)) : { v, l: null, r: null }; vals.forEach(v => root = ins(root, v)); const pre = [], ino = []; const po = n => { if (!n) return; pre.push(n.v); po(n.l); po(n.r); }; const io = n => { if (!n) return; io(n.l); ino.push(n.v); io(n.r); }; po(root); io(root); return { pre, ino }; },
+  run(d) { const at = new Map(d.ino.map((v, i) => [v, i])), F = [], s = rec(F), nodes = []; let p = 0, root = -1, cur = -1;
     const tree = () => { const t = { nodes: nodes.map(n => ({ v: n.v, l: n.l, r: n.r })), root }; let k = 0; const lay = (x, dep) => { if (x < 0) return; lay(t.nodes[x].l, dep + 1); t.nodes[x].x = k++; t.nodes[x].y = dep; lay(t.nodes[x].r, dep + 1); }; if (root >= 0) lay(root, 0); return t; };
-    const show = (lo, hi, m) => [A('preorder (the next unused value is the next root)', d.pre, { cls: i => i < p ? 'pre' : i === p ? 'on' : '' }), A('inorder (violet = range being built)', d.ino, { cls: i => i === m ? 'hit' : i >= lo && i <= hi ? 'sel' : '' }), TR('tree so far', tree(), i => i === nodes.length - 1 ? 'on' : '')];
-    s(2, 'Preorder lists each root before its subtrees; inorder places a root between its left and right subtrees. A map from value to inorder index makes each split O(1).', show(-1, -1), []);
-    const build = (lo, hi, par, side) => { if (lo > hi) return -1; const v = d.pre[p], m = at.get(v); nodes.push({ v, l: -1, r: -1 }); const id = nodes.length - 1; if (root < 0) root = id; else nodes[par][side] = id; p++;
-      s(6, `Root ${v}. In inorder it sits at ${m}: [${d.ino.slice(lo, m).join(', ')}] goes left, [${d.ino.slice(m + 1, hi + 1).join(', ')}] goes right.`, show(lo, hi, m), []);
-      nodes[id].l = build(lo, m - 1, id, 'l'); nodes[id].r = build(m + 1, hi, id, 'r'); return id; };
-    build(0, d.ino.length - 1); s(11, `Built ${nodes.length} nodes in O(n). Slicing arrays in each call instead of passing index ranges would make it O(n²).`, show(-1, -1), [], { end: true });
+    const show = (lo, hi, m) => [A('preorder (the next unused value is the next root)', d.pre, { cls: i => i < p ? 'pre' : i === p ? 'on' : '', ptrs: p < d.pre.length ? [{ n: 'p', i: p, c: 'p1' }] : [] }), A('inorder (violet = range being built)', d.ino, { cls: i => i === m ? 'hit' : i >= lo && i <= hi ? 'sel' : '' }), TR('tree so far', tree(), i => i === cur ? 'on' : '')];
+    const part = (lo, hi) => lo > hi ? 'nothing' : `[${d.ino.slice(lo, hi + 1).join(', ')}]`, val = i => i < 0 ? 'null' : nodes[i].v;
+    s(2, `The map tells where each value stands in inorder. p = 0 is the next unused place of preorder. Preorder writes a root before its two sides, so ${d.pre[0]} is the root of the whole tree.`, show(-1, -1), [['p', p]]);
+    const build = (lo, hi, par, side) => { if (lo > hi) return -1; const v = d.pre[p], m = at.get(v);
+      const wrong = [...new Set([[d.ino[lo], 'the first value of the range'], [d.ino[hi], 'the last value of the range'], [d.pre[d.pre.length - 1], 'the last preorder value']].filter(x => x[0] !== v).map(x => `${x[0]}: ${x[1]}`))].slice(0, 2);
+      const ask = lo < hi ? { ask: { q: `The range to build is ${part(lo, hi)}. Which value is its root?`, right: `${v}: the next unused preorder value`, wrong } } : {};
+      nodes.push({ v, l: -1, r: -1 }); const id = nodes.length - 1; if (root < 0) root = id; else nodes[par][side] = id; p++; cur = id;
+      const vars = () => [['lo', lo], ['hi', hi], ['m', m], ['p', p]];
+      s(6, lo === hi ? `Take ${v}, the next unused preorder value. It is the only value of its range, so it is a leaf.` : `Take ${v}, the next unused preorder value: it is the root of ${part(lo, hi)}. In inorder it stands at index ${m}, so ${part(lo, m - 1)} is on its left and ${part(m + 1, hi)} on its right.`, show(lo, hi, m), vars(), ask);
+      nodes[id].l = build(lo, m - 1, id, 'l'); cur = id;
+      if (lo < m && m < hi) s(7, `The left side of ${v} is finished. It used up exactly its own preorder values. So p now stands on ${d.pre[p]}, the root of the right side ${part(m + 1, hi)}.`, show(m + 1, hi), vars());
+      nodes[id].r = build(m + 1, hi, id, 'r'); cur = id;
+      if (lo < hi) s(9, `Node ${v} is complete: left child ${val(nodes[id].l)}, right child ${val(nodes[id].r)}. ${id === root ? 'It is the root of the whole tree.' : 'Return it to its parent.'}`, show(lo, hi, m), vars());
+      return id; };
+    build(0, d.ino.length - 1); cur = -1; s(11, `Return the root ${val(root)}. Each of the ${nodes.length} values was the root of its part once, and the map found its place in one step. So the work is O(n).`, show(-1, -1), [['p', p]], { end: true });
     const pre2 = [], ino2 = []; const po = x => { if (x < 0) return; pre2.push(nodes[x].v); po(nodes[x].l); po(nodes[x].r); }; const io = x => { if (x < 0) return; io(nodes[x].l); ino2.push(nodes[x].v); io(nodes[x].r); }; po(root); io(root); F.res = [pre2, ino2]; return F; },
   check: d => F => JSON.stringify(F.res) === JSON.stringify([d.pre, d.ino]) });
 return NEW;
@@ -1058,22 +1090,29 @@ push({ topic: 'trie', si: 1, id: 'wsearch2', name: 'Word search II (trie plus DF
 const bits = (x, w = 5) => (x >>> 0).toString(2).padStart(w, '0').slice(-w).split('');
 push({ topic: 'math', si: 2, id: 'cbits', name: 'Counting bits (bit DP)', lc: 338,
   code: ['function countBits(n) {', '  const r = [0];', '  for (let i = 1; i <= n; i++)', '    r.push(r[i >> 1] + (i & 1));   // i without its last bit, plus that bit', '  return r;', '}'],
-  presets: [{ n: 8 }, { n: 5 }], gen: () => ({ n: R(1, 2, 15)[0] }),
-  run(d) { const r = [0], F = [], s = rec(F);
+  presets: [{ n: 8 }, { n: 15 }, { n: 0 }], gen: () => ({ n: R(1, 2, 15)[0] }),
+  run(d) { const r = [0], F = [], s = rec(F), b2 = v => v.toString(2);
     const show = i => [G('i in binary', Array.from({ length: d.n + 1 }, (_, k) => bits(k).map(v => ({ v, c: k === i ? 'on' : k === i >> 1 && i > 0 ? 'sel' : '' }))), { rh: Array.from({ length: d.n + 1 }, (_, k) => `${k}`), ch: ['16', '8', '4', '2', '1'] }), A('r[i] = number of 1 bits', r, { cls: k => k === i ? 'on' : k === i >> 1 && i > 0 ? 'sel' : '' })];
-    s(2, 'i >> 1 is i with its last bit removed, and it is smaller than i, so its answer is already known. Add the last bit (i & 1).', show(0), []);
-    for (let i = 1; i <= d.n; i++) { r.push(r[i >> 1] + (i & 1)); s(4, `r[${i}] = r[${i >> 1}] + (${i} & 1) = ${r[i >> 1]} + ${i & 1} = ${r[i]}.`, show(i), [['i', i]]); }
-    s(5, 'O(n) total, O(1) per number.', show(-1), [], { end: true }); F.res = r; return F; },
+    s(2, 'r[0] = 0, because 0 has no 1 bits. Every other i becomes a smaller number when its last binary digit is cut off, and the answer of that number is already in r.', show(0), [['r', '[0]']]);
+    for (let i = 1; i <= d.n; i++) { const h = i >> 1, last = i & 1; r.push(r[h] + last);
+      const wrong = [...new Set([i - 1, i - 2, h + 1, h - 1])].filter(k => k !== h && k >= 0).slice(0, 2).map(k => `r[${k}]`);
+      s(4, `${i} is ${b2(i)} in binary. ${i > 1 ? `Without its last digit it is ${b2(h)}, which is ${h}.` : 'Without its only digit nothing is left, which counts as 0.'} So r[${i}] = r[${h}] + last digit = ${r[h]} + ${last} = ${r[i]}.`, show(i), [['i', i], ['i >> 1', h], ['i & 1', last]], i >= 4 ? { ask: { q: `i = ${i} is ${b2(i)} in binary. Which older entry already counts all of its digits but the last?`, right: `r[${h}]`, wrong } } : {}); }
+    s(5, `Return [${r.join(', ')}]. ${d.n ? 'Each entry took one lookup and one addition, so the work is O(n).' : 'With n = 0 the loop never runs.'}`, show(-1), [['n', d.n]], { end: true }); F.res = r; return F; },
   check: (d, F, T) => JSON.stringify(F.res) === JSON.stringify(T.countBits(d.n)) });
 push({ topic: 'math', si: 3, id: 'fpow', name: 'Pow(x, n) by fast exponentiation', lc: 50,
   code: ['function myPow(x, n) {', '  if (n < 0) { x = 1 / x; n = -n; }', '  let result = 1;', '  while (n > 0) {', '    if (n & 1) result *= x;     // this bit of n is set: include the current power', '    x *= x;                     // x, x², x⁴, x⁸, …', '    n = Math.floor(n / 2);', '  }', '  return result;', '}'],
   presets: [{ x: 2, n: 10 }, { x: 3, n: 13 }, { x: 2, n: -3 }], gen: () => ({ x: R(1, 2, 3)[0], n: R(1, -6, 20)[0] }),
-  run(d) { let x = d.x, n = d.n, result = 1; const F = [], s = rec(F), rows = [];
-    const show = () => [G('bits of n, lowest first', [bits(Math.abs(d.n), 6).reverse().map((v, k) => ({ v, c: k < rows.length ? (v === '1' ? 'hit' : 'pre') : '' }))], { ch: Array.from({ length: 6 }, (_, k) => `2^${k}`) }), L('steps', rows)];
-    s(2, n < 0 ? `n is negative: compute (1/${d.x})^${-n} instead.` : `Write n = ${d.n} in binary. x^n is the product of x^(2^k) for every set bit k.`, show(), []); if (n < 0) { x = 1 / x; n = -n; }
-    s(3, 'Square the base and halve n each step: O(log n) multiplications instead of n.', show(), [['result', result]]);
-    while (n > 0) { const take = n & 1; if (take) result *= x; rows.push(`bit ${take}: ${take ? `result ×= ${+x.toFixed(6)} → ${+result.toFixed(6)}` : 'skip'}`); s(5, take ? `This bit is 1: multiply result by the current power ${+x.toFixed(6)}.` : 'This bit is 0: skip.', show(), [['result', +result.toFixed(6)], ['n', n]]); x *= x; n = Math.floor(n / 2); s(6, `Square the base and halve n (n = ${n}).`, show(), [['n', n]]); }
-    s(9, `${d.x}^${d.n} = ${+result.toFixed(6)}. O(log n).`, show(), [['answer', +result.toFixed(6)]], { end: true }); F.res = result; return F; },
+  run(d) { let x = d.x, n = d.n, result = 1, pw = 1; const F = [], s = rec(F), rows = [], t = v => +v.toFixed(6), base = d.n < 0 ? `(1/${d.x})` : `${d.x}`, top = Math.abs(d.n);
+    const show = () => [G('bits of n, lowest first', [bits(top, 6).reverse().map((v, k) => ({ v, c: k < rows.length ? (v === '1' ? 'hit' : 'pre') : '' }))], { ch: Array.from({ length: 6 }, (_, k) => `2^${k}`) }), L('steps', rows)];
+    const parts = bits(top, 6).reverse().flatMap((b, k) => b === '1' ? [2 ** k] : []).reverse(), sum = parts.length > 1 ? ` ${top} = ${parts.join(' + ')}, so we need only ${parts.map(q => `${base}^${q}`).join(' × ')}.` : '';
+    if (n < 0) { x = 1 / x; n = -n; }
+    s(2, `${d.n < 0 ? `n = ${d.n} is negative, so compute ${base}^${top}: x = 1/${d.x} and n = ${top}.` : `n = ${n} is not negative, so x stays ${d.x}.`}${sum}`, show(), [['x', t(x)], ['n', n]]);
+    s(3, `result = 1: nothing is multiplied in yet. x stands for ${base}^1, and each round will square it.`, show(), [['result', result], ['x', t(x)], ['n', n]]);
+    while (n > 0) { const take = n & 1, old = result, was = n, sq = x; if (take) result *= x; rows.push(`bit ${take}: ${take ? `result ×= ${t(x)} → ${t(result)}` : 'skip'}`);
+      const yes = 'Yes: n is odd, so x is multiplied in', no = 'No: n is even, so this power is skipped';
+      s(5, take ? `n = ${n} is odd, so its lowest bit is 1. The answer needs ${base}^${pw}, which is in x: result = ${t(old)} × ${t(x)} = ${t(result)}.` : `n = ${n} is even, so its lowest bit is 0. The answer does not need ${base}^${pw}. result stays ${t(result)}.`, show(), [['result', t(result)], ['x', t(x)], ['n', n]], { ask: { q: `n is ${n} and x is ${t(x)}. Does result change in this round?`, right: take ? yes : no, wrong: [take ? no : yes] } });
+      x *= x; n = Math.floor(n / 2); pw *= 2; s(7, `Square x: ${t(sq)} × ${t(sq)} = ${t(x)}, which is ${base}^${pw}. Halve n: ${was} becomes ${n}.${n ? '' : ' n is 0, so this last square is not used.'}`, show(), [['result', t(result)], ['x', t(x)], ['n', n]]); }
+    s(9, `Return ${t(result)}, which is ${d.x}^${d.n}. ${rows.length ? `n was halved ${rows.length} time${rows.length === 1 ? '' : 's'}, so there were ${rows.length} round${rows.length === 1 ? '' : 's'} and not ${top}.` : 'n is 0, so the loop never ran.'}`, show(), [['answer', t(result)]], { end: true }); F.res = result; return F; },
   check: d => F => Math.abs(F.res - Math.pow(d.x, d.n)) < 1e-9 * Math.max(1, Math.abs(Math.pow(d.x, d.n))) });
 push({ topic: 'math', si: 4, id: 'gcd', name: 'Euclid’s algorithm for the GCD', lc: 1979,
   code: ['function findGCD(nums) {', '  let a = Math.min(...nums), b = Math.max(...nums);', '  while (b !== 0) [a, b] = [b, a % b];   // gcd(a, b) = gcd(b, a mod b)', '  return a;', '}'],
