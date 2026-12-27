@@ -2,7 +2,7 @@
 (() => {
 DSA.think(26, [
   { at: 0, q: 'A new value is compared only with the last kept value. Why not with all kept values?', right: 'In sorted input, an older kept value can never come back', wrong: ['The other kept values are compared in later rounds', 'The kept part holds only one value at a time'], why: 'Sorted order puts all copies side by side. Without it you would need a set of all values seen, which costs O(n) space.' },
-  { at: 6, q: 'When w is behind r, a new value is written over an old one. Why is no needed value lost?', right: 'It is already read, and a copy of it stands further left', wrong: ['The old value is moved to the end of the array first', 'The loop reads the cell of the old value again later'], why: 'Every cell from w up to the reader is free: it was either copied to the front or skipped. That is why one array is enough.' },
+  { at: 6, q: 'When w is behind r, a new value is written over an old one. Why is no needed value lost?', right: 'It was read, and a copy is kept further left', wrong: ['The old value is moved to the end of the array first', 'The loop reads the cell of the old value again later'], why: 'Every cell from w up to the reader is free: it was either copied to the front or skipped. That is why one array is enough.' },
   { at: 'end', q: 'w starts at 0 instead of 1, and r still starts at 1. What is kept of [1, 2]?', right: 'Only the 2: it overwrites the 1', wrong: ['Both: w is corrected in the first round', 'Only the 1: the 2 is seen as a copy'], why: 'w = 1 says "one value is already kept". With w = 0 the first value is neither kept nor read, so it is lost.', proof: { swap: ['let w = 1;', 'let w = 0;'], run: f => { const a = [1, 2]; return a.slice(0, f(a)); }, gives: [2] } },
 ]);
 DSA.think(27, [
