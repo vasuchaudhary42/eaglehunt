@@ -7,6 +7,24 @@ const qt = t => (t.length > 22 ? `"${t.slice(0, 19)}…" (${t.length} letters)` 
 // ---- A problem that reuses an existing animation: text only.
 DSA.problem({
   num: 20, anim: 'parens',
+  full: {
+    text: [
+      'You get a string s that holds only brackets: round ( ), square [ ] and curly { }. Decide if the string is valid.',
+      'It is valid when all of these rules hold:',
+      ['Every opening bracket is closed by a closing bracket of the same kind.', 'Brackets are closed in the right order: the one opened last is closed first.', 'Every closing bracket belongs to an opening bracket that stands before it.'],
+      'So pairs may stand side by side, as in "()[]", or inside each other, as in "{[]}". They may not cross, as in "([)]".',
+      'Return true if the string is valid, else false.',
+    ],
+    input: [['s', 'string', 'the brackets to test']],
+    output: ['boolean', 'true if s is valid, else false'],
+    limits: ['1 ≤ s.length ≤ 10⁴', 's holds only the characters ( ) [ ] { }.'],
+    fits: d => /^[()[\]{}]{1,10000}$/.test(d.s),
+    notes: [
+      'The square pair stands inside the curly pair, and that one inside the round pair. The last square pair stands alone. Every bracket is closed in the right order.',
+      'The square bracket was opened last, so it must be closed first. But the round one is closed before it.',
+      'Three brackets are opened and only one is closed. Two stay open at the end.',
+    ],
+  },
   ask: 'A string holds only the brackets ( ) [ ] { }. Say whether it is valid: every opening bracket is closed by the same kind of bracket, and in the right order.',
   signals: ['Pairs that nest inside each other: brackets, tags, quotes.', 'The thing opened last must be closed first.'],
   hints: ['When you meet a closing bracket, which opening bracket must it belong to?', 'It must match the most recent opening bracket that is still open. Which data structure gives you the most recent item first?', 'Push every opening bracket on a stack. For a closing bracket, pop and compare. At the end the stack must be empty.'],
@@ -22,6 +40,23 @@ DSA.problem({
 // ---- Problems with their own code and animation.
 DSA.problem({
   num: 71,
+  full: {
+    text: [
+      'You get path, a full path to a file or folder on a Unix system. It starts at the root folder, which is written "/". Write the same place in its shortest form.',
+      'The parts between slashes mean:',
+      ['"." is the folder where you are, so it changes nothing.', '".." goes up to the parent folder. At the root it changes nothing.', 'Any other text is a file or folder name. This is also true for "..." or longer rows of dots.', 'Several slashes in a row count as one slash.'],
+      'The result must start with one slash and have exactly one slash between two names. It has no slash at the end, unless it is only the root "/". It has no "." and no ".." parts.',
+    ],
+    input: [['path', 'string', 'a path that starts with "/"']],
+    output: ['string', 'the shortest form of the path'],
+    limits: ['1 ≤ path.length ≤ 3000', 'path holds only English letters, digits, ".", "_" and "/".', 'path starts with "/".'],
+    fits: d => /^\/[A-Za-z0-9._/]{0,2999}$/.test(d.path),
+    notes: [
+      '".." leaves the folder "user" again. "." changes nothing, the double slash counts as one, and the slash at the end is dropped.',
+      'The first ".." is at the root and changes nothing. "..." is a folder name, so it stays. The last ".." leaves "y".',
+      'Two of the ".." parts lead from b to a and from a to the root. The third one changes nothing.',
+    ],
+  },
   ask: 'Turn a Unix file path into its shortest form. A single dot means "this folder" and two dots mean "go up one folder". Repeated slashes count as one. The result starts with one slash and has no slash at the end.',
   signals: ['A later item ("..") cancels the most recent earlier item.', 'The input is a list of commands and only the final position matters.'],
   hints: ['Cut the path at every slash. What kinds of pieces can you get?', 'A name goes one folder deeper. Two dots undo the most recent name that is still there. Which structure gives you the most recent item?', 'Keep a stack of folder names. Push a name, pop on two dots, skip empty pieces and single dots. Join the stack with slashes.'],
@@ -86,6 +121,23 @@ DSA.problem({
 
 DSA.problem({
   num: 394,
+  full: {
+    text: [
+      'You get a string s in a short form. Write it out in full.',
+      'The short form has one rule: k[text] means that the text inside the brackets is written k times in a row. Here k is a positive whole number, and it can have more than one digit.',
+      'The text inside the brackets can hold such groups again, as deep as you like. Letters outside all brackets are written once.',
+      'The input is always correct: every bracket is closed, and a number stands before every opening bracket. There are no spaces. Digits are used only for these counts, never as part of the text. An empty string gives an empty string.',
+    ],
+    input: [['s', 'string', 'the text in its short form']],
+    output: ['string', 'the full text'],
+    limits: ['0 ≤ s.length ≤ 30', 's holds only small English letters, digits and square brackets.', '1 ≤ k ≤ 300 for every count k', 'The full text has at most 10⁵ letters.'],
+    fits: d => { if (!/^[a-z0-9[\]]{0,30}$/.test(d.s) || !(d.s.match(/\d+/g) || []).every(k => +k >= 1 && +k <= 300)) return false; let t = d.s; while (/\d/.test(t)) { const u = t.replace(/(\d+)\[([a-z]*)\]/, (_, k, x) => x.repeat(+k)); if (u === t || u.length > 200000) return false; t = u; } return /^[a-z]{0,100000}$/.test(t); },
+    notes: [
+      '2[c] is "cc", so the text in the outer brackets is "acc". Written 3 times, it is "accaccacc".',
+      '2[ab] is "abab" and 3[c] is "ccc". The d stands outside the brackets and comes once at the end.',
+      'The x stands outside the brackets, so it comes once. The count is 12, so 12 times y follows.',
+    ],
+  },
   ask: 'Decode a string written in a short form. A number followed by text in square brackets means: repeat that text this many times. Groups can sit inside other groups, as in 3[a2[c]].',
   signals: ['Brackets that nest, where the inner part must be finished before the outer part.', 'When a bracket closes, you need what you had before it opened.'],
   hints: ['In 3[a2[c]], which group can you decode first? What must you remember while you do it?', 'When a bracket opens, you start a new empty text. You must save the text built so far, and the number, to come back to them later.', 'Push the pair of text so far and number at each opening bracket. At each closing bracket, pop the pair and set the text to the saved text plus the current text repeated.'],
@@ -116,7 +168,7 @@ DSA.problem({
   ],
   call: (f, d) => f(d.s),
   presets: [{ s: '3[a2[c]]' }, { s: '2[ab]3[c]d' }, { s: 'x12[y]' }],
-  gen: () => { const g = dep => { let o = ''; const n = 1 + Math.floor(Math.random() * 2); for (let i = 0; i < n; i++) o += dep < 2 && Math.random() < 0.45 ? (1 + Math.floor(Math.random() * 3)) + '[' + g(dep + 1) + ']' : pick(['a', 'b', 'c', 'xy']); return o; }; return { s: g(0) }; },
+  gen: () => { const g = dep => { let o = ''; const n = 1 + Math.floor(Math.random() * 2); for (let i = 0; i < n; i++) o += dep < 2 && Math.random() < 0.45 ? (1 + Math.floor(Math.random() * 3)) + '[' + g(dep + 1) + ']' : pick(['a', 'b', 'c', 'xy']); return o; }; let s = g(0); while (s.length > 30) s = g(0); return { s }; },
   tests: [[{ s: '3[a]2[bc]' }, 'aaabcbc'], [{ s: '3[a2[c]]' }, 'accaccacc'], [{ s: '2[abc]3[cd]ef' }, 'abcabccdcdcdef'], [{ s: 'abc' }, 'abc'], [{ s: '10[a]' }, 'aaaaaaaaaa'], [{ s: '' }, '']],
   // Slow and independent: find a group with no bracket inside it, write it out, and scan again from the start.
   brute: d => { let t = d.s; const re = /(\d+)\[([a-z]*)\]/; while (re.test(t)) t = t.replace(re, (m, k, w) => w.repeat(Number(k))); return t; },
@@ -151,6 +203,24 @@ DSA.problem({
 
 DSA.problem({
   num: 735,
+  full: {
+    text: [
+      'You get an array asteroids. It shows asteroids in a row in space, from left to right. For each number:',
+      ['The value without its sign is the size.', 'A positive number moves right.', 'A negative number moves left.'],
+      'All asteroids move at the same speed. So two asteroids can meet only when the left one moves right and the right one moves left.',
+      'When two asteroids meet, the smaller one explodes and the bigger one goes on with its full size. If both have the same size, both explode. An asteroid that goes on can meet more of them.',
+      'Return the asteroids that are left after all meetings, in their order in the row. If none is left, return an empty array.',
+    ],
+    input: [['asteroids', 'number[]', 'size and direction of each asteroid, from left to right']],
+    output: ['number[]', 'the asteroids that are left, in the same order, with their signs'],
+    limits: ['0 ≤ asteroids.length ≤ 10⁴', '−1000 ≤ asteroids[i] ≤ 1000', 'No asteroid is 0.'],
+    fits: d => d.a.length <= 10000 && d.a.every(v => Number.isInteger(v) && v !== 0 && Math.abs(v) <= 1000),
+    notes: [
+      '−5 destroys the 2 and then explodes at the 10. −12 destroys the 10 and the 5. The 7 and the −7 have the same size, so both explode. Only −12 is left.',
+      'The two on the left move left and the two on the right move right. They move apart, so nobody meets.',
+      '−5 destroys the 2, because 5 is bigger than 2. Then it meets the 10 and explodes.',
+    ],
+  },
   ask: 'Asteroids sit in a row. The size is the absolute value. A positive one moves right and a negative one moves left, all at the same speed. When two meet, the smaller explodes; equal sizes both explode. Return what is left.',
   signals: ['A new item can destroy the most recent items before it, one after another.', 'Only neighbours interact, and the survivors keep their order.'],
   hints: ['Which pairs of asteroids can ever meet? Think about the two directions.', 'Only a right mover with a left mover somewhere after it. So a new left mover fights the nearest survivor before it, then the next nearest.', 'Keep the survivors on a stack. While the new one moves left and the top moves right, compare sizes: pop the top, or drop the new one, or both. Push the new one if it lives.'],
@@ -224,6 +294,23 @@ DSA.problem({
 
 DSA.problem({
   num: 2390,
+  full: {
+    text: [
+      'You get a string s made of small letters and stars "*". Every star removes one letter.',
+      'A star removes the nearest letter on its left that has not been removed yet. The star itself disappears too. Do this for every star. The order in which you use the stars does not change the result.',
+      'The input promises that every star finds a letter to remove.',
+      'Return the letters that are left, in their old order. The result can be an empty string.',
+    ],
+    input: [['s', 'string', 'letters and stars']],
+    output: ['string', 'the text after all stars have removed their letter'],
+    limits: ['0 ≤ s.length ≤ 10⁵', 's holds only small English letters and stars.', 'Every star has a letter to remove.'],
+    fits: d => { let n = 0; return /^[a-z*]{0,100000}$/.test(d.s) && d.s.split('').every(c => (n += c === '*' ? -1 : 1) >= 0); },
+    notes: [
+      'The first star removes the t and the second one the e before it, so "le" is left. The third star removes the d. Together that is "le", "co" and "e".',
+      'The first star removes b. The next one removes c. The third one finds no c and no b any more, so it removes a. Only d is left.',
+      'There are five letters and five stars, so every letter is removed.',
+    ],
+  },
   ask: 'A string has letters and stars. Each star removes itself and the nearest letter to its left that is still there. Return the string after all stars are used. Every star is sure to have such a letter.',
   signals: ['A special character deletes the most recent kept character, like a backspace key.', 'Only the final text matters.'],
   hints: ['When a star arrives, which of the letters read so far does it remove?', 'It removes the most recent letter that is still there. Earlier letters are not touched until that one is gone.', 'Push each letter on a stack. On a star, pop one letter. Join the stack at the end.'],
@@ -275,6 +362,22 @@ DSA.problem({
 
 DSA.problem({
   num: 402,
+  full: {
+    text: [
+      'You get a whole number num, written as a string of digits, and a number k. Remove exactly k digits from it. You choose which ones.',
+      'The other digits keep their order. Read them as a new number. Find the smallest number that can be made this way.',
+      'Return it as a string without zeros at the front: write "200", not "0200". Dropping such zeros does not count as removing a digit. If all digits are removed, or only zeros are left, return "0".',
+    ],
+    input: [['num', 'string', 'the number, as a string of digits'], ['k', 'number', 'how many digits must be removed']],
+    output: ['string', 'the smallest possible number, without zeros at the front'],
+    limits: ['1 ≤ k ≤ num.length ≤ 10⁵', 'num holds only digits.', 'num does not start with 0, unless it is "0" itself.'],
+    fits: d => /^(0|[1-9]\d*)$/.test(d.num) && d.num.length <= 100000 && Number.isInteger(d.k) && d.k >= 1 && d.k <= d.num.length,
+    notes: [
+      'Without the 4, the 3 and one 2, the number is 1219. No other choice of three digits gives a smaller one.',
+      'Without the 1, the digits are 0200. The zero at the front is dropped, so the answer is 200.',
+      'Three digits must be left, and 123 is the smallest choice. So the 4 and the 5 are removed.',
+    ],
+  },
   ask: 'A number is given as a string of digits. Remove exactly k digits so that the number left is as small as possible. Return it as a string without leading zeros, or "0" if nothing is left.',
   signals: ['Remove items to make a sequence smallest or largest while keeping the order.', 'A digit should go when a smaller digit comes right after it.'],
   hints: ['Two numbers have the same length. Which digit decides which one is smaller?', 'The leftmost digit where they differ. So look for the first digit that is bigger than the digit after it. Removing it puts a smaller digit in an earlier place.', 'Keep the chosen digits on a stack. Before pushing a digit, pop every top that is bigger while k is above 0. If k is left at the end, cut from the end.'],

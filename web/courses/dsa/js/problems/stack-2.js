@@ -11,6 +11,23 @@ const hw = h => `${hrs(h)} ${h === 1 ? 'hour' : 'hours'}`;
 // ---- Problems that reuse an existing animation: text only, the code comes from the animation.
 DSA.problem({
   num: 739,
+  full: {
+    text: [
+      'You get an array temperatures with one value per day. Day i has the temperature temperatures[i], and the days are in order.',
+      'For each day, find out how many days pass until the first later day that is warmer. If the very next day is warmer, the answer is 1. A day with the same temperature is not warmer.',
+      'If no later day is warmer, the answer for this day is 0.',
+      'Return an array of the same length, where place i holds the answer for day i.',
+    ],
+    input: [['temperatures', 'number[]', 'the temperature of each day, in order']],
+    output: ['number[]', 'for each day, the days until a warmer one, or 0'],
+    limits: ['1 ≤ temperatures.length ≤ 10⁵', '30 ≤ temperatures[i] ≤ 100'],
+    fits: d => d.temperatures.length >= 1 && d.temperatures.length <= 100000 && d.temperatures.every(v => Number.isInteger(v) && v >= 30 && v <= 100),
+    notes: [
+      'After 73 comes 74, so the first answer is 1. Day 2 has 75, and the first warmer day is day 6 with 76: 6 − 2 = 4. After the 76 no day is warmer, so the last two answers are 0.',
+      'Each day is followed by a warmer one, so the answer is 1. The last day has no later day, so it gets 0.',
+      'Day 0 has 50, and no later day is warmer. Day 1 has 40. Day 2 is equal and does not count, so it waits 2 days for the 45. Day 2 waits 1 day.',
+    ],
+  },
   ask: 'You get the temperature of each day. For every day, return how many days you must wait for a warmer day. If no warmer day comes, the answer for that day is 0.',
   signals: ['For each position you need the nearest later position with a bigger value.', 'A day cannot be answered when you read it. It must wait for a later day.'],
   hints: ['Checking every later day for every day is O(n²). Which days are still waiting for an answer at any moment?', 'The waiting days always have temperatures that go down. A warm new day answers the coldest waiting days first.', 'Keep a stack of waiting indexes. While the new day is warmer than the day on top, pop that day and write its answer. Then push the new day.'],
@@ -64,6 +81,22 @@ DSA.problem({
 });
 DSA.problem({
   num: 84, anim: 'histo',
+  full: {
+    text: [
+      'You get an array heights. It describes bars that stand side by side on a flat line. Each bar is 1 wide, and heights[i] is the height of bar i. There is no gap between the bars.',
+      'Find the largest rectangle that fits inside the shape of the bars. The sides of the rectangle are straight up and flat, and no part of it may stick out over a bar. It may cover one bar or several bars that stand next to each other.',
+      'Return the area of this rectangle, which is its width times its height. If all heights are 0, the answer is 0.',
+    ],
+    input: [['heights', 'number[]', 'the height of each bar, from left to right']],
+    output: ['number', 'the area of the largest rectangle'],
+    limits: ['1 ≤ heights.length ≤ 10⁵', '0 ≤ heights[i] ≤ 10⁴'],
+    fits: d => d.h.length >= 1 && d.h.length <= 100000 && d.h.every(v => Number.isInteger(v) && v >= 0 && v <= 10000),
+    notes: [
+      'The bars with heights 5 and 6 stand next to each other. A rectangle of height 5 fits over both, so its area is 2 × 5 = 10.',
+      'The bar of height 4 alone gives 1 × 4 = 4. Both bars together give 2 × 2 = 4 as well.',
+      'All bars are equal, so one rectangle covers them all: 3 × 3 = 9.',
+    ],
+  },
   ask: 'Bars of width 1 stand next to each other, each with its own height. Find the area of the largest rectangle that fits inside the bars.',
   signals: ['For each bar you need the nearest lower bar on both sides.', 'The best rectangle always has the full height of its lowest bar.'],
   hints: ['Fix one bar as the lowest bar of the rectangle. How far can the rectangle grow to the left and to the right?', 'It grows until it meets a lower bar on each side. So each bar needs its nearest lower bar on the left and on the right.', 'Keep a stack of indexes with rising heights. When a lower bar arrives, pop the top. The new bar is its right border and the new top is its left border.'],
@@ -77,6 +110,23 @@ DSA.problem({
 });
 DSA.problem({
   num: 150, anim: 'rpn',
+  full: {
+    text: [
+      'You get an expression as an array of strings called tokens. Each token is a whole number or one of the operators "+", "-", "*" and "/".',
+      'The expression is in reverse Polish notation: an operator stands after its two values, not between them. So 2 1 + means 2 + 1. A value can be a number or the result of an earlier part. For example, 2 1 + 3 * means (2 + 1) * 3. No brackets are needed.',
+      'For "-" and "/", the order counts: 5 3 - means 5 − 3. A division drops the part after the decimal point, so 7 / 2 is 3 and −7 / 2 is −3.',
+      'The expression is always correct, and it never divides by 0. Return its value. If there is only one number, that number is the value.',
+    ],
+    input: [['tokens', 'string[]', 'the numbers and operators, in order']],
+    output: ['number', 'the value of the expression, a whole number'],
+    limits: ['1 ≤ tokens.length ≤ 10⁴', 'Every number is between −200 and 200.', 'The answer and every result on the way fit in 32 bits with a sign.'],
+    fits: d => { if (d.t.length < 1 || d.t.length > 10000) return false; const st = []; for (const x of d.t) { if (/^-?\d+$/.test(x)) { if (Math.abs(+x) > 200) return false; st.push(+x); continue; } if (!/^[-+*/]$/.test(x) || st.length < 2) return false; const b = st.pop(), a = st.pop(); if (x === '/' && b === 0) return false; const v = x === '+' ? a + b : x === '-' ? a - b : x === '*' ? a * b : Math.trunc(a / b); if (v < -2147483648 || v > 2147483647) return false; st.push(v); } return st.length === 1; },
+    notes: [
+      '"+" adds 2 and 1, which is 3. "*" then multiplies this 3 by the 3 after it: 3 × 3 = 9.',
+      '"+" adds 1 and 2, which is 3. "-" then takes this 3 from the 5: 5 − 3 = 2.',
+      '−7 / 2 is −3.5, and without the part after the point it is −3. Then 4 + (−3) = 1.',
+    ],
+  },
   ask: 'An expression is given as a list of tokens in postfix form: each operator comes after its two numbers. Work out its value. Division drops the part after the decimal point.',
   signals: ['Each operator uses the two most recent values.', 'There are no brackets, and the order of the tokens already fixes the order of the work.'],
   hints: ['When you read an operator, which two numbers does it need? Where were they seen?', 'They are the two most recent values not yet used. A result is a new value that later operators can use.', 'Push every number on a stack. For an operator, pop two values, apply it, and push the result. The last value left is the answer.'],
@@ -92,6 +142,23 @@ DSA.problem({
 // ---- Problems with their own code and animation.
 DSA.problem({
   num: 503,
+  full: {
+    text: [
+      'You get an array nums. Think of it as a circle: after the last number, the first one comes again.',
+      'For each number, start at its place and walk forward around the circle. The first number that is bigger is its answer. An equal number is not bigger. You may walk past the end of the array and go on at the front, but not further than one full circle.',
+      'If no bigger number exists, the answer is −1.',
+      'Return an array of the same length, where place i holds the answer for nums[i]. The answer is the bigger number itself, not its index.',
+    ],
+    input: [['nums', 'number[]', 'the numbers of the circle; repeats are allowed']],
+    output: ['number[]', 'for each number, the next bigger one, or −1'],
+    limits: ['1 ≤ nums.length ≤ 10⁴', '−10⁹ ≤ nums[i] ≤ 10⁹'],
+    fits: d => d.nums.length >= 1 && d.nums.length <= 10000 && d.nums.every(v => Number.isInteger(v) && Math.abs(v) <= 1e9),
+    notes: [
+      'After the first 1 comes 2. Nothing is bigger than 2, so it gets −1. The last 1 goes on at the front, passes the 1 there and finds the 2.',
+      '3 passes 1 and 2 and finds 4. 1 finds 2, and 2 finds 4. Nothing is bigger than 4. The last 2 goes on at the front and finds 3.',
+      '5 is the biggest number. Each of the others finds no bigger number up to the end, goes on at the front and finds the 5.',
+    ],
+  },
   ask: 'The array is a circle: after the last value comes the first one again. For every value, find the first bigger value met when walking forward around the circle. Use −1 if no bigger value exists.',
   signals: ['Next bigger value for every position: a stack of waiting indexes.', 'The array is circular, so the search may continue from the start.'],
   hints: ['Without the circle this is the plain next bigger value problem. What is still missing after one pass?', 'The indexes left on the stack may find their answer at the start of the array. A second walk over the same values can answer them.', 'Run the loop for 2n steps and read index k % n. Pop while the top is smaller. Push an index only during the first n steps.'],
@@ -144,6 +211,22 @@ DSA.problem({
 
 DSA.problem({
   num: 853,
+  full: {
+    text: [
+      'Some cars drive on a road with one lane to the same target. Car i starts at position[i] and drives at speed[i]. All cars start at the same moment and drive toward target.',
+      ['A car can never pass another car.', 'A faster car that reaches a slower car in front stays right behind it and drives at its speed from then on.', 'Cars that drive together like this are one fleet. A car alone is a fleet too.', 'When a car reaches a fleet exactly at the target, it still belongs to this fleet.'],
+      'Return how many fleets arrive at the target. Cars have no length: cars in one fleet are at the same place.',
+    ],
+    input: [['target', 'number', 'the place where the road ends'], ['position', 'number[]', 'the start place of each car, in any order'], ['speed', 'number[]', 'the speed of each car, in the same order as position']],
+    output: ['number', 'how many fleets arrive at the target'],
+    limits: ['1 ≤ number of cars ≤ 10⁵', '1 ≤ target ≤ 10⁶', '0 ≤ position[i] < target', 'No two cars start at the same place.', '1 ≤ speed[i] ≤ 10⁶', 'position and speed have the same length.'],
+    fits: d => d.position.length >= 1 && d.position.length <= 100000 && d.position.length === d.speed.length && Number.isInteger(d.target) && d.target >= 1 && d.target <= 1000000 && d.position.every(v => Number.isInteger(v) && v >= 0 && v < d.target) && new Set(d.position).size === d.position.length && d.speed.every(v => Number.isInteger(v) && v >= 1 && v <= 1000000),
+    notes: [
+      'The cars from 10 and 8 meet exactly at the target after 1 hour: one fleet. The car from 3 reaches the slow car from 5: the second fleet. The car from 0 reaches nobody: the third fleet.',
+      'The car from 4 is slow and needs 6 hours. The cars from 2 and 0 are faster and reach it on the way, so all three arrive together.',
+      'There is only one car, and a car alone is one fleet.',
+    ],
+  },
   ask: 'Cars drive on one lane toward a target. Each has a start position and a speed. A car cannot pass. It slows down behind a slower car, and they continue as one fleet. Count the fleets that arrive.',
   signals: ['Things move in one direction and cannot pass each other.', 'Each car is blocked only by cars in front of it, so the order by position matters.'],
   hints: ['Forget the meetings on the road. If a car drove alone, when would it reach the target?', 'Compare that time with the car in front. A car that would arrive earlier or at the same time gets blocked and joins.', 'Sort the cars by position, nearest to the target first. Keep a stack of fleet arrival times. Push a time only if it is larger than the top.'],
@@ -193,6 +276,21 @@ DSA.problem({
 
 DSA.problem({
   num: 901,
+  full: {
+    text: [
+      'Write a class that gets the price of a stock, one price per day. For each new price it must answer at once with the span of this day.',
+      'The span is the length of the longest run of days that ends today and has no price above the price of today. The run has no gaps: go back day by day and stop before the first day with a higher price. Today itself always counts, so a span is at least 1. A day with an equal price counts too.',
+      'Every call of next is one new day, right after the day of the call before.',
+    ],
+    methods: [['StockSpanner()', 'starts with no days'], ['next(price)', 'adds today with this price and returns the span of today']],
+    limits: ['1 ≤ price ≤ 10⁵', 'At most 10⁴ calls of next are made.'],
+    fits: d => d.ops.length <= 10000 && d.ops.every(([m, p]) => m === 'next' && Number.isInteger(p) && p >= 1 && p <= 100000),
+    notes: [
+      'For the price 75, the days with 75, 60, 70 and 60 count, and the 80 stops the run: span 4. For 85, only the first day with 100 is higher, so the span is 6.',
+      'The second 3 is equal to the first one, so its span is 2. Both days with 5 count every day before them, because no price is above 5.',
+      'The price falls every day, so the day before is always higher. Each span is 1.',
+    ],
+  },
   ask: 'Build a class that receives one stock price per day. For each new price, return its span: the number of days in a row, ending today, with a price not above today’s price.',
   signals: ['Values arrive one at a time and each needs an answer at once.', 'The span ends at the nearest earlier day with a bigger price.'],
   hints: ['The span stops at the last earlier day with a higher price. Which earlier days can still be that day for a future price?', 'A day with a price not above today’s can never stop a later span, because today stops it first. Such days can be thrown away.', 'Keep a stack of pairs: a price and its span. Pop every pair with a price not above the new price and add its span. Then push the new pair.'],
@@ -261,6 +359,23 @@ DSA.problem({
 
 DSA.problem({
   num: 907,
+  full: {
+    text: [
+      'You get an array arr of positive numbers.',
+      'A subarray is a part of the array without gaps: one or more numbers that stand next to each other. Two subarrays with different start or end places are both counted, even when they hold the same numbers.',
+      'Take the smallest number of every subarray and add all of them together.',
+      'The sum can be very big, so return the remainder after dividing it by 1,000,000,007.',
+    ],
+    input: [['arr', 'number[]', 'the numbers; repeats are allowed']],
+    output: ['number', 'the sum of the smallest numbers, modulo 1,000,000,007'],
+    limits: ['1 ≤ arr.length ≤ 3 × 10⁴', '1 ≤ arr[i] ≤ 3 × 10⁴'],
+    fits: d => d.arr.length >= 1 && d.arr.length <= 30000 && d.arr.every(v => Number.isInteger(v) && v >= 1 && v <= 30000),
+    notes: [
+      'The four single numbers add 3 + 1 + 2 + 4 = 10. The pairs add 1 + 1 + 2 = 4. The two parts of length 3 add 1 + 1, and the whole array adds 1. Together that is 17.',
+      'The single numbers add 7. The pairs add 2 + 1 + 1 = 4. The parts of length 3 add 1 + 1, and the whole array adds 1. Together that is 14.',
+      'The single numbers add 6. The pairs [1, 2] and [2, 3] add 1 + 2, and the whole array adds 1. Together that is 10.',
+    ],
+  },
   ask: 'Take every contiguous subarray of an array and write down its smallest value. Return the sum of all these smallest values, modulo 1,000,000,007.',
   signals: ['A sum over all subarrays, where listing them is O(n²).', 'Each value is the minimum of a block that ends at the nearest smaller value on each side.'],
   hints: ['Turn the question around. Do not ask for the minimum of each subarray. Ask in how many subarrays each value is the minimum.', 'A value is the minimum while the subarray does not reach a smaller value on either side. So it needs a left border and a right border.', 'Keep a stack of indexes with rising values. A popped index has its right border at i and its left border at the new top. Add value × left choices × right choices.'],
@@ -292,8 +407,8 @@ DSA.problem({
   presets: [{ arr: [3, 1, 2, 4] }, { arr: [2, 2, 1, 2] }, { arr: [1, 2, 3] }],
   gen: () => ({ arr: R(1 + Math.floor(Math.random() * 6), 1, 9) }),
   tests: [[{ arr: [3, 1, 2, 4] }, 17], [{ arr: [11, 81, 94, 43, 3] }, 444], [{ arr: [7] }, 7], [{ arr: [2, 2] }, 6], [{ arr: [1, 1, 1] }, 6], [{ arr: [30000, 29999, 29998, 29997] }, 299980],
-    // Values above the real limit, so that a two-value input already needs the modulo: 3,000,000,000 % 1,000,000,007.
-    [{ arr: [1000000000, 1000000000] }, 999999986], [{ arr: [1, 3, 1] }, 8]],
+    // The modulo needs about 260 values within the limits, too many frames for a test here. 300 times 30000 gives 354499993.
+    [{ arr: [1, 3, 1] }, 8]],
   brute: d => { let total = 0n; for (let i = 0; i < d.arr.length; i++) for (let j = i; j < d.arr.length; j++) total += BigInt(Math.min(...d.arr.slice(i, j + 1))); return Number(total % 1000000007n); },
   run(d) {
     const a = d.arr, n = a.length, MOD = 1e9 + 7, F = [], s = rec(F), st = [], parts = []; let total = 0, asked = 0, first = true;

@@ -9,6 +9,24 @@ const others = (right, cands) => { const out = []; cands.concat([right + 1, righ
 
 DSA.problem({
   num: 224,
+  full: {
+    text: [
+      'You get a string s that holds a calculation. Work out its value.',
+      'It is built from these parts:',
+      ['whole numbers with one or more digits, never with a sign inside', '"+" and "-" between two values', 'round brackets, which may stand inside each other; the part inside is worked out first', 'a "-" in front of the first value of the string or of a bracket, which turns its sign', 'spaces between the parts, which mean nothing'],
+      'There is no multiplication and no division. Without brackets, work from left to right.',
+      'The calculation is always correct, and two operators never follow each other directly. You may not use a ready-made function that runs text as code, such as eval.',
+    ],
+    input: [['s', 'string', 'the calculation']],
+    output: ['number', 'the value of the calculation'],
+    limits: ['1 ≤ s.length ≤ 3 × 10⁵', 's holds only digits, "+", "-", "(", ")" and spaces.', 'The answer and every number on the way fit in 32 bits with a sign.'],
+    fits: d => { const s = d.s; if (s.length < 1 || s.length > 300000 || !/^[\d+\-() ]+$/.test(s) || /\d +\d/.test(s)) return false; let t = s.replace(/ /g, ''), u; if (/[+-][+-]|\(\+|^\+|\d\(|\)[\d(]/.test(t)) return false; do { u = t; t = t.replace(/\(-?\d+([+-]\d+)*\)/g, '1'); } while (t !== u); return /^-?\d+([+-]\d+)*$/.test(t) && (s.match(/\d+/g) || []).reduce((x, y) => x + +y, 0) <= 2147483647; },
+    notes: [
+      'The bracket is 2 + 3 = 5. Then 7 − 5 = 2, and 2 + 10 = 12.',
+      '4 + 5 + 2 is 11, so the first bracket is 1 + 11 − 3 = 9. The second bracket is 6 + 8 = 14. Together that is 23.',
+      'The bracket is 3 − 12 = −9. The minus in front of it turns the sign, so the answer is 9.',
+    ],
+  },
   ask: 'Work out the value of a string such as "1 - (2 + 3)". It holds whole numbers, plus, minus, round brackets and spaces. A minus can also stand in front of a number or a bracket. Do not use eval.',
   signals: ['An expression must be worked out by hand, and it has brackets inside brackets.', 'Only plus and minus appear, so each number is added or subtracted once.'],
   hints: ['Without brackets you need only a running result and the sign in front of the next number. What do brackets add?', 'A bracket is a smaller expression of the same kind. Before you start it, you must remember the result so far and the sign in front of the bracket.', 'At an opening bracket, push result and sign on a stack and start again from 0. At a closing bracket, pop them: multiply by the sign, then add the old result.'],
@@ -115,6 +133,22 @@ DSA.problem({
 
 DSA.problem({
   num: 155,
+  full: {
+    text: [
+      'Write a class MinStack. It is a stack: values are put on the top, and only the top value can be read or taken off. The value that was put on last is the first one to be taken off.',
+      'It has one more method, getMin, which returns the smallest value that is in the stack at this moment. It does not change the stack.',
+      'Every method must take O(1) time, however many values the stack holds.',
+      'The same value may be in the stack more than once. pop, top and getMin are called only when the stack is not empty.',
+    ],
+    methods: [['MinStack()', 'makes an empty stack'], ['push(val)', 'puts val on the top; returns nothing'], ['pop()', 'takes the top value off; returns nothing'], ['top()', 'returns the top value and leaves it there'], ['getMin()', 'returns the smallest value in the stack and leaves it there']],
+    limits: ['−2³¹ ≤ val ≤ 2³¹ − 1', 'pop, top and getMin are never called on an empty stack.', 'At most 3 × 10⁴ calls are made.'],
+    fits: d => { let n = 0; return d.ops.length <= 30000 && d.ops.every(([m, v]) => { if (m === 'push') { n++; return Number.isInteger(v) && v >= -2147483648 && v <= 2147483647; } if (n < 1) return false; if (m === 'pop') n--; return m === 'pop' || m === 'top' || m === 'getMin'; }); },
+    notes: [
+      'With 5, 3 and 7 in the stack, the smallest is 3. The two pops take off 7 and 3. Only 5 is left, so it is the smallest value and also the top.',
+      'The smallest of −2, 0 and −3 is −3. The pop takes it off. Now 0 is on the top, and −2 is the smallest.',
+      'One of the two 2s is taken off, and the other one is still the smallest. After push(1), the smallest is 1.',
+    ],
+  },
   ask: 'Build a stack with push, pop and top, plus getMin, which returns the smallest value now in the stack. Every one of the four must take O(1) time.',
   signals: ['A stack must answer a question about all values inside it in O(1).', 'The answer must still be right after any number of pops.'],
   hints: ['One variable for the smallest value works until that value is popped. What would you need to know at that moment?', 'While a value sits on the stack, everything below it stays the same. So the smallest value from it down to the bottom never changes.', 'Store a pair with every push: the value, and the smaller of the value and the minimum stored just below. getMin reads the pair on top.'],
@@ -207,7 +241,24 @@ DSA.problem({
 
 DSA.problem({
   num: 649,
-  ask: 'A string of R (Radiant) and D (Dire) gives the order in which senators act, round after round. On his turn a senator removes one senator of the other party for good. Both play as well as they can. Which party remains?',
+  full: {
+    text: [
+      'Senators of two parties, Radiant and Dire, vote in rounds. The string senate shows them in their order: "R" is a senator of Radiant and "D" is one of Dire.',
+      ['In each round, the senators act one after the other, from the first to the last in the string.', 'On a turn, a senator removes one senator of the other party. It can be any one of them, before or after in the order.', 'A removed senator is out for the rest of the game and gets no more turns.', 'After the last senator, a new round starts with the senators who are left.'],
+      'The game ends when all senators who are left belong to one party. This party wins. Every senator makes the best choice for their own party.',
+      'Return the name of the party that wins. If there is only one party from the start, it wins at once.',
+    ],
+    input: [['senate', 'string', 'the senators in the order of their turns']],
+    output: ['string', '"Radiant" or "Dire"'],
+    limits: ['1 ≤ senate.length ≤ 10⁴', 'senate holds only the letters R and D.'],
+    fits: d => /^[RD]{1,10000}$/.test(d.senate),
+    notes: [
+      'The first R removes the D after it. The next D removes the second R before that one can act. The last D removes the first R. Only Dire is left.',
+      'R removes the first D. The second D is still there and removes R, so only Dire is left.',
+      'The first D removes the first R. The second R removes the second D. The third R removes the first D. Only Radiant is left.',
+    ],
+  },
+  ask: 'A string of R (Radiant) and D (Dire) gives the order in which senators act, round after round. On each turn, a senator removes one senator of the other party for good. Both play as well as they can. Which party remains?',
   signals: ['People act in a fixed order, round after round, and some drop out on the way.', 'After his turn, a person waits for the next round: the front of a line moves to the back.'],
   hints: ['A senator must remove one opponent. Which opponent is the most dangerous for his party right now?', 'It is the next opponent who would get a turn. Removing him stops one ban against your own party as early as possible.', 'Keep one queue of positions per party. Compare the two fronts. The smaller position acts first, removes the other, and goes to the back with n added.'],
   idea: 'Banning the next opponent in line is always best, because that opponent would act before any later one. So each step is a fight between the two fronts. The earlier position wins and gets a turn in the next round. Adding n to his position keeps the queues sorted by turn order.',
@@ -287,6 +338,21 @@ DSA.problem({
 
 DSA.problem({
   num: 933,
+  full: {
+    text: [
+      'Write a class that counts calls. Each call of ping has a time t in milliseconds.',
+      'ping(t) first records the new call. Then it returns how many recorded calls have a time from t − 3000 to t. Both ends count: a call at exactly t − 3000 is in, and the new call at t is in too. So the result is at least 1.',
+      'The times always grow: each t is bigger than the t of the call before.',
+    ],
+    methods: [['RecentCounter()', 'starts with no recorded calls'], ['ping(t)', 'records a call at time t and returns how many calls lie from t − 3000 to t']],
+    limits: ['1 ≤ t ≤ 10⁹', 'Each t is bigger than the one before.', 'At most 10⁴ calls of ping are made.'],
+    fits: d => d.ops.length <= 10000 && d.ops.every(([m, t], i) => m === 'ping' && Number.isInteger(t) && t >= 1 && t <= 1e9 && (i === 0 || t > d.ops[i - 1][1])),
+    notes: [
+      'At 3001 the range starts at 1, so the call at 1 still counts: 3. At 3002 it starts at 2, so 100, 3001 and 3002 count: 3. At 7000 every older call is out of the range.',
+      'At 3500 the range starts at 500, so all three calls count. At 3501 the call at 500 is out. At 5000 the range starts at 2000, so 2000, 3500, 3501 and 5000 count.',
+      'More than 3000 milliseconds lie between two calls, so each time only the new call counts.',
+    ],
+  },
   ask: 'Build a counter with one method, ping(t). It records a call at time t in milliseconds and returns how many calls happened from t − 3000 to t, both ends included. Each t is larger than the one before.',
   signals: ['Events arrive in time order and only the recent ones count.', 'What stops counting is always the oldest event: first in, first out.'],
   hints: ['Times only grow. If a call is too old for this ping, can it count for a later ping?', 'It cannot. So an old call can be thrown away for good, and the oldest calls are always the first to go.', 'Keep the times in a queue. Add t at the back. Remove from the front while the front is smaller than t − 3000. The answer is the size of the queue.'],
