@@ -438,7 +438,7 @@ DSA.problem({
     const nz = cnt => used.map(ch => cnt[ch]).sort((a, b) => a - b);
     sorted = [nz(c1), nz(c2)];
     const k = used.length;
-    s(9, `Both words use the same letters. Sort both count arrays: c1 gives ${sorted[0].join(', ')} and c2 gives ${sorted[1].join(', ')}.${k < 26 ? ' The zeros in front are not shown.' : ''}`, show(3, -1, -1, false, -1), [], { ask: { q: 'Both words use the same letters. Why sort the counts before comparing them?', right: 'Counts can move between letters', wrong: ['Sorting puts the letters in order', 'Counts must match letter by letter'] } });
+    s(9, `Both words use the same letters. Sort both count arrays: c1 gives ${sorted[0].join(', ')} and c2 gives ${sorted[1].join(', ')}.${k < 26 ? ' The zeros in front are not shown.' : ''}`, show(3, -1, -1, false, -1), []);
     for (let j = 0; j < k; j++) {
       const i = 26 - k + j, a = sorted[0][j], b = sorted[1][j];
       if (a !== b) {

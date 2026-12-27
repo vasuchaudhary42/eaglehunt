@@ -2,7 +2,7 @@
 (() => {
 DSA.think(239, [
   { at: 0, q: 'The front of the deque is the maximum. What are the values behind it for?', right: 'They can become the maximum when the front leaves', wrong: ['They are all the other values of the window', 'They are the maximums of earlier windows'], why: 'With only one stored maximum, you would search the whole window again each time it leaves. The deque keeps the next candidates ready.' },
-  { at: 5, visit: 5, q: 'Suppose −1 and −3 stand at the back when a 2 comes in. Both are removed. Why can neither be a later maximum?', right: 'The new value is bigger and leaves after them', wrong: ['They have already left the window', 'Each value can be the maximum of only one window'], why: 'Being older and smaller is a double loss. Each index is pushed once and removed at most once, so the inner loop costs O(n) in total.' },
+  { at: 5, visit: 2, q: 'Suppose 4 and 2 stand at the back when a 6 comes in. Both are removed. Why can neither be a later maximum?', right: 'The new value is bigger and leaves after them', wrong: ['They have already left the window', 'Each value can be the maximum of only one window'], why: 'Being older and smaller is a double loss. Each index is pushed once and removed at most once, so the inner loop costs O(n) in total.' },
   { at: 'end', q: 'The test for the front uses < instead of <=. What does [3, 1, 1] with k = 2 return?', right: '[3, 3]: the 3 leaves too late', wrong: ['[3, 1]: the front leaves in time', '[3]: the last window is not written'], why: 'The window that ends at i starts at i − k + 1. So index i − k is already outside and must go.', proof: { swap: ['dq[head] <= i - k', 'dq[head] < i - k'], run: f => f([3, 1, 1], 2), gives: [3, 3] } },
 ]);
 DSA.think(643, [

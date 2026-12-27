@@ -12,7 +12,7 @@ DSA.think(49, [
 ]);
 DSA.think(128, [
   { at: 0, q: 'Sorting is too slow here. What does the set give us in place of a sorted order?', right: 'An O(1) answer to "does the next number exist?"', wrong: ['A loop over the numbers from the smallest to the largest', 'The smallest number in O(1)'], why: 'A run needs only neighbours, not the full order. A JavaScript Set walks in the order of insertion, so nothing is sorted.' },
-  { at: 4, visit: 2, q: 'If x − 1 is in the set, x is skipped. Why is no run lost?', right: 'The run through x is counted when the loop meets its start', wrong: ['The run through x was already counted earlier', 'A run through x cannot be the longest'], why: 'The start may come before or after x in the set. That does not matter: every run has one start, so it is counted once.' },
+  { at: 4, visit: 2, q: 'If x − 1 is in the set, x is skipped. Why is no run lost?', right: 'The run through x is counted when the loop meets its start', wrong: ['The start of a run always stands before x in the array', 'A run through x cannot be the longest'], why: 'The start may come before or after x in the set. That does not matter: every run has one start, so it is counted once.' },
   { at: 'end', q: 'Someone skips x when x + 1 exists, not x − 1. What does [1, 2, 3] return?', right: '1', wrong: ['3, counted from the other end', '0'], why: 'Only the 3 is kept now, and the loop counts upward from it. The start test and the direction of the count must fit together.', proof: { swap: ['s.has(x - 1)', 's.has(x + 1)'], run: f => f([1, 2, 3]), gives: 1 } },
 ]);
 DSA.think(217, [

@@ -63,7 +63,7 @@ DSA.problem({
     for (let i = 0; i < k; i++) sum += a[i];
     best = sum;
     s(3, k === 1 ? `k is 1, so the first window is the single value ${a[0]}: sum = ${sum}.` : `Add the first ${k} values: ${a.slice(0, k).map(n).join(' + ')} = ${sum}. This is the first window.`, show(k - 1, -1), [['k', k], ['sum', sum]]);
-    s(4, `It is the only window seen so far, so best = ${best}. Sums are compared, because every window has the same length.`, show(k - 1, -1), [['sum', sum], ['best', best]]);
+    s(4, `It is the only window seen so far, so best = ${best}. best holds a sum, not an average.`, show(k - 1, -1), [['sum', sum], ['best', best]]);
     for (let i = k; i < a.length; i++) {
       const old = sum; sum += a[i] - a[i - k];
       s(6, `${a[i]} comes in and ${a[i - k]} goes out: ${n(old)} + ${n(a[i])} − ${n(a[i - k])} = ${sum}.`, show(i, i - k), [['i', i], ['sum', sum], ['best', best]],
