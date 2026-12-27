@@ -14,7 +14,7 @@ DSA.problem({
   steps: ['Make an empty stack and a table from each closing bracket to its opening bracket.', 'For an opening bracket: push it.', 'For a closing bracket: pop the top. If it is not the matching opening bracket, return false.', 'After the last character, return true only if the stack is empty.'],
   key: 'The bracket opened last must be closed first. That is a stack.',
   recap: ['Opening bracket: put it on the stack.', 'Closing bracket: take the top off. It must be the matching opening bracket, otherwise return false.', 'At the end: the stack must be empty.'],
-  cx: 'O(n) time, O(n) space for the stack.',
+  cx: 'O(n) time: each bracket is pushed once and popped at most once. O(n) space for the stack, when every bracket opens.',
   traps: ['Returning true without checking that the stack is empty. "((" has no wrong pair but is not valid.', 'A closing bracket when the stack is empty, as in ")(". In many languages that pop crashes, so check for empty first. Here pop gives undefined, which matches nothing.', 'Counting each kind of bracket. "([)]" has equal counts but the order is wrong.'],
   follow: 'With only one kind of bracket, a counter is enough: add 1 to open, subtract 1 to close, never go below 0. That uses O(1) space.',
 });
@@ -29,7 +29,7 @@ DSA.problem({
   steps: ['Split the path at "/".', 'Skip a piece that is empty or is ".".', 'For "..", pop the stack if it has anything.', 'Push any other piece: it is a folder name.', 'Return "/" followed by the stack joined with "/".'],
   key: 'Folder names go on a stack. Two dots take the last one off.',
   recap: ['Split the path at the slashes: look at each piece.', 'Empty piece or one dot: ignore it.', 'Two dots: go up, so take the top folder off, if there is one.', 'Any other piece: it is a folder, so push it. Join them all with slashes at the end.'],
-  cx: 'O(n) time, O(n) space. n is the length of the path.',
+  cx: 'O(n) time for a path of length n: cutting reads each character once, and each piece is pushed or popped at most once. O(n) space for the pieces and the stack.',
   traps: ['Treating "..." as a command. Only "." and ".." are special. Three dots are a normal name.', 'Going above the root. "/../" must stay "/". In JavaScript, pop on an empty array is safe; in other languages check first.', 'Forgetting the first slash when the stack is empty. The answer for the root is "/", not an empty string.'],
   follow: 'They may ask for a relative path, which does not start at the root. Then ".." on an empty stack cannot be dropped: you must keep it in the answer.',
   fn: 'simplifyPath',
@@ -61,18 +61,18 @@ DSA.problem({
     return p.length > 1 ? p.slice(0, -1) : p;
   },
   run(d) {
-    const parts = d.path.split('/'), F = [], s = rec(F), st = []; let asked = 0;
+    const parts = d.path.split('/'), F = [], s = rec(F), st = []; let asked = 0, ups = 0, dots = 0;
     const cells = parts.map(p => (p === '' ? '""' : p));
     const show = i => [A('pieces of the path, cut at each "/"', cells, { cls: x => (x === i ? 'on' : x < i ? 'pre' : ''), ptrs: i >= 0 && i < parts.length ? [{ n: 'part', i, c: 'p1' }] : [] }), L('stack of folder names', st, 'stack')];
     s(2, `The path is "${d.path}". The stack will hold the folders from the root down to where we are.`, show(-1), []);
     s(3, `Cutting at each "/" gives ${parts.length} pieces. A piece is empty where two slashes touch, and at the start or the end.`, show(-1), []);
     for (let i = 0; i < parts.length; i++) {
       const part = parts[i];
-      if (part === '' || part === '.') { s(4, part === '' ? `Piece ${i} is empty. Skip it.` : `Piece ${i} is ".", which means "this folder". Skip it.`, show(i), [['part', cells[i]]]); continue; }
+      if (part === '' || part === '.') { s(4, part === '' ? `Piece ${i} is empty. Skip it.` : `Piece ${i} is ".", which means "this folder". Skip it.`, show(i), [['part', cells[i]]], part === '.' && !dots++ ? { ask: { q: `The piece is ".". The top of the stack is ${st.length ? `"${st[st.length - 1]}"` : 'empty'}. What happens?`, right: 'Skip it', wrong: ['Pop the top folder', 'Push it as a folder name'] } } : {}); continue; }
       const opts = ['Push it as a folder name', 'Pop the top folder', 'Skip it'];
       if (part === '..') {
         const top = st.pop();
-        s(5, top === undefined ? 'Piece ".." means go up, but we are at the root already. The stack stays empty.' : `Piece ".." means go up one folder. Pop "${top}".`, show(i), [['part', part]], top === undefined ? {} : { ask: { q: `The piece is "..". The top of the stack is "${top}". What happens?`, right: opts[1], wrong: [opts[0], opts[2]] } });
+        s(5, top === undefined ? 'Piece ".." means go up, but we are at the root already. The stack stays empty.' : `Piece ".." means go up one folder. Pop "${top}".`, show(i), [['part', part]], top === undefined || !ups++ ? {} : { ask: { q: `The piece is "..". The top of the stack is "${top}". What happens?`, right: opts[1], wrong: [opts[0], opts[2]] } });
       } else {
         st.push(part);
         s(6, `"${part}" is a folder name${part === '...' ? ' (three dots are not special)' : ''}. Push it: we are one folder deeper.`, show(i), [['part', part]], asked++ < 1 ? { ask: { q: `The piece is "${part}". What happens?`, right: opts[0], wrong: [opts[1], opts[2]] } } : {});
@@ -93,7 +93,7 @@ DSA.problem({
   steps: ['Keep cur (the text of the group being built), num (the number being read) and a stack.', 'Digit: num = num × 10 + digit.', 'Opening bracket: push [cur, num], then reset cur to empty and num to 0.', 'Closing bracket: pop [prev, k] and set cur = prev + cur repeated k times.', 'Letter: add it to cur.', 'At the end, cur is the answer.'],
   key: 'An opening bracket pauses the text you are building. The closing bracket brings it back.',
   recap: ['Digit: build the repeat number.', 'Opening bracket: push the text so far and the number, then start with an empty text.', 'Closing bracket: repeat the inner text, and put it behind the saved text.', 'Letter: add it to the current text.'],
-  cx: 'O(length of the answer) time and space. The answer can be much longer than the input.',
+  cx: 'About O(n + m) time for an input of length n and an answer of length m. Most of the work is writing the repeated text, and m can be much bigger than n. O(n + m) space for the text and the paused groups.',
   traps: ['Reading a number as one digit. "12[a]" needs num = num × 10 + digit.', 'Forgetting to reset num after the push. The next group would start with the old number.', 'Saving only the count. The text before the bracket is lost when cur is reset.'],
   follow: 'The same answer can be written with recursion: a function decodes one group and calls itself at each opening bracket. The call stack then does the work of this stack.',
   fn: 'decodeString',
@@ -121,7 +121,7 @@ DSA.problem({
   // Slow and independent: find a group with no bracket inside it, write it out, and scan again from the start.
   brute: d => { let t = d.s; const re = /(\d+)\[([a-z]*)\]/; while (re.test(t)) t = t.replace(re, (m, k, w) => w.repeat(Number(k))); return t; },
   run(d) {
-    const str = d.s, F = [], s = rec(F), st = []; let cur = '', num = 0;
+    const str = d.s, F = [], s = rec(F), st = []; let cur = '', num = 0, shut = 0;
     const show = i => [A('s', str.split(''), { cls: x => (x === i ? 'on' : x < i ? 'pre' : ''), ptrs: i >= 0 && i < str.length ? [{ n: 'c', i, c: 'p1' }] : [] }), L('stack of paused groups (text before, count)', st.map(([p, k]) => `${qt(p)} × ${k}`), 'stack'), L('cur, the text of the open group', [qt(cur)])];
     const vars = () => [['cur', qt(cur)], ['num', num]];
     s(3, 'cur is the text being built. num is the number being read. The stack will hold the groups that are paused.', show(-1), vars());
@@ -132,13 +132,13 @@ DSA.problem({
         s(5, old ? `Digit ${c} continues the number: ${old} × 10 + ${c} = ${num}.` : `Digit ${c}: num = ${num}. It is the count for the next group.`, show(i), vars());
       } else if (c === '[') {
         st.push([cur, num]); const sp = cur, sk = num; cur = ''; num = 0;
-        s(8, `A group opens. Save the text so far, ${qt(sp)}, with the count ${sk}. Then start the inner group with empty text.`, show(i), vars());
+        s(8, `A group opens. Save the text so far, ${qt(sp)}, with the count ${sk}. Then start the inner group with empty text.`, show(i), vars(), sp ? { ask: { q: `A group opens. cur is ${qt(sp)} and num is ${sk}. What must be saved?`, right: 'Both, the text and the count', wrong: ['Only the count, the text stays in cur', 'Only the text, the count is used right away'] } } : {});
       } else if (c === ']') {
         const [prev, k] = st.pop(), inner = cur, done = prev + inner.repeat(k);
         const wrong = [...new Set([inner.repeat(k), prev + inner, inner, done + (inner || 'a')])].filter(w => w !== done).slice(0, 2).map(qt);
         s(10, `The group closes. Pop the top: ${prev ? 'the text before it was ' + qt(prev) : 'no text was before it'}, and its count is ${k}.`, show(i), vars().concat([['prev', qt(prev)], ['k', k]]));
         cur = done;
-        s(11, `Repeat ${qt(inner)} ${k} time${k === 1 ? '' : 's'}${prev ? ' and put it after ' + qt(prev) : ''}. cur is now ${qt(cur)}.`, show(i), vars().concat([['prev', qt(prev)], ['k', k]]), done.length <= 22 ? { ask: { q: `cur is ${qt(inner)}. The popped text is ${qt(prev)} and the count is ${k}. What is cur after this line?`, right: qt(done), wrong } } : {});
+        s(11, `Repeat ${qt(inner)} ${k} time${k === 1 ? '' : 's'}${prev ? ' and put it after ' + qt(prev) : ''}. cur is now ${qt(cur)}.`, show(i), vars().concat([['prev', qt(prev)], ['k', k]]), done.length <= 22 && shut++ ? { ask: { q: `cur is ${qt(inner)}. The popped text is ${qt(prev)} and the count is ${k}. What is cur after this line?`, right: qt(done), wrong } } : {});
       } else {
         cur += c;
         s(12, `"${c}" is a letter. Add it to cur: ${qt(cur)}.`, show(i), vars());
@@ -195,7 +195,7 @@ DSA.problem({
     }
   },
   run(d) {
-    const as = d.a, F = [], s = rec(F), st = [], gone = {}; let calm = 0;
+    const as = d.a, F = [], s = rec(F), st = [], gone = {}; let calm = 0, wins = 0;
     const o = ['The top explodes', 'The new one explodes', 'Both explode', 'They never meet'];
     const dir = v => (v > 0 ? 'right' : 'left');
     const ask = (w, a, t) => ({ ask: { q: `The new one is ${a} and moves ${dir(a)}. The top of the stack is ${t} and moves ${dir(t)}. What happens?`, right: o[w], wrong: o.filter((x, k) => k !== w) } });
@@ -205,7 +205,7 @@ DSA.problem({
       const a = as[i]; let alive = true, fought = false;
       while (alive && a < 0 && st.length && as[st[st.length - 1]] > 0) {
         const ti = st[st.length - 1], top = as[ti]; fought = true;
-        if (top < -a) { st.pop(); gone[ti] = 1; s(7, `They meet. Top ${top} is smaller than ${-a}, the size of ${a}. So ${top} explodes: pop it. ${a} keeps moving left.`, show(i), [['a', a], ['top', top], ['alive', alive]], ask(0, a, top)); }
+        if (top < -a) { st.pop(); gone[ti] = 1; s(7, `They meet. Top ${top} is smaller than ${-a}, the size of ${a}. So ${top} explodes: pop it. ${a} keeps moving left.`, show(i), [['a', a], ['top', top], ['alive', alive]], wins++ ? ask(0, a, top) : {}); }
         else if (top === -a) { st.pop(); gone[ti] = 1; gone[i] = 1; alive = false; s(10, `They meet. ${top} and ${a} have the same size. Both explode: pop ${top}, and ${a} is not alive.`, show(i), [['a', a], ['top', top], ['alive', alive]], ask(2, a, top)); }
         else { gone[i] = 1; alive = false; s(10, `They meet. Top ${top} is bigger than ${-a}, the size of ${a}. So ${a} explodes. The stack does not change.`, show(i), [['a', a], ['top', top], ['alive', alive]], ask(1, a, top)); }
       }
@@ -231,7 +231,7 @@ DSA.problem({
   steps: ['Make an empty stack.', 'For a letter: push it.', 'For a star: pop the top.', 'Join the stack into a string.'],
   key: 'A star deletes the letter just before it. That is the top of a stack.',
   recap: ['Letter: put it on the stack.', 'Star: take the top letter off.', 'At the end: join the stack from bottom to top.'],
-  cx: 'O(n) time, O(n) space.',
+  cx: 'O(n) time: each letter is pushed once and popped at most once. O(n) space for the stack.',
   traps: ['Deleting from the string itself at each star. Each delete copies the string, so the total is O(n²).', 'Scanning left from each star to find a letter. With many stars that is also O(n²).'],
   follow: 'Backspace String Compare (844) uses the same idea on two strings. For O(1) space there, read both from the right and count the backspaces to skip.',
   fn: 'removeStars',
@@ -264,7 +264,7 @@ DSA.problem({
         s(4, top === null ? 'A star, but no letter is left to remove.' : `A star. The nearest letter still kept is "${top}" from index ${ti}, the top of the stack. Pop it.`, show(i), [['c', c]], top === null || asked++ >= 3 ? {} : { ask: { q: `The star at index ${i} arrives. What does it remove?`, right: `The top of the stack, "${top}" from index ${ti}`, wrong } });
       } else {
         st.push(i);
-        s(5, `"${c}" is a letter. Push it. A later star may still remove it.`, show(i), [['c', c]]);
+        s(5, `"${c}" at index ${i} is a letter. Push it: the stack now spells "${st.map(x => str[x]).join('')}".`, show(i), [['i', i], ['c', c]]);
       }
     }
     const res = st.map(x => str[x]).join('');
@@ -318,7 +318,7 @@ DSA.problem({
     return String(best);
   },
   run(d) {
-    const num = d.num, F = [], s = rec(F), st = [], gone = {}; let k = d.k;
+    const num = d.num, F = [], s = rec(F), st = [], gone = {}; let k = d.k, pops = 0;
     const show = i => [A('num', num.split(''), { cls: x => (x === i ? 'on' : gone[x] ? 'bad' : st.includes(x) ? 'sel' : ''), ptrs: i >= 0 && i < num.length ? [{ n: 'c', i, c: 'p1' }] : [] }), L('stack of digits kept so far', st.map(x => num[x]), 'stack')];
     s(2, `Remove ${k} digit${k === 1 ? '' : 's'} from "${num}". The stack holds the digits kept so far. A bigger digit before a smaller one should go.`, show(-1), [['k', k]]);
     for (let i = 0; i < num.length; i++) {
@@ -328,11 +328,12 @@ DSA.problem({
         ask = { ask: { q: `Digit ${c} arrives. The top of the stack is ${t} and k = ${k}. What happens first?`, right: pop ? `Pop ${t}` : `Push ${c}, no pop`, wrong: [pop ? `Push ${c}, no pop` : `Pop ${t}`] } };
       }
       while (k > 0 && st.length && num[st[st.length - 1]] > c) {
-        const ti = st.pop(), t = num[ti]; gone[ti] = 1; k--;
+        const ti = st.pop(), t = num[ti]; gone[ti] = 1; k--; if (!pops++) ask = {};
         s(6, `${t} at index ${ti} is bigger than ${c} and stands before it. Remove it, so a smaller digit takes an earlier place. k is now ${k}.`, show(i), [['c', c], ['k', k]], ask); ask = {};
       }
       const t = st.length ? num[st[st.length - 1]] : null;
       const why = t === null ? 'The stack is empty.' : t > c ? `${t} is bigger than ${c}, but k is 0: no removal is left.` : `The top ${t} is not bigger than ${c}, so nothing is popped.`;
+      if (t !== null && t > c) ask = { ask: { q: `The top is ${t}, the new digit is ${c}, and k = 0. What happens?`, right: `Push ${c}: no removal is left`, wrong: [`Pop ${t}, because it is bigger`, 'Stop the loop, the other digits are not needed'] } };
       st.push(i);
       s(8, `${why} Push ${c}.`, show(i), [['c', c], ['k', k]], ask);
     }
