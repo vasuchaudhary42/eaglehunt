@@ -19,7 +19,7 @@ DSA.problem({
   steps: ['Set take = 0 and skip = 0.', 'For each house with money x, the new take is the old skip + x.', 'The new skip is the larger of the old take and the old skip.', 'Update both at the same time, from the old values.', 'Return the larger of take and skip.'],
   key: 'At each house: rob it and skip the one before, or skip it and keep the best so far.',
   recap: ['Keep two numbers: best if the last house was robbed, best if it was skipped.', 'Rob this house: its money plus the old "skipped" number.', 'Skip this house: the larger of both old numbers.', 'At the end: return the larger one.'],
-  cx: 'O(n) time, O(1) space.',
+  cx: 'O(n) time: each house is looked at once. O(1) space: only take and skip are kept, whatever the number of houses.',
   traps: ['Updating take first and then using the new take to compute skip. Both must come from the old values.', 'Taking every second house. With 2, 1, 1, 2 the best plan is the first and the last house.', 'Returning take at the end. The best plan may skip the last house, so return the larger of take and skip.'],
   follow: 'House Robber II (213) puts the houses in a circle. Run this method twice: once without the first house and once without the last.',
 });
@@ -34,7 +34,7 @@ DSA.problem({
   steps: ['State: dp[i] is the number of ways to cover a 2 × i board completely.', 'Transition: dp[i] = 2 × dp[i − 1] + dp[i − 3], taken modulo 1 000 000 007.', 'Base cases: dp[0] = 1 for the empty board, dp[1] = 1 and dp[2] = 2.', 'Order: fill i from 3 up to n, because each cell reads smaller cells only.', 'Answer: dp[n].'],
   key: 'The formula is: two times the count before, plus the count three before.',
   recap: ['Know the first values: 1 way for width 0, 1 way for width 1, 2 ways for width 2.', 'Each next width: 2 times the last value, plus the value three widths before.', 'Why it works: the last block is one standing domino, two flat ones, or a wider block with a tromino at each side. Adding these up gives the formula.', 'Use the remainder of 1 000 000 007: the numbers get very large.'],
-  cx: 'O(n) time. O(n) space for the table, or O(1) if you keep only the last three values.',
+  cx: 'O(n) time: each width is one small sum. O(n) space for the table, or O(1) if you keep only the last three values.',
   traps: ['Forgetting the modulo inside the loop. The counts soon grow past what a JavaScript number holds exactly.', 'Counting only one tromino direction. An L piece and its mirror image give two different endings.', 'Setting dp[0] = 0. The empty board has exactly one tiling: place nothing.'],
   follow: 'Another well-known version keeps two states per column: fully covered, and covered with one square sticking out. It is easier to derive and gives the same numbers.',
   fn: 'numTilings',
@@ -49,7 +49,7 @@ DSA.problem({
     '}',
   ],
   call: (f, d) => f(d.n),
-  presets: [{ n: 5 }, { n: 3 }, { n: 8 }],
+  presets: [{ n: 7 }, { n: 3 }, { n: 1 }],
   gen: () => ({ n: Math.random() < 0.6 ? 1 + Math.floor(Math.random() * 9) : 10 + Math.floor(Math.random() * 15) }),
   tests: [[{ n: 1 }, 1], [{ n: 2 }, 2], [{ n: 3 }, 5], [{ n: 4 }, 11], [{ n: 30 }, 312342182]],
   // Small boards: place pieces one by one and count the full boards. Larger boards: a different DP with two
@@ -81,7 +81,7 @@ DSA.problem({
   },
   run(d) {
     const n = d.n, MOD = 1e9 + 7, dp = [1, 1, 2], F = [], s = rec(F);
-    const show = (i, done) => [strip('dp[i] = ways to cover a 2 × i board', dp, x => (done ? (x === n ? 'hit' : '') : x === i ? 'on' : i >= 3 && x === i - 1 ? 'sel' : i >= 3 && x === i - 3 ? 'r2' : ''))];
+    const show = (i, done) => [strip('dp[i] = ways to cover a 2 × i board', dp, x => (done ? (x === n ? 'hit' : '') : x === i ? 'on' : i >= 3 && x === i - 1 ? 'sel' : i >= 3 && x === i - 3 ? 'r2' : ''))].concat(i >= 3 && i <= 9 ? [L(`the same ${dp[i]} tilings, sorted by the width of their last block`, dp.slice(0, i).map((v, k) => (i - k < 3 ? `${i - k} wide: ${v}` : `${i - k} wide: 2 × ${v}`)).reverse())] : []);
     s(3, 'State: dp[i] is the number of ways to cover a 2 × i board. Base cases: dp[0] = 1 (place nothing), dp[1] = 1 and dp[2] = 2.', show(-1), [['n', n]]);
     for (let i = 3; i <= n; i++) {
       const raw = 2 * dp[i - 1] + dp[i - 3], v = raw % MOD;
@@ -103,7 +103,7 @@ DSA.problem({
   steps: ['State: dp[d] is the lowest cost that covers every travel day from day 1 to day d.', 'Transition, no trip on day d: dp[d] = dp[d − 1].', 'Transition, trip on day d: the smallest of dp[d − 1] + day price, dp[d − 7] + week price and dp[d − 30] + month price.', 'Base case: dp[0] = 0. An index below 0 also means day 0.', 'Order: d from 1 up to the last travel day. Answer: dp of the last travel day.'],
   key: 'For each travel day, try the three passes that could end today.',
   recap: ['Go through the calendar: from day 1 to the last travel day.', 'No trip today: the cost is the same as yesterday.', 'Trip today: compare a 1-day, 7-day and 30-day pass. Each adds its price to the cost before it began.', 'Keep the cheapest: the last day has the answer.'],
-  cx: 'O(D) time and space, where D is the last travel day. D is at most 365.',
+  cx: 'O(D) time and space, where D is the last travel day: one cell for each day, and three passes to compare in it.',
   traps: ['Reading dp[d − 7] when d is smaller than 7. Clamp the index at 0.', 'Paying on days with no trip. On those days copy dp[d − 1].', 'Assuming a longer pass always costs more. A 30-day pass can be cheaper than a 7-day pass, so always try all three.'],
   follow: 'A second version loops over the travel days only, with two pointers that trail 7 and 30 days behind. It takes O(n) for n travel days and does not depend on the length of the year.',
   fn: 'mincostTickets',
@@ -159,7 +159,7 @@ DSA.problem({
   steps: ['State: the Tribonacci number at index i.', 'Transition: it is the sum of the numbers at i − 1, i − 2 and i − 3.', 'Base cases: indexes 0, 1 and 2 hold 0, 1 and 1. Return them directly for a small n.', 'Order: i from 3 up to n. Keep a, b, c as the last three numbers and shift them each round.', 'Answer: c, the newest number.'],
   key: 'Each number is the sum of the three before it.',
   recap: ['Start with 0, 1, 1: return these directly for a small n.', 'Add the last three numbers: this is the next one.', 'Shift: drop the oldest number. Repeat until n.'],
-  cx: 'O(n) time, O(1) space.',
+  cx: 'O(n) time: one addition step for each index. O(1) space: only the last three numbers are kept.',
   traps: ['Plain recursion without a memo repeats the same work and takes exponential time.', 'Missing the small cases: n = 0 gives 0, but n = 1 and n = 2 both give 1.', 'Updating a, b and c one after another in the wrong order, so a new value is used too early.'],
   follow: 'How would you reach O(log n)? Raise a 3 × 3 matrix to a power by repeated squaring. Here n is at most 37, so the loop is enough.',
   fn: 'tribonacci',
@@ -175,7 +175,7 @@ DSA.problem({
     '}',
   ],
   call: (f, d) => f(d.n),
-  presets: [{ n: 6 }, { n: 10 }, { n: 2 }],
+  presets: [{ n: 7 }, { n: 2 }, { n: 0 }],
   gen: () => ({ n: Math.random() < 0.6 ? Math.floor(Math.random() * 10) : 10 + Math.floor(Math.random() * 18) }),
   tests: [[{ n: 0 }, 0], [{ n: 1 }, 1], [{ n: 2 }, 1], [{ n: 3 }, 2], [{ n: 4 }, 4], [{ n: 25 }, 1389537], [{ n: 37 }, 2082876103]],
   // Independent: top-down recursion straight from the definition, with a memo so that n = 37 finishes.
@@ -208,7 +208,7 @@ DSA.problem({
   steps: ['Set prev = 1 and cur = 1: one way to stand on step 0 and one way to reach step 1.', 'For i from 2 to n, the count for step i is prev + cur.', 'Shift: prev takes the old cur, and cur takes the new count.', 'Return cur.'],
   key: 'The last move is one step or two, so add the ways of the two steps before.',
   recap: ['Start: there is 1 way for step 0 and 1 way for step 1.', 'Each next step: ways of the step before plus ways of the one before that.', 'Keep only two numbers: older values are never used again.'],
-  cx: 'O(n) time, O(1) space.',
+  cx: 'O(n) time: one addition for each step. O(1) space: only the last two counts are kept.',
   traps: ['Plain recursion without a memo takes exponential time. It is far too slow for n = 45.', 'Wrong base values. There is 1 way for 1 step and there are 2 ways for 2 steps.', 'Counting moves instead of ways. The question asks how many different orders of moves exist.'],
   follow: 'If moves of 1 to k steps are allowed, add the last k counts. With a price on each step it becomes 746 Min Cost Climbing Stairs: replace the sum by a minimum.',
   fn: 'climbStairs',
@@ -222,7 +222,7 @@ DSA.problem({
     '}',
   ],
   call: (f, d) => f(d.n),
-  presets: [{ n: 5 }, { n: 8 }, { n: 1 }],
+  presets: [{ n: 6 }, { n: 3 }, { n: 1 }],
   gen: () => ({ n: Math.random() < 0.6 ? 1 + Math.floor(Math.random() * 9) : 10 + Math.floor(Math.random() * 20) }),
   tests: [[{ n: 1 }, 1], [{ n: 2 }, 2], [{ n: 3 }, 3], [{ n: 5 }, 8], [{ n: 45 }, 1836311903]],
   // Independent: choose how many 2-step moves there are (k), then count the orders: C(n − k, k).
@@ -252,7 +252,7 @@ DSA.problem({
   steps: ['prev and cur hold the ways for the two shorter prefixes. Both start at 1: the empty prefix has one decoding.', 'For each new digit, start ways at 0.', 'If the digit is not 0, add cur.', 'If the last two digits form a number from 10 to 26, add prev.', 'Shift: prev = cur and cur = ways. Return cur at the end.'],
   key: 'The last letter comes from one digit or from two digits. Add both ways.',
   recap: ['Start: an empty text has 1 way.', 'Last digit is not 0: add the ways of the text without this digit.', 'Last two digits are 10 to 26: add the ways of the text without these two.', 'Neither is possible: there are 0 ways.'],
-  cx: 'O(n) time, O(1) space.',
+  cx: 'O(n) time: two checks for each digit. O(1) space: only the last two counts are kept.',
   traps: ['Treating 0 as a letter. "0" alone is not valid, and "06" is not the same as "6".', 'Accepting every pair below 27. A pair such as "05" starts with 0 and is not valid.', 'Starting the count for the empty prefix at 0. Then a first pair such as "12" is never counted.'],
   follow: '639 Decode Ways II adds a "*" that can be any digit from 1 to 9. The shape stays the same, but each choice is multiplied by the number of digits the star can stand for.',
   fn: 'numDecodings',
@@ -310,7 +310,7 @@ DSA.problem({
   steps: ['If there is one house, return its money.', 'Write the row method for a range lo..hi: take and skip start at 0.', 'For each house in the range: the new take is the old skip plus its money, the new skip is the larger old value.', 'Run it on houses 0 to n − 2, and again on houses 1 to n − 1.', 'Return the larger of the two results.'],
   key: 'First and last house are neighbours, so at least one of them stays out. Solve two rows.',
   recap: ['Only one house: return its money.', 'Leave out the last house: solve the normal House Robber.', 'Leave out the first house: solve it again.', 'Return the larger result: every allowed plan is in one of the two.'],
-  cx: 'O(n) time for the two passes, O(1) space.',
+  cx: 'O(n) time: two passes over the houses. O(1) space: each pass keeps only take and skip.',
   traps: ['One house only: both ranges are empty and the answer would be 0. Return that house directly.', 'Running the row method once on all houses. It can take the first and the last house together. With 2, 3, 2 it gives 4, but the answer is 3.', 'Removing both the first and the last house in one run. That loses the plans which use one of them.'],
   follow: 'House Robber III (337) puts the houses in a binary tree. Each node returns two numbers: the best with that node and the best without it.',
   fn: 'rob',
