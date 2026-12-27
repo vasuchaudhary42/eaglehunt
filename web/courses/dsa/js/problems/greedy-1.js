@@ -4,9 +4,28 @@
 const plural = (n, w) => `${n} ${w}${n === 1 ? '' : 's'}`;
 const copies = n => `${n} ${n === 1 ? 'copy' : 'copies'}`;
 
+// Used by the fits tests: do the inputs keep the limits of the statement?
+const ints = (q, lo, hi) => q.every(v => Number.isInteger(v) && v >= lo && v <= hi);
+
 // ---- Problems that reuse an existing animation: text only, the code comes from the animation.
 DSA.problem({
   num: 55, anim: 'jump',
+  full: {
+    text: [
+      'You get an array of whole numbers, none of them negative. You stand on index 0 and move to the right by jumping.',
+      'The value at your index is the longest jump you may take from there. A shorter jump is always allowed. From index i with the value 3 you may land on i + 1, i + 2 or i + 3. From a value of 0 you cannot jump at all.',
+      'Return true if you can get to the last index in some way, and false if you cannot. If the array has only one value, you already stand on the last index.',
+    ],
+    input: [['nums', 'number[]', 'the longest jump allowed from each index']],
+    output: ['boolean', 'true if the last index can be reached'],
+    limits: ['1 ≤ nums.length ≤ 10⁴', '0 ≤ nums[i] ≤ 10⁵'],
+    fits: d => d.a.length >= 1 && d.a.length <= 1e4 && ints(d.a, 0, 1e5),
+    notes: [
+      'Jump 2 steps from index 0 to index 2. The value there is 3, and 3 steps lead to index 5, the last one.',
+      'You can get to the indexes 1 and 2, but not further. Index 1 allows one step, to index 2, and the value at index 2 is 0.',
+      'The first index is also the last one, so no jump is needed.',
+    ],
+  },
   ask: 'Each value of an array is the longest jump you may take from that index. You start at index 0. Say whether you can get to the last index.',
   signals: ['Each position gives a maximum step, and you may take any shorter step too.', 'They ask only "can you get there", not how.'],
   hints: ['If you can stand on index 5, can you also stand on every index before it?', 'Yes, because shorter jumps are allowed. So one number is enough: the furthest index you can get to so far.', 'Walk left to right. If i is beyond reach, return false. Otherwise raise reach to i + a[i] when that is larger.'],
@@ -20,7 +39,23 @@ DSA.problem({
 });
 DSA.problem({
   num: 134, anim: 'gas',
-  ask: 'Gas stations stand on a circle. Station i gives gas[i] and the drive to the next station costs cost[i]. Find the station where you can start with an empty tank and drive the full circle, or return −1.',
+  full: {
+    text: [
+      'There are n gas stations on a round road, numbered from 0 to n − 1. At station i you can fill in gas[i] units. The drive from station i to the next one uses cost[i] units. After station n − 1 comes station 0 again.',
+      'You choose one station as the start and begin there with an empty tank. At every station, the start too, you first take all its gas. Then you drive on. The tank has no size limit. You can drive to the next station when the gas in the tank is at least the cost; arriving with exactly 0 is fine.',
+      'Return the number of a station from which you can drive once around the whole circle and come back to it. If no station works, return −1. If several stations work, return the smallest number.',
+    ],
+    input: [['gas', 'number[]', 'the gas you get at each station'], ['cost', 'number[]', 'the gas needed from each station to the next one']],
+    output: ['number', 'the number of the station to start from, or −1'],
+    limits: ['1 ≤ n ≤ 10⁵, and both arrays have length n.', '0 ≤ gas[i], cost[i] ≤ 10⁴'],
+    fits: d => d.g.length >= 1 && d.g.length <= 1e5 && d.c.length === d.g.length && ints(d.g.concat(d.c), 0, 1e4),
+    notes: [
+      'From station 3, the gas left after each drive is 3, 1, 3, 5, 4 and 1. It is never below 0. Station 5 works too, but 3 is smaller. The stations 0, 1, 2 and 4 all fail.',
+      'All stations together give 3 + 1 + 2 = 6 units, but the circle costs 2 + 3 + 3 = 8. So no start can work.',
+      'There is one station. It gives 4 units, and the drive around the circle back to it costs 4.',
+    ],
+  },
+  ask: 'Gas stations stand on a circle. Station i gives gas[i] and the drive to the next station costs cost[i]. Find a station where you can start with an empty tank and drive the full circle. Return the smallest such number, or −1.',
   signals: ['A circular route with a gain and a cost at every stop.', 'Trying every start is O(n²), and they want one pass.'],
   hints: ['Look at one number per station: what you gain there minus what the next drive costs. What must the sum of all of them be?', 'Suppose you start at s and the tank first goes below zero at station i. Could a start between s and i do better?', 'Keep tank and total. When tank goes below zero at i, set start = i + 1 and tank = 0. Return start if total is not negative, otherwise −1.'],
   idea: 'Starting at s, you arrive at every station before the failure with a tank of zero or more. A later start has exactly zero there, so it cannot get further than s did. All those starts are ruled out together. Each ruled out part loses gas. So if the total gain is not negative, the part from the last start on gains enough to pay for all of them.',
@@ -33,6 +68,22 @@ DSA.problem({
 });
 DSA.problem({
   num: 455, anim: 'cookies',
+  full: {
+    text: [
+      'You want to give cookies to some children. Each child has a greed number: the smallest cookie size that makes this child happy. Each cookie has a size.',
+      'A child gets at most one cookie, and a cookie goes to at most one child. Cookies cannot be split or added together. A child is happy when the size of the cookie is at least the greed number of the child.',
+      'You decide who gets which cookie; the order of the two lists does not matter. Return the largest number of children you can make happy. There can be no cookies at all.',
+    ],
+    input: [['greed', 'number[]', 'the smallest size that each child accepts'], ['cookies', 'number[]', 'the size of each cookie']],
+    output: ['number', 'the largest possible number of happy children'],
+    limits: ['1 ≤ greed.length ≤ 3 × 10⁴', '0 ≤ cookies.length ≤ 3 × 10⁴', '1 ≤ greed[i], cookies[j] ≤ 2³¹ − 1'],
+    fits: d => d.g.length >= 1 && d.g.length <= 3e4 && d.s.length <= 3e4 && ints(d.g.concat(d.s), 1, 2 ** 31 - 1),
+    notes: [
+      'Greed 2 can get size 2, greed 3 can get size 4, and greed 5 can get size 6. No cookie is large enough for greed 7.',
+      'The larger cookie has size 2, and the less greedy child wants at least 3. Nobody is happy.',
+      'Greed 1 can get size 1 and greed 2 can get size 2. Both children are happy, and two cookies are left over.',
+    ],
+  },
   ask: 'Each child has a greed number and each cookie has a size. A child is happy with one cookie whose size is at least the greed number. Return the largest number of happy children.',
   signals: ['Two lists must be matched one to one, and a match needs "big enough".', 'Only the count of matches matters, not which pairs.'],
   hints: ['Which child is the easiest to make happy? Which cookie should that child get?', 'Give the least greedy child the smallest cookie that is big enough. A bigger cookie would be wasted there.', 'Sort both lists. Walk the cookies from small to large. Each time a cookie is big enough for the current child, move to the next child.'],
@@ -46,6 +97,23 @@ DSA.problem({
 });
 DSA.problem({
   num: 135, anim: 'candy',
+  full: {
+    text: [
+      'Children stand in a row, and ratings[i] is the rating of child i. You give out candies by two rules:',
+      ['Every child gets at least 1 candy.', 'A child with a higher rating than a direct neighbour gets more candies than that neighbour. This holds for the left and for the right neighbour.'],
+      'Two neighbours with the same rating have no rule between them, so one may get fewer candies than the other. Children who do not stand next to each other are never compared.',
+      'Return the smallest total number of candies that follows both rules.',
+    ],
+    input: [['ratings', 'number[]', 'the rating of each child, in the order of the row']],
+    output: ['number', 'the smallest total number of candies'],
+    limits: ['1 ≤ ratings.length ≤ 2 × 10⁴', '0 ≤ ratings[i] ≤ 2 × 10⁴'],
+    fits: d => d.r.length >= 1 && d.r.length <= 2e4 && ints(d.r, 0, 2e4),
+    notes: [
+      'Give 1, 2, 3, 1, 2, 1, which is 10 together. The two children with rating 5 are equal, so they may get 1 and 2. The last 5 needs 2, because it is above 1.',
+      'Each child is rated higher than the next one, so the counts must fall: 4, 3, 2, 1. Together that is 10.',
+      'All ratings are equal, so no child needs more than a neighbour. Everyone gets 1.',
+    ],
+  },
   ask: 'Children stand in a row, each with a rating. Every child gets at least one candy. A child with a higher rating than a neighbour must get more candies than that neighbour. Return the fewest candies needed.',
   signals: ['A rule that compares each item with both its left and its right neighbour.', 'They ask for the smallest total that obeys all the rules.'],
   hints: ['The rule has two halves: one about the left neighbour and one about the right. Can you solve one half alone?', 'Left to right, the left rule is easy: a higher rating than the child before means one more candy than that child.', 'Then go right to left for the right rule. Set c[i] to the larger of c[i] and c[i + 1] + 1, so the first pass is not broken.'],
@@ -61,6 +129,22 @@ DSA.problem({
 // ---- Problems with their own code and animation.
 DSA.problem({
   num: 45,
+  full: {
+    text: [
+      'You get an array of whole numbers, none of them negative. You stand on index 0 and move to the right by jumping.',
+      'The value at your index is the longest jump you may take from there. A shorter jump is always allowed. From index i with the value 3 you may land on i + 1, i + 2 or i + 3.',
+      'Return the smallest number of jumps that brings you to the last index. It is promised that the last index can be reached. If the array has only one value, you are already there and the answer is 0.',
+    ],
+    input: [['nums', 'number[]', 'the longest jump allowed from each index']],
+    output: ['number', 'the fewest jumps from index 0 to the last index'],
+    limits: ['1 ≤ nums.length ≤ 10⁴', '0 ≤ nums[i] ≤ 1000', 'The last index can always be reached.'],
+    fits: d => { let far = 0; return d.a.length >= 1 && d.a.length <= 1e4 && ints(d.a, 0, 1000) && d.a.every((v, i) => { const ok = i <= far; far = Math.max(far, i + v); return ok; }); },
+    notes: [
+      'Go from index 0 to 1, then 4 steps to index 5, then 1 step to index 6. Two jumps are not enough: after the first one you stand on index 1 or 2, and index 5 is the furthest from there.',
+      'Go from index 0 to 1, then 3 steps to index 4. One jump is not enough, because index 0 allows at most 2 steps.',
+      'You start on the last index, so you need no jump.',
+    ],
+  },
   ask: 'Each value of an array is the longest jump you may take from that index. You start at index 0, and the last index can always be reached. Return the fewest jumps needed to get there.',
   signals: ['Same setting as Jump Game, but the question is "fewest jumps".', 'Fewest steps usually means BFS. Here the levels are ranges of indexes, so no queue is needed.'],
   hints: ['With one jump from index 0 you can land on a whole range of indexes. Where can two jumps take you?', 'Two jumps cover everything up to the furthest landing of any index in the first range. So each jump count owns one range.', 'Walk the array and keep far, the furthest landing seen. When i gets to the end of the current range, count one jump and set end = far.'],
@@ -112,6 +196,22 @@ DSA.problem({
 
 DSA.problem({
   num: 1029,
+  full: {
+    text: [
+      'A group of 2n people has to be split between two cities, A and B. costs[i] = [a, b] gives the price of the flight for person i: a for city A and b for city B.',
+      'Every person flies to exactly one of the two cities. Exactly n people must go to A, and exactly n people must go to B.',
+      'Return the lowest possible total price of all flights. Only the price is asked, not who flies where.',
+    ],
+    input: [['costs', 'number[][]', 'one pair [price for A, price for B] for each person']],
+    output: ['number', 'the lowest total price'],
+    limits: ['2 ≤ costs.length ≤ 100, and it is even.', '1 ≤ every price ≤ 1000'],
+    fits: d => d.costs.length >= 2 && d.costs.length <= 100 && d.costs.length % 2 === 0 && d.costs.every(x => x.length === 2 && ints(x, 1, 1000)),
+    notes: [
+      'The second and third person fly to A for 3 + 8. The first and fourth fly to B for 2 + 3. That is 16. The third person pays more in A than in B, but two people must go there.',
+      'The first, second and fourth person fly to A for 5 + 7 + 4 = 16. The others fly to B for 2 + 3 + 6 = 11. Together that is 27.',
+      'The second person flies to A for 1 and the first to B for 3. The other way round costs 3 + 9 = 12.',
+    ],
+  },
   ask: 'An even number of people must fly to city A or city B. Each person has one cost for A and one for B. Send exactly half to each city and return the lowest total cost.',
   signals: ['Every item goes to one of two groups, and the groups must have equal size.', 'Each item has two prices, so only the difference between them decides.'],
   hints: ['Imagine you first send everyone to city B. What does it cost extra to move one person to A?', 'Moving a person changes the total by cost A minus cost B. You must move exactly half. Which half?', 'Sort the people by cost A minus cost B, smallest first. The first half flies to A and the rest fly to B.'],
@@ -159,6 +259,22 @@ DSA.problem({
 
 DSA.problem({
   num: 846,
+  full: {
+    text: [
+      'You hold some cards, and each card shows a whole number. The same number can be on several cards. You also get a group size.',
+      'Put all cards into groups. Every group must hold exactly groupSize cards, and its numbers must follow each other with a step of 1, such as 3, 4, 5. So a group never holds the same number twice.',
+      'The cards can be taken in any order, and every card must be used exactly once. Return true if this is possible, and false if it is not.',
+    ],
+    input: [['hand', 'number[]', 'the numbers on the cards, in any order'], ['groupSize', 'number', 'how many cards each group holds']],
+    output: ['boolean', 'true if all cards can be put into such groups'],
+    limits: ['1 ≤ groupSize ≤ hand.length ≤ 10⁴', '0 ≤ hand[i] ≤ 10⁹'],
+    fits: d => d.hand.length <= 1e4 && ints(d.hand, 0, 1e9) && ints([d.k], 1, d.hand.length),
+    notes: [
+      'The nine cards make the groups 1, 2, 3 and 2, 3, 4 and 6, 7, 8.',
+      'Six cards cannot be put into groups of four: two cards are always left over.',
+      'Both cards with 1 need their own group 1, 2, 3. That takes two cards with 3, but there is only one.',
+    ],
+  },
   ask: 'You hold cards with numbers. Say whether all of them can be split into groups of exactly k cards, where each group holds k numbers in a row, such as 3, 4, 5.',
   signals: ['Every value must be used, in groups of consecutive numbers.', 'The smallest value left has only one possible role.'],
   hints: ['Look at the smallest card in your hand. Can it sit in the middle or at the end of a group?', 'It cannot, because no smaller card exists. So it must start a group, and that group needs the next k − 1 values.', 'Count every value and sort the distinct values. For each one that still has copies, take that many copies from it and from the next k − 1 values. Fail if one runs short.'],
@@ -230,6 +346,22 @@ DSA.problem({
 
 DSA.problem({
   num: 122,
+  full: {
+    text: [
+      'You get the price of one share of a stock for each day. On any day you may buy, sell, or do nothing. You may also sell and buy again on the same day.',
+      'You can hold at most one share at a time, so you must sell it before you buy the next one. You may trade as often as you like, and trading costs nothing extra.',
+      'The profit of a trade is the selling price minus the buying price. Return the largest total profit you can make. If no trade earns money, do nothing and return 0.',
+    ],
+    input: [['prices', 'number[]', 'the price on each day, in the order of the days']],
+    output: ['number', 'the largest total profit'],
+    limits: ['1 ≤ prices.length ≤ 3 × 10⁴', '0 ≤ prices[i] ≤ 10⁴'],
+    fits: d => d.prices.length >= 1 && d.prices.length <= 3e4 && ints(d.prices, 0, 1e4),
+    notes: [
+      'Buy at 2 and sell at 6, then buy at 1 and sell at 5. Each trade earns 4, so the total is 8.',
+      'Buy on the first day at 1 and sell on the last day at 5. That earns 4.',
+      'The price only falls, so every trade would lose money. Do nothing and return 0.',
+    ],
+  },
   ask: 'You get the price of a stock for each day. You may buy and sell as often as you like, but hold at most one share at a time. Return the largest total profit.',
   signals: ['Unlimited trades and no fee or waiting day.', 'A long climb equals the sum of its daily steps, so only yesterday’s price matters.'],
   hints: ['Buy at 1 and sell at 5, or buy at 1, sell at 3, buy at 3, sell at 5. Which gives more?', 'They give the same. So any trade can be cut into one-day steps, and you only want the steps that go up.', 'Walk the days once. Whenever today’s price is above yesterday’s, add the difference to the profit.'],
