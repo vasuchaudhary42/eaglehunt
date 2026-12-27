@@ -12,6 +12,22 @@ const ptrsOf = list => { const m = {}; list.forEach(([n, i, c]) => { if (m[i]) m
 // ---- A problem that reuses an existing animation: text only, the code comes from the animation.
 DSA.problem({
   num: 198, anim: 'rob',
+  full: {
+    text: [
+      'A row of houses is given as a list nums. The number at each position is the money inside that house.',
+      'Choose the houses to rob. Two houses that stand directly next to each other may not both be chosen. You may leave out as many houses in a row as you like.',
+      'Return the largest amount of money you can collect. Only the total is asked for, not the houses.',
+    ],
+    input: [['nums', 'number[]', 'the money in each house, in the order of the row']],
+    output: ['number', 'the largest total you can collect'],
+    limits: ['1 ≤ nums.length ≤ 100', '0 ≤ nums[i] ≤ 400'],
+    fits: d => d.a.length >= 1 && d.a.length <= 100 && d.a.every(v => Number.isInteger(v) && v >= 0 && v <= 400),
+    notes: [
+      'Take the houses with 2, 9 and 1. No two of them are neighbours, and 2 + 9 + 1 = 12.',
+      'Take the first and the last house: 9 + 9 = 18. The two houses between them are both left out.',
+      'There is only one house, so take its 5.',
+    ],
+  },
   ask: 'Houses stand in a row, each with some money. You may not rob two houses that are next to each other. Return the most money you can take.',
   signals: ['Pick items from a row, but never two neighbours.', 'They ask for the best total, and each item is either taken or skipped.'],
   hints: ['Greedy by the richest house fails. Try the row 2, 3, 2: what happens if you grab the 3 first?', 'At each house you have two choices. If you take it, the house before it must be skipped.', 'Keep two totals: the best if the last house was taken, and the best if it was skipped. Update both for each house.'],
@@ -27,6 +43,24 @@ DSA.problem({
 // ---- Problems with their own code and animation.
 DSA.problem({
   num: 790,
+  full: {
+    text: [
+      'You have a board with 2 rows and n columns, and as many pieces as you want of two kinds:',
+      ['a domino, which covers 2 squares side by side', 'a tromino, which covers 3 squares in the shape of an L'],
+      'Both kinds may be turned in any direction. A covering is complete when every square of the board lies under exactly one piece. Pieces may not overlap or stick out over the edge.',
+      'Count the different complete coverings. Two coverings are different when some two neighbouring squares share a piece in one of them but not in the other. A mirrored covering that looks different counts on its own.',
+      'The count can be huge, so return its remainder after dividing by 1 000 000 007.',
+    ],
+    input: [['n', 'number', 'the number of columns of the board']],
+    output: ['number', 'the number of complete coverings, modulo 1 000 000 007'],
+    limits: ['1 ≤ n ≤ 1000'],
+    fits: d => Number.isInteger(d.n) && d.n >= 1 && d.n <= 1000,
+    notes: [
+      '117 coverings are too many to list. One of them uses seven upright dominoes. Another covers the first 3 columns with two trominoes and the last 4 columns with upright dominoes.',
+      'Three coverings use only dominoes: three upright ones, or two flat ones with an upright one on their left or right. The other two use two trominoes: one covering and its mirror image.',
+      'The board has only 2 squares, one above the other. One upright domino covers both, and nothing else fits.',
+    ],
+  },
   ask: 'Count the ways to cover a 2 × n board completely. You have 2 × 1 dominoes and L-shaped trominoes made of three squares, and you may turn them. Return the count modulo 1 000 000 007.',
   signals: ['Count all the ways to build something of size n, and the count is huge.', 'A board of width n can end in a few fixed shapes, and each one leaves a smaller board.'],
   hints: ['Draw the boards of width 1, 2, 3 and 4 by hand. Can you see how each count depends on earlier counts?', 'Ask how a full tiling can end on the right side. Each ending leaves a smaller full board behind it.', 'Let dp[i] be the ways for width i. Then dp[i] = 2 × dp[i − 1] + dp[i − 3], with dp[0] = 1, dp[1] = 1 and dp[2] = 2.'],
@@ -96,6 +130,24 @@ DSA.problem({
 
 DSA.problem({
   num: 983,
+  full: {
+    text: [
+      'You will travel by train on certain days of one year. The list days holds the numbers of these days. Three kinds of passes are on sale:',
+      ['a 1-day pass for costs[0]', 'a 7-day pass for costs[1]', 'a 30-day pass for costs[2]'],
+      'A pass is valid on the day it starts and on the days right after it. For example, a 7-day pass that starts on day 2 is valid on days 2 to 8. You may buy any number of passes of each kind and start them on any day.',
+      'Every day in days must be covered by a valid pass. The other days need none. A longer pass is not always more expensive than a shorter one.',
+      'Return the lowest total price.',
+    ],
+    input: [['days', 'number[]', 'the days on which you travel, from early to late, without repeats'], ['costs', 'number[]', 'the prices of the 1-day, the 7-day and the 30-day pass, in this order']],
+    output: ['number', 'the lowest total price that covers all travel days'],
+    limits: ['1 ≤ days.length ≤ 365', '1 ≤ days[i] ≤ 365', 'days is strictly increasing.', 'costs.length = 3', '1 ≤ costs[i] ≤ 1000'],
+    fits: d => d.days.length >= 1 && d.days.length <= 365 && d.days.every((v, i) => Number.isInteger(v) && v >= 1 && v <= 365 && (!i || v > d.days[i - 1])) && d.costs.length === 3 && d.costs.every(v => Number.isInteger(v) && v >= 1 && v <= 1000),
+    notes: [
+      'Buy a 1-day pass for day 1 (2), a 7-day pass for days 4 to 10 (7) and a 1-day pass for day 12 (2). The total is 11.',
+      'Two 7-day passes cover all ten days for 8 + 8 = 16. One 7-day pass and three 1-day passes cost 17, and a 30-day pass costs 20.',
+      'One 30-day pass from day 2 covers all three days for 10. Three 1-day passes cost 12.',
+    ],
+  },
   ask: 'You travel on some days of a year, given as a sorted list. A pass for 1, 7 or 30 days in a row has its own price. Return the lowest total price that covers every travel day.',
   signals: ['A few choices at each step, and each choice covers a different length.', 'They ask for the lowest total cost, and picking the cheapest pass day by day fails.'],
   hints: ['On a day with no trip, do you need to buy anything? What is the cost so far on that day?', 'Think of the pass that covers a travel day as ending on that day. Then only three earlier days matter.', 'Let dp[d] be the lowest cost for days 1 to d. On a travel day, try each pass as ending today. Add its price to dp of the day before it starts and keep the smallest.'],
@@ -152,6 +204,22 @@ DSA.problem({
 
 DSA.problem({
   num: 1137,
+  full: {
+    text: [
+      'The Tribonacci numbers are a list of numbers. The first three are 0, 1 and 1. Every number after them is the sum of the three numbers directly before it.',
+      'The positions are counted from 0. So T(0) = 0, T(1) = 1, T(2) = 1, and T(3) = 0 + 1 + 1 = 2.',
+      'You get a position n. Return the number T(n).',
+    ],
+    input: [['n', 'number', 'the position in the list, counted from 0']],
+    output: ['number', 'the Tribonacci number at position n'],
+    limits: ['0 ≤ n ≤ 37'],
+    fits: d => Number.isInteger(d.n) && d.n >= 0 && d.n <= 37,
+    notes: [
+      'The numbers from position 0 on are 0, 1, 1, 2, 4, 7, 13, 24. The one at position 7 is 24, which is 4 + 7 + 13.',
+      'Position 2 holds the last of the three given numbers, which is 1.',
+      'Position 0 holds the first given number, which is 0.',
+    ],
+  },
   ask: 'The Tribonacci numbers start with 0, 1, 1. Every later number is the sum of the three numbers before it. Return the number at index n.',
   signals: ['Each value is defined from a fixed number of earlier values.', 'Plain recursion would compute the same small values again and again.'],
   hints: ['Write the first eight numbers by hand. How many earlier numbers do you look at for each new one?', 'You never look further back than three places. So all older numbers can be forgotten.', 'Keep three variables for the last three numbers. In each round, shift them one place and put their sum in the last one.'],
@@ -201,6 +269,21 @@ DSA.problem({
 
 DSA.problem({
   num: 70,
+  full: {
+    text: [
+      'You stand at the bottom of a staircase and want to reach the top, which is n steps up. With each move you climb either 1 step or 2 steps.',
+      'Count the different ways to land exactly on the top step. A way is the list of your moves in order. So 1 then 2 and 2 then 1 are two different ways.',
+    ],
+    input: [['n', 'number', 'the number of steps from the bottom to the top']],
+    output: ['number', 'the number of different ways to climb the staircase'],
+    limits: ['1 ≤ n ≤ 45'],
+    fits: d => Number.isInteger(d.n) && d.n >= 1 && d.n <= 45,
+    notes: [
+      'Group the ways by the number of 2-step moves. None gives 1 way, one gives 5, two give 6, and three give 1. Together that is 13.',
+      'The ways are 1 + 1 + 1, 1 + 2 and 2 + 1.',
+      'There is a single step, so one move of 1 is the only way.',
+    ],
+  },
   ask: 'A staircase has n steps. Each move goes up 1 step or 2 steps. Count the different ways to reach the top.',
   signals: ['Count the ways to reach a goal with a small set of moves.', 'The last move has only two options, so the count splits into two smaller counts.'],
   hints: ['Stand on the top step. From which steps could your last move have come?', 'It came from one step below or from two steps below. Every way to reach those two steps gives one way to reach the top.', 'The ways for step i are the ways for step i − 1 plus the ways for step i − 2. Keep only the last two counts and roll them forward.'],
@@ -245,6 +328,23 @@ DSA.problem({
 
 DSA.problem({
   num: 91,
+  full: {
+    text: [
+      'A message of capital letters was turned into digits. Each letter became its place in the alphabet: A became 1, B became 2, and so on up to Z, which became 26. The numbers were written one after another without spaces.',
+      'You get the digits as a string s. Cut s into pieces so that each piece is the number of a letter. These rules hold:',
+      ['Every digit belongs to exactly one piece, and the order stays the same.', 'A piece is a number from 1 to 26.', 'A piece may not start with 0. So "6" is fine, but "06" and "0" are not.'],
+      'Return the number of different ways to cut s. If no way exists, return 0.',
+    ],
+    input: [['s', 'string', 'the digits of the message']],
+    output: ['number', 'the number of ways to cut s into letter numbers, or 0'],
+    limits: ['1 ≤ s.length ≤ 100', 's holds only the digits 0 to 9, and it may start with 0.', 'The answer is below 2³¹.'],
+    fits: d => { if (!/^[0-9]{1,100}$/.test(d.s)) return false; let a = 1, b = 1; for (let i = 0; i < d.s.length; i++) { const two = Number(d.s.slice(i - 1, i + 1)); [a, b] = [b, (d.s[i] === '0' ? 0 : b) + (i && two >= 10 && two <= 26 ? a : 0)]; } return b < 2 ** 31; },
+    notes: [
+      'There are three ways: 2 2 6 1, 22 6 1 and 2 26 1. The piece 61 is above 26, so it is never allowed.',
+      'The 0 must stay with the 2 before it, as 20. After that, 63 is above 26. So only 1 20 6 3 is left.',
+      'The first 0 must go with the 1, as 10. The rest is "01", and no piece can start with its 0. So there is no way.',
+    ],
+  },
   ask: 'Letters A to Z are written as the numbers 1 to 26. You get a string of digits. Count the ways to split it into numbers from 1 to 26. A piece may not start with 0.',
   signals: ['Count the ways to split a string, where each piece has one or two characters.', 'The count for a prefix depends only on the two shorter prefixes before it.'],
   hints: ['Look at the end of the string. The last letter used either one digit or two digits.', 'One digit works unless it is 0. Two digits work when they form a number from 10 to 26.', 'Keep the counts for the two shorter prefixes. Add the first if the last digit is valid. Add the second if the last pair is valid.'],
@@ -303,6 +403,22 @@ DSA.problem({
 
 DSA.problem({
   num: 213,
+  full: {
+    text: [
+      'Houses stand in a circle, and the list nums gives the money in each one. In the list the circle is cut open: the house after the last one is the first one again.',
+      'Choose the houses to rob. Two houses that stand directly next to each other may not both be chosen. This also holds for the first and the last house of the list.',
+      'Return the largest amount of money you can collect. If there is only one house, it has no neighbour and you may take it.',
+    ],
+    input: [['nums', 'number[]', 'the money in each house, going once around the circle']],
+    output: ['number', 'the largest total you can collect'],
+    limits: ['1 ≤ nums.length ≤ 100', '0 ≤ nums[i] ≤ 1000'],
+    fits: d => d.nums.length >= 1 && d.nums.length <= 100 && d.nums.every(v => Number.isInteger(v) && v >= 0 && v <= 1000),
+    notes: [
+      'Take the houses with 2 and 9 for a total of 11. The last house with 1 cannot be added, because it stands next to the first one.',
+      'Take the houses with 1 and 3, which gives 4. The other pair that is allowed, 2 and 1, gives only 3.',
+      'In a circle of three, every house is next to both others. Only one can be taken, and the best holds 3.',
+    ],
+  },
   ask: 'Houses stand in a circle, each with some money. You may not rob two neighbours, and the first and the last house are neighbours too. Return the most money you can take.',
   signals: ['A row problem you already know, but the two ends are joined.', 'Cutting the circle at one place turns it back into the row problem.'],
   hints: ['What is the only new rule compared with houses in a row? Which two houses does it concern?', 'The first and the last house cannot both be robbed. So every plan leaves at least one of them alone.', 'Solve the row problem twice: once on all houses but the last, once on all houses but the first. Return the larger result.'],

@@ -9,6 +9,22 @@ const plural = (n, word) => `${n} ${word}${n === 1 ? '' : 's'}`;
 // ---- Problems that reuse an existing animation: text only, the code comes from the animation.
 DSA.problem({
   num: 322, anim: 'coin',
+  full: {
+    text: [
+      'You get a list of coin values and an amount. You have an endless supply of coins of every value in the list.',
+      'Pay the amount exactly, with as few coins as possible. You may use the same value many times, and you do not have to use every value.',
+      'Return the number of coins in the smallest payment. If the amount cannot be paid exactly, return −1. An amount of 0 needs 0 coins.',
+    ],
+    input: [['coins', 'number[]', 'the coin values, in any order'], ['amount', 'number', 'the amount to pay']],
+    output: ['number', 'the smallest number of coins, or −1 if the amount cannot be paid exactly'],
+    limits: ['1 ≤ coins.length ≤ 12', '1 ≤ coins[i] ≤ 2³¹ − 1', '0 ≤ amount ≤ 10 000'],
+    fits: d => d.c.length >= 1 && d.c.length <= 12 && d.c.every(v => Number.isInteger(v) && v >= 1 && v < 2 ** 31) && Number.isInteger(d.amt) && d.amt >= 0 && d.amt <= 10000,
+    notes: [
+      '3 + 3 = 6 uses 2 coins. Starting with the largest value would give 4 + 1 + 1, which is 3 coins.',
+      '5 + 2 + 2 + 2 = 11 uses 4 coins. With two 5s, 1 would be left, and no coin can pay it.',
+      'Coins of value 2 can only make even amounts, so 3 is impossible.',
+    ],
+  },
   ask: 'You have coin values and may use each value as often as you like. Return the fewest coins that add up to the amount exactly, or −1 if no mix of coins can do it.',
   signals: ['You pick items with unlimited copies to hit an exact total, and want the fewest items.', 'Taking the biggest coin first can fail, so greedy is not safe.'],
   hints: ['Look at the last coin of a best answer. What is left of the amount when you take it away?', 'The rest is a smaller amount, and it must also be made with the fewest coins. So solve every amount from 1 up.', 'Let dp[s] be the fewest coins for amount s. For each s, try every coin c that fits and keep the smallest dp[s − c] + 1.'],
@@ -22,6 +38,22 @@ DSA.problem({
 });
 DSA.problem({
   num: 300, anim: 'lis',
+  full: {
+    text: [
+      'You get an array of whole numbers. A subsequence is what remains when you delete some of the values, or none, and keep the others in their order. The values that remain do not have to stand next to each other in the array.',
+      'A subsequence is strictly increasing when every value is larger than the one before it. Equal values are not allowed.',
+      'Find the longest strictly increasing subsequence and return its length. The subsequence itself is not asked for. A single value counts as a subsequence of length 1.',
+    ],
+    input: [['nums', 'number[]', 'the array, in any order; values can repeat']],
+    output: ['number', 'the length of the longest strictly increasing subsequence'],
+    limits: ['1 ≤ nums.length ≤ 2500', '−10 000 ≤ nums[i] ≤ 10 000'],
+    fits: d => d.a.length >= 1 && d.a.length <= 2500 && d.a.every(v => Number.isInteger(v) && Math.abs(v) <= 10000),
+    notes: [
+      'Keep 4, 5, 7, 8. No increasing subsequence has 5 values.',
+      'Keep 0, 1, 2, 3. The array has only four different values, so nothing longer is possible.',
+      'All values are equal, and equal values may not follow each other. So the best is one value alone.',
+    ],
+  },
   ask: 'Return the length of the longest strictly increasing subsequence of an array. A subsequence keeps the original order but may skip values.',
   signals: ['The words "longest increasing subsequence", or a chain where each item must be bigger than the one before.', 'They ask for better than O(n²), which points at binary search.'],
   hints: ['Suppose you have two increasing subsequences of the same length. Which one is easier to extend later?', 'The one that ends in the smaller value. So for each length, only the smallest possible last value matters.', 'Keep tails, where tails[k] is the smallest last value for length k + 1. For each x, binary search the first tail that is not below x and put x there.'],
@@ -37,6 +69,23 @@ DSA.problem({
 // ---- Problems with their own code and animation.
 DSA.problem({
   num: 746,
+  full: {
+    text: [
+      'A staircase has one price per stair. The stairs are numbered from 0, and cost[i] is the price of stair i. You pay it each time you stand on that stair.',
+      'You may start on stair 0 or on stair 1, and you pay for the stair where you start. From a stair you climb 1 or 2 stairs up.',
+      'The top is the place directly after the last stair, and it costs nothing. So you can reach it from the last stair or from the one before the last.',
+      'Return the lowest total price to reach the top.',
+    ],
+    input: [['cost', 'number[]', 'the price of each stair, from the bottom up']],
+    output: ['number', 'the lowest total price to reach the top'],
+    limits: ['2 ≤ cost.length ≤ 1000', '0 ≤ cost[i] ≤ 999'],
+    fits: d => d.cost.length >= 2 && d.cost.length <= 1000 && d.cost.every(v => Number.isInteger(v) && v >= 0 && v <= 999),
+    notes: [
+      'Start on stair 1, pay 15 and climb 2 stairs to the top.',
+      'Step on stairs 0, 2, 4, 6, 7 and 9. Each costs 1, so the total is 6, and every stair that costs 100 is skipped.',
+      'Start on stair 1 and pay 3. The top is one stair further.',
+    ],
+  },
   ask: 'Each stair has a cost that you pay when you step on it. From a stair you climb one or two stairs. You may start on stair 0 or stair 1. Return the smallest total cost to get past the last stair.',
   signals: ['At each position you choose between two short moves, and you want the cheapest total.', 'The best cost at one place depends only on the two places just before it.'],
   hints: ['From which stairs can you arrive at stair i in one move?', 'Only from stair i − 1 or stair i − 2. You pay the cost of the stair you leave, so compare those two totals.', 'Keep the cheapest cost to reach the last two stairs. For each next stair, take the smaller of "one below plus its cost" and "two below plus its cost".'],
@@ -86,6 +135,22 @@ DSA.problem({
 
 DSA.problem({
   num: 416,
+  full: {
+    text: [
+      'You get an array of positive whole numbers. Divide the numbers into two groups so that both groups have the same sum.',
+      'Every number must go into exactly one of the two groups. The groups may have different sizes, and the numbers of a group do not have to stand next to each other. Two equal numbers at different positions are two separate numbers.',
+      'Return true if such a division exists, and false if not.',
+    ],
+    input: [['nums', 'number[]', 'the numbers to divide, in any order']],
+    output: ['boolean', 'true if the numbers can be divided into two groups with equal sums'],
+    limits: ['1 ≤ nums.length ≤ 200', '1 ≤ nums[i] ≤ 100'],
+    fits: d => d.nums.length >= 1 && d.nums.length <= 200 && d.nums.every(v => Number.isInteger(v) && v >= 1 && v <= 100),
+    notes: [
+      'One group is 1, 5, 5 and the other is 11. Both sums are 11.',
+      'All numbers together make 11. Two equal groups would need 5.5 each, and whole numbers cannot give that.',
+      'One group is 4, 5 and the other is 3, 3, 3. Both sums are 9.',
+    ],
+  },
   ask: 'Decide whether an array of positive whole numbers can be split into two groups with the same sum. Every number goes into exactly one group.',
   signals: ['Each number is used once or not at all, and a chosen group must hit an exact sum.', 'The target is half of the total, and the sums are small enough for a table.'],
   hints: ['If the two groups have the same sum, what must each sum be? What if the total is odd?', 'Each group adds up to half of the total. So the question is only: can some of the numbers add up to exactly that half?', 'Keep a true or false table over the sums 0 to half. For each number x, walk s from half down to x and mark s if s − x is marked.'],
@@ -146,6 +211,22 @@ DSA.problem({
 
 DSA.problem({
   num: 494,
+  full: {
+    text: [
+      'You get an array of whole numbers, all 0 or larger, and a target. Write a plus or a minus sign in front of every number. The order of the numbers stays the same, and no number may be left out. Then work out the result.',
+      'Count the ways to choose the signs so that the result is exactly the target. Two ways are different when at least one position has a different sign. This is also true for a 0: +0 and −0 count as two ways.',
+      'Return 0 if no choice of signs gives the target.',
+    ],
+    input: [['nums', 'number[]', 'the numbers that get a sign'], ['target', 'number', 'the result to reach; it can be negative']],
+    output: ['number', 'the number of ways to choose the signs'],
+    limits: ['1 ≤ nums.length ≤ 20', '0 ≤ nums[i] ≤ 1000', 'The sum of nums is at most 1000.', '−1000 ≤ target ≤ 1000'],
+    fits: d => d.nums.length >= 1 && d.nums.length <= 20 && d.nums.every(v => Number.isInteger(v) && v >= 0) && d.nums.reduce((a, b) => a + b, 0) <= 1000 && Number.isInteger(d.target) && Math.abs(d.target) <= 1000,
+    notes: [
+      'Four 1s with a plus and one with a minus give 3. The minus can stand at any of the 5 positions.',
+      'The three ways are 2 + 1 − 3 + 2, 2 − 1 + 3 − 2 and −2 − 1 + 3 + 2. Each gives 2.',
+      'The largest possible result is 1 + 2 = 3, so 4 cannot be reached.',
+    ],
+  },
   ask: 'Put a plus or a minus sign in front of every number of an array, then add everything up. Count the ways to choose the signs so that the result equals the target.',
   signals: ['Every number gets one of two roles, and you count the ways to hit an exact total.', 'The numbers and their sum are small, so a table over sums is possible.'],
   hints: ['Call the sum of the numbers that get a plus P. What is the sum of the numbers that get a minus?', 'It is total − P. So P − (total − P) must equal the target, which fixes P as half of total + target.', 'Count the subsets that add up to that P. Use a table of counts over sums and walk each number from the top sum downwards.'],
@@ -204,6 +285,22 @@ DSA.problem({
 
 DSA.problem({
   num: 518,
+  full: {
+    text: [
+      'You get an amount and a list of coin values. You have an endless supply of coins of every value.',
+      'Count the different ways to pay the amount exactly. A way is described by how many coins of each value it uses. The order in which you put them down does not matter: 1 + 2 and 2 + 1 are the same way.',
+      'Return 0 if the amount cannot be paid. An amount of 0 has exactly one way: use no coin.',
+    ],
+    input: [['amount', 'number', 'the amount to pay'], ['coins', 'number[]', 'the coin values, all different, in any order']],
+    output: ['number', 'the number of different ways to pay the amount'],
+    limits: ['0 ≤ amount ≤ 5000', '1 ≤ coins.length ≤ 300', '1 ≤ coins[i] ≤ 5000', 'All coin values are different.', 'The answer is below 2³¹.'],
+    fits: d => { const n = d.amount, c = d.coins; if (!Number.isInteger(n) || n < 0 || n > 5000 || c.length < 1 || c.length > 300 || new Set(c).size !== c.length || !c.every(v => Number.isInteger(v) && v >= 1 && v <= 5000)) return false; const w = [1].concat(new Array(n).fill(0)); for (const v of c) for (let s = v; s <= n; s++) w[s] += w[s - v]; return w[n] < 2 ** 31; },
+    notes: [
+      'The four ways are 5, 2 + 2 + 1, 2 + 1 + 1 + 1 and 1 + 1 + 1 + 1 + 1.',
+      'The two ways are 2 + 2 + 2 and 3 + 3.',
+      'Coins of value 2 can only make even amounts, so there is no way to pay 3.',
+    ],
+  },
   ask: 'You have coin values and may use each value as often as you like. Count the different sets of coins that add up to the amount. The order of the coins does not matter.',
   signals: ['Unlimited copies of each item, an exact total, and you count the ways.', 'Order does not matter: 1 + 2 and 2 + 1 are the same way.'],
   hints: ['How can you make sure that 1 + 2 and 2 + 1 are counted as one way and not two?', 'Fix an order for the coins. Finish everything about the first coin before you allow the second, and so on.', 'Let dp[s] be the ways to make s with the coins allowed so far. For each coin c, walk s upwards from c and add dp[s − c] to dp[s].'],
@@ -253,6 +350,22 @@ DSA.problem({
 
 DSA.problem({
   num: 673,
+  full: {
+    text: [
+      'You get an array of whole numbers. A subsequence is what remains when you delete some of the values, or none, and keep the others in their order. It is strictly increasing when every value is larger than the one before it.',
+      'Some strictly increasing subsequences of the array are the longest ones. There can be several with this same greatest length. Count them.',
+      'Two subsequences are different when they use different positions of the array, even if their values are the same. For an empty array, return 0.',
+    ],
+    input: [['nums', 'number[]', 'the array, in any order; values can repeat']],
+    output: ['number', 'how many strictly increasing subsequences have the greatest length'],
+    limits: ['0 ≤ nums.length ≤ 2000', '−1 000 000 ≤ nums[i] ≤ 1 000 000', 'The answer is below 2³¹.'],
+    fits: d => { const a = d.nums, L = [], C = []; if (a.length > 2000 || !a.every(v => Number.isInteger(v) && Math.abs(v) <= 1e6)) return false; a.forEach((v, i) => { const p = [...L.keys()].filter(j => a[j] < v), b = Math.max(0, ...p.map(j => L[j])); C.push(b ? p.filter(j => L[j] === b).reduce((t, j) => t + C[j], 0) : 1); L.push(b + 1); }); const m = Math.max(0, ...L); return C.reduce((t, c, i) => t + (L[i] === m ? c : 0), 0) < 2 ** 31; },
+    notes: [
+      'The greatest length is 4. Two subsequences have it: 1, 3, 5, 7 and 1, 3, 4, 7.',
+      'Equal values cannot follow each other, so the greatest length is 1. Each of the three positions gives one such subsequence.',
+      'The greatest length is 4. Three subsequences have it: 1, 2, 4, 5 and 1, 2, 3, 5 and 1, 2, 3, 4.',
+    ],
+  },
   ask: 'Count how many strictly increasing subsequences of an array have the longest possible length. Two subsequences are different when they use different positions, even if the values are equal.',
   signals: ['It is the longest increasing subsequence question, but it asks "how many" and not "how long".', 'A count must travel together with a best value.'],
   hints: ['For the plain length question you keep, for each index, the best length ending there. What else must you keep to count them?', 'Keep a second number per index: how many increasing subsequences of that best length end there.', 'For each i, look at every earlier j with a smaller value. A longer length replaces the count with the count of j. An equal length adds the count of j.'],

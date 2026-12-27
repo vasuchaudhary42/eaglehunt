@@ -15,6 +15,23 @@ const heads = str => ['∅'].concat(str.split(''));
 // ---- Problems that reuse an existing animation: text only, the code comes from the animation.
 DSA.problem({
   num: 72, anim: 'edit',
+  full: {
+    text: [
+      'You get two words, s and t. Change s into t with these three kinds of edits:',
+      ['insert one letter at any place', 'delete one letter', 'replace one letter by another one'],
+      'Each edit counts as one step. You may use the kinds in any mix and order.',
+      'Return the smallest number of steps. If the words are already equal, the answer is 0. A word can be empty.',
+    ],
+    input: [['s', 'string', 'the word you start with'], ['t', 'string', 'the word you want to end with']],
+    output: ['number', 'the smallest number of edits that turns s into t'],
+    limits: ['0 ≤ s.length, t.length ≤ 500', 'Both words hold only the letters a to z.'],
+    fits: d => /^[a-z]{0,500}$/.test(d.s) && /^[a-z]{0,500}$/.test(d.t),
+    notes: [
+      'Replace h by r to get "rorse". Delete the second r to get "rose". Delete the e to get "ros". That is 3 steps, and 2 are not enough.',
+      'Delete the s to get "ea", then insert a t at the end to get "eat". One step is not enough.',
+      'The first word is empty, so both letters must be inserted.',
+    ],
+  },
   ask: 'You may insert a letter, delete a letter or replace a letter. Each of these costs one step. Return the smallest number of steps that turns the first word into the second word.',
   signals: ['Two strings, and the question is about the cheapest way to turn one into the other.', 'The choice at one letter changes what is left to solve for both strings.'],
   hints: ['Look only at the last letter of each word. If they are equal, what is left to solve?', 'If the last letters differ, there are three ways to fix that. Each one leaves a shorter pair of words.', 'Fill a table where dp[i][j] is the cost for the first i letters of s and the first j letters of t. Equal letters copy the diagonal. Otherwise take 1 plus the smallest of diagonal, above and left.'],
@@ -28,6 +45,22 @@ DSA.problem({
 });
 DSA.problem({
   num: 1143, anim: 'lcs',
+  full: {
+    text: [
+      'You get two strings, s and t. A subsequence of a string is what remains when you delete some of its letters, or none, and keep the others in their order. The letters that remain do not have to stand next to each other.',
+      'A common subsequence is a string that is a subsequence of both s and t. Find the longest one and return its length. The subsequence itself is not asked for.',
+      'If the strings have no letter in common, return 0.',
+    ],
+    input: [['s', 'string', 'the first string'], ['t', 'string', 'the second string']],
+    output: ['number', 'the length of the longest common subsequence'],
+    limits: ['1 ≤ s.length, t.length ≤ 1000', 'Both strings hold only the letters a to z.'],
+    fits: d => /^[a-z]{1,1000}$/.test(d.s) && /^[a-z]{1,1000}$/.test(d.t),
+    notes: [
+      '"ace" is the whole second string, and it remains when b and d are deleted from the first.',
+      '"aba" is a subsequence of both, and so is "bab". Length 4 would need two equal strings, and these two are different.',
+      'The two strings share no letter, so only the empty string is common to both.',
+    ],
+  },
   ask: 'A subsequence keeps some letters of a string in their original order. Return the length of the longest subsequence that two given strings share. Return 0 if they share nothing.',
   signals: ['Two strings, and letters may be skipped but never reordered.', 'Trying every subsequence is 2ⁿ, yet the answer for two prefixes depends only on shorter prefixes.'],
   hints: ['Look at the last letter of each string. If they are equal, can that letter be part of the answer?', 'If the last letters differ, at least one of them is not used. Drop one and solve the rest. Try both.', 'Let dp[i][j] be the answer for the first i letters of s and the first j of t. Equal letters give diagonal plus 1. Otherwise take the larger of the cells above and on the left.'],
@@ -43,6 +76,23 @@ DSA.problem({
 // ---- Problems with their own code and animation.
 DSA.problem({
   num: 10,
+  full: {
+    text: [
+      'You get a string s and a pattern p. Decide whether the pattern fits the string. Two characters of a pattern have a special meaning:',
+      ['"." stands for exactly one letter, whichever it is.', '"*" belongs to the character directly before it. The two together stand for that character repeated any number of times, also zero times.'],
+      'Every other character of the pattern stands for itself. In ".*" the dot is what is repeated, and each copy may stand for a different letter. So ".*" fits any string, also the empty one.',
+      'The pattern must fit the whole string from the first letter to the last. Fitting only a part of it is not enough. Return true or false.',
+    ],
+    input: [['s', 'string', 'the string to test'], ['p', 'string', 'the pattern, with letters, "." and "*"']],
+    output: ['boolean', 'true if the pattern fits the whole string'],
+    limits: ['0 ≤ s.length ≤ 20', '0 ≤ p.length ≤ 20', 's holds only the letters a to z.', 'p holds only the letters a to z, "." and "*".', 'Every "*" has a letter or a "." directly before it.'],
+    fits: d => /^[a-z]{0,20}$/.test(d.s) && d.p.length <= 20 && /^([a-z.][*]?)*$/.test(d.p),
+    notes: [
+      '"c*" stands for no c at all, "a*" stands for two a, and "b" stands for itself. Together they give "aab".',
+      '".*" stands for two letters here. The first copy of the dot is a and the second is b.',
+      'The pattern stands for a single a, but the string has two. One letter is left over.',
+    ],
+  },
   ask: 'Decide whether a pattern matches a whole string. In the pattern, a dot stands for any one letter. A star means zero or more copies of the item just before it.',
   signals: ['A pattern with a "zero or more" item must cover the whole string.', 'A star can take many letters, so one left-to-right pass cannot decide how many.'],
   hints: ['A star never stands alone. Treat the letter and its star as one item. How many letters of the string can that item take?', 'The item can take nothing, and then it is as if the item were not in the pattern. Or it takes one letter that fits, and stays ready to take more.', 'Let dp[i][j] say whether i letters of s match the first j characters of p. A star cell is true if the cell two to the left is true, or the letter fits and the cell above is true.'],
@@ -124,6 +174,22 @@ DSA.problem({
 
 DSA.problem({
   num: 97,
+  full: {
+    text: [
+      'You get three strings: s1, s2 and s3. Decide whether s3 is a mix of s1 and s2.',
+      'In a mix, every letter of s1 and every letter of s2 is used exactly once, and nothing else is added. The letters that come from s1 keep the order they have in s1, and the same holds for s2. Apart from that, you may switch between the two strings as often as you like, at any point.',
+      'Return true if s3 can be made in this way, and false if not. Strings can be empty. Two empty strings mix to the empty string.',
+    ],
+    input: [['s1', 'string', 'the first string to mix'], ['s2', 'string', 'the second string to mix'], ['s3', 'string', 'the string to test']],
+    output: ['boolean', 'true if s3 is a mix of s1 and s2'],
+    limits: ['0 ≤ s1.length, s2.length ≤ 100', '0 ≤ s3.length ≤ 200', 'All strings hold only the letters a to z.'],
+    fits: d => /^[a-z]{0,100}$/.test(d.s1) && /^[a-z]{0,100}$/.test(d.s2) && /^[a-z]{0,200}$/.test(d.s3),
+    notes: [
+      'Take "aa" from s1, "a" from s2, "b" from s1, and "bc" from s2. That gives "aaabbc" and uses up both strings.',
+      'Take "c" from s2, then "ab" from s1, then "d" from s2.',
+      'The mix would have to begin with both a. But the a of s2 stands behind its b, so that b would have to come first.',
+    ],
+  },
   ask: 'Two strings are mixed into a third one. The letters of each string keep their own order, but the two strings may take turns in any way. Decide whether s3 can be built like this from s1 and s2.',
   signals: ['Two strings are consumed from the left, and a third string says which letter must come next.', 'When both strings offer the same next letter, a greedy choice can be wrong.'],
   hints: ['Suppose you have used i letters of s1 and j letters of s2. How many letters of s3 are built? Does the order of the earlier turns matter?', 'It does not matter. So the state is only the pair i and j, and the next letter needed is s3 at position i + j.', 'Let dp[i][j] be true if i letters of s1 and j of s2 build the start of s3. It needs a true cell above with a fitting s1 letter, or a true left cell with a fitting s2 letter.'],
@@ -205,6 +271,22 @@ DSA.problem({
 
 DSA.problem({
   num: 115,
+  full: {
+    text: [
+      'You get two strings, s and t. Delete some letters of s, or none, so that the letters that remain spell exactly t. The letters that remain keep their order.',
+      'Count the different ways to do this. Two ways are different when they keep different positions of s, even if the letters are the same.',
+      'Return 0 if t cannot be made. If t is empty, there is exactly one way: delete every letter.',
+    ],
+    input: [['s', 'string', 'the string from which letters are deleted'], ['t', 'string', 'the string that must remain']],
+    output: ['number', 'the number of ways to get t from s'],
+    limits: ['0 ≤ s.length, t.length ≤ 1000', 'Both strings hold only the letters a to z.', 'The answer is below 2³¹.'],
+    fits: d => { if (!/^[a-z]{0,1000}$/.test(d.s) || !/^[a-z]{0,1000}$/.test(d.t)) return false; const w = [1].concat(new Array(d.t.length).fill(0)); for (const c of d.s) for (let j = d.t.length; j; j--) if (d.t[j - 1] === c) w[j] += w[j - 1]; return w[d.t.length] < 2 ** 31; },
+    notes: [
+      'Count positions from 0. The kept positions can be 0 1 3, or 0 1 6, or 0 5 6, or 2 5 6, or 4 5 6. Each choice spells "bag".',
+      'One of the three letters must go, and it can be any of them.',
+      'To spell "ba", a b must stand before an a. In "ab" the only b stands after the only a.',
+    ],
+  },
   ask: 'Count the ways to get the string t out of the string s by deleting some letters of s. The letters that stay keep their order. Two ways differ if they keep different positions of s.',
   signals: ['The question is "how many ways", not "is it possible".', 'Letters of one string are picked in order to form the other string.'],
   hints: ['Look at the last letter of s. Every way either uses that letter or does not use it. Can you count the two groups apart?', 'Not using it leaves the same t and a shorter s. Using it is allowed only if it equals the last letter of t, and then both get shorter.', 'Fill a table where dp[i][j] counts the ways to form the first j letters of t from the first i letters of s. Start with the cell above. If the two letters are equal, add the diagonal cell.'],
@@ -260,6 +342,22 @@ DSA.problem({
 
 DSA.problem({
   num: 62,
+  full: {
+    text: [
+      'A robot stands in the top left cell of a grid with m rows and n columns. It wants to reach the bottom right cell.',
+      'With each move it goes to the next cell on the right or to the next cell below. It never moves left, up or diagonally, and it cannot leave the grid.',
+      'Count the different routes. Two routes are different when they visit different cells. If the grid has a single cell, the robot is already at its goal, and that counts as one route.',
+    ],
+    input: [['m', 'number', 'the number of rows'], ['n', 'number', 'the number of columns']],
+    output: ['number', 'the number of different routes'],
+    limits: ['1 ≤ m, n ≤ 100', 'The answer is at most 2 000 000 000.'],
+    fits: d => { if (![d.m, d.n].every(v => Number.isInteger(v) && v >= 1 && v <= 100)) return false; let ways = 1; for (let i = 1; i < d.n; i++) ways = ways * (d.m - 1 + i) / i; return ways <= 2e9; },
+    notes: [
+      'Write R for right and D for down. The ten routes are DDRRR, DRDRR, DRRDR, DRRRD, RDDRR, RDRDR, RDRRD, RRDDR, RRDRD and RRRDD.',
+      'Write R for right and D for down. The three routes are DDR, DRD and RDD.',
+      'There is only one row, so the robot can only go right until the end.',
+    ],
+  },
   ask: 'A robot stands in the top left cell of a grid with m rows and n columns. It can only step right or down. Count the different routes that reach the bottom right cell.',
   signals: ['Moves go only right or down, so a cell can be entered from just two cells.', 'The question is "how many routes", which means adding counts, not listing routes.'],
   hints: ['Stand on any cell. From which cells could the robot have come in its last step?', 'Only from the cell above or the cell on the left. Every route to this cell is a route to one of those two, plus one step.', 'Fill a table of route counts. The first row and first column are all 1. Every other cell is the cell above plus the cell on the left.'],
