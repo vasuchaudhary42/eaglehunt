@@ -9,6 +9,25 @@ const P = v => (v < 0 ? `(${v})` : String(v));
 
 DSA.problem({
   num: 303,
+  full: {
+    text: [
+      'Write a class called NumArray. It gets an array of whole numbers once, when it is created. After that it must answer many questions about sums.',
+      'Each question names two indexes, left and right. The answer is the sum of all values from index left to index right.',
+      ['Both ends are included. If left and right are equal, the answer is that single value.', 'Indexes start at 0.', 'The array never changes after the object is created.'],
+      'There can be thousands of questions about the same long array, so a single answer must be fast.',
+    ],
+    methods: [
+      ['NumArray(nums)', 'creates the object for the array nums'],
+      ['sumRange(left, right)', 'returns the sum of the values from index left to index right, both included'],
+    ],
+    limits: ['1 ≤ nums.length ≤ 10⁴', '−10⁵ ≤ nums[i] ≤ 10⁵', '0 ≤ left ≤ right < nums.length', 'At most 10⁴ calls of sumRange are made.'],
+    fits: d => { const a = d.init[0]; return d.init.length === 1 && a.length >= 1 && a.length <= 1e4 && a.every(v => Number.isInteger(v) && Math.abs(v) <= 1e5) && d.ops.length <= 1e4 && d.ops.every(([m, l, r]) => m === 'sumRange' && l >= 0 && l <= r && r < a.length); },
+    notes: [
+      'The first question adds −2 + 0 + 3 = 1. The second adds 3 − 5 + 2 − 1 = −1. The third adds all six values and gets −3.',
+      'Indexes 1 to 2 hold 1 and 6, which make 7. The second question asks only for index 3, so the answer is the value 2.',
+      'The array has one value, so the only possible question is from 0 to 0. The answer is 7.',
+    ],
+  },
   ask: 'Build a class around a fixed array of numbers. It must answer many questions of the form: what is the sum of the values from index left to index right, both included?',
   signals: ['The array never changes, but the sum of a range is asked many times.', 'Adding up each range again costs O(n) per question. That is too slow for many questions.'],
   hints: ['The array is fixed and the questions are many. What could you compute once, before the first question, so that later work is small?', 'Store the sum of the first i values for every i. A range is then one long prefix with a shorter prefix cut off its front.', 'Build pre with pre[0] = 0 and pre[i + 1] = pre[i] + nums[i]. The answer is pre[right + 1] − pre[left].'],
@@ -70,6 +89,22 @@ DSA.problem({
 
 DSA.problem({
   num: 724,
+  full: {
+    text: [
+      'You get an array of whole numbers called nums. At each index, look at two sums: the sum of all values to the left of it and the sum of all values to the right of it. The value at the index itself belongs to neither side.',
+      'Find an index where the two sums are equal.',
+      ['If several indexes work, return the leftmost one.', 'If no index works, return −1.', 'At the first index there is nothing on the left, so the left sum is 0. At the last index the right sum is 0.', 'The values may be negative or zero.'],
+    ],
+    input: [['nums', 'number[]', 'the values']],
+    output: ['number', 'the leftmost index with equal sums on both sides, or −1'],
+    limits: ['1 ≤ nums.length ≤ 10⁴', '−1000 ≤ nums[i] ≤ 1000'],
+    fits: d => d.nums.length >= 1 && d.nums.length <= 1e4 && d.nums.every(v => Number.isInteger(v) && Math.abs(v) <= 1000),
+    notes: [
+      'Index 3 holds 6. On its left, 1 + 7 + 3 = 11. On its right, 5 + 6 = 11.',
+      'Nothing stands to the left of index 0, so that sum is 0. On the right, 1 + (−1) is also 0.',
+      'The left and right sums are 0 and 5 at index 0, 1 and 3 at index 1, and 3 and 0 at index 2. They are never equal.',
+    ],
+  },
   ask: 'Find the leftmost index where the sum of all values to its left equals the sum of all values to its right. The value at the index itself counts for neither side. Return −1 if no such index exists.',
   signals: ['Each index needs the sum on its left and the sum on its right.', 'Both sums change by one value when the index moves one step, so nothing must be added up again.'],
   hints: ['For one index, you could add up both sides with two loops. Which of these sums could you carry along as you move right?', 'You know the left sum from the step before. If you also know the total of the whole array, the right sum needs no loop.', 'Compute total first. Walk left to right with a running left sum. The right sum is total − left − nums[i]. Return i when both are equal, then add nums[i] to left.'],
@@ -123,6 +158,22 @@ DSA.problem({
 
 DSA.problem({
   num: 1732,
+  full: {
+    text: [
+      'A biker rides along a road with n + 1 points, numbered 0 to n. The trip starts at point 0, which has altitude 0.',
+      'You get an array called gain with n values. The value gain[i] says how much higher point i + 1 is than point i. A negative value means that the road goes down, and 0 means that it stays level.',
+      'Return the highest altitude of all the points. The start counts too, so the answer is never below 0.',
+    ],
+    input: [['gain', 'number[]', 'the change in altitude from each point to the next']],
+    output: ['number', 'the highest altitude of any point'],
+    limits: ['1 ≤ gain.length ≤ 100', '−100 ≤ gain[i] ≤ 100'],
+    fits: d => d.gain.length >= 1 && d.gain.length <= 100 && d.gain.every(v => Number.isInteger(v) && Math.abs(v) <= 100),
+    notes: [
+      'The altitudes are 0, −5, −4, 1, 1 and −6. The highest is 1.',
+      'The altitudes are 0, −4, −7, −9, −10, −6, −3 and −1. No point is above the start, so the answer is 0.',
+      'The altitudes are 0, 2, 5, 1 and 7. The highest one is the last point.',
+    ],
+  },
   ask: 'A biker starts a trip at altitude 0. An array gives the change in altitude between each point and the next. Return the highest altitude reached at any point, including the start.',
   signals: ['The input lists changes, and the question is about the positions those changes add up to.', 'Only the largest running total is asked, not the totals themselves.'],
   hints: ['The array holds changes, not altitudes. How do you get the altitude at a point from the changes before it?', 'The altitude at a point is the sum of all changes up to it. That is a prefix sum, and one running number can hold it.', 'Keep alt and best, both starting at 0. For each change, add it to alt. Then keep the larger of best and alt.'],
@@ -171,6 +222,22 @@ DSA.problem({
 
 DSA.problem({
   num: 525,
+  full: {
+    text: [
+      'You get an array called nums that holds only the values 0 and 1. Look at its subarrays. A subarray is one unbroken piece of the array: some values that stand next to each other, in their order.',
+      'Find the longest subarray that has exactly as many 0s as 1s, and return its length.',
+      ['The order of the 0s and 1s inside the piece does not matter.', 'The whole array is also a subarray.', 'If no piece has equally many of both, return 0.'],
+    ],
+    input: [['nums', 'number[]', 'only zeros and ones']],
+    output: ['number', 'the length of the longest such subarray, or 0'],
+    limits: ['1 ≤ nums.length ≤ 10⁵', 'nums[i] is 0 or 1.'],
+    fits: d => d.nums.length >= 1 && d.nums.length <= 1e5 && d.nums.every(v => v === 0 || v === 1),
+    notes: [
+      'The first four values, 0, 1, 1, 0, have two 0s and two 1s. Both pieces of length 6 have only two 0s and four 1s, so 4 is the best.',
+      'The last six values, 1, 0, 0, 0, 1, 1, have three of each. The whole array has five 0s and three 1s, so it does not count.',
+      'There is no 0 at all, so no piece can have equally many of both.',
+    ],
+  },
   ask: 'An array holds only 0s and 1s. Return the length of the longest contiguous part that has as many 0s as 1s.',
   signals: ['A subarray must have equal counts of two kinds of value.', 'One more value can break the balance or repair it, so a sliding window has no rule for when to shrink.'],
   hints: ['Counting 0s and 1s for every subarray is O(n²). Can one number describe how far the two counts are apart?', 'Count +1 for a 1 and −1 for a 0. If this running balance has the same value at two places, what is true of the part between them?', 'Keep a map from each balance to the first index where it appeared, starting with 0 at index −1. When a balance is seen again at i, the length is i minus the stored index.'],

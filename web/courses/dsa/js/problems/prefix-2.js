@@ -9,6 +9,21 @@ const people = n => (n === 1 ? '1 person' : `${n} people`);
 // ---- A problem that reuses an existing animation: text only, the code comes from the animation.
 DSA.problem({
   num: 560, anim: 'subk',
+  full: {
+    text: [
+      'You get an array of whole numbers called nums and a number k. Count the subarrays whose values add up to exactly k.',
+      ['A subarray is one unbroken piece of the array with at least one value.', 'Two pieces are different when they start or end at a different index, even if they hold the same values. Each one counts.', 'Pieces may overlap.', 'The values and k may be negative or zero.'],
+    ],
+    input: [['nums', 'number[]', 'the values; they may be negative or zero'], ['k', 'number', 'the sum a piece must have']],
+    output: ['number', 'how many subarrays have the sum k'],
+    limits: ['1 ≤ nums.length ≤ 2 × 10⁴', '−1000 ≤ nums[i] ≤ 1000', '−10⁷ ≤ k ≤ 10⁷'],
+    fits: d => d.a.length >= 1 && d.a.length <= 2e4 && d.a.every(v => Number.isInteger(v) && Math.abs(v) <= 1000) && Number.isInteger(d.k) && Math.abs(d.k) <= 1e7,
+    notes: [
+      'Three pieces have the sum 3: the piece 2, −2, 3, the single value 3, and the piece −2, 3, 1, 1.',
+      'The first two values make 2, and so do the last two. They look the same but start at different indexes, so both count.',
+      'Three pieces have the sum 0: the piece 1, −1, the piece 1, −1, 0, and the single value 0.',
+    ],
+  },
   ask: 'Count the continuous pieces of an array whose values add up to exactly k. The values can be negative or zero.',
   signals: ['Count subarrays with an exact sum.', 'Negative values are allowed, so a sliding window does not work.'],
   hints: ['The sum of a piece is one running total minus an earlier running total. Which two totals?', 'A piece that ends here has sum k when some earlier running total equals the current total minus k.', 'Keep a map from each running total to how often it appeared. At each value, add the count stored for total − k, then store the total.'],
@@ -24,6 +39,21 @@ DSA.problem({
 // ---- Problems with their own code and animation.
 DSA.problem({
   num: 974,
+  full: {
+    text: [
+      'You get an array of whole numbers called nums and a positive number k. Count the subarrays whose sum can be divided by k without a remainder.',
+      ['A subarray is one unbroken piece of the array with at least one value.', 'Two pieces are different when they start or end at a different index.', 'The values may be negative, and so may a sum. With k = 5, the sums −5, 0, 5 and 10 are all fine.', 'The sum 0 always counts, because 0 can be divided by every k.'],
+    ],
+    input: [['nums', 'number[]', 'the values; they may be negative or zero'], ['k', 'number', 'the number that must divide the sum']],
+    output: ['number', 'how many subarrays have a sum that k divides'],
+    limits: ['1 ≤ nums.length ≤ 3 × 10⁴', '−10⁴ ≤ nums[i] ≤ 10⁴', '1 ≤ k ≤ 10⁴'],
+    fits: d => d.nums.length >= 1 && d.nums.length <= 3e4 && d.nums.every(v => Number.isInteger(v) && Math.abs(v) <= 1e4) && Number.isInteger(d.k) && d.k >= 1 && d.k <= 1e4,
+    notes: [
+      'Seven pieces work: the whole array with sum 5, [5], [5, 0], [5, 0, −2, −3], [0], [0, −2, −3] and [−2, −3]. Their sums are 5, 0 or −5.',
+      'Seven pieces work: [3], [3, 1, 2], [3, 1, 2, −6], [1, 2], [1, 2, −6], [2, −6, 4] and [−6].',
+      'The only piece has the sum 5, and 5 cannot be divided by 9 without a remainder.',
+    ],
+  },
   ask: 'Count the continuous, non-empty pieces of an array whose sum can be divided by k with nothing left over. Values can be negative.',
   signals: ['Count subarrays where the sum is a multiple of k.', 'Only the remainder of a sum matters, not the sum itself.'],
   hints: ['The sum of a piece is one running total minus an earlier one. When is such a difference a multiple of k?', 'Two running totals with the same remainder after division by k differ by a multiple of k.', 'Keep a count for each remainder from 0 to k − 1. At each value, update the remainder, add its count to the answer, then raise that count.'],
@@ -80,6 +110,23 @@ DSA.problem({
 
 DSA.problem({
   num: 1094,
+  full: {
+    text: [
+      'A car drives along a straight road, always in the same direction. It has a fixed number of free seats, called capacity. It starts empty at point 0.',
+      'You get a list of trips. Each trip has three numbers: how many passengers it has, the point where they get in, and the point where they get out.',
+      ['The passengers sit in the car from the point where they get in until the point where they get out.', 'At one point, people get out before others get in. So their seats are free for the new passengers.', 'The trips are not sorted, and they may overlap.', 'The car never turns back, and no trip may be left out.'],
+      'Return true if the car never holds more than capacity passengers, and false otherwise.',
+    ],
+    input: [['trips', 'number[][]', 'one list [passengers, from, to] per trip'], ['capacity', 'number', 'the number of free seats']],
+    output: ['boolean', 'true if everybody fits at every point, otherwise false'],
+    limits: ['1 ≤ trips.length ≤ 1000', '1 ≤ passengers ≤ 100', '0 ≤ from < to ≤ 1000', '1 ≤ capacity ≤ 10⁵'],
+    fits: d => d.trips.length >= 1 && d.trips.length <= 1000 && d.trips.every(t => t.length === 3 && t.every(Number.isInteger) && t[0] >= 1 && t[0] <= 100 && t[1] >= 0 && t[1] < t[2] && t[2] <= 1000) && d.capacity >= 1 && d.capacity <= 1e5,
+    notes: [
+      'From point 3 to point 5 both groups are in the car. That is 2 + 3 = 5 passengers for 4 seats.',
+      'From point 1 to point 3 there are 1 + 2 = 3 passengers, which just fits. At point 5 the 2 passengers get out before the 3 others get in, so there are again 3.',
+      'From point 3 to point 7 there are 3 + 5 = 8 passengers. At point 7, 3 get out and 3 get in, so there are still 8. The car has 11 seats.',
+    ],
+  },
   ask: 'A car with a fixed number of seats drives in one direction. Each trip gives a number of passengers, where they get in and where they get out. Return true if everyone fits at every point of the road.',
   signals: ['Many ranges each add an amount, and you read the totals once at the end.', 'The positions are small whole numbers, so an array indexed by position is possible.'],
   hints: ['The number of people in the car changes only at a few points. Which points?', 'It changes where people get in and where they get out. Write only these changes down, one per point.', 'Add the passengers at the start point and subtract them at the end point. Then walk along the road with a running sum and compare it with the capacity.'],
@@ -153,6 +200,22 @@ DSA.problem({
 
 DSA.problem({
   num: 238,
+  full: {
+    text: [
+      'You get an array of whole numbers called nums. Return a new array, answer, of the same length. The value answer[i] is the product of all values of nums except nums[i].',
+      ['Only the value at position i is left out. If the same number also stands somewhere else, that copy is part of the product.', 'The values may be negative or zero.', 'Every product that is needed fits into a 32-bit integer.'],
+      'Your solution must run in O(n) time, and it must not use division.',
+    ],
+    input: [['nums', 'number[]', 'the values; they may be negative or zero']],
+    output: ['number[]', 'for each index, the product of all the other values'],
+    limits: ['2 ≤ nums.length ≤ 10⁵', '−30 ≤ nums[i] ≤ 30', 'The product of any values from the start, or of any values up to the end, fits into a 32-bit integer.'],
+    fits: d => { const small = a => { let p = 1; return a.every(v => { p *= v; return p >= -(2 ** 31) && p < 2 ** 31; }); }; return d.nums.length >= 2 && d.nums.length <= 1e5 && d.nums.every(v => Number.isInteger(v) && Math.abs(v) <= 30) && small(d.nums) && small(d.nums.slice().reverse()); },
+    notes: [
+      'Without the 1: 2 × 3 × 4 = 24. Without the 2: 1 × 3 × 4 = 12. Without the 3: 1 × 2 × 4 = 8. Without the 4: 1 × 2 × 3 = 6.',
+      'Only index 2 leaves out the 0, so only its product is not 0. It is −1 × 1 × −3 × 3 = 9.',
+      'With two values, each answer is the other value.',
+    ],
+  },
   ask: 'For each position of an array, return the product of all the other values. Division is not allowed, and the time must be O(n).',
   signals: ['Each answer needs everything on the left and everything on the right of a position.', 'Division is not allowed, or zeros make it unsafe.'],
   hints: ['Split "all the other values" into two groups around position i. What are the two groups?', 'They are the values before i and the values after i. A running product from the left gives the first group for every i.', 'Pass one, left to right: store the product of everything before i. Pass two, right to left: multiply each cell by the product of everything after i.'],
