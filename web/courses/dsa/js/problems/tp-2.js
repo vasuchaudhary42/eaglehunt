@@ -250,7 +250,7 @@ DSA.problem({
       'You get an array of whole numbers called nums, sorted from small to large. It may hold negative values and zero.',
       'Square every value: multiply it by itself. Return a new array with all these squares, sorted from small to large.',
       ['Equal squares all stay in the result. It has as many values as nums.', 'An empty array gives an empty array.'],
-      'You could square the values and call a sort function. Try to do it in O(n) time.',
+      'Aim for O(n) time. Sorting the squares from scratch takes longer than that.',
     ],
     input: [['nums', 'number[]', 'the values, sorted from small to large; a value may repeat']],
     output: ['number[]', 'the squares of all values, sorted from small to large'],

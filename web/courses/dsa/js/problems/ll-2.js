@@ -132,7 +132,7 @@ DSA.problem({
   num: 160,
   full: {
     text: [
-      'You get the first nodes of two singly linked lists, headA and headB. The two lists may join: from some node on, both use the very same nodes until the end. Find the first node that both lists share.',
+      'You get two singly linked lists. The examples call them listA and listB, and your function gets their first nodes, headA and headB. The two lists may join: from some node on, both use the very same nodes until the end. Find the first node that both lists share.',
       ['Shared means the same node object. Two different nodes with equal values are not shared.', 'After the first shared node, everything is shared, because a node has only one next link.', 'The parts before it may have different lengths, and either part may be empty.', 'No list has a cycle.', 'Do not change the lists. They must look the same afterwards.'],
       'Return the first shared node, or null if there is none. Aim for O(m + n) time and O(1) extra space, where m and n are the lengths.',
     ],

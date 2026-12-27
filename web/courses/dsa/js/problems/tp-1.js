@@ -179,7 +179,7 @@ DSA.problem({
     text: [
       'You get an array called height. It describes the side view of a row of bars. The bar at position i is height[i] high and 1 wide, and the bars stand next to each other without gaps.',
       'It rains until no more water can stay. Some water is caught in the dips between the bars:',
-      ['Water stays above a bar only if there is a higher bar somewhere on its left and a higher bar somewhere on its right.', 'Water flows off at the left end and at the right end of the row. Nothing holds it there.', 'One unit of water fills a square that is 1 wide and 1 high.'],
+      ['Water stays above a bar only if there is a higher bar somewhere on its left and a higher bar somewhere on its right.', 'In a dip, the water rises until it would run over the lower side of the dip. Its surface is flat.', 'Water flows off at the left end and at the right end of the row. Nothing holds it there.', 'One unit of water fills a square that is 1 wide and 1 high.'],
       'Return the total number of units of water that stay. If no water stays, or if there are no bars, return 0.',
     ],
     input: [['height', 'number[]', 'the height of each bar, from left to right; 0 means there is no bar at this place']],

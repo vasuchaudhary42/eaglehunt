@@ -436,7 +436,7 @@ DSA.problem({
     limits: ['1 ≤ capacity ≤ 3000', '0 ≤ key ≤ 10⁴', '0 ≤ value ≤ 10⁵', 'At most 2 × 10⁵ calls of get and put.'],
     fits: d => d.init.length === 1 && d.init[0] >= 1 && d.init[0] <= 3000 && d.ops.length <= 2e5 && d.ops.every(([m, k, v]) => k >= 0 && k <= 1e4 && (m === 'get' ? v === undefined : m === 'put' && v >= 0 && v <= 1e5)),
     notes: [
-      'get(1) uses key 1, so put(3, 3) removes key 2 and get(2) gives −1. Before put(4, 4), key 1 was used last by that get, and key 3 later. So key 1 goes, and 3 and 4 stay.',
+      'get(1) uses key 1, so put(3, 3) removes key 2 and get(2) gives −1. After that, key 1 is not used again, and key 3 is newer. So put(4, 4) removes key 1, and keys 3 and 4 stay.',
       'put(2, 5) only changes the value of key 2. Then key 1 is added. put(4, 1) needs room, and key 2 is the least recently used, so get(2) gives −1.',
       'The first get finds nothing. The cache has room for one key, so put(8, 9) removes key 6, and the last get(6) gives −1.',
     ],
