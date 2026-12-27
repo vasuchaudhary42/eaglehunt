@@ -38,7 +38,7 @@ DSA.problem({
   steps: ['Keep a shared best = 0.', 'A missing node returns [−1, −1], so that one step to it counts as 0.', 'At a node, get the pair of the left child and the pair of the right child.', 'goLeft = 1 + the "starts right" number of the left child.', 'goRight = 1 + the "starts left" number of the right child.', 'Update best with both, and return [goLeft, goRight].'],
   key: 'For every node, remember two lengths: starting to the left and starting to the right.',
   recap: ['Empty place: return −1 twice, so that a step to it counts as 0.', 'First step left: 1 plus the "right" length of the left child.', 'First step right: 1 plus the "left" length of the right child.', 'Keep the longest: and return both lengths to the parent.'],
-  cx: 'O(n) time. O(h) space for the recursion, where h is the height of the tree.',
+  cx: 'O(n) time: each node is visited once and gets a fixed amount of work. O(h) space for the call stack, where h is the height of the tree.',
   traps: ['Returning one number, the best of both directions. The parent then joins two steps that go the same way.', 'Returning [0, 0] for a missing node. A step to a child that does not exist then counts as 1.', 'Counting nodes instead of steps. A single node has length 0.', 'Calling the function twice per child, once for each direction. That repeats work.'],
   follow: 'The other common version goes top down. It passes two running lengths to each child: the length if the last step was left, and if it was right. Both are O(n).',
   fn: 'longestZigZag',
@@ -70,28 +70,29 @@ DSA.problem({
     return best;
   },
   run(d) {
-    const tr = buildTree(d.lv), N = tr.nodes, F = [], s = rec(F), RET = {}, nm = N.length ? namer(tr) : null; let best = 0, bestPath = [], asks = 0;
+    const tr = buildTree(d.lv), N = tr.nodes, F = [], s = rec(F), RET = {}, nm = N.length ? namer(tr) : null, isLeft = new Set(N.map(n => n.l)); let best = 0, bestPath = [], asks = 0;
     const zig = (i, dir) => { const p = [i]; for (;;) { const nx = dir === 'L' ? N[i].l : N[i].r; if (nx < 0) break; p.push(nx); i = nx; dir = dir === 'L' ? 'R' : 'L'; } return p; };
     const show = cur => [TR('tree (label = [goLeft, goRight] returned)', tr, i => (i === cur ? 'on' : bestPath.includes(i) ? 'hit' : RET[i] ? 'pre' : ''), i => (RET[i] ? `[${RET[i].join(', ')}]` : ''))];
     s(2, 'best starts at 0. walk will return two numbers for every node: the longest zigzag that starts left, and the longest that starts right.', show(-1), [['best', best]]);
     const walk = i => {
       if (i < 0) return [-1, -1];
       const n = N[i];
-      s(5, `Visit ${nm(i)}. It is a real node, so its two children are asked first.`, show(i), [['best', best]]);
+      const leaf = n.l < 0 && n.r < 0;
+      const back = pair => { RET[i] = pair; s(10, `${cap(nm(i))} returns [${pair.join(', ')}]. ${i === tr.root ? 'It has no parent, so nobody reads this pair.' : isLeft.has(i) ? `Its parent steps left to reach it, so the parent reads only the "starts right" number, ${pair[1]}.` : `Its parent steps right to reach it, so the parent reads only the "starts left" number, ${pair[0]}.`}`, show(i), [['best', best]]); return pair; };
+      s(5, leaf ? `Visit ${nm(i)}. It has no children, so both calls return [-1, -1].` : `Visit ${nm(i)}. It is a real node, so its two children are asked first.`, show(i), [['best', best]]);
+      if (leaf) { s(9, `${cap(nm(i))} is a leaf, so no step is possible: goLeft = goRight = 1 + (-1) = 0. best stays ${best}.`, show(i), [['goLeft', 0], ['goRight', 0], ['best', best]]); return back([0, 0]); }
       const a = walk(n.l), b = walk(n.r);
       s(6, `Back at ${nm(i)}. The left side returned a = [${a.join(', ')}]. The right side returned b = [${b.join(', ')}].${n.l < 0 || n.r < 0 ? ' A missing child returns [-1, -1].' : ''}`, show(i), [['a', `[${a.join(', ')}]`], ['b', `[${b.join(', ')}]`], ['best', best]]);
       const goLeft = 1 + a[1];
       const ask = n.l >= 0 && asks < 4 ? { ask: { q: `At ${nm(i)} the left child returned [${a.join(', ')}]. What is goLeft?`, right: String(goLeft), wrong: others(goLeft, [1 + a[0], a[1], goLeft + 1, goLeft + 2]) } } : {};
       if (ask.ask) asks++;
-      s(7, n.l < 0 ? 'There is no left child. goLeft = 1 + (-1) = 0: no step is possible.' : `One step left to ${N[n.l].v}. From there the path must start right, and that number is a[1] = ${a[1]}. goLeft = 1 + ${a[1]} = ${goLeft}.`, show(i), [['goLeft', goLeft], ['best', best]], ask);
+      s(7, n.l < 0 ? `${cap(nm(i))} has no left child. goLeft = 1 + (-1) = 0: no step is possible.` : `One step left, from ${N[i].v} to ${N[n.l].v}. From there the path must start right, and that number is a[1] = ${a[1]}. goLeft = 1 + ${a[1]} = ${goLeft}.`, show(i), [['goLeft', goLeft], ['best', best]], ask);
       const goRight = 1 + b[0];
-      s(8, n.r < 0 ? 'There is no right child. goRight = 1 + (-1) = 0: no step is possible.' : `One step right to ${N[n.r].v}. From there the path must start left, and that number is b[0] = ${b[0]}. goRight = 1 + ${b[0]} = ${goRight}.`, show(i), [['goLeft', goLeft], ['goRight', goRight], ['best', best]]);
+      s(8, n.r < 0 ? `${cap(nm(i))} has no right child. goRight = 1 + (-1) = 0: no step is possible.` : `One step right, from ${N[i].v} to ${N[n.r].v}. From there the path must start left, and that number is b[0] = ${b[0]}. goRight = 1 + ${b[0]} = ${goRight}.`, show(i), [['goLeft', goLeft], ['goRight', goRight], ['best', best]]);
       const top = Math.max(goLeft, goRight);
       if (top > best) { best = top; bestPath = zig(i, goLeft >= goRight ? 'L' : 'R'); s(9, `${goLeft === goRight ? 'Both are ' + top + ', and that' : 'The larger of ' + goLeft + ' and ' + goRight} beats the old best. best = ${best}. The green path starts at ${nm(i)}.`, show(-1), [['goLeft', goLeft], ['goRight', goRight], ['best', best]]); }
       else s(9, `Neither ${goLeft} nor ${goRight} is larger than best = ${best}. best stays.`, show(i), [['goLeft', goLeft], ['goRight', goRight], ['best', best]]);
-      RET[i] = [goLeft, goRight];
-      s(10, i === tr.root ? `Return [${goLeft}, ${goRight}]. The root has no parent, so nobody reads this pair.` : `Return [${goLeft}, ${goRight}] to the parent. The parent will read only the number for the opposite direction.`, show(i), [['best', best]]);
-      return RET[i];
+      return back([goLeft, goRight]);
     };
     walk(tr.root);
     s(13, N.length ? `Every node was the start of a path once. The longest zigzag has ${plural(best, 'step')}.` : 'The tree is empty, so walk returned at once. The answer is 0.', show(-1), [['best', best]], { end: true });
@@ -108,7 +109,7 @@ DSA.problem({
   steps: ['Set cur to the root.', 'If cur has a left child, walk from that child to the right as far as possible. Call that node last.', 'Set last.right to the old right part of cur.', 'Set cur.right to the left part, and cur.left to null.', 'Move cur to cur.right and repeat until cur is null.'],
   key: 'Hang the right part under the rightmost node of the left part, then move the left part to the right.',
   recap: ['Node has a left child: find the rightmost node of the left part by going right as far as possible.', 'Hang the old right part there: nothing is lost.', 'Move the left part to the right: and make the left side empty.', 'Go one step right: and repeat until the end.'],
-  cx: 'O(n) time: each link is walked at most twice. O(1) extra space.',
+  cx: 'O(n) time: each link is walked at most twice, once by last and once by cur. O(1) extra space, because only links change.',
   traps: ['Setting cur.right = cur.left first. The old right part is lost, because nothing points at it any more.', 'Forgetting cur.left = null. The result still has left links and is not a list.', 'Hanging the right part under the left child itself, not under the rightmost node of the left part. That breaks the preorder.'],
   follow: 'The judge wants the tree changed in place and no return value; we return the root only to check it. A recursive version walks right, then left, then the node, and links each node to the one before. It uses O(h) stack.',
   fn: 'flatten',
@@ -152,7 +153,7 @@ DSA.problem({
         n.l = -1;
         s(9, `cur.left is cleared. Node ${n.v} has only a right link now, like a list node.`, show(), [['cur', n.v], ['last', N[last].v]]);
         last = -1;
-      } else s(4, `Node ${n.v} has no left child. Its right link already points at the next node in preorder, so nothing moves.`, show(), [['cur', n.v]], ask);
+      } else s(4, `Node ${n.v} has no left child, so nothing moves. ${n.r >= 0 ? `Its right link already points at ${N[n.r].v}, the next node in preorder.` : 'It has no right link either: it is the last node of the list.'}`, show(), [['cur', n.v]], ask);
       done.add(cur); cur = n.r;
       s(11, cur >= 0 ? `cur moves right to ${N[cur].v}.` : 'cur moves right to null. There are no more nodes.', show(), [['cur', cur >= 0 ? N[cur].v : 'null']]);
     }
@@ -167,11 +168,11 @@ DSA.problem({
   ask: 'Given a binary tree and a target number, say whether some path from the root down to a leaf has values that add up to the target. A leaf is a node with no children.',
   signals: ['The answer depends on the whole path from the root to a leaf.', 'Each node can do its part if it knows what the nodes above it already used.'],
   hints: ['When you stand on a node, what do you need to know about the nodes above it?', 'Only how much of the target is still left. Pass that number down, and make it smaller at each node.', 'Subtract the node from the target. At a leaf, answer whether the rest is 0. At other nodes, ask the left child and then the right child with the rest.'],
-  idea: 'A path reaches the target exactly when the part below a node adds up to the target minus everything above. So each call carries the rest that is still needed. At a leaf the path is complete, and the rest must be exactly 0.',
+  idea: 'A path reaches the target exactly when the values still to come add up to the part that is still missing. So each call carries that missing part down and makes it smaller. At a leaf the path is complete, and the rest must be exactly 0.',
   steps: ['An empty tree has no path: return false.', 'Subtract the value of the node from the target to get rest.', 'If the node is a leaf, return whether rest is 0.', 'Otherwise return true if the left child or the right child finds a path for rest.'],
   key: 'Subtract each node from the target. At a leaf, nothing may be left.',
   recap: ['Empty place: false.', 'Subtract the value of the node: this is what the rest of the path must give.', 'Node is a leaf: true if the rest is exactly 0.', 'Otherwise ask both children: one true answer is enough.'],
-  cx: 'O(n) time. O(h) space for the recursion, where h is the height of the tree.',
+  cx: 'O(n) time: each node is visited at most once and gets a fixed amount of work. O(h) space for the call stack, where h is the height of the tree.',
   traps: ['Testing rest === 0 at an empty child. A node with one child then counts as the end of a path, but it is not a leaf.', 'Stopping early when rest goes below 0. Values can be negative, so the sum can come back.', 'Returning true for an empty tree with target 0. There is no leaf, so there is no path.'],
   follow: 'Path Sum II (113) asks for the paths themselves. Carry the list of values down too. Add the node before the calls and remove it after them, and copy the list at a leaf that fits.',
   fn: 'hasPathSum',
@@ -224,7 +225,7 @@ DSA.problem({
   steps: ['Start with num = 0 at the root.', 'An empty place returns 0.', 'At a node, set num = num × 10 + digit.', 'A leaf returns num.', 'Any other node returns the result of the left side plus the result of the right side.'],
   key: 'Going down one step means: number times 10 plus the new digit.',
   recap: ['Carry the number down: start with 0 at the root.', 'At each node: multiply by 10 and add its digit.', 'Node is a leaf: the number is finished, so return it.', 'Otherwise add up both sides: an empty side gives 0.'],
-  cx: 'O(n) time. O(h) space for the recursion, where h is the height of the tree.',
+  cx: 'O(n) time: each node is visited once and gets a fixed amount of work. O(h) space for the call stack, where h is the height of the tree.',
   traps: ['Returning num at an empty child. A node with one child then adds its unfinished number to the sum.', 'Building the number from the bottom up. Then you must know how many digits are below, which is much harder.', 'Building a string for each path and parsing it. It works but is slower and needs more memory.'],
   follow: 'Without recursion: keep a stack of [node, number so far]. Pop a pair, add the number to the total at a leaf, and push the children with their new numbers.',
   fn: 'sumNumbers',
@@ -275,7 +276,7 @@ DSA.problem({
   steps: ['Start the map with sum 0 seen once: the empty path above the root.', 'At a node, add its value to the running sum.', 'Add to count the number of times sum − target is in the map.', 'Record sum in the map, then visit both children.', 'After the children, take sum out of the map again.', 'Return count.'],
   key: 'A path has the target sum when an earlier sum on the way down is exactly that much smaller.',
   recap: ['Keep the sum from the root to this node: carry it down.', 'Store the sums of the current path in a map: sum 0 starts with one.', 'Look up sum minus target: add how often it appeared.', 'Store the current sum and visit both children: then remove it again when you go back up.'],
-  cx: 'O(n) time. O(n) space in the worst case, because the map keeps a key for every different running sum. The recursion is O(h) deep.',
+  cx: 'O(n) time: one map lookup for each node. O(n) space in the worst case, because the map keeps a key for every different running sum. The recursion is O(h) deep.',
   traps: ['Not removing the sum when leaving a node. Sums from the left side would then count for the right side, which is not a downward path.', 'Recording the sum before the lookup. With target 0 the node then matches itself and counts an empty path.', 'Forgetting the first entry 0 → 1. Paths that start at the root are then missed.', 'Stopping at a match. Values can be negative or 0, so a longer path can fit too.'],
   follow: 'The simple version starts a new downward search at every node. It needs no map but costs O(n²) on a tree shaped like a chain. An interviewer usually accepts it first and then asks for the map.',
   fn: 'pathSum',
@@ -337,7 +338,7 @@ DSA.problem({
   steps: ['Empty place: the key is not here, return null.', 'Key smaller: delete in the left part and store the result in left. Key larger: the same on the right.', 'Found, no left child: return the right child. No right child: return the left child.', 'Found, two children: find the smallest node of the right part.', 'Copy its value into the node, then delete that value from the right part.', 'Return the node.'],
   key: 'Two children: copy the next larger value into the node, then delete that value below.',
   recap: ['Find the node: go left or right, as in a search.', 'One child or none: put that child in its place.', 'Two children: find the smallest value on the right side. It is the next larger one.', 'Copy it into the node: then delete it from the right side.'],
-  cx: 'O(h) time and O(h) space for the recursion, where h is the height of the tree.',
+  cx: 'O(h) time: the walk only goes down, first to the key and then to the next larger value. O(h) space for the recursion, where h is the height of the tree.',
   traps: ['Calling the function without storing its result in left or right. The parent still points at the deleted node.', 'For two children, picking the right child itself as the new value. The next larger value is the leftmost node of the right part.', 'Copying the value but not deleting the old copy. The tree then holds that value twice.'],
   follow: 'More than one tree is a correct answer; the judge accepts any valid one. You can also use the largest value of the left part. If they ask for no recursion, keep a parent pointer and relink by hand.',
   fn: 'deleteNode',
@@ -358,7 +359,7 @@ DSA.problem({
     '}',
   ],
   call: (f, d) => DSA.tree.to(f(DSA.tree.from(d.lv), d.key)),
-  presets: [{ lv: [5, 3, 8, 2, 4, 6, 9, null, null, null, null, null, 7], key: 5 }, { lv: [5, 3, 6, 2, 4, null, 7], key: 3 }, { lv: [5, 3, 6, 2, null, null, 7], key: 6 }],
+  presets: [{ lv: [10, 5, 12, 3, 8, null, null, null, null, 6, 9, null, 7], key: 5 }, { lv: [5, 3, 6, 2, null, null, 7], key: 6 }, { lv: [4, null, 8, 6, 9], key: 4 }],
   gen: () => { const lv = Math.random() < 0.06 ? [] : bstGen(1 + rnd(8)), vals = lv.filter(x => x !== null); return { lv, key: vals.length && Math.random() < 0.85 ? pick(vals) : 1 + rnd(21) }; },
   tests: [[{ lv: [], key: 0 }, []], [{ lv: [1], key: 1 }, []], [{ lv: [5, 3, 6, 2, 4, null, 7], key: 0 }, [5, 3, 6, 2, 4, null, 7]], [{ lv: [5, 3, 6, 2, 4, null, 7], key: 3 }, [5, 4, 6, 2, null, null, 7]], [{ lv: [5, 3, 6, 2, 4, null, 7], key: 5 }, [6, 3, 7, 2, 4]], [{ lv: [5, 3, 6, 2, null, null, 7], key: 6 }, [5, 3, 7, 2]], [{ lv: [2, 1], key: 2 }, [1]], [{ lv: [5, 3, 8, 2, 4, 6, 9, null, null, null, null, null, 7], key: 5 }, [6, 3, 8, 2, 4, 7, 9]]],
   // Any valid search tree with the right values is accepted: sorted values must match, and `got` must be in search tree order.
@@ -416,7 +417,7 @@ DSA.problem({
   steps: ['Set node to the root.', 'Stop when node is null or holds the value.', 'Otherwise go left if the value is smaller than the node, and right if it is larger.', 'Return node: the match, or null.'],
   key: 'Compare once and you know the only side where the value can be.',
   recap: ['Start at the root: compare the value with the node.', 'Value is smaller: go left. Value is larger: go right.', 'Found it: return this node. Empty place: it is not in the tree.'],
-  cx: 'O(h) time, where h is the height of the tree. O(1) space.',
+  cx: 'O(h) time, because each step goes one level down in a tree of height h. O(1) space, only one pointer moves.',
   traps: ['Searching both sides like in a normal tree. That is O(n) and ignores the order.', 'Saying O(log n) without a condition. That holds only for a balanced tree; a chain gives O(n).', 'Returning the value or true. The task wants the node itself, with its subtree.'],
   follow: 'Insert (701) is the same walk. Go down until the next place is null and hang the new node there. The judge gets a node back; we print its subtree in level order to check it.',
   fn: 'searchBST',
