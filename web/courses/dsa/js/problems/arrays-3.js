@@ -134,7 +134,7 @@ DSA.problem({
   steps: ['encode: for each string, write its length, a "#" and the string itself. Join all pieces.', 'decode: start with i = 0.', 'Move j from i to the first "#". The characters from i to j − 1 are the length.', 'Take that many characters after the "#" as the next string.', 'Set i to the character right after that string, and repeat until the end.'],
   key: 'Write the length in front of every string, so the reader never has to guess where it ends.',
   recap: ['Encode each string: write its length, then a # sign, then the string.', 'Read the length: the digits up to the first # tell how long the next string is.', 'Take that many characters: count them, do not search. A # inside the text does no harm.', 'Repeat from there: the next length starts right after the string.'],
-  cx: 'O(total number of characters) time and space, for encode and for decode.',
+  cx: 'O(total characters) time: each character is written once and read once. O(total characters) space for the packed string and for the list.',
   traps: ['Joining with a separator such as "," or "#" alone. A string that holds the separator breaks decode.', 'Reading one digit as the length. A string of 12 characters has a length with two digits, so read up to the "#".', 'Skipping empty strings in encode. An empty string must still be written as "0#", or it is lost.', 'Searching for the next "#" inside the text. Jump by the length instead.'],
   follow: 'LeetCode asks for two functions, encode and decode, and calls decode on what encode returned. Here they are two methods of one class. Another known answer escapes the separator inside the text, but it is harder to get right.',
   fn: 'Codec',
@@ -269,7 +269,7 @@ DSA.problem({
   ask: 'A string t divides a string s when s is t written one or more times in a row. Given two strings, return the longest string that divides both, or an empty string if there is none.',
   signals: ['A string is made of one block repeated some number of times.', 'The length of the block must divide the length of the string, so gcd of the lengths appears.'],
   hints: ['If a block builds both strings, what must be true about its length and the two lengths?', 'The block length divides both lengths, so the longest block can be at most their gcd long. Also, if both strings are repeats of one block, joining them in either order gives the same text.', 'Compare str1 + str2 with str2 + str1. If they differ, return an empty string. Otherwise return the first g letters of str1, where g is the gcd of the two lengths.'],
-  idea: 'If one block builds both strings, both joined strings are that block repeated, so they are equal. The other way also holds: when the joined strings are equal, the first g letters build both strings, where g is the gcd of the lengths. No longer block can exist, because its length must divide both lengths.',
+  idea: 'If one block builds both strings, both joined strings are that block repeated, so they are equal. The other way also holds: when the joined strings are equal, the first g letters build both strings, where g is the gcd of the lengths. Write the joined text around a circle: turning it by either length changes nothing, so turning it by g changes nothing. No longer block can exist, because its length must divide both lengths.',
   steps: ['If str1 + str2 is not equal to str2 + str1, return an empty string.', 'Compute g, the gcd of the two lengths, with the Euclid loop: replace the pair a, b with b, a % b until b is 0.', 'Return the first g letters of str1.'],
   key: 'If both strings are made of one block, joining them in either order gives the same text.',
   recap: ['Join both ways: first plus second must equal second plus first. If not, return an empty string.', 'Find the greatest common divisor of the two lengths: this is the length of the block.', 'Return that many letters: take them from the start of the first string.'],
@@ -286,7 +286,7 @@ DSA.problem({
     '}',
   ],
   call: (f, d) => f(d.str1, d.str2),
-  presets: [{ str1: 'ABABAB', str2: 'ABAB' }, { str1: 'ABCABC', str2: 'ABC' }, { str1: 'LEET', str2: 'CODE' }],
+  presets: [{ str1: 'ABABABABAB', str2: 'ABABAB' }, { str1: 'ABCABC', str2: 'ABC' }, { str1: 'LEET', str2: 'CODE' }],
   gen: () => { if (Math.random() < 0.7) { const base = pick(['A', 'AB', 'ABC', 'BA', 'AAB', 'ABA']); return { str1: base.repeat(1 + Math.floor(Math.random() * 3)), str2: base.repeat(1 + Math.floor(Math.random() * 3)) }; } const str = () => Array.from({ length: 1 + Math.floor(Math.random() * 5) }, () => pick(['A', 'B'])).join(''); return { str1: str(), str2: str() }; },
   tests: [[{ str1: 'ABCABC', str2: 'ABC' }, 'ABC'], [{ str1: 'ABABAB', str2: 'ABAB' }, 'AB'], [{ str1: 'LEET', str2: 'CODE' }, ''], [{ str1: 'A', str2: 'A' }, 'A'], [{ str1: 'AA', str2: 'A' }, 'A'], [{ str1: 'ABAB', str2: 'ABA' }, ''], [{ str1: 'AAAAAA', str2: 'AAAA' }, 'AA'], [{ str1: 'AB', str2: 'BA' }, ''], [{ str1: 'ABCDEF', str2: 'ABC' }, ''], [{ str1: 'A', str2: 'B' }, '']],
   // Independent: try every prefix of str1, longest first, and rebuild both strings from it.
@@ -296,6 +296,7 @@ DSA.problem({
     let diff = -1; for (let k = 0; k < x.length && diff < 0; k++) if (x[k] !== y[k]) diff = k;
     const joined = () => [A('str1 + str2', x.split(''), { cls: k => (k === diff ? 'bad' : k < s1.length ? 'sel' : 'r2') }), A('str2 + str1', y.split(''), { cls: k => (k === diff ? 'bad' : k < s2.length ? 'r2' : 'sel') })];
     const ask = { ask: { q: `Join the strings in both orders: "${s1}" + "${s2}" and "${s2}" + "${s1}". What do you get?`, right: diff < 0 ? 'The same text: a shared block exists' : 'Two different texts: return ""', wrong: [diff < 0 ? 'Two different texts: return ""' : 'The same text: a shared block exists'] } };
+    s(1, `Is there one block that gives "${s1}" when it is repeated, and also "${s2}"? First find out if a block exists at all.`, [A('str1', s1.split('')), A('str2', s2.split(''))], [['str1', s1], ['str2', s2]]);
     if (diff >= 0) {
       s(2, `The two joined strings differ at index ${diff}: "${x[diff]}" against "${y[diff]}". If one block built both strings, both orders would give the same text. So return "".`, joined(), [['str1', s1], ['str2', s2]], Object.assign({ end: true }, ask));
       F.res = ''; return F;
@@ -308,7 +309,7 @@ DSA.problem({
       const a0 = a, b0 = b, r = a % b, right = `a = ${b0}, b = ${r}`; round++;
       const ask2 = round === 1 ? { ask: { q: `a = ${a0} and b = ${b0}. The step replaces the pair with b and a % b. What is the new pair?`, right, wrong: others(right, [`a = ${r}, b = ${b0}`, `a = ${a0}, b = ${r}`, `a = ${b0}, b = ${a0}`], 'a = 1, b = 1') } } : {};
       a = b0; b = r;
-      s(4, `${a0} % ${b0} = ${r}. The pair becomes a = ${a}, b = ${b}.${b === 0 ? ` b is 0, so the gcd is ${a}.` : ' The gcd of the new pair is the same as before.'}`, two(0), [['a', a], ['b', b]], ask2);
+      s(4, `${a0} % ${b0} = ${r}. The pair becomes a = ${a}, b = ${b}.${b === 0 ? ` b is 0, so the gcd is ${a}.` : ` ${a0} and ${b0} have the same gcd as ${a} and ${b}.`}`, two(0), [['a', a], ['b', b]], ask2);
     }
     const res = s1.slice(0, a);
     s(5, `Return the first ${plural(a, 'letter')} of str1: "${res}". It builds str1 ${plural(s1.length / a, 'time')} and str2 ${plural(s2.length / a, 'time')}.`, two(a), [['gcd', a], ['answer', res]], { end: true });

@@ -11,15 +11,15 @@ const ALG = [];
 // ---------- arrays ----------
 ALG.push({ id: 'rotate', topic: 'arrays', name: 'Rotate array by reversal', lc: 189,
   code: ['function rotate(a, k) {', '  k %= a.length;', '  reverse(a, 0, a.length - 1);', '  reverse(a, 0, k - 1);', '  reverse(a, k, a.length - 1);', '}', 'function reverse(a, i, j) {', '  while (i < j) { [a[i], a[j]] = [a[j], a[i]]; i++; j--; }', '}'],
-  presets: [{ a: [1, 2, 3, 4, 5, 6, 7], k: 3 }, { a: [-1, -100, 3, 99], k: 2 }], gen: () => ({ a: R(5 + Math.floor(Math.random() * 4), 1, 9), k: 1 + Math.floor(Math.random() * 9) }),
+  presets: [{ a: [1, 2, 3, 4, 5, 6, 7], k: 3 }, { a: [1, 2, 3, 4], k: 6 }, { a: [5, 8, 2], k: 3 }], gen: () => ({ a: R(5 + Math.floor(Math.random() * 4), 1, 9), k: 1 + Math.floor(Math.random() * 9) }),
   run(d) { const a = d.a.slice(), n = a.length, F = [], s = rec(F); const k = d.k % n;
     const show = (lo, hi, i, j) => [A('a', a, { cls: x => x >= lo && x <= hi ? 'sel' : '', ptrs: i <= j ? [{ n: 'i', i, c: 'p1' }, { n: 'j', i: j, c: 'p2' }] : [] })];
-    s(2, `k = ${d.k} % ${n} = ${k}. Rotating right by k moves the last k values to the front.`, [A('a', a)], [['k', k]]);
-    const rev = (lo, hi, line, why) => { let i = lo, j = hi; s(line, why, show(lo, hi, i, j), [['k', k]]); while (i < j) { [a[i], a[j]] = [a[j], a[i]]; s(8, `Swap a[${i}] and a[${j}], then move both pointers inward.`, show(lo, hi, i, j), [['i', i], ['j', j]]); i++; j--; } };
-    rev(0, n - 1, 3, 'Reverse the whole array: the last k values are now at the front, but backwards.');
-    rev(0, k - 1, 4, `Reverse the first k = ${k} values to put them back in order.`);
-    rev(k, n - 1, 5, 'Reverse the rest. Every value is now exactly where the rotation puts it, using O(1) extra space.');
-    s(6, `Done: [${a.join(', ')}].`, [A('a', a, { cls: () => 'hit' })], [], { end: true }); F.res = a; return F; },
+    s(2, `k = ${d.k} % ${n} = ${k}. ${d.k >= n ? `${n} steps bring every value back home, so only the remainder counts.` : `The last ${k} value${k === 1 ? '' : 's'} must move to the front.`}`, [A('a', a)], [['k', k]]);
+    const rev = (lo, hi, line, why, x) => { let i = lo, j = hi; s(line, why, show(lo, hi, i, j), [['k', k]], x); while (i < j) { s(8, `Swap ${a[i]} at index ${i} with ${a[j]} at index ${j}. Then i and j move one step towards each other.`, ([a[i], a[j]] = [a[j], a[i]], show(lo, hi, i, j)), [['i', i], ['j', j]]); i++; j--; } };
+    rev(0, n - 1, 3, `First reversal: the whole array. It brings the end of the array to the front.`);
+    rev(0, k - 1, 4, k === 0 ? 'k is 0, so there is no front block to reverse.' : k === 1 ? `The front block is only the ${a[0]}, and one value has no order to repair.` : `The first ${k} places hold the right values, but backwards: ${a.slice(0, k).join(', ')}. Reverse only them.`);
+    rev(k, n - 1, 5, k === n - 1 ? `Only the ${a[k]} is left behind the front block. One value needs no reversal.` : `The other ${n - k} values are still backwards: ${a.slice(k).join(', ')}. Reverse them too.`, { ask: { q: `The front block of ${k} is ready. What about the other ${n - k} value${n - k === 1 ? '' : 's'}?`, right: k === n - 1 ? 'Nothing: one value has no order' : 'They are backwards: reverse them', wrong: [k === n - 1 ? 'It must be swapped with the first value' : 'They are in order already', 'Reverse the whole array again'] } });
+    s(5, `Done: [${a.join(', ')}].`, [A('a', a, { cls: () => 'hit' })], [], { end: true }); F.res = a; return F; },
   check: (d, F, T) => JSON.stringify(F.res) === JSON.stringify(T.rotate(d.a.slice(), d.k)) });
 ALG.push({ id: 'spiral', topic: 'arrays', name: 'Spiral matrix', lc: 54,
   code: ['function spiral(m) {', '  let top = 0, bot = m.length - 1, lft = 0, rgt = m[0].length - 1;', '  const out = [];', '  while (top <= bot && lft <= rgt) {', '    for (let j = lft; j <= rgt; j++) out.push(m[top][j]); top++;', '    for (let i = top; i <= bot; i++) out.push(m[i][rgt]); rgt--;', '    if (top <= bot) { for (let j = rgt; j >= lft; j--) out.push(m[bot][j]); bot--; }', '    if (lft <= rgt) { for (let i = bot; i >= top; i--) out.push(m[i][lft]); lft++; }', '  }', '  return out;', '}'],
@@ -29,14 +29,26 @@ ALG.push({ id: 'spiral', topic: 'arrays', name: 'Spiral matrix', lc: 54,
     const show = cur => [G('matrix', m.map((row, i) => row.map((v, j) => ({ v, c: cur && cur[0] === i && cur[1] === j ? 'on' : seen.has(i * d.c + j) ? 'pre' : (i < top || i > bot || j < lft || j > rgt) ? 'out' : '' })))), L('out', out)];
     const vars = () => [['top', top], ['bot', bot], ['lft', lft], ['rgt', rgt]];
     s(2, 'Four boundaries mark the unvisited rectangle. Each pass walks one edge and moves that boundary inward.', show(), vars());
-    const visit = (i, j, line, why) => { out.push(m[i][j]); seen.add(i * d.c + j); s(line, why, show([i, j]), vars()); };
+    // One side: read its cells, then move its border. The last cell and the move share a frame, as they share a line.
+    const walk = (cells, line, side, move, none, x) => {
+      if (!cells.length) { move(); s(line, none, show(), vars(), x); return; }
+      cells.forEach(([i, j], k) => {
+        out.push(m[i][j]); seen.add(i * d.c + j); const moved = k === cells.length - 1 ? ` This side is used up, so ${move()}.` : '';
+        s(line, `${k ? 'Read' : `${side}: read`} ${m[i][j]} at row ${i}, column ${j}.${moved}`, show([i, j]), vars(), k ? {} : x);
+      });
+    };
+    const span = (a, b) => Array.from({ length: Math.max(0, Math.abs(b - a) + 1) }, (_, k) => a + (a <= b ? k : -k));
+    const check = (ok, q, go, stop) => ({ ask: { q, right: ok ? go : stop, wrong: [ok ? stop : go, 'Go back to the top row at once'] } });
     while (top <= bot && lft <= rgt) {
-      for (let j = lft; j <= rgt; j++) visit(top, j, 5, 'Walk the top edge left to right.'); top++;
-      for (let i = top; i <= bot; i++) visit(i, rgt, 6, 'Walk the right edge top to bottom.'); rgt--;
-      if (top <= bot) { for (let j = rgt; j >= lft; j--) visit(bot, j, 7, 'Walk the bottom edge right to left (only if a row is left).'); bot--; } else s(7, 'top > bot: no row left, so skip the bottom edge. This check stops a single row from being visited twice.', show(), vars());
-      if (lft <= rgt) { for (let i = bot; i >= top; i--) visit(i, lft, 8, 'Walk the left edge bottom to top (only if a column is left).'); lft++; } else s(8, 'lft > rgt: no column left, so skip the left edge.', show(), vars());
+      walk(span(lft, rgt).map(j => [top, j]), 5, `Top row, left to right`, () => `top moves down to ${++top}`);
+      walk(top <= bot ? span(top, bot).map(i => [i, rgt]) : [], 6, 'Right column, downwards', () => `rgt moves left to ${--rgt}`, 'The corner was the only cell of the right column, and it was read already. rgt moves left.');
+      const row = check(top <= bot, `top is ${top} and bot is ${bot}. What comes after the right column?`, 'A row is left: walk the bottom row back', 'No row is left: skip the bottom row');
+      if (top <= bot) walk(lft <= rgt ? span(rgt, lft).map(j => [bot, j]) : [], 7, 'Bottom row, right to left', () => `bot moves up to ${--bot}`, 'The corner was the only cell of the bottom row, and it was read already. bot moves up.', row);
+      else s(7, `top is ${top} and bot is ${bot}, so no row is left. Without this check, the row just read would be read again backwards.`, show(), vars(), row);
+      if (lft <= rgt) walk(top <= bot ? span(bot, top).map(i => [i, lft]) : [], 8, 'Left column, upwards', () => `lft moves right to ${++lft}`, 'The corners were the only cells of the left column, and they were read already. lft moves right.');
+      else s(8, `lft is ${lft} and rgt is ${rgt}, so no column is left. Skip the left column.`, show(), vars());
     }
-    s(10, `All ${d.r * d.c} cells visited exactly once: O(rows × cols).`, show(), vars(), { end: true }); F.res = out; return F; },
+    s(10, `The borders have crossed, so all ${d.r * d.c} cells were read, each exactly once.`, show(), vars(), { end: true }); F.res = out; return F; },
   check: (d, F, T) => JSON.stringify(F.res) === JSON.stringify(T.spiral(Array.from({ length: d.r }, (_, i) => Array.from({ length: d.c }, (_, j) => i * d.c + j + 1)))) });
 // ---------- hash ----------
 ALG.push({ id: 'twosum', topic: 'hash', name: 'Two Sum with a hash map', lc: 1,
@@ -543,13 +555,15 @@ const push = x => NEW.push(x);
 // ---------- arrays ----------
 push({ topic: 'arrays', si: 2, id: 'disap', name: 'Find all numbers disappeared (index as storage)', lc: 448,
   code: ['function findDisappearedNumbers(a) {', '  for (const x of a) {', '    const i = Math.abs(x) - 1;', '    if (a[i] > 0) a[i] = -a[i];        // mark value i + 1 as seen', '  }', '  const out = [];', '  for (let i = 0; i < a.length; i++) if (a[i] > 0) out.push(i + 1);', '  return out;', '}'],
-  presets: [{ a: [4, 3, 2, 7, 8, 2, 3, 1] }, { a: [1, 1] }], gen: () => { const n = 8; return { a: R(n, 1, n) }; },
+  presets: [{ a: [4, 3, 2, 7, 8, 2, 3, 1] }, { a: [1, 1] }, { a: [2, 3, 1] }], gen: () => { const n = 8; return { a: R(n, 1, n) }; },
   run(d) { const a = d.a.slice(), F = [], s = rec(F), out = [];
     const show = (i, j) => [A('a (a negative sign means “the value at this index + 1 was seen”)', a, { cls: k => k === j ? 'on' : a[k] < 0 ? 'sel' : '', ptrs: i >= 0 ? [{ n: 'read', i, c: 'p1' }] : [] }), L('missing', out)];
     s(2, 'Values are in [1, n], so value v can use index v − 1 as its “seen” flag. Flipping the sign stores the flag without losing the value.', show(-1), []);
-    for (let k = 0; k < a.length; k++) { const i = Math.abs(a[k]) - 1; const was = a[i] > 0; if (was) a[i] = -a[i]; s(4, `Value ${Math.abs(a[k])} → mark index ${i}${was ? '' : ' (already marked: a duplicate)'}. Read with Math.abs, because the cell may already be negative.`, show(k, i), [['value', Math.abs(a[k])], ['index', i]]); }
+    for (let k = 0; k < a.length; k++) { const i = Math.abs(a[k]) - 1; const raw = a[k], v = Math.abs(raw), was = a[i] > 0, old = a[i]; if (was) a[i] = -a[i];
+      const ask = { q: `${raw < 0 ? `The cell shows ${raw}, so the value is ${v}` : `The value is ${v}`}. Its place, index ${i}, holds ${old}. What now?`, right: was ? 'Make that number negative' : 'Leave it: it is marked already', wrong: [was ? 'Leave it: it is marked already' : 'Make that number negative', 'Write 0 there'] };
+      s(4, `${raw < 0 ? `The cell shows ${raw}. Without the sign, the value is ${v}` : `Read ${v}`}. Its place is index ${i}. ${was ? `Mark it: ${old} becomes ${-old}.` : `${old} is negative already, so ${v} was seen before. Leave it.`}`, show(k, i), [['value', v], ['index', i]], { ask }); }
     for (let i = 0; i < a.length; i++) if (a[i] > 0) { out.push(i + 1); s(7, `a[${i}] is still positive: value ${i + 1} never appeared.`, show(-1, i), [['missing', i + 1]]); }
-    s(8, `Missing: [${out.join(', ')}]. O(n) time and O(1) extra space: the array was the hash set.`, show(-1), [], { end: true }); F.res = out; return F; },
+    s(8, `${out.length ? `Missing: ${out.join(', ')}.` : 'Every place is negative, so no value is missing.'} The signs of the array did the work of a set.`, show(-1), [], { end: true }); F.res = out; return F; },
   check: d => F => { const s = new Set(d.a), ex = []; for (let v = 1; v <= d.a.length; v++) if (!s.has(v)) ex.push(v); return JSON.stringify(F.res) === JSON.stringify(ex); } });
 push({ topic: 'arrays', si: 3, id: 'zeroes', name: 'Set matrix zeroes (marks in the first row and column)', lc: 73,
   code: ['function setZeroes(m) {', '  const R = m.length, C = m[0].length;', '  const firstRow = m[0].includes(0);', '  const firstCol = m.some(row => row[0] === 0);', '', '  for (let i = 1; i < R; i++)          // mark', '    for (let j = 1; j < C; j++)', '      if (m[i][j] === 0) m[i][0] = m[0][j] = 0;', '', '  for (let i = 1; i < R; i++)          // fill', '    for (let j = 1; j < C; j++)', '      if (m[i][0] === 0 || m[0][j] === 0) m[i][j] = 0;', '', '  if (firstRow) m[0].fill(0);          // the marks go last', '  if (firstCol) for (const row of m) row[0] = 0;', '}'],
@@ -566,19 +580,23 @@ push({ topic: 'arrays', si: 3, id: 'zeroes', name: 'Set matrix zeroes (marks in 
     for (let i = 1; i < Rn; i++) for (let j = 1; j < Cn; j++) if (m[i][j] === 0) { m[i][0] = 0; m[0][j] = 0; n++; say(8, `0 at row ${i}, column ${j}. Mark the start of row ${i} and the top of column ${j}. Both cells must end as 0 anyway, so nothing is lost.`, (a, b) => (a === i && b === j ? 'on' : (a === i && b === 0) || (a === 0 && b === j) ? 'hit' : mark(a, b))); }
     say(8, n ? 'All inside zeroes are marked. A 0 that was already in the first row or column works as a mark too.' : 'There is no 0 inside, so no new mark is written. A 0 already in the first row or column works as a mark.', mark);
     for (let i = 1; i < Rn; i++) for (let j = 1; j < Cn; j++) { const a = m[i][0] === 0, b = m[0][j] === 0, old = m[i][j]; if (a || b) m[i][j] = 0;
-      say(12, `Row ${i}, column ${j}: look left at ${m[i][0]} and up at ${m[0][j]}. ${a && b ? 'Both marks are 0' : a ? 'The row mark is 0' : b ? 'The column mark is 0' : 'Neither is 0'}, so ${a || b ? (old ? `${old} becomes 0` : 'it is 0') : `${old} stays`}.`, (x, y) => (x === i && y === j ? 'on' : (x === i && y === 0) || (x === 0 && y === j) ? 'hit' : mark(x, y))); }
-    if (fr) m[0].fill(0); say(14, fr ? 'The marks are used up. The first row had its own 0, so clear all of it.' : 'The marks are used up. The first row had no 0 of its own, so it stays as it is.', i => (i === 0 ? 'on' : ''));
+      const both = ['It must become 0', 'It keeps its value'], ask = { q: `Row ${i}, column ${j} holds ${old}. Its row mark is ${m[i][0]}, its column mark is ${m[0][j]}. What happens?`, right: both[a || b ? 0 : 1], wrong: [both[a || b ? 1 : 0]] };
+      say(12, `Row ${i}, column ${j}: look left at ${m[i][0]} and up at ${m[0][j]}. ${a && b ? 'Both marks are 0' : a ? 'The row mark is 0' : b ? 'The column mark is 0' : 'Neither is 0'}, so ${a || b ? (old ? `${old} becomes 0` : 'it is 0') : `${old} stays`}.`, (x, y) => (x === i && y === j ? 'on' : (x === i && y === 0) || (x === 0 && y === j) ? 'hit' : mark(x, y)), old ? { ask } : {}); }
+    if (fr) m[0].fill(0); say(14, fr ? 'The marks are used up. The first row had its own 0, so clear all of it.' : 'The marks are used up. The first row had no 0 of its own, so it stays as it is.', i => (i === 0 ? 'on' : ''), { ask: { q: `The inside is finished, and firstRow is ${fr}. What happens to the first row?`, right: fr ? 'Clear all of it' : 'Leave it as it is', wrong: [fr ? 'Leave it as it is' : 'Clear all of it', 'Put the old values back over the marks'] } });
     if (fc) for (const r of m) r[0] = 0; say(15, fc ? 'The first column had its own 0, so clear all of it.' : 'The first column had no 0 of its own, so it stays as it is.', (i, j) => (j === 0 ? 'on' : ''));
     say(15, 'Done in O(rows × columns) time. Only two extra variables were used, so the extra space is O(1).', (i, j) => (m[i][j] === 0 ? 'hit' : ''), { end: true }); F.res = m; return F; },
   check: d => F => { const zr = new Set(), zc = new Set(); d.m.forEach((r, i) => r.forEach((v, j) => { if (!v) { zr.add(i); zc.add(j); } })); return JSON.stringify(F.res) === JSON.stringify(d.m.map((r, i) => r.map((v, j) => zr.has(i) || zc.has(j) ? 0 : v))); } });
 push({ topic: 'arrays', si: 4, id: 'bm', name: 'Majority element (Boyer–Moore voting)', lc: 169,
   code: ['function majorityElement(a) {', '  let cand = null, count = 0;', '  for (const x of a) {', '    if (count === 0) cand = x;          // start a new candidate', '    count += x === cand ? 1 : -1;       // pair off different values', '  }', '  return cand;', '}'],
-  presets: [{ a: [2, 2, 1, 1, 1, 2, 2] }, { a: [3, 2, 3] }], gen: () => { const n = 7 + Math.floor(Math.random() * 3), maj = R(1, 1, 5)[0], k = Math.floor(n / 2) + 1; const a = Array(k).fill(maj).concat(R(n - k, 1, 5)); return { a: a.sort(() => Math.random() - 0.5) }; },
+  presets: [{ a: [2, 2, 1, 1, 1, 2, 2] }, { a: [1, 2, 4, 4, 4] }, { a: [6] }], gen: () => { const n = 7 + Math.floor(Math.random() * 3), maj = R(1, 1, 5)[0], k = Math.floor(n / 2) + 1; const a = Array(k).fill(maj).concat(R(n - k, 1, 5)); return { a: a.sort(() => Math.random() - 0.5) }; },
   run(d) { const a = d.a, F = [], s = rec(F); let cand = null, count = 0;
     const show = i => [A('a', a, { cls: k => k === i ? 'on' : k < i ? (a[k] === cand ? 'sel' : 'pre') : '' })];
-    s(2, 'Pair off two different values and cancel them. Because the majority has more than half the elements, it cannot be fully cancelled, so it is the candidate left at the end.', show(-1), []);
-    a.forEach((x, i) => { const reset = count === 0; if (reset) cand = x; count += x === cand ? 1 : -1; s(reset ? 4 : 5, `${reset ? `count was 0: ${x} becomes the candidate. ` : ''}${x === cand ? `${x} matches the candidate: count up` : `${x} differs: it cancels one vote`}. count = ${count}.`, show(i), [['cand', cand], ['count', count]]); });
-    s(7, `Candidate ${cand}. O(n) time, O(1) space. If a majority is not guaranteed, a second pass must verify it.`, show(a.length), [['answer', cand]], { end: true }); F.res = cand; return F; },
+    s(2, 'Pair off two different values and cancel them. Because the majority has more than half the elements, it cannot be fully cancelled, so it is the candidate left at the end.', show(-1), [['cand', 'null'], ['count', 0]]);
+    a.forEach((x, i) => { const reset = count === 0, moves = ['It becomes the new candidate', 'The count goes up', 'The count goes down'], now = reset ? 0 : x === cand ? 1 : 2;
+      const ask = { q: `The candidate is ${cand} and the count is ${count}. The next value is ${x}. What happens?`, right: moves[now], wrong: moves.filter((_, k) => k !== now) };
+      if (reset) cand = x; count += x === cand ? 1 : -1;
+      s(reset ? 4 : 5, `Index ${i}: ${reset ? `the count was 0, so ${x} becomes the candidate with count 1.` : x === cand ? `${x} is the candidate again. The count goes up to ${count}.` : `${x} is not ${cand}. The two cancel each other, and the count goes down to ${count}.`}`, show(i), [['cand', cand], ['count', count]], i ? { ask } : {}); });
+    s(7, `${cand} is left, so it is the majority. If a majority were not promised, a second pass would have to count ${cand}.`, show(a.length), [['answer', cand]], { end: true }); F.res = cand; return F; },
   check: d => F => d.a.filter(x => x === F.res).length > d.a.length / 2 });
 // ---------- hash ----------
 push({ topic: 'hash', si: 1, id: 'anagrams', name: 'Group anagrams (canonical key)', lc: 49,
