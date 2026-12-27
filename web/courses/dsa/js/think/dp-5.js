@@ -2,7 +2,7 @@
 (() => {
 DSA.think(53, [
   { at: 0, q: 'cur and best start with the same value. Why does the code need both?', right: 'cur must end here so it can grow; best may end anywhere', wrong: ['cur is the best of the last round, kept to compare', 'best is cur without its negative values'], why: 'A part can only grow at its end. So the loop carries the best part that touches i, even when a better one lies further back.' },
-  { at: 5, visit: 3, q: 'The part before this index was just dropped. Why can no best part start in there and continue past here?', right: 'Without that negative front, it would be larger', wrong: ['A best part never contains a negative value', 'Every longer part was already compared with best'], why: 'The test is about the sum so far, not about one value. A negative value may stay inside when the values before it pay for it.' },
+  { at: 5, visit: 3, q: 'Say the old sum is negative, so the code restarts at i. Why can no best part start before i and go on past it?', right: 'Without that negative front, it would be larger', wrong: ['A best part never contains a negative value', 'Every longer part was already compared with best'], why: 'The test is about the sum so far, not about one value. A negative value may stay inside when the values before it pay for it.' },
   { at: 'end', q: 'Someone restarts with 0 and writes Math.max(0, cur + nums[i]). What does [−3, −1] return?', right: '0', wrong: ['−1', '−3'], why: '0 is the sum of an empty part, but a part needs at least one value. Restarting at nums[i] keeps that promise.', proof: { swap: ['Math.max(nums[i], cur + nums[i])', 'Math.max(0, cur + nums[i])'], run: f => f([-3, -1]), gives: 0 } },
 ]);
 DSA.think(152, [
@@ -27,7 +27,7 @@ DSA.think(312, [
 ]);
 DSA.think(714, [
   { at: 0, q: 'After the first buy, hold will be below 0. What does that number tell you?', right: 'Your money after paying, without the value of the share', wrong: ['The loss you would make by selling today', 'That this plan is already worse than cash and is dropped'], why: 'The share itself can still bring money. Its price comes in only at the sale, so a negative hold is not a bad sign.' },
-  { at: 5, visit: 4, q: 'cash may include a sale today, although tomorrow’s price could be higher. Why is this no mistake?', right: 'hold is kept too, so the plan that waits is still alive', wrong: ['The sale is taken back when the price rises', 'A sale is made only on the highest day'], why: 'No choice is final. Both plans go on side by side, and later days show which one was better.' },
+  { at: 5, visit: 4, q: 'cash can include a sale on any day, although a later price could be higher. Why is this no mistake?', right: 'hold is kept too, so the plan that waits is still alive', wrong: ['The sale is taken back when the price rises', 'A sale is made only on the highest day'], why: 'No choice is final. Both plans go on side by side, and later days show which one was better.' },
   { at: 'end', q: 'The fee is taken at the buy and again at the sale. What do prices [1, 5] and fee 2 return?', right: '0', wrong: ['2', '4'], why: 'The trade earns 4 and pays 2 + 2. Choose one moment for the fee. The buy or the sale gives the same total, but never both.', proof: { swap: ['cash - p)', 'cash - p - fee)'], run: f => f([1, 5], 2), gives: 0 } },
 ]);
 })();

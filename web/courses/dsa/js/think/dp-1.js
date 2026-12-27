@@ -7,7 +7,7 @@ DSA.think(70, [
 ]);
 DSA.think(91, [
   { at: 0, q: 'Which fact makes two variables enough, whatever the length of the string?', right: 'A letter uses at most two digits', wrong: ['A string can be split in at most two ways', 'Every second digit starts a new letter'], why: 'The last piece reaches back one or two places, never more. If letters could have three digits, you would keep three counts.' },
-  { at: 7, visit: 2, q: 'Suppose the last two digits form one letter. Why add prev and not just 1?', right: 'That letter can follow every split of the digits before it', wrong: ['prev counts the letters found so far', 'Adding 1 is the same, because prev is always 1 here'], why: 'A piece is valid because of its own digits only. The pieces before it do not matter, so all their splits can be used.' },
+  { at: 7, visit: 2, q: 'Suppose the last two digits form one letter. Why add prev and not just 1?', right: 'That letter can follow every split of the digits before it', wrong: ['prev counts the letters found so far', 'Adding 1 is the same, because prev can only be 1'], why: 'A piece is valid because of its own digits only. The pieces before it do not matter, so all their splits can be used.' },
   { at: 'end', q: 'The lower limit for a pair is changed from 10 to 1. What does "06" return?', right: '1', wrong: ['0', '2'], why: 'Number turns "06" into 6 and the first 0 disappears. 10 is the smallest pair that does not start with 0.', proof: { swap: ['two >= 10', 'two >= 1'], run: f => f('06'), gives: 1 } },
 ]);
 DSA.think(198, [
@@ -17,7 +17,7 @@ DSA.think(198, [
 ]);
 DSA.think(213, [
   { at: 0, q: 'A plan that leaves out both end houses belongs to both rows. Why is this overlap harmless?', right: 'We take a maximum, so meeting a plan twice changes nothing', wrong: ['Such a plan can never be the best one', 'The second run skips plans the first run has tried'], why: 'For a maximum, the cases must cover everything but may overlap. For a count, as in Climbing Stairs, an overlap would be a bug.' },
-  { at: 8, q: 'The run without house 4 is finished. Did it have to rob house 0?', right: 'No, it was free to rob it or leave it', wrong: ['Yes, that is why house 4 is left out', 'No, this run must leave house 0 alone'], why: 'The range says which houses are allowed, not which are taken. So plans without house 0 are part of this run too.' },
+  { at: 8, q: 'The run without the last house is finished. Did it have to rob house 0?', right: 'No, it was free to rob it or leave it', wrong: ['Yes, that is why the last house is left out', 'No, this run must leave house 0 alone'], why: 'The range says which houses are allowed, not which are taken. So plans without house 0 are part of this run too.' },
   { at: 'end', q: 'Someone makes the second row run on houses 1 to n − 2. What does [1, 2, 5] return?', right: '2', wrong: ['5', '6'], why: 'Now no run may touch the last house. The first run already covers all plans without it, so the second run exists to allow it.', proof: { swap: ['robRow(1, n - 1)', 'robRow(1, n - 2)'], run: f => f([1, 2, 5]), gives: 2 } },
 ]);
 DSA.think(790, [
@@ -27,7 +27,7 @@ DSA.think(790, [
 ]);
 DSA.think(983, [
   { at: 0, q: 'dp has a cell for every calendar day, even days with no trip. What does this make easy?', right: 'Finding the state before a pass is one subtraction', wrong: ['The table is never longer than the list of travel days', 'Passes can also be bought on free days'], why: 'With one cell per trip, you would have to search for the last trip that the pass does not cover. Some empty cells buy a simple rule.' },
-  { at: 6, q: 'A pass could also end on a free day like this one. Why may the code ignore such plans?', right: 'Moved back to end on the last trip, it covers as much', wrong: ['A pass must not end on a free day', 'A pass that ends on a free day has a higher price'], why: 'The moved pass has the same price and still covers all trips it covered before. When a plan can be changed at no cost, one form is enough.' },
+  { at: 6, visit: 2, q: 'A pass could also end on a free day like this one. Why may the code ignore such plans?', right: 'Moved back to end on the last trip, it covers as much', wrong: ['A pass must not end on a free day', 'A pass that ends on a free day has a higher price'], why: 'The moved pass has the same price and still covers all trips it covered before. When a plan can be changed at no cost, one form is enough.' },
   { at: 'end', q: 'A pass that ends today includes today, so someone reads dp[d − 6] for the 7-day pass. Days [1, 7], prices [2, 3, 15]: what is returned?', right: '4', wrong: ['3', '5'], why: 'One 7-day pass covers days 1 to 7 for 3. The index must name the last day that is not covered, and that is d − 7.', proof: { swap: ['Math.max(0, d - 7)', 'Math.max(0, d - 6)'], run: f => f([1, 7], [2, 3, 15]), gives: 4 } },
 ]);
 DSA.think(1137, [

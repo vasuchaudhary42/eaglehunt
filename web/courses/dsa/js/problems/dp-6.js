@@ -182,7 +182,7 @@ DSA.problem({
       while (lo < hi) {
         const mid = (lo + hi) >> 1, e = jobs[mid][1];
         if (e <= start) { lo = mid + 1; s(11, `mid = ${mid}. Job #${mid} ends at ${e}, not after ${start}, so it fits in front of job #${i - 1}, and so does every job before it. lo = ${lo}.`, show(i, lo, hi, mid), [['i', i], ['start', start], ['mid', mid], ['lo', lo], ['hi', hi]]); }
-        else { hi = mid; s(12, `mid = ${mid}. Job #${mid} ends at ${e}, after ${start}, so it overlaps with job #${i - 1}, and so does every later job. hi = ${hi}.`, show(i, lo, hi, mid), [['i', i], ['start', start], ['mid', mid], ['lo', lo], ['hi', hi]]); }
+        else { hi = mid; s(12, `mid = ${mid}. Job #${mid} ends at ${e}, after ${start}, so it overlaps with job #${i - 1}. The jobs after #${mid} do not end earlier, so they do not fit in front either. hi = ${hi}.`, show(i, lo, hi, mid), [['i', i], ['start', start], ['mid', mid], ['lo', lo], ['hi', hi]]); }
       }
       const skip = dp[i - 1], take = dp[lo] + gain; dp[i] = Math.max(skip, take); filled = i;
       const ask = asks++ < 5 ? { ask: { q: `Skip job #${i - 1}: dp[${i - 1}] = ${skip}. Take it: dp[${lo}] + ${gain} = ${take}. What is dp[${i}]?`, right: String(dp[i]), wrong: others(dp[i], [Math.min(skip, take), skip + gain, skip + take], String(dp[i] + 1)) } } : {};
