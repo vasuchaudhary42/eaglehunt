@@ -262,16 +262,20 @@ ALG.push({ id: 'histo', topic: 'stack', name: 'Largest rectangle in a histogram'
   check: (d, F, T) => F.res === T.largestRect(d.h) });
 ALG.push({ id: 'wmax', topic: 'stack', name: 'Sliding window maximum (monotonic deque)', lc: 239,
   code: ['function maxSlidingWindow(a, k) {', '  const dq = [], out = []; let head = 0;          // indices, values decreasing', '  for (let i = 0; i < a.length; i++) {', '    while (dq.length > head && a[dq[dq.length - 1]] <= a[i]) dq.pop();', '    dq.push(i);', '    if (dq[head] <= i - k) head++;               // front left the window', '    if (i >= k - 1) out.push(a[dq[head]]);', '  }', '  return out;', '}'],
-  presets: [{ a: [1, 3, -1, -3, 5, 3, 6, 7], k: 3 }, { a: [9, 8, 7, 6, 5, 4], k: 2 }], gen: () => ({ a: R(9, 0, 9), k: 2 + Math.floor(Math.random() * 3) }),
+  presets: [{ a: [1, 3, -1, -3, 2, 5, 4], k: 3 }, { a: [9, 8, 7, 6, 5, 4], k: 2 }, { a: [5, 5, 2], k: 3 }], gen: () => ({ a: R(9, 0, 9), k: 2 + Math.floor(Math.random() * 3) }),
   run(d) { const a = d.a, k = d.k, F = [], s = rec(F), dq = [], out = []; let head = 0;
-    const show = i => [A('a', a, { cls: x => x === (dq.length > head ? dq[head] : -9) && i >= 0 ? 'hit' : x > i - k && x <= i ? 'sel' : '', ptrs: i >= 0 ? [{ n: 'i', i, c: 'p1' }] : [] }), L('deque (index: value), front on the left', dq.slice(head).map(x => `${x}: ${a[x]}`), 'queue'), L('out', out)];
-    s(2, `Window size ${k}. The deque keeps indices whose values decrease from front to back, so the front is always the window maximum.`, show(-1), []);
-    for (let i = 0; i < a.length; i++) { let popped = 0; while (dq.length > head && a[dq[dq.length - 1]] <= a[i]) { dq.pop(); popped++; }
-      s(4, popped ? `${a[i]} beats ${popped} smaller value(s) at the back: they can never be a maximum again. Pop them.` : `${a[i]} is smaller than the back; nothing to pop.`, show(i - 1), [['i', i]]);
-      dq.push(i); s(5, `Push index ${i}.`, show(i), [['i', i]]);
-      if (dq[head] <= i - k) { head++; s(6, 'The front index has left the window: drop it (head++ instead of shift, which is O(n)).', show(i), [['i', i]]); }
-      if (i >= k - 1) { out.push(a[dq[head]]); s(7, `Window [${i - k + 1}, ${i}] maximum = ${a[dq[head]]}.`, show(i), [['i', i]]); } }
-    s(9, `Done: [${out.join(', ')}]. Each index enters and leaves the deque once: O(n).`, show(a.length - 1), [], { end: true }); F.res = out; return F; },
+    const show = i => [A('a', a, { cls: x => i >= a.length ? 'pre' : dq.length > head && x === dq[head] ? (x > i - k ? 'hit' : 'bad') : x === i ? 'on' : x > i - k && x < i ? 'sel' : '', ptrs: i >= 0 && i < a.length ? [{ n: 'i', i, c: 'p1' }] : [] }), L('deque (index: value), front on the left', dq.slice(head).map(x => `${x}: ${a[x]}`), 'queue'), L('out', out)];
+    const held = () => dq.slice(head).map(x => a[x]);
+    s(2, `The window has ${k} place${k === 1 ? '' : 's'}. The deque will hold the indexes that can still give a maximum. Their values fall from front to back, so the front is the largest.`, show(-1), [['k', k]]);
+    for (let i = 0; i < a.length; i++) {
+      const was = held(), gone = []; while (dq.length > head && a[dq[dq.length - 1]] <= a[i]) gone.push(a[dq.pop()]);
+      const none = 'Remove nothing', right = gone.length ? `Remove ${gone.join(' and ')}` : none, back = was[was.length - 1];
+      const wrong = !gone.length ? [`Remove ${back}`, 'Remove every value'] : [none].concat(gone.length < was.length ? ['Remove every value'] : was.length > 1 ? [`Remove only ${back}`] : []);
+      s(4, gone.length ? `${gone.join(' and ')} ${gone.length === 1 ? 'is' : 'are'} not larger than the new ${a[i]} and will leave the window earlier. ${gone.length === 1 ? 'It' : 'They'} can never be the maximum again, so pop ${gone.length === 1 ? 'it' : 'them'}.` : was.length ? `The back value ${back} is larger than ${a[i]}, so nothing is popped. ${a[i]} may still be a maximum after ${back} has left.` : 'The deque is empty, so there is nothing to pop.', show(i), [['i', i], ['a[i]', a[i]]], was.length ? { ask: { q: `The deque holds the values ${was.join(', ')} from front to back. ${a[i]} comes in. What happens at the back?`, right, wrong } } : {});
+      dq.push(i); s(5, `Push index ${i} at the back. The values in the deque are now ${held().join(', ')}.`, show(i), [['i', i], ['a[i]', a[i]]]);
+      if (dq[head] <= i - k) { const old = dq[head]; head++; s(6, `The window starts at index ${i - k + 1}, so the front index ${old} is outside. Move head forward: the next largest, ${a[dq[head]]}, is now the front.`, show(i), [['i', i], ['i − k', i - k]]); }
+      if (i >= k - 1) { out.push(a[dq[head]]); s(7, `The window from index ${i - k + 1} to ${i} is full. Its maximum is the front value, ${a[dq[head]]}.`, show(i), [['i', i], ['front', dq[head]]]); } }
+    s(9, `Return [${out.join(', ')}]. Each index was pushed once and left at most once, so the time is O(n).`, show(a.length), [], { end: true }); F.res = out; return F; },
   check: (d, F, T) => JSON.stringify(F.res) === JSON.stringify(T.windowMax(d.a, d.k)) });
 // ---------- linked lists ----------
 ALG.push({ id: 'revll', topic: 'll', name: 'Reverse a linked list', lc: 206,
