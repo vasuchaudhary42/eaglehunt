@@ -1,6 +1,13 @@
 // Trees, part 5: solve the children, then combine. And: return more than one value.
 // Rules are in .claude/skills/dsa-course/SKILL.md. Check with: node tools/check.js --file js/problems/tree-5.js
 (() => {
+// How every statement describes a tree given by its root.
+const ROOT = 'The root node. Every node has val, left and right. The examples write a tree level by level, from left to right, with null for a missing child. Nothing is written below a missing child, and nulls at the end are left out.';
+// For `fits`: a well-formed level-order list with min to max nodes, whole values from lo to hi, and no value below a missing node.
+const isTree = (lv, min, max, lo, hi) => {
+  const vals = lv.filter(v => v !== null); let n = 0; const go = t => { if (t) { n++; go(t.left); go(t.right); } }; go(DSA.tree.from(lv));
+  return n === vals.length && n >= min && n <= max && vals.every(v => Number.isInteger(v) && v >= lo && v <= hi);
+};
 const cap = t => t[0].toUpperCase() + t.slice(1);
 const rnd = n => Math.floor(Math.random() * n);
 // Wrong answers for a Predict question: all different, and none equal to the right one.
@@ -25,6 +32,22 @@ const namer = (tr, marks) => {
 
 DSA.problem({
   num: 222,
+  full: {
+    text: [
+      'You get the root of a complete binary tree. Return how many nodes it has.',
+      'Complete means: every level is full, except perhaps the last one. On the last level all nodes stand as far to the left as possible, without a gap between them. The last level may be full too.',
+      'Required time: less than O(n) for n nodes. A solution that visits every node gives the right number, but it is not accepted as an answer here. An empty tree has 0 nodes.',
+    ],
+    input: [['root', 'TreeNode or null', ROOT + ' An empty tree is null, written as [].']],
+    output: ['number', 'the number of nodes in the tree'],
+    limits: ['0 ≤ number of nodes ≤ 5 × 10⁴', '0 ≤ value of a node ≤ 5 × 10⁴', 'The tree is complete.'],
+    fits: d => isTree(d.lv, 0, 5e4, 0, 5e4) && d.lv.every(v => v !== null),
+    notes: [
+      'The levels hold 1, 2 and 3 nodes. The last level could hold 4, so its rightmost place is empty. 1 + 2 + 3 = 6.',
+      'The first three levels are full with 1 + 2 + 4 = 7 nodes. The last level holds 8, 9 and 10. Together that makes 10.',
+      'The root has only a left child. That is allowed, because the last level is filled from the left. The tree has 2 nodes.',
+    ],
+  },
   ask: 'Count the nodes of a complete binary tree. Every level is full except maybe the last, and the last level is filled from the left. Do it faster than visiting every node.',
   signals: ['The tree is complete, so its shape is almost fully known.', 'They ask for less than O(n) time, so some subtrees must be counted without visiting them.'],
   hints: ['A perfect tree with h levels has a known number of nodes. When is a subtree of a complete tree perfect?', 'Walk down only the left edge of a subtree, then only its right edge. If both walks have the same length, the subtree is perfect.', 'If both edges have h nodes, return 2^h − 1. Otherwise return 1 plus the counts of the left child and the right child, found the same way.'],
@@ -83,6 +106,22 @@ DSA.problem({
 
 DSA.problem({
   num: 226,
+  full: {
+    text: [
+      'You get the root of a binary tree. Turn the tree into its mirror image and return the root.',
+      'In the mirror image, the two children of every node have changed places, on all levels. A child moves together with everything below it. A node with only a left child has only a right child afterwards, and the other way round.',
+      'The values stay in their nodes, and the root stays the root. An empty tree stays empty.',
+    ],
+    input: [['root', 'TreeNode or null', ROOT + ' An empty tree is null, written as [].']],
+    output: ['TreeNode or null', 'the root of the mirrored tree'],
+    limits: ['0 ≤ number of nodes ≤ 100', '−100 ≤ value of a node ≤ 100'],
+    fits: d => isTree(d.lv, 0, 100, -100, 100),
+    notes: [
+      'Under the root, 2 and 7 change places. The children of 7 are now 9 and 6, and the children of 2 are 3 and 1. The last level reads 9, 6, 3, 1, the reverse of before.',
+      'Node 3 is now on the left and node 2 on the right. Node 5 was a right child and is now a left child. Node 4 was a left child and is now a right child.',
+      'The only child of the root moves from the left side to the right side.',
+    ],
+  },
   ask: 'Mirror a binary tree: at every node, the left child and the right child change places. Return the root.',
   signals: ['The same small change must happen at every node.', 'A node can be finished once both of its subtrees are finished.'],
   hints: ['Look at the root after the mirror. Where did its old left subtree go, and what happened inside that subtree?', 'The old left subtree is now on the right, and it is mirrored inside too. So each child is a smaller copy of the same problem.', 'An empty tree stays empty. Otherwise invert the left child, invert the right child, then swap the two child pointers of the node.'],
@@ -151,6 +190,22 @@ DSA.problem({
 
 DSA.problem({
   num: 427,
+  full: {
+    text: [
+      'You get a square grid of 0s and 1s. Its side is a power of 2, such as 1, 2, 4 or 8. Build the quad tree of the grid and return its root. Each node of this tree stands for a square block, and the root stands for the whole grid:',
+      ['If all cells of the block are equal, the node is a leaf: isLeaf is true, val is the value of the cells, and it has no children.', 'If the block holds both values, isLeaf is false. Cut the block in the middle, both ways, into four equal quarters. The node has four children, one for each quarter: topLeft, topRight, bottomLeft and bottomRight.'],
+      'Each quarter follows the same rules. A block with equal cells must never be cut, so there is exactly one correct tree. The val of a node that is not a leaf does not matter.',
+    ],
+    input: [['grid', 'number[][]', 'the square grid, one inner array per row; every cell is 0 or 1']],
+    output: ['Node', 'the root of the quad tree, with val, isLeaf, topLeft, topRight, bottomLeft and bottomRight. The examples write a leaf as its value and any other node as a list of its four children, in this order'],
+    limits: ['The grid has n rows and n columns.', 'n is a power of 2, and 1 ≤ n ≤ 64.', 'Every cell is 0 or 1.'],
+    fits: d => [1, 2, 4, 8, 16, 32, 64].includes(d.grid.length) && d.grid.every(r => r.length === d.grid.length && r.every(v => v === 0 || v === 1)),
+    notes: [
+      'The top left quarter is all 1, the top right is all 0 and the bottom right is all 1: three leaves. The bottom left quarter holds a single 0, so it is cut again into the cells 0, 1, 1, 1.',
+      'The grid holds both values, so the root has four children. Each quarter is one cell, and one cell is always a leaf.',
+      'All cells are 1, so the whole grid is one leaf. It must not be cut into four leaves.',
+    ],
+  },
   ask: 'A square grid holds 0s and 1s, and its side is a power of 2. Build its quad tree. A block with equal cells is one leaf. Any other block is a node with four children, one per quarter.',
   signals: ['A square is cut into four equal quarters again and again.', 'The answer for a block depends only on the answers for its four quarters.'],
   hints: ['A single cell is easy: it is always a leaf. How could you build a bigger block from smaller ones?', 'Build the four quarters first. The block is a single leaf only if all four quarters are leaves and hold the same value.', 'Recurse with a top-left corner and a size. Size 1 returns a leaf. Otherwise build four quarters, then merge them into one leaf or return a node with four children.'],
@@ -220,6 +275,22 @@ DSA.problem({
 
 DSA.problem({
   num: 572,
+  full: {
+    text: [
+      'You get the roots of two binary trees, root and subRoot. Decide whether the second tree appears inside the first one as a complete subtree.',
+      'A subtree is a node together with everything below it, down to the leaves. So there must be a node in the first tree whose subtree has exactly the same shape and the same values as the second tree. If the first tree has one more node below, that place is no match.',
+      'The whole first tree counts as a subtree of itself. Values can repeat, so several nodes can hold the value of subRoot. If the first tree is empty, the answer is false, because the second tree has at least one node.',
+    ],
+    input: [['root', 'TreeNode or null', ROOT + ' An empty tree is null, written as [].'], ['subRoot', 'TreeNode', 'the root node of the second tree, written in the same way']],
+    output: ['boolean', 'true if the second tree is a subtree of the first one, otherwise false'],
+    limits: ['0 ≤ number of nodes in the first tree ≤ 2000', '1 ≤ number of nodes in the second tree ≤ 1000', '−10⁴ ≤ value of a node ≤ 10⁴'],
+    fits: d => isTree(d.lv, 0, 2000, -1e4, 1e4) && isTree(d.sub, 1, 1000, -1e4, 1e4),
+    notes: [
+      'Node 4 of the first tree has the children 1 and 2 and nothing more below. This is exactly the second tree.',
+      'Node 4 has the children 1 and 2 here too, but a 0 hangs below the 2. The second tree has no such node, and there is no other node with value 4.',
+      'The first tree has three nodes with value 1 in a chain. Only the lowest one has a 2 as its left child and nothing else, just like the second tree.',
+    ],
+  },
   ask: 'Given two binary trees, decide if the second one appears inside the first. It must match a node of the first tree together with everything below that node.',
   signals: ['One tree must be found inside another, as a whole subtree.', 'It needs two questions: are two trees the same, and where could a match start?'],
   hints: ['Suppose you already had a helper that tells if two trees are exactly the same. How would you use it?', 'A match can start at any node of the big tree. Test the current node. If it fails, ask the same question for both children.', 'Write sameTree: two empty trees are equal, one empty tree is not, otherwise compare values and both child pairs. Then isSubtree is true if sameTree holds here, or isSubtree holds for a child.'],
@@ -303,6 +374,22 @@ DSA.problem({
 
 DSA.problem({
   num: 872,
+  full: {
+    text: [
+      'You get the roots of two binary trees. A leaf is a node without children. The leaf sequence of a tree is the list of the values of all its leaves, read from left to right. Leaves can be on different levels; only left and right decide their order.',
+      'Decide whether the two trees have the same leaf sequence: equally many leaves, with equal values in the same order.',
+      'Nothing else matters. The trees can have different shapes, different depths, and different values in the nodes that are not leaves. The leaf sequence of an empty tree is empty.',
+    ],
+    input: [['root1', 'TreeNode or null', ROOT + ' An empty tree is null, written as [].'], ['root2', 'TreeNode or null', 'the root node of the second tree, written in the same way']],
+    output: ['boolean', 'true if both leaf sequences are equal, otherwise false'],
+    limits: ['0 ≤ number of nodes in each tree ≤ 200', '0 ≤ value of a node ≤ 200'],
+    fits: d => isTree(d.a, 0, 200, 0, 200) && isTree(d.b, 0, 200, 0, 200),
+    notes: [
+      'The first tree has the leaves 4, 5, 3. In the second tree, 4 is a leaf on the left, and 5 and 3 are the leaves under node 8. Both sequences are 4, 5, 3.',
+      'The leaves are 2, 3 in the first tree and 3, 2 in the second. The values are the same, but the order is not.',
+      'The trees have different shapes, but both leaf sequences are 6, 7, 4, 9, 8.',
+    ],
+  },
   ask: 'Read the leaves of a binary tree from left to right to get its leaf sequence. Decide if two trees have the same leaf sequence. Their shapes may be different.',
   signals: ['Only the leaves matter, and their order from left to right.', 'The leaf list of a node is built from the leaf lists of its two children.'],
   hints: ['The two shapes can differ, so you cannot walk both trees in step. What can you compare instead?', 'Turn each tree into the list of its leaf values. For any node, all leaves of the left child come before all leaves of the right child.', 'An empty tree gives an empty list and a leaf gives a list with its value. Any other node joins the left list and the right list. Compare the two final lists.'],
@@ -371,6 +458,22 @@ DSA.problem({
 
 DSA.problem({
   num: 337,
+  full: {
+    text: [
+      'The houses of a village form a binary tree. Each node is one house, and its value is the money inside. A thief wants to rob some of the houses in one night.',
+      'There is one danger: if a house and one of its direct children in the tree are both robbed, the alarm goes off. All other combinations are safe. Two children of the same house can both be robbed, and so can a house and its grandchild.',
+      'Return the largest amount of money the thief can take without setting off the alarm. The thief may skip as many houses as needed. Without any houses, the answer is 0.',
+    ],
+    input: [['root', 'TreeNode or null', ROOT + ' An empty tree is null, written as [].']],
+    output: ['number', 'the largest total that is possible without an alarm'],
+    limits: ['0 ≤ number of nodes ≤ 10⁴', '0 ≤ value of a node ≤ 10⁴'],
+    fits: d => isTree(d.lv, 0, 1e4, 0, 1e4),
+    notes: [
+      'Robbing the 4 and the 5 gives 9. The 4 is a child of 2 and the 5 is a child of the root, so they are not linked. Taking 3, 4 and 1 gives only 8.',
+      'Robbing 4 and 5, the two children of the root, gives 9. Taking the root 3 with the three houses on the last level gives 3 + 1 + 3 + 1 = 8.',
+      'The houses form a chain 4, 1, 2, 3. Robbing the first and the last gives 7. Two houses in a row are skipped in between.',
+    ],
+  },
   ask: 'Houses form a binary tree and each holds some money. If a thief robs two houses that are directly linked, the alarm rings. Return the most money the thief can take without ringing it.',
   signals: ['A choice at a node limits the choice at its children: take it or skip it.', 'One number per subtree is not enough, because the parent needs to know both cases.'],
   hints: ['If you rob a house, what must be true for its two children? If you skip it, what are the children free to do?', 'The parent needs two numbers from each child: the best total if that child is robbed, and the best total if it is skipped.', 'Return a pair from every call. take = value + skip of both children. skip = for each child the larger of its two numbers, added. The answer is the larger number of the root.'],

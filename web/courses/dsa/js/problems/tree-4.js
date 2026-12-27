@@ -1,6 +1,13 @@
 // Trees, part 4: write a tree as text and read it back, and "solve the children, then combine".
 // Rules are in .claude/skills/dsa-course/SKILL.md. Check with: node tools/check.js --file js/problems/tree-4.js
 (() => {
+// How every statement describes a tree given by its root.
+const ROOT = 'The root node. Every node has val, left and right. The examples write a tree level by level, from left to right, with null for a missing child. Nothing is written below a missing child, and nulls at the end are left out.';
+// For `fits`: a well-formed level-order list with min to max nodes, whole values from lo to hi, and no value below a missing node.
+const isTree = (lv, min, max, lo, hi) => {
+  const vals = lv.filter(v => v !== null); let n = 0; const go = t => { if (t) { n++; go(t.left); go(t.right); } }; go(DSA.tree.from(lv));
+  return n === vals.length && n >= min && n <= max && vals.every(v => Number.isInteger(v) && v >= lo && v <= hi);
+};
 // A name for the node at index i that cannot be confused when a value appears twice in the tree.
 const namer = tr => {
   const par = {}, cnt = {};
@@ -42,6 +49,22 @@ const others = (right, list) => [...new Set(list.map(String))].filter(x => x !==
 
 DSA.problem({
   num: 297,
+  full: {
+    text: [
+      'Write two functions that belong together. The first, serialize, gets the root of a binary tree and returns one string. The second, deserialize, gets this string and returns the root of a tree.',
+      'The tree that comes back must be equal to the first one: the same shape, and the same value at every place. This must work for every tree within the limits, also for an empty tree, for equal values and for negative values.',
+      'You choose the format of the string. It is never compared with a fixed text; only the tree that comes back counts. The string must hold everything: deserialize gets nothing else, and the two functions must not share stored data.',
+    ],
+    input: [['root', 'TreeNode or null', ROOT + ' An empty tree is null, written as [].']],
+    output: ['string, then TreeNode or null', 'the string made by serialize, and the tree that deserialize builds from it. The string in the examples is only one possible format'],
+    limits: ['0 ≤ number of nodes ≤ 10⁴', '−1000 ≤ value of a node ≤ 1000'],
+    fits: d => isTree(d.lv, 0, 1e4, -1000, 1000),
+    notes: [
+      'The tree that comes back has the same five nodes in the same places: 2 and 3 under the root, 4 and 5 under node 3. Your own string may look different.',
+      'The value 3 appears twice, and every node has only a left child. Both facts survive: the tree that comes back is the same chain to the left.',
+      'A tree with one node comes back as a tree with one node, and both of its children are missing.',
+    ],
+  },
   ask: 'Write two functions. One turns a binary tree into a string. The other turns that string back into the same tree. You may choose the format of the string.',
   signals: ['A tree must be saved as text and rebuilt later with the same shape.', 'You choose the format, so pick a traversal that is easy to read back.'],
   hints: ['A list of the values in preorder is not enough to rebuild a tree. Which information is lost?', 'The shape is lost: nobody can tell where a child is missing. Write a marker for every missing child, and the shape is saved too.', 'Write preorder with # for null, joined by commas. To read, take the next piece: # returns null, a value makes a node. Then build its left side and its right side.'],
@@ -127,6 +150,23 @@ DSA.problem({
 
 DSA.problem({
   num: 100,
+  full: {
+    text: [
+      'You get the roots of two binary trees, p and q. Decide whether the two trees are the same.',
+      'They are the same when both of these are true:',
+      ['They have the same shape: wherever one tree has a node, the other tree has a node at the same place.', 'The two nodes at each place hold equal values.'],
+      'Left and right matter: a node with only a left child is not the same as a node with only a right child. Two empty trees are the same. An empty tree and a tree with nodes are not.',
+    ],
+    input: [['p', 'TreeNode or null', ROOT + ' An empty tree is null, written as [].'], ['q', 'TreeNode or null', 'the root node of the second tree, written in the same way']],
+    output: ['boolean', 'true if the trees are the same, otherwise false'],
+    limits: ['0 ≤ number of nodes in each tree ≤ 100', '−10⁴ ≤ value of a node ≤ 10⁴'],
+    fits: d => isTree(d.p, 0, 100, -1e4, 1e4) && isTree(d.q, 0, 100, -1e4, 1e4),
+    notes: [
+      'Both trees have 2 and 3 under the root 1, and 4 as the left child of 2. Shape and values agree everywhere.',
+      'In the first tree, 3 is the right child of the root. In the second tree, the root has no right child, and 3 hangs under node 2. The shapes differ.',
+      'The shapes are equal, but the right child of node 4 is 1 in the first tree and 2 in the second.',
+    ],
+  },
   ask: 'Two binary trees are given. Decide whether they are the same: equal shape, and equal values in every position.',
   signals: ['Two trees must be compared position by position.', 'The answer for a pair of nodes depends only on that pair and on the pairs below it.'],
   hints: ['When are two trees the same? Try to say it with the two roots and the four subtrees below them.', 'The two roots must hold equal values. The two left subtrees must be the same, and the two right subtrees must be the same.', 'Walk both trees together. Both nodes missing: true. One missing, or values differ: false. Otherwise ask the same question for the left pair and for the right pair.'],
@@ -181,6 +221,22 @@ DSA.problem({
 
 DSA.problem({
   num: 101,
+  full: {
+    text: [
+      'You get the root of a binary tree. Picture a vertical line through the root and fold the tree along this line. Decide whether the left half lands exactly on the right half.',
+      'For that, every node in the left half needs a partner in the right half. The partner stands on the same level, equally far from the line, and holds an equal value. An empty place must land on an empty place.',
+      'The root lies on the line and needs no partner. A tree with one node is symmetric, and so is an empty tree.',
+    ],
+    input: [['root', 'TreeNode or null', ROOT + ' An empty tree is null, written as [].']],
+    output: ['boolean', 'true if the tree is its own mirror image, otherwise false'],
+    limits: ['0 ≤ number of nodes ≤ 1000', '−100 ≤ value of a node ≤ 100'],
+    fits: d => isTree(d.lv, 0, 1000, -100, 100),
+    notes: [
+      'The two nodes with value 2 are partners. The outer nodes below them are both 3, and the inner ones are both 4. Every node has an equal partner.',
+      'Both nodes with value 3 are right children. In a mirror image, the right child on one side needs a left child on the other side. That place is empty.',
+      'The two nodes with value 5 match. Below them, the outer places hold 1 on the left and 2 on the right. These values differ.',
+    ],
+  },
   ask: 'Decide whether a binary tree is a mirror image of itself around the line through its root.',
   signals: ['The left half of a tree must be compared with the right half.', 'The check for two nodes depends on two pairs of their children, taken crosswise.'],
   hints: ['Fold the tree along the line through the root. Which node lands on which?', 'The left child of the root lands on the right child. Below them, the two outer grandchildren form a pair, and the two inner grandchildren form a pair.', 'Write mirror for two nodes a and b. Both missing: true. One missing, or values differ: false. Otherwise check a.left with b.right, and a.right with b.left.'],
@@ -240,6 +296,22 @@ DSA.problem({
 
 DSA.problem({
   num: 104,
+  full: {
+    text: [
+      'You get the root of a binary tree. A leaf is a node without children. Walk from the root down to a leaf and count the nodes on the way, the root and the leaf included.',
+      'Return the largest count that such a walk can have. This number is called the maximum depth of the tree.',
+      'The answer counts nodes, not links, so a tree with a single node has depth 1. An empty tree has depth 0.',
+    ],
+    input: [['root', 'TreeNode or null', ROOT + ' An empty tree is null, written as [].']],
+    output: ['number', 'the number of nodes on the longest way from the root to a leaf'],
+    limits: ['0 ≤ number of nodes ≤ 10⁴', '−100 ≤ value of a node ≤ 100'],
+    fits: d => isTree(d.lv, 0, 1e4, -100, 100),
+    notes: [
+      'The way 3 → 20 → 15 has three nodes. The way 3 → 9 has only two.',
+      'The tree is one chain to the left: 1 → 2 → 3 → 4. All four nodes are on the way to the only leaf.',
+      'The longest way is 1 → 2 → 5 → 6 with four nodes. The leaves 4 and 3 are reached earlier.',
+    ],
+  },
   ask: 'Return the maximum depth of a binary tree. That is the number of nodes on the longest path from the root down to a leaf.',
   signals: ['One number for the whole tree that grows by one per level.', 'The answer for a node follows from the answers of its two children.'],
   hints: ['Suppose someone tells you the depth of the left subtree and the depth of the right subtree. What is the depth of the whole tree?', 'The root adds one level on top of the deeper of its two subtrees. And an empty tree has depth 0.', 'Return 0 for a missing node. For any other node, return 1 plus the larger of the depths of its left and right children.'],
@@ -292,6 +364,22 @@ DSA.problem({
 
 DSA.problem({
   num: 108,
+  full: {
+    text: [
+      'You get an array of different numbers, sorted from small to large. Build a binary search tree that holds exactly these numbers and return its root. The tree must keep two rules at every node:',
+      ['Order: everything in the left subtree is smaller than the node, and everything in the right subtree is larger.', 'Balance: the heights of the left and the right subtree differ by at most 1. The height of a tree is the number of nodes on its longest way down, and an empty tree has height 0.'],
+      'Often more than one tree keeps both rules. Any of them is a correct answer. For an empty array, return null.',
+    ],
+    input: [['nums', 'number[]', 'different numbers in rising order']],
+    output: ['TreeNode or null', 'the root of the tree. The examples write it level by level from left to right, with null for a missing child'],
+    limits: ['0 ≤ nums.length ≤ 10⁴', '−10⁴ ≤ nums[i] ≤ 10⁴', 'nums is sorted in rising order, and no value repeats.'],
+    fits: d => d.nums.length <= 1e4 && d.nums.every((v, i) => Number.isInteger(v) && Math.abs(v) <= 1e4 && (i === 0 || d.nums[i - 1] < v)),
+    notes: [
+      'Left of 0 stand −10 and −3, right of it 5 and 9. Both sides have height 2. Other trees are correct too, for example one with −3 and 9 as the children of 0.',
+      'The left side of 3 holds 1 and 2, the right side holds 4, 5 and 6. Both have height 2. A tree with 4 at the top can be correct as well.',
+      'With two numbers, either one can be the root. Here it is 1 with the larger 3 on its right. The tree with 3 on top and 1 on its left is correct too.',
+    ],
+  },
   ask: 'An array is sorted in rising order with no repeated values. Build a height-balanced binary search tree from it. Balanced means: at every node, the heights of the two subtrees differ by at most 1.',
   signals: ['Sorted input and a search tree: the sorted order is the inorder of the tree.', 'Balanced means both sides of every node need about the same number of values.'],
   hints: ['In a search tree, smaller values go left of the root and larger values go right. Which value must be the root so that both sides get equally many values?', 'The middle value. Then the part of the array left of it must become the left subtree, and the part right of it the right subtree. That is the same problem again, only smaller.', 'Write build for a range from lo to hi. An empty range gives null. Otherwise the middle index becomes the node. The range left of it builds the left child, the range right of it the right child.'],

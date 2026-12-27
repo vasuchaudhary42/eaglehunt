@@ -1,6 +1,15 @@
 // Trees, part 6: returning a pair, rewiring in place, carrying a value down the path, and search tree basics.
 // Rules are in .claude/skills/dsa-course/SKILL.md. Check with: node tools/check.js --file js/problems/tree-6.js
 (() => {
+// How every statement describes a tree given by its root.
+const ROOT = 'The root node. Every node has val, left and right. The examples write a tree level by level, from left to right, with null for a missing child. Nothing is written below a missing child, and nulls at the end are left out.';
+// For `fits`: a well-formed level-order list with min to max nodes, whole values from lo to hi, and no value below a missing node.
+const isTree = (lv, min, max, lo, hi) => {
+  const vals = lv.filter(v => v !== null); let n = 0; const go = t => { if (t) { n++; go(t.left); go(t.right); } }; go(DSA.tree.from(lv));
+  return n === vals.length && n >= min && n <= max && vals.every(v => Number.isInteger(v) && v >= lo && v <= hi);
+};
+// For `fits`: every value lies strictly between the limits that its ancestors set.
+const isBST = lv => { const go = (t, lo, hi) => !t || (t.val > lo && t.val < hi && go(t.left, lo, t.val) && go(t.right, t.val, hi)); return go(DSA.tree.from(lv), -Infinity, Infinity); };
 // A clear name for a node in a note. When a value repeats, the parent is added.
 const namer = tr => {
   const par = {}, cnt = {};
@@ -31,6 +40,22 @@ const leafSums = lv => { const tr = buildTree(lv), out = []; const go = (i, sum)
 
 DSA.problem({
   num: 1372,
+  full: {
+    text: [
+      'You get the root of a binary tree. A zigzag path starts at any node and goes down from parent to child. The first step can go to the left or to the right child. After that, each step must go to the other side than the step before: left, right, left, right, and so on.',
+      'The path ends when the child on the needed side is missing. You may also stop earlier. Two steps to the same side in a row are not allowed.',
+      'The length of a path is the number of steps, not the number of nodes. Return the length of the longest zigzag path in the tree. A single node gives 0, and an empty tree gives 0 too.',
+    ],
+    input: [['root', 'TreeNode or null', ROOT + ' An empty tree is null, written as [].']],
+    output: ['number', 'the number of steps on the longest zigzag path'],
+    limits: ['0 ≤ number of nodes ≤ 5 × 10⁴', '1 ≤ value of a node ≤ 100'],
+    fits: d => isTree(d.lv, 0, 5e4, 1, 100),
+    notes: [
+      'From the root, the steps left, right, left, right lead over 2, 4 and 5 to 6. That makes 4 steps.',
+      'The longest path starts at the right child of the root and goes right, left, right: 3 steps. The step from the root to that node also goes right, so it cannot be added in front.',
+      'Nodes 1, 2 and 3 form a chain that goes only to the left. After one step to the left, the next step must go right, and there is no such child. So the answer is 1.',
+    ],
+  },
   ask: 'A zigzag path starts at any node and goes down. Each step must turn the other way: left, right, left, and so on. Return the largest number of steps such a path can have.',
   signals: ['The path must change direction at every step, so the last direction matters.', 'A parent needs two different numbers from each child, not one.'],
   hints: ['Suppose you step from a node to its left child. Which way must the path leave that child?', 'So a parent that steps left needs the best path of the child that starts by going right. One number per child is not enough.', 'Let each call return a pair: the longest path that starts left and the longest that starts right. The parent adds 1 to the opposite number of each child.'],
@@ -102,6 +127,22 @@ DSA.problem({
 
 DSA.problem({
   num: 114,
+  full: {
+    text: [
+      'You get the root of a binary tree. Change the links of its nodes so that the tree becomes one long chain:',
+      ['The left child of every node is null.', 'The right child of every node is the next node of the chain. The last node has null there.', 'The order of the chain is the preorder of the first tree: a node, then its whole left subtree, then its whole right subtree.'],
+      'Work in place: use the same nodes and do not create new ones. The root stays the first node. An empty tree stays empty. As an extra challenge, try to use only O(1) additional memory.',
+    ],
+    input: [['root', 'TreeNode or null', ROOT + ' An empty tree is null, written as [].']],
+    output: ['TreeNode or null', 'the same root, now the start of the chain. In the examples, a null stands for each empty left link'],
+    limits: ['0 ≤ number of nodes ≤ 2000', '−100 ≤ value of a node ≤ 100'],
+    fits: d => isTree(d.lv, 0, 2000, -100, 100),
+    notes: [
+      'The left side of 1 is 2 with 3 and 4 below it, and the right side is 5 with 6 below it. So the order is 1, 2, 3, 4, 5, 6.',
+      'After 1 comes its whole left side: 2 and then 4. Only then comes the right side: 3 and then 5.',
+      'Node 1 has nothing on its left, so 2 comes next. Node 3 was the left child of 2 and is now its right child.',
+    ],
+  },
   ask: 'Turn a binary tree into a "linked list" inside the same nodes. Every node keeps only a right link, and the left link is empty. The order of the list is the preorder of the tree.',
   signals: ['The words "in place": links change, and no new nodes are made.', 'The result order is a known walk of the tree (preorder).'],
   hints: ['In preorder, what comes right after a node that has a left child? And where does its right part go?', 'The right part comes after the whole left part. Which node of the left part always has a free right link?', 'For each node with a left child: find the rightmost node of the left part. Hang the old right part under it. Then move the left part to the right and clear left.'],
@@ -165,6 +206,22 @@ DSA.problem({
 
 DSA.problem({
   num: 112,
+  full: {
+    text: [
+      'You get the root of a binary tree and a number targetSum. Look at the paths that start at the root and go down, from parent to child, until they reach a leaf. A leaf is a node without children.',
+      'Decide whether at least one of these paths has values that add up to exactly targetSum. The values of the root and of the leaf are part of the sum.',
+      'A path that stops at a node with a child does not count, even if its sum fits. Values and targetSum can be negative. An empty tree has no path, so the answer is false, also when targetSum is 0.',
+    ],
+    input: [['root', 'TreeNode or null', ROOT + ' An empty tree is null, written as [].'], ['targetSum', 'number', 'the sum that a path must have']],
+    output: ['boolean', 'true if such a path exists, otherwise false'],
+    limits: ['0 ≤ number of nodes ≤ 5000', '−1000 ≤ value of a node ≤ 1000', '−1000 ≤ targetSum ≤ 1000'],
+    fits: d => isTree(d.lv, 0, 5000, -1000, 1000) && Number.isInteger(d.target) && Math.abs(d.target) <= 1000,
+    notes: [
+      'The path 5 → 4 → 11 → 2 ends at a leaf, and 5 + 4 + 11 + 2 = 22.',
+      'The values 1 and 2 add up to 3, but node 2 has a child, so the path does not end there. The only full path is 1 → 2 → 3 with the sum 6.',
+      'The path 5 → 8 → 13 ends at a leaf, and 5 + 8 + 13 = 26.',
+    ],
+  },
   ask: 'Given a binary tree and a target number, say whether some path from the root down to a leaf has values that add up to the target. A leaf is a node with no children.',
   signals: ['The answer depends on the whole path from the root to a leaf.', 'Each node can do its part if it knows what the nodes above it already used.'],
   hints: ['When you stand on a node, what do you need to know about the nodes above it?', 'Only how much of the target is still left. Pass that number down, and make it smaller at each node.', 'Subtract the node from the target. At a leaf, answer whether the rest is 0. At other nodes, ask the left child and then the right child with the rest.'],
@@ -218,6 +275,22 @@ DSA.problem({
 
 DSA.problem({
   num: 129,
+  full: {
+    text: [
+      'You get the root of a binary tree. Every node holds one digit from 0 to 9. A leaf is a node without children.',
+      'Each path from the root down to a leaf spells a number. Write the digits next to each other in the order of the path, with the digit of the root first. The path 1 → 2 → 3 spells 123. Zeros at the front add nothing, so 0 → 3 spells 3.',
+      'Return the sum of the numbers of all paths from the root to a leaf. A path that stops before a leaf spells no number. An empty tree gives 0. The answer is promised to fit in a signed 32-bit number.',
+    ],
+    input: [['root', 'TreeNode or null', ROOT + ' An empty tree is null, written as [].']],
+    output: ['number', 'the sum of all numbers that the paths spell'],
+    limits: ['0 ≤ number of nodes ≤ 1000', '0 ≤ value of a node ≤ 9', 'No path from the root to a leaf has more than 10 nodes.', 'The answer is smaller than 2³¹.'],
+    fits: d => { const sums = [], go = (n, text) => { if (!n) return; const t = text + n.val; if (!n.left && !n.right) sums.push(t); go(n.left, t); go(n.right, t); }; go(DSA.tree.from(d.lv), ''); return isTree(d.lv, 0, 1000, 0, 9) && sums.every(t => t.length <= 10) && sums.reduce((a, t) => a + Number(t), 0) < 2 ** 31; },
+    notes: [
+      'The three leaves give the paths 4 → 9 → 5, 4 → 9 → 1 and 4 → 0. The numbers are 495, 491 and 40, and their sum is 1026.',
+      'Node 2 has a child, so the path goes on to 5 and spells 125. The other path spells 13. 125 + 13 = 138.',
+      'There is one leaf, and its path is 1 → 0 → 7. The 0 in the middle keeps its place, so the number is 107.',
+    ],
+  },
   ask: 'Every node of a binary tree holds one digit. Each path from the root to a leaf spells a number, read from the top down. Return the sum of all these numbers.',
   signals: ['Each root-to-leaf path gives one value, and the value is built from the top down.', 'A node needs only what the path above it has built so far.'],
   hints: ['If the digits above a node spell 49, what do they spell after you add a node with the digit 5?', 'The old number moves one place to the left and the new digit goes to the end: 49 becomes 495. Pass that number down.', 'Give each call the number so far. Multiply by 10 and add the digit. A leaf returns the number. Any other node returns the sum of its two sides.'],
@@ -269,6 +342,22 @@ DSA.problem({
 
 DSA.problem({
   num: 437,
+  full: {
+    text: [
+      'You get the root of a binary tree and a number targetSum. Count the paths whose values add up to exactly targetSum.',
+      'A path here goes only downward, each step from a node to one of its children. It can start at any node and end at any node: it does not need to begin at the root or end at a leaf. A single node is a path too. A path without nodes does not count.',
+      'Two paths are different when they do not consist of the same nodes, even if their values are equal. Values and targetSum can be negative or 0. An empty tree has no paths, so the answer is 0.',
+    ],
+    input: [['root', 'TreeNode or null', ROOT + ' An empty tree is null, written as [].'], ['targetSum', 'number', 'the sum that a path must have']],
+    output: ['number', 'how many downward paths have the sum targetSum'],
+    limits: ['0 ≤ number of nodes ≤ 1000', '−10⁹ ≤ value of a node ≤ 10⁹', '−1000 ≤ targetSum ≤ 1000'],
+    fits: d => isTree(d.lv, 0, 1000, -1e9, 1e9) && Number.isInteger(d.target) && Math.abs(d.target) <= 1000,
+    notes: [
+      'Three paths have the sum 8: 5 → 3, then 5 → 2 → 1, and −3 → 11. None of them starts at the root.',
+      'Four paths have the sum 3: 1 → 2 from the root, 2 → 1 below it, and each of the two nodes with value 3 alone.',
+      'The tree is the chain 1, 2, −2, 2. The first 2 alone, the last 2 alone, and the path 2 → −2 → 2 all have the sum 2.',
+    ],
+  },
   ask: 'Count the paths in a binary tree whose values add up to a target. A path may start and end at any node, but it must go only downward, from parent to child.',
   signals: ['Paths go downward but need not start at the root or end at a leaf.', 'It is "count subarrays with sum k", moved from an array onto each root-to-node path.'],
   hints: ['Take one path from the root down to a node. It is like an array. How do you count subarrays with a given sum that end at the last value?', 'A piece that ends here has sum k when an earlier running sum equals the current running sum minus k. Count how often that earlier sum was seen.', 'Carry the running sum down. Keep a map from running sum to how many times it occurs on the path above. Add the node on the way down, and remove it when you leave.'],
@@ -331,6 +420,22 @@ DSA.problem({
 
 DSA.problem({
   num: 450,
+  full: {
+    text: [
+      'You get the root of a binary search tree and a number key. In a binary search tree, everything in the left subtree of a node is smaller than the node, and everything in its right subtree is larger.',
+      'Remove the node with the value key and return the root of the tree. All other values must still be in the tree, and it must still be a binary search tree. If no node has this value, return the tree unchanged.',
+      'The root itself can be the node that goes, so the returned root can be a different one. If the last node is removed, return null. Often more than one tree is a correct result, and any of them is accepted.',
+    ],
+    input: [['root', 'TreeNode or null', ROOT + ' An empty tree is null, written as [].'], ['key', 'number', 'the value to remove']],
+    output: ['TreeNode or null', 'the root of a binary search tree without key'],
+    limits: ['0 ≤ number of nodes ≤ 10⁴', '−10⁵ ≤ value of a node ≤ 10⁵', '−10⁵ ≤ key ≤ 10⁵', 'All values are different, and the tree is a valid binary search tree.'],
+    fits: d => isTree(d.lv, 0, 1e4, -1e5, 1e5) && isBST(d.lv) && Number.isInteger(d.key) && Math.abs(d.key) <= 1e5,
+    notes: [
+      'The 5 is gone, and all other values are still there. Now 6 stands in its place: 3 on its left is smaller, and 8, 7 and 9 on its right are larger. Other correct trees exist.',
+      'Node 6 had only the child 7. Now 7 is the right child of 5, and the rest of the tree is unchanged.',
+      'The root 4 is removed. It had nothing on its left, so its right child 8 is the new root, still with 6 and 9 below it.',
+    ],
+  },
   ask: 'Remove the node with a given key from a binary search tree, if it is there. Return the root of the tree. The result must still be a binary search tree.',
   signals: ['A value must be removed, and the search tree order must still hold after it.', 'The hard case is a node with two children: something must take its place.'],
   hints: ['Finding the node is a normal search. The question is what to put in its place. Start with a node that has no child, or only one.', 'With two children, the place needs a value larger than everything on the left and smaller than the rest on the right. Which value is that?', 'It is the smallest value of the right part. Copy it into the node, then delete that value from the right part. Each call returns the new root of its subtree.'],
@@ -410,6 +515,22 @@ DSA.problem({
 
 DSA.problem({
   num: 700,
+  full: {
+    text: [
+      'You get the root of a binary search tree and a number val. In a binary search tree, everything in the left subtree of a node is smaller than the node, and everything in its right subtree is larger.',
+      'Find the node whose value is val and return this node. It still has its children, so the examples show the node together with everything below it.',
+      'If no node has this value, or if the tree is empty, return null. The tree itself is not changed.',
+    ],
+    input: [['root', 'TreeNode or null', ROOT + ' An empty tree is null, written as [].'], ['val', 'number', 'the value to look for']],
+    output: ['TreeNode or null', 'the node with the value val; the examples write null as []'],
+    limits: ['0 ≤ number of nodes ≤ 5000', '1 ≤ value of a node ≤ 10⁷', '1 ≤ val ≤ 10⁷', 'All values are different, and the tree is a valid binary search tree.'],
+    fits: d => isTree(d.lv, 0, 5000, 1, 1e7) && isBST(d.lv) && Number.isInteger(d.val) && d.val >= 1 && d.val <= 1e7,
+    notes: [
+      'Node 6 has the children 5 and 7. The answer is node 6, shown with these two children.',
+      'No node of the tree has the value 5, so the result is null, written as [].',
+      'Node 2 is the left child of the root. It is returned with its children 1 and 3.',
+    ],
+  },
   ask: 'Find the node with a given value in a binary search tree. Return that node with everything below it. Return null if the value is not in the tree.',
   signals: ['The tree is a binary search tree: smaller values are on the left, larger ones on the right.', 'You look for one value, so one path from the root is enough.'],
   hints: ['The value you want is smaller than the value of the root. Can it be in the right part?', 'No. Everything on the right is larger than the root. One comparison removes a whole side of the tree.', 'Start at the root. While the node is not null and is not the value, go left if the value is smaller, and right if it is larger. Return the node you stop at.'],
