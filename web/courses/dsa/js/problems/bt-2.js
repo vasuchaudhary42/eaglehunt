@@ -30,7 +30,7 @@ DSA.problem({
   steps: ['Keep the path and two counts: open and close.', 'If the path has 2n characters, save it.', 'If open < n: add "(", recurse with open + 1, remove it.', 'If close < open: add ")", recurse with close + 1, remove it.'],
   key: 'Add a bracket only when the text can still become valid.',
   recap: ['Build the text one bracket at a time: count the open and the closed ones.', 'Add an opening bracket: only while fewer than n are used.', 'Add a closing bracket: only while there are fewer closed than open ones.', 'Text is full: save it. After each try, take the bracket away again.'],
-  cx: 'O(4ⁿ / √n) time: there are about 4ⁿ / (n√n) answers, and each has length 2n. O(n) space for the recursion, besides the answer.',
+  cx: 'O(4ⁿ / √n) time: there are about 4ⁿ / (n√n) answers, and each has length 2n. O(n) space for the path and the recursion, which is 2n calls deep.',
   traps: ['Checking close < n in place of close < open. That allows ")(", which is not valid.', 'Using else between the two rules. Both brackets are often allowed, and both branches must be tried.', 'Forgetting to remove the bracket after the call returns, so the path keeps growing.'],
   follow: 'How many answers are there? The Catalan numbers: 1, 2, 5, 14, 42. They may also ask for a version that passes a new string down, which needs no removal step.',
   fn: 'generateParenthesis',
@@ -63,31 +63,33 @@ DSA.problem({
   // Slow and independent: write all 2^(2n) bracket strings and keep the ones whose balance never goes below zero.
   brute: d => { const len = 2 * d.n, out = []; for (let m = 0; m < 1 << len; m++) { let str = '', bal = 0, ok = true; for (let i = len - 1; i >= 0; i--) { const close = (m >> i) & 1; str += close ? ')' : '('; bal += close ? -1 : 1; if (bal < 0) ok = false; } if (ok && bal === 0) out.push(str); } return out; },
   run(d) {
-    const n = d.n, F = [], s = rec(F), out = [], path = []; let asks = 0;
+    const n = d.n, F = [], s = rec(F), out = [], path = []; let onlyClose = 0, gone = [];
     const show = (hot, c) => [A('path', Array.from({ length: 2 * n }, (_, i) => (i < path.length ? path[i] : '·')), { cls: i => (i === hot ? c : i < path.length ? 'sel' : '') }), L('out', out)];
+    const text = () => (path.length ? `"${path.join('')}"` : 'empty');
     s(2, `The answer strings have ${2 * n} places. The path starts empty and grows one bracket at a time.`, show(-1), [['n', n]]);
+    // Calls that end one after the other are shown as one step back.
+    const back = (line, open, close) => { if (!gone.length) return; const many = gone.length > 1; s(line, `${many ? `${gone.length} calls end one after the other: nothing else fits there. Take ${gone.length} brackets back` : 'Back from the call. Take 1 bracket back'}: the path is ${text()} again, with open = ${open} and close = ${close}.`, show(-1), [['open', open], ['close', close], ['n', n]]); gone = []; };
     const go = (open, close) => {
-      const vars = [['open', open], ['close', close], ['n', n]];
-      if (path.length === 2 * n) { out.push(path.join('')); s(4, `All ${2 * n} places are filled. Save "${path.join('')}" as answer ${out.length}.`, show(-1), vars); return; }
+      const vars = [['open', open], ['close', close], ['n', n]], was = text();
+      if (path.length === 2 * n) { out.push(path.join('')); s(4, `All ${2 * n} places are filled. Save ${text()} as answer ${out.length}.`, show(-1), vars); return; }
       const canO = open < n, canC = close < open, names = ['Both "(" and ")"', 'Only "("', 'Only ")"'], right = canO && canC ? names[0] : canO ? names[1] : names[2];
-      const take = once(asks < 5 ? { q: `The path is "${path.join('')}": open = ${open}, close = ${close}, n = ${n}. Which brackets may come next?`, right, wrong: names.filter(x => x !== right) } : null);
-      if (asks < 5) asks++;
+      const take = once(path.length && (canO || onlyClose++) ? { q: `The path is ${was}: open = ${open}, close = ${close}, n = ${n}. Which brackets may come next?`, right, wrong: names.filter(x => x !== right) } : null);
       if (canO) {
         path.push('(');
-        s(6, `open = ${open} is below n = ${n}, so one more "(" is allowed. Put it in place ${path.length - 1}.`, show(path.length - 1, 'on'), vars, take());
+        s(6, `open = ${open} is below n = ${n}, so "(" is allowed. The path becomes ${text()}.${canC ? '' : ' A ")" would have no partner here.'}`, show(path.length - 1, 'on'), vars, take());
         go(open + 1, close);
-        path.pop();
-        s(8, `Back in the call with open = ${open}, close = ${close}. Remove the "(" from place ${path.length}.`, show(path.length, 'bad'), vars);
-      } else s(5, `open = ${open} equals n = ${n}: every "(" is used. No "(" is added here.`, show(-1), vars, take());
+        gone.push(path.pop());
+      }
       if (canC) {
+        if (canO) back(8, open, close);
         path.push(')');
-        s(11, `close = ${close} is below open = ${open}, so this ")" has a partner. Put it in place ${path.length - 1}.`, show(path.length - 1, 'on'), vars, take());
+        s(11, `${canO ? 'Now the other choice. ' : `All ${n} "(" are used. `}close = ${close} is below open = ${open}, so ")" has a partner. The path becomes ${text()}.`, show(path.length - 1, 'on'), vars, take());
         go(open, close + 1);
-        path.pop();
-        s(13, `Back in the call with open = ${open}, close = ${close}. Remove the ")" from place ${path.length}.`, show(path.length, 'bad'), vars);
-      } else s(10, `close = ${close} equals open = ${open}. A ")" here would have no partner, so it is not added.`, show(-1), vars, take());
+        gone.push(path.pop());
+      }
     };
     go(0, 0);
+    back(8, 0, 0);
     s(17, `Every allowed path was tried. There ${out.length === 1 ? 'is 1 valid string' : 'are ' + out.length + ' valid strings'} for n = ${n}.`, show(-1), [['answers', out.length]], { end: true });
     F.res = out; return F;
   },
@@ -102,8 +104,8 @@ DSA.problem({
   steps: ['place(r): if r equals n, add 1 to count and return.', 'For each column c: skip it when cols[c], down[r − c + n] or up[r + c] is true.', 'Set the three marks, call place(r + 1), then clear the three marks.', 'Start with place(0) and return count.'],
   key: 'The same search as N-Queens, but only count the boards.',
   recap: ['Go row by row: put one queen in each row.', 'Keep three lists of marks: column, diagonal down, diagonal up.', 'Square is free: mark it, go to the next row, then remove the marks.', 'All rows are full: add 1 to the count.'],
-  cx: 'About O(n!) time. O(n) space for the three arrays and the recursion.',
-  traps: ['r − c can be negative. Most languages do not allow a negative array index, so add n to it. JavaScript hides this mistake.', 'Clearing only the column mark after the call. The two diagonal marks must be cleared too.', 'Building the board strings as in problem 51. Only a number is needed here.'],
+  cx: 'About O(n!) time, because each queen takes away at least one column from the rows below. O(n) space: three arrays of marks and one call per row.',
+  traps: ['r − c can be negative. Most languages do not allow a negative array index, so add n to it. JavaScript hides this mistake.', 'Clearing only the column mark after the call. The two diagonal marks must be cleared too.', 'Stopping after the first full board. All boards must be counted, so the search goes back and tries the next column.'],
   follow: 'A faster version keeps the three marks as bits in three integers and shifts the diagonal bits by one for each row. The idea is the same; the checks become single bit operations.',
   fn: 'totalNQueens',
   code: [
@@ -133,7 +135,7 @@ DSA.problem({
   // Slow and independent: try every order of the columns (one per row) and compare all pairs of queens.
   brute: d => { const n = d.n; let count = 0; const perm = (arr, rest) => { if (!rest.length) { let ok = true; for (let i = 0; i < n; i++) for (let j = i + 1; j < n; j++) if (Math.abs(arr[i] - arr[j]) === j - i) ok = false; if (ok) count++; return; } rest.forEach((x, k) => perm(arr.concat(x), rest.filter((_, m) => m !== k))); }; perm([], Array.from({ length: n }, (_, i) => i)); return count; },
   run(d) {
-    const n = d.n, F = [], s = rec(F), qr = [], quiet = n > 5; let count = 0, asks = 0;
+    const n = d.n, F = [], s = rec(F), qr = []; let count = 0, asks = 0, skips = 0;
     const cols = new Array(n).fill(false), down = new Array(2 * n).fill(false), up = new Array(2 * n).fill(false);
     const hit = (r, c) => cols[c] || down[r - c + n] || up[r + c];
     const head = Array.from({ length: n }, (_, i) => String(i));
@@ -144,25 +146,22 @@ DSA.problem({
       if (r === n) { count++; s(7, `r = ${n}: every row has a queen and none is attacked. count becomes ${count}.`, show(-1, []), [['r', r], ['count', count]]); return; }
       const free = []; for (let c = 0; c < n; c++) if (!hit(r, c)) free.push(c);
       const right = free.length ? `Column ${free[0]}` : 'None: go back', wrong = head.filter(x => Number(x) !== free[0]).slice(0, 2).map(x => `Column ${x}`).concat(free.length ? ['None: go back'] : []);
-      const take = once(r > 0 && asks < 6 ? { q: `Row ${r}. Queens stand at ${where()}. Which column of row ${r} gets a queen first?`, right, wrong } : null);
-      if (r > 0 && asks < 6) asks++;
-      let skipped = [];
-      const flush = last => {
-        if (!skipped.length || quiet) { skipped = []; return; }
-        const why = skipped.map(c => `column ${c} (${cols[c] ? 'same column as a queen' : 'on a diagonal of a queen'})`).join(', ');
-        s(9, `Row ${r} skips ${why}.${last ? ` No column is left in row ${r}, so this call ends.` : ''}`, show(r, skipped, 'bad'), [['r', r], ['count', count]], take());
-        skipped = [];
-      };
-      for (let c = 0; c < n; c++) {
-        if (hit(r, c)) { skipped.push(c); continue; }
-        flush(false);
+      const vars = c => [['r', r]].concat(c >= 0 ? [['c', c]] : [], [['count', count]]), others = () => qr.slice(0, r).map((y, x) => `(${x}, ${y})`).join(', ');
+      const take = once(r > 0 && asks++ < 6 ? { q: `Row ${r}. Queens stand at ${where()}. Which column of row ${r} gets a queen first?`, right, wrong } : null);
+      const why = list => list.map(c => `column ${c} (${cols[c] ? 'same column as a queen' : 'on a diagonal of a queen'})`).join(', ');
+      const bad = Array.from({ length: n }, (_, c) => c).filter(c => !free.includes(c));
+      if (!free.length) { s(9, `${n > 4 ? `Every column of row ${r} is attacked.` : `Row ${r} skips ${why(bad)}.`} No column is left, so this call ends and count stays ${count}.`, show(r, bad, 'bad'), vars(-1), take()); return; }
+      // Attacked columns get their own frame the first time. Later they are named when the next queen is placed.
+      const first = bad.filter(c => c < free[0]), own = first.length > 0 && !skips++;
+      if (own) s(9, `Row ${r} skips ${why(first)}.`, show(r, first, 'bad'), vars(-1), take());
+      free.forEach((c, k) => {
+        const jump = bad.filter(x => x < c && x > (k ? free[k - 1] : -1));
         cols[c] = down[r - c + n] = up[r + c] = true; qr[r] = c;
-        s(10, `Square (${r}, ${c}) is not attacked. Put a queen there and mark column ${c}, down[${r - c + n}] and up[${r + c}].`, show(r, [c], 'on'), [['r', r], ['c', c], ['count', count]], take());
+        s(10, `${jump.length && !(own && !k) ? `Skip column${jump.length > 1 ? 's' : ''} ${jump.join(', ')}: attacked. ` : ''}Square (${r}, ${c}) is free${r ? ` with queens at ${others()}` : ''}. Put a queen there and mark column ${c}, down[${r - c + n}] and up[${r + c}].`, show(r, [c], 'on'), vars(c), take());
         place(r + 1);
         cols[c] = down[r - c + n] = up[r + c] = false; qr.length = r;
-        s(12, `Back in row ${r}. Take the queen off (${r}, ${c}) and clear its three marks. ${c < n - 1 ? `Next is column ${c + 1}.` : `Row ${r} has no more columns.`}`, show(r, [c], 'r2'), [['r', r], ['c', c], ['count', count]]);
-      }
-      flush(true);
+        s(12, `Back in row ${r}${r ? `, with queens at ${where()}` : ''}. Take the queen off (${r}, ${c}) and clear its three marks. ${k + 1 < free.length ? `Column ${free[k + 1]} is the next free one.` : c < n - 1 ? 'The other columns are attacked, so this call ends.' : 'That was the last column, so this call ends.'}`, show(r, [c], 'r2'), vars(c));
+      });
     };
     place(0);
     s(16, `Every placement was tried. There ${count === 1 ? 'is 1 way' : 'are ' + count + ' ways'} to place ${n} queen${n === 1 ? '' : 's'}.`, show(-1, []), [['count', count]], { end: true });
@@ -179,7 +178,7 @@ DSA.problem({
   steps: ['dfs(r, c, k) asks: can the word from letter k on be spelled starting at cell (r, c)?', 'If k equals the word length, return true.', 'If the cell is outside the grid or does not hold letter k, return false.', 'Write "#" into the cell and try the four neighbours with k + 1.', 'Write the letter back and return what the neighbours found.', 'Call dfs from every cell with k = 0.'],
   key: 'Start at every cell and follow the word letter by letter. Mark cells while you use them.',
   recap: ['Try every cell as the start: look for the first letter.', 'Letter is wrong or outside the grid: go back.', 'Letter is right: mark the cell and try its four neighbours for the next letter.', 'Put the letter back: so that other paths can use the cell.', 'All letters found: return true.'],
-  cx: 'O(rows × columns × 3ᴸ) time for a word of length L. O(L) space for the recursion.',
+  cx: 'O(rows × columns × 3ᴸ) time for a word of length L. Every cell can be a start, and each later step has at most 3 cells to go to, because the cell it came from is marked. O(L) space for the recursion.',
   traps: ['Returning from the cell without writing the letter back. Later paths then see "#" and miss valid answers.', 'Checking the letter before checking the bounds, which reads outside the grid.', 'Keeping one shared visited set and never removing from it. A cell must be free again when the path leaves it.'],
   follow: 'To be faster, count the letters first: if the grid has fewer copies of a letter than the word needs, return false. For many words at once (212), put the words in a trie and search once.',
   fn: 'exist',
@@ -206,7 +205,7 @@ DSA.problem({
   presets: [
     { board: [['A', 'B', 'C', 'E'], ['S', 'F', 'C', 'S'], ['A', 'D', 'E', 'E']], word: 'ABCCED' },
     { board: [['A', 'B', 'C', 'E'], ['S', 'F', 'C', 'S'], ['A', 'D', 'E', 'E']], word: 'ABCB' },
-    { board: [['C', 'A', 'A'], ['A', 'A', 'A'], ['B', 'C', 'D']], word: 'AAB' },
+    { board: [['A', 'A'], ['B', 'C']], word: 'AAB' },
   ],
   gen: () => {
     const rows = 2 + Math.floor(Math.random() * 2), cols = 2 + Math.floor(Math.random() * 2), len = 2 + Math.floor(Math.random() * 3);
@@ -272,7 +271,7 @@ DSA.problem({
   steps: ['cut(start) splits the part of the string from index start on.', 'If start equals the length, save a copy of the pieces.', 'For each end from start to the last index, test s[start..end] with two pointers.', 'If it is a palindrome: add the piece, call cut(end + 1), remove the piece.'],
   key: 'Cut off a first piece that is a palindrome, then cut the rest the same way.',
   recap: ['Try every end for the first piece: from one letter up to the whole rest.', 'Piece is a palindrome: add it to the list and cut the rest.', 'Not a palindrome: try a longer piece.', 'Nothing left to cut: save a copy. Take the piece away after each try.'],
-  cx: 'O(n × 2ⁿ) time, because a string of length n has 2ⁿ⁻¹ ways to cut. O(n) space besides the answer.',
+  cx: 'O(n × 2ⁿ) time: a string of length n has 2ⁿ⁻¹ ways to cut, and testing and copying one way costs up to n steps. O(n) space for the pieces and the recursion, besides the answer.',
   traps: ['Saving the pieces list itself and not a copy. Later removals then empty every saved answer.', 'Forgetting to remove the piece after the call returns.', 'Stopping the loop at the first piece that is not a palindrome. A longer piece from the same start can still be one.'],
   follow: 'To make each test O(1), first fill a table pal[i][j] with dynamic programming. s[i..j] is a palindrome if its ends match and pal[i + 1][j − 1] is true. Problem 132 asks for the fewest cuts.',
   fn: 'partition',
@@ -297,14 +296,14 @@ DSA.problem({
     '}',
   ],
   call: (f, d) => f(d.s),
-  presets: [{ s: 'aab' }, { s: 'abba' }, { s: 'level' }],
+  presets: [{ s: 'aab' }, { s: 'abba' }, { s: 'abc' }],
   gen: () => ({ s: Array.from({ length: 1 + Math.floor(Math.random() * 6) }, () => pick(Math.random() < 0.7 ? ['a', 'b'] : ['a', 'b', 'c'])).join('') }),
   tests: [[{ s: 'a' }, [['a']]], [{ s: 'aab' }, [['a', 'a', 'b'], ['aa', 'b']]], [{ s: 'ab' }, [['a', 'b']]], [{ s: 'aba' }, [['a', 'b', 'a'], ['aba']]], [{ s: 'aaa' }, [['a', 'a', 'a'], ['a', 'aa'], ['aa', 'a'], ['aaa']]], [{ s: 'abc' }, [['a', 'b', 'c']]]],
   same: DSA.same.unordered,
   // Slow and independent: each of the n − 1 gaps is cut or not cut (one bit each); keep a split if every piece equals its reverse.
   brute: d => { const str = d.s, n = str.length, out = []; for (let m = (1 << (n - 1)) - 1; m >= 0; m--) { const pieces = []; let cur = ''; for (let i = 0; i < n; i++) { cur += str[i]; if (i === n - 1 || (m >> (n - 2 - i)) & 1) { pieces.push(cur); cur = ''; } } if (pieces.every(p => p === p.split('').reverse().join(''))) out.push(pieces); } return out; },
   run(d) {
-    const str = d.s, n = str.length, F = [], s = rec(F), out = [], parts = []; let asks = 0;
+    const str = d.s, n = str.length, F = [], s = rec(F), out = [], parts = []; let asks = 0, fails = 0;
     const show = (start, end, c) => [A('s', str.split(''), { cls: i => (i >= start && i <= end ? c : i < start ? 'pre' : ''), ptrs: (start < n ? [{ n: 'start', i: start, c: 'p1' }] : []).concat(end >= start && end < n ? [{ n: 'end', i: end, c: 'p2' }] : []) }), L('parts', parts), L('out', out.map(p => p.join(' | ')))];
     s(2, `Cut "${str}" from left to right. parts holds the pieces chosen so far; cells already cut off turn grey.`, show(0, -1, ''), []);
     const cut = start => {
@@ -312,7 +311,7 @@ DSA.problem({
       for (let end = start; end < n; end++) {
         let i = start, j = end; while (i < j && str[i] === str[j]) { i++; j--; }
         const pal = i >= j, piece = str.slice(start, end + 1), vars = [['start', start], ['end', end]];
-        const ask = end > start && asks < 5 ? { ask: { q: `Is "${piece}" (s[${start}..${end}]) a palindrome? What does the code do?`, right: pal ? 'Yes: take it as a piece' : 'No: skip this end', wrong: [pal ? 'No: skip this end' : 'Yes: take it as a piece'] } } : {};
+        const ask = end > start && asks < 5 && (pal || fails++) ? { ask: { q: `Is "${piece}" (s[${start}..${end}]) a palindrome? What does the code do?`, right: pal ? 'Yes: take it as a piece' : 'No: skip this end', wrong: [pal ? 'No: skip this end' : 'Yes: take it as a piece'] } } : {};
         if (ask.ask) asks++;
         if (!pal) { s(10, `"${piece}" (s[${start}..${end}]) is not a palindrome: "${str[i]}" at index ${i} differs from "${str[j]}" at index ${j}. Skip this end.`, show(start, end, 'bad'), vars, ask); continue; }
         parts.push(piece);
@@ -360,7 +359,7 @@ DSA.problem({
     '}',
   ],
   call: (f, d) => f(d.digits),
-  presets: [{ digits: '23' }, { digits: '79' }, { digits: '5' }],
+  presets: [{ digits: '23' }, { digits: '7' }, { digits: '' }],
   gen: () => ({ digits: Array.from({ length: Math.random() < 0.05 ? 0 : 1 + Math.floor(Math.random() * 3) }, () => pick(['2', '3', '4', '5', '6', '7', '8', '9'])).join('') }),
   tests: [[{ digits: '' }, []], [{ digits: '2' }, ['a', 'b', 'c']], [{ digits: '23' }, ['ad', 'ae', 'af', 'bd', 'be', 'bf', 'cd', 'ce', 'cf']], [{ digits: '9' }, ['w', 'x', 'y', 'z']], [{ digits: '72' }, ['pa', 'pb', 'pc', 'qa', 'qb', 'qc', 'ra', 'rb', 'rc', 'sa', 'sb', 'sc']]],
   same: DSA.same.unordered,
@@ -373,20 +372,20 @@ DSA.problem({
     const show = (pos, c) => [
       G('letters of each position', dg.split('').map((x, p) => Array.from({ length: width }, (_, k) => ({ v: KEYS[x][k] || '', c: p < path.length && KEYS[x][k] === path[p] ? (p === pos ? c : 'sel') : '' }))), { rh: dg.split('').map((x, p) => `pos ${p}: key ${x}`) }),
       L('path', path), L('out', out)];
-    const total = dg.split('').reduce((t, x) => t * KEYS[x].length, 1), sum = dg.split('').reduce((t, x) => t + KEYS[x].length, 0);
-    s(5, `There ${n === 1 ? 'is 1 position' : 'are ' + n + ' positions'}, one for each digit of "${dg}". Each position takes one letter from its key.`, show(-1, ''), [['digits', dg]], { ask: { q: `How many strings will the answer hold for "${dg}"?`, right: String(total), wrong: [...new Set([sum, total * 2, n, total + 1])].filter(x => x !== total).slice(0, 2).map(String) } });
+    s(5, `There ${n === 1 ? 'is 1 position' : 'are ' + n + ' positions'}, one for each digit of "${dg}". Each position takes one letter from its key.`, show(-1, ''), [['digits', dg]]);
     const go = pos => {
       if (pos === n) { out.push(path.join('')); s(7, `pos = ${pos}: every position has a letter. Save "${path.join('')}" as answer ${out.length}.`, show(-1, ''), [['pos', pos], ['answers', out.length]]); return; }
       const letters = KEYS[dg[pos]];
       for (let k = 0; k < letters.length; k++) {
         const ch = letters[k], next = letters[k + 1];
         path.push(ch);
-        s(9, `Position ${pos} belongs to digit ${dg[pos]}, with letters "${letters}". Choose "${ch}".`, show(pos, 'on'), [['pos', pos], ['ch', ch]]);
+        const under = dg.slice(pos).split('').reduce((t, x) => t * KEYS[x].length, 1);
+        s(9, `Position ${pos} takes a letter of key ${dg[pos]} (${letters.split('').join(', ')}). Choose "${ch}": the path is "${path.join('')}".`, show(pos, 'on'), [['pos', pos], ['ch', ch]], pos === 1 && !k && path[0] === KEYS[dg[0]][0] ? { ask: { q: `Position 0 holds "${path[0]}". How many answers start with "${path[0]}"?`, right: String(under), wrong: ['1', String(under * KEYS[dg[0]].length)] } } : {});
         go(pos + 1);
         path.pop();
         const ask = !asked && pos < n - 1 && next ? { ask: { q: `Every letter of key ${dg[pos + 1]} was tried after "${path.join('') + ch}". What happens next?`, right: `Position ${pos} changes from "${ch}" to "${next}"`, wrong: ['The search stops: out is complete', `Position ${pos + 1} starts its letters again under "${ch}"`] } } : {};
         if (ask.ask) asked = true;
-        s(11, `Take "${ch}" back from position ${pos}. ${next ? `The next letter of key ${dg[pos]} is "${next}".` : `Key ${dg[pos]} has no more letters, so this call ends.`}`, show(-1, ''), [['pos', pos], ['ch', ch]], ask);
+        s(11, `Take "${ch}" back from position ${pos}: the path is ${path.length ? `"${path.join('')}" again` : 'empty again'}. ${next ? `The next letter of key ${dg[pos]} is "${next}".` : `Key ${dg[pos]} has no more letters, so this call ends.`}`, show(-1, ''), [['pos', pos], ['ch', ch]], ask);
       }
     };
     go(0);
