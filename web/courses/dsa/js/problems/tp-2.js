@@ -12,6 +12,22 @@ const asker = max => { let used = 0; return ask => (used++ < max ? { ask } : {})
 
 DSA.problem({
   num: 345,
+  full: {
+    text: [
+      'You get a string s. Turn around the order of its vowels and leave everything else as it is.',
+      ['The vowels are a, e, i, o and u, both small and capital. The letter y is not a vowel.', 'The places that hold a vowel stay the same. Only the order of the vowels in those places is turned around: the first place gets the last vowel, and so on.', 'A letter stays small or capital when it moves.', 'Every other character keeps its place.'],
+      'Return the new string. If s has no vowel, or only one, the result is equal to s.',
+    ],
+    input: [['s', 'string', 'the text to change']],
+    output: ['string', 'the text with its vowels in reversed order'],
+    limits: ['0 ≤ s.length ≤ 3 × 10⁵', 's holds only printable ASCII characters.'],
+    fits: d => d.s.length <= 3e5 && /^[ -~]*$/.test(d.s),
+    notes: [
+      'The vowels are I, e, e, A. Backwards they are A, e, e, I. The A and the I trade places and stay capital.',
+      'The vowels are e, e, o, e. Backwards they are e, o, e, e. So the second vowel place gets the o, and the third gets an e.',
+      'There is no a, e, i, o or u in this word, so nothing changes.',
+    ],
+  },
   ask: 'Reverse only the vowels of a string. The vowels are a, e, i, o, u in small and capital letters. Every other character stays where it is. Return the new string.',
   signals: ['Only some characters take part in a reversal; the rest keep their places.', 'A reversal is a set of swaps between the left side and the right side.'],
   hints: ['To reverse a whole string you swap the first and last characters, then move inward. What changes if only some characters count?', 'The first vowel from the left must swap with the first vowel from the right. Characters that are not vowels are stepped over.', 'Keep l at the start and r at the end. Move l right past non-vowels and r left past non-vowels. When both are on vowels, swap them and move both inward.'],
@@ -75,6 +91,22 @@ DSA.problem({
 
 DSA.problem({
   num: 611,
+  full: {
+    text: [
+      'You get an array of whole numbers called nums. Each value is the length of a stick. Count in how many ways you can choose three sticks that form a triangle.',
+      ['Three lengths form a triangle when each two of them together are longer than the third. Equal to the third is not enough, because then the triangle is flat.', 'The three sticks must stand at three different positions of the array.', 'Choices are counted by position. If two sticks have the same length, using one or the other gives two different choices.', 'The order in which you pick the three sticks does not matter.'],
+      'Return the number of choices. If there are fewer than three sticks, return 0.',
+    ],
+    input: [['nums', 'number[]', 'the lengths, in any order; lengths may repeat and may be 0']],
+    output: ['number', 'how many choices of three positions form a triangle'],
+    limits: ['0 ≤ nums.length ≤ 1000', '0 ≤ nums[i] ≤ 1000'],
+    fits: d => d.nums.length <= 1000 && d.nums.every(v => Number.isInteger(v) && v >= 0 && v <= 1000),
+    notes: [
+      '2, 2, 3 works. 2, 3, 4 works with the first 2 and with the second 2. That makes 3. The 7 is too long for any pair, because even 3 + 4 is only equal to 7.',
+      'All four choices work: 2, 3, 4 with either 4, then 2, 4, 4 and 3, 4, 4.',
+      '1 + 1 is shorter than 3. Any choice with the 5 also fails, because the largest other pair is 1 + 3 = 4.',
+    ],
+  },
   ask: 'You get a list of side lengths. Count how many groups of three of them can form a triangle. Three sides form a triangle when the two shorter ones together are longer than the longest one.',
   signals: ['You count groups of three that pass a "sum is greater than" test.', 'The order of the values does not matter, so you may sort first.'],
   hints: ['A triangle needs three checks. After sorting, which of them can fail at all?', 'With sorted sides a ≤ b ≤ c, only a + b > c matters. Fix the longest side c and look for pairs to its left.', 'For each longest side at index k, set l = 0 and r = k − 1. If the two values beat nums[k], add r − l and move r left. Otherwise move l right.'],
@@ -142,6 +174,22 @@ DSA.problem({
 
 DSA.problem({
   num: 881,
+  full: {
+    text: [
+      'A group of people must cross the water in boats. The value people[i] is the weight of person i, and limit is the most weight one boat can carry.',
+      ['A boat carries one person or two people, never more. This holds even if a third person would fit by weight.', 'The weights in one boat together may be equal to limit, but not above it.', 'There are as many boats as you need, and all have the same limit.', 'Each person travels once. You decide who shares a boat.'],
+      'Nobody is heavier than limit, so everyone can travel. Return the smallest number of boats that carries all the people.',
+    ],
+    input: [['people', 'number[]', 'the weight of each person, in any order'], ['limit', 'number', 'the most weight one boat can carry']],
+    output: ['number', 'the smallest number of boats'],
+    limits: ['1 ≤ people.length ≤ 5 × 10⁴', '1 ≤ people[i] ≤ limit ≤ 3 × 10⁴'],
+    fits: d => d.people.length >= 1 && d.people.length <= 5e4 && d.limit <= 3e4 && d.people.every(v => Number.isInteger(v) && v >= 1 && v <= d.limit),
+    notes: [
+      'One way is 5 alone, 4 with 1, 3 with 2, and 3 alone. The weights add up to 18, and three boats carry at most 15, so 4 boats is the smallest number.',
+      'The 3 fills a boat alone. Two people of weight 2 are too heavy for one boat, so one of them travels with the 1 and the other alone.',
+      'Two people together weigh 8, which is above 7. So nobody can share, and each of the three needs a separate boat.',
+    ],
+  },
   ask: 'Each person has a weight. A boat carries at most two people, and their total weight must not pass the limit. Nobody is heavier than the limit. Return the smallest number of boats that carries everyone.',
   signals: ['Items are packed in groups of at most two under a weight limit.', 'The order of the input does not matter, so sorting is allowed.'],
   hints: ['Think about the heaviest person. They must go on some boat. Who is the best partner to try for them?', 'If the heaviest person cannot share with the lightest person, they cannot share with anyone. If they can, pairing these two costs nothing.', 'Sort the weights. Put l on the lightest and r on the heaviest. Each boat takes the person at r. It also takes the person at l when the two weights fit. Count the boats until the pointers cross.'],
@@ -197,6 +245,23 @@ DSA.problem({
 
 DSA.problem({
   num: 977,
+  full: {
+    text: [
+      'You get an array of whole numbers called nums, sorted from small to large. It may hold negative values and zero.',
+      'Square every value: multiply it by itself. Return a new array with all these squares, sorted from small to large.',
+      ['Equal squares all stay in the result. It has as many values as nums.', 'An empty array gives an empty array.'],
+      'You could square the values and call a sort function. Try to do it in O(n) time.',
+    ],
+    input: [['nums', 'number[]', 'the values, sorted from small to large; a value may repeat']],
+    output: ['number[]', 'the squares of all values, sorted from small to large'],
+    limits: ['0 ≤ nums.length ≤ 10⁴', '−10⁴ ≤ nums[i] ≤ 10⁴', 'nums is sorted from small to large.'],
+    fits: d => d.nums.length <= 1e4 && d.nums.every((v, i, a) => Number.isInteger(v) && Math.abs(v) <= 1e4 && (!i || a[i - 1] <= v)),
+    notes: [
+      'The squares are 16, 1, 0, 9 and 100. In sorted order that is 0, 1, 9, 16, 100.',
+      'The squares are 49, 9, 4, 9 and 121. The 9 comes from −3 and from 3, so it stands in the result twice.',
+      'All values are negative. Their squares are 25, 9, 4 and 1, so the sorted result is in the opposite order.',
+    ],
+  },
   ask: 'An array of whole numbers is sorted from small to large and may hold negative values. Return a new array with the square of every value, also sorted from small to large.',
   signals: ['The input is sorted, but the thing you need is sorted by distance from zero.', 'The largest result always sits at one of the two ends of the input.'],
   hints: ['Squaring a negative value makes it positive. Where in the sorted input can the largest square be?', 'It is at the far left or the far right, never in the middle. Compare the two ends and you know the largest square.', 'Keep l at the start and r at the end. Fill the answer from its last place backwards. Each time write the square of the end with the larger absolute value, and move that pointer inward.'],
@@ -258,6 +323,22 @@ DSA.problem({
 
 DSA.problem({
   num: 1679,
+  full: {
+    text: [
+      'You get an array of whole numbers called nums and a number k. In one move, you choose two numbers of the array whose sum is exactly k and remove both.',
+      ['The two numbers must stand at different positions. They may be equal.', 'A removed number is gone and cannot be used again.', 'You go on as long as some two numbers that are left add up to k.'],
+      'Return the largest number of moves you can make. If no two numbers add up to k, return 0.',
+    ],
+    input: [['nums', 'number[]', 'the numbers, in any order; a number may repeat'], ['k', 'number', 'the sum that a removed pair must have']],
+    output: ['number', 'the largest possible number of moves'],
+    limits: ['1 ≤ nums.length ≤ 10⁵', '1 ≤ nums[i] ≤ 10⁹', '1 ≤ k ≤ 10⁹'],
+    fits: d => d.nums.length >= 1 && d.nums.length <= 1e5 && d.k >= 1 && d.k <= 1e9 && d.nums.every(v => Number.isInteger(v) && v >= 1 && v <= 1e9),
+    notes: [
+      'Remove 6 and 1, then 3 and 4. The numbers 2, 6 and 3 are left, and no two of them add up to 7.',
+      'Remove 1 and 4, then 2 and 3. Nothing is left after 2 moves.',
+      'Each move removes two of the five 2s. After 2 moves only one 2 is left, and it has no partner.',
+    ],
+  },
   ask: 'You get an array of numbers and a number k. In one move you remove two numbers that add up to k. Return the largest number of moves you can make.',
   signals: ['You pair up values by their sum, and each value is used at most once.', 'Only the count of pairs is asked, so the original order is free to change.'],
   hints: ['If the array were sorted, what would the sum of the smallest and the largest value tell you?', 'If that sum is too small, the smallest value cannot pair with anything. If it is too big, the largest value cannot pair with anything.', 'Sort. Put l at the start and r at the end. If the sum equals k, count one and move both inward. If the sum is smaller, move l right. If it is bigger, move r left.'],
@@ -318,6 +399,22 @@ DSA.problem({
 
 DSA.problem({
   num: 2824,
+  full: {
+    text: [
+      'You get an array of whole numbers called nums and a number target. Count the pairs of positions whose two values have a sum below target.',
+      ['A pair is two different positions i and j with i < j. So each pair is counted once.', 'The sum nums[i] + nums[j] must be strictly less than target. A sum equal to target does not count.', 'Pairs are counted by position. Equal values at different positions give different pairs.'],
+      'Return the number of such pairs. If there are none, or fewer than two values, return 0.',
+    ],
+    input: [['nums', 'number[]', 'the values, in any order; they may be negative and may repeat'], ['target', 'number', 'the sum that a pair must stay below']],
+    output: ['number', 'how many pairs have a sum below target'],
+    limits: ['0 ≤ nums.length ≤ 50', '−50 ≤ nums[i] ≤ 50', '−50 ≤ target ≤ 50'],
+    fits: d => d.nums.length <= 50 && Math.abs(d.target) <= 50 && d.nums.every(v => Number.isInteger(v) && Math.abs(v) <= 50),
+    notes: [
+      'The −1 makes a sum below 2 with the first 1, with the 2 and with the second 1. Its sum with 3 is 2, which is not below 2. No pair without the −1 is small enough.',
+      'The −7 has 5 partners: −6, −2, −1, 2 and 3. The −6 has 4 more: −2, −1, 2 and 3. The last pair is −2 and −1, with the sum −3. Together 10.',
+      'The smallest sum is 4 + 5 = 9, which is far above 3. No pair counts.',
+    ],
+  },
   ask: 'Count the pairs of positions i < j in an array whose two values add up to less than a target. Return that count.',
   signals: ['You count pairs that pass a "sum is less than" test; you do not list them.', 'A pair is two positions, but the count does not change if the array is sorted first.'],
   hints: ['Checking every pair works but is slow. Would the count change if you sorted the array first?', 'In a sorted array, if the smallest value plus the largest value is below the target, the smallest value works with everything between them too.', 'Sort. Put l at the start and r at the end. If the two values add up to less than target, add r − l to the count and move l right. Otherwise move r left.'],

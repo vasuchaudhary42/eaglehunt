@@ -22,6 +22,23 @@ const drawList = (label, vals, nx, ord, o = {}) => {
 // ---- Problems that reuse an existing animation: text only, the code comes from the animation.
 DSA.problem({
   num: 206, anim: 'revll',
+  full: {
+    text: [
+      'You get head, the first node of a singly linked list. Every node holds a value (val) and a link to the node after it (next). The next of the last node is null.',
+      'Reverse the list: the last node becomes the first one, and every link leads to the node that stood in front before.',
+      ['Use the nodes you are given and change their links. Aim for O(1) extra space.', 'The old first node becomes the last one, so its next must be null.', 'The list may be empty. Then head is null and you return null.'],
+      'Return the first node of the reversed list.',
+    ],
+    input: [['head', 'ListNode', 'the first node of the list; the examples show the values in order']],
+    output: ['ListNode', 'the first node of the reversed list'],
+    limits: ['0 ≤ number of nodes ≤ 5000', '−5000 ≤ node value ≤ 5000'],
+    fits: d => d.a.length <= 5000 && d.a.every(v => Number.isInteger(v) && Math.abs(v) <= 5000),
+    notes: [
+      'The list 1 → 2 → 3 → 4 → 5 becomes 5 → 4 → 3 → 2 → 1. Node 5 is the new first node.',
+      'Node 9 now leads to node 7, and node 7 is the end of the list.',
+      'A list with one node is the same in both directions.',
+    ],
+  },
   ask: 'Reverse a singly linked list and return its new head. The last node becomes the first, and every link points the other way.',
   signals: ['The order of a list must be turned around without building a second list.', 'It is a building block: many harder list problems reverse a part of the list.'],
   hints: ['Each node only knows the node after it. What must change inside a node so that the list runs the other way?', 'Every link must point at the node before. If you change a link too early, you can no longer reach the rest of the list.', 'Keep prev and cur. Save cur.next, point cur back at prev, then move both one step forward. When cur is null, prev is the new head.'],
@@ -35,6 +52,22 @@ DSA.problem({
 });
 DSA.problem({
   num: 21, anim: 'merge2',
+  full: {
+    text: [
+      'You get the first nodes of two linked lists, list1 and list2. The values in each list go from small to large. Join both lists into one list that is also sorted from small to large.',
+      ['The result is made of the nodes you are given. Change their links, and do not copy the values into new nodes.', 'Every node of both lists is in the result. Equal values all stay.', 'One list may be empty, or both. If one is empty, the result is the other list. If both are empty, return null.'],
+      'Return the first node of the joined list.',
+    ],
+    input: [['list1', 'ListNode', 'the first node of the first sorted list, or null'], ['list2', 'ListNode', 'the first node of the second sorted list, or null']],
+    output: ['ListNode', 'the first node of the joined, sorted list'],
+    limits: ['0 ≤ number of nodes in each list ≤ 50', '−100 ≤ node value ≤ 100', 'Both lists are sorted from small to large.'],
+    fits: d => [d.a, d.b].every(x => x.length <= 50 && x.every((v, i) => Number.isInteger(v) && Math.abs(v) <= 100 && (!i || x[i - 1] <= v))),
+    notes: [
+      'All six nodes stand in one list, in order of value. The values 1 and 4 are in both lists, so they appear twice.',
+      'The nodes 1 and 8 of list2 go to their places among 2, 6, 7 and 9.',
+      'list1 is empty, so the answer is list2 as it is.',
+    ],
+  },
   ask: 'Join two sorted linked lists into one sorted list and return its head. Reuse the given nodes by changing their links.',
   signals: ['Two inputs are already sorted and the output must be sorted too.', 'The first node of the result is not known in advance, so a dummy head helps.'],
   hints: ['Both lists are sorted. Where is the smallest value of all? Look only at the two front nodes.', 'Compare the two front nodes, take the smaller one into the result and step forward in that list. Repeat.', 'Start with a dummy node and a tail pointer. Attach the smaller front node after tail and move tail. When one list ends, attach the rest of the other.'],
@@ -50,6 +83,22 @@ DSA.problem({
 // ---- Problems with their own code and animation.
 DSA.problem({
   num: 92,
+  full: {
+    text: [
+      'You get head, the first node of a singly linked list, and two positions, left and right. Reverse only the part of the list from position left to position right. Both ends belong to the part.',
+      ['Positions count from 1, so the first node is at position 1.', 'The nodes before the part and after the part keep their places and their order.', 'The part may start at the first node. Then the list gets a new first node.', 'If left and right are equal, the part is one node and the list stays the same.', 'Change the links of the given nodes. Do not write new values into them.'],
+      'Return the first node of the changed list.',
+    ],
+    input: [['head', 'ListNode', 'the first node of the list; the examples show the values in order'], ['left', 'number', 'the position of the first node of the part'], ['right', 'number', 'the position of the last node of the part']],
+    output: ['ListNode', 'the first node of the list after the change'],
+    limits: ['1 ≤ number of nodes ≤ 500', '−500 ≤ node value ≤ 500', '1 ≤ left ≤ right ≤ number of nodes'],
+    fits: d => d.a.length >= 1 && d.a.length <= 500 && d.a.every(v => Number.isInteger(v) && Math.abs(v) <= 500) && d.left >= 1 && d.left <= d.right && d.right <= d.a.length,
+    notes: [
+      'Positions 2 to 4 hold 2, 3, 4. Reversed they are 4, 3, 2. Node 1 stays in front and node 5 stays behind.',
+      'The part is the whole list, so 7, 8, 9 becomes 9, 8, 7 and node 9 is the new first node.',
+      'left and right are both 2, so the part is the single node 6. Nothing changes.',
+    ],
+  },
   ask: 'Reverse only the part of a linked list from position left to position right, counted from 1. The nodes before and after that part keep their places. Return the head.',
   signals: ['Only a middle part of the list is reversed.', 'The head changes when left is 1, so a dummy head helps.'],
   hints: ['Two links connect the part to the rest of the list. Which nodes own those two links after the reversal?', 'Walk to the node just in front of position left and keep it. From there, the reversal is the same as for a whole list.', 'Use a dummy head. Stop a pointer on the node in front of the part. Reverse right − left + 1 nodes with prev, cur and next. Then fix the two outer links.'],
@@ -116,6 +165,22 @@ DSA.problem({
 
 DSA.problem({
   num: 25,
+  full: {
+    text: [
+      'You get head, the first node of a singly linked list, and a number k. Cut the list, from the front, into groups of k nodes. Reverse the order of the nodes inside each group.',
+      ['The groups keep their order. The first group stays first.', 'If fewer than k nodes are left at the end, they do not form a group. They keep their order.', 'If k is 1, nothing changes.', 'Change the links of the nodes. Do not write new values into them.', 'Aim for O(1) extra space.'],
+      'Return the first node of the changed list.',
+    ],
+    input: [['head', 'ListNode', 'the first node of the list; the examples show the values in order'], ['k', 'number', 'the number of nodes in a group']],
+    output: ['ListNode', 'the first node of the list after the change'],
+    limits: ['1 ≤ k ≤ number of nodes ≤ 5000', '0 ≤ node value ≤ 1000'],
+    fits: d => d.k >= 1 && d.k <= d.a.length && d.a.length <= 5000 && d.a.every(v => Number.isInteger(v) && v >= 0 && v <= 1000),
+    notes: [
+      'The groups are 1, 2 and 3, 4. They become 2, 1 and 4, 3. Node 5 is alone, so it stays at the end.',
+      'The groups 1, 2, 3 and 4, 5, 6 are reversed. Node 7 is left over and stays at the end.',
+      'Each group is one node, and a single node looks the same reversed. The list does not change.',
+    ],
+  },
   ask: 'Reverse the nodes of a linked list k at a time and return the new head. If fewer than k nodes are left at the end, leave them in their order. Change the links, not the values.',
   signals: ['A list must be reversed in blocks of a fixed size.', 'Each reversed block must be joined to the block before it and to the nodes after it.'],
   hints: ['You know how to reverse a whole list. What else must you know to reverse only the next k nodes?', 'Before touching a group, check that k nodes really exist. Also remember the node in front of the group and the node after it.', 'Use a dummy head. Find the kth node. Reverse the group with prev starting at the node after it. Then point the node in front at kth and move on.'],
@@ -199,6 +264,23 @@ DSA.problem({
 
 DSA.problem({
   num: 2,
+  full: {
+    text: [
+      'You get two whole numbers, but each one is stored as a linked list. Every node holds one digit. The digits stand in reverse order: the first node is the ones digit, the next node is the tens digit, and so on.',
+      'Add the two numbers. Return the sum as a new linked list in the same form, ones digit first.',
+      ['The two lists may have different lengths.', 'A number has no extra zeros at its large end, which is the end of the list. Only the number 0 itself is a list with the single digit 0.', 'The sum can have one digit more than the longer number.'],
+      'A list can hold up to 100 digits. That is too long for a normal number type.',
+    ],
+    input: [['l1', 'ListNode', 'the first number, ones digit first'], ['l2', 'ListNode', 'the second number, ones digit first']],
+    output: ['ListNode', 'the first node of the sum, ones digit first'],
+    limits: ['1 ≤ number of nodes in each list ≤ 100', '0 ≤ node value ≤ 9', 'The last node of a list is not 0, except for the number 0.'],
+    fits: d => [d.a, d.b].every(x => x.length >= 1 && x.length <= 100 && x.every(v => Number.isInteger(v) && v >= 0 && v <= 9) && (x.length === 1 || x[x.length - 1] !== 0)),
+    notes: [
+      'The lists stand for 342 and 465. The sum is 807, which is stored as 7, 0, 8.',
+      'The lists stand for 9999 and 99. The sum is 10098, which is stored as 8, 9, 0, 0, 1. It has one digit more than 9999.',
+      '5 + 5 = 10, which is stored as 0, 1.',
+    ],
+  },
   ask: 'Two numbers are stored as linked lists, one digit per node, with the ones digit first. Add them and return the sum as a list in the same form.',
   signals: ['The digits are stored in reverse order, so each list starts where adding on paper starts.', 'The result is built node by node, so a dummy head removes the special case for its first node.'],
   hints: ['How do you add two numbers on paper? Where do you start, and what do you take along to the next column?', 'The lists already start at the ones digit. Walk both together, add the two digits and the carry, and write one digit.', 'Loop while either list has a node or the carry is not 0. A finished list counts as 0. Attach sum % 10 after a tail pointer and carry Math.floor(sum / 10).'],
@@ -261,6 +343,22 @@ DSA.problem({
 
 DSA.problem({
   num: 82,
+  full: {
+    text: [
+      'You get head, the first node of a linked list whose values are sorted from small to large. Some values may stand in the list more than once.',
+      ['If a value stands there two or more times, remove all nodes with this value. Not even one copy stays.', 'A value that stands there exactly once stays.', 'The nodes that stay keep their order.', 'The first node may be removed too. Then the list gets a new first node.'],
+      'Return the first node of the list that is left. If nothing is left, or if the list was empty, return null.',
+    ],
+    input: [['head', 'ListNode', 'the first node of the sorted list, or null; the examples show the values in order']],
+    output: ['ListNode', 'the first node of the list with only the single values'],
+    limits: ['0 ≤ number of nodes ≤ 300', '−100 ≤ node value ≤ 100', 'The values are sorted from small to large.'],
+    fits: d => d.a.length <= 300 && d.a.every((v, i, a) => Number.isInteger(v) && Math.abs(v) <= 100 && (!i || a[i - 1] <= v)),
+    notes: [
+      'The values 3 and 4 stand there twice, so all four of these nodes go. 1, 2 and 5 stand there once and stay.',
+      'The 1 stands there three times, so the first three nodes go. The list now starts with 2.',
+      'The only value is repeated. Both nodes go, and the list is empty.',
+    ],
+  },
   ask: 'A sorted linked list may hold the same value several times. Remove every node whose value appears more than once, so only values that appear exactly once remain. Return the head.',
   signals: ['The list is sorted, so equal values sit next to each other.', 'The head itself may be removed, so a dummy head helps.'],
   hints: ['Equal values sit side by side. Standing on one node, how can you tell that its value is repeated?', 'Compare a node with the node after it. If they are equal, the whole run of that value must go, not only the extra copies.', 'Keep prev on the last node you are sure to keep, starting on a dummy. On a repeated value, move cur past the whole run and set prev.next = cur. Otherwise move prev forward.'],
@@ -326,6 +424,22 @@ DSA.problem({
 
 DSA.problem({
   num: 86,
+  full: {
+    text: [
+      'You get head, the first node of a linked list, and a number x. Change the order of the nodes so that all small values come before all other values.',
+      ['A node is small if its value is less than x. A node with the value x or more belongs to the second group.', 'Inside the group of small nodes, the order stays as it was. The same is true inside the other group.', 'The list does not have to be sorted afterwards.', 'x itself does not have to be in the list. One of the two groups may be empty.', 'Use the nodes you are given and change their links.'],
+      'Return the first node of the changed list, or null if the list is empty.',
+    ],
+    input: [['head', 'ListNode', 'the first node of the list, or null; the examples show the values in order'], ['x', 'number', 'the border: smaller values go to the front']],
+    output: ['ListNode', 'the first node of the list after the change'],
+    limits: ['0 ≤ number of nodes ≤ 200', '−100 ≤ node value ≤ 100', '−200 ≤ x ≤ 200'],
+    fits: d => d.a.length <= 200 && Math.abs(d.x) <= 200 && d.a.every(v => Number.isInteger(v) && Math.abs(v) <= 100),
+    notes: [
+      'Smaller than 3 are 1, 2 and 0, in this order. The others are 4, 3 and 5, in this order. The 3 is equal to x, so it is in the second group.',
+      'Smaller than 5 are 2 and 1. They come first, still with the 2 before the 1. Then 6 and 7 follow.',
+      'Only the 1 is smaller than 2. The 2 is equal to x, so it goes behind the 1.',
+    ],
+  },
   ask: 'Given a linked list and a value x, move all nodes smaller than x in front of all nodes that are x or larger. Inside each of the two groups, keep the original order.',
   signals: ['Nodes are split into two groups by a test, and the order inside each group must not change.', 'Building two lists and joining them is easier than moving nodes inside one list.'],
   hints: ['Moving nodes around inside one list is hard to get right. What if each node goes to one of two new lists?', 'Walk the list once. Add each node to the end of a small list or of a big list. Adding at the end keeps the order.', 'Give each list a dummy head and a tail pointer. At the end, set the big tail to null and point the small tail at the first big node.'],

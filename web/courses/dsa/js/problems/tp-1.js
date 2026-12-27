@@ -9,6 +9,23 @@ const lr = (l, r, n) => [{ n: 'l', i: l, c: 'p1' }, { n: 'r', i: r, c: 'p2' }].f
 
 DSA.problem({
   num: 11,
+  full: {
+    text: [
+      'You get an array called height. The value height[i] is the height of a thin wall that stands at position i on a flat floor. Neighbouring positions are 1 apart.',
+      'Choose two of the walls. Together with the floor they form a container. How much water it holds follows from these rules:',
+      ['The width is the distance between the two positions.', 'The water stands level, so it can only reach the top of the shorter of the two walls.', 'The amount of water is width × water level.', 'Walls between the two chosen ones do not matter. They take no space and hold nothing back.'],
+      'Return the largest amount of water that any two walls can hold. You return the amount, not the walls.',
+    ],
+    input: [['height', 'number[]', 'the height of each wall, from left to right']],
+    output: ['number', 'the largest amount of water between two walls'],
+    limits: ['2 ≤ height.length ≤ 10⁵', '0 ≤ height[i] ≤ 10⁴'],
+    fits: d => d.height.length >= 2 && d.height.length <= 1e5 && d.height.every(v => Number.isInteger(v) && v >= 0 && v <= 1e4),
+    notes: [
+      'The walls 8 (index 1) and 7 (index 8) are 7 apart. The water reaches height 7, so they hold 7 × 7 = 49. No other pair holds more.',
+      'The first and the last wall are both 4 high and stand 4 apart. They hold 4 × 4 = 16.',
+      'The two outer walls hold 1 × 2 = 2. The higher wall in the middle has only neighbours of height 1, so each of those pairs holds 1.',
+    ],
+  },
   ask: 'Each number is the height of a wall. Pick two walls. They hold water up to the shorter wall, across the distance between them. Return the largest amount of water any two walls can hold.',
   signals: ['The answer is a pair of positions, and its value depends on the distance between them.', 'Checking every pair is O(n²), and the array is too long for that.'],
   hints: ['Start with the two outer walls. They are the widest pair. What must improve for a narrower pair to hold more water?', 'The water level is set by the shorter wall. If you keep the shorter wall and move the other one, the area can only shrink.', 'Put l on the first wall and r on the last. Record the area. Then move the pointer on the shorter wall one step inward. Stop when they meet.'],
@@ -60,6 +77,22 @@ DSA.problem({
 
 DSA.problem({
   num: 15,
+  full: {
+    text: [
+      'You get an array of whole numbers called nums, in any order. Find all groups of three values whose sum is 0.',
+      ['The three values must stand at three different positions. Equal values at different positions may be used together.', 'Two groups are the same if they hold the same three values, whatever positions they come from. Each group may appear only once in the answer.', 'The groups may come in any order, and so may the three values inside a group. Our examples show them from small to large.'],
+      'If no such group exists, or if there are fewer than three values, return an empty array.',
+    ],
+    input: [['nums', 'number[]', 'the values; they may be negative and may repeat']],
+    output: ['number[][]', 'every different group of three values with the sum 0'],
+    limits: ['0 ≤ nums.length ≤ 3000', '−10⁵ ≤ nums[i] ≤ 10⁵'],
+    fits: d => d.nums.length <= 3000 && d.nums.every(v => Number.isInteger(v) && Math.abs(v) <= 1e5),
+    notes: [
+      '−1 + −1 + 2 = 0 uses the two copies of −1. −1 + 0 + 1 = 0 is the other group. It can be made with either −1, but it is listed once.',
+      '−2 + 0 + 2 = 0 can be made from four different choices of positions. The values are the same each time, so the group is listed once.',
+      '0 + 0 + 0 = 0. There are four zeros to choose from, but every choice gives the same group.',
+    ],
+  },
   ask: 'Find every group of three values in an array that adds up to 0. The three values must come from three different positions. The answer must not hold the same triplet twice.',
   signals: ['Three values must reach a target sum, and O(n²) time is accepted.', 'Only the values matter, not their positions, so sorting is allowed.', 'The words "no duplicate triplets" mean equal values must be skipped.'],
   hints: ['If you fix one value, what do the other two values have to add up to? You have met that smaller problem before.', 'Sort the array. For a fixed first value, a pointer at each end of the rest can find every pair with the needed sum.', 'Sort. For each anchor, put l right after it and r at the end. Sum too small: l moves right. Too large: r moves left. Zero: save, move both. Skip equal values.'],
@@ -142,6 +175,23 @@ DSA.problem({
 
 DSA.problem({
   num: 42,
+  full: {
+    text: [
+      'You get an array called height. It describes the side view of a row of bars. The bar at position i is height[i] high and 1 wide, and the bars stand next to each other without gaps.',
+      'It rains until no more water can stay. Some water is caught in the dips between the bars:',
+      ['Water stays above a bar only if there is a higher bar somewhere on its left and a higher bar somewhere on its right.', 'Water flows off at the left end and at the right end of the row. Nothing holds it there.', 'One unit of water fills a square that is 1 wide and 1 high.'],
+      'Return the total number of units of water that stay. If no water stays, or if there are no bars, return 0.',
+    ],
+    input: [['height', 'number[]', 'the height of each bar, from left to right; 0 means there is no bar at this place']],
+    output: ['number', 'the total amount of water that stays'],
+    limits: ['0 ≤ height.length ≤ 2 × 10⁴', '0 ≤ height[i] ≤ 10⁵'],
+    fits: d => d.height.length <= 2e4 && d.height.every(v => Number.isInteger(v) && v >= 0 && v <= 1e5),
+    notes: [
+      'Between the bars 3 and 4, the water stands up to height 3: 2 units above the 1 and 3 units above the 0. Between 4 and 2, it stands up to height 2: 2 units. Together 7.',
+      'The outer bars 4 and 5 are the highest, so the water between them stands up to height 4. The bars 2, 0, 3, 2 get 2 + 4 + 1 + 2 = 9 units.',
+      'The bars rise to 4 and then fall. No bar has a higher one on both sides, so all the water runs off.',
+    ],
+  },
   ask: 'Each number is the height of a bar of width 1. Rain falls and water stays in the dips between taller bars. Return the total amount of water that stays.',
   signals: ['What happens at one position depends on the tallest bar on its left and on its right.', 'They ask for O(1) extra space, so two arrays of maximums are not wanted.'],
   hints: ['Look at one bar only. How high can water stand above it? Think about the tallest bar on each side.', 'Water above a bar reaches the lower of the two side maximums. So you only need to know which side is the lower one.', 'Keep l and r at the ends with leftMax and rightMax. Work on the side with the lower bar: update its maximum, add maximum minus height, and move inward.'],
@@ -212,6 +262,23 @@ DSA.problem({
 
 DSA.problem({
   num: 125,
+  full: {
+    text: [
+      'You get a string s. Decide whether it is a palindrome. A palindrome reads the same from left to right and from right to left.',
+      'For this test, only part of the text counts:',
+      ['Only letters (a to z, A to Z) and digits (0 to 9) count. Skip everything else: spaces, commas, dots, underscores and so on.', 'A capital letter and its small letter are equal, so "A" and "a" match.', 'A digit is only equal to the same digit.'],
+      'If no character counts, or if the string is empty, the answer is true.',
+    ],
+    input: [['s', 'string', 'the text to test']],
+    output: ['boolean', 'true if the text is a palindrome under these rules, otherwise false'],
+    limits: ['0 ≤ s.length ≤ 2 × 10⁵', 's holds only printable ASCII characters: letters, digits, spaces and common signs.'],
+    fits: d => d.s.length <= 2e5 && /^[ -~]*$/.test(d.s),
+    notes: [
+      'Without spaces, the comma and capitals, the text is "nolemonnomelon". It is the same in both directions.',
+      'What counts is "raceacar". Backwards it is "racaecar". The fourth characters, e and a, differ.',
+      'Only A, b, b and A count. That gives "abba", which is the same backwards.',
+    ],
+  },
   ask: 'Decide whether a string reads the same forwards and backwards. Look only at letters and digits, and treat upper and lower case as equal. Spaces and punctuation do not count.',
   signals: ['The first character must match the last, the second must match the one before last, and so on.', 'Some characters must be ignored, and they ask for no cleaned copy of the string.'],
   hints: ['In a palindrome, which character must the first one be equal to? And the second one?', 'Compare the two ends and walk inward. A character that is not a letter or digit is stepped over on its own side.', 'Keep l at the start and r at the end. Skip a bad character at l, or else at r. Otherwise compare both in lower case: different means false, equal means both move.'],
@@ -263,6 +330,22 @@ DSA.problem({
 
 DSA.problem({
   num: 167,
+  full: {
+    text: [
+      'You get an array of whole numbers called numbers, already sorted from small to large, and a number target. Find two values in the array that add up to target.',
+      ['The two values must stand at two different positions. The values themselves may be equal.', 'Positions count from 1, not from 0.', 'It is promised that exactly one such pair of positions exists. You do not need to handle a missing answer.'],
+      'Return the two positions as an array, the smaller one first. Your method may use only O(1) extra space.',
+    ],
+    input: [['numbers', 'number[]', 'the values, sorted from small to large; a value may repeat'], ['target', 'number', 'the sum the two values must have']],
+    output: ['number[]', 'the two positions, counted from 1, smaller position first'],
+    limits: ['2 ≤ numbers.length ≤ 3 × 10⁴', '−1000 ≤ numbers[i] ≤ 1000', '−1000 ≤ target ≤ 1000', 'numbers is sorted, and exactly one pair of positions adds up to target.'],
+    fits: ({ numbers: a, target: t }) => a.length >= 2 && a.length <= 3e4 && Math.abs(t) <= 1000 && a.every((v, i) => Number.isInteger(v) && Math.abs(v) <= 1000 && (!i || a[i - 1] <= v)) && a.reduce((c, v, i) => c + a.slice(i + 1).filter(w => v + w === t).length, 0) === 1,
+    notes: [
+      '4 + 6 = 10. The 4 is the third value and the 6 is the fourth, so the answer is [3, 4].',
+      '2 + 7 = 9. They are the first two values, so the answer is [1, 2].',
+      '−3 + 0 = −3. The −3 is the first value and the 0 is the third, so the answer is [1, 3].',
+    ],
+  },
   ask: 'An array is sorted from small to large. Find the two values that add up to a target. Return their two positions, counted from 1, smaller position first. Exactly one such pair exists.',
   signals: ['The array is already sorted and you need a pair with a given sum.', 'They ask for O(1) extra space, so the hash map from Two Sum is not wanted.'],
   hints: ['The array is sorted. Add the smallest and the largest value. What do you learn if that sum is too small?', 'If the smallest plus the largest is too small, the smallest value cannot be part of any answer. A sum that is too large rules out the largest value.', 'Keep l at the start and r at the end. Sum too small: move l right. Sum too large: move r left. Equal to the target: return l + 1 and r + 1.'],
@@ -287,8 +370,8 @@ DSA.problem({
     '}',
   ],
   call: (f, d) => f(d.numbers, d.target),
-  presets: [{ numbers: [1, 3, 4, 6, 8, 11], target: 10 }, { numbers: [2, 7, 11, 15], target: 9 }, { numbers: [-3, -1, 0, 2, 5], target: -1 }],
-  gen: () => { const n = 2 + Math.floor(Math.random() * 7), a = R(n, -4, 12).sort((p, q) => p - q), i = Math.floor(Math.random() * (n - 1)), j = i + 1 + Math.floor(Math.random() * (n - 1 - i)); return { numbers: a, target: a[i] + a[j] }; },
+  presets: [{ numbers: [1, 3, 4, 6, 8, 11], target: 10 }, { numbers: [2, 7, 11, 15], target: 9 }, { numbers: [-3, -1, 0, 2, 5], target: -3 }],
+  gen: () => { for (;;) { const n = 2 + Math.floor(Math.random() * 7), a = R(n, -4, 12).sort((p, q) => p - q), i = Math.floor(Math.random() * (n - 1)), j = i + 1 + Math.floor(Math.random() * (n - 1 - i)), target = a[i] + a[j]; if (a.reduce((c, v, k) => c + a.slice(k + 1).filter(w => v + w === target).length, 0) === 1) return { numbers: a, target }; } },   // exactly one pair
   tests: [[{ numbers: [2, 7, 11, 15], target: 9 }, [1, 2]], [{ numbers: [2, 3, 4], target: 6 }, [1, 3]], [{ numbers: [-1, 0], target: -1 }, [1, 2]], [{ numbers: [1, 2, 4, 4], target: 8 }, [3, 4]], [{ numbers: [-5, -3, 0, 1], target: -8 }, [1, 2]], [{ numbers: [0, 0, 3, 4], target: 0 }, [1, 2]], [{ numbers: [1, 3, 4, 6, 8, 11], target: 10 }, [3, 4]]],
   // Independent: for each position, look for the missing value among the later positions.
   brute: d => { for (let i = 0; i < d.numbers.length; i++) { const j = d.numbers.indexOf(d.target - d.numbers[i], i + 1); if (j !== -1) return [i + 1, j + 1]; } return []; },

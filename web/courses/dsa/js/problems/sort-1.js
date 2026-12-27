@@ -7,6 +7,23 @@ const shown = c => (c === ' ' ? '␣' : c);
 // ---- Problems that reuse an existing animation: text only, the code comes from the animation.
 DSA.problem({
   num: 274, anim: 'hidx',
+  full: {
+    text: [
+      'You get an array called citations. Each value belongs to one paper of a researcher and says how many times other papers mention it.',
+      'Find the h-index of the researcher. It is the largest number h for which this is true: at least h of the papers have h or more citations each.',
+      ['The other papers may have any number of citations.', 'h can never be larger than the number of papers.', 'h can be 0, for example when no paper has any citation.', 'h does not have to be a value of the array.'],
+      'Return h.',
+    ],
+    input: [['citations', 'number[]', 'the number of citations of each paper, in any order']],
+    output: ['number', 'the h-index'],
+    limits: ['1 ≤ citations.length ≤ 5000', '0 ≤ citations[i] ≤ 1000'],
+    fits: d => d.c.length >= 1 && d.c.length <= 5000 && d.c.every(v => Number.isInteger(v) && v >= 0 && v <= 1000),
+    notes: [
+      'Five papers have 5 or more citations: 5, 9, 6, 8 and 5. For h = 6 we would need six papers with 6 or more, but only 9, 6 and 8 have that many.',
+      'All three papers have 3 or more citations, so h = 3. There are only three papers, so h cannot be larger.',
+      'No paper has even one citation. So h = 1 is not possible, and h is 0.',
+    ],
+  },
   ask: 'Each number is how many times one paper was cited. Find the largest h such that at least h papers have h or more citations each.',
   signals: ['The answer depends on how many values are at least some size, not on their positions.', 'The order of the input does not matter, so you are free to sort it.'],
   hints: ['The order of the papers does not matter. Which order would make "how many papers have at least this many citations" easy to read?', 'Sort from most cited to least cited. Then the paper at place k, counting from 1, tells you something about the first k papers.', 'After that sort, walk from the left. While the paper at place h + 1 has at least h + 1 citations, add 1 to h. Stop at the first paper that fails.'],
@@ -20,6 +37,21 @@ DSA.problem({
 });
 DSA.problem({
   num: 179, anim: 'largestnum',
+  full: {
+    text: [
+      'You get an array of whole numbers called nums. None of them is negative. Put them in an order so that, when you write them one after another without spaces, you get the largest possible number.',
+      ['Use every number exactly once.', 'A number stays in one piece. You may not split or turn around its digits.', 'Return the result as a string, because it can be too long for a normal number type.', 'The result has no extra zeros in front. If all numbers are 0, the answer is "0" and not "00".'],
+    ],
+    input: [['nums', 'number[]', 'the numbers to put in order; a number may repeat']],
+    output: ['string', 'the largest number that can be written with all of them'],
+    limits: ['1 ≤ nums.length ≤ 100', '0 ≤ nums[i] ≤ 10⁹'],
+    fits: d => d.a.length >= 1 && d.a.length <= 100 && d.a.every(v => Number.isInteger(v) && v >= 0 && v <= 1e9),
+    notes: [
+      'The order 9, 5, 34, 3, 30 gives 9534330. With 30 before 3, the end would be 303 and not 330, which is smaller.',
+      'The two possible results are 102 and 210. The larger one has the 2 in front.',
+      'Written one after another, the numbers give "00". Extra zeros are not allowed, so the answer is "0".',
+    ],
+  },
   ask: 'Arrange a list of non-negative whole numbers so that, written one after another, they form the largest possible number. Return it as a string.',
   signals: ['You must put items in the best order, and the usual "bigger first" rule gives a wrong answer.', 'The result is built by joining the items, so only the order between two neighbours matters.'],
   hints: ['Sorting from largest to smallest fails for 3 and 30. Which of the two should come first, and how can you tell?', 'For two numbers there are only two ways to join them. Write both and see which text is larger.', 'Turn the numbers into strings. Sort so that a comes before b when a + b is larger than b + a. Join the result. If it starts with 0, return "0".'],
@@ -33,6 +65,21 @@ DSA.problem({
 });
 DSA.problem({
   num: 912, anim: 'msort',
+  full: {
+    text: [
+      'You get an array of whole numbers called nums, in any order. Return its values sorted from small to large.',
+      ['Do not call a ready-made sort function. The point is to write the sort yourself.', 'Equal values all stay in the result.', 'The method must take O(n log n) time for every input, also for one that is already sorted.', 'Try to use as little extra space as you can.'],
+    ],
+    input: [['nums', 'number[]', 'the values, in any order; they may be negative and may repeat']],
+    output: ['number[]', 'all the values, sorted from small to large'],
+    limits: ['1 ≤ nums.length ≤ 5 × 10⁴', '−5 × 10⁴ ≤ nums[i] ≤ 5 × 10⁴'],
+    fits: d => d.a.length >= 1 && d.a.length <= 5e4 && d.a.every(v => Number.isInteger(v) && Math.abs(v) <= 5e4),
+    notes: [
+      'All seven values are in the result, from the smallest, 3, to the largest, 82.',
+      'All six values are in the result. The 1 is the smallest and the 8 is the largest.',
+      'The 2 stands there twice, so it is also in the result twice.',
+    ],
+  },
   ask: 'Sort an array of whole numbers from smallest to largest. Do not call the built-in sort. The method must take O(n log n) time in every case.',
   signals: ['You must write the sort yourself, with a promised O(n log n) worst case.', 'Two sorted parts can be joined in one pass. That is the merge step.'],
   hints: ['One value alone is already sorted. How can two sorted pieces become one sorted piece quickly?', 'Look only at the front of each piece. The smaller of the two fronts is the smallest value left. Take it and repeat.', 'Start with runs of width 1. Merge neighbouring runs into runs of width 2, then 4, then 8. Stop when one run covers the whole array.'],
@@ -48,6 +95,23 @@ DSA.problem({
 // ---- Problems with their own code and animation.
 DSA.problem({
   num: 164,
+  full: {
+    text: [
+      'You get an array of whole numbers called nums, in any order. Imagine that its values are sorted from small to large. Look at each two values that stand next to each other in that sorted order.',
+      'Return the largest difference between two such neighbours.',
+      ['Neighbours are meant in the sorted order, not in the array you get.', 'Equal values are neighbours too. Their difference is 0.', 'If there are fewer than two values, return 0.'],
+      'Your method must take O(n) time and O(n) extra space. A normal sort with O(n log n) time is too slow here.',
+    ],
+    input: [['nums', 'number[]', 'the values, in any order; a value may repeat']],
+    output: ['number', 'the largest difference between two neighbours in sorted order'],
+    limits: ['0 ≤ nums.length ≤ 10⁵', '0 ≤ nums[i] ≤ 10⁹'],
+    fits: d => d.nums.length <= 1e5 && d.nums.every(v => Number.isInteger(v) && v >= 0 && v <= 1e9),
+    notes: [
+      'Sorted, the values are 1, 3, 6, 9. The differences are 2, 3 and 3, so the largest is 3.',
+      'Sorted, the values are 1, 3, 7, 18, 20. The differences are 2, 4, 11 and 2. The largest is 18 − 7 = 11.',
+      'All values are equal, so every difference is 0.',
+    ],
+  },
   ask: 'Imagine an array of whole numbers in sorted order. Return the largest difference between two values that are next to each other there. Return 0 for fewer than two values. Use linear time and linear extra space.',
   signals: ['A question about sorted order, but sorting is not allowed because the time must be O(n).', 'Only the largest gap is wanted, not the sorted array itself.'],
   hints: ['There are n values between the smallest and the largest. Can all the gaps between neighbours be small at the same time?', 'The n − 1 gaps add up to largest minus smallest, so the biggest gap is at least the average gap. Two values closer than that can never be the answer.', 'Make buckets no wider than the average gap. Keep only the smallest and largest value of each bucket. The answer is a gap from the largest of one bucket to the smallest of the next bucket that has values.'],
@@ -138,6 +202,22 @@ DSA.problem({
 
 DSA.problem({
   num: 451,
+  full: {
+    text: [
+      'You get a string s. Put its characters in a new order: the character that appears most often comes first, then the next most frequent one, and so on.',
+      ['All copies of a character must stand together.', 'If two characters appear equally often, either of them may come first. Any such answer is accepted.', 'A small letter and its capital letter are two different characters.', 'Every character of s is in the result, as often as in s.'],
+      'Return the new string.',
+    ],
+    input: [['s', 'string', 'the text whose characters are put in a new order']],
+    output: ['string', 'the same characters, from the most frequent to the least frequent'],
+    limits: ['1 ≤ s.length ≤ 5 × 10⁵', 's holds only small letters, capital letters and digits.'],
+    fits: d => d.s.length >= 1 && d.s.length <= 5e5 && /^[A-Za-z0-9]+$/.test(d.s),
+    notes: [
+      'The e appears twice, and t and r appear once. So "ee" comes first. Then t and r may follow in any order, so "eert" is right too.',
+      'c and a both appear three times. So "cccaaa" and "aaaccc" are both right. "cacaca" is wrong, because equal characters must stand together.',
+      'The b appears three times. A and a are different characters and appear once each, like c. These three may follow in any order.',
+    ],
+  },
   ask: 'Reorder the characters of a string so that the most frequent character comes first, then the next most frequent, and so on. Equal characters must stay together. Any order is fine between characters with the same count.',
   signals: ['The order depends on how often each character appears, not on the character itself.', 'A count can never be larger than the length of the string, so counts fit in a small range.'],
   hints: ['You need two facts: how often each character appears, and which characters appear most. Which one do you find first?', 'A count is a whole number from 1 to n. With keys in such a small range, you can place items by their key and never compare two of them.', 'Count every character with a map. Make n + 1 buckets and put each character into the bucket of its count. Read the buckets from n down to 1 and write each character as many times as its count.'],

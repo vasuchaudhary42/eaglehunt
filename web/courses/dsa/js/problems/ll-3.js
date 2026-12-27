@@ -52,6 +52,22 @@ const twoHalves = (st, left, right, mark) => [
 
 DSA.problem({
   num: 143,
+  full: {
+    text: [
+      'You get head, the first node of a singly linked list. Change the order of its nodes by taking them from the two ends in turn:',
+      ['First comes the first node, then the last node.', 'Then comes the second node, then the second to last node, and so on, until every node is used once.', 'With an odd number of nodes, the middle one comes last.'],
+      'The first node stays the first node. Change the links of the nodes, and do not write new values into them. The next of the new last node must be null. Aim for O(1) extra space.',
+    ],
+    input: [['head', 'ListNode', 'the first node of the list; the examples show the values in order']],
+    output: ['ListNode', 'the same first node; the list behind it now has the new order'],
+    limits: ['1 ≤ number of nodes ≤ 5 × 10⁴', '1 ≤ node value ≤ 1000'],
+    fits: d => d.a.length >= 1 && d.a.length <= 5e4 && d.a.every(v => Number.isInteger(v) && v >= 1 && v <= 1000),
+    notes: [
+      'From the two ends in turn: 1 and 5, then 2 and 4. The middle node 3 comes last.',
+      'From the two ends in turn: 1 and 4, then 2 and 3. All four nodes are used.',
+      'The first node is 7 and the last is 9. They stand in this order already, so nothing changes.',
+    ],
+  },
   ask: 'Change the order of a linked list to: first node, last node, second node, second to last node, and so on. Change the links, not the values, and use no extra list.',
   signals: ['Nodes are taken from the front and from the back in turn.', 'A singly linked list cannot be walked backwards, so the back half must be turned around first.'],
   hints: ['The answer takes nodes from both ends in turn. Which end of a singly linked list is hard to walk from?', 'If the second half ran backwards, you could walk it from the old last node. Then the job is to weave two lists together.', 'Find the middle with slow and fast pointers. Cut the list there and reverse the second half. Then take one node from each half in turn.'],
@@ -153,6 +169,22 @@ DSA.problem({
 
 DSA.problem({
   num: 234,
+  full: {
+    text: [
+      'You get head, the first node of a singly linked list. Decide whether the list is a palindrome: its values read the same from the first node to the last and from the last node to the first.',
+      ['Compare the values of the nodes.', 'A list with one node is a palindrome. An empty list counts as one too.', 'The links lead only forward. A node does not know the node before it.'],
+      'Return true or false. Try to do it in O(n) time with O(1) extra space.',
+    ],
+    input: [['head', 'ListNode', 'the first node of the list, or null; the examples show the values in order']],
+    output: ['boolean', 'true if the values are a palindrome, otherwise false'],
+    limits: ['0 ≤ number of nodes ≤ 10⁵', '0 ≤ node value ≤ 9'],
+    fits: d => d.a.length <= 1e5 && d.a.every(v => Number.isInteger(v) && v >= 0 && v <= 9),
+    notes: [
+      'Backwards the values are 1, 2, 3, 2, 1 again. The 3 in the middle has no partner and needs none.',
+      'Backwards the values are 1, 2, 2, 1 again. With an even length, every value has a partner.',
+      'Backwards the values are 1, 3, 2, 1. The second value is 3 and not 2, so it is no palindrome.',
+    ],
+  },
   ask: 'Decide if a singly linked list reads the same from the front and from the back. Return true or false. Try to use only O(1) extra space.',
   signals: ['The first value must be compared with the last, the second with the second to last, and so on.', 'The list has no back links, and extra memory should stay constant.'],
   hints: ['A palindrome needs the first and the last value together. What stops you from walking a singly linked list from the back?', 'If the second half ran the other way, one pointer could start at each end. Both would then walk toward the middle.', 'Find the middle with slow and fast pointers. Reverse the list from the middle on. Walk from the head and from the old last node, and compare the values.'],
@@ -216,6 +248,22 @@ DSA.problem({
 
 DSA.problem({
   num: 2130,
+  full: {
+    text: [
+      'You get head, the first node of a singly linked list with an even number of nodes. Every node has exactly one twin, the node at the same distance from the other end:',
+      ['The first node and the last node are twins.', 'The second node and the second to last node are twins, and so on.', 'With n nodes, counted from 0, the twin of node i is node n − 1 − i.'],
+      'The twin sum of a pair is the sum of its two values. Return the largest twin sum in the list. Try to use only O(1) extra space.',
+    ],
+    input: [['head', 'ListNode', 'the first node of the list; the examples show the values in order']],
+    output: ['number', 'the largest sum of two twins'],
+    limits: ['2 ≤ number of nodes ≤ 10⁵', 'The number of nodes is even.', '1 ≤ node value ≤ 10⁵'],
+    fits: d => d.a.length >= 2 && d.a.length <= 1e5 && d.a.length % 2 === 0 && d.a.every(v => Number.isInteger(v) && v >= 1 && v <= 1e5),
+    notes: [
+      'The twin sums are 4 + 1 = 5, 2 + 9 = 11 and 6 + 3 = 9. The largest is 11.',
+      'The twin sums are 5 + 1 = 6 and 4 + 2 = 6. Both are 6.',
+      'There is only one pair, and its sum is 1 + 100 = 101.',
+    ],
+  },
   ask: 'A linked list has an even number of nodes, all with values above 0. The first node and the last node are twins, then the second and the second to last, and so on. Return the largest sum of two twins.',
   signals: ['Each node is paired with the node at the same distance from the other end.', 'The list is singly linked, so the back half cannot be read backwards as it is.'],
   hints: ['Twins sit at the same distance from the two ends. How could two pointers stand on a pair of twins at the same time?', 'Turn the second half around. Then a walk from the head and a walk from the old last node meet twins step by step.', 'Find the second half with slow and fast pointers and reverse it. Walk both halves together, add the two values, and keep the largest sum.'],
@@ -278,6 +326,23 @@ DSA.problem({
 
 DSA.problem({
   num: 138,
+  full: {
+    text: [
+      'You get head, the first node of a linked list. Every node holds a value (val) and two links. next leads to the node after it, or to null at the end. random leads to any node of the list, also to the node itself, or to null.',
+      'Build a full copy of the list:',
+      ['For every node, make one new node with the same value.', 'The next and random links of the copies must lead to copies, in the same pattern as in the original list.', 'No link of a copy may lead to a node of the original list.', 'The original list must look the same afterwards.'],
+      'Return the first node of the copy, or null if the list is empty. In the examples, each node is written as [value, index of random]. The index counts from 0, and null means that random leads nowhere.',
+    ],
+    input: [['head [value, index of random]', 'Node', 'the first node of the original list, or null; the examples show all nodes in order']],
+    output: ['Node', 'the first node of the copy; the examples show it in the same form'],
+    limits: ['0 ≤ number of nodes ≤ 1000', '−10⁴ ≤ node value ≤ 10⁴', 'random is null or leads to a node of the list.'],
+    fits: d => d.a.length <= 1000 && d.rnd.length === d.a.length && d.a.every(v => Number.isInteger(v) && Math.abs(v) <= 1e4) && d.rnd.every(r => r === null || (Number.isInteger(r) && r >= 0 && r < d.a.length)),
+    notes: [
+      'The copy looks the same, but all four nodes are new. For example, the random of the second copy leads to the first copy, with the value 7.',
+      'Both random links lead to the second node. In the copy, both lead to the new second node, and that node leads to itself.',
+      'All values are 3, so values cannot tell the nodes apart. Only the second node has a random link, and it leads to the first node.',
+    ],
+  },
   ask: 'Each node of a linked list has a next pointer and a random pointer. The random pointer leads to any node of the list or to null. Build a full copy made only of new nodes.',
   signals: ['Nodes point at other nodes in any order, also backwards.', 'A pointer in the copy may need a node that does not exist yet.'],
   hints: ['Copying next pointers alone is easy. Why is the random pointer harder to copy in the same pass?', 'A random pointer can lead to a node whose copy is not made yet. What if every copy existed before any pointer is set?', 'Pass 1: make a copy of each node and store original → copy in a map. Pass 2: set next and random of each copy by looking up the copies in the map.'],
@@ -357,6 +422,25 @@ DSA.problem({
 
 DSA.problem({
   num: 146,
+  full: {
+    text: [
+      'Write a class for a cache. A cache is a small store of keys and values that has room for only a fixed number of keys. This one is an LRU cache. LRU means "least recently used": when room is needed, the key that nobody has used for the longest time must go.',
+      ['A key is used when get finds it, and when put adds it or changes its value.', 'A get for a missing key is not a use of anything.', 'put with a key that is already there only changes its value. No other key is removed.', 'put with a new key adds it. If there are now more keys than capacity, the least recently used key is removed.'],
+      'Both get and put must run in O(1) time on average.',
+    ],
+    methods: [
+      ['LRUCache(capacity)', 'makes an empty cache that has room for capacity keys'],
+      ['get(key)', 'returns the value of the key, or −1 if the key is not in the cache'],
+      ['put(key, value)', 'adds the key or changes its value, and removes the least recently used key if there are too many; returns nothing'],
+    ],
+    limits: ['1 ≤ capacity ≤ 3000', '0 ≤ key ≤ 10⁴', '0 ≤ value ≤ 10⁵', 'At most 2 × 10⁵ calls of get and put.'],
+    fits: d => d.init.length === 1 && d.init[0] >= 1 && d.init[0] <= 3000 && d.ops.length <= 2e5 && d.ops.every(([m, k, v]) => k >= 0 && k <= 1e4 && (m === 'get' ? v === undefined : m === 'put' && v >= 0 && v <= 1e5)),
+    notes: [
+      'get(1) uses key 1, so put(3, 3) removes key 2 and get(2) gives −1. Before put(4, 4), key 1 was used last by that get, and key 3 later. So key 1 goes, and 3 and 4 stay.',
+      'put(2, 5) only changes the value of key 2. Then key 1 is added. put(4, 1) needs room, and key 2 is the least recently used, so get(2) gives −1.',
+      'The first get finds nothing. The cache has room for one key, so put(8, 9) removes key 6, and the last get(6) gives −1.',
+    ],
+  },
   ask: 'Build a cache that holds at most capacity keys. get returns the value of a key, or −1 if it is missing. put adds or updates a key. If the cache is then too full, remove the least recently used key. Both run in O(1).',
   signals: ['A lookup by key and an order by "last used" are needed at the same time.', 'Every operation must be O(1), so no scan and no sort are allowed.'],
   hints: ['Finding a key fast needs a hash map. What second thing must the cache know when it is full?', 'Keep the keys in order of last use. Each use moves that key to the newest end, and the oldest end is removed when full.', 'A JavaScript Map keeps keys in the order they were added. To mark a key as used, delete it and set it again. The first key of the Map is the one to remove.'],
@@ -450,6 +534,22 @@ DSA.problem({
 
 DSA.problem({
   num: 148,
+  full: {
+    text: [
+      'You get head, the first node of a singly linked list with values in any order. Sort the list so that the values go from small to large.',
+      ['Equal values all stay in the list.', 'Use the nodes you are given and change their links. Do not copy the values into an array.', 'The list may be empty. Then return null.'],
+      'The method must take O(n log n) time. Return the first node of the sorted list.',
+    ],
+    input: [['head', 'ListNode', 'the first node of the list, or null; the examples show the values in order']],
+    output: ['ListNode', 'the first node of the sorted list'],
+    limits: ['0 ≤ number of nodes ≤ 5 × 10⁴', '−10⁵ ≤ node value ≤ 10⁵'],
+    fits: d => d.a.length <= 5e4 && d.a.every(v => Number.isInteger(v) && Math.abs(v) <= 1e5),
+    notes: [
+      'From small to large, the values are 1, 2, 3, 4. The node with the value 1 is the new first node.',
+      'The 1 comes first. The 3 stands there twice, and both nodes stay.',
+      'The two nodes change places, so the list starts with 1.',
+    ],
+  },
   ask: 'Sort a linked list in ascending order and return its head. Aim for O(n log n) time. Change the links; do not copy the values into an array.',
   signals: ['A linked list must be sorted in O(n log n).', 'A list has no index access, so sorts that jump around, such as heap sort, fit badly.'],
   hints: ['Which well-known sort only ever reads its data from front to back, one item after the other?', 'Merge sort needs two things: cut a list in half, and join two sorted lists. Both are known list moves.', 'Find the node before the middle with slow and fast, and cut there. Sort both halves with the same function. Merge them with a dummy head.'],

@@ -11,6 +11,22 @@ const V = (vals, i) => (i === -1 ? 'null' : vals[i]);
 // ---- A problem that reuses an existing animation: text only, the code comes from the animation.
 DSA.problem({
   num: 19, anim: 'nthend',
+  full: {
+    text: [
+      'You get head, the first node of a singly linked list, and a number n. Remove one node: the n-th node counted from the end.',
+      ['Counting from the end starts at 1. So n = 1 means the last node.', 'n is never larger than the number of nodes, so the node always exists.', 'The node to remove may be the first one. Then the list gets a new first node.', 'You are not told how long the list is.'],
+      'Return the first node of the list that is left, or null if it is empty now. Try to walk over the list only once.',
+    ],
+    input: [['head', 'ListNode', 'the first node of the list; the examples show the values in order'], ['n', 'number', 'which node to remove, counted from the end, starting at 1']],
+    output: ['ListNode', 'the first node of the list without the removed node'],
+    limits: ['1 ≤ number of nodes ≤ 30', '0 ≤ node value ≤ 100', '1 ≤ n ≤ number of nodes'],
+    fits: d => d.a.length >= 1 && d.a.length <= 30 && d.n >= 1 && d.n <= d.a.length && d.a.every(v => Number.isInteger(v) && v >= 0 && v <= 100),
+    notes: [
+      'From the end, node 5 is number 1 and node 4 is number 2. Node 4 is removed.',
+      'The list has one node, and it is number 1 from the end. After it is removed, the list is empty.',
+      'Node 1 is number 2 from the end. It is the first node, so the list now starts with node 2.',
+    ],
+  },
   ask: 'Remove the n-th node counted from the end of a linked list and return the head. Try to do it in one pass, without counting the length first.',
   signals: ['A position is given from the end, but a singly linked list can only be walked from the front.', 'They ask for one pass, so you cannot measure the length first.'],
   hints: ['You cannot walk backwards. Could a second pointer, started earlier, tell you how far the end is?', 'Keep two pointers a fixed distance apart. When the front one leaves the list, the back one is that distance from the end.', 'Start both on a dummy node. Move fast n + 1 nodes ahead. Move both until fast is null. Now slow is just before the target, so skip over it.'],
@@ -26,6 +42,22 @@ DSA.problem({
 // ---- Problems with their own code and animation.
 DSA.problem({
   num: 328,
+  full: {
+    text: [
+      'You get head, the first node of a singly linked list. Group the nodes by their position: first all nodes at odd positions, then all nodes at even positions.',
+      ['Positions count from 1. The first node is at position 1, which is odd, and the second node is at position 2, which is even.', 'Only the position decides, never the value of the node.', 'Positions are those in the list before the change.', 'Inside each of the two groups, the nodes keep their order.'],
+      'Change the links of the given nodes. Use O(1) extra space and O(n) time. Return the first node of the changed list, or null if the list is empty.',
+    ],
+    input: [['head', 'ListNode', 'the first node of the list, or null; the examples show the values in order']],
+    output: ['ListNode', 'the first node of the list after the change'],
+    limits: ['0 ≤ number of nodes ≤ 10⁴', '−10⁶ ≤ node value ≤ 10⁶'],
+    fits: d => d.a.length <= 1e4 && d.a.every(v => Number.isInteger(v) && Math.abs(v) <= 1e6),
+    notes: [
+      'Positions 1, 3 and 5 hold 1, 3, 5. Positions 2 and 4 hold 2, 4. The second group follows the first.',
+      'Positions 1, 3 and 5 hold 2, 3, 6. Positions 2, 4 and 6 hold 1, 5, 4. The values are odd and even in both groups, because only the position matters.',
+      'The only node is at position 1. There is no even position, so nothing changes.',
+    ],
+  },
   ask: 'Reorder a linked list so that the nodes at odd positions come first, then the nodes at even positions. Positions count from 1. Inside each group the order stays the same. Use O(1) extra space.',
   signals: ['One list must be split into two groups and joined again, keeping the order inside each group.', 'The group depends on the position of a node, not on its value.'],
   hints: ['If you had two separate lists, one per group, how would you finish the job?', 'Walk the list once. Add each node to the end of the odd chain or the even chain, in turn. An empty chain is a special case unless something stands in front of it.', 'Give each chain a dummy head and a tail pointer. Add nodes in turn. At the end set the even tail to null and point the odd tail at the first even node.'],
@@ -98,6 +130,22 @@ DSA.problem({
 
 DSA.problem({
   num: 160,
+  full: {
+    text: [
+      'You get the first nodes of two singly linked lists, headA and headB. The two lists may join: from some node on, both use the very same nodes until the end. Find the first node that both lists share.',
+      ['Shared means the same node object. Two different nodes with equal values are not shared.', 'After the first shared node, everything is shared, because a node has only one next link.', 'The parts before it may have different lengths, and either part may be empty.', 'No list has a cycle.', 'Do not change the lists. They must look the same afterwards.'],
+      'Return the first shared node, or null if there is none. Aim for O(m + n) time and O(1) extra space, where m and n are the lengths.',
+    ],
+    input: [['listA', 'ListNode', 'the first list, from headA; the examples show all its values, with the shared ones at the end'], ['listB', 'ListNode', 'the second list, from headB, shown in the same way']],
+    output: ['ListNode', 'the first node that both lists share, or null'],
+    limits: ['0 ≤ number of nodes in each list ≤ 3 × 10⁴', '1 ≤ node value ≤ 10⁵'],
+    fits: d => [d.a, d.b].every(x => x.length + d.common.length <= 3e4) && [...d.a, ...d.b, ...d.common].every(v => Number.isInteger(v) && v >= 1 && v <= 1e5),
+    notes: [
+      'The last three nodes, 8, 4 and 5, are the same nodes in both lists. Both lists also have a node 1 just before them, but those are two different nodes.',
+      'The two lists have no node in common, so the answer is null.',
+      'List B is made only of shared nodes. Its first node, with the value 2, is the second node of list A.',
+    ],
+  },
   ask: 'Two linked lists may join at some node and share every node from there to the end. Return the node where they join, or null if they never join. Do not change the lists.',
   signals: ['Two lists share the same tail nodes, not only equal values.', 'They want O(1) extra space, so a set of visited nodes is not the final answer.'],
   hints: ['If both lists had the same length, how would you find the first shared node?', 'The shared part has the same length in both lists. Only the parts in front differ. Remove that difference and two pointers will arrive together.', 'Walk one pointer on each list. When a pointer runs off the end, continue it at the head of the other list. Stop when the two pointers are the same.'],
@@ -175,6 +223,22 @@ DSA.problem({
 
 DSA.problem({
   num: 2095,
+  full: {
+    text: [
+      'You get head, the first node of a singly linked list. Remove the middle node and leave all other nodes in their order.',
+      ['Let n be the number of nodes. Counted from 0, the middle node is at index n / 2, rounded down.', 'So with an odd number of nodes it is the one exactly in the middle. With an even number it is the second of the two in the middle.', 'You are not told how long the list is.'],
+      'Return the first node of the list that is left. If the list had only one node, that node is the middle, and you return null.',
+    ],
+    input: [['head', 'ListNode', 'the first node of the list; the examples show the values in order']],
+    output: ['ListNode', 'the first node of the list without its middle node'],
+    limits: ['1 ≤ number of nodes ≤ 10⁵', '1 ≤ node value ≤ 10⁵'],
+    fits: d => d.a.length >= 1 && d.a.length <= 1e5 && d.a.every(v => Number.isInteger(v) && v >= 1 && v <= 1e5),
+    notes: [
+      'There are 7 nodes, and 7 / 2 rounded down is 3. The node at index 3 has the value 7 and is removed.',
+      'There are 4 nodes, and 4 / 2 is 2. The node at index 2 has the value 3 and is removed.',
+      'There is 1 node, and 1 / 2 rounded down is 0. The only node is the middle, so the list becomes empty.',
+    ],
+  },
   ask: 'Delete the middle node of a linked list and return the head. For n nodes, the middle is the node at index n / 2 rounded down, counting from 0. A list with one node becomes empty.',
   signals: ['The target is the middle of a linked list, and the length is not given.', 'To delete a node you need the node in front of it.'],
   hints: ['Two passes work: count the nodes, then walk to the middle. Can one pass find it?', 'A pointer that moves two nodes per step reaches the end when a one-node pointer is halfway. To delete, the slow pointer must stop one node early.', 'Start slow at the head and fast two nodes ahead of it. Move slow by one and fast by two until fast runs out. Then slow.next is the middle; skip over it.'],
@@ -234,6 +298,23 @@ DSA.problem({
 
 DSA.problem({
   num: 141,
+  full: {
+    text: [
+      'You get head, the first node of a singly linked list. Decide whether the list has a cycle.',
+      'Normally the next link of the last node is null, so a walk along the links ends. In a list with a cycle, the last node leads back to a node of the list. A walk then never ends.',
+      ['The last node may lead back to any node, also to itself.', 'Equal values say nothing. A cycle means that you reach the same node again.', 'An empty list has no cycle.'],
+      'Return true if there is a cycle, otherwise false. Try to use only O(1) extra space.',
+    ],
+    input: [['head', 'ListNode', 'the first node of the list, or null; the examples show the values in order'], ['pos', 'number', 'only for the examples: the index, from 0, of the node the last node leads to; −1 means no cycle. Your function does not get it']],
+    output: ['boolean', 'true if the list has a cycle, otherwise false'],
+    limits: ['0 ≤ number of nodes ≤ 10⁴', '−10⁵ ≤ node value ≤ 10⁵', 'pos is −1 or a valid index of the list.'],
+    fits: d => d.a.length <= 1e4 && d.a.every(v => Number.isInteger(v) && Math.abs(v) <= 1e5) && Number.isInteger(d.pos) && d.pos >= -1 && d.pos < d.a.length,
+    notes: [
+      'The last node, 7, leads back to index 1, the node 2. From there the walk goes round and round.',
+      'The last node leads to null, so the walk ends after node 5. There is no cycle.',
+      'Node 2 leads back to node 1, and node 1 leads to node 2 again. Both nodes are in the cycle.',
+    ],
+  },
   ask: 'Decide whether a linked list has a cycle. A cycle exists when following next pointers brings you back to a node you have already visited. Return true or false.',
   signals: ['Following next pointers may never end.', 'They want O(1) extra space, so you cannot store the visited nodes.'],
   hints: ['A set of visited nodes solves it in O(n) space. What could show a loop without remembering anything?', 'Think of two runners on a round track. The faster one passes the slower one again and again. On a straight road it never happens.', 'Move slow one node and fast two nodes per step. If they ever stand on the same node, a cycle exists. If fast reaches null, it does not.'],
@@ -296,6 +377,22 @@ DSA.problem({
 
 DSA.problem({
   num: 61,
+  full: {
+    text: [
+      'You get head, the first node of a singly linked list, and a number k. Rotate the list to the right by k places.',
+      ['Rotating by one place means: the last node moves to the front, and all other nodes move one place back.', 'Rotating by k places means doing this k times.', 'k may be 0. Then nothing changes.', 'k may be much larger than the number of nodes.'],
+      'Return the first node of the rotated list. If the list is empty, return null.',
+    ],
+    input: [['head', 'ListNode', 'the first node of the list, or null; the examples show the values in order'], ['k', 'number', 'how many places to rotate']],
+    output: ['ListNode', 'the first node of the rotated list'],
+    limits: ['0 ≤ number of nodes ≤ 500', '−100 ≤ node value ≤ 100', '0 ≤ k ≤ 2 × 10⁹'],
+    fits: d => d.a.length <= 500 && d.a.every(v => Number.isInteger(v) && Math.abs(v) <= 100) && Number.isInteger(d.k) && d.k >= 0 && d.k <= 2e9,
+    notes: [
+      'After one place the list is 5, 1, 2, 3, 4. After two places it is 4, 5, 1, 2, 3.',
+      'The steps give 2, 0, 1, then 1, 2, 0, then 0, 1, 2, which is the start again. The fourth step gives 2, 0, 1.',
+      'Three steps bring a list of 3 nodes back to its start. Six steps do this twice, so nothing changes.',
+    ],
+  },
   ask: 'Rotate a linked list to the right by k places: each time, the last node moves to the front. Return the new head. k can be much larger than the length of the list.',
   signals: ['The end of a list must move to the front, with the order inside both parts unchanged.', 'k has no upper limit, so some of the rotations repeat.'],
   hints: ['Rotating a list of n nodes n times gives the same list again. What does that say about a large k?', 'After the rotation, the last k nodes are in front. The list is only cut at one place and joined at another place.', 'Walk to the last node and count n. Link the last node to the head to make a ring. Walk n − k % n − 1 steps from the head to the new last node and cut after it.'],

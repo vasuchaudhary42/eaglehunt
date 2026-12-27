@@ -11,6 +11,22 @@ const sortedArr = (n, lo, hi) => R(n, lo, hi).sort((x, y) => x - y);
 
 DSA.problem({
   num: 26,
+  full: {
+    text: [
+      'You get an array of whole numbers called nums, sorted from small to large. A value may stand in it several times. Change the array so that each different value is kept only once.',
+      ['Work inside nums itself, with O(1) extra space. Do not build a second array.', 'The kept values must stand at the front of nums, still from small to large.', 'Let k be the number of kept values. What stands from index k on does not matter.'],
+      'Return k. The examples show k and the first k values of nums.',
+    ],
+    input: [['nums', 'number[]', 'the values, sorted from small to large; it is changed in place']],
+    output: ['number', 'k, the number of different values; the first k places of nums must hold them in order'],
+    limits: ['1 ≤ nums.length ≤ 3 × 10⁴', '−100 ≤ nums[i] ≤ 100', 'nums is sorted from small to large.'],
+    fits: d => d.nums.length >= 1 && d.nums.length <= 3e4 && d.nums.every((v, i, a) => Number.isInteger(v) && Math.abs(v) <= 100 && (!i || a[i - 1] <= v)),
+    notes: [
+      'The different values are 0, 1, 2 and 3, so k = 4. They stand in the first 4 places. The other 4 places may hold anything.',
+      'The 1 stands there twice, and one copy is kept. With the 2, that makes k = 2.',
+      'All values are different already, so all three are kept and k = 3.',
+    ],
+  },
   ask: 'A sorted array has at least one value, and values may repeat. Keep one copy of each value at the front of the same array, in the same order. Return how many values you kept.',
   signals: ['The array is sorted, so equal values sit next to each other.', 'The result must be packed at the front of the same array, with no second array.'],
   hints: ['In a sorted array, where are all the copies of one value? What does that tell you about finding a new value?', 'A value is new exactly when it differs from the value you kept last. You need one place to read from and one place to write to.', 'Let r read every value. Let w be the next free place at the front. When nums[r] differs from nums[w − 1], copy it to nums[w] and move w.'],
@@ -58,6 +74,22 @@ DSA.problem({
 
 DSA.problem({
   num: 27,
+  full: {
+    text: [
+      'You get an array of whole numbers called nums and a number val. Remove every copy of val from the array.',
+      ['Work inside nums itself, with O(1) extra space. Do not build a second array.', 'The values that are not equal to val must stand at the front of nums.', 'Let k be the number of these values. What stands from index k on does not matter.', 'The kept values may stand in any order. The examples show them in their old order.'],
+      'Return k. If every value is equal to val, or if the array is empty, k is 0.',
+    ],
+    input: [['nums', 'number[]', 'the values, in any order; it is changed in place'], ['val', 'number', 'the value to remove']],
+    output: ['number', 'k, the number of values that are not val; the first k places of nums must hold them'],
+    limits: ['0 ≤ nums.length ≤ 100', '0 ≤ nums[i] ≤ 50', '0 ≤ val ≤ 100'],
+    fits: d => d.nums.length <= 100 && d.val >= 0 && d.val <= 100 && d.nums.every(v => Number.isInteger(v) && v >= 0 && v <= 50),
+    notes: [
+      'Three copies of 2 are removed. The values 0, 1, 3, 0 and 4 stay, so k = 5.',
+      'Both 3s are removed. The two 2s stay, so k = 2.',
+      'Every value is a 5 and must go. Nothing is kept, so k = 0.',
+    ],
+  },
   ask: 'Remove every copy of the value val from an array, inside the same array. Pack the values that stay at the front and return how many there are.',
   signals: ['Some values must be dropped and the rest packed at the front of the same array.', 'What lies after the kept part does not matter.'],
   hints: ['If you were allowed a second array, you would copy over every value that stays. Where could those copies go in the same array?', 'The kept values can go to the front. You never write more values than you have read, so nothing unread is lost.', 'Let r read every value and let w start at 0. When nums[r] is not val, copy it to nums[w] and move w. Return w.'],
@@ -105,6 +137,22 @@ DSA.problem({
 
 DSA.problem({
   num: 75,
+  full: {
+    text: [
+      'You get an array called nums. Every value is 0, 1 or 2, and each number stands for a colour: 0 is red, 1 is white and 2 is blue.',
+      'Put the values in order: first all the 0s, then all the 1s, then all the 2s.',
+      ['Change nums itself. Do not build a second array.', 'Do not call a ready-made sort function.', 'A colour may be missing from the array.', 'Aim for a single pass over the array and O(1) extra space.'],
+    ],
+    input: [['nums', 'number[]', 'the colours, in any order; it is changed in place']],
+    output: ['number[]', 'the same array, now with all 0s first, then the 1s, then the 2s'],
+    limits: ['1 ≤ nums.length ≤ 300', 'Every value is 0, 1 or 2.'],
+    fits: d => d.nums.length >= 1 && d.nums.length <= 300 && d.nums.every(v => v === 0 || v === 1 || v === 2),
+    notes: [
+      'There are three 0s, two 1s and two 2s. In colour order that is 0, 0, 0, 1, 1, 2, 2.',
+      'Each colour stands there twice, so the result has two of each: 0, 0, 1, 1, 2, 2.',
+      'Only the colour 1 is present. The array is in order already and stays the same.',
+    ],
+  },
   ask: 'An array holds only the values 0, 1 and 2. Sort it inside the same array, in one pass, without calling a sort function.',
   signals: ['Only three different values exist, so the sorted array is three blocks.', 'They ask for one pass and no extra space.'],
   hints: ['The sorted array is a block of 0s, then 1s, then 2s. Where does a 0 belong, and where does a 2 belong?', 'Keep a border for the end of the 0 block and a border for the start of the 2 block. A third pointer reads the unknown values between them.', 'Read nums[mid]. A 0 is swapped to low, and both low and mid move. A 1 only moves mid. A 2 is swapped to high and high moves left, but mid stays.'],
@@ -167,6 +215,22 @@ DSA.problem({
 
 DSA.problem({
   num: 80,
+  full: {
+    text: [
+      'You get an array of whole numbers called nums, sorted from small to large. A value may stand in it many times. Change the array so that each value is kept at most twice.',
+      ['A value that stands there once or twice keeps all its copies. A value with more copies keeps exactly two.', 'Work inside nums itself, with O(1) extra space. Do not build a second array.', 'The kept values must stand at the front of nums, still from small to large.', 'Let k be the number of kept values. What stands from index k on does not matter.'],
+      'Return k. The examples show k and the first k values of nums.',
+    ],
+    input: [['nums', 'number[]', 'the values, sorted from small to large; it is changed in place']],
+    output: ['number', 'k, the number of kept values; the first k places of nums must hold them in order'],
+    limits: ['1 ≤ nums.length ≤ 3 × 10⁴', '−10⁴ ≤ nums[i] ≤ 10⁴', 'nums is sorted from small to large.'],
+    fits: d => d.nums.length >= 1 && d.nums.length <= 3e4 && d.nums.every((v, i, a) => Number.isInteger(v) && Math.abs(v) <= 1e4 && (!i || a[i - 1] <= v)),
+    notes: [
+      'The 1 has three copies, so one of them goes. Both 2s and the 3 stay. That makes k = 5.',
+      'The 1 has four copies, so two of them go. The two 0s, the 2 and the two 3s all stay. That makes k = 7.',
+      'The 5 has four copies and only two may stay, so k = 2.',
+    ],
+  },
   ask: 'A sorted array has repeated values. Keep at most two copies of each value at the front of the same array, in the same order. Return how many values you kept.',
   signals: ['Sorted input, a limit on copies of each value, and the result in the same array.', 'It is the "remove duplicates" problem with the limit raised from one to two.'],
   hints: ['With a limit of one copy, you compare with the value kept last. Which kept value should you look at when two copies are allowed?', 'The kept part is sorted. If the value two places before the write place equals the new value, two copies are already kept.', 'Let r read every value and let w start at 0. Keep nums[r] when w < 2 or when nums[r] differs from nums[w − 2]. Copy it to nums[w] and move w.'],
@@ -215,6 +279,22 @@ DSA.problem({
 
 DSA.problem({
   num: 283,
+  full: {
+    text: [
+      'You get an array of whole numbers called nums. Move every 0 to the end of the array.',
+      ['All the other values keep their order. If a stands before b at the start, it stands before b at the end.', 'Change nums itself. Do not make a copy of the array.', 'The length stays the same: no value is added or lost.', 'Negative values count like all other values. Only 0 moves to the end.'],
+      'If there is no 0, or if there are only 0s, the array stays as it is.',
+    ],
+    input: [['nums', 'number[]', 'the values, in any order; it is changed in place']],
+    output: ['number[]', 'the same array, with all 0s at the end'],
+    limits: ['1 ≤ nums.length ≤ 10⁴', '−2³¹ ≤ nums[i] ≤ 2³¹ − 1'],
+    fits: d => d.nums.length >= 1 && d.nums.length <= 1e4 && d.nums.every(v => Number.isInteger(v) && v >= -(2 ** 31) && v < 2 ** 31),
+    notes: [
+      'The values 1, 3 and 12 keep their order and stand first. The two 0s follow.',
+      'The values 4, 2 and 5 keep their order. The 2 stays before the 5, and the three 0s go to the end.',
+      'There is no 0, so nothing changes.',
+    ],
+  },
   ask: 'Move every 0 of an array to the end. The other values keep their order. Change the array itself; do not make a copy.',
   signals: ['One kind of value goes to the end while the rest keep their order.', 'It must happen in place, so the kept values are packed at the front.'],
   hints: ['Forget the zeroes for a moment. Where should the first value that is not zero end up? And the second one?', 'The values that are not zero go to places 0, 1, 2 and so on, in the order you meet them. Keep a pointer on the next such place.', 'Let r read every value and let w start at 0. When nums[r] is not zero, swap nums[w] with nums[r] and move w. The swap carries a zero to the right.'],
@@ -262,6 +342,22 @@ DSA.problem({
 
 DSA.problem({
   num: 287,
+  full: {
+    text: [
+      'You get an array of whole numbers called nums. It has n + 1 values, and every value lies between 1 and n. There are more places than different numbers, so some number must repeat.',
+      ['Exactly one number appears more than once. It may stand there two times or more often.', 'Every other number from 1 to n appears once or not at all.', 'Do not change the array, not even for a short time.', 'Use only O(1) extra space.'],
+      'Return the repeated number itself, not its position. Aim for less than O(n²) time.',
+    ],
+    input: [['nums', 'number[]', 'n + 1 values between 1 and n; read it, but do not change it']],
+    output: ['number', 'the number that appears more than once'],
+    limits: ['1 ≤ n ≤ 10⁵', 'nums.length = n + 1', '1 ≤ nums[i] ≤ n', 'Exactly one number appears two or more times.'],
+    fits: d => { const n = d.nums.length - 1; return n >= 1 && n <= 1e5 && d.nums.every(v => Number.isInteger(v) && v >= 1 && v <= n) && new Set(d.nums.filter((v, i) => d.nums.indexOf(v) !== i)).size === 1; },
+    notes: [
+      'Here n is 4. The 2 stands there twice. 1, 3 and 4 stand there once.',
+      'Here n is 4. The 3 stands at the first and at the third place. The other numbers appear once.',
+      'Here n is 5. The 1 stands there twice. 2, 3, 4 and 5 appear once.',
+    ],
+  },
   ask: 'An array of n + 1 numbers holds only values from 1 to n, so one value appears more than once. Find that value without changing the array and without extra memory.',
   signals: ['n + 1 values in the range 1 to n: every value is also a valid index.', 'The array may not be changed and no extra space is allowed, so sorting, marking and sets are out.'],
   hints: ['Every value is a valid index. What do you get if you read each value as "go to this index next"?', 'Starting at index 0 you walk a chain of indexes that must run into a loop. Two different indexes hold the repeated value, so two links enter one place.', 'That place is where the loop begins. Find it as in a linked list: slow and fast pointers until they meet, then one pointer back at index 0 and both one step at a time.'],

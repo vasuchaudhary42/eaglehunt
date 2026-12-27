@@ -9,6 +9,23 @@ const row = (label, vals, o = {}) => (vals.length
 
 DSA.problem({
   num: 443,
+  full: {
+    text: [
+      'You get an array of single characters called chars. Write it in a shorter form inside the same array.',
+      'Split the array into groups. A group is a run of equal characters that stand next to each other and is as long as possible. Each group, from left to right, is written like this:',
+      ['A group of one character: only the character.', 'A longer group: the character, then the size of the group.', 'A size of 10 or more takes one place for each digit. The size 12 is written as "1" and then "2".', 'The same character may form several groups. They are not joined.'],
+      'Write the result at the front of chars and use only O(1) extra space. Return k, the length of the result. What stands from index k on does not matter.',
+    ],
+    input: [['chars', 'string[]', 'the characters, one in each place; it is changed in place']],
+    output: ['number', 'k, the new length; the first k places of chars must hold the short form'],
+    limits: ['1 ≤ chars.length ≤ 2000', 'Each chars[i] is one letter, digit or sign. Small and capital letters are different.'],
+    fits: d => d.chars.length >= 1 && d.chars.length <= 2000 && d.chars.every(c => /^[!-~]$/.test(c)),
+    notes: [
+      'The groups are aa, bbb and c. They become a2, b3 and c. The c stands alone, so it gets no number. That makes 5 places.',
+      'The a stands alone and stays "a". The twelve b become "b", "1", "2". That makes 4 places.',
+      'Each letter is a group of one, so no number is written and the array stays the same.',
+    ],
+  },
   ask: 'Shorten an array of characters in place. Each group of equal neighbours becomes the character, followed by the group size when the size is above 1. Write the result at the front of the same array and return its new length.',
   signals: ['The result is written into the same array that is being read.', 'The output is never longer than the input, so writing cannot overtake reading.'],
   hints: ['The answer is shorter than the input or equal to it. What does that allow you to do with the same array?', 'Use one pointer to read a whole group and another to write. The write pointer can never pass the read pointer.', 'Read a group and count it. Write its character at w. If the count is above 1, write each digit of the count. Return w at the end.'],
@@ -64,6 +81,22 @@ DSA.problem({
 
 DSA.problem({
   num: 532,
+  full: {
+    text: [
+      'You get an array of whole numbers called nums and a number k. Count the different pairs of values whose difference is exactly k.',
+      ['The two values must stand at two different positions.', 'The difference is the larger value minus the smaller one, so the order of the two does not matter.', 'Pairs are counted by value, not by position. The pair (1, 3) counts once, however many 1s and 3s there are.', 'If k is 0, a pair is a value together with another copy of itself. Each value that stands there at least twice then counts once.'],
+      'Return the number of different pairs, or 0 if there are none.',
+    ],
+    input: [['nums', 'number[]', 'the values, in any order; a value may repeat'], ['k', 'number', 'the difference a pair must have']],
+    output: ['number', 'how many different pairs of values have the difference k'],
+    limits: ['1 ≤ nums.length ≤ 10⁴', '−10⁷ ≤ nums[i] ≤ 10⁷', '0 ≤ k ≤ 10⁷'],
+    fits: d => d.nums.length >= 1 && d.nums.length <= 1e4 && d.k >= 0 && d.k <= 1e7 && d.nums.every(v => Number.isInteger(v) && Math.abs(v) <= 1e7),
+    notes: [
+      'The pairs are (1, 3) and (3, 5). There are two 1s, but the pair (1, 3) counts once.',
+      'k is 0, so we need a value that stands there twice. Only the 1 does.',
+      'The pairs are (1, 2), (2, 3), (3, 4) and (4, 5). A value may be part of more than one pair.',
+    ],
+  },
   ask: 'Count the different pairs of values in an array whose difference is exactly k. A pair of values counts once, even if the array holds many copies of them.',
   signals: ['Pairs with a fixed difference, and the order of the array does not matter.', 'Equal pairs must be counted once, so copies need care.'],
   hints: ['The positions do not matter here. What becomes easy if the values are in sorted order?', 'After sorting, keep two pointers with i behind j. A gap that is too small needs a bigger right value.', 'Sort. If the gap is below k, move j. If it is above k, move i. If it equals k, count one pair and move i past all copies of its value.'],
@@ -125,6 +158,23 @@ DSA.problem({
 
 DSA.problem({
   num: 31,
+  full: {
+    text: [
+      'You get an array of whole numbers called nums. The same numbers can be put in different orders. Each order is called an arrangement.',
+      'Arrangements are compared like words in a dictionary. Go from left to right to the first place where two of them differ. The one with the smaller number at that place comes first.',
+      ['Change nums into the arrangement that comes directly after it: larger, with no other arrangement in between.', 'If nums is already the last arrangement, change it into the first one, with the numbers from small to large.', 'Equal numbers cannot be told apart. Swapping two of them does not make a new arrangement.'],
+      'Change the array itself and use only O(1) extra space.',
+    ],
+    input: [['nums', 'number[]', 'the present arrangement; it is changed in place']],
+    output: ['number[]', 'the same array, now holding the next arrangement'],
+    limits: ['1 ≤ nums.length ≤ 100', '0 ≤ nums[i] ≤ 100'],
+    fits: d => d.nums.length >= 1 && d.nums.length <= 100 && d.nums.every(v => Number.isInteger(v) && v >= 0 && v <= 100),
+    notes: [
+      'No arrangement that starts with 1, 3 comes later than this one. The next possible start is 1, 4. The smallest arrangement with that start is 1, 4, 2, 3, 5.',
+      'The numbers go from large to small, so this is the last arrangement. The answer is the first one: 1, 2, 3.',
+      'There are only three arrangements: 1, 1, 5, then 1, 5, 1, then 5, 1, 1. The one after 1, 5, 1 is 5, 1, 1.',
+    ],
+  },
   ask: 'Change an array of numbers into the next arrangement in dictionary order, in place. If the array is already the largest arrangement, change it into the smallest one, which is sorted going up.',
   signals: ['The words "next permutation" or "next larger arrangement of the same digits".', 'The change must be as small as possible, so it happens as far right as possible.'],
   hints: ['To grow by the smallest amount, should you change a position near the left or near the right?', 'Scan from the right. As long as values keep rising toward the left, that tail is already at its largest. The first value that dips can grow.', 'Find the first dip from the right, at i. Swap it with the rightmost value bigger than it. Then reverse everything after i.'],
@@ -191,6 +241,22 @@ DSA.problem({
 
 DSA.problem({
   num: 88,
+  full: {
+    text: [
+      'You get two arrays of whole numbers, nums1 and nums2. Both are sorted from small to large. Join them into one sorted array.',
+      ['The first m places of nums1 hold its real values. The last n places are free. They hold 0, and these 0s are not values.', 'nums2 holds exactly n values.', 'The result must stand in nums1 itself, which has room for all m + n values. Do not return a new array.', 'Equal values all stay in the result.', 'm or n may be 0. Then one of the two arrays has no real values.'],
+      'Aim for O(m + n) time.',
+    ],
+    input: [['nums1', 'number[]', 'm sorted values, then n free places; it is changed in place'], ['m', 'number', 'how many real values nums1 holds'], ['nums2', 'number[]', 'n sorted values'], ['n', 'number', 'how many values nums2 holds']],
+    output: ['number[]', 'nums1, now holding all m + n values from small to large'],
+    limits: ['0 ≤ m, n ≤ 200', '1 ≤ m + n ≤ 200', 'nums1.length = m + n and nums2.length = n', '−10⁹ ≤ each value ≤ 10⁹', 'Both arrays are sorted from small to large.'],
+    fits: ({ nums1: a, m, nums2: b, n }) => { const up = x => x.every((v, i) => Number.isInteger(v) && Math.abs(v) <= 1e9 && (!i || x[i - 1] <= v)); return m >= 0 && n >= 0 && m + n >= 1 && m + n <= 200 && a.length === m + n && b.length === n && up(a.slice(0, m)) && up(b) && a.slice(m).every(v => v === 0); },
+    notes: [
+      'The real values are 1, 3, 5, 8 and 2, 5, 9. Together, in order, they are 1, 2, 3, 5, 5, 8, 9. Both 5s stay.',
+      'Both values of nums2 are smaller than all values of nums1. So 1 and 2 come first, then 4, 5, 6.',
+      'm is 0, so the 0 in nums1 is only a free place. The result is the one value of nums2.',
+    ],
+  },
   ask: 'Two arrays are sorted going up. The first has m real values and then n empty places at its end. Merge the n values of the second array into the first, so that it is sorted.',
   signals: ['Two sorted inputs, and the output must go into one of them.', 'The free space is at the end, which points to filling from the back.'],
   hints: ['Merging from the front would overwrite values of nums1 that you still need. Where is the free space?', 'The largest value of all is at the end of one of the two arrays. Its final place is the last cell of nums1.', 'Use three pointers from the right: i on the real part of nums1, j on nums2 and w on the cell to fill. Write the larger value at w.'],
@@ -238,6 +304,23 @@ DSA.problem({
 
 DSA.problem({
   num: 392,
+  full: {
+    text: [
+      'You get two strings, s and t. Decide whether s is a subsequence of t.',
+      'A subsequence of t is what you get when you delete some letters of t, or none, and leave the other letters in their order. The kept letters do not have to be neighbours in t.',
+      ['Each letter of t can stand for only one letter of s. For "aa" you need two letters a in t.', 'The empty string is a subsequence of every string, also of an empty one.'],
+      'Return true if s is a subsequence of t, otherwise false.',
+    ],
+    input: [['s', 'string', 'the string to look for'], ['t', 'string', 'the string whose letters may be deleted']],
+    output: ['boolean', 'true if s can be made from t by deleting letters, otherwise false'],
+    limits: ['0 ≤ s.length ≤ 100', '0 ≤ t.length ≤ 10⁴', 's and t hold only small letters a to z.'],
+    fits: d => d.s.length <= 100 && d.t.length <= 1e4 && /^[a-z]*$/.test(d.s) && /^[a-z]*$/.test(d.t),
+    notes: [
+      'Delete b and d from "abcde". What is left is "ace".',
+      'There is no x in "ahbgdc", so "axc" cannot be made.',
+      'Delete a and c from "abcb". The two letters b that are left give "bb".',
+    ],
+  },
   ask: 'Decide whether the string s can be made from the string t by deleting some letters of t, without changing the order of the letters that stay.',
   signals: ['The word "subsequence": same order, but gaps are allowed.', 'One string is walked once while the other waits for its next match.'],
   hints: ['Suppose the first letter of s appears many times in t. Which of those places is the safest one to use?', 'The earliest one. It leaves the most letters of t for the rest of s. So no choice ever needs to be undone.', 'Keep i on s and j on t. Move j on every step. Move i only when the two letters are equal. The answer is yes if i reaches the end of s.'],
@@ -289,6 +372,22 @@ DSA.problem({
 
 DSA.problem({
   num: 1768,
+  full: {
+    text: [
+      'You get two words, word1 and word2. Build one new string by taking letters from them in turn.',
+      ['Start with the first letter of word1. Then take the first letter of word2, then the second letter of word1, and so on.', 'Inside each word, the letters keep their order.', 'When one word has no letters left, add the rest of the other word at the end, in its order.', 'If one word is empty, the result is the other word.'],
+      'Return the new string. It holds every letter of both words exactly once.',
+    ],
+    input: [['word1', 'string', 'the word that gives the first letter'], ['word2', 'string', 'the word that gives the second letter']],
+    output: ['string', 'the letters of both words, taken in turn'],
+    limits: ['0 ≤ word1.length, word2.length ≤ 100', 'Both words hold only small letters a to z.'],
+    fits: d => [d.word1, d.word2].every(w => w.length <= 100 && /^[a-z]*$/.test(w)),
+    notes: [
+      'In turn we get a p, b q, c r. Then word1 is used up, and the rest of word2, "st", follows.',
+      'In turn we get a p, b q. Then word2 is used up, and the rest of word1, "cd", follows.',
+      'Both words have 2 letters, so they end together: a x, b y. Nothing is left to add.',
+    ],
+  },
   ask: 'Build one string from two words by taking letters in turn: first from word1, then from word2, and so on. When one word runs out, add the rest of the other word.',
   signals: ['Two inputs are read side by side, one item from each in turn.', 'The inputs can have different lengths, so one of them ends first.'],
   hints: ['What must the loop do when one word is finished but the other still has letters?', 'Keep one pointer for each word. In each round, a word gives a letter only if its pointer is still inside it.', 'Loop while either pointer is inside its word. In each round, add a letter of word1 if one is left. Then do the same for word2.'],
