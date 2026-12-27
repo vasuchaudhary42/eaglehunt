@@ -68,7 +68,7 @@ DSA.problem({
   steps: ['If either number is "0", return "0".', 'Make res, an array of m + n zeros.', 'For i from the last digit of a down to the first, and j from the last digit of b down to the first:', 'sum = digit × digit + res[i + j + 1].', 'Write sum % 10 at res[i + j + 1] and add floor of sum / 10 to res[i + j].', 'Drop a zero at the front if there is one, then join the digits.'],
   key: 'Multiply like on paper: every digit with every digit, each at its own place.',
   recap: ['One number is 0: return "0".', 'Make places for all digits: as many as both numbers have together.', 'Multiply each pair of digits from the right: add the product to its place.', 'Keep the last digit there: the rest is carried one place left.', 'Drop a zero in front: then join the digits.'],
-  cx: 'O(m × n) time, O(m + n) space. m and n are the two lengths.',
+  cx: 'O(m × n) time: every digit of one number meets every digit of the other. O(m + n) space for the digits of the answer. m and n are the two lengths.',
   traps: ['Turning the strings into numbers first. Long inputs lose digits, because a number holds only about 15 of them exactly.', 'Using = for the carry instead of +=. Place i + j may already hold a digit from an earlier row.', 'Forgetting the "0" case. Without it the answer for 0 × 52 is "00", or an empty string if you strip every leading zero.', 'Mixing up i + j and i + j + 1. The lower place is the one further right, i + j + 1.'],
   follow: 'Add Strings (415) is the same idea with one loop and one carry. For very long numbers they may ask for the name of a faster method: Karatsuba, about O(n^1.58).',
   fn: 'multiply',
@@ -131,7 +131,7 @@ DSA.problem({
   steps: ['Start at the last digit.', 'If it is below 9, add one to it and return the array.', 'Otherwise set it to 0 and move one place left.', 'If every digit was 9, add a 1 at the front and return.'],
   key: 'Only a 9 passes a carry on. The first digit that is not 9 ends the work.',
   recap: ['Start at the last digit: go from right to left.', 'Digit is below 9: add 1 and return.', 'Digit is 9: it becomes 0. Go one place left.', 'All digits were 9: put a 1 in front.'],
-  cx: 'O(n) time. O(1) extra space, except when a new digit is added at the front.',
+  cx: 'O(n) time: a row of 9s can reach the front. O(1) extra space, except when a new digit is added at the front.',
   traps: ['Joining the digits into one number, adding one and splitting again. Long arrays do not fit into a number.', 'Forgetting the all-9 case: [9, 9] must become [1, 0, 0].', 'Walking on after a digit below 9. The carry is used up there, so you must return.'],
   follow: 'Plus One Linked List (369) stores the digits in a list. Find the last node that is not 9, add one to it and set every node after it to 0.',
   fn: 'plusOne',
@@ -149,19 +149,20 @@ DSA.problem({
     '}',
   ],
   call: (f, d) => f(d.digits),
-  presets: [{ digits: [1, 2, 9, 9] }, { digits: [9, 9, 9] }, { digits: [4, 3, 2, 1] }],
+  presets: [{ digits: [1, 9, 2, 9, 9, 9, 9] }, { digits: [9, 9, 9] }, { digits: [4, 3, 2, 1] }],
   gen: () => { const n = 1 + rnd(6), nines = rnd(n + 1), digits = [1 + rnd(9)].concat(R(n - 1, 0, 9)); for (let k = 0; k < nines; k++) digits[n - 1 - k] = 9; return { digits: n === 1 && rnd(4) === 0 ? [0] : digits }; },
   tests: [[{ digits: [0] }, [1]], [{ digits: [1, 2, 3] }, [1, 2, 4]], [{ digits: [9] }, [1, 0]], [{ digits: [1, 9, 9] }, [2, 0, 0]], [{ digits: [9, 9, 9] }, [1, 0, 0, 0]], [{ digits: [9, 8, 7, 6, 5, 4, 3, 2, 1, 0, 9, 8, 7, 6, 5, 4, 3, 2, 1, 9] }, [9, 8, 7, 6, 5, 4, 3, 2, 1, 0, 9, 8, 7, 6, 5, 4, 3, 2, 2, 0]]],
   brute: d => (BigInt(d.digits.join('')) + 1n).toString().split('').map(Number),
   run(d) {
     const g = d.digits.slice(), F = [], s = rec(F), from = g.join('');
     const show = (i, c) => [A('digits', g, { cls: x => (c ? c(x) : x === i ? 'on' : x > i ? 'pre' : ''), ptrs: i >= 0 && i < g.length ? [{ n: 'i', i, c: 'p1' }] : [] })];
+    s(2, `Add one to ${from}. The one arrives at the last digit, index ${g.length - 1}.`, show(g.length - 1), [['i', g.length - 1]]);
     for (let i = g.length - 1; i >= 0; i--) {
       const ask = { ask: { q: `The digit at index ${i} is ${g[i]}, and a one must be added to it. What happens?`, right: g[i] < 9 ? `It becomes ${g[i] + 1} and the work is done` : 'It becomes 0 and the one moves left', wrong: [g[i] < 9 ? 'It becomes 0 and the one moves left' : 'It becomes 10 and the work is done'] } };
       if (g[i] < 9) {
         g[i]++;
         s(4, `The digit at index ${i} was ${g[i] - 1}, which is below 9. It becomes ${g[i]} and no carry is left.`, show(i), [['i', i]], ask);
-        s(5, `Nothing to the left changes. ${from} + 1 = ${g.join('')}.`, show(-1, x => (x >= i ? 'hit' : '')), [], { end: true });
+        s(5, `${i ? 'The digits on the left stay as they are. ' : ''}${from} + 1 = ${g.join('')}.`, show(-1, x => (x >= i ? 'hit' : '')), [], { end: true });
         F.res = g; return F;
       }
       g[i] = 0;
@@ -183,7 +184,7 @@ DSA.problem({
   steps: ['Set i and j to the last index of each string, and carry to 0.', 'While i or j is still inside its string, or carry is not 0:', 'sum = carry plus the bit at i, if any, plus the bit at j, if any. Move i and j left.', 'Write sum % 2 and set carry to sum shifted right by one.', 'Reverse the written bits and join them.'],
   key: 'Add like on paper, from right to left, with a carry.',
   recap: ['Start at the last bit of both texts: the carry is 0.', 'Add both bits and the carry: a missing bit counts as 0.', 'Write 1 if the sum is odd, else 0: the carry is 1 if the sum is 2 or 3.', 'Go on while there are bits or a carry: then reverse the written bits.'],
-  cx: 'O(max(m, n)) time and space. m and n are the two lengths.',
+  cx: 'O(max(m, n)) time: one step for each place. O(max(m, n)) space for the bits of the answer. m and n are the two lengths.',
   traps: ['Stopping when the shorter string ends. The rest of the longer string and the carry still need work.', 'Leaving out the carry from the loop condition. Then "1" + "1" gives "0", not "10".', 'Using parseInt with base 2 on the whole string. Long inputs lose bits.', 'Adding to the front of a string in every step. That can cost O(n²); push and reverse once.'],
   follow: 'Add Strings (415) is the same loop with 10 in place of 2. Without + at all (371): XOR gives the sum without carries, AND shifted left gives the carries.',
   fn: 'addBinary',
@@ -219,7 +220,7 @@ DSA.problem({
       s(7, `sum = ${parts.join(' + ')} = ${sum}.${none}`, show(ui, uj), [['i', i], ['j', j], ['sum', sum], ['carry', c0]]);
       out.push(sum % 2); carry = sum >> 1;
       const right = `Write ${sum % 2}, carry ${carry}`, ask = asked++ < 4 ? { ask: { q: `sum = ${sum} in this place. Which bit is written, and what is the carry?`, right, wrong: others(right, ['Write 0, carry 0', 'Write 1, carry 0', 'Write 0, carry 1', 'Write 1, carry 1']) } } : {};
-      s(9, `${sum} in binary is ${sum.toString(2).padStart(2, '0')}. Write ${sum % 2} and carry ${carry}.`, show(ui, uj), [['i', i], ['j', j], ['sum', sum], ['carry', carry]], ask);
+      s(9, `${sum} in binary is ${sum.toString(2).padStart(2, '0')}. So the ${2 ** (out.length - 1)}s place gets ${sum % 2}, and the carry for the ${2 ** out.length}s place is ${carry}.`, show(ui, uj), [['i', i], ['j', j], ['sum', sum], ['carry', carry]], ask);
     }
     const res = out.slice().reverse().join('');
     s(11, `No bits and no carry are left. out was written lowest bit first, so reverse it: "${res}".`, [A('a', a.split(''), { cls: () => 'pre' }), A('b', b.split(''), { cls: () => 'pre' }), A('answer', res.split(''), { cls: () => 'hit' })], [], { end: true });
@@ -236,7 +237,7 @@ DSA.problem({
   steps: ['Start ans at 0.', 'For each bit position b from 0 to 31:', 'Count the numbers whose bit b is 1, with a shift and a mask.', 'If count % 3 is 1, set bit b in ans.', 'Return ans.'],
   key: 'Count each bit over all numbers. Triples give a multiple of 3.',
   recap: ['Look at one bit place at a time: there are 32 places.', 'Count the numbers with a 1 there: divide by 3 and look at the remainder.', 'Remainder is 1: the single number has a 1 at this place.', 'Put all places together: this is the single number.'],
-  cx: 'O(32 × n) time, which is O(n). O(1) space.',
+  cx: 'O(32 × n) time, which is O(n): one pass over the array for each bit. O(1) space: only the answer and one count.',
   traps: ['Stopping below bit 31. Negative numbers have their high bits set, so all 32 positions must be counted.', 'Using a plain number sum such as ans += 2 ** b. Bit 31 then gives a large positive value where a negative one is expected; |= with 1 << b keeps 32-bit signs right.', 'Reaching for XOR of everything. It returns the XOR of all different values, not the single one.'],
   follow: 'A faster version keeps two masks, ones and twos, and updates both per number so that each bit counts 0, 1, 2 and back to 0. It is one pass, but few people can derive it live.',
   fn: 'singleNumber',
@@ -252,7 +253,7 @@ DSA.problem({
     '}',
   ],
   call: (f, d) => f(d.nums),
-  presets: [{ nums: [2, 2, 3, 2] }, { nums: [5, 1, 5, 6, 1, 5, 1] }, { nums: [-3, 4, 4, 4] }],
+  presets: [{ nums: [5, 1, 5, 6, 1, 5, 1] }, { nums: [2, 2, 3, 2] }, { nums: [-3, 4, 4, 4] }],
   gen: () => { const lo = rnd(4) === 0 ? -4 : 0, pool = []; for (let v = lo; v <= 7; v++) pool.push(v); pool.sort(() => Math.random() - 0.5); const k = rnd(3), nums = [pool[0]]; for (let t = 1; t <= k; t++) nums.push(pool[t], pool[t], pool[t]); return { nums: nums.sort(() => Math.random() - 0.5) }; },
   tests: [[{ nums: [7] }, 7], [{ nums: [2, 2, 3, 2] }, 3], [{ nums: [0, 1, 0, 1, 0, 1, 99] }, 99], [{ nums: [-2, -2, 1, 1, 4, 1, 4, 4, -4, -2] }, -4], [{ nums: [5, -2147483648, 5, 5] }, -2147483648], [{ nums: [2147483647, 0, 2147483647, 2147483647] }, 0]],
   brute: d => { const seen = new Map(); d.nums.forEach(v => seen.set(v, (seen.get(v) || 0) + 1)); for (const [v, c] of seen) if (c === 1) return v; return null; },
@@ -285,7 +286,7 @@ DSA.problem({
   steps: ['Start res at 0.', 'Repeat 32 times:', 'Shift res left by one and put the lowest bit of n into the free place.', 'Shift n right by one, unsigned.', 'Return res as an unsigned number.'],
   key: 'Take bits from the right end of the number and push them into the result.',
   recap: ['Start with 0: repeat exactly 32 times.', 'Shift the result left: this makes a free place at the end.', 'Copy the last bit of the number there: then shift the number right.', 'At the end: read the result as a number without a sign.'],
-  cx: 'O(32) time, which is O(1). O(1) space.',
+  cx: 'O(1) time: always 32 rounds, whatever n is. O(1) space: only the result.',
   traps: ['Stopping when n becomes 0. The bits already in res have not reached their final places; the loop must run 32 times.', 'Returning res directly in JavaScript. Bit operators give signed 32-bit values, so a set top bit shows as a negative number; use >>> 0.', 'Using >> on n. For a value with the top bit set it copies the sign bit in. Use >>>.'],
   follow: 'If the function is called many times: reverse each of the 256 byte values once, store them in a table, and build the answer from four lookups. Another way swaps halves, then quarters, with masks.',
   fn: 'reverseBits',
@@ -311,15 +312,24 @@ DSA.problem({
     const show = (taken, hotN, hotR) => [grid('n', n, p => (p === 0 && hotN ? 'on' : '')), grid('res', res, p => (p === 0 && hotR ? 'hit' : p < taken ? 'sel' : ''))];
     const low4 = v => bits32(v).slice(-4).join('');
     s(2, `res starts at 0. The lowest bit of n is in the last cell. The loop will move all 32 bits of ${d.n} into res, lowest bit first.`, show(0, true, false), [['n', n], ['res', res]]);
-    let zeroSaid = false;
+    let zeroAt = -1, said = 3;      // the round that made n zero; the last round that has a frame
     for (let i = 0; i < 32; i++) {
       const bit = n & 1, before = low4(res);
       res = (res << 1) | bit;
       const after = low4(res), ask = i === 0 ? { ask: { q: `The lowest bit of n is ${bit}. Where does it go?`, right: 'Into the lowest place of res', wrong: ['Into the highest place of res', 'Into the highest place of n'] } } : i < 4 ? { ask: { q: `res ends in ${before}. The lowest bit of n is ${bit}. What does res end in after this step?`, right: after, wrong: others(after, [bit + before.slice(0, 3), before, before.slice(1) + (1 - bit), '1111', '0000']) } } : {};
       if (i < 3) s(4, `i = ${i}: res moves one place left, and the lowest bit of n, a ${bit}, drops into the free place. res now ends in ${after}.`, show(i + 1, true, true), [['i', i], ['n', n], ['res', res]], ask);
       n >>>= 1;
-      const zero = n === 0 && !zeroSaid && i < 31; if (zero) zeroSaid = true;
-      s(5, (i < 3 ? `Shift n right by one. The bit just used is gone and the next one, a ${n & 1}, is now the lowest.` : `i = ${i}: res moved left and took the ${bit} from n. Then n moved right. The first bit taken is now at bit ${i} of res.`) + (zero ? ` n is 0 now, but ${31 - i} more round${31 - i === 1 ? '' : 's'} must push the bits in res up to their final places.` : i === 31 ? ' That was round 32.' : ''), show(i + 1, i < 31, i >= 3), [['i', i], ['n', n], ['res', res]], i < 3 ? {} : ask);
+      if (n === 0 && zeroAt < 0) zeroAt = i;
+      const vars = [['i', i], ['n', n], ['res', res]];
+      // Every round is the same work. After four of them, one frame shows the end of each block of eight.
+      if (i < 4) {
+        const zero = zeroAt === i ? ` n is 0 now, but ${31 - i} more rounds must push the bits in res up to their final places.` : '';
+        s(5, (i < 3 ? `Shift n right by one. The bit just used is gone and the next one, a ${n & 1}, is now the lowest.` : `i = 3: res moved left and took the ${bit} from n. Then n moved right. The first bit taken is now at bit 3 of res.`) + zero, show(i + 1, true, i === 3), vars, i < 3 ? {} : ask);
+      } else if (i % 8 === 7) {
+        const zero = zeroAt > said ? ` n became 0 at i = ${zeroAt}${i < 31 ? ', but the shifts must go on' : ''}.` : zeroAt >= 0 ? ' n is 0, so these rounds only shift zeros in.' : '';
+        s(5, `i = ${said + 1} to ${i}: the same two moves, ${i - said} times.${zero} The first bit taken is now at bit ${i} of res${i === 31 ? ', the very top' : ''}.`, show(i + 1, i < 31, false), vars);
+        said = i;
+      }
     }
     const u = res >>> 0;
     s(7, res < 0 ? `The top bit of res is 1, so JavaScript shows it as ${res}. >>> 0 reads the same 32 bits as unsigned: ${u}.` : `All 32 bits are placed. Read as unsigned, the answer is ${u}.`, [grid('input', d.n, () => 'pre'), grid('answer', u, () => 'hit')], [['res', u]], { end: true });

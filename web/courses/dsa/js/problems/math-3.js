@@ -72,7 +72,7 @@ DSA.problem({
   steps: ['Set flips = 0.', 'While a, b or c still has a 1 bit: read the lowest bit of each.', 'If the bit of c is 1 and both other bits are 0, add 1.', 'If the bit of c is 0, add the bit of a plus the bit of b.', 'Shift a, b and c right by one.'],
   key: 'Look at each bit place alone and count the flips it needs.',
   recap: ['Read the last bit of a, b and c: c is the wanted result.', 'Wanted is 1: if both bits are 0, one flip is needed.', 'Wanted is 0: every 1 must be flipped, so this can be two flips.', 'Shift all three numbers right: repeat until all are 0.'],
-  cx: 'O(number of bits) time, at most 30 rounds here. O(1) space.',
+  cx: 'O(number of bits) time: one round for each bit column, at most 30 here. O(1) space: only the count of flips.',
   traps: ['Adding only 1 when c wants 0 and both a and b have a 1. Both must be flipped, so that column costs 2.', 'Stopping when c becomes 0. Higher 1 bits left in a or b still have to be flipped to 0.', 'Adding a flip when c wants 1 and both bits are already 1. Nothing is needed there.'],
   follow: 'A one-line version: count the 1 bits of (a | b) ^ c, plus the 1 bits of a & b & ~c. The second part is the columns that cost 2.',
   fn: 'minFlips',
@@ -132,7 +132,7 @@ DSA.problem({
   steps: ['Set count = 0.', 'While n is at least 5: divide n by 5 and round down.', 'Add the new n to count. It is the number of multiples of the next power of 5.', 'Return count.'],
   key: 'Each zero at the end needs a 5. So count the fives.',
   recap: ['Divide n by 5, rounded down: this counts the multiples of 5.', 'Divide again and again: multiples of 25 have one more 5, multiples of 125 one more.', 'Add up all results: that is the answer.'],
-  cx: 'O(log n) time with base 5, O(1) space.',
+  cx: 'O(log n) time: each round makes n five times smaller. O(1) space: only the count.',
   traps: ['Returning only n / 5 rounded down. That misses the second 5 in 25, 50, 75 and the third in 125.', 'Building the factorial and counting zeroes. It overflows after about 20!.', 'Multiplying a power of 5 upward (5, 25, 125 …) in a language with 32-bit integers. The power can overflow before it passes n. Dividing n down never overflows.'],
   follow: 'The reverse question (793) asks how many n give exactly k zeroes. The count never goes down as n grows, so a binary search on n works.',
   fn: 'trailingZeroes',
@@ -147,7 +147,7 @@ DSA.problem({
     '}',
   ],
   call: (f, d) => f(d.n),
-  presets: [{ n: 30 }, { n: 12 }, { n: 55 }],
+  presets: [{ n: 130 }, { n: 30 }, { n: 4 }],
   gen: () => ({ n: Math.floor(Math.random() * 61) }),
   tests: [[{ n: 3 }, 0], [{ n: 5 }, 1], [{ n: 0 }, 0], [{ n: 25 }, 6], [{ n: 30 }, 7], [{ n: 100 }, 24], [{ n: 1000 }, 249]],
   // Slow and independent: build the real factorial with BigInt and count the zeroes at its end.
@@ -158,7 +158,11 @@ DSA.problem({
     const cut = Math.floor(n0 / 5) > mult.length;
     const fives = m => { let c = 0; while (m % 5 === 0) { m /= 5; c++; } return c; };
     const fact = () => { let f = 1n; for (let i = 2n; i <= BigInt(n0); i++) f *= i; return f.toString(); };
-    const show = () => (mult.length ? [A(`multiples of 5 up to ${n0}${cut ? ' (the first ' + CAP + ')' : ''}`, mult, { cls: i => (p > 1 && mult[i] % p === 0 ? 'on' : '') }), A('how many times 5 divides it', mult.map(fives), { cls: i => (p > 1 && mult[i] % p === 0 ? 'on' : '') })] : [L(`multiples of 5 up to ${n0}`, ['none'])]).concat([L('added to count', added)]);
+    // When the multiples of 5 do not fit in one row, a later round shows the multiples of its own power.
+    const show = () => {
+      const own = cut && p > 5, row = own ? Array.from({ length: Math.min(CAP, Math.floor(n0 / p)) }, (_, i) => (i + 1) * p) : mult, all = Math.floor(n0 / (own ? p : 5)) <= row.length;
+      return (row.length ? [A(`multiples of ${own ? p : 5} up to ${n0}${all ? '' : ' (the first ' + CAP + ')'}`, row, { cls: i => (p > 1 && row[i] % p === 0 ? 'on' : '') }), A('how many times 5 divides it', row.map(fives), { cls: i => (p > 1 && row[i] % p === 0 ? 'on' : '') })] : [L(`multiples of 5 up to ${n0}`, ['none'])]).concat([L('added to count', added)]);
+    };
     s(2, `A zero at the end needs a factor 2 and a factor 5. There are plenty of 2s in ${n0}!, so count the 5s. count = 0.`, show(), [['n', n], ['count', count]]);
     if (n < 5) s(3, `${n} is below 5. No number from 1 to ${n0} is a multiple of 5, so the loop does not run.`, show(), [['n', n], ['count', count]]);
     while (n >= 5) {
@@ -183,7 +187,7 @@ DSA.problem({
   steps: ['Set winner = 0. That is the answer for one friend, with seats counted from 0.', 'For size = 2 up to n: winner = (winner + k) % size.', 'Return winner + 1, because friends are numbered from 1.'],
   key: 'Start with one friend and grow the circle. The winner moves k seats each time.',
   recap: ['One friend, seats counted from 0: the winner is seat 0.', 'Add one friend: the winner’s seat moves k places, around the new circle.', 'Repeat until there are n friends: then add 1, because friends are counted from 1.'],
-  cx: 'O(n) time, O(1) space.',
+  cx: 'O(n) time: one step for each circle size. O(1) space: only the winner seat is kept.',
   traps: ['Taking the modulo with n in every round. Each round must use its own circle size.', 'Forgetting the + 1 at the end. The formula counts seats from 0.', 'In a simulation, moving k friends before removing one. The friend where counting starts is number 1, so only k − 1 friends are passed.'],
   follow: 'The simulation with a queue is the easy answer: move k − 1 friends from the front to the back, then remove the front one. It costs O(n × k) time. Say it first, then give the formula.',
   fn: 'findTheWinner',
@@ -197,7 +201,7 @@ DSA.problem({
     '}',
   ],
   call: (f, d) => f(d.n, d.k),
-  presets: [{ n: 5, k: 2 }, { n: 6, k: 5 }, { n: 4, k: 7 }],
+  presets: [{ n: 6, k: 2 }, { n: 4, k: 7 }, { n: 5, k: 1 }],
   gen: () => ({ n: 1 + Math.floor(Math.random() * 8), k: 1 + Math.floor(Math.random() * 9) }),
   tests: [[{ n: 5, k: 2 }, 3], [{ n: 6, k: 5 }, 1], [{ n: 1, k: 1 }, 1], [{ n: 1, k: 4 }, 1], [{ n: 3, k: 1 }, 3], [{ n: 2, k: 3 }, 2], [{ n: 7, k: 3 }, 4]],
   // Slow and independent: play the real game with a list of friends.
@@ -288,7 +292,7 @@ DSA.problem({
   steps: ['Keep a map from each point to how many times it was added, and a list of all added points.', 'add: raise the count of the point and push it to the list.', 'count: for each point in the list, skip it unless it is diagonal to the query with a side longer than 0.', 'Look up the counts of the two partner corners and add their product.'],
   key: 'A square is fixed by two opposite corners. Try every stored point as the opposite corner.',
   recap: ['Add: count each point in a map and also put it in a list.', 'Count: go through all points in the list.', 'Point is diagonal to the question: same distance in x and in y, but not 0.', 'Look up the other two corners: multiply their counts and add the result.'],
-  cx: 'add is O(1). count is O(number of added points). Space is O(number of added points).',
+  cx: 'add is O(1): one map update. count is O(p) for p added points, because it tries each of them once. The map and the list take O(p) space.',
   traps: ['Forgetting copies. Two copies of a partner corner give two different squares, so multiply the counts.', 'Accepting a point on the same row or column as the query, or the query point itself. The area would be 0.', 'Using an object or array as a map key. Build a string or one number from x and y.', 'Looping over distinct points and forgetting to multiply by the count of the diagonal point as well.'],
   follow: 'Coordinates are at most 1000. So a second way loops over the points on the same row as the query and tries the squares above and below. Both ways are accepted.',
   fn: 'DetectSquares',
@@ -349,7 +353,16 @@ DSA.problem({
       }
       const [qx, qy] = p; let total = 0;
       s(13, `count [${qx}, ${qy}]: total = 0. Try each of the ${plural(pts.length, 'added point')} as the corner opposite to the query.`, show((cx, cy) => (cx === qx && cy === qy ? 'sel' : '')), [['qx', qx], ['qy', qy], ['total', total]]);
+      const skips = ([x, y]) => Math.abs(x - qx) !== Math.abs(y - qy) || x === qx;
+      let group = 0;      // entries already covered by a frame for several skipped points
       pts.forEach(([x, y], i) => {
+        if (group > 0) { group--; return; }
+        let run = 0; while (i + run < pts.length && skips(pts[i + run])) run++;
+        if (run > 1) {
+          const some = pts.slice(i, i + run), self = some.some(q => q[0] === qx && q[1] === qy); group = run - 1;
+          s(15, `List entries ${i} to ${i + run - 1} cannot be the opposite corner. For each, the distances in x and in y differ${self ? ', or it is the query point itself' : ''}. Skip them.`, show((cx, cy) => (cx === qx && cy === qy ? 'sel' : some.some(q => q[0] === cx && q[1] === cy) ? 'out' : '')), [['skipped', some.map(q => `[${q.join(', ')}]`).join(' ')], ['total', total]]);
+          return;
+        }
         const dx = Math.abs(x - qx), dy = Math.abs(y - qy), base = (cx, cy) => (cx === qx && cy === qy ? 'sel' : cx === x && cy === y ? 'on' : '');
         if (dx !== dy || x === qx) {
           s(15, dx === 0 && dy === 0 ? `List entry ${i} is [${x}, ${y}], the query point itself. A square needs a positive area, so skip it.` : `List entry ${i} is [${x}, ${y}]. It is ${dx} away in x and ${dy} away in y. The two distances differ, so it is not a diagonal corner. Skip it.`, show((cx, cy) => (cx === x && cy === y && !(cx === qx && cy === qy) ? 'out' : base(cx, cy))), [['x', x], ['y', y], ['total', total]]);
