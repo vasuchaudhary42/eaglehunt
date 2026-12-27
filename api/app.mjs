@@ -13,6 +13,7 @@
 //   PATCH /api/me             { name?, target_date?, daily_goal? }
 //   GET   /api/sync?since=    everything the server stored after `since` (ISO time), plus `now` for next time
 //   POST  /api/sync           { progress?, notes?, attempts?, practice_rounds?, answers? }
+//   GET   /api/vocab?v=       every word of the English vocabulary (vocab_sets, vocab_words), or { version, same } when v is the newest
 //   GET   /api/export         all data, as one JSON file
 //   GET   /api/push/key       the public key a browser needs to subscribe to reminders
 //   POST  /api/push/subscribe { endpoint, keys: { p256dh, auth }, hour, tz_offset }
@@ -81,6 +82,22 @@ const key = r => {
   if (typeof r.unit !== 'string' || !UNIT.test(r.unit)) throw bad('bad unit id');
   return { course: r.course, unit: r.unit };
 };
+
+// ---------- the vocabulary: read only, the same for every learner ----------
+// PostgreSQL builds the whole answer as one text, so the Worker only passes it on (the free plan allows 10 ms of work).
+const VOCAB = `WITH v AS (
+    SELECT count(*) || '-' || coalesce(floor(extract(epoch FROM max(updated_at)) * 1000)::bigint, 0) AS version
+    FROM (SELECT updated_at FROM vocab_words UNION ALL SELECT updated_at FROM vocab_sets) x)
+  SELECT version, CASE WHEN version = $1::text THEN NULL ELSE jsonb_build_object('version', version,
+    'sets', (SELECT coalesce(jsonb_agg(jsonb_build_object('id', id, 'list', list, 'name', name, 'why', why) ORDER BY sort, id), '[]') FROM vocab_sets),
+    'words', (SELECT coalesce(jsonb_agg(extra || jsonb_strip_nulls(jsonb_build_object('id', id, 'w', word, 'm', meaning, 'ex', examples, 'set', set_id,
+      'shelf', shelf, 'topic', topic, 'level', level, 'rank', rank)) ORDER BY sort, id), '[]') FROM vocab_words WHERE is_active))::text END AS body
+  FROM v`;
+async function vocab(db, have) {
+  const rows = await db.query(VOCAB, [String(have || '').slice(0, 60)]).catch(e => { if (e && e.code === '42P01') throw new HttpError(503, 'the words are not in the database yet: run db/apply.sh'); throw e; });
+  if (rows[0].body === null) return json(200, { version: rows[0].version, same: true });
+  return new Response(rows[0].body, { headers: { 'content-type': 'application/json; charset=utf-8', 'cache-control': 'no-store' } });
+}
 
 // ---------- the tables a device can send ----------
 // Latest-state tables: one row per (course, unit); the newer updated_at wins.
@@ -390,6 +407,7 @@ async function answer(request, { db, accessKey, push = null, ai = null, openOwne
     if (path === '/api/me' && m === 'PATCH') return json(200, await patchMe(db, await readBody(request)));
     if (path === '/api/sync' && m === 'GET') return json(200, await pullSync(db, url.searchParams.get('since'), false));
     if (path === '/api/sync' && m === 'POST') return json(200, await pushSync(db, await readBody(request)));
+    if (path === '/api/vocab' && m === 'GET') return await vocab(db, url.searchParams.get('v'));
     if (path.startsWith('/api/push/')) {
       if (!pushReady(push)) throw new HttpError(503, 'reminders are not set up on the server (run tools/setup-push.mjs)');
       if (path === '/api/push/key' && m === 'GET') return json(200, { key: push.publicKey });

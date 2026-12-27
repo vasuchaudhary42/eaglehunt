@@ -839,7 +839,7 @@
   // "I think my answer is right": the item stops counting against the learner.
   function bankDrop(P, id) { const st = P[`x.${id}`]; if (st) { st.r = true; st.n = null; st.f = true; } }
   const wordResult = (P, id, ok, today) => { const st = P[`w.${id}`]; if (st && st.s) R.review(st, ok, today); };
-  // The word bank (js/bank.js): lists of sets of words, apart from the day lessons. A set's page shows every word; a word
+  // The word bank (tables vocab_sets and vocab_words): lists of sets of words, apart from the day lessons. A set's page shows every word; a word
   // the learner starts is the unit w.<id>, the same as a lesson word, so it returns in the warm-up after 1, 3, 7, 14, 30 days.
   // Its two review items are made here from the entry itself: pick the meaning, then use the word.
   // The word classes a word may carry, and what each means in plain words (the page shows it on a tap).
@@ -918,9 +918,9 @@
   }
   /* A word the learner added (english.p unit my.<id>: { w, m, x, l list, t topic, at }). It gets the same reviews as a
      bank word: choose the meaning, type it from the meaning, and fill it in the learner's own sentence if it is there. */
-  function addMine(id, r) {
-    if (WORDS[id] && !WORDS[id].mine) return;
-    const w = { id, w: r.w, m: r.m, ex: r.x ? [r.x] : [], mine: true, pos: '' }, all = Object.values(WORDS).filter(x => x.id !== id && x.m && x.list !== 'global' && !same(x.m, r.m));
+  // A word with only a meaning and perhaps one sentence: the learner's own, or a plain row added in the database.
+  function plainWord(id, r, extra) {
+    const w = Object.assign({ id, w: r.w, m: r.m, ex: r.x ? [r.x] : [], pos: '' }, extra), all = Object.values(WORDS).filter(x => x.id !== id && x.m && x.list !== 'global' && !same(x.m, r.m));
     const wrong = shuffle(all, id).slice(0, 2).map(k => all[k].m), short = norm(r.w).split(' ').length <= 4;
     w.review = [{ t: 'choose', q: `What does "${r.w}" mean?`, options: [r.m].concat(wrong), answer: 0, why: `"${r.w}": ${r.m}` }];
     if (short) w.review.push({ t: 'fill', q: `Which word is this? ${r.m}: ___`, answers: [r.w], why: `"${r.w}": ${r.m}` });
@@ -928,18 +928,37 @@
     w.review.forEach((q, i) => { q.id = `w.${id}.r${i + 1}`; q.src = 'word'; INDEX[q.id] = q; });
     WORDS[id] = w;
   }
+  function addMine(id, r) { if (!WORDS[id] || WORDS[id].mine) plainWord(id, r, { mine: true }); }
   const BANK = [];
   function addBank(sets) {
     for (const set of sets) {
       BANK.push(set);
       for (const w of set.words) {
-        w.id = bankSlug(w.w); w.set = set.id; w.list = set.list;
+        w.id = w.id || bankSlug(w.w); w.set = set.id; w.list = set.list;
         if (WORDS[w.id]) { w.lesson = WORDS[w.id].day; continue; }      // taught in a day lesson: that entry is the one reviewed
         w.bank = true; w.review = bankItems(set, w);
         WORDS[w.id] = w;
         w.review.forEach((r, i) => { r.id = `w.${w.id}.r${i + 1}`; r.src = 'word'; INDEX[r.id] = r; });
       }
     }
+  }
+  // The vocabulary as the database sends it (GET /api/vocab): { version, sets, words }. Called again when a newer one arrives.
+  // Returns the lists of the Words page. A row that is not complete enough for its set gets plain questions, so a word typed
+  // straight into the database can never stop the page.
+  const SHELVES = [['words', 'Words', 'word'], ['phrases', 'Phrases', 'phrase']];
+  function setVocab(d) {
+    for (const [id, w] of Object.entries(WORDS)) if (w.bank) { w.review.forEach(r => { delete INDEX[r.id]; }); delete WORDS[id]; }
+    BANK.length = 0;
+    const words = d.words.filter(w => w && w.id && w.w && w.m).map(w => Object.assign({}, w, { ex: (Array.isArray(w.ex) ? w.ex : []).filter(x => typeof x === 'string') }));
+    const sets = d.sets.map(s => Object.assign({}, s, { words: [] })), by = new Map(sets.map(s => [s.id, s]));
+    const whole = w => by.has(w.set) && w.pos && w.ex.length >= 2 && (by.get(w.set).list !== 'global' || (w.say && w.wrong));
+    words.forEach(w => { if (whole(w)) by.get(w.set).words.push(w); });
+    addBank(sets.filter(s => s.words.length));
+    words.forEach(w => { if (!WORDS[w.id]) plainWord(w.id, { w: w.w, m: w.m, x: w.ex[0] }, { bank: true }); });
+    return SHELVES.map(([id, name, one]) => {
+      const mine = words.filter(w => w.shelf === id).sort((a, b) => (a.rank || 1e9) - (b.rank || 1e9)), topics = [...new Set(mine.map(w => w.topic || 'Other'))];
+      return { id, name, one, topics, items: mine.map(w => ({ id: w.id, topic: topics.indexOf(w.topic || 'Other'), level: w.level || 2, w })) };
+    });
   }
   // The animation of a handbook topic: the sentence builder (kind 'frames') or the time line (kind 'time').
   const ROLES = ['who', 'verb', 'small', 'ask', 'what', 'neg', 'when'];
@@ -1214,7 +1233,7 @@
     TOTAL_DAYS, SECONDS, TYPES, BANK_GAPS, review: R,
     norm, same, esc, cap, parseStory,
     check, answerText, orderText, placeText, accepted, validate, shuffle, clauseSwaps, orderSwaps, wordTiles, POS, POS_HELP, itemSecs, checkLine, checkStep, stepBefore, avoidHit, avoidFails, patternDays, knownDays,
-    WEEKS, DAYS, WORDS, INDEX, dayId, addWeek, addItems, addBank, BANK, BANK_LISTS, bankSlug, checkBankSet, bankItems, addMine, checkAnim, checkList, listRows, listItem, checkPassage, BOOK_IDS, BLOCK_KINDS, MOUTH_IDS, checkUnit, unitItems, checkItems, checkKey, topicKey, checkTopic, GR_LEVELS, GR_STAGES, GR_RUN, grLevel, grPath, grItemId, grAnswers, grAnswer, grRun, grStatus, grSteps, grStepDone, grProbes, grGuessable, termParts, sayable, grFind, checkWriting, dayTime, day: n => DAYS[n] || null, item: id => INDEX[id] || null, word: id => WORDS[id] || null,
+    WEEKS, DAYS, WORDS, INDEX, dayId, addWeek, addItems, addBank, BANK, BANK_LISTS, bankSlug, checkBankSet, bankItems, addMine, setVocab, checkAnim, checkList, listRows, listItem, checkPassage, BOOK_IDS, BLOCK_KINDS, MOUTH_IDS, checkUnit, unitItems, checkItems, checkKey, topicKey, checkTopic, GR_LEVELS, GR_STAGES, GR_RUN, grLevel, grPath, grItemId, grAnswers, grAnswer, grRun, grStatus, grSteps, grStepDone, grProbes, grGuessable, termParts, sayable, grFind, checkWriting, dayTime, day: n => DAYS[n] || null, item: id => INDEX[id] || null, word: id => WORDS[id] || null,
     align, scoreReading, pace, voiced, pausesAtMarks,
     dayKey, isDayDone, currentDay, finishDay, bankAdd, bankResult, bankDrop, wordResult, warmup, counts, streak,
     partnerPrompt, parseReport, reportItem,

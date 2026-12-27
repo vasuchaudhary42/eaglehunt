@@ -1,6 +1,6 @@
 // Offline support for every EagleHunt page. Bump VERSION whenever you deploy changed files.
 // The course files come from courses/registry.js, so adding a course needs no edit here.
-const VERSION = 'eaglehunt-v43';
+const VERSION = 'eaglehunt-v45';
 importScripts('courses/registry.js');
 const CORE = [
   './',
@@ -34,8 +34,9 @@ self.addEventListener('install', e => {
       return c.put(f, res);
     })))).then(() => self.skipWaiting()));
 });
+// 'eh-data' holds content that came from the database (the words): it must outlive a new version.
 self.addEventListener('activate', e => {
-  e.waitUntil(caches.keys().then(keys => Promise.all(keys.filter(k => k !== VERSION).map(k => caches.delete(k)))).then(() => self.clients.claim()));
+  e.waitUntil(caches.keys().then(keys => Promise.all(keys.filter(k => k !== VERSION && k !== 'eh-data').map(k => caches.delete(k)))).then(() => self.clients.claim()));
 });
 // Serve from the cache first (instant and offline), and refresh the cache in the background.
 self.addEventListener('fetch', e => {

@@ -201,6 +201,8 @@
     status: () => status,
     on: fn => { listeners.add(fn); return () => listeners.delete(fn); },
     now, touched, saveOnline, exportData,
+    // Read-only course content (the words): a local copy with no database reads it from the live site, saved online or not.
+    read: path => ready.then(() => fetch((base || LIVE) + path, { cache: 'no-store' })),
     request: (path, opts) => api(path, opts),   // a call to /api/<path>, for other core files
   };
 })();

@@ -328,37 +328,45 @@ for (const [n, W] of Object.entries(EN.WEEKS)) {
   console.log(`Handbook: ${topics} topics, ${gItems} practice items. Grammar course: ${v2} of ${tIds.size} topics rebuilt (${v2Items} items).`);
 }
 
-/* ---------- the word bank (js/bank.js) ---------- */
+/* ---------- the vocabulary: the first filling of the database (db/vocab.json). The app holds no words ---------- */
 {
-  const B = require('./js/bank.js'), setIds = new Set(), wordIds = new Map();
+  const REPO = path.join(ROOT, '../../..'), seed = JSON.parse(fs.readFileSync(path.join(REPO, 'db/vocab.json'), 'utf8')), setIds = new Set(), wordIds = new Map();
+  ok(!fs.existsSync(path.join(ROOT, 'js/bank.js')), 'vocabulary: js/bank.js is back; the words belong in the database');
+  ok(require('child_process').spawnSync(process.execPath, [path.join(REPO, 'tools/build-vocab-sql.js'), '--check']).status === 0, 'vocabulary: run node tools/build-vocab-sql.js');
+  const shelves = EN.setVocab(Object.assign({ version: 'seed' }, seed)), B = { lists: EN.BANK_LISTS.map(id => ({ id, sets: seed.sets.filter(x => x.list === id).map(x => Object.assign({}, x, { words: seed.words.filter(w => w.set === x.id) })) })) };
   let nWords = 0;
-  ok(B.lists.map(l => l.id).join() === EN.BANK_LISTS.join(), 'word bank: the lists must be the eight of the baseline, in order');
+  ok(seed.sets.every(x => EN.BANK_LISTS.includes(x.list)), 'word bank: a set is in a list that does not exist');
   for (const l of B.lists) {
-    ok(str(l.name) && str(l.about), `word bank: list ${l.id} needs a name and a reason`);
+    ok(l.sets.length, `word bank: list ${l.id} is empty`);
     for (const set of l.sets) {
       ok(set.list === l.id, `word bank: set ${set.id} is in the wrong list`);
       ok(!setIds.has(set.id), `word bank: set id ${set.id} is used twice`); setIds.add(set.id);
       const probs = EN.checkBankSet(set); probs.forEach(m => fail(`word bank ${set.id}: ${m}`));
       if (probs.length) continue;
       for (const w of set.words) {
-        const id = EN.bankSlug(w.w); nWords++;
+        const id = w.id; nWords++; ok(id === EN.bankSlug(w.w), `word bank: the id of "${w.w}" must be ${EN.bankSlug(w.w)}`);
         ok(!wordIds.has(id), `word bank: "${w.w}" is in ${set.id} and in ${wordIds.get(id)}`); wordIds.set(id, set.id);
         EN.bankItems(set, w).forEach((it, i) => EN.validate(Object.assign({ id: 'x' }, it)).forEach(m => fail(`word bank ${set.id}: ${w.w}: practice ${i + 1}: ${m}`)));
       }
     }
   }
-  ok(!/[ऀ-ॿ]/.test(fs.readFileSync(path.join(ROOT, 'js/bank.js'), 'utf8')), 'word bank: contains Devanagari text');
+  ok(!/[\u0900-\u097f]/.test(JSON.stringify(seed)), 'word bank: contains Devanagari text');
   console.log(`Word bank: ${nWords} words in ${setIds.size} sets.`);
-  // the two lists of the Words page: every entry is a real word, once
-  const V = require('./js/vocab.js'), listed = new Set();
-  if (!EN.BANK.length) B.lists.forEach(l => EN.addBank(l.sets));
-  for (const l of V) for (let i = 0; i < l.items.length; i++) {
-    const x = l.items[i], w = EN.word(x.id);
-    ok(w, `vocab: ${x.id} is not a word of the course`); if (!w) continue;
+  // the two lists of the Words page: every entry is whole, once, in both the list and the reviews
+  const listed = new Set();
+  for (const l of shelves) for (const x of l.items) {
+    const w = EN.word(x.id);
+    ok(w && w.review && w.review.length, `vocab: ${x.id} has no questions`);
     ok(!listed.has(x.id), `vocab: ${x.id} is listed twice`); listed.add(x.id);
-    ok(l.topics[x.topic] && [1, 2, 3].includes(x.level), `vocab: ${x.id} has a bad topic or level`);
+    ok(l.topics[x.topic] && x.w.topic && [1, 2, 3].includes(x.w.level) && x.w.rank && str(x.w.m) && x.w.ex.length >= 2, `vocab: ${x.id} has no topic, level, rank, meaning or examples`);
   }
-  console.log(`Words page: ${V.map(l => `${l.items.length} ${l.id}`).join(', ')}.`);
+  // A row typed by hand in the database, with only a word and a meaning, must work too, and a second load must not double anything.
+  const before = Object.keys(EN.INDEX).length;
+  const again = EN.setVocab({ version: 'x', sets: seed.sets, words: seed.words.concat([{ id: 'zz-bare', w: 'zz bare', m: 'a row with nothing else', ex: [], shelf: 'words', topic: 'Work' }, { id: 'zz-half', w: 'zz half', m: 'a row with one sentence', ex: ['This is zz half.'], set: seed.sets[0].id }]) });
+  ok(again[0].items.length === shelves[0].items.length + 1 && EN.word('zz-bare').review.length === 2 && EN.word('zz-half').review.length === 3, 'vocab: a bare row does not work');
+  EN.setVocab(Object.assign({ version: 'seed' }, seed));
+  ok(Object.keys(EN.INDEX).length === before && !EN.word('zz-bare'), 'vocab: loading twice leaves something behind');
+  console.log(`Words page: ${shelves.map(l => `${l.items.length} ${l.id}`).join(', ')}.`);
   EN.addMine('zz-own', { w: 'zz own', m: 'a test word', x: 'This is a zz own thing.' });
   ok(EN.word('zz-own').review.length === 3, 'own word: three questions'); EN.word('zz-own').review.forEach(it => EN.validate(it).forEach(m => fail(`own word: ${m}`)));
   delete EN.WORDS['zz-own']; [1, 2, 3].forEach(k => { delete EN.INDEX[`w.zz-own.r${k}`]; });

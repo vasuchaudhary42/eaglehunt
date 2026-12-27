@@ -46,6 +46,19 @@ await test('a localhost page may call the API, another site may not', async () =
   for (const o of ['https://evil.example', 'http://localhost.evil.example', 'https://localhost:8790.evil.example']) assert.equal((await ask(o, 'GET', KEY)).headers.get('access-control-allow-origin'), null);
 });
 
+await test('vocab: all words, then "same", then a change made in the database reaches the device', async () => {
+  const all = await call('GET', '/api/vocab');
+  assert.equal(all.status, 200); assert.equal(all.body.words.length, 1496); assert.equal(all.body.sets.length, 65);
+  const w = all.body.words.find(x => x.id === 'swamped');
+  assert.equal(w.shelf, 'words'); assert.equal(w.topic, 'Work'); assert.equal(w.level, 1); assert.equal(w.ex.length, 2); assert.ok(w.pos);
+  assert.deepEqual((await call('GET', `/api/vocab?v=${all.body.version}`)).body, { version: all.body.version, same: true });
+  await db.query("UPDATE vocab_words SET meaning = 'very busy' WHERE id = 'swamped'"); await db.query("UPDATE vocab_words SET is_active = false WHERE id = 'hectic'");
+  const next = await call('GET', `/api/vocab?v=${all.body.version}`);
+  assert.equal(next.body.words.find(x => x.id === 'swamped').m, 'very busy'); assert.equal(next.body.words.length, 1495);
+  await db.query("UPDATE vocab_words SET meaning = $1 WHERE id = 'swamped'", [w.m]); await db.query("UPDATE vocab_words SET is_active = true WHERE id = 'hectic'");
+  assert.equal((await call('GET', '/api/vocab', { key: null })).status, 401);
+});
+
 await test('openOwner: no key is needed, other websites are refused, nothing personal is returned', async () => {
   const ask = (path, { origin, method = 'GET', body } = {}) => handle(new Request(BASE + path, { method, headers: origin ? { origin } : {}, body }), { db, openOwner: true });
   assert.equal((await ask('/api/me')).status, 200);

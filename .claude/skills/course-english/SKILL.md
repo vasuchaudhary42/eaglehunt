@@ -214,7 +214,7 @@ Owner's rules for all content (2026-12-19): fix the baseline first, then fill it
 
 | File | What |
 |---|---|
-| `js/bank.js` | The word bank (`EN.BANK_DATA.lists`): eight lists in a fixed order (`EN.BANK_LISTS`: phrases, work, global, people, strong, life, reading, slang), each of sets of 6 to 40 words. Built from the owner's vocabulary sheet (1,103 rows), rewritten by six authors (`author-brief-word-bank.md`). |
+| `db/vocab.json` | The word bank (`EN.BANK_DATA.lists`): eight lists in a fixed order (`EN.BANK_LISTS`: phrases, work, global, people, strong, life, reading, slang), each of sets of 6 to 40 words. Built from the owner's vocabulary sheet (1,103 rows), rewritten by six authors (`author-brief-word-bank.md`). |
 | `js/lists.js` | Reference lists (`EN.LISTS`): verb forms, prepositions, sounds, spelling. Tables in groups; an optional `quiz` makes one typed question a row (`author-brief-lists.md`). |
 | `js/passages.js` | Read-aloud passages (`EN.PASSAGES`): six collections of ten, 150 to 280 words each, each with `focus`, `tip` and `hard` words (`author-brief-passages.md`). |
 
@@ -317,13 +317,13 @@ Owner's bar: best-in-industry content, or he takes a paid course. Ten reviewers 
 - No dated pressure ("this week", "today") outside a story scene.
 - After a sweep that touches story text, run the check: a paragraph has a word range and a point a sentence limit, and both moved when "percent" became "per cent".
 
-## The Words page (2026-12-26, v42)
+## The Words page (2026-12-27, v45)
 
-The owner knows basic English, skips days, and did not want to go two levels down to find a word. So: no day plan, no sets to open, and no "next five" rounds (built, then dropped by the owner the same day).
-- **Two lists** in `js/vocab.js` (`EN.VOCAB`): Words (743) and Phrases (237: phrases, idioms, Indian habits, slang). An entry is `<word id>|<topic><level>`. The words themselves are in `js/bank.js`. A bank word left out of the lists (basic words, tech terms used at work) is not shown, but is **never deleted**: saved progress on it stays and it still comes back in reviews.
-- **The learner's changes are units of `english.p`**, so they reach the database through sync with no migration: `my.<id>` an added word (`EN.addMine` gives it reviews), `rm.<id>` a removed word (holds its old `w.<id>` record, for Put it back), `w.<id>` learning, or known with `kn: 1, r: true, n: null` (never asked). `my.` and `rm.` carry no `s`, so nothing counts them as done or due. After a sync a deleted unit is `{}`, so test a field (`at`, `w`), never the key alone.
-- **Routes**: `#words`, `#words/phrases`, `#words/w/<id>` (search results open here). `#words/s/<set>`, `#words/plan`, `#words/next` and `#flash/<set>` redirect to `#words`.
-- **Reviews** rotate three questions a word (`r3` is the second example).
+The owner's design: a list where a list helps, one word at a time only to revise, nothing by day, no basic words, compact and plain.
+- **The words are in the database, none in the app** (owner: "no hard code"). Tables `vocab_sets` and `vocab_words`, first filled from `db/vocab.json`; after that the database is the source (`db/README.md` says how to add, change or hide one). `GET /api/vocab` sends them all; `js/vocab.js` keeps a copy on the device (cache `eh-data`, which `sw.js` must never delete), opens with it and refreshes behind; `EN.setVocab` builds the sets, the lists (`EN.VOCAB`) and the questions, and may run again. A row with only a word and a meaning must work: `check.js` tests that.
+- **Four tabs**: `#words` All words (the default: every word shown, search, topic, status, level), `#words/mine` My words (the button adds 5 new ones from different topics, again and again), `#words/revise` (5 old ones, weakest first, the owner's own sentence with the word missing), `#words/progress`. `#words/w/<id>` opens one word; `#words/phrases` and links to old sets lead to `#words`.
+- **What the learner does is in `english.p` and `english.notes`**, so sync saves it: `w.<id>` (`kn` known without learning, `g` its number in My words, `x` times forgotten), `my.<id>` an added word, `rm.<id>` a removed one (holds its old `w.<id>`), note `sn.<id>` the own sentence. `my.` and `rm.` carry no `s`. After a sync a deleted unit is `{}`: test a field, never the key alone. "Learnt" is `v >= 3`, `r` or `kn`; one step up a day at most.
+- **Styles** are in `css/words.css`. Class names must not repeat one of `index.html` (`.wr`, `.wd`, `.quiet` did, and broke the rows).
 - **Too simple is a fault**: "responsible", "temporary", "whether" and "suggest" were rejected by the owner.
 
 **Saving.** There is no access key: one user, always signed in (`OPEN_OWNER`). The live site saves by itself. A localhost copy saves into the live database only after "Save this browser online" is pressed once in that browser (`eh.online`), so tests on a local copy never touch the real progress: **never press it in a test**, and point tests at a local database. Library and Words show a red bar until then (`savedHtml`).

@@ -1,0 +1,3 @@
+DROP TABLE IF EXISTS vocab_words;
+DROP TABLE IF EXISTS vocab_sets;
+DROP FUNCTION IF EXISTS vocab_touch();

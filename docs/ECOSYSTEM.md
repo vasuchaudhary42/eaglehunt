@@ -99,6 +99,7 @@ Migrations are numbered up/down pairs (`00001_init`), run with `psql` from your 
 | `GET /api/me`, `PATCH /api/me` | the profile, its goal and target date |
 | `GET /api/sync?since=…` | everything changed since the last sync |
 | `POST /api/sync` | the device's changes |
+| `GET /api/vocab?v=` | every English word (`vocab_sets`, `vocab_words`), or `same` when `v` is the newest version; see `db/README.md` |
 | `GET /api/export` | all your data as JSON |
 | `GET /api/push/key`, `POST /api/push/subscribe`, `POST /api/push/unsubscribe`, `POST /api/push/test` | the daily reminder: the server's public key, turn on or off for this device, send a test now |
 | `POST /api/speech` | the English course's word check: a recording (base64) in, the words a speech model heard out, with a time for each word. Nothing is stored. It uses Cloudflare Workers AI (`ai` binding in `wrangler.jsonc`, model `@cf/openai/whisper-large-v3-turbo`) on the free daily allowance: 10,000 units a day, about 47 a minute of audio; over that it answers 429 and the page says so |
