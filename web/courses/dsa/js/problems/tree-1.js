@@ -1,6 +1,13 @@
 // Trees, part 1: return one thing and update another, pass the limits downward, level by level with a queue.
 // Rules are in .claude/skills/dsa-course/SKILL.md. Check with: node tools/check.js --file js/problems/tree-1.js
 (() => {
+// How every statement describes a tree given by its root.
+const ROOT = 'The root node. Every node has val, left and right. The examples write a tree level by level, from left to right, with null for a missing child. Nothing is written below a missing child, and nulls at the end are left out.';
+// For `fits`: a well-formed level-order list with min to max nodes, whole values from lo to hi, and no value below a missing node.
+const isTree = (lv, min, max, lo, hi) => {
+  const vals = lv.filter(v => v !== null); let n = 0; const go = t => { if (t) { n++; go(t.left); go(t.right); } }; go(DSA.tree.from(lv));
+  return n === vals.length && n >= min && n <= max && vals.every(v => Number.isInteger(v) && v >= lo && v <= hi);
+};
 const cap = t => t[0].toUpperCase() + t.slice(1);
 const inf = x => (x === Infinity ? '∞' : x === -Infinity ? '−∞' : String(x));
 // A name for the node at index i that cannot be confused when a value appears twice in the tree.
@@ -22,6 +29,22 @@ const withParents = root => { const out = []; const go = (n, parent) => { if (!n
 // ---- Problems that reuse an existing animation: text only, the code comes from the animation.
 DSA.problem({
   num: 543, anim: 'diam',
+  full: {
+    text: [
+      'You get the root of a binary tree. Take any two of its nodes. There is exactly one way to walk from one to the other along the links without visiting a node twice. That walk is the path between them.',
+      'The length of a path is the number of links on it, not the number of nodes. Return the length of the longest path in the tree.',
+      'The longest path may pass through the root, but it does not have to. It can also lie completely inside one side of the tree. In a tree with a single node there is no link to walk, so the answer is 0.',
+    ],
+    input: [['root', 'TreeNode', ROOT]],
+    output: ['number', 'the number of links on the longest path between two nodes'],
+    limits: ['1 ≤ number of nodes ≤ 10⁴', '−100 ≤ value of a node ≤ 100'],
+    fits: d => isTree(d.lv, 1, 1e4, -100, 100),
+    notes: [
+      'The path 4 → 2 → 1 → 3 has 3 links. The path from 5 to 3 is just as long, and no path is longer.',
+      'The longest path is 7 → 5 → 3 → 2 → 4 → 6 with 5 links. It turns at node 2 and never touches the root.',
+      'The tree is one chain. The path 1 → 2 → 3 uses both links.',
+    ],
+  },
   ask: 'Return the length of the longest path between any two nodes of a binary tree. The length is the number of edges. The path does not have to pass through the root.',
   signals: ['The best path may bend at any node and use both of its sides.', 'A parent can continue a path from a child on one side only.'],
   hints: ['Pick one node as the highest point of a path. How long can the path be on each side of it?', 'On each side the path can go down as far as the height of that side. So the longest path that bends here is left height plus right height.', 'Write a function that returns the height of a node. Before it returns, compare left height + right height with a shared best value.'],
@@ -35,6 +58,22 @@ DSA.problem({
 });
 DSA.problem({
   num: 98, anim: 'isbst',
+  full: {
+    text: [
+      'You get the root of a binary tree. Decide whether it is a valid binary search tree. It is valid when these rules hold at every node:',
+      ['Every value in its left subtree is smaller than the value of the node.', 'Every value in its right subtree is larger than the value of the node.'],
+      'The rules are about whole subtrees, not only about the two children. Equal values are not allowed: a value that appears twice makes the tree invalid. A tree with one node is valid.',
+    ],
+    input: [['root', 'TreeNode', ROOT]],
+    output: ['boolean', 'true if the tree is a valid binary search tree, otherwise false'],
+    limits: ['1 ≤ number of nodes ≤ 10⁴', '−2³¹ ≤ value of a node ≤ 2³¹ − 1'],
+    fits: d => isTree(d.lv, 1, 1e4, -(2 ** 31), 2 ** 31 - 1),
+    notes: [
+      'Left of 5 stand 3, 1 and 4, all smaller. Right of 5 stand 8, 7 and 9, all larger. Nodes 3 and 8 keep the rules with their own children too.',
+      'Node 4 is in the right subtree of 5, but 4 is smaller than 5. The tree is not valid.',
+      'Node 6 is smaller than its parent 15, which is fine. But 6 is also in the right subtree of 10, where every value must be larger than 10.',
+    ],
+  },
   ask: 'Decide whether a binary tree is a valid binary search tree. Every value in the left subtree of a node must be smaller than the node, and every value in the right subtree must be larger.',
   signals: ['A rule about a node depends on all nodes above it, not only on its parent.', 'Each step down makes the allowed range of values smaller.'],
   hints: ['Is it enough to compare each node with its two children? Try a small tree where a grandchild breaks the rule.', 'Each node has a range of allowed values. Going left lowers the upper limit. Going right raises the lower limit.', 'Pass lo and hi down with each call. A value that is not strictly between lo and hi makes the tree invalid. The left child gets hi = the node value, the right child gets lo = the node value.'],
@@ -48,6 +87,22 @@ DSA.problem({
 });
 DSA.problem({
   num: 102, anim: 'level',
+  full: {
+    text: [
+      'You get the root of a binary tree. The root is on the first level, its children are on the second level, their children are on the third level, and so on.',
+      'Return the values of the tree grouped by level. The result holds one inner list for each level, from the top level to the bottom level. Inside a list, the values stand in the order in which the nodes appear from left to right.',
+      'Missing children leave no trace in the result. For an empty tree, return an empty list.',
+    ],
+    input: [['root', 'TreeNode or null', ROOT + ' An empty tree is null, written as [].']],
+    output: ['number[][]', 'one list of values per level, from top to bottom'],
+    limits: ['0 ≤ number of nodes ≤ 2000', '−1000 ≤ value of a node ≤ 1000'],
+    fits: d => isTree(d.lv, 0, 2000, -1000, 1000),
+    notes: [
+      'The first level has only 3. Below it are 9 and 20. Node 9 has no children, so the last level holds the children of 20: 15 and 7.',
+      'The third level has 4 and 5 under node 2 and 6 under node 3. The only node on the fourth level is 7, the left child of 4.',
+      'The tree has no nodes, so it has no levels. The result is an empty list, not a list that holds an empty list.',
+    ],
+  },
   ask: 'Return the values of a binary tree level by level, from top to bottom. Each level is one list, read from left to right.',
   signals: ['The answer is grouped by depth.', 'Nodes closer to the root must be handled before deeper ones: breadth-first search.'],
   hints: ['A depth-first walk dives down one branch. Which data structure lets you finish one whole level first?', 'Keep the nodes of the current level together. Their children, taken in order, are exactly the next level.', 'Start with a list holding the root. Record the values of the list, build a new list from all the children, and repeat until the list is empty.'],
@@ -63,6 +118,22 @@ DSA.problem({
 // ---- Problems with their own code and animation.
 DSA.problem({
   num: 110,
+  full: {
+    text: [
+      'You get the root of a binary tree. The height of a tree is the number of nodes on its longest way down from the top node to a leaf. An empty tree has height 0.',
+      'A node is balanced when the heights of its left subtree and its right subtree differ by at most 1. A missing child counts as an empty tree.',
+      'Decide whether every node of the tree is balanced. One node that breaks the rule is enough to make the answer false, wherever it stands. An empty tree is balanced.',
+    ],
+    input: [['root', 'TreeNode or null', ROOT + ' An empty tree is null, written as [].']],
+    output: ['boolean', 'true if every node is balanced, otherwise false'],
+    limits: ['0 ≤ number of nodes ≤ 5000', '−10⁴ ≤ value of a node ≤ 10⁴'],
+    fits: d => isTree(d.lv, 0, 5000, -1e4, 1e4),
+    notes: [
+      'At the root, the left side has height 1 and the right side has height 2. The difference is 1, which is allowed. At every other node both sides are equally high.',
+      'At the root, the left side has height 3 and the right side has height 1. They differ by 2, so the answer is false.',
+      'Both sides of the root have height 3, so the root is balanced. But node 2 has a left side of height 2 and nothing on its right, a difference of 2. Node 3 breaks the rule as well.',
+    ],
+  },
   ask: 'Decide whether a binary tree is height-balanced. That means: at every node, the heights of the left and right subtrees differ by at most 1.',
   signals: ['A rule must hold at every node, and it needs the heights of both sides.', 'The parent needs one value from a child, but the final answer is a different value.'],
   hints: ['To test one node you need two heights. Who can give you those heights cheaply?', 'A function that computes the height already visits every node, and it knows the heights of both sides there. So the test can be done inside that function.', 'Write height so that it returns the height. Before it returns, compare the two side heights and set a shared flag to false if they differ by more than 1.'],
@@ -118,6 +189,22 @@ DSA.problem({
 
 DSA.problem({
   num: 124,
+  full: {
+    text: [
+      'You get the root of a binary tree. Its values can be negative. A path is a row of nodes in which each node is linked to the next one, as parent and child in either direction. No node appears twice in a path.',
+      'A path may start and end anywhere. It does not have to touch the root or a leaf. It may go up to a node and then down the other side. A single node is a path too, but a path without nodes is not allowed.',
+      'The sum of a path is the sum of the values of its nodes. Return the largest sum that any path of the tree has. If all values are negative, the answer is negative.',
+    ],
+    input: [['root', 'TreeNode', ROOT]],
+    output: ['number', 'the largest path sum'],
+    limits: ['1 ≤ number of nodes ≤ 3 × 10⁴', '−1000 ≤ value of a node ≤ 1000'],
+    fits: d => isTree(d.lv, 1, 3e4, -1000, 1000),
+    notes: [
+      'The path 15 → 20 → 7 has the sum 42. Going on from 20 over the root to 9 would mean leaving out 7 and adding −10, which gives less.',
+      'The path 2 → 1 → 3 uses all three nodes: 2 + 1 + 3 = 6.',
+      'The path 5 → 4 has the sum 9. Going on to −2 or to −8 makes the sum smaller, and the 3 below −8 is too small to make up for it.',
+    ],
+  },
   ask: 'A path in a binary tree follows edges and uses each node at most once. It may start and end at any node. Return the largest sum of node values that a path can have. The path needs at least one node.',
   signals: ['The best path may bend at any node and use both of its sides.', 'Values can be negative, so a longer path is not always better.'],
   hints: ['Every path has one highest node. If you fix that node, what is the best the path can do on each side?', 'On each side the path goes only downward. Take the best downward sum of that side, or nothing at all if that sum is negative.', 'Write gain so that it returns the best downward sum from a node. Before it returns, update a shared best with node value + left gain + right gain.'],
@@ -190,6 +277,22 @@ DSA.problem({
 
 DSA.problem({
   num: 1448,
+  full: {
+    text: [
+      'You get the root of a binary tree. For every node, look at the path that leads from the root down to it. A node is good when no value on that path is larger than its own value.',
+      'Equal values do no harm: a node that is as large as the largest value above it is still good. The root has nothing above it, so it is always good. Nodes beside or below a node play no part.',
+      'Return how many good nodes the tree has.',
+    ],
+    input: [['root', 'TreeNode', ROOT]],
+    output: ['number', 'the number of good nodes, including the root'],
+    limits: ['1 ≤ number of nodes ≤ 10⁵', '−10⁴ ≤ value of a node ≤ 10⁴'],
+    fits: d => isTree(d.lv, 1, 1e5, -1e4, 1e4),
+    notes: [
+      'Good are the root 3, the 4, the 5 below it, and the lower 3, whose path is 3, 1, 3. Both nodes with value 1 have a larger value above them.',
+      'Good are both nodes with value 3 and the 4. The path to node 2 is 3, 3, 2, so larger values stand above it.',
+      'Good are the root 2, the 4 under it, the 10 and the 8. The path to the lowest 4 is 2, 4, 8, 4, and 8 is larger than 4.',
+    ],
+  },
   ask: 'A node of a binary tree is called good if no node on the path from the root to it has a larger value. Count the good nodes. The root is always good.',
   signals: ['Whether a node counts depends on the nodes above it, not on the nodes below it.', 'Everything a node must know about its path fits in one number.'],
   hints: ['To judge one node, what do you need to know about the path above it? Do you need the whole path?', 'Only the biggest value on the path matters. A node is good when its value is at least that big.', 'Pass the biggest value so far down with each call. Count the node if its value is not smaller. Give both children the larger of the two numbers.'],
@@ -244,6 +347,23 @@ DSA.problem({
 
 DSA.problem({
   num: 103,
+  full: {
+    text: [
+      'You get the root of a binary tree. Return its values grouped by level, one inner list per level, from the top level to the bottom level.',
+      'The reading direction changes from level to level:',
+      ['The first level, the root, is read from left to right.', 'The second level is read from right to left.', 'The third level is read from left to right again, and so on.'],
+      'Only the order inside each list changes. The levels themselves stay in order from top to bottom. For an empty tree, return an empty list.',
+    ],
+    input: [['root', 'TreeNode or null', ROOT + ' An empty tree is null, written as [].']],
+    output: ['number[][]', 'one list of values per level, with alternating direction'],
+    limits: ['0 ≤ number of nodes ≤ 2000', '−100 ≤ value of a node ≤ 100'],
+    fits: d => isTree(d.lv, 0, 2000, -100, 100),
+    notes: [
+      'The second level is 9, 20 from left to right. It is read backward, so its list is [20, 9]. The third level is read forward again: [15, 7].',
+      'The levels are 1, then 2 and 3, then 4 to 7, then 8. Only the second list is turned around here. The fourth level is also read from right to left, but it has a single value.',
+      'The second level has only node 2, so reading it from right to left changes nothing. The third level is read from left to right: [3, 4].',
+    ],
+  },
   ask: 'Return the values of a binary tree level by level. Read the first level from left to right, the next from right to left, and keep changing direction at every level.',
   signals: ['The answer is grouped by depth: a level order walk.', 'Only the way a level is written changes. The way the tree is walked does not.'],
   hints: ['You already know how to get each level from left to right. What is the smallest change that gives the zigzag?', 'Walk the tree exactly as in a plain level order. Only the values of every second level are written in reverse.', 'Keep a flag that says left to right. For each level, take its values, reverse them if the flag is false, and flip the flag. Always collect the children from left to right.'],

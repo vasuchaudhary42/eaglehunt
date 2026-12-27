@@ -1,6 +1,20 @@
 // Trees and binary search trees, part 3: level sums, lowest common ancestor, in-order on a BST, building from traversals.
 // Rules are in .claude/skills/dsa-course/SKILL.md. Check with: node tools/check.js --file js/problems/tree-3.js
 (() => {
+// How every statement describes a tree given by its root.
+const ROOT = 'The root node. Every node has val, left and right. The examples write a tree level by level, from left to right, with null for a missing child. Nothing is written below a missing child, and nulls at the end are left out.';
+// For `fits`: a well-formed level-order list with min to max nodes, whole values from lo to hi, and no value below a missing node.
+const isTree = (lv, min, max, lo, hi) => {
+  const vals = lv.filter(v => v !== null); let n = 0; const go = t => { if (t) { n++; go(t.left); go(t.right); } }; go(DSA.tree.from(lv));
+  return n === vals.length && n >= min && n <= max && vals.every(v => Number.isInteger(v) && v >= lo && v <= hi);
+};
+// For `fits`: every value lies strictly between the limits that its ancestors set.
+const isBST = lv => { const go = (t, lo, hi) => !t || (t.val > lo && t.val < hi && go(t.left, lo, t.val) && go(t.right, t.val, hi)); return go(DSA.tree.from(lv), -Infinity, Infinity); };
+// For `fits`: `order` (preorder when pre is true, else postorder) and `ino` hold the same different values and belong to one tree.
+const fromLists = (order, ino, pre) => {
+  const fits = (o, i) => { if (!o.length) return true; const root = pre ? o[0] : o[o.length - 1], rest = pre ? o.slice(1) : o.slice(0, -1), m = i.indexOf(root); return m >= 0 && fits(rest.slice(0, m), i.slice(0, m)) && fits(rest.slice(m), i.slice(m + 1)); };
+  return order.length >= 1 && order.length <= 3000 && ino.length === order.length && new Set(ino).size === ino.length && ino.every(v => Number.isInteger(v) && Math.abs(v) <= 3000) && fits(order, ino);
+};
 const rnd = n => Math.floor(Math.random() * n);
 const shuffle = a => { const b = a.slice(); for (let i = b.length - 1; i > 0; i--) { const j = rnd(i + 1); [b[i], b[j]] = [b[j], b[i]]; } return b; };
 // n different values from 1..max, in random order.
@@ -20,6 +34,22 @@ const inf = v => (v === Infinity ? '∞' : v === -Infinity ? '−∞' : v);
 // ---- Level by level with a queue
 DSA.problem({
   num: 1161,
+  full: {
+    text: [
+      'You get the root of a binary tree. The levels are numbered from the top, starting at 1: the root is on level 1, its children are on level 2, and so on.',
+      'The sum of a level is the sum of the values of all nodes on it. Values can be negative, so a sum can be negative too.',
+      'Return the number of the level with the largest sum. Return the level number, not the sum. If several levels share the largest sum, return the smallest of their numbers, the level closest to the root.',
+    ],
+    input: [['root', 'TreeNode', ROOT]],
+    output: ['number', 'the number of the level with the largest sum, counted from 1'],
+    limits: ['1 ≤ number of nodes ≤ 10⁴', '−10⁵ ≤ value of a node ≤ 10⁵'],
+    fits: d => isTree(d.lv, 1, 1e4, -1e5, 1e5),
+    notes: [
+      'The level sums are 1, then 7 + 0 = 7, then 7 + (−8) = −1. The largest is 7, on level 2.',
+      'The first three levels all have the sum 5: 5, then 2 + 3, then 4 + 1. Level 4 has −6. The tie goes to the smallest number, level 1.',
+      'The sums are −3, then −1 + (−2) = −3, then 4. Level 3 has the largest sum.',
+    ],
+  },
   ask: 'The root of a binary tree is level 1, its children are level 2, and so on. Add up the values on each level. Return the level with the largest sum. If two levels tie, return the smaller level number.',
   signals: ['The question is about whole levels, not about paths or subtrees.', 'You need one number for each level: here, the sum of its values.'],
   hints: ['Which traversal meets all nodes of level 1, then all of level 2, then all of level 3?', 'Keep one whole level in a list. Walk it to get its sum and to collect the children, which form the next level.', 'Compare each level sum with the best sum so far. Replace the best only when the new sum is strictly larger, so the first level wins a tie.'],
@@ -90,6 +120,22 @@ DSA.problem({
 // ---- Lowest common ancestor
 DSA.problem({
   num: 235,
+  full: {
+    text: [
+      'You get the root of a binary search tree and two different nodes of it, p and q. In a binary search tree, everything in the left subtree of a node is smaller than the node, and everything in its right subtree is larger.',
+      'A node is an ancestor of p if you can reach p from it by going only downward. Here a node also counts as an ancestor of itself.',
+      'Return the lowest common ancestor of p and q: the node furthest from the root that is an ancestor of both. It can be p or q itself, when one of them lies below the other. Both nodes are promised to be in the tree, and p can be smaller or larger than q.',
+    ],
+    input: [['root', 'TreeNode', ROOT], ['p', 'TreeNode', 'the first node; the examples name it by its value'], ['q', 'TreeNode', 'the second node, different from p']],
+    output: ['TreeNode', 'the lowest common ancestor; the examples show its value'],
+    limits: ['2 ≤ number of nodes ≤ 10⁵', '−10⁹ ≤ value of a node ≤ 10⁹', 'All values are different, and the tree is a valid binary search tree.', 'p and q are two different nodes of the tree.'],
+    fits: d => isTree(d.lv, 2, 1e5, -1e9, 1e9) && isBST(d.lv) && d.p !== d.q && d.p !== null && d.q !== null && d.lv.includes(d.p) && d.lv.includes(d.q),
+    notes: [
+      'Nodes 12 and 15 are the children of 14. The nodes 10, 16, 8 and 20 are above both as well, but 14 is the lowest.',
+      'Node 2 is the left child of the root and 8 is the right child. The only node above both is 6.',
+      'Node 5 lies below node 2: the way down is 2, 4, 5. A node is an ancestor of itself, so the answer is 2.',
+    ],
+  },
   ask: 'In a binary search tree, find the lowest node that has both p and q below it. A node also counts as below itself. Both p and q are in the tree.',
   signals: ['The tree is a binary search tree, so one comparison tells you which side a value is on.', 'Two nodes are given and you need the place where their paths from the root separate.'],
   hints: ['In a search tree, how can you tell on which side of a node p lies without looking at that side?', 'If p and q are both smaller than the node, both are in its left subtree. The answer must be there too.', 'Walk down from the root. Go left if both are smaller, go right if both are larger. Otherwise stop: this node is the answer.'],
@@ -149,6 +195,23 @@ DSA.problem({
 
 DSA.problem({
   num: 236, anim: 'lca',
+  full: {
+    text: [
+      'You get the root of a binary tree and two different nodes of it, p and q. The values are in no special order.',
+      'A node is an ancestor of p if you can reach p from it by going only downward. Here a node also counts as an ancestor of itself.',
+      'Return the lowest common ancestor of p and q: the node furthest from the root that is an ancestor of both. It can be p or q itself, when one of them lies below the other. Both nodes are promised to be in the tree. Nodes have no link to their parent.',
+    ],
+    input: [['root', 'TreeNode', ROOT], ['p', 'TreeNode', 'the first node; the examples name it by its value'], ['q', 'TreeNode', 'the second node, different from p']],
+    output: ['TreeNode', 'the lowest common ancestor; the examples show its value'],
+    limits: ['2 ≤ number of nodes ≤ 10⁵', '−10⁹ ≤ value of a node ≤ 10⁹', 'All values are different.', 'p and q are two different nodes of the tree.'],
+    // p and q are the places of the two nodes, counted level by level.
+    fits: d => { const v = d.lv.filter(x => x !== null); return isTree(d.lv, 2, 1e5, -1e9, 1e9) && new Set(v).size === v.length && d.p !== d.q && [d.p, d.q].every(k => Number.isInteger(k) && k >= 0 && k < v.length); },
+    notes: [
+      'Node 6 is the left child of 5. Node 7 is below 2, which is the right child of 5. So 5 is above both. The root 3 is too, but it is higher.',
+      'Node 4 is below node 5: the way down is 5, 2, 4. A node is an ancestor of itself, so the answer is 5.',
+      'Nodes 5 and 1 are the two children of the root. Only the root 3 is above both.',
+    ],
+  },
   ask: 'In a binary tree with no special order, find the lowest node that has both p and q below it. A node counts as below itself. Both nodes are in the tree.',
   signals: ['Two nodes of a plain binary tree, and you need the deepest node above both.', 'There is no order and no parent pointer, so the answer must come back up from the subtrees.'],
   hints: ['Stand at one node. What do you need to know about its left side and its right side to decide if it is the answer?', 'Let every subtree report one thing: a node if it holds p or q, or nothing. If both sides report a node, they split here.', 'Return the node itself if it is null, p or q. Otherwise ask both children. Two results: return this node. One result: pass it up.'],
@@ -164,6 +227,21 @@ DSA.problem({
 // ---- In-order means sorted
 DSA.problem({
   num: 173,
+  full: {
+    text: [
+      'Build an iterator over a binary search tree. In such a tree, everything in the left subtree of a node is smaller than the node, and everything in its right subtree is larger.',
+      'The iterator hands out the values of the tree one by one, from the smallest to the largest. Each value is handed out exactly once.',
+      'Required cost: next and hasNext take O(1) time on average over many calls. The iterator may use O(h) memory, where h is the height of the tree. So it must not store all values.',
+    ],
+    methods: [['BSTIterator(root)', 'The constructor. It gets the root of the tree, or null for an empty tree. The iterator starts before the smallest value. The examples write the tree level by level, with null for a missing child.'], ['next()', 'Moves to the next larger value and returns it. The first call returns the smallest value. It is called only when a value is left.'], ['hasNext()', 'Returns true if at least one value has not been handed out yet, otherwise false. It does not move the iterator.']],
+    limits: ['0 ≤ number of nodes ≤ 10⁵', '0 ≤ value of a node ≤ 10⁶', 'All values are different, and the tree is a valid binary search tree.', 'At most 10⁵ calls to next and hasNext.', 'next is never called when no value is left.'],
+    fits: d => isTree(d.init[0], 0, 1e5, 0, 1e6) && isBST(d.init[0]) && d.ops.length <= 1e5 && d.ops.every(o => o[0] === 'next' || o[0] === 'hasNext') && d.ops.filter(o => o[0] === 'next').length <= d.init[0].filter(x => x !== null).length,
+    notes: [
+      'The values in rising order are 3, 7, 9, 15, 20, and next returns them in this order. After 20 nothing is left, so the last hasNext returns false.',
+      'The first four calls to next return 1, 2, 3 and 4. Now 5 and 8 are left, so hasNext returns true, and the next value is 5.',
+      'Before the first call to next, all three values are left, so hasNext returns true. After 4, 5 and 6 are handed out, it returns false.',
+    ],
+  },
   ask: 'Build an iterator over a binary search tree. Each call to next returns the next smallest value. hasNext says if a value is left. Use memory for about one root-to-leaf path only, not for all values.',
   signals: ['Values of a search tree are wanted in sorted order, one at a time.', 'The memory limit is the height of the tree, so you cannot copy all values into an array first.'],
   hints: ['An in-order walk gives the values in sorted order. How can you pause that walk after every value?', 'A recursive walk remembers the nodes it will come back to. Keep those nodes on your own stack instead.', 'Push the root and then every left child on the way down. For next, pop a node, then push its right child and all left children below that. Return the popped value.'],
@@ -250,6 +328,22 @@ DSA.problem({
 
 DSA.problem({
   num: 230, anim: 'kth',
+  full: {
+    text: [
+      'You get the root of a binary search tree and a whole number k. In a binary search tree, everything in the left subtree of a node is smaller than the node, and everything in its right subtree is larger.',
+      'Imagine all values of the tree written in a row from the smallest to the largest. Return the value at place k of this row.',
+      'Places are counted from 1: k = 1 asks for the smallest value, and k equal to the number of nodes asks for the largest. k is promised to be a valid place.',
+    ],
+    input: [['root', 'TreeNode', ROOT], ['k', 'number', 'the place in the sorted row, counted from 1']],
+    output: ['number', 'the k-th smallest value of the tree'],
+    limits: ['1 ≤ k ≤ number of nodes ≤ 10⁴', '0 ≤ value of a node ≤ 10⁴', 'All values are different, and the tree is a valid binary search tree.'],
+    fits: d => isTree(d.lv, 1, 1e4, 0, 1e4) && isBST(d.lv) && Number.isInteger(d.k) && d.k >= 1 && d.k <= d.lv.filter(x => x !== null).length,
+    notes: [
+      'The sorted row is 1, 2, 3, 4, 5, 6. At place 3 stands the value 3.',
+      'The sorted row is 1, 2, 3, 4, 5, 6, 7, 8, 9. At place 5 stands the value 5.',
+      'k = 1 asks for the smallest value. The sorted row is 1, 2, 3, 4, so the answer is 1.',
+    ],
+  },
   ask: 'Return the k-th smallest value of a binary search tree. k starts at 1, so k = 1 means the smallest value.',
   signals: ['A search tree and a question about rank or sorted position.', 'You need only the first k values in sorted order, not all of them.'],
   hints: ['In which order does an in-order walk visit the values of a search tree?', 'In sorted order. So count the nodes as you visit them and stop at number k.', 'Use a stack. Push nodes while going left. Pop one node: that is the next value. Subtract 1 from k. At 0 return it, otherwise go to its right child.'],
@@ -264,6 +358,22 @@ DSA.problem({
 
 DSA.problem({
   num: 530,
+  full: {
+    text: [
+      'You get the root of a binary search tree with at least two nodes. In a binary search tree, everything in the left subtree of a node is smaller than the node, and everything in its right subtree is larger.',
+      'Take any two different nodes and subtract the smaller value from the larger one. This gives the difference of the pair. The two nodes do not have to be linked: they can stand anywhere in the tree.',
+      'Return the smallest difference that any pair has.',
+    ],
+    input: [['root', 'TreeNode', ROOT]],
+    output: ['number', 'the smallest difference between the values of two different nodes'],
+    limits: ['2 ≤ number of nodes ≤ 10⁴', '0 ≤ value of a node ≤ 10⁵', 'All values are different, and the tree is a valid binary search tree.'],
+    fits: d => isTree(d.lv, 2, 1e4, 0, 1e5) && isBST(d.lv),
+    notes: [
+      'The values are 1, 4, 9, 10, 14 and 20. The closest pair is 9 and 10, with the difference 1. These two nodes are not parent and child.',
+      'The values are 1, 2, 3, 4 and 6. Several pairs, such as 1 and 2, differ by 1. Different values cannot be closer than that.',
+      'The pairs give 12 − 1 = 11, 8 − 1 = 7 and 12 − 8 = 4. The smallest is 4.',
+    ],
+  },
   ask: 'Given a binary search tree with at least two nodes, return the smallest difference between the values of any two different nodes.',
   signals: ['A search tree and a question about values that are close to each other.', 'In sorted order, the two closest values are always neighbours.'],
   hints: ['If the values were in a sorted array, which pairs would you need to compare?', 'Only neighbours. An in-order walk of a search tree visits the values in sorted order, so each node needs only the value visited just before it.', 'Walk in-order and keep prev, the last visited value. At each node, compare its value minus prev with the best. Then set prev to this value.'],
@@ -326,6 +436,22 @@ DSA.problem({
 // ---- Build a tree from traversals
 DSA.problem({
   num: 105, anim: 'build',
+  full: {
+    text: [
+      'You get two lists that were made from the same binary tree. Each list holds every value of the tree once:',
+      ['preorder writes a node first, then its whole left subtree, then its whole right subtree;', 'inorder writes the whole left subtree first, then the node, then its whole right subtree.'],
+      'The same rule is used inside every subtree. Build the tree that gives these two lists and return its root. All values are different, so exactly one tree fits.',
+    ],
+    input: [['preorder', 'number[]', 'the values in the order node, left, right'], ['inorder', 'number[]', 'the values of the same tree in the order left, node, right']],
+    output: ['TreeNode', 'the root of the tree. The examples write it level by level from left to right, with null for a missing child'],
+    limits: ['1 ≤ preorder.length ≤ 3000', 'inorder.length = preorder.length', '−3000 ≤ value ≤ 3000', 'All values are different.', 'Both lists come from the same binary tree.'],
+    fits: d => fromLists(d.pre, d.ino, true),
+    notes: [
+      'In the tree, 3 is the root, 9 is its left child, and 20 is its right child with the children 15 and 7. Node, left, right gives 3, 9, 20, 15, 7. Left, node, right gives 9, 3, 15, 20, 7.',
+      'Node 2 with its children 4 and 5 is the left side of 1. Node 3 is the right side and has only a right child, 6. Written in the two orders, this tree gives exactly the two lists.',
+      'Both lists are equal, so no node has anything on its left. The tree is a chain that goes only to the right.',
+    ],
+  },
   ask: 'You get the preorder and the inorder list of the same binary tree. All values are different. Build the tree and return its root.',
   signals: ['Two traversal lists of one tree, and the tree itself is asked for.', 'One list tells you the root first. The other list tells you what is left and right of a root.'],
   hints: ['Which value in the preorder list do you know for sure is the root of the whole tree?', 'The first one. Find it in the inorder list: everything before it is the left subtree, everything after it is the right subtree.', 'Recurse on a range of inorder. Take the next unused preorder value as the root, split the range at its position, build left first, then right.'],
@@ -340,6 +466,22 @@ DSA.problem({
 
 DSA.problem({
   num: 106,
+  full: {
+    text: [
+      'You get two lists that were made from the same binary tree. Each list holds every value of the tree once:',
+      ['inorder writes the whole left subtree first, then the node, then its whole right subtree;', 'postorder writes the whole left subtree first, then the whole right subtree, and the node last.'],
+      'The same rule is used inside every subtree. Build the tree that gives these two lists and return its root. All values are different, so exactly one tree fits.',
+    ],
+    input: [['inorder', 'number[]', 'the values in the order left, node, right'], ['postorder', 'number[]', 'the values of the same tree in the order left, right, node']],
+    output: ['TreeNode', 'the root of the tree. The examples write it level by level from left to right, with null for a missing child'],
+    limits: ['1 ≤ inorder.length ≤ 3000', 'postorder.length = inorder.length', '−3000 ≤ value ≤ 3000', 'All values are different.', 'Both lists come from the same binary tree.'],
+    fits: d => fromLists(d.postorder, d.inorder, false),
+    notes: [
+      'In the tree, 3 is the root, 9 is its left child, and 20 is its right child with the children 15 and 7. Left, node, right gives 9, 3, 15, 20, 7. Left, right, node gives 9, 15, 7, 20, 3.',
+      'Node 2 with its children 4 and 5 is the left side of 1. Node 3 is the right side and has only a left child, 6. Written in the two orders, this tree gives exactly the two lists.',
+      'The tree is a chain that goes only to the right: 1, then 2, then 3. With nothing on any left side, inorder is 1, 2, 3 and postorder is 3, 2, 1.',
+    ],
+  },
   ask: 'You get the inorder and the postorder list of the same binary tree. All values are different. Build the tree and return its root.',
   signals: ['Two traversal lists of one tree, and the tree itself is asked for.', 'Postorder puts every root after its two subtrees, so roots are found from the end.'],
   hints: ['Where in the postorder list is the root of the whole tree?', 'It is the last value. Find it in inorder to split the rest into left and right. Just before the root, postorder holds the whole right subtree.', 'Read postorder from the end. Each value is the root of the inorder range being built. Split the range at its position. Build the right child first, then the left.'],

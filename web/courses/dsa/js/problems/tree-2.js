@@ -1,6 +1,15 @@
 // Trees, part 2: one level at a time with a queue (one array per level).
 // Rules are in .claude/skills/dsa-course/SKILL.md. Check with: node tools/check.js --file js/problems/tree-2.js
 (() => {
+// How every statement describes a tree given by its root.
+const ROOT = 'The root node. Every node has val, left and right. The examples write a tree level by level, from left to right, with null for a missing child. Nothing is written below a missing child, and nulls at the end are left out.';
+// For `fits`: a well-formed level-order list with min to max nodes, whole values from lo to hi, and no value below a missing node.
+const isTree = (lv, min, max, lo, hi) => {
+  const vals = lv.filter(v => v !== null); let n = 0; const go = t => { if (t) { n++; go(t.left); go(t.right); } }; go(DSA.tree.from(lv));
+  return n === vals.length && n >= min && n <= max && vals.every(v => Number.isInteger(v) && v >= lo && v <= hi);
+};
+// For `fits`: the largest level width, with big whole numbers, because places double on every level.
+const widest = lv => { const ends = []; const go = (t, d, p) => { if (!t) return; ends[d] = ends[d] ? [p < ends[d][0] ? p : ends[d][0], p > ends[d][1] ? p : ends[d][1]] : [p, p]; go(t.left, d + 1, 2n * p); go(t.right, d + 1, 2n * p + 1n); }; go(DSA.tree.from(lv), 0, 0n); return ends.reduce((b, [a, z]) => (z - a + 1n > b ? z - a + 1n : b), 0n); };
 // Wrong answers for a Predict question: all different, and none equal to the right one.
 const others = (right, list) => { const out = [...new Set(list)].filter(x => x !== right).slice(0, 2); return out.length ? out : ['Nothing happens']; };
 const plural = (n, word) => `${n} ${word}${n === 1 ? '' : 's'}`;
@@ -12,6 +21,22 @@ const randTree = (lo, hi) => ({ lv: randLevel(1 + Math.floor(Math.random() * 9),
 
 DSA.problem({
   num: 117,
+  full: {
+    text: [
+      'You get the root of a binary tree. Besides left and right, every node has a third pointer called next. At the start, every next is null.',
+      'Set next in all nodes. It must point at the closest node to the right on the same level. That node can have a different parent, and there can be missing nodes in between: they are skipped. The last node of a level has nothing to its right, so its next stays null.',
+      'Only the next pointers change. The shape and the values of the tree stay as they are. An empty tree stays empty.',
+    ],
+    input: [['root', 'Node or null', ROOT + ' An empty tree is null, written as [].']],
+    output: ['Node or null', 'the same root. The examples show each level by following next from its first node, and # marks the null at the end of the level'],
+    limits: ['0 ≤ number of nodes ≤ 6000', '−100 ≤ value of a node ≤ 100'],
+    fits: d => isTree(d.lv, 0, 6000, -100, 100),
+    notes: [
+      'Node 2 points at 3. On the last level, 4 points at 5. Node 3 has no left child, so 5 points across the gap at 7. Nodes 1, 3 and 7 are the last of their levels.',
+      'On the last level only 4 and 5 exist. They have different parents, and two places between them are empty. Still, 5 is the closest node to the right of 4.',
+      'Node 2 is alone on its level, so its next is null. Below it, 8 points at 9.',
+    ],
+  },
   ask: 'Every node of a binary tree has an extra pointer called next. Make it point at the node directly to its right on the same level, or at null if there is none. Children can be missing anywhere.',
   signals: ['Nodes must be joined with their neighbours on the same level.', 'The tree has gaps, so the right neighbour can belong to a different parent far away.'],
   hints: ['A node and its right neighbour can have different parents. In which order must you visit the nodes so that neighbours come one after the other?', 'Visit the tree one level at a time, from left to right. Inside one level, each node comes right before its neighbour.', 'Keep one array per level. Point each node at the one after it in the array, and the last node at null. Collect the children as the next level.'],
@@ -81,6 +106,22 @@ DSA.problem({
 
 DSA.problem({
   num: 199,
+  full: {
+    text: [
+      'You get the root of a binary tree. Imagine that you stand to the right of the tree and look at it from the side. On every level, the node furthest to the right hides all other nodes of that level, so you see exactly one node per level.',
+      'Return the values of the nodes you see, from the top level to the bottom level.',
+      'The visible node of a level can be a left child, or stand in the left half of the tree. This happens when nothing stands further right on its level. For an empty tree, return an empty list.',
+    ],
+    input: [['root', 'TreeNode or null', ROOT + ' An empty tree is null, written as [].']],
+    output: ['number[]', 'one value per level, from top to bottom'],
+    limits: ['0 ≤ number of nodes ≤ 100', '−100 ≤ value of a node ≤ 100'],
+    fits: d => isTree(d.lv, 0, 100, -100, 100),
+    notes: [
+      'Node 3 hides 2 on the second level. On the third level, 4 hides 5. So you see 1, 3 and 4.',
+      'Node 3 hides 2, but 3 has no children. On the levels below it only 4 and then 5 exist, so both are visible although they are in the left half.',
+      'Each level has one node, so both nodes are visible.',
+    ],
+  },
   ask: 'Stand on the right side of a binary tree and look at it. Return the values of the nodes you can see, from top to bottom.',
   signals: ['The answer has exactly one value per level of the tree.', 'The value wanted is at one end of each level, here the right end.'],
   hints: ['How many nodes can you see on one level? Which nodes of that level are hidden, and by what?', 'On each level only the node furthest to the right is visible. It is not always a right child: a left part can be deeper.', 'Go level by level with one array per level, filled left to right. Add the last value of each array to the answer.'],
@@ -137,6 +178,22 @@ DSA.problem({
 
 DSA.problem({
   num: 637,
+  full: {
+    text: [
+      'You get the root of a binary tree. For each level of the tree, work out the average of its values. Add up the values of all nodes on the level, and divide by the number of nodes on it.',
+      'Return the averages as a list, from the root level down to the lowest level. Missing children do not count as 0; they do not count at all.',
+      'An average can have decimals. Do not round it to a whole number: a result within 0.00001 of the exact value is accepted. For an empty tree, return an empty list.',
+    ],
+    input: [['root', 'TreeNode or null', ROOT + ' An empty tree is null, written as [].']],
+    output: ['number[]', 'the average of each level, from top to bottom'],
+    limits: ['0 ≤ number of nodes ≤ 10⁴', '−2³¹ ≤ value of a node ≤ 2³¹ − 1'],
+    fits: d => isTree(d.lv, 0, 1e4, -(2 ** 31), 2 ** 31 - 1),
+    notes: [
+      'The levels are 3, then 9 and 20, then 15 and 7. The averages are 3, then 29 / 2 = 14.5, then 22 / 2 = 11.',
+      'The second level gives (8 + 1) / 2 = 4.5. The third level has three nodes: (6 + 2 + 3) / 3 = 11 / 3, about 3.66667.',
+      'The second level has only node 2. Its missing left neighbour does not count, so the average is 2 and not 1.',
+    ],
+  },
   ask: 'Return the average value of the nodes on each level of a binary tree, from the top level down.',
   signals: ['One number is wanted per level of the tree.', 'The number is built from all nodes of the level, so each level must be handled as a group.'],
   hints: ['For an average you need two numbers. Which two, and for which group of nodes?', 'You need the sum and the count of each level. If one array holds a whole level, its length is the count.', 'Go level by level with one array per level. Add up its values while you collect the children. Then divide the sum by the length of the array.'],
@@ -200,6 +257,22 @@ DSA.problem({
 
 DSA.problem({
   num: 662,
+  full: {
+    text: [
+      'You get the root of a binary tree. Every level of the tree has a width. To measure it, take the leftmost node and the rightmost node of the level. Count these two and every place between them.',
+      'A place counts even when no node stands there. To see the places, picture the tree with every missing node filled in, so that each level has twice as many places as the level above. Empty places to the left of the first node or to the right of the last node do not count. A level with a single node has width 1.',
+      'Return the largest width of all levels. For an empty tree, return 0. The answer is promised to fit in a signed 32-bit number.',
+    ],
+    input: [['root', 'TreeNode or null', ROOT + ' An empty tree is null, written as [].']],
+    output: ['number', 'the width of the widest level'],
+    limits: ['0 ≤ number of nodes ≤ 3000', '−100 ≤ value of a node ≤ 100', 'The answer is smaller than 2³¹.'],
+    fits: d => isTree(d.lv, 0, 3000, -100, 100) && widest(d.lv) < 2n ** 31n,
+    notes: [
+      'The third level has 5, 3, an empty place and 9. From 5 to 9 that makes 4 places. The levels above have the widths 1 and 2.',
+      'On the last level, 6 stands in the first place and 7 in the seventh. The five places between them are empty but count, so the width is 7.',
+      'Nodes 3 and 4 stand side by side, so their level has width 2. On the last level, 5 is the right child of 3 and 6 is the left child of 4. They are neighbours, so the width is 2 again.',
+    ],
+  },
   ask: 'The width of a level is the distance from its leftmost node to its rightmost node, counting both ends and the empty places between them. Return the largest width of any level in a binary tree.',
   signals: ['Empty places between two nodes of a level count, so the number of nodes is not enough.', 'Each node needs a position that says where it would sit in a full tree.'],
   hints: ['Counting the nodes of a level gives the wrong width when there are gaps. What would tell you how far apart two nodes are?', 'Give every node a position number, as if the tree were full. The width is the last position minus the first position, plus one.', 'A node at position p has its left child at 2p and its right child at 2p + 1. Keep pairs of node and position, level by level.'],
@@ -266,6 +339,23 @@ DSA.problem({
 
 DSA.problem({
   num: 987,
+  full: {
+    text: [
+      'You get the root of a binary tree. Every node gets a row and a column. The root is at row 0, column 0. For a node at row r and column c:',
+      ['its left child is at row r + 1, column c − 1;', 'its right child is at row r + 1, column c + 1.'],
+      'Return the values grouped by column, one inner list per column, from the leftmost column to the rightmost one. Inside a column, nodes in a higher row (closer to the root) come first.',
+      'Several nodes can share the same row and the same column. Put these in rising order of their values, wherever they come from in the tree. Equal values are all kept.',
+    ],
+    input: [['root', 'TreeNode', ROOT]],
+    output: ['number[][]', 'one list of values per column, from left to right'],
+    limits: ['1 ≤ number of nodes ≤ 1000', '0 ≤ value of a node ≤ 1000'],
+    fits: d => isTree(d.lv, 1, 1000, 0, 1000),
+    notes: [
+      'Column 0 holds 1 in row 0. The right child of 2 (value 6) and the left child of 3 (value 5) share row 2 of that column. The smaller value goes first, so the list is [1, 5, 6].',
+      'Node 9 is in column −1. Column 0 holds 3 and, two rows lower, 15. Node 20 is in column 1 and 7 is in column 2.',
+      'Node 1 is in column −1. Its right child 2 is back in column 0, below the 9. The 9 comes first because its row is higher, although its value is larger.',
+    ],
+  },
   ask: 'The root of a binary tree is at row 0, column 0. Each child is one row down: a left child one column left, a right child one column right. Return the values column by column, top to bottom. Same place: smaller value first.',
   signals: ['Every node gets a row and a column from the path that leads to it.', 'The output order has three keys: column, then row, then value.'],
   hints: ['The answer is grouped by column. What must you know about each node before you can place it in the answer?', 'You need the column, the row and the value of every node. A level by level walk knows the row, and the column comes from the parent.', 'Walk level by level with pairs of node and column. Record column, row and value for each node. Sort the records by those three keys, then cut them into columns.'],
