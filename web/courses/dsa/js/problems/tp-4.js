@@ -16,7 +16,7 @@ DSA.problem({
   steps: ['Set w = 0 for writing and r = 0 for reading.', 'Remember the character at r. Move r right while it sees the same character, and count.', 'Write the character at w and move w.', 'If the count is above 1, write its digits one by one.', 'Repeat until r reaches the end. Return w.'],
   key: 'Count each group, then write it over the front of the same array.',
   recap: ['Use two pointers: one reads, one writes.', 'Count the group: move the read pointer while the letter stays the same.', 'Write the letter: if the count is above 1, write its digits one by one.', 'Return the write place: it is the new length.'],
-  cx: 'O(n) time, O(1) extra space.',
+  cx: 'O(n) time: each pointer walks over the array once. O(1) extra space: the answer is written over cells already read.',
   traps: ['Writing a count of 1. A single character stays alone: "a", not "a1".', 'Writing a count such as 12 into one cell. Each digit needs its own cell.', 'Returning the array. The judge wants the new length and then reads that many cells. This page shows those cells as a string.'],
   follow: 'They may ask for the opposite direction: decode "a2b12" back to the long form. That cannot be done in place, because the output is longer than the input.',
   fn: 'compress',
@@ -49,7 +49,7 @@ DSA.problem({
       const ch = c[r]; let count = 0; lo = r;
       while (r < n && c[r] === ch) { r++; count++; }
       const cells = count > 1 ? 1 + String(count).length : 1;
-      s(6, `The group of "${ch}" runs from index ${lo} to ${r - 1}. count = ${count}. r is now ${r < n ? 'on index ' + r : 'past the end'}.`, show(), [['ch', ch], ['count', count], ['w', w], ['r', r]]);
+      s(6, `${count === 1 ? `The group of "${ch}" is only index ${lo}` : `The group of "${ch}" runs from index ${lo} to ${r - 1}`}. count = ${count}. r is now ${r < n ? 'on index ' + r : 'past the end'}.`, show(), [['ch', ch], ['count', count], ['w', w], ['r', r]]);
       c[w++] = ch;
       s(7, `Write "${ch}" at index ${w - 1}. w moves to ${w}.`, show(), [['ch', ch], ['count', count], ['w', w], ['r', r]], { ask: { q: `The group of "${ch}" has size ${count}. How many cells does it take in the answer, with its letter?`, right: plural(cells, 'cell'), wrong: [plural(cells + 1, 'cell'), plural(cells + 2, 'cell')] } });
       if (count > 1) {
@@ -67,7 +67,7 @@ DSA.problem({
   ask: 'Count the different pairs of values in an array whose difference is exactly k. A pair of values counts once, even if the array holds many copies of them.',
   signals: ['Pairs with a fixed difference, and the order of the array does not matter.', 'Equal pairs must be counted once, so copies need care.'],
   hints: ['The positions do not matter here. What becomes easy if the values are in sorted order?', 'After sorting, keep two pointers with i behind j. A gap that is too small needs a bigger right value.', 'Sort. If the gap is below k, move j. If it is above k, move i. If it equals k, count one pair and move i past all copies of its value.'],
-  idea: 'In sorted order, a later j gives a bigger gap and a later i gives a smaller one. If the gap is too small, no earlier j can fit this i, so j moves. If it is too big, no later j can fit this i, so i moves. After a match, i skips its copies, so each value starts one pair only.',
+  idea: 'In sorted order, a later j gives a bigger gap and a later i gives a smaller one. If the gap is too small, the value at j is too small for this i and for every later i, so j moves. If it is too big, every later j gives an even bigger gap. So this i has no partner left, and i moves. After a match, i skips its copies, so each value starts one pair only.',
   steps: ['Sort the array.', 'Set i = 0 and j = 1.', 'If i and j are the same index, or the gap is below k, move j.', 'If the gap is above k, move i.', 'If the gap equals k, count it. Then move i until its value changes.', 'Stop when a pointer leaves the array.'],
   key: 'Sort, then move two pointers in the same direction to get a gap of exactly k.',
   recap: ['Sort the numbers: both pointers start on the left.', 'Gap too small, or both on the same index: move the front pointer.', 'Gap too big: move the back pointer.', 'Gap is k: count it, then skip all copies of the back value so no pair repeats.'],
@@ -132,9 +132,9 @@ DSA.problem({
   steps: ['Move i left from the second last index while nums[i] ≥ nums[i + 1].', 'If i is still inside the array, move j left from the end until nums[j] > nums[i]. Swap the two.', 'Reverse the part after index i with two pointers that move inward.'],
   key: 'Change the number as far to the right as possible, and by as little as possible.',
   recap: ['Find the dip from the right: the first value that is smaller than the one after it.', 'Find its partner: the first value from the right that is bigger than the dip. Swap the two.', 'Reverse everything after the dip: this makes the rest as small as possible.', 'No dip: the order was the largest one, so reversing all gives the smallest.'],
-  cx: 'O(n) time, O(1) extra space.',
-  traps: ['Using > in place of ≥ in the first scan. With equal neighbours the scan stops too early and the result is not larger.', 'Sorting the tail. It already goes from large to small, so a reversal is enough and is O(n).', 'Forgetting the case with no dip. Then the swap is skipped and the whole array is reversed.'],
-  follow: 'They may ask for the previous permutation. Flip every comparison: find the first rise from the right, swap with the rightmost smaller value, then reverse the tail.',
+  cx: 'O(n) time: two scans and one reversal, each over at most n values. O(1) extra space: only swaps inside the array.',
+  traps: ['Using > in place of ≥ in the first scan. With equal neighbours the scan stops too early, at a value that has nothing bigger after it.', 'Sorting the tail. It already goes from large to small, so a reversal is enough and is O(n).', 'Forgetting the case with no dip. Then the swap is skipped and the whole array is reversed.'],
+  follow: 'They may ask for the previous permutation. Flip every comparison: from the right, find the first value bigger than the one after it. Swap it with the rightmost smaller value, then reverse the tail.',
   fn: 'nextPermutation',
   code: [
     'function nextPermutation(nums) {',
@@ -198,8 +198,8 @@ DSA.problem({
   steps: ['Set i = m − 1, j = n − 1 and w = m + n − 1.', 'While j ≥ 0: if i ≥ 0 and nums1[i] is bigger than nums2[j], copy nums1[i] to w and move i left.', 'Otherwise copy nums2[j] to w and move j left.', 'Move w left after every copy.'],
   key: 'Fill the first array from the back, where the free places are.',
   recap: ['Put three pointers: last real value of each array, and the last free place.', 'Copy the larger value to the back: move its pointer and the free place left.', 'Second array is used up: stop. The rest of the first array is already in place.'],
-  cx: 'O(m + n) time, O(1) extra space.',
-  traps: ['Merging from the front. It overwrites values of nums1 before they are read.', 'Looping while i ≥ 0. The loop must run until nums2 is empty; what is left of nums1 is already in place.', 'Reading nums1[i] when i is −1. Check i ≥ 0 first.'],
+  cx: 'O(m + n) time: every step fills one cell for good. O(1) extra space: the free cells of the first array hold the result.',
+  traps: ['Merging from the front. It overwrites values of nums1 before they are read.', 'Looping while i ≥ 0. The loop must run until nums2 is empty; what is left of nums1 is already in place.', 'Reading nums1[i] when i is −1. JavaScript gives undefined and the test still works by luck. Other languages crash, so check i ≥ 0 first.'],
   follow: 'On LeetCode the function returns nothing and the judge reads nums1. A common next question is 21, the same merge on linked lists, which runs from the front with a dummy head.',
   fn: 'merge',
   code: [
@@ -213,7 +213,7 @@ DSA.problem({
     '}',
   ],
   call: (f, d) => f(d.nums1, d.m, d.nums2, d.n),
-  presets: [{ nums1: [1, 2, 3, 0, 0, 0], m: 3, nums2: [2, 5, 6], n: 3 }, { nums1: [4, 5, 6, 0, 0], m: 3, nums2: [1, 2], n: 2 }, { nums1: [0], m: 0, nums2: [1], n: 1 }],
+  presets: [{ nums1: [1, 3, 5, 8, 0, 0, 0], m: 4, nums2: [2, 5, 9], n: 3 }, { nums1: [4, 5, 6, 0, 0], m: 3, nums2: [1, 2], n: 2 }, { nums1: [0], m: 0, nums2: [1], n: 1 }],
   gen: () => { const m = Math.floor(Math.random() * 5), n = Math.floor(Math.random() * 4) + (m ? 0 : 1), up = k => R(k, 1, 9).sort((x, y) => x - y); return { nums1: up(m).concat(Array(n).fill(0)), m, nums2: up(n), n }; },
   tests: [[{ nums1: [1, 2, 3, 0, 0, 0], m: 3, nums2: [2, 5, 6], n: 3 }, [1, 2, 2, 3, 5, 6]], [{ nums1: [1], m: 1, nums2: [], n: 0 }, [1]], [{ nums1: [0], m: 0, nums2: [1], n: 1 }, [1]], [{ nums1: [4, 5, 6, 0, 0], m: 3, nums2: [1, 2], n: 2 }, [1, 2, 4, 5, 6]], [{ nums1: [-3, -1, 0, 0], m: 2, nums2: [-2, 0], n: 2 }, [-3, -2, -1, 0]], [{ nums1: [2, 2, 0, 0], m: 2, nums2: [2, 2], n: 2 }, [2, 2, 2, 2]], [{ nums1: [0, 0, 0], m: 0, nums2: [1, 3, 5], n: 3 }, [1, 3, 5]]],
   brute: d => d.nums1.slice(0, d.m).concat(d.nums2.slice(0, d.n)).sort((x, y) => x - y),
@@ -245,7 +245,7 @@ DSA.problem({
   steps: ['Set i = 0 on s and j = 0 on t.', 'While both pointers are inside their strings: if s[i] equals t[j], move i.', 'Move j in every round.', 'Return whether i reached the end of s.'],
   key: 'Take the first match for each letter. Waiting for a later one never helps.',
   recap: ['Put one pointer on each string: both at the start.', 'Letters are equal: move both pointers.', 'Letters differ: move only the pointer of the long string.', 'Short string is finished: return true. If the long one ends first, return false.'],
-  cx: 'O(n) time, O(1) space, where n is the length of t. Each round moves j one step.',
+  cx: 'O(n) time, where n is the length of t: each round moves j one step. O(1) space: only two pointers.',
   traps: ['Moving i when the letters differ. Only j may skip letters, because only t may lose letters.', 'Returning whether j reached the end. The test is that every letter of s was matched.', 'Forgetting the empty s. It is a subsequence of every string.'],
   follow: 'With one long t and very many s strings: store the list of positions of each letter of t. For each letter of s, binary search the first position after the last one used.',
   fn: 'isSubsequence',
@@ -296,7 +296,7 @@ DSA.problem({
   steps: ['Set i = 0 on word1 and j = 0 on word2, and start an empty list.', 'While i or j is still inside its word:', 'If i is inside word1, add word1[i] and move i.', 'If j is inside word2, add word2[j] and move j.', 'Join the list into a string.'],
   key: 'Take one letter from each word in turn. When one word ends, keep taking from the other.',
   recap: ['Put one pointer on each word: start with the first word.', 'In every round: add a letter of word 1 if any is left, then a letter of word 2 if any is left.', 'Stop when both are finished: the leftover letters are already added.'],
-  cx: 'O(m + n) time, O(m + n) space for the answer.',
+  cx: 'O(m + n) time: each letter is added once. O(m + n) space for the answer, which holds every letter.',
   traps: ['Looping while both pointers are inside. That stops at the shorter word and loses the leftover.', 'Adding to a string with + in a language where strings cannot change, such as Java. Use a list or a builder there.', 'Reading past the end of the shorter word. When a string is built with +, JavaScript then adds "undefined".'],
   follow: 'With k words in place of two, loop over a column index and take that letter from every word that is long enough. The same idea zips k lists.',
   fn: 'mergeAlternately',

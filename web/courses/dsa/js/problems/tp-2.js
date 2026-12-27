@@ -19,7 +19,7 @@ DSA.problem({
   steps: ['Turn the string into an array of characters, because strings cannot be changed in place.', 'Set l = 0 and r = the last index.', 'If a[l] is not a vowel, move l right.', 'Otherwise, if a[r] is not a vowel, move r left.', 'Otherwise swap a[l] and a[r], then move both inward.', 'Stop when l meets r. Join the array and return it.'],
   key: 'Two pointers look for vowels from both ends and swap them.',
   recap: ['Turn the text into an array: strings cannot be changed.', 'Move the left pointer to a vowel: then move the right pointer to a vowel.', 'Swap them: then move both inward.', 'Pointers meet: join the array back into a text. Remember capital vowels.'],
-  cx: 'O(n) time, O(n) space for the character array.',
+  cx: 'O(n) time: every step moves a pointer inward. O(n) space for the character array, because a string cannot be changed in place.',
   traps: ['Forgetting capital vowels. "A" and "a" are both vowels, and each keeps its own case when it moves.', 'Swapping and then not moving both pointers. The same two vowels are swapped back and the loop never ends.', 'Writing to s[i] on the string itself. A JavaScript string cannot be changed, so the answer comes out the same as the input.'],
   follow: 'A second way: collect all vowels in a list, then walk the string again and take vowels from the end of the list. It is also O(n) but needs two passes.',
   fn: 'reverseVowels',
@@ -80,10 +80,10 @@ DSA.problem({
   hints: ['A triangle needs three checks. After sorting, which of them can fail at all?', 'With sorted sides a ≤ b ≤ c, only a + b > c matters. Fix the longest side c and look for pairs to its left.', 'For each longest side at index k, set l = 0 and r = k − 1. If the two values beat nums[k], add r − l and move r left. Otherwise move l right.'],
   idea: 'After sorting, fix the longest side nums[k]. If nums[l] + nums[r] is big enough, then every value between them is at least as big as nums[l], so it also works with nums[r]. That gives r − l triangles in one step. If the sum is too small, nums[l] is too small for every r that is left, so l moves on.',
   steps: ['Sort the sides from small to large.', 'Take each index k from the end down to 2 as the longest side.', 'Set l = 0 and r = k − 1.', 'If nums[l] + nums[r] > nums[k], add r − l to the count and move r left.', 'Otherwise move l right.', 'Stop the inner loop when l meets r. Return the count.'],
-  key: 'Fix the longest side. The two shorter sides together must be longer than it.',
+  key: 'Fix the longest side. If the left and right side together beat it, every side between them also works with the right one.',
   recap: ['Sort the sides: take the longest side from the end.', 'Put two pointers on the rest: the smallest and the largest shorter side.', 'Sum is bigger than the longest side: every left side up to the right one works. Count them all, move right down.', 'Sum is too small: move left up.'],
   cx: 'O(n²) time: the sort is O(n log n) and each k costs one O(n) pass. O(1) extra space besides the sort.',
-  traps: ['Fixing the shortest side instead of the longest. Then the test has no simple direction and the pointers do not work.', 'Adding 1 instead of r − l. One comparison proves a whole block of pairs.', 'Using ≥ in the test. Sides 1, 2, 3 make a flat line, not a triangle. A side of 0 can never be used.'],
+  traps: ['Fixing the shortest side instead of the longest. Then moving l up and moving r down both help the test, so no value can be ruled out.', 'Adding 1 instead of r − l. One comparison proves a whole block of pairs.', 'Using ≥ in the test. Sides 1, 2, 3 make a flat line, not a triangle. A side of 0 can never be used.'],
   follow: 'The other well-known way fixes two sides and binary searches for the last third side that fits. That is O(n² log n), so the two-pointer way is better.',
   fn: 'triangleNumber',
   code: [
@@ -105,7 +105,7 @@ DSA.problem({
     '}',
   ],
   call: (f, d) => f(d.nums),
-  presets: [{ nums: [4, 2, 3, 4] }, { nums: [2, 2, 3, 4, 7] }, { nums: [1, 1, 3, 5] }],
+  presets: [{ nums: [2, 2, 3, 4, 7] }, { nums: [4, 2, 3, 4] }, { nums: [1, 1, 3, 5] }],
   gen: () => ({ nums: R(3 + Math.floor(Math.random() * 4), 0, 9) }),
   tests: [[{ nums: [2, 2, 3, 4] }, 3], [{ nums: [4, 2, 3, 4] }, 4], [{ nums: [1, 2, 3] }, 0], [{ nums: [0, 1, 1] }, 0], [{ nums: [1, 1] }, 0], [{ nums: [] }, 0], [{ nums: [2, 2, 3, 4, 7] }, 3], [{ nums: [3, 3, 3, 3] }, 4]],
   brute: d => { const a = d.nums; let c = 0; for (let i = 0; i < a.length; i++) for (let j = i + 1; j < a.length; j++) for (let m = j + 1; m < a.length; m++) if (a[i] + a[j] > a[m] && a[i] + a[m] > a[j] && a[j] + a[m] > a[i]) c++; return c; },
@@ -123,12 +123,12 @@ DSA.problem({
         const sum = nums[l] + nums[r];
         if (sum > nums[k]) {
           const add = r - l;
-          s(7, `${nums[l]} + ${nums[r]} = ${sum} is more than ${nums[k]}. ${add === 1 ? `Index ${l} is the only partner left of index ${r}.` : `So every index from ${l} to ${r - 1} also works with index ${r}.`}`, show(true), vars(),
+          s(7, `Indexes ${l} and ${r}: ${nums[l]} + ${nums[r]} = ${sum} is more than ${nums[k]}. ${add === 1 ? `Index ${l} is the only partner left of index ${r}.` : `So every index from ${l} to ${r - 1} also works with index ${r}.`}`, show(true), vars(),
             q({ q: `The longest side is ${nums[k]} at index ${k}. ${nums[l]} + ${nums[r]} is more than it, with l = ${l} and r = ${r}. How many triangles does this prove?`, right: String(add), wrong: others(add, [1, add + 1, add - 1, 0, 2]) }));
           count += add; r--;
           s(9, `Added r − l = ${add}, so count = ${count}. All pairs ending at index ${r + 1} are done, and r moves left to ${r}.`, show(false), vars());
         } else {
-          s(7, `${nums[l]} + ${nums[r]} = ${sum} is not more than ${nums[k]}. These two sides are too short for the longest side.`, show(false), vars());
+          s(7, `Indexes ${l} and ${r}: ${nums[l]} + ${nums[r]} = ${sum} is not more than ${nums[k]}. These two sides are too short for the longest side.`, show(false), vars());
           l++;
           s(11, `The value at index ${l - 1} is too short even with the largest r left. l moves right to ${l}.`, show(false), vars());
         }
@@ -145,7 +145,7 @@ DSA.problem({
   ask: 'Each person has a weight. A boat carries at most two people, and their total weight must not pass the limit. Nobody is heavier than the limit. Return the smallest number of boats that carries everyone.',
   signals: ['Items are packed in groups of at most two under a weight limit.', 'The order of the input does not matter, so sorting is allowed.'],
   hints: ['Think about the heaviest person. They must go on some boat. Who is the best partner to try for them?', 'If the heaviest person cannot share with the lightest person, they cannot share with anyone. If they can, pairing these two costs nothing.', 'Sort the weights. Put l on the lightest and r on the heaviest. Each boat takes the person at r. It also takes the person at l when the two weights fit. Count the boats until the pointers cross.'],
-  idea: 'The heaviest person needs a boat anyway. If the lightest person fits next to them, pairing the two is never worse. The lightest person could share with anyone else too, so no other plan is blocked. If the lightest does not fit, nobody fits, and the heaviest goes alone. This is a greedy choice that is safe at every step.',
+  idea: 'The heaviest person needs a boat anyway. If even the lightest does not fit next to them, nobody does, so the heaviest goes alone. If the lightest fits, take them. A plan that gives the heaviest another partner can swap that partner with the lightest. That partner fits next to the heaviest, so they fit next to anyone. The number of boats stays the same.',
   steps: ['Sort the weights.', 'Set l = 0, r = the last index and boats = 0.', 'While l ≤ r: if people[l] + people[r] ≤ limit, the lightest person shares the boat, so move l right.', 'The heaviest person leaves in every round: move r left and add one boat.', 'Return boats.'],
   key: 'The heaviest person always takes a boat. Let the lightest one join if they fit.',
   recap: ['Sort by weight: put one pointer on the lightest and one on the heaviest.', 'Both fit: they leave together, so move both pointers.', 'They do not fit: the heaviest leaves alone.', 'Count one boat each time: until nobody is left.'],
@@ -204,7 +204,7 @@ DSA.problem({
   steps: ['Make an output array of the same length.', 'Set l = 0 and r = the last index.', 'For k from the last index down to 0: compare the absolute values at l and r.', 'Write the square of the larger one at out[k] and move that pointer inward.', 'Return out.'],
   key: 'The largest square is always at one of the two ends, so fill the answer from the back.',
   recap: ['Put one pointer at each end: big negative values are left, big positive ones right.', 'Compare without the sign: the larger one has the larger square.', 'Write that square at the last free place: move its pointer inward.', 'Repeat: until every place is filled.'],
-  cx: 'O(n) time, O(n) space for the answer.',
+  cx: 'O(n) time: each step writes one square and moves one pointer. O(n) space, but only for the answer itself.',
   traps: ['Squaring and then sorting. It works, but it is O(n log n) and ignores that the input is sorted.', 'Filling the answer from the front. The smallest square is somewhere in the middle, so the ends cannot give it.', 'Stopping the loop at l < r. The last value, where l equals r, must be written too.'],
   follow: 'They may ask you to start from the middle: find the first non-negative value and merge outward like two sorted lists. It is also O(n), but has more edge cases.',
   fn: 'sortedSquares',
@@ -263,7 +263,7 @@ DSA.problem({
   hints: ['If the array were sorted, what would the sum of the smallest and the largest value tell you?', 'If that sum is too small, the smallest value cannot pair with anything. If it is too big, the largest value cannot pair with anything.', 'Sort. Put l at the start and r at the end. If the sum equals k, count one and move both inward. If the sum is smaller, move l right. If it is bigger, move r left.'],
   idea: 'In a sorted array, nums[r] is the largest partner nums[l] can get. If even that sum is below k, nums[l] has no partner and can be dropped. In the same way a sum above k drops nums[r]. When the sum is k, pairing these two is safe: any other partner for nums[l] would have the same value as nums[r].',
   steps: ['Sort the array.', 'Set l = 0, r = the last index and count = 0.', 'While l < r, compute sum = nums[l] + nums[r].', 'If sum equals k: add 1 to count and move both pointers inward.', 'If sum is smaller than k, move l right. If it is bigger, move r left.', 'Return count.'],
-  key: 'Sort, then make pairs from both ends.',
+  key: 'Sort, then add both ends: a sum that misses k shows which end has no partner.',
   recap: ['Sort the numbers: put one pointer at each end.', 'Sum is k: count one pair and move both inward.', 'Sum is too small: move left up. Sum is too big: move right down.', 'Pointers meet: return the count.'],
   cx: 'O(n log n) time for the sort, then one O(n) pass. O(1) extra space besides the sort.',
   traps: ['Moving only one pointer after a match. The other value is then used in two pairs.', 'Writing while l ≤ r. A single value would be paired with itself.', 'Skipping equal values after a match, as in 3Sum. Here duplicates are real numbers to remove, so every pair counts.'],

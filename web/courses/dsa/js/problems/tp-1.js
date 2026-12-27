@@ -16,7 +16,7 @@ DSA.problem({
   steps: ['Set l = 0, r = n − 1 and best = 0.', 'The area is the shorter of the two walls times r − l.', 'Keep the larger of best and this area.', 'Move l right if the left wall is shorter. Otherwise move r left.', 'Repeat while l < r, then return best.'],
   key: 'The shorter wall limits the water, so only moving the shorter wall can help.',
   recap: ['Start with the widest pair: one pointer at each end.', 'Measure the water: the shorter wall times the distance. Keep the best.', 'Move the shorter wall inward: keeping it can only give less water.', 'Repeat: stop when the pointers meet.'],
-  cx: 'O(n) time, O(1) space.',
+  cx: 'O(n) time: every step drops one wall for good. O(1) space: two pointers and the best area.',
   traps: ['Moving the taller wall. The shorter wall still limits the water and the width got smaller, so nothing can improve.', 'Using the taller wall or the sum of both walls as the water level. The level is the shorter wall.', 'Using r − l + 1 as the width. The width is the distance between the walls, r − l.'],
   follow: 'They ask why it is safe to drop the shorter wall. Answer: its partner now is the farthest wall still in play, and that wall is at least as tall. So this is the best pair the shorter wall can ever make. Problem 42 looks similar but sums water over every bar.',
   fn: 'maxArea',
@@ -51,7 +51,7 @@ DSA.problem({
       const left = h[l] < h[r], a = h[l], b = h[r];
       const ask = a === b || asked++ >= 5 ? {} : { ask: { q: `The left wall is ${a} and the right wall is ${b}. Which pointer moves inward?`, right: left ? 'l, on the left wall' : 'r, on the right wall', wrong: [left ? 'r, on the right wall' : 'l, on the left wall', 'Both pointers'] } };
       if (left) { l++; s(6, `The left wall ${a} is shorter than ${b}. No narrower pair can do better with it, so l moves to index ${l}.`, show(), vars(), ask); }
-      else { r--; s(7, a === b ? `Both walls are ${a}. Neither is shorter, and either one could move. The code moves r, to index ${r}.` : `The right wall ${b} is shorter than ${a}. No narrower pair can do better with it, so r moves to index ${r}.`, show(), vars(), ask); }
+      else { r--; s(7, a === b ? `Both walls are ${a}. A narrower pair with either of them holds less, so either one may move. The code moves r, to index ${r}.` : `The right wall ${b} is shorter than ${a}. No narrower pair can do better with it, so r moves to index ${r}.`, show(), vars(), ask); }
     }
     s(9, best ? `l and r met, so every useful pair was checked. The answer is ${best}, from the walls at indexes ${bl} and ${br}.` : 'l and r met. No pair holds any water, so the answer is 0.', show(), [['best', best]], { end: true });
     F.res = best; return F;
@@ -63,12 +63,12 @@ DSA.problem({
   ask: 'Find every group of three values in an array that adds up to 0. The three values must come from three different positions. The answer must not hold the same triplet twice.',
   signals: ['Three values must reach a target sum, and O(n²) time is accepted.', 'Only the values matter, not their positions, so sorting is allowed.', 'The words "no duplicate triplets" mean equal values must be skipped.'],
   hints: ['If you fix one value, what do the other two values have to add up to? You have met that smaller problem before.', 'Sort the array. For a fixed first value, a pointer at each end of the rest can find every pair with the needed sum.', 'Sort. For each anchor, put l right after it and r at the end. Sum too small: l moves right. Too large: r moves left. Zero: save, move both. Skip equal values.'],
-  idea: 'After sorting, fix the smallest value of the triplet as an anchor. The rest is a pair sum in a sorted range. A sum that is too small can only grow by moving l right. A sum that is too large can only shrink by moving r left. Equal values sit together, so skipping them removes every repeat.',
+  idea: 'After sorting, fix the smallest value of the triplet as an anchor. The rest is a pair sum in a sorted range. If the sum is too small, the value at l fails even with the largest partner, so it is finished and l moves right. If the sum is too large, the value at r fails even with the smallest partner, so r moves left. Equal values sit together, so skipping them removes every repeat.',
   steps: ['Sort the array.', 'For each index i: stop if nums[i] is above 0. Skip i if it equals the value before it.', 'Set l = i + 1 and r = n − 1.', 'If the sum of the three is below 0, move l right. If it is above 0, move r left.', 'If it is 0, save the triplet and move both pointers. Then move l past values equal to the one just used.', 'Return the saved triplets.'],
   key: 'Sort, fix one number, then find a pair for it with two pointers.',
   recap: ['Sort the array: equal values now stand together.', 'Fix the first number: skip it if it equals the one before. Stop when it is above 0.', 'Search the pair on its right: sum too small moves left up, sum too big moves right down.', 'Found 0: save the triplet, move both, and skip equal values so nothing repeats.'],
   cx: 'O(n²) time: sorting is O(n log n), then one O(n) scan for each anchor. O(1) extra space besides the answer and the sort.',
-  traps: ['Not skipping an anchor that equals the one before. The same triplets are found again.', 'Stopping the inner loop after the first triplet. One anchor can have several pairs.', 'After a hit, moving both pointers but not skipping equal values. [−2, 0, 0, 2, 2] then gives the same triplet twice.', 'Using a set of strings to remove repeats. It works, but interviewers expect the skip.'],
+  traps: ['Not skipping an anchor that equals the one before. The same triplets are found again.', 'Stopping the inner loop after the first triplet. One anchor can have several pairs.', 'After a hit, moving both pointers but not skipping equal values. [−2, 0, 0, 2, 2] then gives the same triplet twice.', 'Writing nums.sort() without a compare function. JavaScript then sorts as text and puts −1 before −4.'],
   follow: '3Sum Closest (16) uses the same loop and keeps the sum nearest to the target. 4Sum (18) adds one more outer loop. A hash set per anchor also gives O(n²) but needs extra space.',
   fn: 'threeSum',
   code: [
@@ -145,12 +145,12 @@ DSA.problem({
   ask: 'Each number is the height of a bar of width 1. Rain falls and water stays in the dips between taller bars. Return the total amount of water that stays.',
   signals: ['What happens at one position depends on the tallest bar on its left and on its right.', 'They ask for O(1) extra space, so two arrays of maximums are not wanted.'],
   hints: ['Look at one bar only. How high can water stand above it? Think about the tallest bar on each side.', 'Water above a bar reaches the lower of the two side maximums. So you only need to know which side is the lower one.', 'Keep l and r at the ends with leftMax and rightMax. Work on the side with the lower bar: update its maximum, add maximum minus height, and move inward.'],
-  idea: 'Water above a bar reaches the lower of its two side maximums. The pointer on the taller bar never moves, so the taller of the two bars is the tallest bar seen so far. When the left bar is the lower one, the right bar is at least as high as leftMax. So leftMax alone decides the water there. The same holds for the other side.',
+  idea: 'Water above a bar reaches the lower of its two side maximums. The pointer on the taller bar never moves, so the taller of the two bars is the tallest bar seen so far. When the left bar is the lower one, the right bar is at least as high as leftMax. So leftMax is the lower maximum, whatever stands in the middle. The same holds for the other side.',
   steps: ['Set l = 0, r = n − 1, and leftMax, rightMax and water to 0.', 'If the bar at l is lower than the bar at r, work on the left side.', 'Raise leftMax to that bar if it is taller. Add leftMax minus the bar to water. Move l right.', 'Otherwise do the same on the right side with rightMax, and move r left.', 'Repeat while l < r, then return water.'],
   key: 'Water on a bar is the lower of its two highest sides, minus the bar.',
   recap: ['Put one pointer at each end: also remember the highest bar seen from each side.', 'Work on the lower side: its own highest bar decides the water there.', 'Update the highest bar first: then add highest minus this bar to the water.', 'Move that pointer inward: repeat until they meet.'],
-  cx: 'O(n) time, O(1) space.',
-  traps: ['Adding the water before updating the maximum. A bar taller than the old maximum then adds a negative amount.', 'Working on the taller side. Its water level is not known yet, because the other side might be lower.', 'Mixing this up with problem 11. Here every bar takes space and the water is summed over all bars.'],
+  cx: 'O(n) time: each round settles one bar. O(1) space: two pointers and two maximums replace the two arrays.',
+  traps: ['Adding the water before updating the maximum. A bar taller than the old maximum then adds a negative amount.', 'Working on the taller side. Its water level is not known yet, because the other side might be lower.', 'Taking one area between two walls, as in problem 11. Here every bar takes space, so the water is summed bar by bar.'],
   follow: 'Two other answers are well known. Two arrays with the maximum to the left and to the right of each bar use O(n) space. A monotonic stack, which keeps bars in falling order, adds the water layer by layer.',
   fn: 'trap',
   code: [
@@ -172,7 +172,7 @@ DSA.problem({
     '}',
   ],
   call: (f, d) => f(d.height),
-  presets: [{ height: [3, 1, 0, 4, 0, 2, 1] }, { height: [4, 2, 0, 3, 2, 5] }, { height: [0, 1, 0, 2, 1, 0, 1, 3, 2, 1, 2, 1] }],
+  presets: [{ height: [3, 1, 0, 4, 0, 2, 1] }, { height: [4, 2, 0, 3, 2, 5] }, { height: [1, 2, 4, 3, 1] }],
   gen: () => ({ height: R(1 + Math.floor(Math.random() * 8), 0, 6) }),
   tests: [[{ height: [0, 1, 0, 2, 1, 0, 1, 3, 2, 1, 2, 1] }, 6], [{ height: [4, 2, 0, 3, 2, 5] }, 9], [{ height: [4] }, 0], [{ height: [3, 0, 2] }, 2], [{ height: [3, 1, 0, 4, 0, 2, 1] }, 7], [{ height: [1, 2, 3] }, 0], [{ height: [] }, 0], [{ height: [2, 0, 2] }, 2], [{ height: [5, 5, 1, 7, 1, 1, 5, 2, 7, 6] }, 23]],
   // Independent: for each bar, look up the tallest bar on each side and take the lower one as the water level.
@@ -187,7 +187,7 @@ DSA.problem({
       round++;
       const left = h[l] < h[r];
       const ask = round <= 5 && h[l] !== h[r] ? { ask: { q: `The height at l is ${h[l]} and the height at r is ${h[r]}. On which side can the water be settled now?`, right: left ? 'The left side, at l' : 'The right side, at r', wrong: [left ? 'The right side, at r' : 'The left side, at l', 'Neither side yet'] } } : {};
-      s(5, left ? `Height ${h[l]} at l is lower than height ${h[r]} at r. So the right side has a taller wall, and leftMax alone sets the water at l.` : `Height ${h[l]} at l is not lower than height ${h[r]} at r. So the left side has a wall at least that tall, and rightMax alone sets the water at r.`, show(), vars(), ask);
+      s(5, left ? `Height ${h[l]} at l is lower than height ${h[r]} at r. No bar passed so far is taller than ${h[r]}, so the right side is high enough. leftMax alone sets the water at l.` : `Height ${h[l]} at l is not lower than height ${h[r]} at r. No bar passed so far is taller than ${h[l]}, so the left side is high enough. rightMax alone sets the water at r.`, show(), vars(), ask);
       if (left) {
         const was = leftMax; leftMax = Math.max(leftMax, h[l]);
         s(6, h[l] > was ? `Height ${h[l]} is above leftMax ${was}, so leftMax = ${leftMax}.` : `Height ${h[l]} is not above leftMax, so leftMax stays ${leftMax}.`, show(), vars());
@@ -219,7 +219,7 @@ DSA.problem({
   steps: ['Set l = 0 and r = n − 1.', 'If the character at l is not a letter or digit, move l right.', 'Else if the character at r is not a letter or digit, move r left.', 'Else compare both in lower case. If they differ, return false.', 'Else move both inward. When l and r meet or cross, return true.'],
   key: 'Read from both ends at once. Each pair of letters must match.',
   recap: ['Put one pointer at each end: left and right.', 'Skip what does not count: spaces and signs are stepped over.', 'Compare in lower case: a different pair means false.', 'Move both inward: when they meet, the text is a palindrome.'],
-  cx: 'O(n) time, O(1) space.',
+  cx: 'O(n) time: every step moves a pointer inward, so each character is passed once. O(1) space: no cleaned copy is made.',
   traps: ['Forgetting digits. "0P" is not a palindrome, but it passes if only letters are counted.', 'Skipping with an inner loop that does not check l < r. A string of only punctuation then runs out of the string.', 'Comparing without lower case, so "A" and "a" look different.'],
   follow: 'Valid Palindrome II (680) allows one deletion. At the first wrong pair, try skipping the left character or the right one and check the rest. A cleaned and reversed copy also solves this problem, with O(n) space.',
   fn: 'isPalindrome',
@@ -270,7 +270,7 @@ DSA.problem({
   steps: ['Set l = 0 and r = n − 1.', 'Add the two values.', 'If the sum equals the target, return l + 1 and r + 1.', 'If the sum is smaller, move l right. Otherwise move r left.', 'Repeat while l < r.'],
   key: 'The array is sorted: a small sum needs a bigger left value, a big sum needs a smaller right value.',
   recap: ['Put one pointer at each end: the smallest and the largest value.', 'Sum too small: move the left pointer right.', 'Sum too big: move the right pointer left.', 'Sum is right: return both places, counted from 1.'],
-  cx: 'O(n) time, O(1) space.',
+  cx: 'O(n) time: every sum that misses removes one value. O(1) space: only two pointers, because the order replaces a hash map.',
   traps: ['Returning l and r without adding 1. This problem counts positions from 1.', 'Moving the wrong pointer. A sum that is too small needs a bigger value, and bigger values are to the right of l.', 'Using the hash map from Two Sum. It works but ignores the sorted order and uses O(n) space.'],
   follow: 'A binary search for the partner of each value is O(n log n) and O(1) space, so it is slower than two pointers. If the array is not sorted (problem 1), use a hash map, because sorting would lose the positions.',
   fn: 'twoSum',
