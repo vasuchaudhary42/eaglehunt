@@ -12,6 +12,23 @@ const endAsk = (F, res) => Object.assign({ end: true }, F.some(f => f.ask) ? {} 
 // ---- A problem that reuses an existing animation: text only, the code comes from the animation.
 DSA.problem({
   num: 309, anim: 'cooldown',
+  full: {
+    text: [
+      'You know the price of a share for each day. You may trade as often as you like. A trade means buying one share on some day and selling it on a later day.',
+      'You may not hold two shares at once: a share must be sold before the next one is bought. If no trade makes money, do nothing and return 0.',
+      'There is one more rule: on the day directly after a sale you may not buy. If you sell on day i, the next purchase can be on day i + 2 at the earliest.',
+      'Return the largest total profit.',
+    ],
+    input: [['prices', 'number[]', 'the price of one share on each day, in order of the days']],
+    output: ['number', 'the largest total profit under these rules'],
+    limits: ['1 ≤ prices.length ≤ 5000', '0 ≤ prices[i] ≤ 1000'],
+    fits: d => d.p.length >= 1 && d.p.length <= 5000 && d.p.every(v => Number.isInteger(v) && v >= 0 && v <= 1000),
+    notes: [
+      'Buy at 1 and sell at 2. The next day, with price 3, is the waiting day. Then buy at 0 and sell at 2. The profit is 1 + 2 = 3.',
+      'Buy at 1 and sell at 7 for a profit of 6. Selling at 3 in between forces you to wait on the day with price 2, and the total is then only 5.',
+      'There is only one day, so nothing can be sold later.',
+    ],
+  },
   ask: 'You know the share price for each day. You may buy and sell as often as you like, holding one share at most. After each sale you must wait one day before buying again. Return the largest profit.',
   signals: ['Buy and sell many times, with a rule about what you may do the day after an action.', 'What you may do today depends only on a small "state" you are in, not on the full history.'],
   hints: ['At the end of a day, what do you need to know about the past to decide tomorrow? It is very little.', 'There are three situations: you hold a share, you sold today, or you hold nothing and are free to buy. Keep the best profit for each.', 'Each day compute hold = max(hold, rest − price), sold = hold + price and rest = max(rest, sold), all from yesterday’s values. Return max(sold, rest).'],
@@ -27,6 +44,22 @@ DSA.problem({
 // ---- Problems with their own code and animation.
 DSA.problem({
   num: 188,
+  full: {
+    text: [
+      'You know the price of a share for each day, and you get a number k. You may make at most k trades. A trade means buying one share on some day and selling it on a later day. The profit of a trade is the selling price minus the buying price.',
+      'You may not hold two shares at once: a share must be sold before the next one is bought. If no trade makes money, do nothing and return 0. You do not have to use all k trades.',
+      'You may sell a share and buy again on the same day. Return the largest total profit.',
+    ],
+    input: [['k', 'number', 'the largest number of trades you may make'], ['prices', 'number[]', 'the price of one share on each day, in order of the days']],
+    output: ['number', 'the largest total profit with at most k trades'],
+    limits: ['1 ≤ k ≤ 100', '1 ≤ prices.length ≤ 1000', '0 ≤ prices[i] ≤ 1000'],
+    fits: d => Number.isInteger(d.k) && d.k >= 1 && d.k <= 100 && d.prices.length >= 1 && d.prices.length <= 1000 && d.prices.every(v => Number.isInteger(v) && v >= 0 && v <= 1000),
+    notes: [
+      'Buy at 2 and sell at 6, then buy at 0 and sell at 3. The profit is 4 + 3 = 7.',
+      'Buy at 2 and sell at 4 for a profit of 2. After that the price only falls, so the second trade is not used.',
+      'Only one trade is allowed. Buying at 1 and selling at 5 gives 4.',
+    ],
+  },
   ask: 'You know the share price for each day. You may complete at most k trades. A trade is one buy and one later sale, and you hold one share at most. Return the largest total profit.',
   signals: ['A stock problem with a limit on the number of trades.', 'The state is small: how many trades you have used, and whether you hold a share now.'],
   hints: ['With one trade you track the cheapest buy so far. What extra thing must you know when a second trade is allowed?', 'For each trade number j keep two values: the best cash while holding share j, and the best cash after selling it. Share j is bought with the cash left after sale j − 1.', 'For each price p and each j from 1 to k: buy[j] = max(buy[j], sell[j − 1] − p), then sell[j] = max(sell[j], buy[j] + p). Return sell[k].'],
@@ -85,6 +118,23 @@ DSA.problem({
 
 DSA.problem({
   num: 312,
+  full: {
+    text: [
+      'Balloons hang in a row, and each one has a number on it. You burst all of them, one after another, in an order that you choose.',
+      'When you burst a balloon, you earn coins. Multiply three numbers: the one on the left neighbour, the one on the balloon itself, and the one on the right neighbour. If there is no balloon on a side, use 1 for that side.',
+      'A burst balloon is gone, and the balloons on its left and right become neighbours. So the order changes what you earn.',
+      'Return the largest total number of coins. With no balloons, return 0.',
+    ],
+    input: [['nums', 'number[]', 'the numbers on the balloons, from left to right']],
+    output: ['number', 'the largest total you can earn by bursting all balloons'],
+    limits: ['0 ≤ nums.length ≤ 300', '0 ≤ nums[i] ≤ 100'],
+    fits: d => d.nums.length <= 300 && d.nums.every(v => Number.isInteger(v) && v >= 0 && v <= 100),
+    notes: [
+      'Burst the 1 first: 3 × 1 × 5 = 15. Then the 3: 1 × 3 × 5 = 15. Then the 5: 1 × 5 × 1 = 5. The total is 35.',
+      'Burst them in the order 1, 5, 3, 8. That earns 3 × 1 × 5 = 15, 3 × 5 × 8 = 120, 1 × 3 × 8 = 24 and 8. The total is 167.',
+      'Burst the 1 first: 1 × 1 × 5 = 5. Then the 5 earns 5, for a total of 10. The other order earns 5 + 1 = 6.',
+    ],
+  },
   ask: 'Each balloon has a number. Bursting one earns its number times the numbers of its two current neighbours. A missing neighbour counts as 1. The neighbours then become adjacent. Return the most coins you can earn by bursting all balloons.',
   signals: ['Removing an item changes who the neighbours are, so the order matters.', 'A small n, around 300, which allows an O(n³) answer over ranges.'],
   hints: ['Choosing the first balloon to burst joins the two sides, so they are not separate problems. What if you choose the last one instead?', 'The balloon that bursts last in a range is still there while both sides are cleared. So it keeps the two sides apart, and its own neighbours are the two borders of the range.', 'Add a 1 at both ends. Let dp[l][r] be the best coins from bursting everything strictly between l and r. Try each k between them as the last: dp[l][k] + a[l]·a[k]·a[r] + dp[k][r].'],
@@ -152,6 +202,23 @@ DSA.problem({
 
 DSA.problem({
   num: 714,
+  full: {
+    text: [
+      'You know the price of a share for each day. You may trade as often as you like. A trade means buying one share on some day and selling it on a later day.',
+      'Every completed trade costs a fixed fee. You pay it once per trade, not once for buying and again for selling. So a trade earns the selling price minus the buying price minus the fee.',
+      'You may not hold two shares at once: a share must be sold before the next one is bought. If no trade makes money, do nothing and return 0.',
+      'Return the largest total profit after all fees.',
+    ],
+    input: [['prices', 'number[]', 'the price of one share on each day, in order of the days'], ['fee', 'number', 'the cost of one completed trade']],
+    output: ['number', 'the largest total profit after paying the fees'],
+    limits: ['1 ≤ prices.length ≤ 50 000', '1 ≤ prices[i] < 50 000', '0 ≤ fee < 50 000'],
+    fits: d => d.prices.length >= 1 && d.prices.length <= 50000 && d.prices.every(v => Number.isInteger(v) && v >= 1 && v < 50000) && Number.isInteger(d.fee) && d.fee >= 0 && d.fee < 50000,
+    notes: [
+      'Buy at 1 and sell at 8, which earns 8 − 1 − 2 = 5. Buy at 4 and sell at 9, which earns 9 − 4 − 2 = 3. The total is 8.',
+      'Buy at 1 and sell at 10: 10 − 1 − 3 = 6. Selling at 7 and buying back at 5 would pay the fee twice and earn only 3 + 2 = 5.',
+      'The price never rises by more than 1, and the fee is 2. Every trade would lose money, so do nothing.',
+    ],
+  },
   ask: 'You know the share price for each day. You may buy and sell as often as you like, holding one share at most. Every completed trade costs a fixed fee. Return the largest profit.',
   signals: ['Any number of trades, but each one has a cost.', 'Each day you are in one of two states: holding a share, or holding only cash.'],
   hints: ['Without a fee you take every rise. Why can that lose money when each trade costs something?', 'At the end of each day keep two numbers: the best profit with no share in hand, and the best profit with one share in hand.', 'For each price p: cash = max(cash, hold + p − fee), then hold = max(hold, cash − p). Start with cash = 0 and hold = −∞. Return cash.'],
@@ -204,6 +271,22 @@ DSA.problem({
 
 DSA.problem({
   num: 53,
+  full: {
+    text: [
+      'You get an array of whole numbers, which can be negative. A subarray is a piece of the array without gaps: one or more values that stand directly next to each other.',
+      'Add up the values of a subarray to get its sum. Find the largest sum that any subarray has, and return it. Only the sum is asked for, not the subarray.',
+      'The subarray may not be empty. So when all values are negative, the answer is negative too.',
+    ],
+    input: [['nums', 'number[]', 'the array of positive and negative whole numbers']],
+    output: ['number', 'the largest sum of a subarray'],
+    limits: ['1 ≤ nums.length ≤ 100 000', '−10 000 ≤ nums[i] ≤ 10 000'],
+    fits: d => d.nums.length >= 1 && d.nums.length <= 1e5 && d.nums.every(v => Number.isInteger(v) && Math.abs(v) <= 10000),
+    notes: [
+      'The subarray 4, −1, 2, 1 has the sum 6. No other subarray has a larger one.',
+      'The whole array has the sum 23. Leaving out the −1 is not possible without losing the values on one side of it.',
+      'All values are negative, and at least one must be taken. The best is −1 alone.',
+    ],
+  },
   ask: 'A part of an array is one or more values that stand next to each other. Find the part with the largest sum and return that sum.',
   signals: ['The best sum of a contiguous part, with negative numbers present.', 'An O(n) answer is expected, so trying every start and end is too slow.'],
   hints: ['Look at the best part that ends exactly at index i. How is it related to the best part that ends at i − 1?', 'A part ending at i is either the value alone, or the best part ending at i − 1 with this value added. A negative running sum only hurts, so drop it.', 'Keep cur, the best sum ending here: cur = max(nums[i], cur + nums[i]). Keep best, the largest cur seen. Return best.'],
@@ -258,6 +341,22 @@ DSA.problem({
 
 DSA.problem({
   num: 152,
+  full: {
+    text: [
+      'You get an array of whole numbers, which can be negative or 0. A subarray is a piece of the array without gaps: one or more values that stand directly next to each other.',
+      'Multiply the values of a subarray to get its product. The product of a single value is the value itself. Find the largest product that any subarray has, and return it. Only the product is asked for, not the subarray.',
+      'The subarray may not be empty.',
+    ],
+    input: [['nums', 'number[]', 'the array of whole numbers']],
+    output: ['number', 'the largest product of a subarray'],
+    limits: ['1 ≤ nums.length ≤ 20 000', '−10 ≤ nums[i] ≤ 10', 'The product of every subarray fits in a signed 32-bit whole number.'],
+    fits: d => { const a = d.nums; if (a.length < 1 || a.length > 20000 || !a.every(v => Number.isInteger(v) && Math.abs(v) <= 10)) return false; return a.every((_, i) => { let p = 1; for (let j = i; j < a.length && p; j++) { p *= a[j]; if (p < -(2 ** 31) || p >= 2 ** 31) return false; } return true; }); },
+    notes: [
+      'The whole array has the product 2 × 3 × (−2) × 4 × (−1) = 48. The two minus signs cancel each other.',
+      'Every subarray with more than one value contains the 0, so its product is 0. Alone, −2 and −1 are smaller than 0.',
+      'The whole array has the product (−2) × 3 × (−4) = 24.',
+    ],
+  },
   ask: 'A part of an array is one or more values that stand next to each other. Find the part with the largest product and return that product. The values are integers and can be negative or zero.',
   signals: ['The best product of a contiguous part, with negative numbers and zeros.', 'It looks like the largest-sum problem, but a negative value can turn a very small product into a very large one.'],
   hints: ['Try the largest-sum method with products on 2, −3, −4. Where does it go wrong?', 'A very negative product times a negative value becomes very large. So for parts ending at each index, keep the smallest product as well as the largest.', 'Keep hi and lo for parts ending here. If the value x is negative, swap them. Then hi = max(x, hi · x) and lo = min(x, lo · x). The answer is the largest hi seen.'],
@@ -285,7 +384,7 @@ DSA.problem({
   call: (f, d) => f(d.nums),
   presets: [{ nums: [2, 3, -2, 4, -1] }, { nums: [-2, 0, -1] }, { nums: [-2, 3, -4] }],
   gen: () => ({ nums: R(1 + Math.floor(Math.random() * 7), -3, 4) }),
-  tests: [[{ nums: [2, 3, -2, 4] }, 6], [{ nums: [-2, 0, -1] }, 0], [{ nums: [-2] }, -2], [{ nums: [-2, 3, -4] }, 24], [{ nums: [0, 2] }, 2], [{ nums: [-1, -2, -3] }, 6], [{ nums: [2, 3, -2, 4, -1] }, 48], [{ nums: [-2, -3, 0, -2, -40] }, 80], [{ nums: [0] }, 0]],
+  tests: [[{ nums: [2, 3, -2, 4] }, 6], [{ nums: [-2, 0, -1] }, 0], [{ nums: [-2] }, -2], [{ nums: [-2, 3, -4] }, 24], [{ nums: [0, 2] }, 2], [{ nums: [-1, -2, -3] }, 6], [{ nums: [2, 3, -2, 4, -1] }, 48], [{ nums: [-2, -3, 0, -2, -9] }, 18], [{ nums: [0] }, 0]],
   brute: d => { let best = -Infinity; for (let i = 0; i < d.nums.length; i++) { let prod = 1; for (let j = i; j < d.nums.length; j++) { prod *= d.nums[j]; best = Math.max(best, prod); } } return best + 0; },
   run(d) {
     const a = d.nums, F = [], s = rec(F), z = v => v + 0, Hh = [a[0]], Ll = [a[0]], Bt = [a[0]];

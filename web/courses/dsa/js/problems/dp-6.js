@@ -9,6 +9,22 @@ const others = (right, list, spare) => { const out = [...new Set(list.map(String
 
 DSA.problem({
   num: 918,
+  full: {
+    text: [
+      'You get an array of whole numbers that is closed to a circle: after the last value comes the first one again.',
+      'Choose one or more values that stand directly next to each other on this circle. Your run may pass over the end of the array and go on at the beginning. Each position may be used at most once, so a run is never longer than the array.',
+      'Return the largest sum that such a run can have. The run may not be empty. So when all values are negative, the answer is negative too.',
+    ],
+    input: [['nums', 'number[]', 'the values, going once around the circle']],
+    output: ['number', 'the largest sum of a run on the circle'],
+    limits: ['1 ≤ nums.length ≤ 30 000', '−30 000 ≤ nums[i] ≤ 30 000'],
+    fits: d => d.nums.length >= 1 && d.nums.length <= 30000 && d.nums.every(v => Number.isInteger(v) && Math.abs(v) <= 30000),
+    notes: [
+      'Start at the last 5 and go on to the first 5. The sum is 10, and the −3 is left out.',
+      'The 3 alone is the best run. On both sides of it stands a −2, and beyond them there is only a 1.',
+      'All values are negative, and at least one must be taken. The best is −2 alone.',
+    ],
+  },
   ask: 'The array is a circle: after the last value comes the first one again. Find the largest sum of a run of neighbours. The run must hold at least one value and may use each value only once.',
   signals: ['The best sum of a run of neighbours, which is the Kadane problem.', 'The word "circular": a run may leave at the right end and come back at the left end.'],
   hints: ['A run either stays inside the array or wraps around the end. The first kind is the normal best-run problem. What does the second kind leave out?', 'A wrapping run leaves out one plain run in the middle. To make the wrapping run large, the part left out must be as small as possible.', 'In one pass keep the largest run sum, the smallest run sum and the total. Return the larger of largest and total minus smallest. If every value is negative, return largest.'],
@@ -75,6 +91,22 @@ DSA.problem({
 
 DSA.problem({
   num: 139,
+  full: {
+    text: [
+      'You get a string s and a list of words called wordDict. Decide whether s can be cut into one or more pieces so that every piece is a word from the list.',
+      'The pieces must cover the whole string, without gaps and without overlaps. The same word may be used more than once, and you do not have to use every word.',
+      'Return true if this is possible, and false if not. The cuts are not asked for.',
+    ],
+    input: [['s', 'string', 'the string to cut'], ['wordDict', 'string[]', 'the allowed words, all different, in any order']],
+    output: ['boolean', 'true if s can be cut into words from the list'],
+    limits: ['1 ≤ s.length ≤ 300', '1 ≤ wordDict.length ≤ 1000', '1 ≤ wordDict[i].length ≤ 20', 's and all words hold only the letters a to z.', 'All words are different.'],
+    fits: d => /^[a-z]{1,300}$/.test(d.s) && d.words.length >= 1 && d.words.length <= 1000 && new Set(d.words).size === d.words.length && d.words.every(w => /^[a-z]{1,20}$/.test(w)),
+    notes: [
+      'Cut after the fourth letter. The pieces "leet" and "code" are both in the list.',
+      'You can start with "cats" and "and", or with "cat" and "sand". Both ways leave "og", which is not in the list.',
+      'The pieces "aa" and "ab" are both in the list. The word "b" is not needed.',
+    ],
+  },
   ask: 'Given a string and a list of words, decide whether the string can be cut into pieces so that every piece is a word from the list. A word may be used many times.',
   signals: ['A yes or no question about splitting one string into known words.', 'What comes after a cut does not depend on how the part before it was cut.'],
   hints: ['Suppose the first 4 letters can be cut into words. Does it matter which words were used when you look at the rest?', 'Keep one true or false value for each prefix length. A prefix can be cut if a shorter prefix can be cut and the letters after it form a word.', 'Set dp[0] = true. For each i from 1 to n, try every j below i. If dp[j] is true and s.slice(j, i) is a word, set dp[i] = true and stop.'],
@@ -129,6 +161,22 @@ DSA.problem({
 
 DSA.problem({
   num: 1235,
+  full: {
+    text: [
+      'You get n jobs. Job i begins at startTime[i], ends at endTime[i] and pays profit[i]. The three arrays have the same length, and position i means the same job in all of them. The jobs are in no special order.',
+      'Choose jobs so that no two of them overlap in time. A job that begins exactly when another one ends does not overlap with it, so you may take both.',
+      'A job is taken completely or not at all, and at most once. Return the largest total profit.',
+    ],
+    input: [['startTime', 'number[]', 'the time when each job begins'], ['endTime', 'number[]', 'the time when each job ends'], ['profit', 'number[]', 'what each job pays']],
+    output: ['number', 'the largest total profit of jobs that do not overlap'],
+    limits: ['1 ≤ startTime.length ≤ 50 000', 'All three arrays have the same length.', '1 ≤ startTime[i] < endTime[i] ≤ 10⁹', '1 ≤ profit[i] ≤ 10 000'],
+    fits: d => { const n = d.start.length; return n >= 1 && n <= 50000 && d.end.length === n && d.profit.length === n && d.start.every((v, i) => Number.isInteger(v) && Number.isInteger(d.end[i]) && v >= 1 && v < d.end[i] && d.end[i] <= 1e9) && d.profit.every(v => Number.isInteger(v) && v >= 1 && v <= 10000); },
+    notes: [
+      'Take the job from 1 to 3 and the job from 3 to 6. They only meet at time 3, and they pay 50 + 70 = 120.',
+      'Take the jobs from 1 to 3, from 4 to 6 and from 6 to 9. They pay 20 + 70 + 60 = 150.',
+      'All three jobs begin at time 1, so they overlap and only one can be taken. The best one pays 6.',
+    ],
+  },
   ask: 'Each job has a start time, an end time and a profit. Two chosen jobs may not overlap, but one may start exactly when another ends. Return the largest total profit.',
   signals: ['Pick intervals that do not overlap, and each one has its own value.', 'Greedy by end time is not enough, because a long job may pay more than several short ones.'],
   hints: ['Put the jobs in order of end time. For the last job there are only two choices: leave it out or take it. What is left to solve in each case?', 'If you take a job, only jobs that end at or before its start can join it. In the sorted order those jobs form a prefix.', 'dp[i] is the best profit from the first i sorted jobs. dp[i] = max(dp[i − 1], profit + dp[k]). Binary search finds k, the number of earlier jobs that end by the start.'],
@@ -195,6 +243,22 @@ DSA.problem({
 
 DSA.problem({
   num: 5,
+  full: {
+    text: [
+      'You get a string s. A substring is a piece of s without gaps: one or more characters that stand directly next to each other. A palindrome reads the same from left to right and from right to left, such as "abba" or "x".',
+      'Return the longest substring of s that is a palindrome. Return the substring itself, not its length.',
+      'If several palindromes share the greatest length, you may return any of them. Upper and lower case letters are different characters.',
+    ],
+    input: [['s', 'string', 'the string to search in']],
+    output: ['string', 'a longest substring that is a palindrome'],
+    limits: ['1 ≤ s.length ≤ 1000', 's holds only English letters and digits.'],
+    fits: d => /^[A-Za-z0-9]{1,1000}$/.test(d.s),
+    notes: [
+      '"bab" has length 3 and reads the same in both directions. "aba" is equally long and is also a correct answer.',
+      '"bb" is a palindrome. No substring of length 3 or 4 is one.',
+      'No two neighbours are equal, and the ends of "abc" differ. So one letter is the best, and "b" and "c" are also correct.',
+    ],
+  },
   ask: 'Return the longest part of a string that reads the same forwards and backwards. The part must be one unbroken piece of the string. If several have the same length, any one is accepted.',
   signals: ['A palindrome that must be one unbroken piece of the string.', 'A palindrome is fixed by its middle, and a string has only 2n − 1 possible middles.'],
   hints: ['Checking every piece of the string costs O(n³). What do all palindromes have in common that could reduce the work?', 'Every palindrome has a middle. If you remove its first and last letter, a palindrome with the same middle is left.', 'For each index, grow outwards from the letter itself and from the gap after it. Move both ends while the two letters are equal. Keep the longest result.'],
@@ -253,6 +317,21 @@ DSA.problem({
 
 DSA.problem({
   num: 647,
+  full: {
+    text: [
+      'You get a string s. A substring is a piece of s without gaps: one or more letters that stand directly next to each other. A palindrome reads the same from left to right and from right to left. A single letter is always a palindrome.',
+      'Count the substrings of s that are palindromes. Every place counts on its own: two substrings that begin or end at different positions are counted separately, even when they hold the same letters.',
+    ],
+    input: [['s', 'string', 'the string to search in']],
+    output: ['number', 'the number of substrings that are palindromes'],
+    limits: ['1 ≤ s.length ≤ 1000', 's holds only the letters a to z.'],
+    fits: d => /^[a-z]{1,1000}$/.test(d.s),
+    notes: [
+      'There are 4 single letters, the "bb" in the middle and the whole "abba". Together that is 6.',
+      'There are 3 times "a", 2 times "aa" and 1 time "aaa". Together that is 6.',
+      'Only the 3 single letters are palindromes.',
+    ],
+  },
   ask: 'Count the pieces of a string that are palindromes. A piece is an unbroken run of letters. Two pieces at different positions count separately, even when they hold the same letters.',
   signals: ['Count all palindromes that are unbroken pieces of one string.', 'Each palindrome has exactly one middle, so counting per middle counts nothing twice.'],
   hints: ['A single letter is a palindrome. When does it become a longer one if you add a letter on each side?', 'Grow from a middle while the two new outer letters are equal. Every step that works is one more palindrome with that middle.', 'Number the centres from 0 to 2n − 2. An even number is a letter, an odd number is a gap. Grow from each, and add 1 for every equal pair.'],

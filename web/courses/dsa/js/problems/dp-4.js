@@ -10,6 +10,22 @@ const rnd = n => Math.floor(Math.random() * n);
 // ---- A problem that reuses an existing animation: text only, the code comes from the animation.
 DSA.problem({
   num: 64, anim: 'minpath',
+  full: {
+    text: [
+      'You get a grid with a number, 0 or larger, in every cell. Start in the top left cell and walk to the bottom right cell. With each move you go one cell to the right or one cell down.',
+      'The sum of a path is the sum of the numbers in all its cells. The first and the last cell count too.',
+      'Return the smallest sum that a path can have. The path itself is not asked for.',
+    ],
+    input: [['grid', 'number[][]', 'the numbers, one inner array per row']],
+    output: ['number', 'the smallest sum of a path'],
+    limits: ['1 ≤ number of rows, number of columns ≤ 200', '0 ≤ grid[i][j] ≤ 200'],
+    fits: d => d.g.length >= 1 && d.g.length <= 200 && d.g[0].length >= 1 && d.g[0].length <= 200 && d.g.every(r => r.length === d.g[0].length && r.every(v => Number.isInteger(v) && v >= 0 && v <= 200)),
+    notes: [
+      'Go along the top row and then down the right column: 1 + 3 + 1 + 1 + 1 = 7.',
+      'Go down the left column and then along the bottom row: 1 + 2 + 2 + 1 + 1 = 7. The other paths all pass a cell with 9.',
+      'With a single row there is one path, and it visits every cell: 1 + 2 + 3 = 6.',
+    ],
+  },
   ask: 'Each cell of a grid has a cost that is zero or more. Walk from the top-left cell to the bottom-right cell, moving only right or down. Return the smallest possible sum of the costs on the way.',
   signals: ['A grid where you may only move right or down.', 'They ask for the best total over all paths, and there are far too many paths to list.'],
   hints: ['Stand on any cell. From which cells could your last move have come?', 'Only from the cell above or the cell on the left. So the cheapest way to this cell uses the cheaper of those two.', 'Fill a table row by row. Each cell is its own cost plus the smaller of the table values above and on the left.'],
@@ -25,6 +41,22 @@ DSA.problem({
 // ---- Problems with their own code and animation.
 DSA.problem({
   num: 63,
+  full: {
+    text: [
+      'A robot stands in the top left cell of a grid and wants to reach the bottom right cell. With each move it goes one cell to the right or one cell down.',
+      'A cell with 0 is free. A cell with 1 holds a rock, and the robot can never stand on it.',
+      'Count the different paths that use only free cells. Return 0 if there is none. The first or the last cell can hold a rock too, and then the answer is 0. If the grid is one free cell, the answer is 1.',
+    ],
+    input: [['grid', 'number[][]', 'the cells, one inner array per row; 0 is free and 1 is a rock']],
+    output: ['number', 'the number of different paths to the bottom right cell'],
+    limits: ['1 ≤ number of rows, number of columns ≤ 100', 'Every cell is 0 or 1.', 'The answer is at most 2 000 000 000.'],
+    fits: d => { const g = d.grid, n = g[0].length; if (g.length < 1 || g.length > 100 || n < 1 || n > 100 || !g.every(r => r.length === n && r.every(v => v === 0 || v === 1))) return false; const w = [1].concat(new Array(n - 1).fill(0)); g.forEach(r => r.forEach((v, j) => { w[j] = v ? 0 : w[j] + (j ? w[j - 1] : 0); })); return w[n - 1] <= 2e9; },
+    notes: [
+      'The rock is in the middle. One path goes around it over the top right corner, the other over the bottom left corner.',
+      'Write R for right and D for down. The six paths are DRDRR, DRRDR, DRRRD, RDDRR, RDRDR and RDRRD. The rocks block all paths that begin with RR or DD.',
+      'The cell on the right holds a rock, so the only path goes down and then right.',
+    ],
+  },
   ask: 'A robot walks from the top-left cell of a grid to the bottom-right cell. It moves only right or down. Cells marked 1 hold a rock and cannot be entered. Count the different paths.',
   signals: ['Count paths in a grid with moves only right and down.', 'Some cells are blocked, so a closed formula does not work any more.'],
   hints: ['How many paths end at a cell, if you know the number for the cell above and the cell on the left?', 'The two numbers add up, because every path arrives from exactly one of those two cells. What is the number for a rock?', 'Fill a table row by row. A rock gets 0. The start gets 1. Every other cell gets the value above plus the value on the left.'],
@@ -83,6 +115,22 @@ DSA.problem({
 
 DSA.problem({
   num: 120,
+  full: {
+    text: [
+      'The numbers of a triangle are given row by row. The first row has 1 number, and each row has one number more than the row above it.',
+      'A path starts at the top and takes one number from every row, down to the last row. From index j of a row you may go to index j or to index j + 1 of the next row. Indexes start at 0.',
+      'Add up all the numbers on a path. Numbers can be negative. Return the smallest sum that a path can have.',
+    ],
+    input: [['triangle', 'number[][]', 'the rows from top to bottom; row i holds i + 1 numbers, counting rows from 0']],
+    output: ['number', 'the smallest sum of a path from the top to the last row'],
+    limits: ['1 ≤ triangle.length ≤ 200', 'Row i has exactly i + 1 numbers, for i from 0.', '−10 000 ≤ triangle[i][j] ≤ 10 000'],
+    fits: d => d.triangle.length >= 1 && d.triangle.length <= 200 && d.triangle.every((r, i) => r.length === i + 1 && r.every(v => Number.isInteger(v) && Math.abs(v) <= 10000)),
+    notes: [
+      'The best path takes 2, 3, 5 and 1, which gives 11.',
+      'The best path takes 1, 9 and 1, which gives 11. Going over the 2 leads to a 9 in the last row, for a sum of 12.',
+      'The best path takes −1, 3 and −3, which gives −1. The best path over the 2 ends at −1 and gives 0.',
+    ],
+  },
   ask: 'A triangle of numbers has 1 value in its first row, 2 in the second, and so on. Start at the top. From index j, step to index j or j + 1 of the next row. Return the smallest path sum.',
   signals: ['Rows that grow by one, and each step goes to one of two cells below.', 'They ask for the best total from top to bottom, often with only one row of extra space.'],
   hints: ['Going from the top, many end cells are possible. What if you start from the bottom row and move up?', 'For a cell, the best path below it starts at one of its two children. If both child answers are known, the cell’s answer is easy.', 'Copy the last row into dp. For each higher row, set dp[j] to the cell value plus the smaller of dp[j] and dp[j + 1].'],
@@ -134,6 +182,22 @@ DSA.problem({
 
 DSA.problem({
   num: 221,
+  full: {
+    text: [
+      'You get a grid in which every cell holds the character "0" or "1". Look for squares in the grid in which every cell holds "1". A square has as many rows as columns, and its cells are neighbours without gaps. Its sides follow the rows and columns of the grid.',
+      'Find the largest such square and return its area, which is the number of its cells. A single "1" is a square with area 1. If the grid holds no "1", return 0.',
+      'The cells hold characters, not numbers.',
+    ],
+    input: [['matrix', 'string[][]', 'the grid, one inner array per row; every cell is "0" or "1"']],
+    output: ['number', 'the area of the largest square that holds only "1", or 0'],
+    limits: ['1 ≤ number of rows, number of columns ≤ 300', 'Every cell is "0" or "1".'],
+    fits: d => d.matrix.length >= 1 && d.matrix.length <= 300 && d.matrix[0].length >= 1 && d.matrix[0].length <= 300 && d.matrix.every(r => r.length === d.matrix[0].length && r.every(v => v === '0' || v === '1')),
+    notes: [
+      'Rows 2 and 3 both hold "1" in columns 3 and 4. That is a square with side 2 and area 4. No square with side 3 is free of "0".',
+      'The whole grid has side 3, but its bottom left cell is "0". The first two rows and columns form a square with side 2, so the area is 4.',
+      'The two "1" cells touch only at a corner. The square with side 2 also holds "0", so the best is one cell.',
+    ],
+  },
   ask: 'A grid holds the characters "0" and "1". Find the largest square that contains only "1" cells, and return its area.',
   signals: ['The largest square of equal cells in a grid.', 'The answer for a cell depends on its three neighbours above, on the left and on the diagonal.'],
   hints: ['Think of a square by its bottom-right corner. What is the largest square that ends at one given cell?', 'A square of side k ending here needs squares of side k − 1 ending above, on the left and on the diagonal.', 'For each "1" cell, store 1 plus the smallest of those three neighbour values. Cells in the first row or column store 1. Track the largest side.'],
@@ -195,6 +259,22 @@ DSA.problem({
 
 DSA.problem({
   num: 329,
+  full: {
+    text: [
+      'You get a grid of whole numbers. A path may start in any cell and end in any cell. With each step it goes to the cell directly above, below, left or right. Diagonal steps and steps out of the grid are not allowed.',
+      'Every step must lead to a number that is strictly larger than the one before it. A step to an equal number is not allowed.',
+      'Return the length of the longest path, counted in cells. A single cell is a path of length 1.',
+    ],
+    input: [['matrix', 'number[][]', 'the numbers, one inner array per row']],
+    output: ['number', 'the number of cells on the longest increasing path'],
+    limits: ['1 ≤ number of rows, number of columns ≤ 200', '0 ≤ matrix[i][j] ≤ 2³¹ − 1'],
+    fits: d => d.matrix.length >= 1 && d.matrix.length <= 200 && d.matrix[0].length >= 1 && d.matrix[0].length <= 200 && d.matrix.every(r => r.length === d.matrix[0].length && r.every(v => Number.isInteger(v) && v >= 0 && v < 2 ** 31)),
+    notes: [
+      'The longest path is 1, 2, 5, 6. From the 6 it cannot go on, because the 7 is not next to it.',
+      'The numbers grow from left to right, so the path visits all four cells.',
+      'All numbers are equal, so no step is allowed. Each path is a single cell.',
+    ],
+  },
   ask: 'In a grid of numbers, a path moves up, down, left or right. Each step must go to a strictly larger number. Return the number of cells on the longest such path.',
   signals: ['A grid path with a rule that each step must go to a larger value.', 'There is no fixed direction such as right and down, so a plain row-by-row table has no order to follow.'],
   hints: ['Can an increasing path ever come back to a cell it already used? What does that say about cycles?', 'The longest path that starts at one cell never changes. It is 1 plus the best answer among its larger neighbours.', 'Write a DFS that returns the longest path starting at a cell, and store each result in a memo table. Run it from every cell and keep the largest result.'],
@@ -274,6 +354,22 @@ DSA.problem({
 
 DSA.problem({
   num: 123,
+  full: {
+    text: [
+      'You know the price of a share for each day. You may make at most two trades. A trade means buying one share on some day and selling it on a later day. The profit of a trade is the selling price minus the buying price.',
+      'You may not hold two shares at once: a share must be sold before the next one is bought. If no trade makes money, do nothing and return 0. Making only one trade is allowed too.',
+      'You may sell a share and buy again on the same day. Return the largest total profit.',
+    ],
+    input: [['prices', 'number[]', 'the price of one share on each day, in order of the days']],
+    output: ['number', 'the largest total profit with at most two trades'],
+    limits: ['1 ≤ prices.length ≤ 100 000', '0 ≤ prices[i] ≤ 100 000'],
+    fits: d => d.prices.length >= 1 && d.prices.length <= 1e5 && d.prices.every(v => Number.isInteger(v) && v >= 0 && v <= 1e5),
+    notes: [
+      'Buy at 2 and sell at 5, then buy at 0 and sell at 6. The profit is 3 + 6 = 9.',
+      'Buy at 1 and sell at 5 for a profit of 4. The price only rises, so a second trade adds nothing.',
+      'The price falls every day, so every trade would lose money. Do nothing.',
+    ],
+  },
   ask: 'You get the price of a stock for each day. You may buy and sell at most twice, and you must sell before you buy again. Return the largest total profit, or 0 if no trade helps.',
   signals: ['A stock problem with a small fixed limit on the number of trades.', 'On each day you are in one of a few states, and each state only depends on the day before.'],
   hints: ['List the situations you can be in after some day: holding the first stock, first sale done, and so on. How many are there?', 'There are four. Keep the best money you can have in each one. Buying costs the price, and selling adds it.', 'For each price update four numbers in order: buy1 from nothing, sell1 from buy1, buy2 from sell1, sell2 from buy2. Each keeps the larger of its old value and the new move.'],
