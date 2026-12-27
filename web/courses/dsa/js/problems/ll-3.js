@@ -224,7 +224,7 @@ DSA.problem({
   key: 'Reverse the second half. Then twins stand side by side.',
   recap: ['Find the middle: slow and fast pointer.', 'Reverse the second half: the last node becomes its first.', 'Walk both halves together: add the two values.', 'Keep the largest sum: that is the answer.'],
   cx: 'O(n) time, O(1) extra space.',
-  traps: ['Looping while left exists. The first half still links into the second half, so left has one node more than right.', 'Adding neighbours instead of twins. The twin of node i is node n − 1 − i, not node i + 1.', 'Stopping slow one node too early. Then the reversed half has one node too many and the pairs are shifted.'],
+  traps: ['Looping while left exists. The first half still links into the second half, so left has one node more than right.', 'Adding neighbours instead of twins. The twin of node i is node n − 1 − i, not node i + 1.', 'Stopping slow one node too early. The reversed half then has one node too many, and left runs out before right does.'],
   follow: 'Without changing the list: push the first half on a stack while slow walks, then pop while walking the second half. That costs O(n) extra space.',
   fn: 'pairSum',
   code: [

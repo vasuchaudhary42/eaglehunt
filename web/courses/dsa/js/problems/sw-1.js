@@ -168,7 +168,7 @@ DSA.problem({
   key: 'Look for the longest window with at most k zeroes. No real flipping is needed.',
   recap: ['Grow to the right: count the zeroes inside.', 'More than k zeroes: shrink from the left until it is k again.', 'Measure the window: keep the longest.'],
   cx: 'O(n) time, O(1) space.',
-  traps: ['Changing the array to "flip" zeros. Nothing needs to change; only the count matters.', 'Moving left forward without checking whether the value that leaves is a zero. The count then stays too high.', 'Recording the length before the shrinking loop, while the window still has too many zeros.'],
+  traps: ['Changing the array to "flip" zeros. Nothing needs to change; only the count matters.', 'Moving left forward without checking whether the value that leaves is a zero. The count of zeros is then wrong.', 'Recording the length before the shrinking loop, while the window still has too many zeros.'],
   follow: 'With k = 1 and one forced deletion it is 1493. For a stream too large to store, keep the indexes of the last k + 1 zeros in a queue instead of reading nums[left] again.',
   fn: 'longestOnes',
   code: [

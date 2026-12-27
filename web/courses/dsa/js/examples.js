@@ -99,7 +99,7 @@ DSA.exampleHTML = ex => {
 };
 // One line each, for the input that the Playground is playing. hide: do not give the answer away in Predict mode.
 DSA.exampleLine = (ex, hide) => {
-  const flat = s => esc(s.replace(/\n\s*/g, ' ').replace(/\[ +/g, '[').replace(/, +/g, ', ')), secret = '<span class="muted">shown at the end (Predict mode is on)</span>';
+  const flat = s => esc(s.replace(/\n\s*/g, ' ').replace(/\[ +/g, '[').replace(/, +/g, ', ')), secret = '<span class="muted">shown at the end (questions are on)</span>';
   const line = (name, html) => `<div><b>${name}</b><code>${html}</code></div>`;
   if (ex.calls) return line('Input', ex.calls.map(c => esc(c[0])).join('; ')) + line('Output', hide ? secret : ex.calls.filter(c => c[1] !== '').map(c => `${esc(c[0])} → ${esc(c[1])}`).join('; '));
   return line('Input', ex.input.map(([n, v]) => `${esc(n)} = ${flat(v)}`).join(', ')) + line('Output', hide ? secret : flat(ex.output));

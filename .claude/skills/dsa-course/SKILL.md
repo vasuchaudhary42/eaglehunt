@@ -92,7 +92,7 @@ run(d) {
 7. Size: a preset makes at most 150 frames, any random input at most 600. Keep `gen` small (arrays of 4 to 9, grids up to 4 × 5, trees up to 9 nodes) so every step fits on screen. For long loops, record the interesting steps only.
 8. `run` never changes `d` in a way that breaks a second run; copy first.
 9. One frame may cover two or three short statements that belong together (`prev = cur; cur = next`). Point `line` at the last of them.
-10. In Predict mode the player asks the question before it shows the frame, so the frame's own note may give the answer.
+10. With questions on (the default), the player asks at most three of the `ask` questions of a run, each with a different kind of answer (`DSA.questions` in `js/engine.js`). It asks before it shows the frame, so the frame's own note may give the answer.
 11. Name things so they cannot be confused: when values can repeat, say "the node at position 2" or use the index, not only the value.
 12. `run` must handle every input in `tests`, including an empty one.
 
@@ -114,6 +114,35 @@ Cell colour classes: `on` current, `sel` selected or window, `hit` done or best,
 Other helpers: `R(n, lo, hi)` random integers, `pick(array)`, `rec(F)`, `randLevel(n, lo, hi)` random tree, `bstLevel()` random BST, `buildTree`, `toObj(tree)`.
 
 Shown spaces: draw a space as `␣` in a cell so the learner can see it.
+
+## 3b. Developer questions
+
+`js/think/<file>.js` holds three questions for every problem in `js/problems/<file>.js`. The Playground stops and asks them while the code runs. `js/think/arrays-1.js` is the model: read it before writing. `node tools/dsa-show.js <file>.js` prints what an author needs: idea, traps, numbered code, the first example and the code lines its frames visit.
+
+```js
+DSA.think(121, [
+  { at: 0, q: '…', right: '…', wrong: ['…', '…'], why: '…' },
+  { at: 4, q: '…', right: '…', wrong: ['…', '…'], why: '…' },
+  { at: 'end', q: '…', right: '…', wrong: ['…', '…'], why: '…', proof: { swap: ['low = prices[0]', 'low = 0'], run: f => f([7, 6, 4]), gives: 6 } },
+]);
+```
+
+Think as a developer who can code but does not see yet why this method works. The three questions, in this order:
+
+1. **The idea** (usually `at: 0`): what a variable or structure means, which fact makes the fast method possible, or why the plain method is too slow.
+2. **The decision** (`at:` the code line where it happens): why this step is safe, what may be thrown away, or what is true after this loop.
+3. **What breaks** (`at: 'end'`): one small, realistic change to the shown code and its true result on a tiny input.
+
+Rules:
+
+- `at` is a code line that example 1 reaches after its first frame. The question stands before that frame, so it must make sense with what the learner sees at that moment.
+- `proof` is run by the check. `swap: [old, new]`: `old` stands exactly once in the code. `run: f => …` calls the function (or `new f(…)` for a class) and returns plain JSON; for code that changes its input, return the input. `DSA.ll`, `DSA.tree` and `DSA.ops` may be used. `gives` is the exact broken result, or `'throws'`, or `'loops'` for a loop that never ends (never one that also fills memory). Leave `swap` out to prove a limit of the correct code on an input outside its promise.
+- The question must name the input, and `right` must say the same result as `gives`.
+- No value reading ("What is dp[2]?"). The frames already ask that.
+- Never ask what cannot be decided from the page. Exactly one option is right; the wrong two are beliefs a real developer has, not jokes, and must be false in every reading.
+- `right` must not stand out by its length. Options are at most 16 words, `q` and `why` at most 45.
+- `why` teaches something the options do not say. Do not repeat the `idea` or a trap word for word.
+- The writing rules of section 4 apply.
 
 ## 4. Writing rules (the test enforces most of them)
 
@@ -144,8 +173,8 @@ What it cannot check, so a reviewer must: that the explanation is correct and cl
 
 ## 6. Adding things
 
-- **A problem**: add it to `BANK` and `STRAT`, write `DSA.problem` in the right file (at most 8 problems per file), run the check for that file.
-- **A problem file**: wrap in an IIFE, add a `<script src>` after `js/examples.js` in the course's `index.html` and the file to the DSA entry in `web/courses/registry.js` (the root check fails if you forget).
+- **A problem**: add it to `BANK` and `STRAT`, write `DSA.problem` in the right file (at most 8 problems per file) and its three developer questions in the `js/think` file of the same name, then run the check for that file.
+- **A problem file**: wrap in an IIFE, add a `<script src>` after `js/examples.js` in the course's `index.html` and the file to the DSA entry in `web/courses/registry.js` (the root check fails if you forget). Do the same for its `js/think` file.
 - **A strategy card**: append to `TOPICS[..].strat` in `js/data.js` (`n, when, idea, ex, cx, trap, steps`, optional `tpl` and `anim`). Append only: `STRAT` stores indexes.
 - **A panel type**: add the helper in `js/algos.js` and the drawing branch in `rPanel`; document it in the table above.
 

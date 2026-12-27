@@ -71,7 +71,7 @@ DSA.problem({
   recap: ['Keep both: values in the array, and value to place in the map.', 'Insert: add the value at the end of the array and store its place.', 'Remove: copy the last value into the hole, update its place, then cut the end.', 'Random: pick any place of the array. There are no holes, so it is fair.'],
   cx: 'O(1) average time for each operation, O(n) space.',
   traps: ['Deleting the removed value from the map before updating the last value. When both are the same value, the entry comes back as a stale index.', 'Using splice to remove from the middle. It shifts every later value, which is O(n).', 'Forgetting to update the moved value in the map. Its old index now points past the end.'],
-  follow: 'The shown class has no constructor line; the real one starts with empty vals and pos. With duplicates allowed (381), the map holds a set of indexes for each value.',
+  follow: 'With duplicates allowed (381), the map holds a set of indexes for each value.',
 });
 
 // ---- Problems with their own code and animation.

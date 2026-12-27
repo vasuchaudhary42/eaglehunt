@@ -196,7 +196,7 @@ ALG.push({ id: 'mergeiv', topic: 'intervals', name: 'Merge intervals', lc: 56,
     s(2, 'Sort by start. Then an interval overlaps the merged one before it exactly when its start is at most that one’s end.', show(-1), []);
     iv.forEach(([a, b], i) => { const last = out[out.length - 1], ov = last && a <= last[1];
       const ask = { q: `[${a}, ${b}] against the last merged interval${last ? ` [${last[0]}, ${last[1]}]` : ' (none)'}. Overlap?`, opts: ['Yes: extend the last one', 'No: start a new one'], ans: ov ? 0 : 1 };
-      if (ov) { last[1] = Math.max(last[1], b); s(6, `${a} ≤ ${last[1]}: overlap. Extend to [${last[0]}, ${last[1]}].`, show(i), [['a', a], ['b', b]], { ask }); } else { out.push([a, b]); s(7, last ? `${a} > ${last[1]}: a gap. Start a new merged interval.` : 'The first interval starts the output.', show(i), [['a', a], ['b', b]], { ask }); } });
+      if (ov) { const end = last[1]; last[1] = Math.max(end, b); s(6, `${a} ≤ ${end}: overlap. ${last[1] > end ? `Extend to [${last[0]}, ${last[1]}]` : `The end stays ${end}, because ${b} is not larger`}.`, show(i), [['a', a], ['b', b]], { ask }); } else { out.push([a, b]); s(7, last ? `${a} > ${last[1]}: a gap. Start a new merged interval.` : 'The first interval starts the output.', show(i), [['a', a], ['b', b]], { ask }); } });
     s(9, `${out.length} merged interval(s). O(n log n) for the sort, then one pass.`, show(iv.length), [], { end: true }); F.res = out; return F; },
   check: (d, F, T) => JSON.stringify(F.res) === JSON.stringify(T.mergeIntervals(d.iv)) });
 ALG.push({ id: 'rooms', topic: 'intervals', name: 'Meeting rooms by event sweep', lc: 253,
@@ -408,7 +408,7 @@ ALG.push({ id: 'dijk', topic: 'graph', name: 'Dijkstra’s shortest paths', lc: 
     s(10, `Shortest distances from 0: [${dist.map(fmt).join(', ')}]. O((V + E) log V) with a heap.`, show(-1), [], { end: true }); F.res = dist; return F; },
   check: (d, F, T) => JSON.stringify(F.res) === JSON.stringify(T.dijkstra(d.n, d.e.flatMap(([u, v, w]) => [[u, v, w], [v, u, w]]), 0)) });
 ALG.push({ id: 'dsu', topic: 'graph', name: 'Union-Find: redundant connection', lc: 684,
-  code: ['function findRedundantConnection(edges) {', '  const parent = [...Array(n + 1).keys()];', '  const find = x => parent[x] === x ? x : (parent[x] = find(parent[x]));  // path compression', '  for (const [a, b] of edges) {', '    const ra = find(a), rb = find(b);', '    if (ra === rb) return [a, b];   // already connected: this edge closes a cycle', '    parent[ra] = rb;                // union', '  }', '}'],
+  code: ['function findRedundantConnection(edges) {', '  const parent = [...Array(edges.length + 1).keys()];', '  const find = x => parent[x] === x ? x : (parent[x] = find(parent[x]));  // path compression', '  for (const [a, b] of edges) {', '    const ra = find(a), rb = find(b);', '    if (ra === rb) return [a, b];   // already connected: this edge closes a cycle', '    parent[ra] = rb;                // union', '  }', '}'],
   presets: [{ e: [[1, 2], [1, 3], [2, 3]] }, { e: [[1, 2], [2, 3], [3, 4], [1, 4], [1, 5]] }, { e: [[1, 4], [3, 4], [1, 3], [1, 2], [4, 5]] }], gen: () => { const n = 6, e = []; for (let i = 2; i <= n; i++) e.push([1 + Math.floor(Math.random() * (i - 1)), i]); let a, b; do { a = R(1, 1, n)[0]; b = R(1, 1, n)[0]; } while (a === b || e.some(x => (x[0] === a && x[1] === b) || (x[0] === b && x[1] === a))); e.splice(Math.floor(Math.random() * (e.length + 1)), 0, [Math.min(a, b), Math.max(a, b)]); return { e }; },
   run(d) { const n = Math.max(...d.e.flat()), par = Array.from({ length: n + 1 }, (_, i) => i), F = [], s = rec(F), pos = circ(n), used = [];
     const find = x => { while (par[x] !== x) { par[x] = par[par[x]]; x = par[x]; } return x; };
@@ -477,7 +477,7 @@ ALG.push({ id: 'lcs', topic: 'dp', name: 'Longest common subsequence (2D table)'
     s(8, `LCS length = ${dp[m][n]}. O(m · n) time; two rows are enough for O(n) space.`, show(m, n), [['answer', dp[m][n]]], { end: true }); F.res = dp[m][n]; return F; },
   check: (d, F, T) => F.res === T.lcs(d.s, d.t) });
 ALG.push({ id: 'edit', topic: 'dp', name: 'Edit distance (2D table)', lc: 72,
-  code: ['function minDistance(s, t) {', '  dp[i][0] = i; dp[0][j] = j;                 // delete or insert everything', '  for (let i = 1; i <= s.length; i++)', '    for (let j = 1; j <= t.length; j++)', '      dp[i][j] = s[i - 1] === t[j - 1]', '        ? dp[i - 1][j - 1]                      // same character: free', '        : 1 + Math.min(dp[i - 1][j - 1],         // replace', '                       dp[i - 1][j],             // delete', '                       dp[i][j - 1]);            // insert', '  return dp[s.length][t.length];', '}'],
+  code: ['function minDistance(s, t) {', '  const dp = Array.from({ length: s.length + 1 }, (_, i) =>            // first row and column:', '    Array.from({ length: t.length + 1 }, (_, j) => (i === 0 ? j : j === 0 ? i : 0)));   // delete or insert all', '  for (let i = 1; i <= s.length; i++)', '    for (let j = 1; j <= t.length; j++)', '      dp[i][j] = s[i - 1] === t[j - 1]', '        ? dp[i - 1][j - 1]                      // same character: free', '        : 1 + Math.min(dp[i - 1][j - 1],         // replace', '                       dp[i - 1][j],             // delete', '                       dp[i][j - 1]);            // insert', '  return dp[s.length][t.length];', '}'],
   presets: [{ s: 'horse', t: 'ros' }, { s: 'intent', t: 'execut' }], gen: () => ({ s: R(4, 0, 2).map(x => 'abc'[x]).join(''), t: R(5, 0, 2).map(x => 'abc'[x]).join('') }),
   run(d) { const S = d.s, Tt = d.t, m = S.length, n = Tt.length, dp = Array.from({ length: m + 1 }, (_, i) => Array.from({ length: n + 1 }, (_, j) => i === 0 ? j : j === 0 ? i : 0)), F = [], s = rec(F), filled = new Set();
     for (let i = 0; i <= m; i++) filled.add(`${i},0`); for (let j = 0; j <= n; j++) filled.add(`0,${j}`);
@@ -537,17 +537,25 @@ push({ topic: 'arrays', si: 2, id: 'disap', name: 'Find all numbers disappeared 
     for (let i = 0; i < a.length; i++) if (a[i] > 0) { out.push(i + 1); s(7, `a[${i}] is still positive: value ${i + 1} never appeared.`, show(-1, i), [['missing', i + 1]]); }
     s(8, `Missing: [${out.join(', ')}]. O(n) time and O(1) extra space: the array was the hash set.`, show(-1), [], { end: true }); F.res = out; return F; },
   check: d => F => { const s = new Set(d.a), ex = []; for (let v = 1; v <= d.a.length; v++) if (!s.has(v)) ex.push(v); return JSON.stringify(F.res) === JSON.stringify(ex); } });
-push({ topic: 'arrays', si: 3, id: 'zeroes', name: 'Set matrix zeroes (markers in row 0 and column 0)', lc: 73,
-  code: ['function setZeroes(m) {', '  const R = m.length, C = m[0].length; let col0 = false;', '  for (let i = 0; i < R; i++) { if (m[i][0] === 0) col0 = true;', '    for (let j = 1; j < C; j++) if (m[i][j] === 0) m[i][0] = m[0][j] = 0; }  // flags', '  for (let i = R - 1; i >= 0; i--) {', '    for (let j = C - 1; j >= 1; j--) if (m[i][0] === 0 || m[0][j] === 0) m[i][j] = 0;', '    if (col0) m[i][0] = 0;', '  }', '}'],
-  presets: [{ m: [[0, 1, 2, 0], [3, 4, 5, 2], [1, 3, 1, 5]] }, { m: [[1, 1, 1], [1, 0, 1], [1, 1, 1]] }], gen: () => ({ m: Array.from({ length: 4 }, () => Array.from({ length: 4 }, () => Math.random() < 0.15 ? 0 : R(1, 1, 9)[0])) }),
-  run(d) { const m = d.m.map(r => r.slice()), Rn = m.length, Cn = m[0].length, F = [], s = rec(F); let col0 = false;
-    const show = (ci, cj, flags) => [G('matrix (row 0 and column 0 double as flags)', m.map((row, i) => row.map((v, j) => ({ v, c: ci === i && cj === j ? 'on' : flags && (i === 0 || j === 0) && v === 0 ? 'r2' : v === 0 ? 'bad' : '' }))))];
-    s(2, 'Zeroing cells immediately would create new zeros that spread wrongly. Store the decisions in row 0 and column 0 instead; one extra flag covers column 0 itself, because cell (0, 0) cannot hold two flags.', show(-1, -1), []);
-    for (let i = 0; i < Rn; i++) { if (m[i][0] === 0) { col0 = true; s(3, `Row ${i} starts with 0: column 0 must be zeroed at the end (col0 = true).`, show(i, 0, true), [['col0', col0]]); }
-      for (let j = 1; j < Cn; j++) if (m[i][j] === 0) { m[i][0] = 0; m[0][j] = 0; s(4, `Zero at (${i}, ${j}): flag row ${i} in m[${i}][0] and column ${j} in m[0][${j}].`, show(i, j, true), [['col0', col0]]); } }
-    for (let i = Rn - 1; i >= 0; i--) { for (let j = Cn - 1; j >= 1; j--) if (m[i][0] === 0 || m[0][j] === 0) m[i][j] = 0; if (col0) m[i][0] = 0;
-      s(6, `Row ${i}: zero every cell whose row or column is flagged. Going bottom-up keeps row 0’s flags intact until they are no longer needed.`, show(i, -1), [['row', i]]); }
-    s(8, 'Done in O(rows × cols) time and O(1) extra space.', show(-1, -1), [], { end: true }); F.res = m; return F; },
+push({ topic: 'arrays', si: 3, id: 'zeroes', name: 'Set matrix zeroes (marks in the first row and column)', lc: 73,
+  code: ['function setZeroes(m) {', '  const R = m.length, C = m[0].length;', '  const firstRow = m[0].includes(0);', '  const firstCol = m.some(row => row[0] === 0);', '', '  for (let i = 1; i < R; i++)          // mark', '    for (let j = 1; j < C; j++)', '      if (m[i][j] === 0) m[i][0] = m[0][j] = 0;', '', '  for (let i = 1; i < R; i++)          // fill', '    for (let j = 1; j < C; j++)', '      if (m[i][0] === 0 || m[0][j] === 0) m[i][j] = 0;', '', '  if (firstRow) m[0].fill(0);          // the marks go last', '  if (firstCol) for (const row of m) row[0] = 0;', '}'],
+  presets: [{ m: [[1, 2, 0, 4], [5, 6, 7, 8], [9, 0, 3, 1]] }, { m: [[0, 1, 2, 0], [3, 4, 5, 2], [1, 3, 1, 5]] }, { m: [[1, 1, 1], [1, 0, 1], [1, 1, 1]] }], gen: () => ({ m: Array.from({ length: 4 }, () => Array.from({ length: 4 }, () => Math.random() < 0.15 ? 0 : R(1, 1, 9)[0])) }),
+  run(d) { const m = d.m.map(r => r.slice()), Rn = m.length, Cn = m[0].length, F = [], s = rec(F), vars = [];
+    const mark = (i, j) => (i === 0 || j === 0) && i + j > 0 && m[i][j] === 0 ? 'sel' : '';
+    const show = cls => [G('matrix (the first row and column hold the marks)', m.map((row, i) => row.map((v, j) => ({ v, c: cls(i, j) }))), { rh: m.map((_, i) => i), ch: m[0].map((_, j) => j) })];
+    const say = (line, note, cls, x) => s(line, note, show(cls), vars.slice(), x);
+    say(2, 'We need one yes or no for each row and each column. The first column and the first row have exactly those sizes, so they can hold the marks.', (i, j) => (i === 0 || j === 0 ? 'pre' : ''));
+    const fr = m[0].includes(0), fc = m.some(r => r[0] === 0);
+    vars.push(['firstRow', fr]); say(3, `Save one fact before any mark is written: the first row has ${fr ? 'a' : 'no'} 0 of its own.`, i => (i === 0 ? 'on' : ''));
+    vars.push(['firstCol', fc]); say(4, `The same for the first column: it has ${fc ? 'a' : 'no'} 0 of its own.`, (i, j) => (j === 0 ? 'on' : ''));
+    let n = 0;
+    for (let i = 1; i < Rn; i++) for (let j = 1; j < Cn; j++) if (m[i][j] === 0) { m[i][0] = 0; m[0][j] = 0; n++; say(8, `0 at row ${i}, column ${j}. Mark the start of row ${i} and the top of column ${j}. Both cells must end as 0 anyway, so nothing is lost.`, (a, b) => (a === i && b === j ? 'on' : (a === i && b === 0) || (a === 0 && b === j) ? 'hit' : mark(a, b))); }
+    say(8, n ? 'All inside zeroes are marked. A 0 that was already in the first row or column works as a mark too.' : 'There is no 0 inside, so no new mark is written. A 0 already in the first row or column works as a mark.', mark);
+    for (let i = 1; i < Rn; i++) for (let j = 1; j < Cn; j++) { const a = m[i][0] === 0, b = m[0][j] === 0, old = m[i][j]; if (a || b) m[i][j] = 0;
+      say(12, `Row ${i}, column ${j}: look left at ${m[i][0]} and up at ${m[0][j]}. ${a && b ? 'Both marks are 0' : a ? 'The row mark is 0' : b ? 'The column mark is 0' : 'Neither is 0'}, so ${a || b ? (old ? `${old} becomes 0` : 'it is 0') : `${old} stays`}.`, (x, y) => (x === i && y === j ? 'on' : (x === i && y === 0) || (x === 0 && y === j) ? 'hit' : mark(x, y))); }
+    if (fr) m[0].fill(0); say(14, fr ? 'The marks are used up. The first row had its own 0, so clear all of it.' : 'The marks are used up. The first row had no 0 of its own, so it stays as it is.', i => (i === 0 ? 'on' : ''));
+    if (fc) for (const r of m) r[0] = 0; say(15, fc ? 'The first column had its own 0, so clear all of it.' : 'The first column had no 0 of its own, so it stays as it is.', (i, j) => (j === 0 ? 'on' : ''));
+    say(15, 'Done in O(rows × columns) time. Only two extra variables were used, so the extra space is O(1).', (i, j) => (m[i][j] === 0 ? 'hit' : ''), { end: true }); F.res = m; return F; },
   check: d => F => { const zr = new Set(), zc = new Set(); d.m.forEach((r, i) => r.forEach((v, j) => { if (!v) { zr.add(i); zc.add(j); } })); return JSON.stringify(F.res) === JSON.stringify(d.m.map((r, i) => r.map((v, j) => zr.has(i) || zc.has(j) ? 0 : v))); } });
 push({ topic: 'arrays', si: 4, id: 'bm', name: 'Majority element (Boyer–Moore voting)', lc: 169,
   code: ['function majorityElement(a) {', '  let cand = null, count = 0;', '  for (const x of a) {', '    if (count === 0) cand = x;          // start a new candidate', '    count += x === cand ? 1 : -1;       // pair off different values', '  }', '  return cand;', '}'],
@@ -598,8 +606,8 @@ push({ topic: 'sort', si: 0, id: 'hidx', name: 'H-index (sort, then scan)', lc: 
   run(d) { const c = d.c.slice().sort((x, y) => y - x), F = [], s = rec(F); let h = 0;
     const show = () => [A('citations, sorted descending', c, { cls: i => i < h ? 'hit' : i === h ? 'on' : '' })];
     s(2, 'After sorting from most cited, the first h + 1 papers are the best candidates for an h-index of h + 1, so one scan finds the answer.', show(), []);
-    while (h < c.length && c[h] >= h + 1) { h++; s(4, `Paper ${h} has ${c[h - 1]} ≥ ${h} citations, so at least ${h} papers have ≥ ${h}. h = ${h}.`, show(), [['h', h]]); }
-    s(5, h < c.length ? `Paper ${h + 1} has only ${c[h]} citations < ${h + 1}: stop. h-index = ${h}.` : `Every paper qualifies: h-index = ${h}.`, show(), [['answer', h]], { end: true }); F.res = h; return F; },
+    while (h < c.length && c[h] >= h + 1) { h++; s(4, `Paper ${h} has ${c[h - 1]} citation${c[h - 1] === 1 ? '' : 's'}, and ${c[h - 1]} ≥ ${h}. So ${h} paper${h === 1 ? ' has' : 's have'} at least ${h}. h = ${h}.`, show(), [['h', h]]); }
+    s(5, h < c.length ? `Paper ${h + 1} has only ${c[h]} citation${c[h] === 1 ? '' : 's'}, and ${c[h]} < ${h + 1}: stop. h-index = ${h}.` : `Every paper qualifies: h-index = ${h}.`, show(), [['answer', h]], { end: true }); F.res = h; return F; },
   check: d => F => { let b = 0; for (let h = 0; h <= d.c.length; h++) if (d.c.filter(x => x >= h).length >= h) b = h; return F.res === b; } });
 push({ topic: 'sort', si: 1, id: 'largestnum', name: 'Largest number (a custom comparator)', lc: 179,
   code: ['function largestNumber(nums) {', '  const s = nums.map(String);', '  s.sort((a, b) => ((b + a) > (a + b) ? 1 : (b + a) < (a + b) ? -1 : 0));  // a first if a + b is larger', '  const out = s.join("");', '  return out[0] === "0" ? "0" : out;', '}'],
@@ -998,6 +1006,14 @@ const LISTING = {};   // id -> how to call the shown code: (fn, d) => answer
   fix('lcs', { 2: '  const dp = Array.from({ length: s.length + 1 }, () => new Array(t.length + 1).fill(0));' }, [], (f, d) => f(d.s, d.t));
   fix('suggest', {}, TRIE.concat(['function firstThree(node, out = []) {           // words below node, in letter order, at most 3', '  if (node.word && out.length < 3) out.push(node.word);', "  for (const c of Object.keys(node).sort()) if (c !== 'word' && out.length < 3) firstThree(node[c], out);", '  return out;', '}']), (f, d) => f(d.p, d.w));
   fix('wsearch2', {}, TRIE, (f, d) => f(d.b.map(r => r.split('')), d.w));
+  // These two class listings had no constructor. It is added as line 2, so later frames move down by one.
+  for (const [id, first, tail] of [['trie', '  constructor() { this.root = {}; }', ['  walk(s) { let n = this.root; for (const c of s) { n = n[c]; if (!n) return null; } return n; }']], ['rset', '  constructor() { this.vals = []; this.pos = new Map(); }', []]]) {
+    const a = XALG.find(x => x.id === id), run0 = a.run; a.code.splice(1, 0, first); a.code.splice(a.code.length - 1, 0, ...tail);
+    a.run = d => { const F = run0(d); F.forEach(f => { if (f.line > 1) f.line++; }); return F; };
+  }
+  // The edit distance table is declared on two lines, so its later frames move down by one.
+  const ed = XALG.find(x => x.id === 'edit'), ed0 = ed.run;
+  ed.run = d => { const F = ed0(d); F.forEach(f => { f.line++; }); return F; };
   // The median listing was two loose methods. It becomes a class: two lines are added on top, so its frames move down by two.
   const m = XALG.find(x => x.id === 'median'), run0 = m.run;
   m.code = ['class MedianFinder {', '  constructor() { this.lo = new Heap((a, b) => b - a); this.hi = new Heap((a, b) => a - b); }'].concat(m.code.map(l => '  ' + l), ['}', HEAP]);

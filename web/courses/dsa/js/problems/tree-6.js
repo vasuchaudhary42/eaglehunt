@@ -103,11 +103,11 @@ DSA.problem({
   num: 114,
   ask: 'Turn a binary tree into a "linked list" inside the same nodes. Every node keeps only a right link, and the left link is empty. The order of the list is the preorder of the tree.',
   signals: ['The words "in place": links change, and no new nodes are made.', 'The result order is a known walk of the tree (preorder).'],
-  hints: ['In preorder, what comes right after a node that has a left child? And where does its right part go?', 'The right part comes after the whole left part. Which node of the left part is visited last in preorder?', 'For each node with a left child: find the rightmost node of the left part. Hang the old right part under it. Then move the left part to the right and clear left.'],
-  idea: 'In preorder a node is followed by its whole left part and then by its right part. So the right part belongs just after the last node of the left part. That node is the rightmost one. After this move the node has no left child, and we step right and repeat.',
+  hints: ['In preorder, what comes right after a node that has a left child? And where does its right part go?', 'The right part comes after the whole left part. Which node of the left part always has a free right link?', 'For each node with a left child: find the rightmost node of the left part. Hang the old right part under it. Then move the left part to the right and clear left.'],
+  idea: 'In preorder a node is followed by its whole left part and then by its right part. So we hang the right part under the rightmost node of the left part. If that node still has a left child, the right part moves further down when we get there. After this move the node has no left child, and we step right and repeat.',
   steps: ['Set cur to the root.', 'If cur has a left child, walk from that child to the right as far as possible. Call that node last.', 'Set last.right to the old right part of cur.', 'Set cur.right to the left part, and cur.left to null.', 'Move cur to cur.right and repeat until cur is null.'],
-  key: 'Hang the right part under the last node of the left part, then move the left part to the right.',
-  recap: ['Node has a left child: find the last node of the left part by going right as far as possible.', 'Hang the old right part there: nothing is lost.', 'Move the left part to the right: and make the left side empty.', 'Go one step right: and repeat until the end.'],
+  key: 'Hang the right part under the rightmost node of the left part, then move the left part to the right.',
+  recap: ['Node has a left child: find the rightmost node of the left part by going right as far as possible.', 'Hang the old right part there: nothing is lost.', 'Move the left part to the right: and make the left side empty.', 'Go one step right: and repeat until the end.'],
   cx: 'O(n) time: each link is walked at most twice. O(1) extra space.',
   traps: ['Setting cur.right = cur.left first. The old right part is lost, because nothing points at it any more.', 'Forgetting cur.left = null. The result still has left links and is not a list.', 'Hanging the right part under the left child itself, not under the rightmost node of the left part. That breaks the preorder.'],
   follow: 'The judge wants the tree changed in place and no return value; we return the root only to check it. A recursive version walks right, then left, then the node, and links each node to the one before. It uses O(h) stack.',
@@ -118,7 +118,7 @@ DSA.problem({
     '  while (cur) {',
     '    if (cur.left) {',
     '      let last = cur.left;',
-    '      while (last.right) last = last.right;    // last node of the left part',
+    '      while (last.right) last = last.right;    // rightmost of the left part',
     '      last.right = cur.right;                  // the old right part comes after it',
     '      cur.right = cur.left;                    // the left part moves to the right',
     '      cur.left = null;',
@@ -144,7 +144,7 @@ DSA.problem({
       if (n.l >= 0) {
         s(4, `Node ${n.v} has a left child, ${N[n.l].v}. In preorder the whole left part comes right after ${n.v}, and the right part comes after that.`, show(), [['cur', n.v]], ask);
         last = n.l; let hops = 0; while (N[last].r >= 0) { last = N[last].r; hops++; }
-        s(6, hops ? `last starts at ${N[n.l].v} and steps right ${plural(hops, 'time')}. It stops at ${N[last].v}, the node of the left part that preorder visits last.` : `last starts at ${N[n.l].v}. That node has no right child, so last stays there. It is the node of the left part that preorder visits last.`, show(), [['cur', n.v], ['last', N[last].v]]);
+        s(6, hops ? `last starts at ${N[n.l].v} and steps right ${plural(hops, 'time')}. It stops at ${N[last].v}, the rightmost node of the left part. Its right link is free.` : `last starts at ${N[n.l].v}. That node has no right child, so last stays there. It is the rightmost node of the left part.`, show(), [['cur', n.v], ['last', N[last].v]]);
         N[last].r = n.r;
         s(7, n.r >= 0 ? `last.right now points at ${N[n.r].v}. The old right part hangs under ${N[last].v}. Node ${n.v} still points at it too, for one more line.` : `Node ${n.v} has no right part, so last.right stays null.`, show(), [['cur', n.v], ['last', N[last].v]]);
         const had = n.r >= 0; n.r = n.l;

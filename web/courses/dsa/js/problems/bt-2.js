@@ -103,7 +103,7 @@ DSA.problem({
   key: 'The same search as N-Queens, but only count the boards.',
   recap: ['Go row by row: put one queen in each row.', 'Keep three lists of marks: column, diagonal down, diagonal up.', 'Square is free: mark it, go to the next row, then remove the marks.', 'All rows are full: add 1 to the count.'],
   cx: 'About O(n!) time. O(n) space for the three arrays and the recursion.',
-  traps: ['r − c can be negative, and a negative array index does not work. Add n to it.', 'Clearing only the column mark after the call. The two diagonal marks must be cleared too.', 'Building the board strings as in problem 51. Only a number is needed here.'],
+  traps: ['r − c can be negative. Most languages do not allow a negative array index, so add n to it. JavaScript hides this mistake.', 'Clearing only the column mark after the call. The two diagonal marks must be cleared too.', 'Building the board strings as in problem 51. Only a number is needed here.'],
   follow: 'A faster version keeps the three marks as bits in three integers and shifts the diagonal bits by one for each row. The idea is the same; the checks become single bit operations.',
   fn: 'totalNQueens',
   code: [

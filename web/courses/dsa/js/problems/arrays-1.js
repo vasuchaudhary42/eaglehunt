@@ -35,13 +35,13 @@ DSA.problem({
   ask: 'If a cell of a matrix is 0, set its whole row and whole column to 0. Change the matrix itself.',
   signals: ['You must remember facts about rows and columns but may not use extra arrays.', 'Changing cells too early would create new zeroes that were not in the input.'],
   hints: ['If you set zeroes while scanning, later cells see zeroes that you created. So first remember, then change.', 'You need one mark per row and one per column. The first row and first column have exactly that many cells.', 'Use the first row and column as the marks. Keep two extra flags to remember whether they themselves had a zero.'],
-  idea: 'The first cell of each row and the top cell of each column become the marks. The marks are written first and read later, so no new zero is mistaken for an original one.',
+  idea: 'The first cell of each row and the top cell of each column become the marks. The marks are written first and read later, so no new zero is mistaken for an original one. A marked cell loses nothing: its whole row or column must become 0 anyway.',
   steps: ['Remember whether the first row has a zero, and whether the first column has one.', 'For every other cell that is 0, write 0 into the start of its row and the top of its column.', 'For every other cell, set it to 0 if its row mark or column mark is 0.', 'Last, clear the first row and first column if their flags say so.'],
   key: 'Use the first row and the first column as a notebook for which lines must become zero.',
   recap: ['Check the notebook first: remember if the first row or first column already has a zero.', 'Mark: for every zero inside, put a zero at the start of its row and the top of its column.', 'Fill the inside: a cell becomes zero if its row mark or its column mark is zero.', 'The first row and column come last: clear them only if they had a zero at the start.'],
   cx: 'O(rows × columns) time, O(1) extra space.',
   traps: ['Clearing the first row or column before using the marks destroys the marks.', 'Using one flag for both the first row and the first column: they need one each.'],
-  follow: 'A simpler version with two arrays of marks uses O(rows + columns) space. Say it first, then improve it.',
+  follow: 'A simpler version with two arrays of marks uses O(rows + columns) space. Say it first, then improve it. You can also save one flag by letting the corner cell speak for the first row and filling from the bottom row up.',
 });
 DSA.problem({
   num: 169, anim: 'bm',

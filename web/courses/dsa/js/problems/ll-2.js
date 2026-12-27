@@ -304,7 +304,7 @@ DSA.problem({
   key: 'Close the list into a ring, then cut it at the right place.',
   recap: ['Find the length and the last node: in one walk.', 'Make k small: use the remainder of k divided by the length. If it is 0, change nothing.', 'Link the last node to the head: now it is a ring.', 'Walk length minus k nodes: cut after that node. The next one is the new head.'],
   cx: 'O(n) time, O(1) space. k does not matter after k % n.',
-  traps: ['Rotating one place at a time, k times. With k near 2 billion that never finishes.', 'Skipping k % n. Then n − k is negative for a large k.', 'Reading the new head after the cut. Save newTail.next first, then set it to null.', 'Leaving the ring closed when k % n is 0. Return before linking the last node to the head.'],
+  traps: ['Rotating one place at a time, k times. With k near 2 billion that never finishes.', 'Skipping k % n. Then n − k is negative for a large k.', 'Reading the new head after the cut. Save newTail.next first, then set it to null.', 'Linking the last node to the head and then returning early when k % n is 0. The ring stays closed and the list never ends.'],
   follow: 'Without the ring: use gap pointers to find the node k from the end, as in problem 19, then fix three links. For a left rotation by k, the new last node is k − 1 steps from the head.',
   fn: 'rotateRight',
   code: [

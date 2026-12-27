@@ -297,7 +297,7 @@ DSA.problem({
   key: 'Take one letter from each word in turn. When one word ends, keep taking from the other.',
   recap: ['Put one pointer on each word: start with the first word.', 'In every round: add a letter of word 1 if any is left, then a letter of word 2 if any is left.', 'Stop when both are finished: the leftover letters are already added.'],
   cx: 'O(m + n) time, O(m + n) space for the answer.',
-  traps: ['Looping while both pointers are inside. That stops at the shorter word and loses the leftover.', 'Adding to a string with + in a language where strings cannot change, such as Java. Use a list or a builder there.', 'Reading past the end of the shorter word, which adds "undefined" in JavaScript.'],
+  traps: ['Looping while both pointers are inside. That stops at the shorter word and loses the leftover.', 'Adding to a string with + in a language where strings cannot change, such as Java. Use a list or a builder there.', 'Reading past the end of the shorter word. When a string is built with +, JavaScript then adds "undefined".'],
   follow: 'With k words in place of two, loop over a column index and take that letter from every word that is long enough. The same idea zips k lists.',
   fn: 'mergeAlternately',
   code: [

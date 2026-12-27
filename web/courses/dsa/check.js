@@ -95,6 +95,11 @@ function loadProblems(ctx, only) {
     try { vm.runInContext(fs.readFileSync(path.join(dir, f), 'utf8'), ctx, { filename: 'js/problems/' + f, timeout: 30000 }); }
     catch (e) { issues.push(`js/problems/${f} does not load: ${e.message}`); continue; }
     for (const k of Object.keys(vm.runInContext('DSA.problems', ctx))) if (!before.has(k)) owner[k] = f;
+    const th = path.join(ROOT, 'js/think', f); if (!fs.existsSync(th)) continue;
+    const had = new Set(Object.keys(ctx.__DSA.thinks));
+    try { vm.runInContext(fs.readFileSync(th, 'utf8'), ctx, { filename: 'js/think/' + f, timeout: 30000 }); } catch (e) { issues.push(`js/think/${f} does not load: ${e.message}`); }
+    for (const k of Object.keys(ctx.__DSA.thinks)) if (!had.has(k) && owner[k] !== f) issues.push(`js/think/${f} has problem ${k}, which is not in js/problems/${f}`);
+    for (const k of Object.keys(owner)) if (owner[k] === f && !ctx.__DSA.thinks[k]) issues.push(`js/think/${f} has no questions for problem ${k}`);
   }
   return { files: only ? files.filter(f => only.includes(f)) : files, owner, issues };
 }
@@ -138,6 +143,34 @@ function exampleIssues(p, ctx) {
   return out;
 }
 
+// Developer questions (js/think/*.js). A `proof` is run: the shown code, with the swap made, must give exactly `gives`.
+function thinkIssues(p, ctx) {
+  const list = ctx.__DSA.thinks[p.num], out = []; if (!list) return out;
+  const a = vm.runInContext(`DSA.playable(${p.num})`, ctx), src = a.code.join('\n'), name = p.fn || (src.match(/^(?:async )?(?:function\*?|class) +(\w+)/m) || [])[1];
+  const F = a.run(clone(a.presets[0])), helpers = (p.uses || []).map(u => TPLCODE(ctx, u)).join('\n');
+  const exec = (code, run) => {
+    try { ctx.__job = run; ctx.__f = vm.runInContext(`(() => { ${helpers}\n${code}\n; return ${name}; })()`, ctx, { timeout: 2000 }); const v = vm.runInContext('__job(__f)', ctx, { timeout: 1000 }); return JSON.stringify(v === undefined ? null : v); }
+    catch (e) { return e.code === 'ERR_SCRIPT_EXECUTION_TIMEOUT' ? '"loops"' : e.name === 'SyntaxError' ? 'does not compile: ' + e.message : '"throws"'; }
+  };
+  if (list.length !== 3) out.push('there must be exactly 3 developer questions');
+  if (!list.some(t => t.proof)) out.push('one developer question needs a proof');
+  list.forEach((t, i) => {
+    const L = `think[${i}]`;
+    out.push(...textIssues(L + '.q', t.q, 45), ...textIssues(L + '.why', t.why, 45));
+    if (!Array.isArray(t.wrong) || t.wrong.length !== 2) { out.push(L + ' needs exactly 2 wrong answers'); return; }
+    const opts = [t.right, ...t.wrong]; opts.forEach(o => out.push(...textIssues(L + ' option', o, 16)));
+    if (new Set(opts).size < 3) out.push(L + ' has two equal options');
+    if (t.at !== 0 && t.at !== 'end' && !F.some((f, k) => k > 0 && f.line === t.at)) out.push(`${L}: example 1 never reaches line ${t.at} after its first step`);
+    if (!t.proof) return;
+    const { swap, run, gives } = t.proof, want = JSON.stringify(gives); let code = src;
+    if (swap) { if (src.split(swap[0]).length !== 2) { out.push(`${L}: "${swap[0]}" must stand in the code exactly once`); return; } code = src.replace(swap[0], () => swap[1]); }
+    const got = exec(code, run); if (got !== want) out.push(`${L}: the code gives ${got}, the question says ${want}`);
+    if (swap) { const plain = exec(src, run); if (plain === '"throws"' || plain.startsWith('does not')) out.push(`${L}: the code as shown on the page does not run on this input`); }
+    if (swap && exec(src, run) === want) out.push(`${L}: the change breaks nothing for this input`);
+  });
+  return out;
+}
+
 function checkProblem(p, ctx, rPanel) {
   const out = [], bank = ctx.__BANK.find(b => b.num === p.num);
   if (!bank) return [`${p.num} is not in BANK`];
@@ -147,7 +180,7 @@ function checkProblem(p, ctx, rPanel) {
   if (Array.isArray(p.hints)) p.hints.slice(0, 2).forEach((h, i) => { if (/[;{}]|=>|\w\(\w*\)/.test(h.replace(/\bO\([^)]*\)/g, ''))) out.push(`hints[${i}] contains code; the first two hints must not give the code away`); });
   out.push(...textIssues('idea', p.idea), ...textIssues('cx', p.cx));
   if (p.follow) out.push(...textIssues('follow', p.follow));
-  out.push(...recapIssues(p), ...exampleIssues(p, ctx));
+  out.push(...recapIssues(p), ...exampleIssues(p, ctx), ...thinkIssues(p, ctx));
   if (p.anim) { if (!ctx.__X.find(a => a.id === p.anim)) out.push(`anim "${p.anim}" does not exist`); return out; }
   for (const k of ['fn', 'code', 'call', 'presets', 'gen', 'tests', 'brute', 'run']) if (!p[k]) out.push(`${k} is missing`);
   if (out.some(x => x.endsWith('is missing'))) return out;
@@ -230,7 +263,7 @@ function main() {
   const missing = ctx.__BANK.filter(b => !probs[b.num]), noStrat = ctx.__BANK.filter(b => !strat[b.num]);
   if (!only) {
     console.log(`\n${algos.length} animations, ${Object.keys(T).length} templates, ${runs} runs, seed ${SEED}.`);
-    console.log(`Coverage: ${ctx.__BANK.length - missing.length} of ${ctx.__BANK.length} problems have a page; ${ctx.__BANK.length - noStrat.length} have a strategy.`);
+    console.log(`Coverage: ${ctx.__BANK.length - missing.length} of ${ctx.__BANK.length} problems have a page; ${ctx.__BANK.length - noStrat.length} have a strategy; ${Object.keys(ctx.__DSA.thinks).length} have developer questions.`);
     if (process.argv.includes('--strict') && (missing.length || noStrat.length)) { bad++; console.log('FAIL --strict: every problem needs a page and a strategy'); }
   }
   console.log(`${pc} problem pages checked, ${pbad} with issues. ${bad ? 'FAILED' : 'All green.'}`);

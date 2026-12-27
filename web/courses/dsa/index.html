@@ -93,6 +93,58 @@
 <script src="js/problems/tree-5.js"></script>
 <script src="js/problems/tree-6.js"></script>
 <script src="js/problems/trie-1.js"></script>
+<script src="js/think/arrays-1.js"></script>
+<script src="js/think/arrays-2.js"></script>
+<script src="js/think/arrays-3.js"></script>
+<script src="js/think/bs-1.js"></script>
+<script src="js/think/bs-2.js"></script>
+<script src="js/think/bt-1.js"></script>
+<script src="js/think/bt-2.js"></script>
+<script src="js/think/dp-1.js"></script>
+<script src="js/think/dp-2.js"></script>
+<script src="js/think/dp-3.js"></script>
+<script src="js/think/dp-4.js"></script>
+<script src="js/think/dp-5.js"></script>
+<script src="js/think/dp-6.js"></script>
+<script src="js/think/graph-1.js"></script>
+<script src="js/think/graph-2.js"></script>
+<script src="js/think/graph-3.js"></script>
+<script src="js/think/graph-4.js"></script>
+<script src="js/think/graph-5.js"></script>
+<script src="js/think/greedy-1.js"></script>
+<script src="js/think/greedy-2.js"></script>
+<script src="js/think/hash-1.js"></script>
+<script src="js/think/hash-2.js"></script>
+<script src="js/think/heap-1.js"></script>
+<script src="js/think/heap-2.js"></script>
+<script src="js/think/intervals-1.js"></script>
+<script src="js/think/intervals-2.js"></script>
+<script src="js/think/ll-1.js"></script>
+<script src="js/think/ll-2.js"></script>
+<script src="js/think/ll-3.js"></script>
+<script src="js/think/math-1.js"></script>
+<script src="js/think/math-2.js"></script>
+<script src="js/think/math-3.js"></script>
+<script src="js/think/prefix-1.js"></script>
+<script src="js/think/prefix-2.js"></script>
+<script src="js/think/sort-1.js"></script>
+<script src="js/think/stack-1.js"></script>
+<script src="js/think/stack-2.js"></script>
+<script src="js/think/stack-3.js"></script>
+<script src="js/think/sw-1.js"></script>
+<script src="js/think/sw-2.js"></script>
+<script src="js/think/sw-3.js"></script>
+<script src="js/think/tp-1.js"></script>
+<script src="js/think/tp-2.js"></script>
+<script src="js/think/tp-3.js"></script>
+<script src="js/think/tp-4.js"></script>
+<script src="js/think/tree-1.js"></script>
+<script src="js/think/tree-2.js"></script>
+<script src="js/think/tree-3.js"></script>
+<script src="js/think/tree-4.js"></script>
+<script src="js/think/tree-5.js"></script>
+<script src="js/think/tree-6.js"></script>
+<script src="js/think/trie-1.js"></script>
 <script>
 
 const $ = id => document.getElementById(id);
@@ -486,12 +538,12 @@ function topicAlgos(id) {
 function problemAlgos(p) { const e = entryFor(p); return e ? [e] : []; }
 function playCode(num) { const a = DSA.playable(num) || XALG.find(x => x.lc === num); return a ? a.code : []; }
 /* ---------------- lab renderer ---------------- */
-const LS = { algos: [], ai: 0, d: null, F: [], k: 0, playing: false, speed: 1, predict: store.get('dsa.predict', false), asked: null, timer: null, stats: null };
+const LS = { algos: [], ai: 0, d: null, F: [], k: 0, playing: false, speed: 1, predict: store.get('dsa.predict', true), asked: null, timer: null, stats: null };
 function labHTML(algos) {
   if (!algos.length) return '';
   const groups = []; algos.forEach((a, i) => { let g = groups.find(x => x.n === a.grp); if (!g) groups.push(g = { n: a.grp, items: [] }); g.items.push([a, i]); });
   const picker = algos.length > 1 ? `<div class="filters"><label class="muted" for="labPick">Problem</label><select class="sel" id="labPick" style="max-width:100%">${groups.map(g => `<optgroup label="${esc(g.n)}">${g.items.map(([a, i]) => `<option value="${i}">${esc(a.title)}</option>`).join('')}</optgroup>`).join('')}</select><span class="muted">${algos.length} to play</span></div>` : '';
-  return `<h2 id="playground">Playground</h2><p class="lede">Watch the real code run on real data. <b>1.</b> ${algos.length > 1 ? 'Pick a problem. ' : ''}Press ▶ Play, or use Step to go one line at a time (arrow keys work too). <b>2.</b> Try your own data with Edit input. <b>3.</b> When you understand it, turn on Predict mode: the player stops before each decision and asks what happens next.</p>
+  return `<h2 id="playground">Playground</h2><p class="lede">Watch the real code run on real data. <b>1.</b> ${algos.length > 1 ? 'Pick a problem. ' : ''}Press ▶ Play, or use Step to go one line at a time (arrow keys work too). <b>2.</b> Try your own data with Edit input. <b>3.</b> The player stops to ask you why a step is safe, what happens next and what breaks if the code changes. Turn questions off to only watch.</p>
   <div class="card lab" id="lab">${picker}
   <div class="filters" id="labInputs"></div><div id="labEdit"></div><div class="labio" id="labIO"></div>
   <div class="labgrid"><div class="stage" id="labStage"></div><div><pre class="code lcode" id="labCode"></pre></div></div>
@@ -500,9 +552,9 @@ function labHTML(algos) {
   <div class="legend" style="margin-top:10px;font-size:13.5px"><span><i class="lk on"></i> current</span><span><i class="lk sel"></i> selected / window</span><span><i class="lk hit"></i> done / best</span><span><i class="lk r2"></i> second pointer or region</span><span><i class="lk out"></i> ruled out</span><span class="muted">Yellow line in the code = the line running now.</span></div></div>`;
 }
 function labLoad(i, d) {
-  labStop(); LS.ai = i; const a = LS.algos[i]; LS.d = d || a.presets[0]; LS.F = a.run(JSON.parse(JSON.stringify(LS.d))); $('labEdit').innerHTML = ''; LS.k = 0; LS.asked = null; LS.stats = null; LS.ex = DSA.example(a, LS.d, LS.F);
+  labStop(); LS.ai = i; const a = LS.algos[i]; LS.d = d || a.presets[0]; LS.F = a.run(JSON.parse(JSON.stringify(LS.d))); LS.Q = DSA.questions(a.num, LS.F); $('labEdit').innerHTML = ''; LS.k = 0; LS.asked = null; LS.stats = null; LS.ex = DSA.example(a, LS.d, LS.F);
   if ($('labPick')) $('labPick').value = String(i);
-  $('labInputs').innerHTML = a.presets.map((p, k) => `<button class="chip" type="button" data-lp="${k}" aria-pressed="${p === LS.d}">Example ${k + 1}</button>`).join('') + `<button class="chip" type="button" id="lbRand">🎲 Random example</button><button class="chip" type="button" id="lbPredict" aria-pressed="${LS.predict}" title="Stops before each decision and asks what happens next">Predict mode: ${LS.predict ? 'on' : 'off'}</button><button class="chip" type="button" id="lbEdit">Edit input</button>${a.num && BYNUM[a.num] && !location.hash.startsWith('#p-') ? `<a class="chip" href="#p-${BYNUM[a.num].slug}">Explanation</a>` : ''}<a class="chip" href="https://leetcode.com/problems/${LCSLUG[a.lc] || ''}/" target="_blank" rel="noopener" style="${LCSLUG[a.lc] ? '' : 'display:none'}">Open LC ${a.lc} ↗</a>`;
+  $('labInputs').innerHTML = a.presets.map((p, k) => `<button class="chip" type="button" data-lp="${k}" aria-pressed="${p === LS.d}">Example ${k + 1}</button>`).join('') + `<button class="chip" type="button" id="lbRand">🎲 Random example</button><button class="chip" type="button" id="lbPredict" aria-pressed="${LS.predict}" title="Stops before each decision and asks what happens next">Questions: ${LS.predict ? 'on' : 'off'}</button><button class="chip" type="button" id="lbEdit">Edit input</button>${a.num && BYNUM[a.num] && !location.hash.startsWith('#p-') ? `<a class="chip" href="#p-${BYNUM[a.num].slug}">Explanation</a>` : ''}<a class="chip" href="https://leetcode.com/problems/${LCSLUG[a.lc] || ''}/" target="_blank" rel="noopener" style="${LCSLUG[a.lc] ? '' : 'display:none'}">Open LC ${a.lc} ↗</a>`;
   $('labCode').innerHTML = a.code.map((ln, k) => `<div class="cl" data-l="${k + 1}"><i>${k + 1}</i><span>${hl(ln)}</span></div>`).join('');
   $('lbScrub').max = LS.F.length - 1; labRender();
 }
@@ -516,13 +568,21 @@ function labRender() {
   $('lbScrub').value = LS.k; $('lbCount').textContent = `Step ${LS.k + 1} of ${LS.F.length}`;
   $('lbPlay').textContent = LS.playing ? '⏸ Pause' : LS.k >= LS.F.length - 1 ? '⟲ Replay' : '▶ Play';
   const box = $('labAsk'); if (!LS.asked) { box.innerHTML = ''; return; }
-  const q = LS.asked.ask; box.innerHTML = `<div class="ask"><p>Your call: ${esc(q.q)}</p><div class="filters">${q.opts.map((o, i) => `<button class="chip" type="button" data-ans="${i}">${esc(o)}</button>`).join('')}</div></div>`;
+  const q = LS.asked.ask; box.innerHTML = `<div class="ask">${LS.asked.said ? `<p class="said">${esc(LS.asked.said)}</p>` : ''}<p>${q.why ? 'Think: ' : 'Your call: '}${esc(q.q)}</p>${swapHTML(q)}<div class="filters ${q.why ? 'long' : ''}">${q.opts.map((o, i) => `<button class="chip" type="button" data-ans="${i}">${esc(o)}</button>`).join('')}</div></div>`;
 }
 // A question is { q, right, wrong: [...] } (new) or { q, opts, ans } (old). The options are shuffled each time.
-function askOf(k) { const r = k.right !== undefined ? [k.right].concat(k.wrong || []) : [k.opts[k.ans]].concat(k.opts.filter((_, i) => i !== k.ans)); const order = r.map((o, i) => [Math.random(), o, i === 0]).sort((x, y) => x[0] - y[0]); return { q: k.q, opts: order.map(x => x[1]), ans: order.findIndex(x => x[2]) }; }
-function labStep(dir) { if (LS.asked) return; const to = Math.max(0, Math.min(LS.F.length - 1, LS.k + dir)); if (dir > 0 && LS.predict && LS.F[to].ask && to !== LS.k) { labStop(); LS.asked = { ask: askOf(LS.F[to].ask), to }; labRender(); return; } LS.k = to; labRender(); }
+function askOf(k) { const r = k.right !== undefined ? [k.right].concat(k.wrong || []) : [k.opts[k.ans]].concat(k.opts.filter((_, i) => i !== k.ans)); const order = r.map((o, i) => [Math.random(), o, i === 0]).sort((x, y) => x[0] - y[0]); return { q: k.q, why: k.why, proof: k.proof, opts: order.map(x => x[1]), ans: order.findIndex(x => x[2]) }; }
+// The changed code of a "what breaks" question: the lines as shown, then the same lines with the change.
+function swapHTML(q) {
+  const w = q.proof && q.proof.swap; if (!w) return ''; const src = LS.algos[LS.ai].code.join('\n'), at = src.indexOf(w[0]); if (at < 0) return '';
+  const from = src.lastIndexOf('\n', at) + 1, stop = src.indexOf('\n', at + w[0].length), old = src.slice(from, stop < 0 ? src.length : stop), now = old.slice(0, at - from) + w[1] + old.slice(at - from + w[0].length);
+  const rows = t => { const ls = t.split('\n').filter(x => x.trim()), cut = Math.min(...ls.map(x => x.search(/\S/))); return ls.map(x => x.slice(cut)); }, tag = (n, ls) => ls.map(x => `<${n}>${hl(x)}</${n}>`).join('');
+  return `<pre class="code swap">${tag('del', rows(old))}${now.trim() ? tag('ins', rows(now)) : '<ins>(line removed)</ins>'}</pre>`;
+}
+function labAsk(to, n, said) { const list = LS.Q[to] || []; if (n >= list.length) return false; labStop(); LS.asked = { ask: askOf(list[n]), to, n, said }; labRender(); return true; }
+function labStep(dir) { if (LS.asked) return; const to = Math.max(0, Math.min(LS.F.length - 1, LS.k + dir)); if (dir > 0 && LS.predict && to !== LS.k && labAsk(to, 0, '')) return; LS.k = to; labRender(); }
 function labStop() { LS.playing = false; clearTimeout(LS.timer); }
-function labTick() { if (!LS.playing) return; if (LS.k >= LS.F.length - 1) { labStop(); labRender(); return; } if (LS.predict && LS.F[LS.k + 1].ask) { labStep(1); return; } LS.k++; labRender(); LS.timer = setTimeout(labTick, 1100 / LS.speed); }
+function labTick() { if (!LS.playing) return; if (LS.k >= LS.F.length - 1) { labStop(); labRender(); return; } if (LS.predict && LS.Q[LS.k + 1]) { labStep(1); return; } LS.k++; labRender(); LS.timer = setTimeout(labTick, 1100 / LS.speed); }
 function labInit(algos) {
   LS.algos = algos; if (!LS.algos.length || !$('lab')) return;
   if ($('labPick')) $('labPick').addEventListener('change', e => labLoad(Number(e.target.value)));
@@ -532,8 +592,8 @@ function labInit(algos) {
     else if (b.id === 'lbRun') { let d2; try { d2 = JSON.parse($('lbJson').value); } catch (err) { $('lbErr').textContent = 'That is not valid JSON: ' + err.message; return; } const keep = LS.d; try { const F2 = LS.algos[LS.ai].run(JSON.parse(JSON.stringify(d2))); if (!F2 || !F2.length || F2.length > 600) throw new Error(F2 && F2.length > 600 ? 'too many steps; use a smaller input' : 'no steps'); labLoad(LS.ai, d2); } catch (err) { labLoad(LS.ai, keep); $('lbEdit').click(); $('lbJson').value = JSON.stringify(d2); $('lbErr').textContent = 'This input does not fit the problem (' + err.message + ').'; } }
     else if (b.dataset.lp !== undefined) labLoad(LS.ai, LS.algos[LS.ai].presets[Number(b.dataset.lp)]);
     else if (b.id === 'lbRand') labLoad(LS.ai, LS.algos[LS.ai].gen());
-    else if (b.id === 'lbPredict') { LS.predict = !LS.predict; store.set('dsa.predict', LS.predict); b.setAttribute('aria-pressed', String(LS.predict)); b.textContent = `Predict mode: ${LS.predict ? 'on' : 'off'}`; LS.asked = null; labRender(); }
-    else if (b.dataset.ans !== undefined && LS.asked) { const q = LS.asked.ask, ok = Number(b.dataset.ans) === q.ans; LS.stats = LS.stats || { r: 0, w: 0 }; ok ? LS.stats.r++ : LS.stats.w++; LS.k = LS.asked.to; LS.asked = null; labRender(); $('labNote').textContent = `${ok ? 'Correct.' : `Not quite. The right call: ${q.opts[q.ans]}.`} ${LS.F[LS.k].note} (Predictions: ${LS.stats.r} right, ${LS.stats.w} wrong.)`; }
+    else if (b.id === 'lbPredict') { LS.predict = !LS.predict; store.set('dsa.predict', LS.predict); b.setAttribute('aria-pressed', String(LS.predict)); b.textContent = `Questions: ${LS.predict ? 'on' : 'off'}`; LS.asked = null; labRender(); }
+    else if (b.dataset.ans !== undefined && LS.asked) { const q = LS.asked.ask, ok = Number(b.dataset.ans) === q.ans; LS.stats = LS.stats || { r: 0, w: 0 }; ok ? LS.stats.r++ : LS.stats.w++; const said = `${ok ? 'Correct.' : `Not quite. The answer: ${q.opts[q.ans]}.`}${q.why ? ' ' + q.why : ''}`, { to, n } = LS.asked; if (labAsk(to, n + 1, said)) return; LS.k = to; LS.asked = null; labRender(); $('labNote').textContent = `${said} ${LS.F[LS.k].note} (Answers: ${LS.stats.r} right, ${LS.stats.w} wrong.)`; }
     else if (b.id === 'lbRestart') { labStop(); LS.asked = null; LS.k = 0; LS.stats = null; labRender(); }
     else if (b.id === 'lbBack') { labStop(); LS.asked = null; labStep(-1); }
     else if (b.id === 'lbStep') { labStop(); labStep(1); }

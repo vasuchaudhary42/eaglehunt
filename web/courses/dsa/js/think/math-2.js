@@ -1,0 +1,33 @@
+// Developer questions for js/problems/math-2.js.
+(() => {
+DSA.think(9, [
+  { at: 0, q: 'Nobody counts the digits. Why does x > half tell the loop when to stop?', right: 'Each round x loses a digit and half gains one', wrong: ['x becomes 0 exactly in the middle', 'half is always larger than x after the first round'], why: 'A number with more digits is always bigger. So x can stop being bigger only when the two have about the same length: the middle.' },
+  { at: 8, q: 'x is 12 and half is 123. Why may the 3 be dropped before comparing?', right: 'It is the middle digit, which has no partner', wrong: ['It was already compared with the first digit', 'It is also still at the end of x'], why: 'With an odd number of digits one part must get the middle one. Here it always goes to half, never to x.' },
+  { at: 'end', q: 'Someone lets the loop run while x > 0. What does 121 return?', right: 'false: x is 0 and nothing is left to compare', wrong: ['true: it only does more rounds', 'true: half is then 121, like the input'], why: 'half is 121, but the original number is gone. A full reverse needs a saved copy of x.', proof: { swap: ['x > half', 'x > 0'], run: f => f(121), gives: false } },
+]);
+DSA.think(43, [
+  { at: 0, q: 'On paper you write one row per digit and add the rows at the end. What does this code do?', right: 'It adds each small product into one shared result', wrong: ['It keeps the rows one after another in res', 'It adds the rows when all of them are ready'], why: 'i and j alone tell the place of a product. So no row has to be stored, and the space is m + n digits.' },
+  { at: 9, q: 'After this carry, a place in res may hold a number above 9. Why is that no problem?', right: 'The next step reads that place and splits it again', wrong: ['The last line joins numbers with two digits as well', 'A final loop over res repairs these places'], why: 'In 99 × 99 one place holds 17 for a moment. The far left place of a row has no next step, but it was still empty, so one digit fits.' },
+  { at: 'end', q: 'The line with shift is removed. What does "2" × "3" return?', right: '"06"', wrong: ['"6"', '"60"'], why: 'm and n digits give m + n or m + n − 1 digits. So there is at most one zero in front, and one if is enough.', proof: { swap: ['if (res[0] === 0) res.shift();', ''], run: f => f('2', '3'), gives: '06' } },
+]);
+DSA.think(66, [
+  { at: 0, q: 'The code has no variable for the carry. How does it know that there is one?', right: 'If the loop is still running, the carry is 1', wrong: ['It looks at the 0 written to the right', 'It looks for a digit above 9'], why: 'The function returns as soon as the carry is used up. A place in the code can store a fact, so no variable is needed.' },
+  { at: 4, q: 'The next digit is 2. Why can the code finish here without looking at the 1 on the left?', right: 'A digit below 9 takes the carry and sends none on', wrong: ['The first digit never changes', 'All digits on the left are below 9 as well'], why: 'Even a 9 on the left would stay as it is. Most inputs end after one step, and only all nines need the full walk.' },
+  { at: 'end', q: 'A teammate writes digits[0] = 1 in place of unshift. What does [9, 9] return?', right: '[1, 0]', wrong: ['[1, 0, 0]', '[1, 9]'], why: 'The first place already holds the 0 from 9 + 1. The result 100 needs one more place, so the array itself must grow.', proof: { swap: ['digits.unshift(1)', 'digits[0] = 1'], run: f => f([9, 9]), gives: [1, 0] } },
+]);
+DSA.think(67, [
+  { at: 0, q: 'One string is shorter. How does the loop handle its missing places?', right: 'They add nothing, like zeros in front', wrong: ['The shorter string is filled with zeros first', 'The rest of the longer string is copied after the loop'], why: 'Each string has its own index and its own if. One loop does everything, so no code is needed for the rest.' },
+  { at: 9, q: 'Two bits and a carry are added in each place. Why is the new carry never above 1?', right: 'The largest sum is 3, which is 11 in binary', wrong: ['A bigger carry is split over two places', 'Two bits can never both be 1 when a carry comes in'], why: 'If the carry coming in is at most 1, the one going out is too. It starts at 0, so this stays true to the end.' },
+  { at: 'end', q: 'Someone sets the carry to 1 only when sum === 2. What does "11" + "11" return?', right: '"10"', wrong: ['"110"', '"100"'], why: 'In the second place the sum is 1 + 1 + 1 = 3. It writes a 1 and must also send a carry, and here that carry is lost.', proof: { swap: ['sum >> 1', 'sum === 2 ? 1 : 0'], run: f => f('11', '11'), gives: '10' } },
+]);
+DSA.think(137, [
+  { at: 0, q: 'XOR of all numbers finds a single value among pairs. Why does it fail among triples?', right: 'x ^ x ^ x is x, so a triple does not cancel', wrong: ['XOR needs equal values next to each other', 'x ^ x ^ x is 0, so the single value is lost too'], why: 'XOR counts ones modulo 2. For triples we need to count modulo 3, and that is what this code does by hand.' },
+  { at: 6, q: 'count is 1 here. In a longer array it could be 7. What would 7 say about the single value?', right: 'It has a 1 at this bit, as it does now', wrong: ['It has a 0 at this bit, because 7 is not 1', 'Nothing, because the triples hide it'], why: '7 is two full triples and one extra 1. Only the remainder can come from the single value.' },
+  { at: 'end', q: 'The promise is broken and the odd value appears twice: [5, 5, 2, 2, 2]. What is returned?', right: '0', wrong: ['5', '10'], why: 'At the bits of 5 the remainder is 2, and the code only accepts 1. With count % 3 !== 0 it would find the 5.', proof: { run: f => f([5, 5, 2, 2, 2]), gives: 0 } },
+]);
+DSA.think(190, [
+  { at: 0, q: 'The lowest bit of n must end at the very top. When does it get there?', right: 'Step by step, as res shifts in the later rounds', wrong: ['At once, in the round that reads it from n', 'In the last line, when >>> 0 turns the bits'], why: 'No round has to calculate a target place. The number of rounds still to come is exactly how far a bit must move.' },
+  { at: 7, q: 'All 32 bits are in place. Why is >>> 0 still needed?', right: 'The top bit would be read as a minus sign', wrong: ['The bits are still one place too low', 'The bits above place 32 must be removed'], why: '>>> 0 moves no bit. It only tells JavaScript to read the same 32 bits as an unsigned number.' },
+  { at: 'end', q: 'Someone stops the loop when n is 0. What does n = 2 return?', right: '1', wrong: ['1073741824, as before', '2'], why: 'Only the two digits 10 are turned around, which gives 01. The other 30 shifts are missing.', proof: { swap: ['i < 32', 'n !== 0'], run: f => f(2), gives: 1 } },
+]);
+})();
