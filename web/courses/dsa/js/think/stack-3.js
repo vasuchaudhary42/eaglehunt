@@ -7,7 +7,7 @@ DSA.think(155, [
 ]);
 DSA.think(224, [
   { at: 0, q: 'An opening bracket interrupts the outer calculation. What must we save to continue it later?', right: 'The result so far and the sign before the bracket', wrong: ['Only the result so far', 'Every number and sign read so far'], why: 'Everything before the bracket is already added up. So one number and one sign say all about the outer level.' },
-  { at: 18, q: 'The bracket is finished, and a minus stands before it. Why is one multiplication enough?', right: 'The minus applies to the finished value of the whole bracket', wrong: ['The numbers inside were already read as negative', 'The minus belongs only to the first number inside'], why: 'The inside was calculated as if nothing stood before it. Its value is turned once, and only then added to the outer result.' },
+  { at: 18, q: 'The bracket is finished, and a minus stands before it. Why is one multiplication enough?', right: 'The minus applies to the whole bracket', wrong: ['The numbers inside were already read as negative', 'The minus belongs only to the first number inside'], why: 'The inside was calculated as if nothing stood before it. Its value is turned once, and only then added to the outer result.' },
   { at: 'end', q: 'After an opening bracket, sign is not set back to 1. What does "5-(2+1)" return?', right: '6', wrong: ['2', '8'], why: 'The old minus turns the 2 into −2, so the bracket is worth −1. Then the same minus is used again: 5 + 1.', proof: { swap: ['result = 0;\n      sign = 1;', 'result = 0;'], run: f => f('5-(2+1)'), gives: 6 } },
 ]);
 DSA.think(649, [
@@ -17,7 +17,7 @@ DSA.think(649, [
 ]);
 DSA.think(933, [
   { at: 0, q: 'A call that is too old is dropped for good. Why can no later ping need it?', right: 'The start of the window only moves forward', wrong: ['Each call may be counted only once', 'Later pings count only calls made after the last ping'], why: 'This depends on one promise: each t is larger than the one before. With times in any order, a dropped call could be needed again.' },
-  { at: 8, q: 'The loop stops at the first call inside the window. Why are the calls behind it not checked?', right: 'They came later, so they are inside too', wrong: ['They were checked by earlier pings', 'The next ping will check them'], why: 'One ping may move head many steps. But head never goes back, so all pings together move it at most once per call.' },
+  { at: 8, visit: 2, q: 'The loop stops at the first call inside the window. Why are the calls behind it not checked?', right: 'They came later, so they are inside too', wrong: ['They were checked by earlier pings', 'The next ping will check them'], why: 'One ping may move head many steps. But head never goes back, so all pings together move it at most once per call.' },
   { at: 'end', q: 'The test becomes <= t - 3000. Pings come at 1 and at 3001. What does the second ping return?', right: '1', wrong: ['2', '0'], why: 'The window of the second ping goes from 1 to 3001, both ends included. With <= the call at exactly 1 is dropped.', proof: { swap: ['< t - 3000', '<= t - 3000'], run: f => { const c = new f(); c.ping(1); return c.ping(3001); }, gives: 1 } },
 ]);
 })();

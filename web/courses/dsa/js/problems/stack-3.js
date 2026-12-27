@@ -16,7 +16,7 @@ DSA.problem({
   steps: ['Keep result = 0, num = 0 and sign = +1.', 'Digit: num = num × 10 + digit.', 'Plus or minus: add sign × num to result, set num to 0, and set sign from the symbol.', 'Opening bracket: push result and sign. Reset result to 0 and sign to +1.', 'Closing bracket: add sign × num to result. Multiply by the popped sign, then add the popped result.', 'At the end, add the last sign × num.'],
   key: 'Keep a running result and a sign. A bracket saves both on a stack for later.',
   recap: ['Digit: build the number, because it can have several digits.', 'Plus or minus: add the finished number with its sign, then remember the new sign.', 'Opening bracket: push the result and the sign, then start again from 0.', 'Closing bracket: finish the inside, multiply by the saved sign, add the saved result.', 'End of the text: add the last number.'],
-  cx: 'O(n) time. O(n) space for the stack when brackets are deep.',
+  cx: 'O(n) time: each character is read once and does a fixed amount of work. O(n) space for the stack when brackets are deep, because each open bracket keeps two numbers there.',
   traps: ['Forgetting the last number: no symbol comes after it, so add it after the loop.', 'Popping in the wrong order. The sign was pushed last, so it comes out first.', 'Not resetting sign to plus after an opening bracket. The old minus would then hit the first number inside.', 'Reading a number one digit at a time and forgetting that "12" is one number.'],
   follow: 'Basic Calculator II adds × and ÷ without brackets: keep a stack of terms and apply × and ÷ to the top at once. Another known way here keeps only a stack of signs and flips the sign at each minus bracket.',
   fn: 'calculate',
@@ -71,7 +71,7 @@ DSA.problem({
     return expr() + 0;
   },
   run(d) {
-    const str = d.s, F = [], s = rec(F), stack = []; let result = 0, num = 0, sign = 1, asked = 0, digits = 0, told = false;
+    const str = d.s, F = [], s = rec(F), stack = []; let result = 0, num = 0, sign = 1, asked = 0, digits = 0, told = false, late = 0, shut = 0;
     const show = i => [
       A('s', chars(str), { cls: x => (x === i ? 'on' : x < i ? 'pre' : ''), ptrs: i >= 0 && i < str.length ? [{ n: 'ch', i, c: 'p1' }] : [] }),
       L('stack (saved result, then saved sign)', stack.map((v, k) => (k % 2 ? 'sign ' + SG(v) : 'result ' + P(v))), 'stack'),
@@ -86,8 +86,8 @@ DSA.problem({
         s(6, `Digit ${ch}: num = ${was} × 10 + ${ch} = ${num}.${more}`, show(i), vars());
       } else if (ch === '+' || ch === '-') {
         const was = result, add = sign * num; result += add;
-        const ask = asked < 2 && digits ? { ask: { q: `"${ch === '+' ? '+' : '−'}" ends the number ${num}. result is ${P(was)} and sign is ${SG(sign)}. What is result now?`, right: P(result), wrong: others(result, [was - add, num]) } } : {};
-        if (ask.ask) asked++;
+        const ask = asked < 2 && digits ? { ask: { q: `"${ch === '+' ? '+' : '−'}" ends the number ${num}. result is ${P(was)} and sign is ${SG(sign)}. What is result now?`, right: P(result), wrong: others(result, [was - add, num]) } } : !digits && str.slice(0, i).trimEnd().endsWith(')') && !late++ ? { ask: { q: `"${ch === '+' ? '+' : '−'}" comes right after a closing bracket, and num is 0. What does adding sign × num do?`, right: `Nothing: result stays ${P(result)}`, wrong: ['It adds the bracket a second time', 'It sets result back to 0'] } } : {};
+        if (ask.ask && digits) asked++;
         s(8, digits ? `"${ch === '+' ? '+' : '−'}" means the number before it is complete. Add sign × num: ${P(was)} ${SG(sign)} ${num} = ${P(result)}.` : `"${ch === '+' ? '+' : '−'}": no number is waiting, because num is 0. Adding sign × num changes nothing: result stays ${P(result)}.`, show(i), vars(), ask);
         num = 0; digits = 0; sign = ch === '+' ? 1 : -1;
         s(10, `Set num to 0. sign is now ${SG(sign)}: it belongs to the number or bracket that comes next.`, show(i), vars());
@@ -100,7 +100,7 @@ DSA.problem({
         const was = result, add = sign * num, had = digits; result += add; num = 0; digits = 0;
         const inner = result, sg = stack[stack.length - 1], prev = stack[stack.length - 2];
         s(17, had ? `")" ends the inner expression. Add its last number: ${P(was)} ${SG(sign)} ${Math.abs(add)} = ${P(inner)}. The bracket is worth ${P(inner)}.` : `")" ends the inner expression. No number is waiting, because num is 0, so result stays ${P(inner)}. The bracket is worth ${P(inner)}.`, show(i), vars());
-        const ask = { ask: { q: `The bracket is worth ${P(inner)}. The stack holds result ${P(prev)} and sign ${SG(sg)}. Which one is popped first, and what does it do?`, right: `The sign ${SG(sg)}: result becomes ${P(sg * inner)}`, wrong: [`The saved result ${P(prev)}: result becomes ${P(prev + inner)}`, `The sign ${SG(-sg)}: result becomes ${P(-sg * inner)}`] } };
+        const ask = !shut++ ? {} : { ask: { q: `The bracket is worth ${P(inner)}. The stack holds result ${P(prev)} and sign ${SG(sg)}. Which one is popped first, and what does it do?`, right: `The sign ${SG(sg)}: result becomes ${P(sg * inner)}`, wrong: [`The saved result ${P(prev)}: result becomes ${P(prev + inner)}`, `The sign ${SG(-sg)}: result becomes ${P(-sg * inner)}`] } };
         result *= stack.pop();
         s(18, `Pop the sign ${SG(sg)}. It stood in front of the bracket: ${P(inner)} × ${sg === 1 ? '1' : '(−1)'} = ${P(result)}.`, show(i), vars(), ask);
         const mid = result; result += stack.pop();
@@ -122,7 +122,7 @@ DSA.problem({
   steps: ['Keep one array of pairs: value and minimum up to here.', 'push: the new minimum is the smaller of the value and the minimum of the top pair. An empty stack uses the value itself.', 'pop: remove the top pair.', 'top: return the value of the top pair.', 'getMin: return the minimum of the top pair.'],
   key: 'Store the minimum next to every value, so a pop needs no repair.',
   recap: ['Push: store the value together with the smaller of it and the minimum below.', 'Pop: remove the top pair. The pair below still knows its own minimum.', 'Top and getMin: read the two parts of the top pair.'],
-  cx: 'O(1) time for every operation. O(n) space.',
+  cx: 'O(1) time for every operation, because each one touches only the top pair. O(n) space: two numbers for each value.',
   traps: ['Keeping one global minimum. After that value is popped you would have to scan the whole stack to find the next one.', 'With a second stack of minimums, pushing only when the value is strictly smaller. A repeated minimum is then lost after one pop. Use "smaller or equal".', 'Calling getMin inside push when the stack is empty. There is no top pair to read.'],
   follow: 'They may ask for O(1) extra space. Store value − min in place of the value. A negative entry means this push changed the minimum, and the old one can be worked out from it. Watch for overflow in other languages.',
   fn: 'MinStack',
@@ -181,13 +181,13 @@ DSA.problem({
       if (m === 'push') {
         const empty = st.length === 0, below = empty ? val : st[st.length - 1][1], low = Math.min(val, below);
         s(6, empty ? `push(${P(val)}): the stack is empty, so nothing is below. Use ${P(val)} itself: below = ${P(val)}.` : `push(${P(val)}): the top pair says the smallest value so far is ${P(below)}. below = ${P(below)}.`, show('min', 'sel'), [['val', P(val)], ['below', P(below)]]);
-        const ask = q < 4 ? { ask: { q: `${P(val)} is pushed. The smallest value below it is ${empty ? 'nothing (empty stack)' : P(below)}. Which minimum is stored next to ${P(val)}?`, right: P(low), wrong: others(low, [val, below]) } } : {};
+        const ask = q < 4 && !empty ? { ask: { q: `${P(val)} is pushed. The smallest value below it is ${P(below)}. Which minimum is stored next to ${P(val)}?`, right: P(low), wrong: others(low, [val, below]) } } : {};
         st.push([val, low]); res.push(null);
         s(7, `Store the pair [${P(val)}, ${P(low)}]. ${val < below ? `${P(val)} is smaller than ${P(below)}, so it is the new minimum.` : empty ? 'The only value is also the smallest.' : `${P(val)} is not smaller than ${P(below)}, so the minimum stays ${P(below)}.`}`, show('', 'on'), [['val', P(val)], ['min', P(low)], ['size', st.length]], ask);
         last = 7;
       } else if (m === 'pop') {
-        const [v, low] = st.pop(); res.push(null);
-        s(10, `pop(): remove the pair [${P(v)}, ${P(low)}]. ${st.length ? `The pair below becomes the top. Its stored minimum, ${P(st[st.length - 1][1])}, was right all along.` : 'The stack is empty again.'}`, show('', 'hit'), [['size', st.length]]);
+        const [v, low] = st.pop(), ask = st.length && v === low && v < st[st.length - 1][1] ? { ask: { q: `pop() removes ${P(v)}, the smallest value. How do we know the next minimum?`, right: 'The pair below already holds it', wrong: ['We compare the values that are left', 'We know it only after the next push'] } } : {}; res.push(null);
+        s(10, `pop(): remove the pair [${P(v)}, ${P(low)}]. ${st.length ? `The pair below becomes the top. Its stored minimum, ${P(st[st.length - 1][1])}, was right all along.` : 'The stack is empty again.'}`, show('', 'hit'), [['size', st.length]], ask);
         last = 10;
       } else if (m === 'top') {
         const v = st[st.length - 1][0]; res.push(v); log.push(`top → ${P(v)}`);
@@ -214,7 +214,7 @@ DSA.problem({
   steps: ['Put the position of each R in one queue and of each D in another.', 'While both queues have someone: take the front of each.', 'The smaller position acts first. Put it at the back of its own queue as position + n.', 'The larger position is removed and never comes back.', 'The party whose queue still has someone wins.'],
   key: 'Every senator bans the next opponent in line, because that one would act first.',
   recap: ['Make two queues: the places of the R senators and of the D senators.', 'Compare the two fronts: the smaller place acts first and bans the other one.', 'The winner goes to the back: with its place plus n, for the next round.', 'One queue is empty: the other party wins.'],
-  cx: 'O(n) time: each fight removes one senator. O(n) space.',
+  cx: 'O(n) time: each fight removes one senator, so there are fewer than n fights. O(n) space for the positions in the two queues.',
   traps: ['Banning any opponent, such as the last one. The next opponent in line still acts and bans one of yours.', 'Putting the winner back with the same position. He would then seem to act before senators who still wait in this round.', 'Counting the letters and returning the larger party. Order matters: in "DDRRR" the two D senators act first and Dire wins.', 'Using shift on the arrays. It costs O(n) each time, so keep a head index per queue.'],
   follow: 'They may ask for one pass without queues of positions. Walk the string in rounds and keep a count of bans that wait for each party. A senator with a waiting ban against him is skipped.',
   fn: 'predictPartyVictory',
@@ -269,7 +269,7 @@ DSA.problem({
     while (r < rad.length && h < dire.length) {
       const a = rad[r++], b = dire[h++];
       s(6, `Take the front of each queue: Radiant ${who(a)} and Dire ${who(b)}. The smaller number gets its turn first.`, show(a, b), vars().concat([['a', a], ['b', b]]));
-      const ask = asked < 3 ? { ask: { q: `Radiant has turn position ${a}. Dire has turn position ${b}. Who removes whom?`, right: a < b ? 'Radiant removes Dire' : 'Dire removes Radiant', wrong: [a < b ? 'Dire removes Radiant' : 'Radiant removes Dire', 'Both go to the back'] } } : {};
+      const ask = asked && asked < 4 ? { ask: { q: `Radiant has turn position ${a}. Dire has turn position ${b}. Who removes whom?`, right: a < b ? 'Radiant removes Dire' : 'Dire removes Radiant', wrong: [a < b ? 'Dire removes Radiant' : 'Radiant removes Dire', 'Both go to the back'] } } : {};
       asked++;
       if (a < b) {
         rad.push(a + n); gone[b % n] = true;
@@ -337,7 +337,7 @@ DSA.problem({
       times.push(t);
       s(7, `ping(${t}): add ${t} at the back. Only calls from ${t} − 3000 = ${P(t - 3000)} to ${t} count now.`, show('on', true), [['t', t], ['t − 3000', P(t - 3000)], ['head', head]]);
       const h0 = head; let k = head; while (times[k] < t - 3000) k++;
-      const ask = q > 0 && q < 5 ? { ask: { q: `The window starts at ${P(t - 3000)}. The queue from the front is ${times.slice(h0).join(', ')}. How many calls leave the front?`, right: String(k - h0), wrong: others(k - h0, [times.length - h0 - 1, 0, 1, 2]) } } : {};
+      const ask = q > 1 && q < 5 ? { ask: { q: `The window starts at ${P(t - 3000)}. The queue from the front is ${times.slice(h0).join(', ')}. How many calls leave the front?`, right: String(k - h0), wrong: others(k - h0, [times.length - h0 - 1, 0, 1, 2]) } } : {};
       if (k === h0) s(8, `The front is ${times[head]}, and ${times[head]} is not smaller than ${P(t - 3000)}. Nothing leaves, so head stays ${head}.`, show('on', true), [['t', t], ['t − 3000', P(t - 3000)], ['head', head]], ask);
       while (times[head] < t - 3000) {
         const old = times[head]; head++;
