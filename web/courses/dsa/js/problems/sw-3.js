@@ -48,7 +48,7 @@ DSA.problem({
     text: [
       'You get an array of whole numbers called nums and a number k. Look at every subarray of exactly k values. A subarray is one unbroken piece of the array.',
       'The average of a piece is the sum of its values divided by k. Return the largest average of all these pieces.',
-      ['The piece must have exactly k values, not more and not fewer.', 'The values may be negative, so the answer may be negative too.', 'The answer does not have to be a whole number, so do not round it. A difference of less than 0.00001 is accepted.'],
+      ['The piece must have exactly k values, not more and not fewer.', 'The values may be negative, so the answer may be negative too.', 'The answer does not have to be a whole number, so do not round it. A difference of less than 0.000001 is accepted.'],
     ],
     input: [['nums', 'number[]', 'the values; they may be negative'], ['k', 'number', 'how many values each piece has']],
     output: ['number', 'the largest average of a piece with k values'],

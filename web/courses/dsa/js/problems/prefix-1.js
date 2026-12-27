@@ -160,8 +160,8 @@ DSA.problem({
   num: 1732,
   full: {
     text: [
-      'A biker rides along a road with n + 1 points, numbered 0 to n. The trip starts at point 0, which has altitude 0.',
-      'You get an array called gain with n values. The value gain[i] says how much higher point i + 1 is than point i. A negative value means that the road goes down, and 0 means that it stays level.',
+      'A mountain path has n + 1 points, numbered 0 to n. You walk it from point 0 to point n. Point 0 has altitude 0.',
+      'You get an array called gain with n values. The value gain[i] says how much higher point i + 1 is than point i. A negative value means that the path goes down, and 0 means that it stays level.',
       'Return the highest altitude of all the points. The start counts too, so the answer is never below 0.',
     ],
     input: [['gain', 'number[]', 'the change in altitude from each point to the next']],
@@ -174,7 +174,7 @@ DSA.problem({
       'The altitudes are 0, 2, 5, 1 and 7. The highest one is the last point.',
     ],
   },
-  ask: 'A biker starts a trip at altitude 0. An array gives the change in altitude between each point and the next. Return the highest altitude reached at any point, including the start.',
+  ask: 'A walk along a path starts at altitude 0. An array gives the change in altitude between each point and the next. Return the highest altitude reached at any point, including the start.',
   signals: ['The input lists changes, and the question is about the positions those changes add up to.', 'Only the largest running total is asked, not the totals themselves.'],
   hints: ['The array holds changes, not altitudes. How do you get the altitude at a point from the changes before it?', 'The altitude at a point is the sum of all changes up to it. That is a prefix sum, and one running number can hold it.', 'Keep alt and best, both starting at 0. For each change, add it to alt. Then keep the larger of best and alt.'],
   idea: 'Each altitude is the altitude before it plus one change. So one running sum visits every altitude in order. The answer is the largest value that running sum ever takes, and the start, 0, is one of them.',
@@ -206,7 +206,7 @@ DSA.problem({
       A('gain (change between point i and point i + 1)', g, { cls: x => (x === i ? 'on' : x < i ? 'pre' : ''), ptrs: i >= 0 && i < g.length ? [{ n: 'g', i, c: 'p1' }] : [] }),
       A('altitude of each point so far', alts, { cls: x => (x === bestAt ? 'hit' : x === alts.length - 1 ? 'on' : ''), ptrs: [{ n: 'best', i: bestAt, c: 'p2' }] }),
     ];
-    s(2, 'The trip starts at altitude 0. That is point 0, so best = 0 already.', show(-1), [['alt', alt], ['best', best]]);
+    s(2, 'The walk starts at altitude 0. That is point 0, so best = 0 already.', show(-1), [['alt', alt], ['best', best]]);
     g.forEach((x, i) => {
       const was = alt; alt += x; alts.push(alt);
       s(4, `The change is ${x}. Point ${i + 1} is at ${was} + ${P(x)} = ${alt}.`, show(i), [['g', x], ['alt', alt], ['best', best]]);

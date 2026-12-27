@@ -70,7 +70,7 @@ DSA.problem({
   num: 128, anim: 'consec',
   full: {
     text: [
-      'You get an array of whole numbers called nums, in no special order. A run is a set of values from the array that follow each other without a gap, such as 4, 5, 6, 7. Return how many values the longest run has.',
+      'You get an array of whole numbers called nums, in no special order. A run is a set of values from the array that you can count through in steps of 1, such as 4, 5, 6, 7. Return how many values the longest run has.',
       ['The values of a run may stand anywhere in the array. They do not have to be neighbours or in the right order.', 'A value that appears several times counts only once in a run.', 'A single value is a run of length 1.', 'If the array is empty, return 0.'],
       'Your solution must run in O(n) time, where n is the length of the array.',
     ],
@@ -79,7 +79,7 @@ DSA.problem({
     limits: ['0 ≤ nums.length ≤ 10⁵', '−10⁹ ≤ nums[i] ≤ 10⁹'],
     fits: d => d.a.length <= 1e5 && d.a.every(v => Number.isInteger(v) && Math.abs(v) <= 1e9),
     notes: [
-      'The values 1, 2, 3 and 4 are all in the array, so there is a run of 4. The values 100 and 200 have no neighbour and form runs of length 1.',
+      'The values 1, 2, 3 and 4 are all in the array, so there is a run of 4. For 100 and for 200, neither the number before nor the number after is there, so each is a run of length 1.',
       'Every value from 0 to 8 is in the array. That is a run of 9 values. The 0 appears twice but counts once.',
       'The array is empty, so there is no run at all and the answer is 0.',
     ],
@@ -373,7 +373,7 @@ DSA.problem({
   full: {
     text: [
       'You get an array of whole numbers called nums. Decide whether some value stands in it more than once.',
-      ['Return true as soon as at least one value appears two or more times. It does not matter which value it is or where its copies stand.', 'Return false if all values are different from each other.', 'An empty array or an array with a single value has no duplicate, so the answer is false.'],
+      ['Return true if at least one value appears two or more times. It does not matter which value it is or where its copies stand.', 'Return false if all values are different from each other.', 'An empty array or an array with a single value has no duplicate, so the answer is false.'],
     ],
     input: [['nums', 'number[]', 'whole numbers in no special order']],
     output: ['boolean', 'true if a value appears at least twice, otherwise false'],

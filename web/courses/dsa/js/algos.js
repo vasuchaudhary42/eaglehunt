@@ -53,7 +53,7 @@ ALG.push({ id: 'spiral', topic: 'arrays', name: 'Spiral matrix', lc: 54,
 // ---------- hash ----------
 ALG.push({ id: 'twosum', topic: 'hash', name: 'Two Sum with a hash map', lc: 1,
   code: ['function twoSum(a, target) {', '  const seen = new Map();', '  for (let i = 0; i < a.length; i++) {', '    const need = target - a[i];', '    if (seen.has(need)) return [seen.get(need), i];', '    seen.set(a[i], i);', '  }', '  return null;', '}'],
-  presets: [{ a: [2, 11, 7, 15], t: 9 }, { a: [5, 8, 2, 1], t: 10 }, { a: [3, 3], t: 6 }], gen: () => { for (;;) { const a = R(6, 1, 12), t = a[Math.floor(Math.random() * 3)] + a[3 + Math.floor(Math.random() * 3)]; if (a.reduce((n, x, i) => n + a.slice(i + 1).filter(y => x + y === t).length, 0) === 1) return { a, t }; } },
+  presets: [{ a: [2, 11, 7, 15], t: 9 }, { a: [5, 8, 2, 1], t: 10 }, { a: [3, 3], t: 6 }], gen: () => { for (;;) { const a = R(6, 1, 12), i = R(1, 0, 5)[0], t = a[i] + a[(i + R(1, 1, 5)[0]) % 6]; if (a.reduce((n, x, i) => n + a.slice(i + 1).filter(y => x + y === t).length, 0) === 1) return { a, t }; } },
   run(d) { const a = d.a, F = [], s = rec(F), seen = new Map();
     const show = (i, hit) => [A('a', a, { cls: x => hit && hit.includes(x) ? 'hit' : x < i ? 'pre' : '', ptrs: i < a.length ? [{ n: 'i', i, c: 'p1' }] : [] }), L('seen (value → index)', [...seen].map(([k, v]) => `${k} → ${v}`), 'map')];
     s(2, `The map starts empty. It will remember each value we pass, together with its index. The target is ${d.t}.`, show(0), [['target', d.t]]);
@@ -103,7 +103,7 @@ ALG.push({ id: 'lsub', topic: 'sw', name: 'Longest substring without repeats', l
 ALG.push({ id: 'minwin', topic: 'sw', name: 'Minimum window substring', lc: 76,
   code: ['function minWindow(s, t) {', '  const need = countChars(t); let missing = need.size, l = 0, best = [0, Infinity];', '  for (let r = 0; r < s.length; r++) {', '    if (need.has(s[r])) { need.set(s[r], need.get(s[r]) - 1); if (need.get(s[r]) === 0) missing--; }', '    while (missing === 0) {', '      if (r - l < best[1] - best[0]) best = [l, r];', '      if (need.has(s[l])) { need.set(s[l], need.get(s[l]) + 1); if (need.get(s[l]) > 0) missing++; }', '      l++;', '    }', '  }', '  return best[1] === Infinity ? "" : s.slice(best[0], best[1] + 1);', '}'],
   presets: [{ s: 'ADOBECODEBANC', t: 'ABC' }, { s: 'aabdcab', t: 'abc' }, { s: 'abcb', t: 'aa' }], gen: () => {   // the shortest piece must be the only one of its length
-    for (;;) { const s = R(10, 0, 3).map(x => 'abcd'[x]).join(''), t = R(2, 0, 2).map(x => 'abc'[x]).join(''), all = w => [...t].every(c => w.split(c).length >= t.split(c).length);
+    for (;;) { const s = R(10, 0, 3).map(x => 'abcd'[x]).join(''), t = R(R(1, 1, 3)[0], 0, 2).map(x => 'abc'[x]).join(''), all = w => [...t].every(c => w.split(c).length >= t.split(c).length);
       let n = 1, hits = 0; for (; n <= s.length && !hits; n++) for (let i = 0; i + n <= s.length; i++) if (all(s.slice(i, i + n))) hits++;
       if (hits <= 1) return { s, t }; } },
   run(d) { const str = d.s, F = [], s = rec(F), need = new Map(); for (const c of d.t) need.set(c, (need.get(c) || 0) + 1); let missing = need.size, l = 0, best = [0, Infinity];
@@ -642,7 +642,7 @@ push({ topic: 'hash', si: 1, id: 'anagrams', name: 'Group anagrams (canonical ke
   check: d => F => { const key = w => w.split('').sort().join(''); const ex = new Map(); d.w.forEach(w => { if (!ex.has(key(w))) ex.set(key(w), []); ex.get(key(w)).push(w); }); return JSON.stringify(F.res.map(x => x.join()).sort()) === JSON.stringify([...ex.values()].map(x => x.join()).sort()); } });
 push({ topic: 'hash', si: 3, id: 'topk', name: 'Top k frequent (bucket by frequency)', lc: 347,
   code: ['function topKFrequent(a, k) {', '  const cnt = new Map(); for (const x of a) cnt.set(x, (cnt.get(x) || 0) + 1);', '  const bucket = Array.from({ length: a.length + 1 }, () => []);', '  for (const [x, c] of cnt) bucket[c].push(x);     // index = frequency', '  const out = [];', '  for (let c = a.length; c > 0 && out.length < k; c--) out.push(...bucket[c]);', '  return out.slice(0, k);', '}'],
-  presets: [{ a: [1, 1, 1, 2, 2, 3], k: 2 }, { a: [4, 4, 5, 6, 6, 6, 4, 7], k: 2 }, { a: [5, 5, 5], k: 1 }], gen: () => { for (;;) { const a = R(9, 1, 5), k = 1 + Math.floor(Math.random() * 2), n = [...new Set(a)].map(x => a.filter(y => y === x).length).sort((p, q) => q - p); if (n.length === k || n[k - 1] > n[k]) return { a, k }; } },
+  presets: [{ a: [1, 1, 1, 2, 2, 3], k: 2 }, { a: [4, 4, 5, 6, 6, 6, 4, 7], k: 2 }, { a: [5, 5, 5], k: 1 }], gen: () => { for (;;) { const a = R(9, 1, 5), k = R(1, 1, 3)[0], n = [...new Set(a)].map(x => a.filter(y => y === x).length).sort((p, q) => q - p); if (n.length === k || n[k - 1] > n[k]) return { a, k }; } },
   run(d) { const a = d.a, F = [], s = rec(F), cnt = new Map(), bucket = Array.from({ length: a.length + 1 }, () => []), out = [];
     let made = false; const n = a.length, k = d.k, t = c => `${c} time${c === 1 ? '' : 's'}`;
     const show = (c, x) => [A('a', a, { cls: i => a[i] === x ? 'on' : '' }), L('counts (value → frequency)', [...cnt].map(([x, v]) => `${x} → ${v}`), 'map')].concat(made ? [G('buckets: index = frequency', [bucket.map((b, i) => ({ v: b.join(', ') || '·', c: i === c ? 'on' : '' }))], { ch: bucket.map((_, i) => i) })] : [], [L('out', out)]);

@@ -148,7 +148,7 @@ DSA.problem({
   num: 713,
   full: {
     text: [
-      'You get an array of positive whole numbers called nums and a number k. Count the subarrays whose product is smaller than k. The product is what you get when you multiply all values of the piece.',
+      'You get an array of positive whole numbers called nums and a number k. Count the subarrays whose product is smaller than k. The product is what you get when you multiply all values of the subarray.',
       ['A subarray is one unbroken piece of the array with at least one value.', 'The product must be strictly smaller than k. A product equal to k does not count.', 'The product of a single value is that value.', 'Two pieces are different when they start or end at a different index.', 'k may be 0 or 1. Then no piece can work, because every product is at least 1.'],
     ],
     input: [['nums', 'number[]', 'positive whole numbers'], ['k', 'number', 'every counted product must be below this number']],
