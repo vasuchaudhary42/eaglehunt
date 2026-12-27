@@ -7,7 +7,7 @@ DSA.think(23, [
 ]);
 DSA.think(215, [
   { at: 0, q: 'Every round reads a whole range of values. Why is the total still about O(n) on average?', right: 'The ranges shrink fast, like n + n/2 + n/4', wrong: ['Only about log n values are read in total', 'Each value is compared with one pivot only'], why: 'That sum stays below 2n. Quicksort works on both sides, so each of its levels costs n again, and it needs O(n log n).' },
-  { at: 9, q: 'The pivot now stands at its final index p, and p is not the target. What do we know about the values on its left?', right: 'They belong at indexes below p, in some order', wrong: ['They are always sorted by now', 'One of them may still belong at index p'], why: 'We do not know their order, and we do not need it. Leaving them unsorted is the work this method saves.' },
+  { at: 9, q: 'The pivot now stands at its final index w, and w is not the target. What do we know about the values on its left?', right: 'They belong at indexes below w, in some order', wrong: ['They are always sorted by now', 'One of them may still belong at index w'], why: 'We do not know their order, and we do not need it. Leaving them unsorted is the work this method saves.' },
   { at: 'end', q: 'A developer sets target = k − 1. What does [5, 8, 6] return for k = 1?', right: '5: the smallest value', wrong: ['8: the largest value, as before', '6: the middle value'], why: 'The partition puts small values on the left, so index 0 is the smallest. Counting from the largest means counting from the right end.', proof: { swap: ['a.length - k', 'k - 1'], run: f => f([5, 8, 6], 1), gives: 5 } },
 ]);
 DSA.think(295, [
