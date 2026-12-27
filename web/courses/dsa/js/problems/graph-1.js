@@ -10,6 +10,22 @@ const DIRS = [[1, 0], [-1, 0], [0, 1], [0, -1]];   // down, up, right, left: the
 // ---- A problem that reuses an existing animation: text only, the code comes from the animation.
 DSA.problem({
   num: 200, anim: 'islands',
+  full: {
+    text: [
+      'You get a map as a grid. Each cell is land, written "1", or water, written "0".',
+      ['Two land cells are joined when they touch side by side: left, right, up or down. Touching at a corner does not join them.', 'An island is a group of joined land cells, as large as possible. One land cell alone is an island too.', 'Everything outside the grid is water.'],
+      'Return how many islands the map has. If there is no land, the answer is 0.',
+    ],
+    input: [['grid', 'string[][]', 'the map, one inner array per row; the examples write each row as one string']],
+    output: ['number', 'how many islands there are'],
+    limits: ['1 ≤ number of rows, number of columns ≤ 300', 'Every cell is the character "0" or "1", not a number.'],
+    fits: d => d.g.length >= 1 && d.g.length <= 300 && d.g[0].length >= 1 && d.g[0].length <= 300 && d.g.every(r => typeof r === 'string' && r.length === d.g[0].length && /^[01]+$/.test(r)),
+    notes: [
+      'The block of 4 cells at the top left is one island. The single cell in the middle is the second. The two cells at the bottom right are the third. These islands touch only at corners, so they stay separate.',
+      'All land in the first three rows is joined, so it is one island. The cell at the bottom right touches no other land and is the second.',
+      'No two land cells touch side by side, only at corners. So each of the 5 cells is its own island.',
+    ],
+  },
   ask: 'A grid holds land cells "1" and water cells "0". Land cells that touch side by side belong to one island. Count the islands.',
   signals: ['A grid where cells are joined to their four neighbours.', 'You must count groups of joined cells, not single cells.'],
   hints: ['If you count every land cell, one island is counted many times. How can each island be counted only once?', 'When the scan meets a land cell that is not marked yet, count one island. Then mark every land cell joined to it.', 'Scan all cells. On unmarked land, add 1 and run a DFS with a stack. Mark a cell when you push it, and push its unmarked land neighbours.'],
@@ -25,6 +41,22 @@ DSA.problem({
 // ---- Problems with their own code and animation.
 DSA.problem({
   num: 130,
+  full: {
+    text: [
+      'You get a board in which every cell holds the letter X or the letter O. O cells that touch side by side (left, right, up or down) belong to one group. Cells that touch only at a corner are not joined.',
+      ['A group is captured when none of its cells lies on the border of the board. The border is the first and last row and the first and last column.', 'If even one cell of a group lies on the border, the whole group is safe.'],
+      'Change every O of every captured group into X. Safe groups and all X cells stay as they are. Make the changes in the given board and return it.',
+    ],
+    input: [['board', 'string[][]', 'the cells, one inner array per row; the examples write each row as one string']],
+    output: ['string[][]', 'the same board after all captured groups are changed'],
+    limits: ['1 ≤ number of rows, number of columns ≤ 200', 'Every cell is "X" or "O" (the capital letter).'],
+    fits: d => d.board.length >= 1 && d.board.length <= 200 && d.board[0].length >= 1 && d.board[0].length <= 200 && d.board.every(r => r.length === d.board[0].length && [...r].every(c => c === 'X' || c === 'O')),
+    notes: [
+      'The group of three O cells in rows 1 and 2 touches no border, so it becomes X. The O pair in column 1 reaches the top row and stays. The O in the bottom left corner also stays.',
+      'The three joined O cells in the middle are captured. The O in the last row lies on the border. It is not joined to them, because the cell above it is X.',
+      'The O in the middle touches the corners only diagonally, so it is a group of its own and is captured. The four corners lie on the border and stay.',
+    ],
+  },
   ask: 'A board holds X and O cells. A group of joined O cells is captured when no cell of the group lies on the border. Turn every captured O into X. O cells joined to the border stay.',
   signals: ['Cells in a grid are kept or changed depending on whether their group touches the border.', 'It is easier to find the cells that stay than the cells that change.'],
   hints: ['Which O cells can never be captured? Think about where they lie.', 'An O on the border is safe. Every O joined to a safe O is safe too. All other O cells are captured.', 'Run a DFS from every O on the border and mark what it reaches with a third letter. Then one pass turns marked cells back to O and all others to X.'],
@@ -108,6 +140,23 @@ DSA.problem({
 
 DSA.problem({
   num: 417,
+  full: {
+    text: [
+      'You get the map of an island as a grid. Each number is the height of one cell. Two oceans surround the island:',
+      ['The Pacific touches the top edge and the left edge.', 'The Atlantic touches the bottom edge and the right edge.'],
+      'Rain falls on every cell. Water flows from a cell to the next cell on the left, right, above or below if that cell has the same height or is lower. From a cell at an edge, water also flows into the ocean at that edge.',
+      'Find all cells from which water can reach both oceans. It may take a different way to each ocean. Return them as pairs [row, column], both counted from 0. The pairs may stand in any order.',
+    ],
+    input: [['heights', 'number[][]', 'the height of each cell, one inner array per row']],
+    output: ['number[][]', 'the pairs [row, column] of all cells whose water reaches both oceans'],
+    limits: ['1 ≤ number of rows, number of columns ≤ 200', '0 ≤ heights[r][c] ≤ 10⁵'],
+    fits: d => d.h.length >= 1 && d.h.length <= 200 && d.h[0].length >= 1 && d.h[0].length <= 200 && d.h.every(r => r.length === d.h[0].length && r.every(v => Number.isInteger(v) && v >= 0 && v <= 1e5)),
+    notes: [
+      'From the 5 at [2, 2], water flows 5, 4, 2, 2 to the top edge, and 5, 3 to the right edge. The corners [0, 3] and [3, 0] touch both oceans. The cells beside them, [1, 3] and [3, 1], can flow into those corners.',
+      'All border cells have height 3, so water can run along the whole border to both oceans. The middle cell has height 1 and only higher neighbours, so its water stays there.',
+      'The two cells with height 1 are corners that touch both oceans. Each cell with height 2 can flow into them, so all four cells are in the answer.',
+    ],
+  },
   ask: 'A grid gives the height of each cell of an island. The Pacific touches the top and left edges, the Atlantic the bottom and right edges. Rain flows to a neighbour that is not higher. List the cells whose water can reach both oceans.',
   signals: ['Many start cells, and the question is which of them can reach a fixed target.', 'Searching backwards from the target answers all start cells in one search.'],
   hints: ['Searching from every cell down to the oceans repeats the same work many times. Where else could a search start?', 'Start at an ocean and walk backwards, to neighbours that are the same height or higher. Every cell you reach can send water to that ocean.', 'Do one DFS from all Pacific edge cells and one from all Atlantic edge cells, each with its own table of marks. The answer is every cell marked in both tables.'],
@@ -210,6 +259,22 @@ DSA.problem({
 
 DSA.problem({
   num: 695,
+  full: {
+    text: [
+      'You get a grid in which 1 is land and 0 is water.',
+      ['Two land cells are joined when they touch side by side: left, right, up or down. Touching at a corner does not join them.', 'An island is a group of joined land cells, as large as possible. Everything outside the grid is water.', 'The area of an island is the number of its cells.'],
+      'Return the area of the largest island. If the grid has no land, return 0.',
+    ],
+    input: [['grid', 'number[][]', 'the map, one inner array per row; 1 is land and 0 is water']],
+    output: ['number', 'the number of cells of the largest island'],
+    limits: ['1 ≤ number of rows, number of columns ≤ 50', 'Every cell is 0 or 1.'],
+    fits: d => d.grid.length >= 1 && d.grid.length <= 50 && d.grid[0].length >= 1 && d.grid[0].length <= 50 && d.grid.every(r => r.length === d.grid[0].length && r.every(v => v === 0 || v === 1)),
+    notes: [
+      'There are three islands. The one at the top left has 3 cells, the one on the right has 4, and the bottom left corner has 1. The largest area is 4.',
+      'All five land cells are joined side by side like stairs, so they form one island with area 5.',
+      'There is only water, so there is no island and the answer is 0.',
+    ],
+  },
   ask: 'A grid holds 1 for land and 0 for water. Land cells that touch side by side form one island. Return the number of cells in the largest island, or 0 if there is no land.',
   signals: ['Groups of joined cells in a grid, and you need a number per group.', 'The search itself can return the size of the group it visits.'],
   hints: ['You know how to count islands. What else must the search report for each island?', 'Let the search return a number: 1 for the cell it stands on, plus what the searches from its four neighbours return.', 'Scan the grid. On a land cell, run a DFS that sets the cell to 0 and returns 1 plus the areas of its four neighbours. Keep the largest result.'],
@@ -286,6 +351,23 @@ DSA.problem({
 
 DSA.problem({
   num: 127,
+  full: {
+    text: [
+      'You get two different words of the same length, beginWord and endWord, and a list of words called wordList. Turn beginWord into endWord step by step.',
+      ['One step changes exactly one letter into another letter. No letter is added, removed or moved.', 'Every word you reach must be in wordList. This is also true for endWord.', 'beginWord itself does not have to be in the list.'],
+      'All the words on the way, from beginWord to endWord, form a chain. Find a chain with as few words as possible and return how many words it has. Both ends count. If no chain exists, return 0.',
+    ],
+    input: [['beginWord', 'string', 'the word you start from'], ['endWord', 'string', 'the word you must reach'], ['wordList', 'string[]', 'the words you may use, all different']],
+    output: ['number', 'the number of words in a shortest chain, or 0 if there is no chain'],
+    limits: ['1 ≤ beginWord.length ≤ 10', '1 ≤ wordList.length ≤ 5000', 'All words have the same length and only the letters a to z.', 'beginWord and endWord are different.', 'No word stands in wordList twice.'],
+    fits: d => d.begin.length >= 1 && d.begin.length <= 10 && d.begin !== d.end && d.list.length >= 1 && d.list.length <= 5000 && new Set(d.list).size === d.list.length && [d.begin, d.end, ...d.list].every(w => w.length === d.begin.length && /^[a-z]+$/.test(w)),
+    notes: [
+      'One shortest chain is hit, hot, dot, dog, cog: 5 words. All three letters must change, but a chain of 4 words would need cot or hog after hot, and neither is in the list.',
+      'The chain cat, cot, cog, dog has 4 words. All three letters differ between cat and dog, so at least three steps are needed.',
+      'endWord "cog" is not in the list, so it can never be reached. The answer is 0.',
+    ],
+    pic: false,
+  },
   ask: 'Change beginWord into endWord. Each move changes one letter, and every new word must be in the word list. Return the number of words in the shortest chain, counting both ends, or 0 if no chain exists.',
   signals: ['The fewest moves from a start state to a goal state.', 'Every move costs the same, so the states form a graph without weights.'],
   hints: ['Think of every word as a point. Two words are joined when they differ in one letter. What does the question ask for in that picture?', 'It asks for the shortest path, and all moves cost the same. A search that goes level by level finds the nearest words first.', 'Run BFS from beginWord. For each word, try every letter at every position and keep the results that are still in the set. Remove a word from the set when you first reach it.'],
@@ -388,6 +470,23 @@ DSA.problem({
 
 DSA.problem({
   num: 286,
+  full: {
+    text: [
+      'You get a grid called rooms. Every cell is one of three things:',
+      ['−1 is a wall. You cannot walk through it.', '0 is a gate.', '2147483647 is an empty room. The examples write this large number as INF. It means "no distance known yet".'],
+      'One step goes to the next cell on the left, right, above or below. Replace the number of every empty room with the number of steps to its nearest gate. You may walk through empty rooms, but not through walls or out of the grid.',
+      'A room from which no gate can be reached keeps 2147483647. Walls and gates never change. Write the distances into the given grid and return it.',
+    ],
+    input: [['rooms', 'number[][]', 'the grid, one inner array per row']],
+    output: ['number[][]', 'the same grid, now with the distances'],
+    limits: ['1 ≤ number of rows, number of columns ≤ 250', 'Every cell is −1, 0 or 2147483647.'],
+    fits: d => d.rooms.length >= 1 && d.rooms.length <= 250 && d.rooms[0].length >= 1 && d.rooms[0].length <= 250 && d.rooms.every(r => r.length === d.rooms[0].length && r.every(v => v === -1 || v === 0 || v === 2147483647)),
+    notes: [
+      'The top left room is 3 steps above the gate in the bottom left corner. The bottom right room needs 4 steps: one to the left, then three up to the gate in the top row.',
+      'Each room takes the nearer of the two gates in the top corners. The room in the middle of the last row is the furthest: 4 steps from either gate.',
+      'A wall stands between the left column and the gate, so both rooms on the left keep INF. The room under the gate is 1 step away.',
+    ],
+  },
   ask: 'A grid holds walls (−1), gates (0) and empty rooms (2147483647, used as infinity). Fill each empty room with the number of steps to its nearest gate. Steps go up, down, left or right. A room that reaches no gate keeps infinity.',
   signals: ['Distance to the nearest of several sources in a grid.', 'Every step costs the same, so BFS gives the shortest distance.'],
   hints: ['A BFS from one room finds its nearest gate. That is one search per room. Can the search run the other way?', 'Start from the gates. If all gates start at the same time, each room is first reached by its nearest gate.', 'Put every gate in the queue. Go level by level. An empty neighbour gets the distance of the current cell plus 1 and joins the next level. Cells that already hold a number are skipped.'],
