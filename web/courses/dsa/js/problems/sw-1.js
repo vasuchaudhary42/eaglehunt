@@ -20,7 +20,7 @@ DSA.problem({
   steps: ['Set left = 0, best = 0 and an empty map from character to last index.', 'For each index i: if s[i] was last seen at or after left, set left to that index + 1.', 'Store i as the last index of s[i].', 'Set best to the larger of best and i − left + 1.', 'Return best.'],
   key: 'Grow the window to the right. When a letter repeats, jump the left side past its old copy.',
   recap: ['Remember the last place of every letter: use a map.', 'Add the next letter: check if it is already inside the window.', 'It is inside: move the left side to just after the old copy. Never move left backwards.', 'Measure the window: keep the longest.'],
-  cx: 'O(n) time. O(size of the alphabet) space for the map.',
+  cx: 'O(n) time: each character is read once, and left only jumps forward. The map needs one entry per different character, so O(size of the alphabet) space.',
   traps: ['Jumping left without the check "last index ≥ left". An old copy from before the window would pull left backwards, as in "abba".', 'Recording the length before moving left. The window still holds the repeat then.', 'Computing the length as i − left. Both ends are inside the window, so it is i − left + 1.'],
   follow: 'A second version keeps a set and moves left one step at a time until the repeat is gone. It is also O(n). They may also ask for the substring itself: remember left when best improves.',
 });
@@ -29,11 +29,11 @@ DSA.problem({
   ask: 'Given strings s and t, find the shortest piece of s that holds every character of t, counting copies. Return that piece, or an empty string when none exists.',
   signals: ['The words "minimum window" or "shortest substring that contains all of".', 'A window that is valid stays valid when it grows, so the work is to shrink it.'],
   hints: ['A valid window stays valid when you add characters. So when is the right moment to try a shorter one?', 'Grow the right end until the window covers t. Then drop characters from the left for as long as it still covers t.', 'Keep a map of how many copies of each letter are still needed, and a number of letters not yet covered. When that number is 0, record the window and shrink from the left.'],
-  idea: 'For each right end, the loop shrinks to the shortest valid window that ends there. Every valid window is at least as long as the shortest one with the same right end. So the best over all right ends is the answer.',
+  idea: 'Take one start l. Its first complete window is its shortest one, because every later end only makes it longer. So once that window is recorded, start l is finished and may leave for good. Each start gives its best window, so the shortest of all is among them.',
   steps: ['Count the letters of t in a map called need. Set missing to the number of different letters.', 'For each r: if s[r] is needed, lower its count. If the count reaches 0, lower missing.', 'While missing is 0: record the window [l, r] if it is the shortest so far.', 'Then give s[l] back: raise its count, and raise missing if the count goes above 0. Move l forward.', 'Return the recorded window, or an empty string if none was recorded.'],
   key: 'Grow until every needed letter is inside, then shrink as long as it stays complete.',
   recap: ['Count the needed letters: also keep how many different letters are still missing.', 'Grow to the right: lower the need of the new letter.', 'Nothing is missing: save the window if it is the shortest, then drop its left letter.', 'Repeat shrinking: until a letter is missing again, then grow again.'],
-  cx: 'O(n + m) time, where n and m are the lengths of s and t. O(m) space for the map.',
+  cx: 'For lengths n and m of s and t: O(n + m) time, because t is counted once and both ends of the window only move forward. O(m) space for the map.',
   traps: ['Recording the window when it grows and not inside the shrinking loop. The recorded windows are then too long.', 'Stopping the count at 0. A count must go negative for extra copies, so that dropping one of them keeps the window valid.', 'Comparing two whole maps at every step. That costs the size of the alphabet each time; the missing counter makes it one step.'],
   follow: 'Shortest subarray with sum at least target (209) is the same loop with a sum in place of the map. They may also ask why it is O(n): l and r each move forward at most n times.',
 });
@@ -44,13 +44,13 @@ DSA.problem({
   ask: 'A string has capital letters only. You may change at most k letters into any other letter. Return the length of the longest piece that can become one repeated letter.',
   signals: ['The longest substring where at most k positions may be "wrong".', 'A window is valid when its length minus its most common letter count is at most k.'],
   hints: ['Take any window. Which letter would you keep, and how many letters must change then?', 'Keep the most common letter. The window is fine when its length minus that count is at most k.', 'Grow the right end each step and count letters. When length minus the highest count goes above k, drop letters from the left. Record the length each step.'],
-  idea: 'The cheapest way to make a window one letter is to keep its most common letter and change the rest. So a window is valid when length − maxFreq ≤ k. The answer can only grow when a higher count appears, so maxFreq does not need to go down when the window shrinks.',
+  idea: 'The cheapest way to make a window one letter is to keep its most common letter and change the rest. So a window is valid when length − maxFreq ≤ k. The first shrink happens when best is already maxFreq + k. From then on only a higher count can improve best, so maxFreq never has to go down.',
   steps: ['Set left = 0, maxFreq = 0, best = 0 and an empty count table.', 'For each r: add 1 to the count of s[r] and raise maxFreq if this count is higher.', 'While (r − left + 1) − maxFreq > k: lower the count of s[left] and move left forward.', 'Set best to the larger of best and r − left + 1.', 'Return best.'],
   key: 'Keep the most common letter in the window and change the rest. That needs at most k changes.',
   recap: ['Grow the window: count the new letter and remember the highest count.', 'Count the changes needed: window length minus the highest count.', 'More than k changes: shrink from the left.', 'Measure the window: keep the longest.'],
-  cx: 'O(n) time. O(26) space for the counts, which is O(1).',
-  traps: ['Scanning all 26 counts to find the real maximum after every shrink. It works, but it is not needed and hides the idea.', 'Thinking a stale maxFreq gives a wrong answer. It can only keep the window at the best length already reached, never make best too large.', 'Forgetting to lower the count of the letter that leaves the window.'],
-  follow: 'Max Consecutive Ones III (1004) is the same problem with two letters where only zeros may change. They may also ask you to prove the stale maxFreq is safe: best only improves when maxFreq does.',
+  cx: 'O(n) time: each letter enters the window once and leaves at most once. O(1) space: there are at most 26 counts.',
+  traps: ['Forgetting to lower the count of the letter that leaves the window. Letters outside the window are then still counted.', 'Lowering maxFreq by 1 on every shrink. Length and maxFreq then fall together, the difference stays too big, and the loop never stops.', 'Thinking an old maxFreq gives a wrong answer. It can only keep the window at the best length already reached, never make best too large.'],
+  follow: 'Max Consecutive Ones III (1004) is the same problem with two letters where only zeros may change. They may ask why an old maxFreq is safe: after the first shrink, best can improve only when maxFreq does. Finding the true maximum of the 26 counts at each step also works.',
   fn: 'characterReplacement',
   code: [
     'function characterReplacement(s, k) {',
@@ -167,7 +167,7 @@ DSA.problem({
   steps: ['Set left = 0, zeros = 0 and best = 0.', 'For each r: if nums[r] is 0, add 1 to zeros.', 'While zeros > k: if nums[left] is 0, subtract 1 from zeros. Move left forward.', 'Set best to the larger of best and r − left + 1.', 'Return best.'],
   key: 'Look for the longest window with at most k zeroes. No real flipping is needed.',
   recap: ['Grow to the right: count the zeroes inside.', 'More than k zeroes: shrink from the left until it is k again.', 'Measure the window: keep the longest.'],
-  cx: 'O(n) time, O(1) space.',
+  cx: 'O(n) time: each index enters the window once and leaves at most once. O(1) space: only the two ends, the count and best are kept.',
   traps: ['Changing the array to "flip" zeros. Nothing needs to change; only the count matters.', 'Moving left forward without checking whether the value that leaves is a zero. The count of zeros is then wrong.', 'Recording the length before the shrinking loop, while the window still has too many zeros.'],
   follow: 'With k = 1 and one forced deletion it is 1493. For a stream too large to store, keep the indexes of the last k + 1 zeros in a queue instead of reading nums[left] again.',
   fn: 'longestOnes',
@@ -203,7 +203,7 @@ DSA.problem({
       let ask = a[r] === 0 && r <= 9 ? { ask: { q: `The window now holds ${plural(zeros, 'zero')} and k = ${k}. What happens next?`, right: over ? yes : no, wrong: [over ? no : yes] } } : {};
       while (zeros > k) {
         const was = zeros, out = a[left]; if (out === 0) zeros--; left++;
-        s(7, `${plural(was, 'zero')} is more than k = ${k}. Index ${left - 1} leaves. It holds ${out}, so zeros ${out === 0 ? 'drops to ' + zeros : 'stays ' + zeros}. left = ${left}.`, show(r), vars(r), ask); ask = {};
+        s(7, `${plural(was, 'zero')} ${was === 1 ? 'is' : 'are'} more than k = ${k}. Index ${left - 1} leaves. It holds ${out}, so zeros ${out === 0 ? 'drops to ' + zeros : 'stays ' + zeros}. left = ${left}.`, show(r), vars(r), ask); ask = {};
       }
       const len = r - left + 1; let isNew = false; if (len > best) { best = len; bw = [left, r]; isNew = true; }
       s(9, len ? `Window [${left}..${r}] has length ${len} and ${plural(zeros, 'zero')}, at most k = ${k}. ${isNew ? 'New best = ' + best + '.' : 'best stays ' + best + '.'}` : `The window is empty: with k = 0 a zero cannot stay. best stays ${best}.`, show(r), vars(r), ask);
@@ -222,9 +222,9 @@ DSA.problem({
   steps: ['Set left = 0, lastZero = −1 and best = 0.', 'For each r: if nums[r] is 0, set left = lastZero + 1 and then lastZero = r.', 'Set best to the larger of best and r − left.', 'Return best.'],
   key: 'Find the longest window with at most one zero, then take 1 away for the deleted element.',
   recap: ['Remember the last zero: at first there is none.', 'A new zero comes: the window now starts right after the older zero.', 'Measure the window without one element: right end minus left end.', 'All ones: one element must still be deleted, and this formula already does it.'],
-  cx: 'O(n) time, O(1) space.',
+  cx: 'O(n) time: r visits each index once, and left jumps in one step. O(1) space: only the last zero and three numbers are kept.',
   traps: ['Returning the window length r − left + 1. One element is always deleted, so the count of ones is r − left.', 'An array of only ones: you still must delete one, so the answer is n − 1 and not n.', 'Updating lastZero before using it for the jump. Left then lands after the new zero and the window loses everything.'],
-  follow: 'The usual template also works: count zeros and move left one step at a time while the count is above 1. With k deletions allowed it becomes 1004; keep a zero count or a queue of zero indexes.',
+  follow: 'The usual template also works: count zeros and move left one step at a time while the count is above 1. With up to k deletions, use the window of 1004, but count only the ones inside it.',
   fn: 'longestSubarray',
   code: [
     'function longestSubarray(nums) {',

@@ -93,7 +93,7 @@ ALG.push({ id: 'lsub', topic: 'sw', name: 'Longest substring without repeats', l
     for (let i = 0; i < str.length; i++) {
       const c = str[i], inWin = last.has(c) && last.get(c) >= left;
       const ask = { q: `'${c}' at index ${i}: is it already inside the window?`, opts: ['Yes: jump left past its last position', 'No: just extend the window'], ans: inWin ? 0 : 1 };
-      if (inWin) { s(4, `'${c}' was last at ${last.get(c)}, inside the window.`, show(i), [['i', i], ['left', left]], { ask }); left = last.get(c) + 1; s(5, `left jumps to ${left}. It never moves backwards, which is why the check needs last.get(s[i]) >= left.`, show(i), [['left', left]]); }
+      if (inWin) { s(4, `'${c}' was last at ${last.get(c)}, inside the window.`, show(i), [['i', i], ['left', left]], { ask }); left = last.get(c) + 1; s(5, `Any start at index ${left - 1} or before would hold both copies of '${c}'. So left jumps to ${left}, just past the old one.`, show(i), [['left', left]]); }
       else s(4, last.has(c) ? `'${c}' was seen at ${last.get(c)}, but that is before left = ${left}, so it does not matter.` : `'${c}' has not been seen.`, show(i), [['i', i], ['left', left]], { ask });
       last.set(c, i); if (i - left + 1 > best) { best = i - left + 1; bl = left; }
       s(7, `Window "${str.slice(left, i + 1)}" has length ${i - left + 1}. best = ${best}.`, show(i), [['left', left], ['i', i], ['best', best]]);
@@ -102,23 +102,26 @@ ALG.push({ id: 'lsub', topic: 'sw', name: 'Longest substring without repeats', l
   check: (d, F, T) => F.res === T.longestUnique(d.s) });
 ALG.push({ id: 'minwin', topic: 'sw', name: 'Minimum window substring', lc: 76,
   code: ['function minWindow(s, t) {', '  const need = countChars(t); let missing = need.size, l = 0, best = [0, Infinity];', '  for (let r = 0; r < s.length; r++) {', '    if (need.has(s[r])) { need.set(s[r], need.get(s[r]) - 1); if (need.get(s[r]) === 0) missing--; }', '    while (missing === 0) {', '      if (r - l < best[1] - best[0]) best = [l, r];', '      if (need.has(s[l])) { need.set(s[l], need.get(s[l]) + 1); if (need.get(s[l]) > 0) missing++; }', '      l++;', '    }', '  }', '  return best[1] === Infinity ? "" : s.slice(best[0], best[1] + 1);', '}'],
-  presets: [{ s: 'ADOBECODEBANC', t: 'ABC' }, { s: 'aabdcab', t: 'abc' }], gen: () => ({ s: R(10, 0, 3).map(x => 'abcd'[x]).join(''), t: R(2, 0, 2).map(x => 'abc'[x]).join('') }),
+  presets: [{ s: 'ADOBECODEBANC', t: 'ABC' }, { s: 'aabdcab', t: 'abc' }, { s: 'abcb', t: 'aa' }], gen: () => ({ s: R(10, 0, 3).map(x => 'abcd'[x]).join(''), t: R(2, 0, 2).map(x => 'abc'[x]).join('') }),
   run(d) { const str = d.s, F = [], s = rec(F), need = new Map(); for (const c of d.t) need.set(c, (need.get(c) || 0) + 1); let missing = need.size, l = 0, best = [0, Infinity];
     const show = r => [A('s', str.split(''), { cls: x => x >= l && x <= r ? 'sel' : best[1] !== Infinity && x >= best[0] && x <= best[1] ? 'best' : '', ptrs: [{ n: 'l', i: Math.min(l, str.length - 1), c: 'p1' }, { n: 'r', i: Math.max(0, r), c: 'p2' }] }), L('still needed (char → count)', [...need].map(([k, v]) => `${k} → ${v}`), 'map')];
     const vars = r => [['l', l], ['r', r], ['missing', missing], ['best', best[1] === Infinity ? '–' : `"${str.slice(best[0], best[1] + 1)}"`]];
-    s(2, `Count what t = "${d.t}" needs. missing = ${missing} distinct characters still uncovered.`, show(-1), vars(-1));
+    const m = c => c < 0 ? '−' + -c : c, len = w => w[1] - w[0] + 1;
+    s(2, `need holds how many copies of each letter of "${d.t}" the window still lacks. ${missing === 1 ? '1 letter is' : `${missing} different letters are`} not covered yet, so missing = ${missing}.`, show(-1), vars(-1));
     for (let r = 0; r < str.length; r++) {
       const c = str[r]; if (need.has(c)) { need.set(c, need.get(c) - 1); if (need.get(c) === 0) missing--; }
-      s(4, need.has(c) ? `Take '${c}'. Its count becomes ${need.get(c)}${need.get(c) === 0 ? ', fully covered, so missing drops' : ''}.` : `'${c}' is not needed; just extend.`, show(r), vars(r));
+      const nc = need.get(c);
+      s(4, nc === undefined ? `'${c}' at index ${r} is not in "${d.t}". It only makes the window longer.` : nc === 0 ? `'${c}' at index ${r} brings need of '${c}' to 0. This letter is covered, so missing drops to ${missing}.${missing ? '' : ' The window is complete.'}` : nc < 0 ? `'${c}' at index ${r} is more than needed: need falls to ${m(nc)}. A spare copy can leave later.` : `'${c}' at index ${r} is needed. need falls to ${nc}, so more copies must still come.`, show(r), vars(r));
       while (missing === 0) {
-        if (r - l < best[1] - best[0]) best = [l, r];
-        s(6, `The window is valid. Record "${str.slice(l, r + 1)}" if it is the shortest so far, then try to shrink.`, show(r), vars(r));
-        const dch = str[l]; if (need.has(dch)) { need.set(dch, need.get(dch) + 1); if (need.get(dch) > 0) missing++; }
-        l++; s(8, missing ? `Dropping '${dch}' uncovered it: stop shrinking and grow again.` : `Dropped '${dch}'; still valid, keep shrinking.`, show(r), vars(r));
+        const old = best, now = r - l + 1; if (r - l < best[1] - best[0]) best = [l, r];
+        s(6, `"${str.slice(l, r + 1)}" holds all of "${d.t}". Its length is ${now}. ${old[1] === Infinity ? 'It is the first complete window, so record it.' : best !== old ? `That is shorter than ${len(old)}, so record it.` : `That is not shorter than the best, ${len(best)}.`}`, show(r), vars(r));
+        const dch = str[l], was = need.get(dch), opts = ['Not complete any more: read on', 'Still complete: a spare copy is inside', 'Still complete: t does not use it'], ans = was === undefined ? 2 : was < 0 ? 1 : 0;
+        const ask = { ask: { q: `The window is complete, and '${dch}' at index ${l} leaves it. ${was === undefined ? `need has no entry for '${dch}'` : `need of '${dch}' is ${m(was)}`}. What is true after that?`, right: opts[ans], wrong: opts.filter((_, o) => o !== ans) } }; if (need.has(dch)) { need.set(dch, need.get(dch) + 1); if (need.get(dch) > 0) missing++; }
+        l++; s(8, missing ? `Start ${l - 1} is finished: '${dch}' leaves, and now one '${dch}' is missing. Stop shrinking and read on.` : was === undefined ? `Start ${l - 1} is finished: '${dch}' leaves. "${d.t}" does not use it, so the window is still complete.` : `Start ${l - 1} is finished: '${dch}' leaves. A spare '${dch}' was inside, need goes from ${m(was)} to ${m(was + 1)}, so the window is still complete.`, show(r), vars(r), ask);
       }
     }
     const res = best[1] === Infinity ? '' : str.slice(best[0], best[1] + 1);
-    s(11, `Return "${res}". Each index enters and leaves once: O(|s| + |t|).`, show(str.length - 1), vars(str.length - 1), { end: true }); F.res = res; return F; },
+    s(11, res ? `Return "${res}", the shortest complete window. Each index entered once and left at most once.` : `missing never reached 0, so no window holds all of "${d.t}". Return an empty string.`, show(str.length - 1), vars(str.length - 1), { end: true }); F.res = res; return F; },
   check: (d, F, T) => F.res.length === T.minWindow(d.s, d.t).length });
 // ---------- prefix ----------
 ALG.push({ id: 'subk', topic: 'prefix', name: 'Subarray sum equals k', lc: 560,
