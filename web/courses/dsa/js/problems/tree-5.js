@@ -28,7 +28,7 @@ DSA.problem({
   ask: 'Count the nodes of a complete binary tree. Every level is full except maybe the last, and the last level is filled from the left. Do it faster than visiting every node.',
   signals: ['The tree is complete, so its shape is almost fully known.', 'They ask for less than O(n) time, so some subtrees must be counted without visiting them.'],
   hints: ['A perfect tree with h levels has a known number of nodes. When is a subtree of a complete tree perfect?', 'Walk down only the left edge of a subtree, then only its right edge. If both walks have the same length, the subtree is perfect.', 'If both edges have h nodes, return 2^h − 1. Otherwise return 1 plus the counts of the left child and the right child, found the same way.'],
-  idea: 'In a complete tree, a subtree whose left edge and right edge are equally long has every level full. Its size is then 2^h − 1, with no visit. At a node that is not perfect, one of its two children is always perfect, so only one path goes deep.',
+  idea: 'In a complete tree, a subtree whose left edge and right edge are equally long has every level full. Its size is then 2^h − 1, and the nodes inside need no calls. At a node that is not perfect, one of its two children is always perfect, so only one path goes deep.',
   steps: ['An empty tree has 0 nodes.', 'Count the nodes on the left edge: lh.', 'Count the nodes on the right edge: rh.', 'If lh equals rh, the tree is perfect: return 2^lh − 1.', 'Otherwise return 1 + the count of the left child + the count of the right child.'],
   key: 'If the left edge and the right edge are equally long, the tree is full and you can compute its size.',
   recap: ['Measure the left edge: go left until the end and count.', 'Measure the right edge: go right until the end and count.', 'Equally long, h nodes: the size is 2 to the power h, minus 1.', 'Not equal: 1 plus the count of the left side plus the count of the right side.'],
@@ -68,7 +68,7 @@ DSA.problem({
       const ask = asks++ < 3 ? { ask: { q: `Under ${nm(i)}, the left edge has ${lh} node${lh === 1 ? '' : 's'} and the right edge has ${rh}. What does this call do?`, right: lh === rh ? yes : no, wrong: [lh === rh ? no : yes] } } : {};
       if (lh === rh) {
         below(i); ret[i] = full;
-        s(6, `Both edges have ${lh} node${lh === 1 ? '' : 's'}, so every level under ${nm(i)} is full. A perfect tree with ${lh} level${lh === 1 ? '' : 's'} has 2^${lh} − 1 = ${full} node${full === 1 ? '' : 's'}.${full > 1 ? ' No node below is visited.' : ''}${ans(top, full)}`, show(i), [['lh', lh], ['rh', rh], ['count', full]], Object.assign(ask, fin(top)));
+        s(6, `Both edges have ${lh} node${lh === 1 ? '' : 's'}, so every level under ${nm(i)} is full. A perfect tree with ${lh} level${lh === 1 ? '' : 's'} has 2^${lh} − 1 = ${full} node${full === 1 ? '' : 's'}.${full > 1 ? ' No call is made on the nodes below.' : ''}${ans(top, full)}`, show(i), [['lh', lh], ['rh', rh], ['count', full]], Object.assign(ask, fin(top)));
         return full;
       }
       s(6, `lh = ${lh} but rh = ${rh}. The last level is not full under ${nm(i)}, so the formula does not fit. Count each child instead.`, show(i), [['lh', lh], ['rh', rh]], ask);
@@ -90,7 +90,7 @@ DSA.problem({
   steps: ['If the node is empty, return null.', 'Invert the left subtree and keep the result.', 'Invert the right subtree and keep the result.', 'Put the inverted right subtree on the left and the inverted left subtree on the right.', 'Return the node.'],
   key: 'Swap the two children of every node.',
   recap: ['Empty place: nothing to do.', 'Invert both sides: with the same function.', 'Swap them: left becomes right, and right becomes left.'],
-  cx: 'O(n) time, O(h) space for the call stack. h is the height of the tree.',
+  cx: 'O(n) time: each node is swapped once. O(h) space for the call stack, where h is the height of the tree.',
   traps: ['Setting root.left from the right call, then root.right from a call on root.left. The second line reads the left pointer after it changed.', 'Swapping only the values of the two children. The whole subtrees must move.', 'Forgetting the empty case, so the code reads a field of null.'],
   follow: 'They may ask for a version without recursion. Use a queue or a stack: take a node, swap its two children, and add the children that exist.',
   fn: 'invertTree',
@@ -227,7 +227,7 @@ DSA.problem({
   steps: ['sameTree: if either tree is empty, they are equal only when both are empty.', 'sameTree: otherwise the values must be equal, the left pair must be the same and the right pair must be the same.', 'isSubtree: an empty big tree has no match.', 'If the tree at this node is the same as the small tree, return true.', 'Otherwise return true if the left child or the right child contains a match.'],
   key: 'At every node of the big tree, ask: does the small tree start here?',
   recap: ['Write a helper: it checks if two trees are exactly the same.', 'Use it at the current node: if they are the same, return true.', 'Otherwise ask the left and the right child: one true answer is enough.', 'Big tree is empty: return false.'],
-  cx: 'O(m × n) time in the worst case, for trees of m and n nodes. O(h) space for the call stack.',
+  cx: 'O(m × n) time in the worst case: each of the m nodes of the big tree may start a comparison of up to n nodes. O(h) space for the call stack.',
   traps: ['Stopping at the first node with the right value. If that start fails, a deeper node may still match.', 'Accepting a match when the big tree has extra nodes below it. A subtree includes everything down to the leaves.', 'Returning true in sameTree when only one side is empty.'],
   follow: 'For O(m + n), write both trees as strings with a mark for every empty child. Put a separator before every value, so that 2 is not found inside 12. Then search one string in the other with KMP. Hashing every subtree also works.',
   fn: 'isSubtree',
@@ -243,7 +243,7 @@ DSA.problem({
     '}',
   ],
   call: (f, d) => f(DSA.tree.from(d.lv), DSA.tree.from(d.sub)),
-  presets: [{ lv: [3, 4, 5, 1, 2], sub: [4, 1, 2] }, { lv: [3, 4, 5, 1, 2, null, null, null, null, 0], sub: [4, 1, 2] }, { lv: [1, 1, null, 1, null, 2], sub: [1, 2] }],
+  presets: [{ lv: [6, 3, 8, 4, 9, null, null, 1, 2], sub: [4, 1, 2] }, { lv: [3, 4, 5, 1, 2, null, null, null, null, 0], sub: [4, 1, 2] }, { lv: [1, 1, null, 1, null, 2], sub: [1, 2] }],
   gen: () => {
     const val = () => 1 + rnd(3), lv = randTreeLv(1 + rnd(8), val), all = [];
     const walk = n => { if (!n) return; all.push(n); walk(n.left); walk(n.right); }; walk(DSA.tree.from(lv));
@@ -378,7 +378,7 @@ DSA.problem({
   steps: ['An empty tree returns [0, 0].', 'Get the pair [take, skip] of the left child and of the right child.', 'take = the value of the node + skip of the left child + skip of the right child.', 'skip = the larger number of the left pair + the larger number of the right pair.', 'Return [take, skip]. The final answer is the larger number of the pair of the root.'],
   key: 'Each node reports two results: the best with it, and the best without it.',
   recap: ['Empty place: 0 and 0.', 'With this node: its money plus the "without" result of both children.', 'Without this node: the better result of the left child plus the better one of the right child.', 'At the root: return the larger of the two.'],
-  cx: 'O(n) time, O(h) space for the call stack.',
+  cx: 'O(n) time: the pair of each node is worked out once. O(h) space for the call stack, where h is the height of the tree.',
   traps: ['Writing skip = take of the left child + take of the right child. A skipped node does not force its children to be robbed.', 'Calling one function for "rob" and another for "skip" on every child. The same subtrees are solved again and again, which becomes exponential.', 'Robbing by levels, odd levels against even levels. The best plan can skip two levels in a row.'],
   follow: 'Another way keeps a one-value recursion and stores the answer for each node in a Map. It is also O(n) but needs extra memory. The pair version is what they hope to see.',
   fn: 'rob',
