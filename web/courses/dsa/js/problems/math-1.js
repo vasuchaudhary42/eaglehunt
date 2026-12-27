@@ -17,8 +17,8 @@ DSA.problem({
   steps: ['Set acc = 0.', 'For each value x, set acc = acc ^ x.', 'Return acc.'],
   key: 'A number XOR itself is 0, so all pairs disappear.',
   recap: ['Start with 0: XOR changes nothing when one side is 0.', 'XOR every value: the order does not matter.', 'What stays: the value that has no partner.'],
-  cx: 'O(n) time, O(1) space.',
-  traps: ['Sorting first and comparing neighbours works, but it costs O(n log n). That misses the point of the question.', 'Using the sum trick with a set, 2 × sum of set − sum of array, needs O(n) space.', 'XOR only works when every other value appears an even number of times.'],
+  cx: 'O(n) time: each value is used once. O(1) space: one number replaces the set.',
+  traps: ['Starting acc at the first value and still looping from index 0. The first value is then used one time too many.', 'Using the sum trick with a set, 2 × sum of set − sum of array, needs O(n) space.', 'XOR only works when every other value appears an even number of times.'],
   follow: 'Single Number II: every other value appears three times. Count each bit position modulo 3. The bits with a remainder of 1 form the answer.',
 });
 DSA.problem({
@@ -30,7 +30,7 @@ DSA.problem({
   steps: ['Set count = 0.', 'While x is not 0: set x = x & (x − 1) and add 1 to count.', 'Return count.'],
   key: 'A number AND the number minus 1 removes its lowest 1 bit.',
   recap: ['Start the count at 0: repeat while the number is not 0.', 'Remove the lowest 1 bit: with this trick.', 'Count 1 each time: the number of rounds is the answer.'],
-  cx: 'O(number of 1 bits) time, at most 32 rounds. O(1) space.',
+  cx: 'O(number of 1 bits) time, because each round removes one: at most 32 rounds. O(1) space, only the number and a counter.',
   traps: ['Using x % 2 and x / 2 without Math.floor: the number becomes a fraction and the loop goes wrong.', 'In JavaScript, bit operators turn a value above 2³¹ − 1 into a negative number. This loop still ends. A loop that shifts with >> never ends for a negative number, so shift with >>> there.'],
   follow: 'Power of Two uses the same trick: x is a power of two exactly when x > 0 and x & (x − 1) is 0. A power of two has a single 1 bit.',
 });
@@ -43,7 +43,7 @@ DSA.problem({
   steps: ['Start the list with r[0] = 0.', 'For i from 1 to n: r[i] = r[i >> 1] + (i & 1).', 'Return the list.'],
   key: 'A number has the same 1 bits as its half, plus its own last bit.',
   recap: ['Start: 0 has no 1 bits.', 'For each number: read the answer of its half, rounded down.', 'Number is odd: add 1. Even: add nothing.'],
-  cx: 'O(n) time, O(n) space for the answer.',
+  cx: 'O(n) time: one lookup and one addition for each number. O(n) space for the answer itself.',
   traps: ['Writing r[i >> 1] + i & 1 without brackets. Plus binds tighter than &, so the result is wrong.', 'Starting the loop at 0: r[0] must be set first, because 0 >> 1 is 0 itself.'],
   follow: 'A second formula removes the lowest 1 bit: r[i] = r[i & (i − 1)] + 1. It is the same idea as problem 191, used as a table.',
 });
@@ -56,7 +56,7 @@ DSA.problem({
   steps: ['If n is negative, replace x by 1 / x and n by −n.', 'Set result = 1.', 'While n > 0: if the lowest bit of n is 1, multiply result by x.', 'Square x and halve n, rounding down.', 'Return result.'],
   key: 'Square the base and halve the power. That needs very few steps.',
   recap: ['Negative power: use 1 divided by x, and make the power positive.', 'Power is odd: multiply the result by the current base.', 'Then square the base and halve the power: round down.', 'Power is 0: return the result.'],
-  cx: 'O(log n) time, O(1) space.',
+  cx: 'O(log n) time, because every round halves n. O(1) space: only result, x and n are kept.',
   traps: ['Forgetting the negative exponent. x to the −n is 1 / x to the n.', 'Using n >> 1 to halve: n = 2³¹ after the sign change does not fit in 32 bits. Math.floor(n / 2) is safe.', 'Looping n times. With n near two billion that is far too slow.'],
   follow: 'They may ask for powers modulo m. Take the remainder after every multiplication. In JavaScript use BigInt when the products pass 2⁵³.',
 });
@@ -71,7 +71,7 @@ DSA.problem({
   steps: ['Start acc at n, because the loop reaches the indexes 0 to n − 1 only.', 'For each index i, XOR both i and nums[i] into acc.', 'Return acc.'],
   key: 'XOR all indexes and all values. Each present number meets its partner and disappears.',
   recap: ['Start with n: the indexes only go up to n − 1.', 'XOR each index and each value: into one number.', 'What stays: the missing number.'],
-  cx: 'O(n) time, O(1) space.',
+  cx: 'O(n) time: each index and each value is used once. O(1) space: one number holds everything.',
   traps: ['Starting acc at 0. Then the number n from the range is never put in, and the answer is wrong whenever n is present.', 'Sorting first costs O(n log n) and is not needed.', 'Thinking index i must cancel with nums[i]. A value cancels with its equal index, wherever that index is.'],
   follow: 'The sum version: n × (n + 1) / 2 minus the sum of the array. It is also O(n) and O(1). In languages with fixed-size integers the sum can overflow, and XOR cannot.',
   fn: 'missingNumber',
@@ -85,7 +85,7 @@ DSA.problem({
     '}',
   ],
   call: (f, d) => f(d.nums),
-  presets: [{ nums: [3, 0, 1] }, { nums: [4, 2, 0, 5, 1] }, { nums: [0, 1] }],
+  presets: [{ nums: [4, 2, 0, 5, 1] }, { nums: [3, 0, 1] }, { nums: [0, 1] }],
   gen: () => { const n = 1 + Math.floor(Math.random() * 7), all = Array.from({ length: n + 1 }, (_, k) => k).sort(() => Math.random() - 0.5); all.pop(); return { nums: all }; },
   tests: [[{ nums: [3, 0, 1] }, 2], [{ nums: [0, 1] }, 2], [{ nums: [9, 6, 4, 2, 3, 5, 7, 0, 1] }, 8], [{ nums: [0] }, 1], [{ nums: [1] }, 0]],
   brute: d => { for (let v = 0; v <= d.nums.length; v++) if (!d.nums.includes(v)) return v; return -1; },
@@ -112,11 +112,11 @@ DSA.problem({
   ask: 'Return the bitwise AND of every whole number from left to right, both ends included. The range can hold billions of numbers, so you cannot AND them one at a time.',
   signals: ['An AND over a whole range of numbers that follow each other.', 'A bit survives only if no number in the range has a 0 there.'],
   hints: ['A bit of the answer is 1 only if it is 1 in every number of the range. Which bits change most often as you count up?', 'The low bits change all the time. If right is above left, the range holds right and right − 1. What does their AND look like?', 'Their AND is right without its lowest 1 bit. Keep removing the lowest 1 bit of right while it is above left. Then return right.'],
-  idea: 'When right is above left, right − 1 is in the range too. The AND of those two is right without its lowest 1 bit, and no number in between can bring that bit back. So right can be replaced by that smaller value. When right is no longer above left, it holds only bits shared by the whole range.',
+  idea: 'When right is above left, right − 1 is in the range too. The AND of those two is right without its lowest 1 bit. Every number we jump over has the same higher bits as right, so it clears nothing more. So right can be replaced by that smaller value. When right is no longer above left, it holds only bits shared by the whole range.',
   steps: ['While right is greater than left, set right = right & (right − 1).', 'Return right.'],
   key: 'Remove the lowest 1 bit of the right end until it is not above the left end.',
   recap: ['Compare left and right: is right larger?', 'Yes: remove the lowest 1 bit of right, and compare again.', 'No: return right. Only the bits shared by the whole range are left.'],
-  cx: 'O(number of 1 bits in right) time, at most 31 rounds. O(1) space.',
+  cx: 'O(number of 1 bits in right) time, because each round removes one: at most 31 rounds. O(1) space, only two numbers.',
   traps: ['A loop over every number in the range. It can be two billion steps.', 'Stopping only when right equals left. Right can jump below left, so the test must be right > left.', 'Thinking the answer is left & right. For 5 and 7 that gives 5, but 6 is in the range and the answer is 4.'],
   follow: 'The other well-known version shifts both numbers right until they are equal, counting the shifts, then shifts back. Both find the common binary prefix of left and right.',
   fn: 'rangeBitwiseAnd',
@@ -129,7 +129,7 @@ DSA.problem({
     '}',
   ],
   call: (f, d) => f(d.left, d.right),
-  presets: [{ left: 5, right: 7 }, { left: 26, right: 30 }, { left: 12, right: 12 }],
+  presets: [{ left: 10, right: 15 }, { left: 5, right: 8 }, { left: 12, right: 12 }],
   gen: () => { const left = Math.floor(Math.random() * 100), right = left + (Math.random() < 0.3 ? Math.floor(Math.random() * 3) : Math.floor(Math.random() * 40)); return { left, right }; },
   tests: [[{ left: 5, right: 7 }, 4], [{ left: 0, right: 0 }, 0], [{ left: 1, right: 2147483647 }, 0], [{ left: 2147483646, right: 2147483647 }, 2147483646], [{ left: 26, right: 30 }, 24], [{ left: 8, right: 8 }, 8]],
   // Slow and independent: bit b survives only if left and right agree above b and no number in between clears it.
@@ -163,7 +163,7 @@ DSA.problem({
   steps: ['For each point i, start an empty map.', 'For each later point j, compute dx and dy from i to j.', 'Divide both by their gcd. If dx is negative, or dx is 0 and dy is negative, flip both signs.', 'Count the key made of dx and dy in the map and remember the largest count.', 'The best line through i has that count plus 1 points. Keep the largest over all i.'],
   key: 'Points on one line through a fixed point all have the same direction.',
   recap: ['Fix one point: look at all points after it.', 'Compute the direction: steps in x and y, divided by their greatest common divisor.', 'Make the sign the same for both directions: then count each direction in a map.', 'Best line: highest count plus 1 for the fixed point. Keep the largest.'],
-  cx: 'O(n² log m) time, where m is the largest coordinate, for the gcd. O(n) space for the map.',
+  cx: 'O(n² log m) time: every pair of points is handled once, and its gcd takes O(log m) steps for coordinates up to m. O(n) space for the map.',
   traps: ['Using dy / dx as a decimal key. Two different slopes can round to the same number, and a vertical line divides by zero.', 'Not fixing the sign. The steps 1, 2 and −1, −2 are the same line but give different keys.', 'Forgetting to add 1 for the fixed point itself.', 'Keeping one map for all points. A slope alone names a line only together with a fixed point.'],
   follow: 'Why is it enough to look at later points only? A line with the most points is counted in full when its first point is the fixed one. They may also ask about equal points: count them apart and add them to every line.',
   fn: 'maxPoints',
@@ -212,15 +212,14 @@ DSA.problem({
       s(6, `Now ${P(i)} is the fixed point. A new map counts the directions to the later points.${i === n - 1 ? ' No later point is left.' : ''}`, show(i, -1), [['i', i], ['most', most], ['best', best]]);
       for (let j = i + 1; j < n; j++) {
         let dx = p[j][0] - p[i][0], dy = p[j][1] - p[i][1]; const rx = dx, ry = dy, g = gcd(Math.abs(dx), Math.abs(dy));
-        s(10, `From ${P(i)} to ${P(j)}: dx = ${dx}, dy = ${dy}. The gcd of ${Math.abs(dx)} and ${Math.abs(dy)} is ${g}.`, show(i, j), [['i', i], ['j', j], ['dx', dx], ['dy', dy], ['g', g]]);
         dx /= g; dy /= g; const flipped = dx < 0 || (dx === 0 && dy < 0);
         if (flipped) { dx = -dx + 0; dy = -dy + 0; }
         const key = dx + ',' + dy;
         const ask = (g > 1 || flipped || (i === 0 && j === 1)) && asks++ < 5 ? { ask: { q: `dx = ${rx}, dy = ${ry} and their gcd is ${g}. Which key is stored for this direction?`, right: key, wrong: others(key, [`${rx},${ry}`, `${rx / g},${ry / g}`, `${dy},${dx}`, `${-dx + 0},${-dy + 0}`], `${dx + 1},${dy}`) } } : {};
-        s(13, `${g > 1 ? `Divide both by ${g}: ${rx / g} and ${ry / g}.` : 'The gcd is 1, so nothing to divide.'}${flipped ? ' Flip both signs, so that opposite steps on one line look the same.' : ''} The key is "${key}".`, show(i, j), [['dx', dx], ['dy', dy], ['key', key]], ask);
+        s(13, `From ${P(i)} to ${P(j)}: dx = ${rx}, dy = ${ry}. ${g > 1 ? `Their gcd is ${g}, so divide both: ${rx / g} and ${ry / g}.` : 'Their gcd is 1, so there is nothing to divide.'}${flipped ? ' Flip both signs, so that opposite steps look the same.' : ''} The key is "${key}".`, show(i, j), [['i', i], ['j', j], ['dx', dx], ['dy', dy], ['key', key]], ask);
         count.set(key, (count.get(key) || 0) + 1); most = Math.max(most, count.get(key)); keys[j] = key;
         const c = count.get(key);
-        s(15, `count["${key}"] = ${c}. ${c > 1 ? `Point ${j} is on one line with point ${i} and ${c - 1} earlier point${c > 2 ? 's' : ''}.` : 'This direction is new.'} most = ${most}.`, show(i, j, key), [['key', key], ['most', most], ['best', best]]);
+        s(15, `count["${key}"] = ${c}. ${c > 1 ? `Point ${j} is on one line with point ${i} and ${c - 1} earlier point${c > 2 ? 's' : ''}.` : `Point ${j} is the first one in this direction from point ${i}.`} most = ${most}.`, show(i, j, key), [['key', key], ['most', most], ['best', best]]);
       }
       const was = best; best = Math.max(best, most + 1);
       s(17, `The fullest line through point ${i} has ${most} + 1 = ${most + 1} point${most + 1 === 1 ? '' : 's'}, counting point ${i} itself. best ${best > was ? 'rises to' : 'stays'} ${best}.`, show(i, -1), [['i', i], ['most', most], ['best', best]]);
@@ -240,7 +239,7 @@ DSA.problem({
   steps: ['Work on the absolute value and remember the sign.', 'Take the last digit: digit = rest % 10, then rest = floor of rest / 10.', 'If rev is greater than (MAX − digit) / 10, the push would pass the limit: return 0.', 'Otherwise rev = rev × 10 + digit.', 'When rest is 0, return rev with the sign of x.'],
   key: 'Take digits from the end and put them on the new number. Check the limit before each step.',
   recap: ['Remember the sign: work with the positive number.', 'Take the last digit off: it is the next digit of the result.', 'Check first: if one more digit would pass the 32-bit limit, return 0.', 'Result times 10 plus the digit: repeat until nothing is left. Then put the sign back.'],
-  cx: 'O(number of digits) time, at most 10 rounds. O(1) space.',
+  cx: 'O(number of digits) time, because each round removes one digit: at most 10 rounds. O(1) space, only a few numbers.',
   traps: ['Checking the limit after the push. In a 32-bit language the value has already overflowed by then.', 'Using Math.floor on a negative number. It rounds away from zero, so work on the absolute value or use Math.trunc.', 'Turning the number into a string and back. It works, but the interviewer wants the arithmetic.', 'Zeros at the end of the input, as in 120. They vanish in the result, and that is correct.'],
   follow: 'Is one limit enough for both signs? Yes. The negative limit is one larger, but a reversed number that large would need an input outside the 32-bit range. Palindrome Number (9) uses the same loop.',
   fn: 'reverse',
