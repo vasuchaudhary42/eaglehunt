@@ -48,12 +48,12 @@ DSA.problem({
     text: [
       'A gene is written as a string of the letters A, C, G and T. One mutation changes exactly one letter of a gene into another of these four letters.',
       'You get a start gene, an end gene and a bank, which is the list of valid genes. Every gene you reach by a mutation must be in the bank. This is also true for the end gene. The start gene is always valid, even when it is not in the bank.',
-      'Return the smallest number of mutations that turns the start gene into the end gene. If it is not possible, return −1.',
+      'Return the smallest number of mutations that turns the start gene into the end gene. If the two genes are equal, the answer is 0. If it is not possible, return −1.',
     ],
     input: [['startGene', 'string', 'the gene you start from'], ['endGene', 'string', 'the gene you must reach'], ['bank', 'string[]', 'the valid genes, all different; it may be empty']],
     output: ['number', 'the smallest number of mutations, or −1 if the end gene cannot be reached'],
-    limits: ['1 ≤ startGene.length ≤ 8, and all genes have the same length', '0 ≤ bank.length ≤ 10', 'All genes use only the letters A, C, G and T.', 'startGene and endGene are different.'],
-    fits: d => d.start.length >= 1 && d.start.length <= 8 && d.start !== d.end && d.bank.length <= 10 && new Set(d.bank).size === d.bank.length && [d.start, d.end, ...d.bank].every(g => g.length === d.start.length && /^[ACGT]+$/.test(g)),
+    limits: ['1 ≤ startGene.length ≤ 8, and all genes have the same length', '0 ≤ bank.length ≤ 10', 'All genes use only the letters A, C, G and T.'],
+    fits: d => d.start.length >= 1 && d.start.length <= 8 && d.bank.length <= 10 && new Set(d.bank).size === d.bank.length && [d.start, d.end, ...d.bank].every(g => g.length === d.start.length && /^[ACGT]+$/.test(g)),
     notes: [
       'Change the last T to A: AACCGGTA. Then change the third letter to A: AAACGGTA. Both genes are in the bank. The start and the end differ in 2 letters, so 2 is the smallest number.',
       'AAAC can go to AACC, then ACCC, then CCCC: 3 mutations. Three letters must change, so fewer is not possible.',
@@ -64,17 +64,17 @@ DSA.problem({
   signals: ['The fewest changes from one word to another, where every step in between must be an allowed word.', 'Each change costs the same, so this is a shortest path with edges of cost 1.'],
   hints: ['Think of each gene as a point. Which genes are connected by one move?', 'Two genes are connected when they differ in one letter. The fewest moves between two points is a job for BFS.', 'Start a BFS at the start gene. For each gene, try every letter at every position. Keep a new gene only if it is in the bank and not reached before.'],
   idea: 'BFS visits genes level by level: first all genes one mutation away, then two, and so on. So the first level that holds the end gene gives the fewest mutations. Removing a gene from the set when it is reached stops it from being visited twice.',
-  steps: ['Put the bank in a set of genes not reached yet. If the end gene is not in it, return −1.', 'The first level holds only the start gene, and steps is 0.', 'For each gene of the level: if it is the end gene, return steps.', 'Otherwise build every gene that differs in one letter. If it is in the set, remove it and add it to the next level.', 'When the level is done, the next level takes its place and steps grows by 1.', 'If a level is empty, return −1.'],
+  steps: ['Put the bank in a set of genes not reached yet. If the end gene is not in it and is not the start gene, return −1.', 'The first level holds only the start gene, and steps is 0.', 'For each gene of the level: if it is the end gene, return steps.', 'Otherwise build every gene that differs in one letter. If it is in the set, remove it and add it to the next level.', 'When the level is done, the next level takes its place and steps grows by 1.', 'If a level is empty, return −1.'],
   key: 'Each gene is a node, and changing one letter is a step. Go level by level.',
-  recap: ['Put the bank in a set: the end gene must be in it, otherwise return −1.', 'Start with the first gene: 0 steps.', 'Change each letter to A, C, G and T: a gene in the set joins the next level. Remove it from the set.', 'End gene is reached: return the steps. No level left: return −1.'],
+  recap: ['Put the bank in a set: the end gene must be in it or equal the start, otherwise return −1.', 'Start with the first gene: 0 steps.', 'Change each letter to A, C, G and T: a gene in the set joins the next level. Remove it from the set.', 'End gene is reached: return the steps. No level left: return −1.'],
   cx: 'O(B × L × 4) set lookups for B bank genes of length L, each on a string of length L. O(B) space, because the set and the levels hold each gene at most once.',
-  traps: ['Marking a gene as reached only when it leaves the queue. Then the same gene is added many times.', 'Forgetting that the end gene must be in the bank. The start gene does not have to be.', 'Using DFS. It finds a path, but not the shortest one.'],
+  traps: ['Marking a gene as reached only when it leaves the queue. Then the same gene is added many times.', 'Forgetting that the end gene must be in the bank, unless it equals the start gene. The start gene does not have to be there.', 'Using DFS. It finds a path, but not the shortest one.'],
   follow: 'Word Ladder (127) is the same problem with 26 letters. With a small bank you can also compare each gene with every bank gene instead of building all changes.',
   fn: 'minMutation',
   code: [
     'function minMutation(start, end, bank) {',
     '  const left = new Set(bank);             // bank genes not reached yet',
-    '  if (!left.has(end)) return -1;',
+    '  if (!left.has(end) && start !== end) return -1;',
     '  left.delete(start);',
     '  let level = [start], steps = 0;',
     '  while (level.length) {',
@@ -95,10 +95,11 @@ DSA.problem({
   ],
   call: (f, d) => f(d.start, d.end, d.bank),
   presets: [{ start: 'AACCGGTT', end: 'AAACGGTA', bank: ['AACCGGTA', 'AACCGCTA', 'AAACGGTA'] }, { start: 'AAAC', end: 'CCCC', bank: ['AACC', 'CAAC', 'ACCC', 'CCCC', 'GGGG'] }, { start: 'ACGT', end: 'TTTT', bank: ['ACGA', 'TTTT'] }],
-  gen: () => { const g = () => Array.from({ length: 3 }, () => pick(['A', 'C'])).join(''); const bank = [...new Set(Array.from({ length: 2 + Math.floor(Math.random() * 5) }, g))]; const start = g(); let end; do end = Math.random() < 0.85 ? pick(bank) : g(); while (end === start); return { start, end, bank }; },
-  tests: [[{ start: 'AACCGGTT', end: 'AACCGGTA', bank: ['AACCGGTA'] }, 1], [{ start: 'AACCGGTT', end: 'AAACGGTA', bank: ['AACCGGTA', 'AACCGCTA', 'AAACGGTA'] }, 2], [{ start: 'AAAAACCC', end: 'AACCCCCC', bank: ['AAAACCCC', 'AAACCCCC', 'AACCCCCC'] }, 3], [{ start: 'AACCGGTT', end: 'AACCGGTA', bank: [] }, -1], [{ start: 'AAAA', end: 'CCAA', bank: ['CCAA', 'GAAA'] }, -1]],
+  gen: () => { const g = () => Array.from({ length: 3 }, () => pick(['A', 'C'])).join(''); const bank = [...new Set(Array.from({ length: 2 + Math.floor(Math.random() * 5) }, g))]; const start = g(); return { start, end: Math.random() < 0.85 ? pick(bank) : g(), bank }; },
+  tests: [[{ start: 'AACCGGTT', end: 'AACCGGTA', bank: ['AACCGGTA'] }, 1], [{ start: 'AACCGGTT', end: 'AAACGGTA', bank: ['AACCGGTA', 'AACCGCTA', 'AAACGGTA'] }, 2], [{ start: 'AAAAACCC', end: 'AACCCCCC', bank: ['AAAACCCC', 'AAACCCCC', 'AACCCCCC'] }, 3], [{ start: 'AACCGGTT', end: 'AACCGGTA', bank: [] }, -1], [{ start: 'AAAA', end: 'CCAA', bank: ['CCAA', 'GAAA'] }, -1], [{ start: 'ACGT', end: 'ACGT', bank: [] }, 0], [{ start: 'AC', end: 'AC', bank: ['AC', 'CC'] }, 0]],
   // Independent: no queue. Relax every pair of genes again and again until no distance gets smaller.
   brute: d => {
+    if (d.start === d.end) return 0;
     const nodes = [d.start].concat(d.bank), INF = 1e9, dist = nodes.map((g, i) => (i === 0 || g === d.start ? 0 : INF));
     const one = (a, b) => { let k = 0; for (let i = 0; i < a.length; i++) if (a[i] !== b[i]) k++; return k === 1; };
     for (let round = 0; round <= nodes.length; round++) for (let a = 0; a < nodes.length; a++) for (let b = 1; b < nodes.length; b++) if (one(nodes[a], nodes[b]) && dist[a] + 1 < dist[b]) dist[b] = dist[a] + 1;
@@ -112,7 +113,7 @@ DSA.problem({
       .concat(cur ? [A('gene', cur.split(''), { cls: x => (x === pos ? 'on' : ''), ptrs: pos >= 0 ? [{ n: 'i', i: pos, c: 'p1' }] : [] })] : [], [L(`level: ${plural(steps, 'mutation')} from the start`, level), L('next', next)]);
     const vars = () => [['steps', steps]].concat(cur ? [['gene', cur]] : []);
     s(2, `left holds the ${plural(bank.length, 'bank gene')}. A gene leaves this set when it is reached for the first time.`, show(), []);
-    if (!left.has(end)) { s(3, `${end} is not in the bank, so no valid mutation can produce it. Return −1.`, show(), [], { end: true }); F.res = -1; return F; }
+    if (!left.has(end) && start !== end) { s(3, `${end} is not in the bank, so no valid mutation can produce it. Return −1.`, show(), [], { end: true }); F.res = -1; return F; }
     left.delete(start); level = [start];
     s(5, `The first level holds only the start gene ${start}. It needs 0 mutations.`, show(), vars());
     while (level.length) {

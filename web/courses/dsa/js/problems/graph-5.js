@@ -323,7 +323,7 @@ DSA.problem({
       'Some names, such as "a" or "bc", stand for unknown numbers greater than 0. You get equations about them: equations[i] = [x, y] together with values[i] means that x ÷ y = values[i].',
       'You also get queries. The query [p, q] asks for the value of p ÷ q. Return one answer for each query, in the same order.',
       ['If the value follows from the equations, directly or through several of them, return it.', 'If it does not follow from the equations, return −1.', 'If a name appears in no equation, return −1. This is so even when p and q are the same name.', 'A known name divided by itself is 1.'],
-      'The equations never contradict each other. A small rounding error in an answer is fine: up to 0.00001.',
+      'The equations never contradict each other. A small rounding error in an answer is fine: less than 0.000001.',
     ],
     input: [['equations', 'string[][]', 'pairs of names [x, y]'], ['values', 'number[]', 'values[i] is the result of x ÷ y for pair i'], ['queries', 'string[][]', 'pairs of names [p, q] to work out']],
     output: ['number[]', 'one answer for each query; the examples round to 5 decimals'],
@@ -445,7 +445,7 @@ DSA.problem({
     limits: ['1 ≤ rooms.length ≤ 1000', '0 ≤ rooms[i].length ≤ 1000, and at most 3000 keys in all', 'Every key is a number from 0 to n − 1.', 'No room holds two equal keys.'],
     fits: d => { const n = d.rooms.length; return n >= 1 && n <= 1000 && d.rooms.reduce((t, r) => t + r.length, 0) <= 3000 && d.rooms.every(r => r.length <= 1000 && new Set(r).size === r.length && r.every(k => Number.isInteger(k) && k >= 0 && k < n)); },
     notes: [
-      'In the picture, an arrow goes from a room to a room whose key lies in it. You can enter 0, 1 and 3. The only key of room 2 lies inside room 2, so it stays locked.',
+      'In the picture, an arrow goes from a room to a room whose key lies in it. You can enter 0, 1 and 3. The only key of room 2 lies inside room 2, so it stays locked. A room that holds its own key gets no arrow for it.',
       'Room 0 holds the key of room 1, room 1 the key of room 2, and room 2 the key of room 3. So all four rooms open.',
       'You can enter rooms 0, 1, 2 and 3. No room holds the key of room 4, so the answer is false.',
     ],

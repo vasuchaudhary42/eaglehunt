@@ -21,8 +21,8 @@ DSA.problem({
   num: 1046, anim: 'stones',
   full: {
     text: [
-      'You get a list of stones. Each number is the weight of one stone. You play in rounds as long as at least two stones are left. In each round you take the two heaviest stones and smash them together. Say they weigh x and y, with x ≤ y.',
-      ['If x = y, both stones are gone.', 'If x is smaller than y, the stone with weight x is gone. The other stone stays in the game, and its new weight is y − x.'],
+      'You get a list of stones. Each number is the weight of one stone. As long as at least two stones are left, the two heaviest ones are thrown against each other.',
+      ['If both have the same weight, both break and are gone.', 'If not, only the lighter one breaks. The heavier one loses as much weight as the lighter one had, and goes back to the other stones.', 'If more than two stones are the heaviest, take any two of them. The result is the same.'],
       'At the end, at most one stone is left. Return its weight. If no stone is left, return 0.',
     ],
     input: [['stones', 'number[]', 'the weight of each stone, in any order']],
@@ -32,7 +32,7 @@ DSA.problem({
     notes: [
       '8 and 7 leave 1. Then 4 and 2 leave 2. Then 2 and 1 leave 1. Now three stones of weight 1 are left. Two of them vanish together, and one stays.',
       'The two stones of weight 6 vanish together, and then the two of weight 3. No stone is left, so the answer is 0.',
-      'There is only one stone, so no round is played. The answer is its weight, 1.',
+      'There is only one stone, so nothing happens to it. The answer is its weight, 1.',
     ],
   },
   ask: 'You have stones with weights. Each turn, smash the two heaviest together. Equal stones both vanish. Otherwise the lighter one vanishes and the heavier one loses that much weight. Return the weight of the last stone, or 0 if none is left.',

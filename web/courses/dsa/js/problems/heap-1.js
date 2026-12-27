@@ -142,7 +142,7 @@ DSA.problem({
     methods: [
       ['MedianFinder()', 'makes an empty object with no numbers'],
       ['addNum(num)', 'adds the number num; it returns nothing'],
-      ['findMedian()', 'returns the median of all numbers added so far; an error of up to 0.00001 is fine'],
+      ['findMedian()', 'returns the median of all numbers added so far; do not round it'],
     ],
     limits: ['−10⁵ ≤ num ≤ 10⁵', 'findMedian is called only when at least one number was added.', 'At most 5 × 10⁴ calls of addNum and findMedian in all.'],
     fits: d => d.xs.length >= 1 && 2 * d.xs.length <= 5e4 && d.xs.every(v => Number.isInteger(v) && Math.abs(v) <= 1e5),
@@ -208,7 +208,9 @@ const closestCode = [
   '}',
 ];
 const dist2 = p => p[0] * p[0] + p[1] * p[1];
-// Any order is right, and points at the same distance can replace each other.
+// true when no tie decides which k points are the nearest
+const oneChoice = d => { const D = d.points.map(dist2).sort((a, b) => a - b); return d.k === D.length || D[d.k - 1] < D[d.k]; };
+// Any order is right. The points must come from the input and have the right distances.
 const sameClosest = (got, want, d) => {
   if (!Array.isArray(got) || !Array.isArray(want) || got.length !== want.length) return false;
   const pool = d.points.map(p => p.join(','));
@@ -220,12 +222,12 @@ DSA.problem({
   full: {
     text: [
       'You get points on a plane, each written as [x, y], and a number k. Return the k points that are nearest to the origin, the point [0, 0].',
-      ['The distance is the straight line between a point and the origin: the square root of x² + y².', 'You may return the points in any order.', 'If several points are equally far away and not all of them fit, any choice among them is right.', 'The same point can stand in the list more than once. Each one counts.'],
+      ['The distance is the straight line between a point and the origin: the square root of x² + y².', 'You may return the points in any order.', 'The answer is always clear: a tie never decides which point belongs to the nearest k. Two points inside the answer may be equally far away.', 'The same point can stand in the list more than once. Each one counts.'],
     ],
     input: [['points', 'number[][]', 'the points, each [x, y]'], ['k', 'number', 'how many points to return']],
     output: ['number[][]', 'the k nearest points'],
-    limits: ['1 ≤ k ≤ points.length ≤ 10⁴', '−10⁴ ≤ x, y ≤ 10⁴'],
-    fits: d => d.k >= 1 && d.k <= d.points.length && d.points.length <= 1e4 && d.points.every(p => p.length === 2 && p.every(v => Number.isInteger(v) && Math.abs(v) <= 1e4)),
+    limits: ['1 ≤ k ≤ points.length ≤ 10⁴', '−10⁴ ≤ x, y ≤ 10⁴', 'Only one choice of k points is correct, apart from the order.'],
+    fits: d => d.k >= 1 && d.k <= d.points.length && d.points.length <= 1e4 && d.points.every(p => p.length === 2 && p.every(v => Number.isInteger(v) && Math.abs(v) <= 1e4)) && oneChoice(d),
     notes: [
       'The values of x² + y² are 18, 5, 26, 4 and 1. The two smallest are 4 and 1, from [−2, 0] and [0, 1].',
       'For [1, 3] the value of x² + y² is 1 + 9 = 10. For [−2, 2] it is 4 + 4 = 8, so this point is nearer.',
@@ -246,7 +248,7 @@ DSA.problem({
   call: (f, d) => f(d.points, d.k),
   same: sameClosest,
   presets: [{ points: [[3, 3], [1, 2], [5, -1], [-2, 0], [0, 1]], k: 2 }, { points: [[1, 3], [-2, 2]], k: 1 }, { points: [[2, 2], [-1, 1], [4, 0], [0, -3], [1, 0], [-3, 3]], k: 3 }],
-  gen: () => { const n = 1 + rnd(7); return { points: Array.from({ length: n }, () => [rnd(9) - 4, rnd(9) - 4]), k: 1 + rnd(n) }; },
+  gen: () => { for (;;) { const n = 1 + rnd(7), d = { points: Array.from({ length: n }, () => [rnd(9) - 4, rnd(9) - 4]), k: 1 + rnd(n) }; if (oneChoice(d)) return d; } },
   tests: [[{ points: [[1, 3], [-2, 2]], k: 1 }, [[-2, 2]]], [{ points: [[3, 3], [5, -1], [-2, 4]], k: 2 }, [[3, 3], [-2, 4]]], [{ points: [[0, 0]], k: 1 }, [[0, 0]]], [{ points: [[1, 0], [0, 1], [2, 2]], k: 3 }, [[2, 2], [1, 0], [0, 1]]]],
   brute: d => d.points.slice().sort((p, q) => dist2(p) - dist2(q)).slice(0, d.k),
   run(d) {
@@ -492,7 +494,7 @@ DSA.problem({
     fits: d => { const ids = d.ops.filter(o => o[0] === 'postTweet').map(o => o[2]), user = u => Number.isInteger(u) && u >= 1 && u <= 500; return d.init.length === 0 && d.ops.length <= 3e4 && new Set(ids).size === ids.length && ids.every(t => t >= 0 && t <= 1e4) && d.ops.every(o => user(o[1]) && (!/follow/.test(o[0]) || (user(o[2]) && o[1] !== o[2]))); },
     notes: [
       'User 1 follows user 2, so the first feed holds the tweets of both, newest first: 7, 6, 5. After unfollow, tweet 6 is gone from the feed. The new tweet 9 stands at the front.',
-      'User 3 follows users 1 and 2 and also sees the own tweet 13. So all five tweets are in the feed. User 2 follows nobody and sees only 14 and 12.',
+      'User 3 follows users 1 and 2 and also posted tweet 13. So all five tweets are in the feed. User 2 follows nobody and sees only 14 and 12.',
       'At the first call user 2 has not posted anything, so the feed is empty. After tweet 8, user 1 sees it, because user 1 follows user 2.',
     ],
   },
