@@ -10,6 +10,22 @@ const others = (right, list, spare) => { const out = [...new Set(list.map(String
 // ---- Problems that reuse an existing animation: text only, the code comes from the animation.
 DSA.problem({
   num: 136, anim: 'xor',
+  full: {
+    text: [
+      'You get an array of whole numbers with at least one element. One value appears in it exactly once. Every other value appears exactly twice.',
+      'Return the value that appears once. The numbers are in no special order, so the two copies of a value can be far apart. Values can be negative.',
+      'Required cost: O(n) time and only O(1) extra memory. So a second array, a set or a map is not allowed.',
+    ],
+    input: [['nums', 'number[]', 'the values, in any order']],
+    output: ['number', 'the value that appears only once'],
+    limits: ['1 ≤ nums.length ≤ 3 × 10⁴', '−3 × 10⁴ ≤ nums[i] ≤ 3 × 10⁴', 'Exactly one value appears once, and all others appear exactly twice.'],
+    fits: d => { const n = new Map(); d.a.forEach(v => n.set(v, (n.get(v) || 0) + 1)); const c = [...n.values()]; return d.a.length >= 1 && d.a.length <= 3e4 && d.a.every(v => Number.isInteger(v) && Math.abs(v) <= 3e4) && c.filter(x => x === 1).length === 1 && c.every(x => x <= 2); },
+    notes: [
+      'The values 1 and 2 appear twice each. The 4 appears only once.',
+      'The values 7 and 3 appear twice each, at different places. The 5 in the middle has no second copy.',
+      'The array has a single element, so 9 is the value that appears once.',
+    ],
+  },
   ask: 'Every value in an array appears exactly twice, except one value that appears once. Find that one value. Use O(n) time and O(1) extra space.',
   signals: ['Everything comes in pairs except one item.', 'A set or a map would solve it, but they ask for constant extra space.'],
   hints: ['A set works: add a value the first time and remove it the second time. Which single number could do the same job?', 'You need an operation where using the same value twice undoes itself. The order of the values must not matter.', 'XOR does that. Start with 0 and XOR every value into it. Pairs cancel, and the single value is what remains.'],
@@ -23,6 +39,21 @@ DSA.problem({
 });
 DSA.problem({
   num: 191, anim: 'pop',
+  full: {
+    text: [
+      'You get a positive whole number n. Written in binary, it is a row of digits that are all 0 or 1. Return how many of these digits are 1.',
+      'For example, 5 is 101 in binary, so it has two 1 bits. Zeros do not count, and it does not matter where in the row the ones stand.',
+    ],
+    input: [['n', 'number', 'the number, given as a normal decimal number']],
+    output: ['number', 'how many 1 bits n has in binary'],
+    limits: ['1 ≤ n ≤ 2³¹ − 1'],
+    fits: d => Number.isInteger(d.x) && d.x >= 1 && d.x <= 2 ** 31 - 1,
+    notes: [
+      '22 is 10110 in binary, because 22 = 16 + 4 + 2. Three of the digits are 1.',
+      '128 is 10000000 in binary. It is a power of 2, so only one digit is 1.',
+      '237 is 11101101 in binary: 128 + 64 + 32 + 8 + 4 + 1. That makes six ones.',
+    ],
+  },
   ask: 'Return how many 1 bits a positive whole number has when it is written in binary.',
   signals: ['The question is about the binary digits of one number.', 'You want to visit only the 1 bits, not all 32 positions.'],
   hints: ['Checking all 32 positions works. Could a loop run only once for each 1 bit instead?', 'Subtract 1 from the number and look at both in binary. The lowest 1 bit and all zeros below it are flipped.', 'AND the number with itself minus 1. That removes the lowest 1 bit. Count how many times you can do it before the number is 0.'],
@@ -36,6 +67,22 @@ DSA.problem({
 });
 DSA.problem({
   num: 338, anim: 'cbits',
+  full: {
+    text: [
+      'You get a whole number n that is 0 or larger. For every number i from 0 to n, both included, count how many 1 digits i has when it is written in binary.',
+      'Return all counts in one array. The count of i stands at index i, so the array has n + 1 elements. The number 0 has no 1 digit, so the first element is always 0.',
+      'Try to reach O(n) time for the whole array.',
+    ],
+    input: [['n', 'number', 'the last number to count for']],
+    output: ['number[]', 'n + 1 counts; index i holds the number of 1 bits of i'],
+    limits: ['0 ≤ n ≤ 10⁵'],
+    fits: d => Number.isInteger(d.n) && d.n >= 0 && d.n <= 1e5,
+    notes: [
+      'In binary, the numbers 0 to 8 are 0, 1, 10, 11, 100, 101, 110, 111, 1000. Counting the ones gives 0, 1, 1, 2, 1, 2, 2, 3, 1.',
+      'There are 16 numbers, from 0 to 15. The last one is 1111 in binary, so the array ends with 4. At index 8 stands 1, because 8 is 1000.',
+      'The only number is 0, and it has no 1 bit. The array has one element.',
+    ],
+  },
   ask: 'Given n, return a list of n + 1 numbers. The number at index i is how many 1 bits i has in binary, for every i from 0 to n.',
   signals: ['The same count is asked for every number from 0 to n.', 'A smaller number, whose answer is already known, is hidden inside each number.'],
   hints: ['Counting the bits of each number alone costs O(n log n). Can the answer for a smaller number help?', 'Remove the last binary digit of i. You get a smaller number, and you already know its answer.', 'The answer for i is the answer for i shifted right by one, plus the last bit of i. Fill the list from 1 up to n.'],
@@ -49,6 +96,22 @@ DSA.problem({
 });
 DSA.problem({
   num: 50, anim: 'fpow',
+  full: {
+    text: [
+      'You get a decimal number x and a whole number n. Return x to the power n. For a positive n, this is the product of n factors that are all x. So 2 to the power 3 is 2 × 2 × 2 = 8.',
+      ['If n is 0, the result is 1.', 'If n is negative, the result is 1 divided by x to the power −n. So 2 to the power −3 is 1 / 8.'],
+      'n can be as large as two billion, so the number of steps matters. Do not use a ready-made power function such as Math.pow or the ** operator. The result may differ from the exact value by a tiny rounding error.',
+    ],
+    input: [['x', 'number', 'the base; it can be negative and can have decimals'], ['n', 'number', 'the exponent, a whole number; it can be negative or 0']],
+    output: ['number', 'x to the power n'],
+    limits: ['−100 < x < 100', '−2³¹ ≤ n ≤ 2³¹ − 1, and n is a whole number', 'x is not 0 when n is 0 or negative.', '−10⁴ ≤ result ≤ 10⁴'],
+    fits: d => d.x > -100 && d.x < 100 && Number.isInteger(d.n) && d.n >= -(2 ** 31) && d.n <= 2 ** 31 - 1 && (d.x !== 0 || d.n > 0) && Math.abs(d.x ** d.n) <= 1e4,
+    notes: [
+      'The result is the product of ten factors 2: 2 × 2 × 2 and so on, which gives 1024.',
+      'Thirteen factors of −2 give 8192 without the sign. The number of factors is odd, so the result is negative: −8192.',
+      'The exponent is negative, so the result is 1 / (2 × 2 × 2) = 1 / 8 = 0.125.',
+    ],
+  },
   ask: 'Compute x raised to the power n. x is a decimal number and n is a whole number that can be negative or very large.',
   signals: ['The exponent can be about two billion, so multiplying n times is too slow.', 'A power can be split: x to the 10 is x to the 5, squared.'],
   hints: ['Multiplying x by itself n times is O(n). How can one multiplication double the exponent you have reached?', 'Squaring does it: x, x², x⁴, x⁸. Any n is a sum of such powers of two, given by its binary digits.', 'Keep a result of 1. While n > 0: if n is odd, multiply the result by x. Then square x and halve n. For a negative n, start with 1 / x.'],
@@ -64,6 +127,22 @@ DSA.problem({
 // ---- Problems with their own code and animation.
 DSA.problem({
   num: 268,
+  full: {
+    text: [
+      'You get an array nums with n different numbers. All of them come from the range 0 to n, both ends included. This range has n + 1 numbers, one more than the array has places, so exactly one of them is not in the array.',
+      'Return the missing number. The array is in no special order. The missing number can be 0, it can be n itself, or anything between them.',
+      'Try to solve it in O(n) time with only O(1) extra memory.',
+    ],
+    input: [['nums', 'number[]', 'n different numbers from the range 0 to n, where n is the length of the array']],
+    output: ['number', 'the one number from 0 to n that is not in nums'],
+    limits: ['1 ≤ n ≤ 10⁴, where n = nums.length', '0 ≤ nums[i] ≤ n', 'All numbers in nums are different.'],
+    fits: d => d.nums.length >= 1 && d.nums.length <= 1e4 && new Set(d.nums).size === d.nums.length && d.nums.every(v => Number.isInteger(v) && v >= 0 && v <= d.nums.length),
+    notes: [
+      'The array has 5 numbers, so the range is 0 to 5. The numbers 0, 1, 2, 4 and 5 are there. Only 3 is not.',
+      'The array has 3 numbers, so the range is 0 to 3. The numbers 0, 1 and 3 are there, and 2 is missing.',
+      'The array has 2 numbers, so the range is 0 to 2. Both 0 and 1 are there. The missing number is 2, the end of the range.',
+    ],
+  },
   ask: 'An array holds n different numbers taken from 0 to n. Exactly one number of that range is not in the array. Return it. Aim for O(n) time and O(1) extra space.',
   signals: ['The values come from a known range, 0 to n, and one of them is absent.', 'The indexes 0 to n − 1 are a free second copy of almost the whole range.'],
   hints: ['Write down the full range 0 to n next to the array. Which numbers appear in both lists?', 'Every number except the missing one appears twice: once in the range and once in the array. You know a way to cancel pairs.', 'XOR all indexes 0 to n − 1, the number n and all values together. Every pair cancels. The result is the missing number.'],
@@ -109,6 +188,22 @@ DSA.problem({
 
 DSA.problem({
   num: 201,
+  full: {
+    text: [
+      'You get two whole numbers, left and right, with left not larger than right. Take all whole numbers from left to right, both ends included, and combine them with the bitwise AND.',
+      'Bitwise AND compares numbers in binary, place by place. A place of the result is 1 only if every one of the numbers has a 1 there. If a single number has a 0 at this place, the result has a 0.',
+      'Return the result as a normal number. If left and right are equal, the range holds one number, and the result is that number. The range can hold up to two billion numbers, so combining them one after another is too slow.',
+    ],
+    input: [['left', 'number', 'the first number of the range'], ['right', 'number', 'the last number of the range, also included']],
+    output: ['number', 'the bitwise AND of all numbers in the range'],
+    limits: ['0 ≤ left ≤ right ≤ 2³¹ − 1'],
+    fits: d => Number.isInteger(d.left) && Number.isInteger(d.right) && d.left >= 0 && d.left <= d.right && d.right <= 2 ** 31 - 1,
+    notes: [
+      'In binary, the numbers are 1010, 1011, 1100, 1101, 1110 and 1111. All of them have a 1 in the first place. Every other place has a 0 in at least one of them. 1000 is 8.',
+      'The numbers are 0101, 0110, 0111 and 1000. The last one has its only 1 where the others have a 0. No place is 1 in all of them.',
+      'The range holds only the number 12, so the result is 12.',
+    ],
+  },
   ask: 'Return the bitwise AND of every whole number from left to right, both ends included. The range can hold billions of numbers, so you cannot AND them one at a time.',
   signals: ['An AND over a whole range of numbers that follow each other.', 'A bit survives only if no number in the range has a 0 there.'],
   hints: ['A bit of the answer is 1 only if it is 1 in every number of the range. Which bits change most often as you count up?', 'The low bits change all the time. If right is above left, the range holds right and right − 1. What does their AND look like?', 'Their AND is right without its lowest 1 bit. Keep removing the lowest 1 bit of right while it is above left. Then return right.'],
@@ -156,6 +251,22 @@ DSA.problem({
 
 DSA.problem({
   num: 149,
+  full: {
+    text: [
+      'You get a list of points in the plane. Each point is a pair [x, y] of whole numbers, and no point appears twice.',
+      'Choose one straight line so that as many of the points as possible lie exactly on it. The line can have any direction: flat, vertical or sloped. The points on it do not have to be next to each other in the list, and the line goes on without end in both directions.',
+      'Return the number of points on the best line. Through two points there is always a line, so with two or more points the answer is at least 2. With a single point it is 1.',
+    ],
+    input: [['points', 'number[][]', 'the points, each one as [x, y]']],
+    output: ['number', 'the largest number of points on one straight line'],
+    limits: ['1 ≤ points.length ≤ 300', '−10⁴ ≤ x, y ≤ 10⁴', 'All points are different.'],
+    fits: d => d.points.length >= 1 && d.points.length <= 300 && d.points.every(p => p.length === 2 && p.every(v => Number.isInteger(v) && Math.abs(v) <= 1e4)) && new Set(d.points.map(p => p.join())).size === d.points.length,
+    notes: [
+      'The points (0, 0), (2, 1) and (4, 2) lie on one line. So do (0, 0), (1, 2) and (2, 4). No line holds four of the points.',
+      'The points (3, 2), (4, 1), (2, 3) and (1, 4) lie on one line: x + y is 5 for each of them.',
+      'The points (1, 0), (3, 0) and (2, 0) lie on a flat line. The points (1, 3), (1, 0) and (1, 1) lie on a vertical line. Both hold three points.',
+    ],
+  },
   ask: 'You get a list of different points with whole-number coordinates. Return the largest number of points that lie on one straight line.',
   signals: ['Points must be grouped by the line they share.', 'Slopes must be compared exactly, so decimals are risky.', 'There are at most a few hundred points, so O(n²) pairs are allowed.'],
   hints: ['Fix one point. Two other points are on one line with it exactly when they lie in the same direction from it.', 'A direction is a slope: the step in y over the step in x. How do you store 2 over 4 and 1 over 2 as the same thing without decimals?', 'For each point, reduce the steps to every later point by their gcd and fix the sign. Count equal pairs in a map. The best count plus one is the answer for that point.'],
@@ -232,6 +343,22 @@ DSA.problem({
 
 DSA.problem({
   num: 7,
+  full: {
+    text: [
+      'You get a whole number x that fits in a signed 32-bit number. Write its digits in the opposite order and return the number you get.',
+      ['The sign stays: −123 becomes −321.', 'Zeros that land at the front disappear: 120 becomes 21.', 'If the turned number is smaller than −2³¹ or larger than 2³¹ − 1, return 0.'],
+      'Work as if your machine had no type larger than 32 bits. So a value outside this range must not appear at any step of the calculation, not even for a moment.',
+    ],
+    input: [['x', 'number', 'the number to turn around; it can be negative or 0']],
+    output: ['number', 'the number with its digits in the opposite order, or 0 if it does not fit in 32 bits'],
+    limits: ['−2³¹ ≤ x ≤ 2³¹ − 1'],
+    fits: d => Number.isInteger(d.x) && d.x >= -(2 ** 31) && d.x <= 2 ** 31 - 1,
+    notes: [
+      'The digits 1, 2, 3, 4 in the opposite order are 4, 3, 2, 1. The number 4321 fits, so it is the answer.',
+      'The digits turn into 021. The zero at the front disappears and the minus sign stays, so the result is −21.',
+      'The turned number would be 9646324351. The largest allowed number is 2147483647, so the answer is 0.',
+    ],
+  },
   ask: 'Reverse the digits of a signed 32-bit whole number and keep its sign. If the reversed number does not fit in 32 bits, return 0. Assume you cannot store anything bigger than 32 bits.',
   signals: ['A number must be taken apart digit by digit.', 'The result can leave the 32-bit range, and you must notice that before it happens.'],
   hints: ['Which digit of the number is the easiest to read with arithmetic alone?', 'The remainder after dividing by 10 is the last digit. Dividing by 10 and rounding down removes it.', 'Take digits off the end and push each onto the result: result × 10 + digit. Before each push, check that the new value will not pass the 32-bit limit.'],
