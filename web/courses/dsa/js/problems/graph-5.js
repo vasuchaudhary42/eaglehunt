@@ -18,7 +18,7 @@ DSA.problem({
   steps: ['Make an empty map from original node to copy.', 'To copy a node: if it is in the map, return the stored copy.', 'Otherwise create a new node with the same value and put it in the map.', 'For each neighbour of the original, copy it the same way and add the result to the new list.', 'Return the copy of the start node.'],
   key: 'Keep a map from each old node to its copy, so no node is copied twice.',
   recap: ['Node is already in the map: return its copy. This also stops endless loops.', 'New node: make a copy and store it in the map at once.', 'Copy its neighbours: with the same function, and add them to the copy.'],
-  cx: 'O(nodes + edges) time. O(nodes) extra space for the map and the recursion.',
+  cx: 'O(nodes + edges) time: each node is copied once and each link is followed once. O(nodes) extra space for the map and the recursion.',
   traps: ['Storing the copy in the map after the loop over the neighbours. A cycle then never ends.', 'Putting the original neighbours into the new list. The copy must not share any node with the original.', 'Forgetting the empty graph: the given node can be null.'],
   follow: 'On LeetCode the input is a Node with val and neighbors, and you return a Node. Here the test builds the nodes from lists. They may ask for BFS: same map, with a queue in place of the recursion.',
   fn: 'cloneGraph',
@@ -92,7 +92,7 @@ DSA.problem({
 
 DSA.problem({
   num: 332,
-  ask: 'You get a list of plane tickets, each from one airport to another. Build one trip that starts at JFK and uses every ticket exactly once. If several trips work, return the one that comes first in alphabetical order.',
+  ask: 'You get plane tickets, each from one airport to another. Build a trip that starts at JFK and uses every ticket exactly once. Such a trip always exists. If several work, return the first in alphabetical order.',
   signals: ['Every ticket, which is an edge, must be used exactly once in one route.', 'The answer is a walk through the whole graph, and the order of choices matters.'],
   hints: ['Always flying to the smallest airport can end at a dead end while tickets are still unused. Try JFK→KUL, JFK→NRT, NRT→JFK.', 'A dead end is not a mistake. The airport where you get stuck is the last stop of the trip. Could you build the trip from its end?', 'Sort the targets of each airport. Walk with DFS and remove each ticket as you use it. Write an airport only when it has no tickets left. Reverse the list at the end.'],
   idea: 'An airport is written only when all its tickets are used, so nothing can come after it except what is already written. The first airport written is the true last stop. Taking the smallest ticket first puts the smallest names as early as possible in the reversed route.',
@@ -189,7 +189,7 @@ DSA.problem({
   steps: ['Set dist to infinity for every point, and dist[0] = 0 so point 0 is taken first.', 'Each round, pick the point outside the tree with the smallest dist.', 'Put it in the tree and add its dist to the total.', 'For every point still outside, compute its distance to the new point. Keep it if it is smaller than its dist.', 'After n rounds, return the total.'],
   key: 'Grow one tree. Each time, add the point that is cheapest to reach.',
   recap: ['Start with one point: all others remember their distance to the tree.', 'Take the nearest point outside: add its distance to the total.', 'Update the others: maybe the new point is closer to them.', 'Repeat: until all points are in the tree.'],
-  cx: 'O(n²) time, O(n) space. With n² possible links, a heap would not be faster.',
+  cx: 'O(n²) time: each of the n rounds goes over all points twice. O(n) space for dist and inTree. With n² possible links, a heap would not be faster.',
   traps: ['Leaving out the inTree check. A point that is already in the tree can then be picked again, and its link is paid twice.', 'Storing the distance from the start point, as in Dijkstra. Here dist is the distance to the nearest point of the tree.', 'Building and sorting all n² edges when the array version needs no edge list.'],
   follow: 'This is Prim’s algorithm. They may ask for Kruskal: sort all edges, add an edge when union-find says its ends are not joined yet. That is O(n² log n) here, and better for graphs with few edges.',
   fn: 'minCostConnectPoints',
@@ -374,7 +374,7 @@ DSA.problem({
   steps: ['Mark room 0 as seen and put it on a stack.', 'Pop a room and read its keys.', 'For each key whose room is not seen: mark that room and push it.', 'When the stack is empty, return whether the number of seen rooms equals the number of rooms.'],
   key: 'Enter room 0 and follow every key you find.',
   recap: ['Start in room 0: mark it as visited.', 'Read its keys: every key to a new room gives one more room to visit.', 'Mark a room when you add it: so you enter it only once.', 'No room left to visit: return true if all rooms are marked.'],
-  cx: 'O(rooms + keys) time, O(rooms) space.',
+  cx: 'O(rooms + keys) time: each room is entered at most once and each of its keys is read once. O(rooms) space for the set and the stack.',
   traps: ['Marking a room when it is popped, not when it is pushed. The same room can then sit on the stack many times.', 'Checking that every room number appears as a key somewhere. A key in a room you cannot reach does not help.', 'Forgetting that room 0 is open from the start and needs no key.'],
   follow: 'A queue in place of the stack gives BFS and the same answer. A recursive DFS is shorter, but 1000 rooms in one chain make a deep recursion.',
   fn: 'canVisitAllRooms',
@@ -427,7 +427,8 @@ DSA.problem({
     }
     room = -1;
     const ok = seen.size === n, locked = rooms.map((_, i) => i).filter(i => !seen.has(i));
-    s(12, ok ? `The stack is empty. seen holds ${plural(seen.size, 'room')}, and that is every room, so return true.` : `The stack is empty. Only ${seen.size} of ${n} rooms are seen. Room ${locked.join(' and room ')} stayed locked, so return false.`, show(), [['seen.size', seen.size], ['rooms', n]], { end: true });
+    s(4, `The stack is empty, so the walk is over. Every key in every entered room was used, and no other room can be opened.`, show(), vars());
+    s(12, ok ? `seen holds ${plural(seen.size, 'room')}, and that is every room, so return true.` : `Only ${seen.size} of ${n} rooms are seen. Room ${locked.join(' and room ')} stayed locked, so return false.`, show(), [['seen.size', seen.size], ['rooms', n]], { end: true });
     F.res = ok; return F;
   },
 });
