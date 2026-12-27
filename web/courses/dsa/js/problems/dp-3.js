@@ -27,7 +27,7 @@ DSA.problem({
     limits: ['0 ≤ s.length, t.length ≤ 500', 'Both words hold only the letters a to z.'],
     fits: d => /^[a-z]{0,500}$/.test(d.s) && /^[a-z]{0,500}$/.test(d.t),
     notes: [
-      'Replace h by r to get "rorse". Delete the second r to get "rose". Delete the e to get "ros". That is 3 steps, and 2 are not enough.',
+      'The h becomes r, and the second r and the e are deleted: 3 steps. Going from 5 to 3 letters needs 2 deletions. They are not enough alone, because in "horse" the o stands before the r.',
       'Delete the s to get "ea", then insert a t at the end to get "eat". One step is not enough.',
       'The first word is empty, so both letters must be inserted.',
     ],

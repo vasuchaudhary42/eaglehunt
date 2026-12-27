@@ -81,7 +81,7 @@ DSA.problem({
     limits: ['2 ≤ cost.length ≤ 1000', '0 ≤ cost[i] ≤ 999'],
     fits: d => d.cost.length >= 2 && d.cost.length <= 1000 && d.cost.every(v => Number.isInteger(v) && v >= 0 && v <= 999),
     notes: [
-      'Start on stair 1, pay 15 and climb 2 stairs to the top.',
+      'Stair 1 alone is enough. It costs 15, and the top is 2 stairs above it. The way over stairs 0 and 2 costs 30.',
       'Step on stairs 0, 2, 4, 6, 7 and 9. Each costs 1, so the total is 6, and every stair that costs 100 is skipped.',
       'Start on stair 1 and pay 3. The top is one stair further.',
     ],

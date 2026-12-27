@@ -48,7 +48,7 @@ DSA.problem({
       'You have a board with 2 rows and n columns, and as many pieces as you want of two kinds:',
       ['a domino, which covers 2 squares side by side', 'a tromino, which covers 3 squares in the shape of an L'],
       'Both kinds may be turned in any direction. A covering is complete when every square of the board lies under exactly one piece. Pieces may not overlap or stick out over the edge.',
-      'Count the different complete coverings. Two coverings are different when some two neighbouring squares share a piece in one of them but not in the other. A mirrored covering that looks different counts on its own.',
+      'Count the different complete coverings. Two coverings are the same only when every piece lies in exactly the same place. A mirrored covering that looks different counts on its own.',
       'The count can be huge, so return its remainder after dividing by 1 000 000 007.',
     ],
     input: [['n', 'number', 'the number of columns of the board']],
@@ -132,9 +132,9 @@ DSA.problem({
   num: 983,
   full: {
     text: [
-      'You will travel by train on certain days of one year. The list days holds the numbers of these days. Three kinds of passes are on sale:',
+      'You make trips on certain days of one year, and on each of these days you need a valid pass. The list days holds the numbers of these days. Three kinds of passes are on sale:',
       ['a 1-day pass for costs[0]', 'a 7-day pass for costs[1]', 'a 30-day pass for costs[2]'],
-      'A pass is valid on the day it starts and on the days right after it. For example, a 7-day pass that starts on day 2 is valid on days 2 to 8. You may buy any number of passes of each kind and start them on any day.',
+      'A pass is valid on the day it starts and on the days right after it. For example, a 7-day pass that starts on day 10 is valid on days 10 to 16. You may buy any number of passes of each kind and start them on any day.',
       'Every day in days must be covered by a valid pass. The other days need none. A longer pass is not always more expensive than a shorter one.',
       'Return the lowest total price.',
     ],

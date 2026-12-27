@@ -193,7 +193,7 @@ DSA.problem({
     limits: ['1 ≤ number of rows, number of columns ≤ 300', 'Every cell is "0" or "1".'],
     fits: d => d.matrix.length >= 1 && d.matrix.length <= 300 && d.matrix[0].length >= 1 && d.matrix[0].length <= 300 && d.matrix.every(r => r.length === d.matrix[0].length && r.every(v => v === '0' || v === '1')),
     notes: [
-      'Rows 2 and 3 both hold "1" in columns 3 and 4. That is a square with side 2 and area 4. No square with side 3 is free of "0".',
+      'Count rows and columns from 1. Rows 2 and 3 both hold "1" in columns 3 and 4. That is a square with side 2 and area 4. No square with side 3 is free of "0".',
       'The whole grid has side 3, but its bottom left cell is "0". The first two rows and columns form a square with side 2, so the area is 4.',
       'The two "1" cells touch only at a corner. The square with side 2 also holds "0", so the best is one cell.',
     ],
