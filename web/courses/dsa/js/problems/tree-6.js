@@ -345,7 +345,7 @@ DSA.problem({
   full: {
     text: [
       'You get the root of a binary tree and a number targetSum. Count the paths whose values add up to exactly targetSum.',
-      'A path here goes only downward, each step from a node to one of its children. It can start at any node and end at any node: it does not need to begin at the root or end at a leaf. A single node is a path too. A path without nodes does not count.',
+      'A path here goes only downward, each step from a node to one of its children. Any node can be its start and any node its end, so the root and the leaves have no special role. A single node is a path too. A path without nodes does not count.',
       'Two paths are different when they do not consist of the same nodes, even if their values are equal. Values and targetSum can be negative or 0. An empty tree has no paths, so the answer is 0.',
     ],
     input: [['root', 'TreeNode or null', ROOT + ' An empty tree is null, written as [].'], ['targetSum', 'number', 'the sum that a path must have']],
@@ -424,7 +424,7 @@ DSA.problem({
     text: [
       'You get the root of a binary search tree and a number key. In a binary search tree, everything in the left subtree of a node is smaller than the node, and everything in its right subtree is larger.',
       'Remove the node with the value key and return the root of the tree. All other values must still be in the tree, and it must still be a binary search tree. If no node has this value, return the tree unchanged.',
-      'The root itself can be the node that goes, so the returned root can be a different one. If the last node is removed, return null. Often more than one tree is a correct result, and any of them is accepted.',
+      'The root itself can be the node that goes, so the returned root can be a different one. If the removed node was the only one, return null. Often more than one tree is a correct result, and any of them is accepted.',
     ],
     input: [['root', 'TreeNode or null', ROOT + ' An empty tree is null, written as [].'], ['key', 'number', 'the value to remove']],
     output: ['TreeNode or null', 'the root of a binary search tree without key'],

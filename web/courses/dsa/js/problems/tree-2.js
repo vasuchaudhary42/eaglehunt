@@ -108,8 +108,8 @@ DSA.problem({
   num: 199,
   full: {
     text: [
-      'You get the root of a binary tree. Imagine that you stand to the right of the tree and look at it from the side. On every level, the node furthest to the right hides all other nodes of that level, so you see exactly one node per level.',
-      'Return the values of the nodes you see, from the top level to the bottom level.',
+      'You get the root of a binary tree. On every level, one node is further to the right than all others. Seen from the right side, this node hides the rest of its level. So exactly one node per level is visible.',
+      'Return the values of the visible nodes in a list. The value from the root level comes first, and the value from the lowest level comes last.',
       'The visible node of a level can be a left child, or stand in the left half of the tree. This happens when nothing stands further right on its level. For an empty tree, return an empty list.',
     ],
     input: [['root', 'TreeNode or null', ROOT + ' An empty tree is null, written as [].']],
@@ -122,7 +122,7 @@ DSA.problem({
       'Each level has one node, so both nodes are visible.',
     ],
   },
-  ask: 'Stand on the right side of a binary tree and look at it. Return the values of the nodes you can see, from top to bottom.',
+  ask: 'For each level of a binary tree, take the node that is furthest to the right. Return the values of these nodes, starting at the root level.',
   signals: ['The answer has exactly one value per level of the tree.', 'The value wanted is at one end of each level, here the right end.'],
   hints: ['How many nodes can you see on one level? Which nodes of that level are hidden, and by what?', 'On each level only the node furthest to the right is visible. It is not always a right child: a left part can be deeper.', 'Go level by level with one array per level, filled left to right. Add the last value of each array to the answer.'],
   idea: 'Looking from the right, every node hides the nodes to its left on the same level. So one node per level is visible: the last one in left to right order. A level array is in that order, so its last entry is the answer for that level.',

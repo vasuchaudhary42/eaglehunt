@@ -460,8 +460,8 @@ DSA.problem({
   num: 337,
   full: {
     text: [
-      'The houses of a village form a binary tree. Each node is one house, and its value is the money inside. A thief wants to rob some of the houses in one night.',
-      'There is one danger: if a house and one of its direct children in the tree are both robbed, the alarm goes off. All other combinations are safe. Two children of the same house can both be robbed, and so can a house and its grandchild.',
+      'You get the root of a binary tree. Each node is a house, and its value is the money inside. A thief picks some of the houses and takes all the money in them.',
+      'One rule limits the choice: a house and one of its direct children may not both be robbed, because that sets off an alarm. All other combinations are safe. Two children of the same house can both be robbed, and so can a house and its grandchild.',
       'Return the largest amount of money the thief can take without setting off the alarm. The thief may skip as many houses as needed. Without any houses, the answer is 0.',
     ],
     input: [['root', 'TreeNode or null', ROOT + ' An empty tree is null, written as [].']],
