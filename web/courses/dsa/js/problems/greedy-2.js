@@ -8,6 +8,22 @@ const plural = (n, word) => `${n} ${word}${n === 1 ? '' : 's'}`;
 
 DSA.problem({
   num: 334,
+  full: {
+    text: [
+      'You get an array called nums. Find out if it holds three values that grow from left to right.',
+      'In exact words: are there three indexes i < j < k with nums[i] < nums[j] < nums[k]? The three values do not have to stand next to each other. Equal values do not count as growing.',
+      'Return only true or false, not the values. If the array has fewer than three values, the answer is false. Try to use O(n) time and O(1) extra memory.',
+    ],
+    input: [['nums', 'number[]', 'the values, in the order in which they are compared']],
+    output: ['boolean', 'true if three growing values exist, otherwise false'],
+    limits: ['1 ≤ nums.length ≤ 5 × 10⁵', '−2³¹ ≤ nums[i] ≤ 2³¹ − 1'],
+    fits: d => d.nums.length >= 1 && d.nums.length <= 5e5 && d.nums.every(v => Number.isInteger(v) && v >= -(2 ** 31) && v < 2 ** 31),
+    notes: [
+      'The values 0, 4, 6 at the indexes 3, 4, 5 grow from left to right.',
+      'Every value is smaller than the one before it, so not even two values grow.',
+      'Three growing values would have to be 1, 2, 6. But both ones come after the 2.',
+    ],
+  },
   ask: 'Say whether an array has three values that grow from left to right. They need not be next to each other: you need indexes i < j < k with nums[i] < nums[j] < nums[k].',
   signals: ['You only need to know if a rising chain of a fixed, small length exists.', 'They ask for O(n) time and O(1) space, so you cannot store much about the past.'],
   hints: ['When you read a new value, what is the least you must know about the values before it?', 'A smaller "first" value is always better. A smaller "second" value that has some smaller value before it is always better too.', 'Keep first and second, both starting at infinity. A value at most first replaces first. Else a value at most second replaces second. Else it is the third: return true.'],
@@ -63,6 +79,22 @@ DSA.problem({
 
 DSA.problem({
   num: 605,
+  full: {
+    text: [
+      'A flowerbed is a row of plots. In the array flowerbed, 1 means that the plot has a flower and 0 means that it is empty. Two flowers may never be in plots right next to each other.',
+      'You want to plant n more flowers in empty plots, without breaking this rule. The rule also holds between two new flowers. The flowers that are already there stay where they are.',
+      'Return true if this is possible, and false if it is not. The first and the last plot have only one neighbour. For n = 0 the answer is always true.',
+    ],
+    input: [['flowerbed', 'number[]', 'the row of plots; 1 is a flower and 0 is an empty plot'], ['n', 'number', 'how many new flowers must be planted']],
+    output: ['boolean', 'true if all n flowers can be planted'],
+    limits: ['1 ≤ flowerbed.length ≤ 2 × 10⁴', 'Every plot is 0 or 1.', 'At the start, no two flowers are next to each other.', '0 ≤ n ≤ flowerbed.length'],
+    fits: d => d.bed.length >= 1 && d.bed.length <= 2e4 && d.bed.every((v, i) => (v === 0 || v === 1) && !(v === 1 && d.bed[i - 1] === 1)) && Number.isInteger(d.n) && d.n >= 0 && d.n <= d.bed.length,
+    notes: [
+      'Counted from 0, the plots 2, 4 and 8 can take a flower. No two flowers are then next to each other.',
+      'Only the plot in the middle has no flower next to it. So one flower fits, but not two.',
+      'The first and the last plot can both take a flower. The one in the middle is two plots away from each.',
+    ],
+  },
   ask: 'A row of plots holds 0 for empty and 1 for a flower. No two flowers may sit in plots next to each other. Say whether n more flowers can be planted without breaking that rule.',
   signals: ['Items go into a row, and two chosen places may not touch.', 'You only need to know if a count is reachable, not which places are used.'],
   hints: ['Walk the row from the left. When you meet an empty plot that can take a flower, is there any reason to wait?', 'Planting at the earliest free plot blocks only the plot after it. Waiting can never give more flowers.', 'For each empty plot, check that the left and right plots are empty or outside the row. If so, plant there and lower n. Return whether n reached 0.'],
@@ -90,8 +122,8 @@ DSA.problem({
   ],
   call: (f, d) => f(d.bed, d.n),
   presets: [{ bed: [1, 0, 0, 0, 0, 0, 1, 0, 0], n: 3 }, { bed: [1, 0, 0, 0, 1], n: 2 }, { bed: [0, 0, 1, 0, 0], n: 2 }],
-  gen: () => { const len = 1 + Math.floor(Math.random() * 9), bed = []; for (let i = 0; i < len; i++) bed.push(bed[i - 1] !== 1 && Math.random() < 0.3 ? 1 : 0); return { bed, n: Math.floor(Math.random() * 4) }; },
-  tests: [[{ bed: [1, 0, 0, 0, 1], n: 1 }, true], [{ bed: [1, 0, 0, 0, 1], n: 2 }, false], [{ bed: [0], n: 1 }, true], [{ bed: [1], n: 0 }, true], [{ bed: [0], n: 2 }, false], [{ bed: [0, 0, 1, 0, 0], n: 2 }, true], [{ bed: [1, 0, 1, 0, 1], n: 1 }, false], [{ bed: [0, 0, 0, 0, 0], n: 3 }, true], [{ bed: [0, 1, 0], n: 1 }, false], [{ bed: [0, 0], n: 2 }, false]],
+  gen: () => { const len = 1 + Math.floor(Math.random() * 9), bed = []; for (let i = 0; i < len; i++) bed.push(bed[i - 1] !== 1 && Math.random() < 0.3 ? 1 : 0); return { bed, n: Math.floor(Math.random() * Math.min(4, len + 1)) }; },
+  tests: [[{ bed: [1, 0, 0, 0, 1], n: 1 }, true], [{ bed: [1, 0, 0, 0, 1], n: 2 }, false], [{ bed: [0], n: 1 }, true], [{ bed: [1], n: 0 }, true], [{ bed: [0, 0, 0], n: 3 }, false], [{ bed: [0, 0, 1, 0, 0], n: 2 }, true], [{ bed: [1, 0, 1, 0, 1], n: 1 }, false], [{ bed: [0, 0, 0, 0, 0], n: 3 }, true], [{ bed: [0, 1, 0], n: 1 }, false], [{ bed: [0, 0], n: 2 }, false]],
   // Slow and independent: try every set of plots and keep the largest set that breaks no rule.
   brute: d => { const b = d.bed, m = b.length; let best = 0; for (let mask = 0; mask < (1 << m); mask++) { let ok = true, cnt = 0; const row = b.slice(); for (let i = 0; i < m && ok; i++) if (mask & (1 << i)) { if (b[i] === 1) ok = false; row[i] = 1; cnt++; } for (let i = 1; i < m && ok; i++) if (row[i] === 1 && row[i - 1] === 1) ok = false; if (ok) best = Math.max(best, cnt); } return best >= d.n; },
   run(d) {
@@ -118,6 +150,23 @@ DSA.problem({
 
 DSA.problem({
   num: 1899,
+  full: {
+    text: [
+      'A triplet is a list of three numbers. You get a list of triplets and one more triplet called target.',
+      'In one step you pick two different triplets of the list and merge them. The merged triplet has, in each of its three positions, the larger of the two values there. It takes the place of one of the two, and the other one stays as it is.',
+      'For example, merging [1, 6, 2] and [3, 4, 2] gives [3, 6, 2]. You can do as many steps as you want, also none.',
+      'Return true if the target can become one of the triplets in the list. Otherwise return false.',
+    ],
+    input: [['triplets', 'number[][]', 'the list; each inner array has three numbers'], ['target', 'number[]', 'the three numbers that one triplet must have at the end']],
+    output: ['boolean', 'true if a triplet equal to target can be made'],
+    limits: ['1 ≤ triplets.length ≤ 10⁵', 'Every triplet and the target have exactly 3 numbers.', 'All numbers are between 1 and 1000.'],
+    fits: d => d.triplets.length >= 1 && d.triplets.length <= 1e5 && d.triplets.concat([d.target]).every(t => t.length === 3 && t.every(v => Number.isInteger(v) && v >= 1 && v <= 1000)),
+    notes: [
+      'Merging [2, 5, 3] and [1, 7, 5] gives [2, 7, 5], which is the target.',
+      'The target has a 2 in the middle. Both triplets have a larger value there, and merging never makes a value smaller.',
+      'Merging [2, 5, 3] and [1, 2, 5] gives [2, 5, 5]. Merging that with [5, 2, 3] gives [5, 5, 5].',
+    ],
+  },
   ask: 'You have a list of triplets and a target triplet. Merging two triplets keeps the larger value in each of the three positions. Say whether merging some of the triplets, in any order, can give exactly the target.',
   signals: ['The merge is a maximum per position, so values can only grow.', 'You must hit a target exactly, so anything above the target can never be used.'],
   hints: ['A merge never makes a value smaller. Which triplets can you never use?', 'A triplet with any value above the target would push the result past the target. All other triplets are safe to merge together.', 'Skip every triplet that is above the target in some position. For the rest, mark each position where the triplet equals the target. Return true if all three positions are marked.'],
@@ -177,6 +226,22 @@ DSA.problem({
 
 DSA.problem({
   num: 763,
+  full: {
+    text: [
+      'You get a string s. Cut it into parts so that no letter appears in two different parts. All copies of a letter must be in the same part.',
+      'A part is a piece of s with its characters next to each other. The parts keep their order, and put together they give s again.',
+      'Make as many parts as possible. Return the length of each part, from the first part to the last. If no cut is possible, the whole string is one part.',
+    ],
+    input: [['s', 'string', 'the text to cut']],
+    output: ['number[]', 'the lengths of the parts, in the order of the text'],
+    limits: ['1 ≤ s.length ≤ 500', 's holds only lowercase English letters.'],
+    fits: d => d.s.length >= 1 && d.s.length <= 500 && /^[a-z]+$/.test(d.s),
+    notes: [
+      'The parts are "ababcbaca" and "defegde". The first has only a, b and c, and the second only d, e, f and g. Any other cut would put copies of one letter into two parts.',
+      'The first letter e appears again at index 8. The c appears at index 1 and at the last index. So every cut would separate two equal letters.',
+      'The copies of a are at the indexes 0 and 3, and the copies of b at 1 and 4. Every cut would separate one of these pairs.',
+    ],
+  },
   ask: 'Cut a string into as many parts as possible so that each letter appears in only one part. Return the sizes of the parts, in order.',
   signals: ['A sequence must be cut into the largest number of parts.', 'Every copy of a letter must stay inside one part.'],
   hints: ['If a part holds the letter a, how far must that part reach at least?', 'It must reach the last a. On the way there you meet other letters, and each of them may push the end further.', 'Record the last index of every letter. Walk the string and keep end as the furthest last index seen in this part. When i equals end, cut.'],
@@ -238,6 +303,23 @@ DSA.problem({
 
 DSA.problem({
   num: 678,
+  full: {
+    text: [
+      'You get a string s with three kinds of characters: "(", ")" and "*". Each star can be read as "(", as ")" or as nothing at all. Each star is chosen on its own.',
+      'Return true if you can choose the stars so that the brackets are valid. They are valid under these rules:',
+      ['Every "(" has a partner ")" somewhere after it.', 'Every ")" has a partner "(" somewhere before it.', 'No bracket is used in two pairs.'],
+      'A string without any brackets is valid. The brackets that are given cannot be changed or left out.',
+    ],
+    input: [['s', 'string', 'the text with brackets and stars']],
+    output: ['boolean', 'true if some choice for the stars makes the brackets valid'],
+    limits: ['0 ≤ s.length ≤ 100', 's holds only the characters (, ) and *.'],
+    fits: d => d.s.length <= 100 && /^[()*]*$/.test(d.s),
+    notes: [
+      'Read the star as "(". Then the text is "(())", and every bracket has a partner.',
+      'The last "(" has nothing after it, so it can never get a partner.',
+      'The star at the start can be the partner of only one ")". The second ")" has no partner before it.',
+    ],
+  },
   ask: 'A string holds "(", ")" and "*". Each star may act as an opening bracket, a closing bracket or nothing. Say whether some choice for the stars makes the brackets balanced.',
   signals: ['A wildcard can stand for several things, and you only need to know if any choice works.', 'Plain bracket matching needs one counter. Here the counter is not one known number.'],
   hints: ['Without stars, one counter of open brackets is enough. With stars, how many different counts are possible after each character?', 'The possible counts are always a whole range without gaps. So two numbers describe them: the smallest and the largest.', 'Keep lo and hi. An opening bracket raises both, a closing one lowers both, a star lowers lo and raises hi. Fail if hi drops below 0. Raise lo back to 0 if needed.'],

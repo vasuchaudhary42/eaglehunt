@@ -13,6 +13,22 @@ const digitSquareSum = x => String(x).split('').reduce((t, c) => t + Number(c) *
 
 DSA.problem({
   num: 371,
+  full: {
+    text: [
+      'You get two whole numbers, a and b. Return their sum.',
+      'You may not use the operators + and − anywhere in your code, and also not their short forms such as ++ and −=. Do not use a built-in function that adds for you.',
+      'Both numbers can be negative, zero or positive. They and their sum always fit into 32 bits.',
+    ],
+    input: [['a', 'number', 'the first whole number'], ['b', 'number', 'the second whole number']],
+    output: ['number', 'the sum of a and b'],
+    limits: ['−1000 ≤ a, b ≤ 1000'],
+    fits: d => [d.a, d.b].every(v => Number.isInteger(v) && Math.abs(v) <= 1000),
+    notes: [
+      'The sum of 5 and 3 is 8.',
+      'The sum of 9 and 7 is 16.',
+      'b is negative. The sum of 6 and −2 is 4.',
+    ],
+  },
   ask: 'Add two integers without using the + or − operators. Both numbers can be negative.',
   signals: ['Arithmetic is asked for, but the usual operators are forbidden.', 'Adding in binary has two parts: the digit of each column and the carry.'],
   hints: ['Add 5 and 3 in binary on paper. In each column you write a digit and sometimes carry a 1. Which bit operations give these two things?', 'XOR gives the digit of every column when carries are ignored. AND finds the columns where both bits are 1, and each of those sends a carry one place to the left.', 'Compute the carry as AND shifted left by one. Replace a by a XOR b and b by the carry. Repeat until the carry is 0.'],
@@ -65,7 +81,23 @@ DSA.problem({
 
 DSA.problem({
   num: 1318,
-  ask: 'You get three positive numbers a, b and c. One flip changes one bit of a or of b. Return the smallest number of flips that makes a OR b equal to c.',
+  full: {
+    text: [
+      'You get three whole numbers a, b and c. Think of them as rows of binary digits (bits), with as many zeroes in front as you need.',
+      'One flip changes a single bit of a or a single bit of b: a 0 becomes 1, or a 1 becomes 0. You may not change c.',
+      'a OR b is the number that has a 1 in every place where a or b or both have a 1. Return the smallest number of flips after which a OR b is equal to c. If it is equal from the start, return 0.',
+    ],
+    input: [['a', 'number', 'the first number; its bits can be flipped'], ['b', 'number', 'the second number; its bits can be flipped'], ['c', 'number', 'the result that a OR b must have']],
+    output: ['number', 'the smallest number of flips'],
+    limits: ['0 ≤ a, b, c ≤ 10⁹'],
+    fits: d => [d.a, d.b, d.c].every(v => Number.isInteger(v) && v >= 0 && v <= 1e9),
+    notes: [
+      'In binary a is 010, b is 110 and c must be 101. The middle bit is 1 in both a and b and must go: 2 flips. The last bit is 0 in both and must be 1: 1 flip.',
+      'In binary a is 100 and b is 010, so a OR b is 110. c is 111, so only the last bit is missing: 1 flip.',
+      'In binary a is 1101, b is 1011 and c is 0010. All bits outside the third place must become 0. That is 2 flips in a and 1 in b for the left two places, and 2 flips for the last place.',
+    ],
+  },
+  ask: 'You get three numbers a, b and c, none of them negative. One flip changes one bit of a or of b. Return the smallest number of flips that makes a OR b equal to c.',
   signals: ['The rule is about OR, and OR works on each bit column alone.', 'A flip changes one bit, so the cost can be counted column by column.'],
   hints: ['Does a flip in one bit column change the OR result in any other column?', 'No. So look at one column at a time: one bit of a, one of b and the bit c wants. There are only a few cases.', 'If c wants 1, you need one flip only when both bits are 0. If c wants 0, every 1 in a or b costs one flip. Read the lowest bits, then shift all three right.'],
   idea: 'OR never mixes columns, so the columns are separate small problems and their costs add up. In one column, a wanted 1 needs any single 1. A wanted 0 needs both bits to be 0, so each 1 there must be flipped.',
@@ -125,6 +157,22 @@ DSA.problem({
 
 DSA.problem({
   num: 172,
+  full: {
+    text: [
+      'You get a whole number n. The factorial n! is the product of all whole numbers from 1 to n. For example, 5! = 1 × 2 × 3 × 4 × 5 = 120. By rule, 0! is 1.',
+      'Return how many zeroes stand at the end of n!, counted from the right until the first digit that is not 0. Zeroes in the middle of the number do not count.',
+      'n! gets far too large for a normal number type. Try to find an answer that is faster than O(n).',
+    ],
+    input: [['n', 'number', 'the number whose factorial is meant']],
+    output: ['number', 'how many zeroes stand at the end of n!'],
+    limits: ['0 ≤ n ≤ 10⁴'],
+    fits: d => Number.isInteger(d.n) && d.n >= 0 && d.n <= 1e4,
+    notes: [
+      '130! has 220 digits. The last 32 of them are zeroes, and the digit before them is a 6.',
+      '30! = 265252859812191058636308480000000. The last 7 digits are zeroes.',
+      '4! = 1 × 2 × 3 × 4 = 24. The last digit is not 0, so the answer is 0.',
+    ],
+  },
   ask: 'Return how many zeroes stand at the end of n factorial, the product 1 × 2 × … × n. Do not compute the huge product.',
   signals: ['The product is far too large to build, so a number fact must replace it.', 'A zero at the end means a factor of 10, and 10 is 2 times 5.'],
   hints: ['What must a number be divisible by to end in a zero? Break that divisor into primes.', 'Each zero needs one factor 2 and one factor 5. Factors of 2 are everywhere, so the factors of 5 decide the answer.', 'Count the multiples of 5 up to n. Then the multiples of 25, because they hold a second 5. Then 125, and so on. Add the counts.'],
@@ -180,6 +228,22 @@ DSA.problem({
 
 DSA.problem({
   num: 1823,
+  full: {
+    text: [
+      'n friends sit in a circle, numbered 1 to n in clockwise order. Friend 1 also sits next to friend n. They play this game:',
+      ['Start at friend 1.', 'Count k friends clockwise. The friend where you start is number one of the count.', 'The last friend counted leaves the circle and loses.', 'Start again at the next friend clockwise who is still in the circle, and count k friends again.', 'Stop when only one friend is left. This friend wins.'],
+      'If fewer than k friends are left, the count goes around the circle, and some friends are counted more than once. Return the number of the winner.',
+    ],
+    input: [['n', 'number', 'how many friends play'], ['k', 'number', 'how many friends are counted in each round']],
+    output: ['number', 'the number of the friend who wins, from 1 to n'],
+    limits: ['1 ≤ k ≤ n ≤ 500'],
+    fits: d => Number.isInteger(d.n) && Number.isInteger(d.k) && d.k >= 1 && d.k <= d.n && d.n <= 500,
+    notes: [
+      'The friends leave in the order 2, 4, 6, 3, 1. Friend 5 is left.',
+      'The first count is 1, 2, 3, 4, 5, so friend 5 leaves. The next count is 6, 1, 2, 3, 4, so friend 4 leaves. Then 6, 2 and 3 leave. Friend 1 is left.',
+      'With k = 1 the friend where the count starts leaves at once. So 1, 2, 3 and 4 leave in this order, and friend 5 is left.',
+    ],
+  },
   ask: 'n friends sit in a circle, numbered 1 to n. Start at friend 1 and count k friends clockwise. The last one counted leaves. Counting starts again at the next friend. Return the friend who is left at the end.',
   signals: ['People leave a circle at a fixed count until one is left. This is the Josephus problem.', 'A follow-up asks for O(n) time and O(1) space, so a formula must replace the simulation.'],
   hints: ['After the first friend leaves, n − 1 friends are left and counting starts again. What smaller problem is that?', 'It is the same game with n − 1 friends, only starting at a different seat. If you know who wins the smaller game, you only need to shift that seat.', 'Number seats from 0. The winner of one friend is seat 0. For each size from 2 to n, the winner seat is the old seat plus k, modulo the size. Add 1 at the end.'],
@@ -201,9 +265,9 @@ DSA.problem({
     '}',
   ],
   call: (f, d) => f(d.n, d.k),
-  presets: [{ n: 6, k: 2 }, { n: 4, k: 7 }, { n: 5, k: 1 }],
-  gen: () => ({ n: 1 + Math.floor(Math.random() * 8), k: 1 + Math.floor(Math.random() * 9) }),
-  tests: [[{ n: 5, k: 2 }, 3], [{ n: 6, k: 5 }, 1], [{ n: 1, k: 1 }, 1], [{ n: 1, k: 4 }, 1], [{ n: 3, k: 1 }, 3], [{ n: 2, k: 3 }, 2], [{ n: 7, k: 3 }, 4]],
+  presets: [{ n: 6, k: 2 }, { n: 6, k: 5 }, { n: 5, k: 1 }],
+  gen: () => { const n = 1 + Math.floor(Math.random() * 8); return { n, k: 1 + Math.floor(Math.random() * n) }; },
+  tests: [[{ n: 5, k: 2 }, 3], [{ n: 6, k: 5 }, 1], [{ n: 1, k: 1 }, 1], [{ n: 4, k: 4 }, 2], [{ n: 3, k: 1 }, 3], [{ n: 2, k: 2 }, 1], [{ n: 7, k: 3 }, 4]],
   // Slow and independent: play the real game with a list of friends.
   brute: d => { const ring = Array.from({ length: d.n }, (_, i) => i + 1); let at = 0; while (ring.length > 1) { for (let c = 1; c < d.k; c++) at = (at + 1) % ring.length; ring.splice(at, 1); if (at === ring.length) at = 0; } return ring[0]; },
   run(d) {
@@ -225,6 +289,22 @@ DSA.problem({
 
 DSA.problem({
   num: 202,
+  full: {
+    text: [
+      'You get a positive whole number n. Replace it by the sum of the squares of its digits. Do the same with the result, again and again. For example, 25 becomes 2² + 5² = 29.',
+      'Two things can happen. Either the number becomes 1 and stays 1, or the numbers go around in a loop forever and never reach 1.',
+      'A number that reaches 1 is called happy. Return true if n is happy, and false if it is not. The number 1 itself is happy.',
+    ],
+    input: [['n', 'number', 'the positive number to test']],
+    output: ['boolean', 'true if n reaches 1, otherwise false'],
+    limits: ['1 ≤ n ≤ 2³¹ − 1'],
+    fits: d => Number.isInteger(d.n) && d.n >= 1 && d.n < 2 ** 31,
+    notes: [
+      '19 becomes 1 + 81 = 82, then 64 + 4 = 68, then 36 + 64 = 100, then 1.',
+      'The numbers are 2, 4, 16, 37, 58, 89, 145, 42, 20, and then 4 again. They repeat without reaching 1.',
+      '7 becomes 49, then 97, then 130, then 10, then 1.',
+    ],
+  },
   ask: 'Replace a positive number by the sum of the squares of its digits, again and again. The number is happy if this reaches 1. Otherwise the numbers repeat forever. Return true if n is happy.',
   signals: ['A rule gives exactly one next value for each value, like the next pointer of a linked list.', 'The process ends at a target or runs in a loop forever, so you must detect a cycle.'],
   hints: ['Each number leads to exactly one next number. What data structure looks like that, and what can go wrong when you walk it?', 'It is a linked list that may have a cycle. The chain of numbers ends in 1, or it comes back to a number it has seen.', 'Move a slow value one step and a fast value two steps each round. If fast reaches 1, the number is happy. If fast equals slow first, there is a cycle without 1.'],
@@ -285,6 +365,22 @@ DSA.problem({
 
 DSA.problem({
   num: 2013,
+  full: {
+    text: [
+      'Build a class that stores points [x, y] on a grid and answers questions about squares. The same point can be added many times. Each copy counts as a separate point.',
+      'A question gives a query point. Count in how many ways you can pick three stored points that form a square together with the query point:',
+      ['The sides of the square must be parallel to the x axis and the y axis.', 'The area must be larger than 0, so all four corners are at different places.', 'If a corner was added more than once, each copy gives another way.'],
+      'The query point itself does not have to be stored, and a question does not store it. Points can be added again after a question.',
+    ],
+    methods: [['DetectSquares()', 'creates the object without any points'], ['add(point)', 'stores the point [x, y]; a point that is already there gets one more copy'], ['count(point)', 'returns the number of ways to pick three stored points that form such a square with this point; 0 if there is none']],
+    limits: ['A point is [x, y] with 0 ≤ x, y ≤ 1000.', 'At most 3000 calls of add and count together.'],
+    fits: d => d.init.length === 0 && d.ops.length <= 3000 && d.ops.every(([m, p]) => (m === 'add' || m === 'count') && p.length === 2 && p.every(v => Number.isInteger(v) && v >= 0 && v <= 1000)),
+    notes: [
+      'For [0, 0] the three stored points are the other corners of a square with side 3: 1 way. No square with [1, 2] exists. After [3, 0] is added again, either copy of it can be used: 2 ways.',
+      '[3, 3] forms a square with [1, 1], [1, 3] and [3, 1]. [0, 3] forms one with [1, 3], [0, 2] and [1, 2]. [1, 3] forms one with [0, 3], [0, 2] and [1, 2].',
+      '[2, 2] was added twice. So the square with [0, 0] can be built in 2 ways, and the square with [0, 4] too. For [2, 2] itself, every possible square misses a stored corner.',
+    ],
+  },
   ask: 'Build a class that stores points; the same point can be added many times. For a query point, count the ways to pick three stored points that form a square with it. Sides must be parallel to the axes, with positive area.',
   signals: ['One corner is given and the other corners must be found among stored items.', 'Once two opposite corners are fixed, the other two are fully decided: a lookup, not a search.'],
   hints: ['If you know the query corner and the corner opposite to it, where must the other two corners be?', 'They take one coordinate from each: one has the x of the first and the y of the second, the other the reverse. So you only need to look them up.', 'Keep a count for every point. Try each stored point as the opposite corner. It fits when the x distance equals the y distance and is not 0. Add the product of the two partner counts.'],

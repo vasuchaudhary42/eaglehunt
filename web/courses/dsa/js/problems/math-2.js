@@ -9,6 +9,23 @@ const bits32 = v => (v >>> 0).toString(2).padStart(32, '0').split('');
 
 DSA.problem({
   num: 9,
+  full: {
+    text: [
+      'You get a whole number x. Return true if its digits read the same from left to right and from right to left. Otherwise return false.',
+      'A minus sign counts as a part of the number. So −121 reads as 121− from the other side, and every negative number gives false. A number with one digit always gives true.',
+      'Zeroes at the end also count: 10 reads as 01 from the other side, so it gives false. Try to solve it without turning x into a string.',
+    ],
+    input: [['x', 'number', 'the whole number to test; it can be negative']],
+    output: ['boolean', 'true if x reads the same in both directions'],
+    limits: ['−2³¹ ≤ x ≤ 2³¹ − 1'],
+    fits: d => Number.isInteger(d.x) && d.x >= -(2 ** 31) && d.x < 2 ** 31,
+    notes: [
+      'From right to left the digits are 1, 2, 3, 2, 1, the same as from left to right.',
+      'From right to left the digits are 1, 2, 2, 1, the same as from left to right.',
+      'From right to left it reads 1321, and that is not 1231.',
+      'From right to left it reads 01, and that is not 10.',
+    ],
+  },
   ask: 'Decide whether a whole number reads the same from left to right and from right to left. 121 does. −121 does not, because of the minus sign. Try to do it without turning the number into a string.',
   signals: ['You must look at the digits of a number, not at its value.', 'They ask you not to use a string, so the digits must come out with % 10 and division by 10.'],
   hints: ['Which numbers can you reject at once, before looking at all the digits?', 'The last digit comes off with % 10. You can build the second half of the number backwards from those digits.', 'Move digits from the end of x onto a new number called half until half is at least as big as x. Then compare x with half, or with half without its last digit.'],
@@ -61,6 +78,22 @@ DSA.problem({
 
 DSA.problem({
   num: 43,
+  full: {
+    text: [
+      'You get two whole numbers that are not negative, num1 and num2. Both are given as strings of digits. Return their product, also as a string of digits.',
+      'The numbers can have up to 200 digits, so they do not fit into a normal number type. You may not turn a whole string into a number, and you may not use a library or type for big numbers. Working with single digits is allowed.',
+      'The result must not have extra zeroes in front. If the product is 0, return "0".',
+    ],
+    input: [['num1', 'string', 'the first number'], ['num2', 'string', 'the second number']],
+    output: ['string', 'the product of the two numbers'],
+    limits: ['1 ≤ num1.length, num2.length ≤ 200', 'Both strings hold only digits.', 'No number starts with a 0, except the number "0" itself.'],
+    fits: d => [d.a, d.b].every(x => x.length >= 1 && x.length <= 200 && /^(0|[1-9]\d*)$/.test(x)),
+    notes: [
+      '123 × 45 = 5535, returned as a string.',
+      '99 × 99 = 9801, returned as a string.',
+      '7 × 0 = 0, so the result is the single digit "0".',
+    ],
+  },
   ask: 'Two numbers are given as strings of digits. Return their product as a string. The numbers can be far too long for a normal number type, and no big-number library is allowed.',
   signals: ['Numbers arrive as strings and can have hundreds of digits.', 'You must do the arithmetic yourself, the way it is done on paper.'],
   hints: ['On paper you multiply one digit by one digit, many times. Where in the answer does each small product land?', 'Take the digit at index i of the first number and the digit at index j of the second. Their product lands at places i + j and i + j + 1 of the result.', 'Make an array of m + n zeros. For each pair of digits from the right, add the product to place i + j + 1. Keep the last digit there and carry the rest to place i + j.'],
@@ -124,6 +157,22 @@ DSA.problem({
 
 DSA.problem({
   num: 66,
+  full: {
+    text: [
+      'A whole number that is not negative is stored as an array called digits. Each place holds one digit. The first place holds the highest digit, so 123 is stored as [1, 2, 3].',
+      'Add 1 to this number and return the digits of the result in the same form. The result can have one digit more than the input.',
+      'The number can have up to 100 digits, so it may not fit into a normal number type. You may change the given array.',
+    ],
+    input: [['digits', 'number[]', 'the digits of the number, highest digit first']],
+    output: ['number[]', 'the digits of the number plus 1, highest digit first'],
+    limits: ['1 ≤ digits.length ≤ 100', '0 ≤ digits[i] ≤ 9', 'The first digit is not 0, except for the number 0 itself: [0].'],
+    fits: d => d.digits.length >= 1 && d.digits.length <= 100 && d.digits.every(v => Number.isInteger(v) && v >= 0 && v <= 9) && (d.digits.length === 1 || d.digits[0] !== 0),
+    notes: [
+      'The digits stand for 1929999, and 1929999 + 1 = 1930000. The result has as many digits as the input.',
+      '999 + 1 = 1000, so the result has four digits.',
+      '4321 + 1 = 4322. Only the last digit changes.',
+    ],
+  },
   ask: 'An array holds the digits of a number, with the highest digit first. Add one to the number and return the digits of the result.',
   signals: ['A number is stored as an array of digits.', 'Adding can cause a carry that runs to the left, and may make the number one digit longer.'],
   hints: ['When you add one on paper, which digit do you touch first? When do you have to touch a second digit?', 'A digit below 9 takes the one and stops the carry. A 9 becomes 0 and passes the one to the left.', 'Walk from the last digit to the first. If the digit is below 9, add one and return. Otherwise write 0 and go on. If the loop ends, put a 1 at the front.'],
@@ -177,6 +226,22 @@ DSA.problem({
 
 DSA.problem({
   num: 67,
+  full: {
+    text: [
+      'You get two binary numbers a and b as strings. A binary number is written only with the digits 0 and 1. Its places, from right to left, are worth 1, 2, 4, 8 and so on.',
+      'Return the sum of the two numbers, also as a binary string. The two strings can have different lengths.',
+      'The result must not have extra zeroes in front. The sum of "0" and "0" is "0". The numbers can be far too long for a normal number type, so do not turn a whole string into a number.',
+    ],
+    input: [['a', 'string', 'the first binary number'], ['b', 'string', 'the second binary number']],
+    output: ['string', 'the sum as a binary number'],
+    limits: ['1 ≤ a.length, b.length ≤ 10⁴', 'Both strings hold only 0 and 1.', 'No string starts with a 0, except the number "0" itself.'],
+    fits: d => [d.a, d.b].every(x => x.length >= 1 && x.length <= 1e4 && /^(0|1[01]*)$/.test(x)),
+    notes: [
+      '1011 is 11 and 110 is 6. The sum is 17, and in binary that is 16 + 1, written 10001.',
+      '11 is 3 and 1 is 1. The sum is 4, written 100.',
+      '0 + 0 = 0, so the result is the single digit "0".',
+    ],
+  },
   ask: 'Two binary numbers are given as strings of 0 and 1. Return their sum, also as a binary string.',
   signals: ['Numbers arrive as strings and may be longer than any number type.', 'The two strings can have different lengths, and the sum can be one place longer.'],
   hints: ['How do you add two long decimal numbers on paper? Binary works the same way, with 2 in place of 10.', 'Start at the last characters of both strings. In one place you add at most three bits: one from each string and the carry.', 'Keep two indexes and a carry. While a bit or a carry is left, add them up. Write sum % 2 and carry sum divided by 2, rounded down. Reverse what you wrote.'],
@@ -230,7 +295,23 @@ DSA.problem({
 
 DSA.problem({
   num: 137,
-  ask: 'In an array, every value appears exactly three times, except one value that appears once. Find that value. Aim for one pass per bit and no extra memory.',
+  full: {
+    text: [
+      'You get an array called nums. One value in it appears exactly once. Every other value appears exactly three times. Return the value that appears once.',
+      'The values are in no special order, so equal values do not have to stand next to each other. Values can be negative.',
+      'Your solution must use O(n) time and only O(1) extra memory.',
+    ],
+    input: [['nums', 'number[]', 'the values, in any order']],
+    output: ['number', 'the value that appears only once'],
+    limits: ['1 ≤ nums.length ≤ 3 × 10⁴', '−2³¹ ≤ nums[i] ≤ 2³¹ − 1', 'One value appears once, and every other value appears three times.'],
+    fits: d => { const n = {}; d.nums.forEach(v => { n[v] = (n[v] || 0) + 1; }); const c = Object.values(n); return d.nums.length >= 1 && d.nums.length <= 3e4 && d.nums.every(v => Number.isInteger(v) && v >= -(2 ** 31) && v < 2 ** 31) && c.filter(x => x === 1).length === 1 && c.every(x => x === 1 || x === 3); },
+    notes: [
+      '5 appears three times and 1 appears three times. 6 appears only once.',
+      '2 appears three times, and 3 appears once.',
+      '4 appears three times, and −3 appears once.',
+    ],
+  },
+  ask: 'In an array, every value appears exactly three times, except one value that appears once. Find that value. Use O(n) time and only O(1) extra memory.',
   signals: ['Every value appears a fixed number of times except one.', 'They ask for O(1) extra space, so a map of counts is not accepted.', 'XOR alone fails here, because three equal values do not cancel.'],
   hints: ['With pairs, XOR works because each bit of a pair appears twice. What can you say about each bit when values come in threes?', 'Look at one bit position in all the numbers. The triples add 0 or 3 to the count of ones there. What does the single value add?', 'For each of the 32 bit positions, count the numbers that have a 1 there. If the count divided by 3 leaves 1, set that bit in the answer.'],
   idea: 'Look at one bit position. Each triple puts either zero or three ones there, so the triples together give a multiple of 3. Whatever is left after dividing by 3 is the bit of the single value. Doing this for all 32 positions rebuilds the single value bit by bit.',
@@ -279,6 +360,22 @@ DSA.problem({
 
 DSA.problem({
   num: 190,
+  full: {
+    text: [
+      'You get a whole number n from 0 to 2³² − 1. Such a number can be written with exactly 32 binary digits (bits), with zeroes in front where they are needed.',
+      'Write these 32 bits in the opposite order: the last bit becomes the first, the second last becomes the second, and so on. Return the number that the new row of bits stands for.',
+      'All 32 places take part, also the zeroes in front. The result is read as a number that is never negative.',
+    ],
+    input: [['n', 'number', 'a 32-bit number without a sign']],
+    output: ['number', 'the number with the 32 bits in opposite order, never negative'],
+    limits: ['0 ≤ n ≤ 2³² − 1'],
+    fits: d => Number.isInteger(d.n) && d.n >= 0 && d.n < 2 ** 32,
+    notes: [
+      '11 is 1011 in binary, with 28 zeroes in front. In the opposite order it is 1101 followed by 28 zeroes, and that is 13 × 2²⁸.',
+      'The bits are 00000010100101000001111010011100. In the opposite order they are 00111001011110000010100101000000.',
+      'All bits are 1, except the second one from the right. In the result only the second one from the left is 0.',
+    ],
+  },
   ask: 'Take a 32-bit unsigned number and return the number whose bits are in the opposite order. The lowest bit becomes the highest, the second lowest becomes the second highest, and so on.',
   signals: ['The answer is built from single bits of the input.', 'The width is fixed at 32 bits, so zeros at the front count too.'],
   hints: ['To reverse a string you can read it from one end and write it from the other. How do you read one bit of a number?', 'The lowest bit is the easiest one to read. If you push each bit you read into the low end of the result, earlier bits move up.', 'Repeat 32 times: shift the result left by one, add the lowest bit of n, then shift n right by one. Read the result as unsigned.'],
