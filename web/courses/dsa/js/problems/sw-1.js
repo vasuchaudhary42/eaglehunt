@@ -13,6 +13,22 @@ const win = (label, vals, left, r, best) => A(label, vals, {
 // ---- Problems that reuse an existing animation: text only, the code comes from the animation.
 DSA.problem({
   num: 3, anim: 'lsub',
+  full: {
+    text: [
+      'You get a string called s. Find the longest substring in which every character is different, and return its length.',
+      ['A substring is one unbroken piece of the string. You may not skip a character in the middle.', 'No character may appear twice in the piece.', 'Return only the length, not the piece itself. So it does not matter if several pieces are equally long.', 'If the string is empty, return 0.'],
+      'Characters are compared exactly: "a" and "A" are different, and a space is a character too.',
+    ],
+    input: [['s', 'string', 'the text to look at']],
+    output: ['number', 'the length of the longest substring without a repeated character'],
+    limits: ['0 ≤ s.length ≤ 5 × 10⁴', 's may hold letters, digits, signs and spaces.'],
+    fits: d => d.s.length <= 5e4 && /^[ -~]*$/.test(d.s),
+    notes: [
+      '"abc" has three different characters. Every piece of length 4 holds some character twice.',
+      '"wke" has length 3. "pwke" would be longer, but it skips the second w, so it is not one unbroken piece.',
+      '"ab" and "ba" have length 2. Every piece of length 3 holds b twice.',
+    ],
+  },
   ask: 'Find the longest part of a string in which no character appears twice. The part must be one unbroken piece. Return its length.',
   signals: ['The words "longest substring" with a rule about what the substring may contain.', 'If a window breaks the rule, every longer window with the same start breaks it too.'],
   hints: ['Checking every substring is O(n²) or worse. What do two substrings that end at the same place share?', 'Keep one window with no repeat. When the new character is already inside it, the start must move past that earlier copy.', 'Store the last index of every character in a map. If the new character was last seen inside the window, set left to that index plus 1. Then record the window length.'],
@@ -26,6 +42,21 @@ DSA.problem({
 });
 DSA.problem({
   num: 76, anim: 'minwin',
+  full: {
+    text: [
+      'You get two strings called s and t. Find the shortest substring of s that contains every character of t, and return that substring.',
+      ['A substring is one unbroken piece of s.', 'Copies count. If t holds a character twice, the piece must hold it at least twice.', 'The characters may stand in the piece in any order, and the piece may hold other characters too.', 'Uppercase and lowercase letters are different characters.', 'If no piece of s contains all of t, return the empty string "".', 'If an answer exists, it is the only shortest one. You never have to choose between two pieces.'],
+    ],
+    input: [['s', 'string', 'the text to search in'], ['t', 'string', 'the characters that must be in the piece']],
+    output: ['string', 'the shortest piece of s that contains all of t, or ""'],
+    limits: ['1 ≤ s.length, t.length ≤ 10⁵', 'Both strings use only English letters, uppercase or lowercase.', 'The shortest piece is unique, or there is none.'],
+    fits: d => { const has = w => [...new Set(d.t)].every(c => w.split(c).length >= d.t.split(c).length); if (![d.s, d.t].every(w => w.length <= 1e5 && /^[A-Za-z]+$/.test(w))) return false; for (let n = 1; n <= d.s.length; n++) { let hits = 0; for (let i = 0; i + n <= d.s.length; i++) if (has(d.s.slice(i, i + n))) hits++; if (hits) return hits === 1; } return true; },
+    notes: [
+      '"BANC" holds an A, a B and a C. No shorter piece does. "ADOBEC" holds all three too, but it is longer.',
+      'The last three letters, "cab", hold a, b and c, each once. No piece can be shorter than 3, because three letters are needed.',
+      't needs two a, but s has only one. No piece can work, so the answer is the empty string.',
+    ],
+  },
   ask: 'Given strings s and t, find the shortest piece of s that holds every character of t, counting copies. Return that piece, or an empty string when none exists.',
   signals: ['The words "minimum window" or "shortest substring that contains all of".', 'A window that is valid stays valid when it grows, so the work is to shrink it.'],
   hints: ['A valid window stays valid when you add characters. So when is the right moment to try a shorter one?', 'Grow the right end until the window covers t. Then drop characters from the left for as long as it still covers t.', 'Keep a map of how many copies of each letter are still needed, and a number of letters not yet covered. When that number is 0, record the window and shrink from the left.'],
@@ -41,6 +72,22 @@ DSA.problem({
 // ---- Problems with their own code and animation.
 DSA.problem({
   num: 424,
+  full: {
+    text: [
+      'You get a string called s of uppercase letters and a number k. You may pick up to k positions of the string and change the letter at each of them into any other uppercase letter.',
+      'After the changes, look for the longest substring in which all letters are equal. Return the greatest length you can reach.',
+      ['A substring is one unbroken piece of the string.', 'You may use fewer than k changes.', 'You choose which letter the piece is made of.', 'If the string is empty, return 0.'],
+    ],
+    input: [['s', 'string', 'uppercase letters only'], ['k', 'number', 'how many letters you may change at most']],
+    output: ['number', 'the greatest length of a piece with one repeated letter'],
+    limits: ['0 ≤ s.length ≤ 10⁵', 's uses only the uppercase letters A to Z.', '0 ≤ k ≤ 10⁵. k may be larger than the length of s.'],
+    fits: d => d.s.length <= 1e5 && /^[A-Z]*$/.test(d.s) && Number.isInteger(d.k) && d.k >= 0 && d.k <= 1e5,
+    notes: [
+      'Change the first B, and the string starts with "AAAA". That is length 4. A piece of length 5 always needs at least two changes.',
+      'Change both B into A, or both A into B. The whole string then has one letter, so the answer is 4.',
+      'All letters are different. One change can make two neighbours equal, such as "AA" at the start, but not three.',
+    ],
+  },
   ask: 'A string has capital letters only. You may change at most k letters into any other letter. Return the length of the longest piece that can become one repeated letter.',
   signals: ['The longest substring where at most k positions may be "wrong".', 'A window is valid when its length minus its most common letter count is at most k.'],
   hints: ['Take any window. Which letter would you keep, and how many letters must change then?', 'Keep the most common letter. The window is fine when its length minus that count is at most k.', 'Grow the right end each step and count letters. When length minus the highest count goes above k, drop letters from the left. Record the length each step.'],
@@ -99,6 +146,21 @@ DSA.problem({
 
 DSA.problem({
   num: 713,
+  full: {
+    text: [
+      'You get an array of positive whole numbers called nums and a number k. Count the subarrays whose product is smaller than k. The product is what you get when you multiply all values of the piece.',
+      ['A subarray is one unbroken piece of the array with at least one value.', 'The product must be strictly smaller than k. A product equal to k does not count.', 'The product of a single value is that value.', 'Two pieces are different when they start or end at a different index.', 'k may be 0 or 1. Then no piece can work, because every product is at least 1.'],
+    ],
+    input: [['nums', 'number[]', 'positive whole numbers'], ['k', 'number', 'every counted product must be below this number']],
+    output: ['number', 'how many subarrays have a product smaller than k'],
+    limits: ['1 ≤ nums.length ≤ 3 × 10⁴', '1 ≤ nums[i] ≤ 1000', '0 ≤ k ≤ 10⁶'],
+    fits: d => d.nums.length >= 1 && d.nums.length <= 3e4 && d.nums.every(v => Number.isInteger(v) && v >= 1 && v <= 1000) && Number.isInteger(d.k) && d.k >= 0 && d.k <= 1e6,
+    notes: [
+      'All 4 single values work. So do [10, 5], [5, 2], [2, 6] and [5, 2, 6], with the products 50, 10, 12 and 60. The piece [10, 5, 2] gives exactly 100, which is not smaller than k.',
+      'All 5 single values work. So do [2, 3], [4, 1] and [1, 5], with the products 6, 4 and 5. The piece [3, 4] gives exactly 12, so it does not count.',
+      'Every product of positive whole numbers is at least 1, so none is smaller than 0.',
+    ],
+  },
   ask: 'Given positive whole numbers and a number k, count the unbroken pieces of the array whose product is smaller than k.',
   signals: ['Count subarrays under a limit, and all values are positive.', 'With positive values, a longer window never has a smaller product.'],
   hints: ['All values are at least 1. What happens to a product when the window grows, and when it shrinks?', 'Fix the right end. Find the furthest left start that keeps the product below k. Every start after it works too.', 'Keep a running product. Multiply in nums[r], then divide out values from the left while the product is k or more. Add r − left + 1 to the count.'],
@@ -160,6 +222,22 @@ DSA.problem({
 
 DSA.problem({
   num: 1004,
+  full: {
+    text: [
+      'You get an array called nums that holds only the values 0 and 1, and a number k. You may turn up to k of the zeros into ones.',
+      'Return the length of the longest unbroken run of ones that you can get this way.',
+      ['You choose which zeros to turn. They do not have to be next to each other.', 'You may turn fewer than k zeros.', 'The run must be one piece of neighbours, without a 0 left inside.', 'If there can be no 1 at all, return 0.'],
+    ],
+    input: [['nums', 'number[]', 'only zeros and ones'], ['k', 'number', 'how many zeros you may turn at most']],
+    output: ['number', 'the length of the longest run of ones you can get'],
+    limits: ['1 ≤ nums.length ≤ 10⁵', 'nums[i] is 0 or 1.', '0 ≤ k ≤ nums.length'],
+    fits: d => d.nums.length >= 1 && d.nums.length <= 1e5 && d.nums.every(v => v === 0 || v === 1) && Number.isInteger(d.k) && d.k >= 0 && d.k <= d.nums.length,
+    notes: [
+      'Turn the 0 at index 7. It joins the three ones before it with the last one, which gives a run of 5 from index 4 to 8.',
+      'Turn the zeros at indexes 2 and 4. Then indexes 2 to 6 are all ones, a run of 5. A run of 6 would need at least three turns.',
+      'k is 0, so nothing may be turned. The longest run is the two ones at the end.',
+    ],
+  },
   ask: 'An array holds only 0 and 1. You may turn at most k zeros into ones. Return the length of the longest run of ones you can get.',
   signals: ['Longest run after at most k changes.', 'Say it another way: the longest window that holds at most k zeros.'],
   hints: ['Do you need to choose which zeros to flip? Try to describe a good window without the word "flip".', 'A window can become all ones exactly when it holds at most k zeros. So count the zeros inside the window.', 'Grow the right end each step and count zeros. While the count is above k, move left forward and uncount a zero that leaves. Record the length.'],
@@ -215,6 +293,22 @@ DSA.problem({
 
 DSA.problem({
   num: 1493,
+  full: {
+    text: [
+      'You get an array called nums that holds only the values 0 and 1. You must delete exactly one element. The values around the gap then become neighbours.',
+      'After that, find the longest unbroken run of ones. Return the greatest length you can reach with the best choice.',
+      ['You must delete an element even if all values are 1. In that case you lose one of them.', 'You may delete a 0 or a 1.', 'If no 1 is left after the deletion, the answer is 0.'],
+    ],
+    input: [['nums', 'number[]', 'only zeros and ones']],
+    output: ['number', 'the length of the longest run of ones after one deletion'],
+    limits: ['1 ≤ nums.length ≤ 10⁵', 'nums[i] is 0 or 1.'],
+    fits: d => d.nums.length >= 1 && d.nums.length <= 1e5 && d.nums.every(v => v === 0 || v === 1),
+    notes: [
+      'Delete the 0 at index 4. The three ones before it and the two ones after it become one run of 5.',
+      'Delete the only 0. All three ones then stand together.',
+      'There is no 0 to delete, so one of the three ones must go. Two are left.',
+    ],
+  },
   ask: 'An array holds only 0 and 1. You must delete exactly one element. Return the length of the longest run of ones in what is left.',
   signals: ['Longest run of ones when one element may be skipped.', 'Say it another way: the longest window with at most one zero, minus the one deleted element.'],
   hints: ['Which element is best to delete: a zero between two runs of ones, or something else?', 'A window with at most one zero becomes a clean run of ones after one deletion. Its length drops by exactly 1.', 'Remember the index of the last zero. When a new zero arrives, move left to just after the older zero. Record r − left each step.'],

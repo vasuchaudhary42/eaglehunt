@@ -13,6 +13,22 @@ const win = (nums, left, right) => A('nums', nums, {
 // ---- A problem that reuses an existing animation: text only, the code comes from the animation.
 DSA.problem({
   num: 239, anim: 'wmax',
+  full: {
+    text: [
+      'You get an array of whole numbers called nums and a number k. A window covers k neighbours of the array. It starts at the left end and moves one position to the right at a time, until it reaches the right end.',
+      'For every position of the window, write down the largest value it covers. Return these values in the order of the positions, from left to right.',
+      ['Only complete windows count, so the answer has nums.length − k + 1 values.', 'If the largest value stands in the window more than once, it is still written down once for that window.', 'When k equals the length of the array, there is only one window.'],
+    ],
+    input: [['nums', 'number[]', 'the values; they may be negative'], ['k', 'number', 'how many neighbours the window covers']],
+    output: ['number[]', 'the largest value of each window, from left to right'],
+    limits: ['1 ≤ nums.length ≤ 10⁵', '−10⁴ ≤ nums[i] ≤ 10⁴', '1 ≤ k ≤ nums.length'],
+    fits: d => d.a.length >= 1 && d.a.length <= 1e5 && d.a.every(v => Number.isInteger(v) && Math.abs(v) <= 1e4) && Number.isInteger(d.k) && d.k >= 1 && d.k <= d.a.length,
+    notes: [
+      'The five windows are [1, 3, −1], [3, −1, −3], [−1, −3, 2], [−3, 2, 5] and [2, 5, 4]. Their largest values are 3, 3, 2, 5 and 5.',
+      'The values only fall, so in each window of 2 the first value is the largest.',
+      'k is as long as the array, so there is one window. Its largest value is 5. It appears twice but is written once.',
+    ],
+  },
   ask: 'A window of size k moves over an array from left to right, one step at a time. Return the largest value inside the window at every position.',
   signals: ['You need the maximum or minimum of every window of a fixed size.', 'A running sum does not help: when the maximum leaves, you must know the next largest value.'],
   hints: ['When a big value enters the window, can a smaller value that entered before it ever be the maximum again?', 'No. The smaller value also leaves first. So you can throw it away the moment the bigger one arrives.', 'Keep indexes in a deque with values going down. Pop smaller values from the back, push i, drop the front when it is outside the window. The front is the maximum.'],
@@ -28,6 +44,22 @@ DSA.problem({
 // ---- Problems with their own code and animation.
 DSA.problem({
   num: 643,
+  full: {
+    text: [
+      'You get an array of whole numbers called nums and a number k. Look at every subarray of exactly k values. A subarray is one unbroken piece of the array.',
+      'The average of a piece is the sum of its values divided by k. Return the largest average of all these pieces.',
+      ['The piece must have exactly k values, not more and not fewer.', 'The values may be negative, so the answer may be negative too.', 'The answer does not have to be a whole number, so do not round it. A difference of less than 0.00001 is accepted.'],
+    ],
+    input: [['nums', 'number[]', 'the values; they may be negative'], ['k', 'number', 'how many values each piece has']],
+    output: ['number', 'the largest average of a piece with k values'],
+    limits: ['1 ≤ k ≤ nums.length ≤ 10⁵', '−10⁴ ≤ nums[i] ≤ 10⁴'],
+    fits: d => d.nums.length <= 1e5 && d.nums.every(v => Number.isInteger(v) && Math.abs(v) <= 1e4) && Number.isInteger(d.k) && d.k >= 1 && d.k <= d.nums.length,
+    notes: [
+      'The piece 12, −5, −6, 50 has the sum 51. Divided by 4, that is 12.75. The other two pieces have the sums 2 and 42.',
+      'The last two values make 7 + 3 = 10, and 10 / 2 = 5. Every other pair of neighbours has a smaller sum.',
+      'k is 1, so each value is a piece of its own. The largest value is −1.',
+    ],
+  },
   ask: 'Look at every block of exactly k neighbouring values in an array. Return the largest average that any such block has.',
   signals: ['The words "subarray of length k": the size never changes.', 'Two neighbouring windows share k − 1 values, so most of the work can be reused.'],
   hints: ['The length k is fixed. Which is easier to compare between windows: the average or the sum?', 'The next window loses one value on the left and gains one on the right. Everything between stays.', 'Add up the first k values. Then for each next index, add the new value and subtract the value k places back. Keep the largest sum and divide it by k at the end.'],
@@ -79,6 +111,21 @@ DSA.problem({
 
 DSA.problem({
   num: 1456,
+  full: {
+    text: [
+      'You get a string called s and a number k. Look at every substring of s that has exactly k letters, and count its vowels. Return the largest of these counts.',
+      ['A substring is one unbroken piece of the string.', 'The vowels are a, e, i, o and u. The letter y is not a vowel.', 'If a vowel appears several times in the piece, each copy counts.', 'If s has no vowel, the answer is 0.'],
+    ],
+    input: [['s', 'string', 'lowercase letters only'], ['k', 'number', 'how many letters each piece has']],
+    output: ['number', 'the largest number of vowels in a piece of k letters'],
+    limits: ['1 ≤ s.length ≤ 10⁵', 's uses only the lowercase letters a to z.', '1 ≤ k ≤ s.length'],
+    fits: d => d.s.length <= 1e5 && /^[a-z]+$/.test(d.s) && Number.isInteger(d.k) && d.k >= 1 && d.k <= d.s.length,
+    notes: [
+      'The piece "iii" has 3 vowels. A piece of 3 letters cannot have more.',
+      '"lee", "eet" and "ode" have 2 vowels each. No piece of 3 letters has three.',
+      '"rhythms" has none of the letters a, e, i, o and u, so every piece has 0 vowels.',
+    ],
+  },
   ask: 'Given a string of small letters and a number k, look at every piece of k letters in a row. Return the largest number of vowels (a, e, i, o, u) that one piece holds.',
   signals: ['Every substring has the same given length k.', 'The thing to count changes by at most one when a letter enters or leaves.'],
   hints: ['Counting the vowels of every piece from the start repeats a lot of work. What do two neighbouring pieces share?', 'They share all letters but two. Only the letter that enters and the letter that leaves can change the count.', 'Count the vowels in the first k letters. Then slide: add 1 if the new letter is a vowel, subtract 1 if the letter k places back is a vowel. Keep the largest count.'],
@@ -133,6 +180,21 @@ DSA.problem({
 
 DSA.problem({
   num: 992,
+  full: {
+    text: [
+      'You get an array of positive whole numbers called nums and a number k. Count the subarrays that hold exactly k different values.',
+      ['A subarray is one unbroken piece of the array with at least one value.', 'A value may appear several times in a piece, but it counts as one different value. The piece 1, 2, 1 holds 2 different values.', 'Pieces with fewer or more than k different values do not count.', 'Two pieces are different when they start or end at a different index, even if they hold the same values.', 'If no piece works, return 0.'],
+    ],
+    input: [['nums', 'number[]', 'positive whole numbers'], ['k', 'number', 'how many different values a piece must hold']],
+    output: ['number', 'how many subarrays hold exactly k different values'],
+    limits: ['1 ≤ nums.length ≤ 2 × 10⁴', '1 ≤ nums[i] ≤ nums.length', '1 ≤ k ≤ nums.length'],
+    fits: d => { const n = d.nums.length; return n >= 1 && n <= 2e4 && d.nums.concat(d.k).every(v => Number.isInteger(v) && v >= 1 && v <= n); },
+    notes: [
+      'Four pieces of length 2 work: [1, 2], [2, 1], [1, 2] again and [2, 3]. So do [1, 2, 1], [2, 1, 2] and [1, 2, 1, 2]. That makes 7.',
+      'Three pieces hold exactly 3 different values: [1, 2, 1, 3], [2, 1, 3] and [1, 3, 4].',
+      'Every piece holds only the value 2, so every piece counts. There are 3 of length 1, 2 of length 2 and 1 of length 3.',
+    ],
+  },
   ask: 'Count the subarrays of an array that hold exactly k different values. A subarray is a block of neighbours, and the same value may appear in it many times.',
   signals: ['Count subarrays with "exactly k" of something.', 'The "at most k" version is easy with a window, because shrinking a valid window keeps it valid.'],
   hints: ['A window for "exactly k" has no safe rule for when to shrink. Which easier question does have one?', 'With "at most k different values", every shorter window is also fine. And exactly k means at most k, but not at most k − 1.', 'Write a function that counts windows with at most a given limit: for each right end, shrink until valid, then add right − left + 1. Call it with k and k − 1 and subtract.'],
@@ -202,6 +264,21 @@ DSA.problem({
 
 DSA.problem({
   num: 1248,
+  full: {
+    text: [
+      'You get an array of positive whole numbers called nums and a number k. Count the subarrays that hold exactly k odd numbers.',
+      ['A subarray is one unbroken piece of the array with at least one value.', 'A piece may hold any number of even values.', 'Each odd number counts, even if the same number appears again.', 'Two pieces are different when they start or end at a different index.', 'If no piece works, return 0.'],
+    ],
+    input: [['nums', 'number[]', 'positive whole numbers'], ['k', 'number', 'how many odd numbers a piece must hold']],
+    output: ['number', 'how many subarrays hold exactly k odd numbers'],
+    limits: ['1 ≤ nums.length ≤ 5 × 10⁴', '1 ≤ nums[i] ≤ 10⁵', '1 ≤ k ≤ nums.length'],
+    fits: d => d.nums.length >= 1 && d.nums.length <= 5e4 && d.nums.every(v => Number.isInteger(v) && v >= 1 && v <= 1e5) && Number.isInteger(d.k) && d.k >= 1 && d.k <= d.nums.length,
+    notes: [
+      'Two pieces hold exactly 3 odd numbers: the first four values and the last four values. The whole array holds 4.',
+      'With the first 1, a piece can start at 2 places and end at 3 places, which makes 6. With the second 1, it can start at 3 places and end at 2, which makes 6 more.',
+      'All values are even, so no piece holds an odd number.',
+    ],
+  },
   ask: 'Given an array of positive whole numbers, count the subarrays that contain exactly k odd numbers. A subarray is a block of neighbouring values.',
   signals: ['Count subarrays with "exactly k" odd numbers.', 'Only odd or even matters, so each value acts like a 1 or a 0.'],
   hints: ['Even numbers at the two ends of a window do not change its odd count, so many windows share one count. Can a single window find them all?', 'Count an easier thing: windows with at most some limit of odd numbers. A shorter window never has more odd numbers.', 'For each right end, move left until the window has at most limit odd numbers, then add right − left + 1. Do this for k and for k − 1 and subtract the totals.'],

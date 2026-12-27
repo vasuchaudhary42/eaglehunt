@@ -8,6 +8,21 @@ const inRange = (ptrs, n) => ptrs.filter(q => q.i >= 0 && q.i < n);
 
 DSA.problem({
   num: 209,
+  full: {
+    text: [
+      'You get an array of positive whole numbers called nums and a positive number called target. Look at the subarrays whose sum is at least target, and return the length of the shortest one.',
+      ['A subarray is one unbroken piece of the array with at least one value.', 'The sum may be larger than target. It only must not be smaller.', 'Return the number of values in the piece, not the piece itself. So ties do not matter.', 'If even the whole array does not reach target, return 0.'],
+    ],
+    input: [['target', 'number', 'the sum a piece must reach'], ['nums', 'number[]', 'positive whole numbers']],
+    output: ['number', 'the length of the shortest piece that reaches target, or 0'],
+    limits: ['1 ≤ target ≤ 10⁹', '1 ≤ nums.length ≤ 10⁵', '1 ≤ nums[i] ≤ 10⁴'],
+    fits: d => Number.isInteger(d.target) && d.target >= 1 && d.target <= 1e9 && d.nums.length >= 1 && d.nums.length <= 1e5 && d.nums.every(v => Number.isInteger(v) && v >= 1 && v <= 1e4),
+    notes: [
+      'The last two values make 4 + 3 = 7, which reaches the target. No single value is 7 or more, so 2 is the shortest length.',
+      'All six values together make only 6. That is below 11, so no piece works and the answer is 0.',
+      'A single 4 already reaches the target 4. No piece can be shorter than one value.',
+    ],
+  },
   ask: 'You get an array of positive numbers and a target. Find the shortest run of neighbours whose sum is at least the target. Return its length, or 0 if no run reaches the target.',
   signals: ['The words "shortest subarray" with a rule like "sum at least target".', 'All numbers are positive, so a longer window always has a bigger sum.'],
   hints: ['All numbers are positive. What happens to the sum when the window gets one value longer, or one value shorter?', 'Once a window reaches the target, a longer window with the same left end is never better. Try to make it shorter instead.', 'Move right one step at a time and add the value. While the sum is at least the target, record the length, remove the left value and move left.'],
@@ -63,6 +78,22 @@ DSA.problem({
 
 DSA.problem({
   num: 30,
+  full: {
+    text: [
+      'You get a string s and a list of words. All words in the list have the same length. Find every place in s where all the words stand directly one after another.',
+      ['Every word of the list is used exactly once. If the list holds a word twice, it must appear twice.', 'The words may come in any order.', 'There may be no other character between the words.', 'The pieces you find may overlap. Each one is reported.', 'Return the index in s where each piece starts. Indexes start at 0 and may be returned in any order.', 'If there is no such place, return an empty list.'],
+      'For example, the words "ab" and "cd" can be joined to "abcd" or "cdab". So you look for these two pieces in s.',
+    ],
+    input: [['s', 'string', 'the text to search in'], ['words', 'string[]', 'the words, all of the same length; a word may appear more than once']],
+    output: ['number[]', 'every index where such a piece starts'],
+    limits: ['1 ≤ s.length ≤ 10⁴', '1 ≤ words.length ≤ 5000', '1 ≤ words[i].length ≤ 30, the same for every word', 's and the words use only the lowercase letters a to z.'],
+    fits: d => d.s.length <= 1e4 && d.words.length >= 1 && d.words.length <= 5000 && d.words.every(w => w.length === d.words[0].length && w.length <= 30) && [d.s, ...d.words].every(w => /^[a-z]+$/.test(w)),
+    notes: [
+      '"barfoo" starts at index 0 and "foobar" starts at index 9. Both are made of the two words, in different orders.',
+      '"abba" starts at index 2 and "baab" at index 4. At index 0 stands "abab". It uses "ab" twice and "ba" never, so it does not count.',
+      'The list holds "a" twice, so the piece must be "aa". It starts at indexes 0, 1, 2 and 3.',
+    ],
+  },
   ask: 'All words in a list have the same length. Find every index of s where a substring starts that is made of all the words, each used once, in any order, with nothing between them.',
   signals: ['Every word has the same length, so s can be cut into equal pieces.', 'The substring you look for always has the same total length: a window of fixed size, counted in words.'],
   hints: ['Every match has the same length. If s is cut into pieces of one word length, what does a match look like?', 'A match is a run of pieces that holds each word as often as the list does. A cut can begin at index 0, 1 and so on, up to the word length minus 1.', 'For each cut, slide a window one piece at a time with a count map. A piece outside the list empties the window. Too many copies of a word: drop pieces from the left.'],
@@ -150,6 +181,21 @@ DSA.problem({
 
 DSA.problem({
   num: 438,
+  full: {
+    text: [
+      'You get two strings called s and p. Find every place in s where an anagram of p begins.',
+      ['An anagram of p uses all letters of p, each exactly as often as p does, in any order. p itself counts too.', 'The letters must stand next to each other in s, with nothing between them.', 'The pieces you find may overlap. Each one is reported.', 'Return the index in s where each piece starts. Indexes start at 0 and may be returned in any order.', 'If there is no such piece, return an empty list. This is also the case when p is longer than s.'],
+    ],
+    input: [['s', 'string', 'the text to search in'], ['p', 'string', 'the word whose anagrams you look for']],
+    output: ['number[]', 'the start index of every anagram of p in s'],
+    limits: ['1 ≤ s.length, p.length ≤ 3 × 10⁴', 'Both strings use only the lowercase letters a to z.'],
+    fits: d => [d.s, d.p].every(w => w.length <= 3e4 && /^[a-z]+$/.test(w)),
+    notes: [
+      'The piece "cba" starts at index 0 and the piece "bac" at index 6. Both use a, b and c once. No other piece of 3 letters does.',
+      'The pieces are "ab" at index 0, "ba" at index 1 and "ab" at index 2. They overlap, and all three count.',
+      '"aa" stands at index 0 and at index 3. The pieces that start at 1 and 2 hold the b.',
+    ],
+  },
   ask: 'Given two strings s and p, return every index of s where a substring starts that is an anagram of p. An anagram has the same letters with the same counts, in any order.',
   signals: ['Every answer has the same length as p: a window of fixed size.', 'Order inside the window does not matter, only the letter counts.'],
   hints: ['How long is every anagram of p? What does that say about the windows you must check?', 'Two neighbouring windows differ by one letter that comes in and one that goes out. You do not need to count the whole window again.', 'Keep for each letter how many the window still lacks, and one total called missing. Update both for the letter that enters and the one that leaves. A full window with missing 0 is an answer.'],
@@ -222,6 +268,21 @@ DSA.problem({
 
 DSA.problem({
   num: 567,
+  full: {
+    text: [
+      'You get two strings called s1 and s2. Decide whether some piece of s2 is a rearrangement of s1.',
+      ['A rearrangement uses all letters of s1, each exactly as often as s1 does, in any order. s1 itself counts too.', 'The letters must stand next to each other in s2, with no other letter between them.', 'One such piece is enough. If there is none, return false.', 'If s1 is longer than s2, the answer is false.'],
+    ],
+    input: [['s1', 'string', 'the letters that must be found together'], ['s2', 'string', 'the text to search in']],
+    output: ['boolean', 'true if s2 contains a rearrangement of s1, otherwise false'],
+    limits: ['1 ≤ s1.length, s2.length ≤ 10⁴', 'Both strings use only the lowercase letters a to z.'],
+    fits: d => [d.s1, d.s2].every(w => w.length <= 1e4 && /^[a-z]+$/.test(w)),
+    notes: [
+      's2 holds the piece "ba" at index 3. It is "ab" in another order.',
+      's2 has an a and a b, but an o stands between them. No piece of two letters has both.',
+      'The last two letters of s2 are "ba", which is "ab" in another order.',
+    ],
+  },
   ask: 'Given two strings of lowercase letters, s1 and s2, say whether some substring of s2 is a rearrangement of s1. Return true or false.',
   signals: ['"Permutation of s1 inside s2": the letters must be next to each other, in any order.', 'The window always has the length of s1, so it has a fixed size.'],
   hints: ['A rearrangement of s1 has the same length and the same letter counts as s1. Which windows of s2 can match?', 'Slide a window of that length over s2. One letter enters and one leaves, so only two counts change per step.', 'Keep 26 counts for s1 and 26 for the window, plus how many of the 26 letters have equal counts. Update that number for the two changed letters. At 26, return true.'],
