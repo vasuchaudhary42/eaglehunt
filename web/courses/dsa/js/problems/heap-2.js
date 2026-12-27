@@ -26,7 +26,7 @@ DSA.problem({
   steps: ['Push every stone into a max-heap.', 'While the heap has more than one stone, pop the heaviest y and the next heaviest x.', 'If y and x differ, push y − x back.', 'Return the stone that is left, or 0 if the heap is empty.'],
   key: 'Always take the two heaviest stones. A max-heap gives them quickly.',
   recap: ['Put all stones in a max-heap: the heaviest is on top.', 'Take the two heaviest out: smash them.', 'They differ: put the difference back.', 'At most one stone is left: return it, or 0 if there is none.'],
-  cx: 'O(n log n) time, O(n) space.',
+  cx: 'O(n log n) time: at most n − 1 rounds, each with two pops and at most one push of O(log n). O(n) space for the heap.',
   traps: ['Sorting the array inside the loop. That costs O(n log n) per turn and O(n² log n) in total.', 'Reading the top of an empty heap at the end. When all stones vanish, the answer is 0.', 'Using a min-heap by mistake. JavaScript has no built-in heap, so check the direction of your compare function.'],
   follow: 'They may ask how to get a max-heap from a min-heap library. Push the negative of each weight and flip the sign when you pop.',
 });
@@ -41,7 +41,7 @@ DSA.problem({
   steps: ['Sort the project indexes by the capital they need.', 'Before each pick, move the pointer forward while the next project is affordable. Push each such profit into a max-heap.', 'If the heap is empty, stop: nothing can be started.', 'Otherwise pop the largest profit, add it to w and use up one pick.', 'After k picks, or after an early stop, return w.'],
   key: 'Of all projects you can afford now, do the one with the highest profit.',
   recap: ['Sort the projects: by the capital they need.', 'Unlock projects: put the profit of every affordable one in a max-heap.', 'Take the highest profit: add it to your capital. Now you may afford more.', 'Repeat k times: stop early if the heap is empty.'],
-  cx: 'O(n log n) time, O(n) space. n is the number of projects.',
+  cx: 'O(n log n) time for n projects: one sort, and each project enters and leaves the heap at most once. O(n) space for the order and the heap.',
   traps: ['Subtracting the needed capital from w. The capital is a condition, not a price.', 'Scanning all projects for the best one before each pick. That is O(n × k) and too slow for large inputs.', 'Forgetting the early stop. If the heap is empty, popping gives undefined and w becomes NaN.'],
   follow: 'If the capital were spent and not kept, the greedy choice would fail and you would need dynamic programming. Say why: an expensive project could then block two cheaper ones.',
   fn: 'findMaximizedCapital',
@@ -157,7 +157,7 @@ DSA.problem({
     const { tasks, n } = d, F = [], s = rec(F), count = tally(tasks), wait = [], line = [];
     const heap = new MiniHeap((a, b) => b[0] - a[0]); let time = 0, asks = 0, idle = 0;
     const tag = e => `${e[1]} × ${e[0]}`;
-    const show = () => [L('schedule, slot 1 first', line), L('max-heap: tasks ready to run, most copies first', heap.sorted().map(tag)), L('wait: tasks that are cooling down', wait.map(e => `${tag(e)}, until slot ${e[2]} ends`), 'queue')];
+    const show = () => [G('schedule: which task runs in each slot (– = nothing yet)', [line.length ? line.map((v, x) => ({ v, c: x === line.length - 1 ? 'on' : v === 'idle' ? 'bad' : 'pre' })) : [{ v: '–', c: '' }]], { ch: line.length ? line.map((_, x) => x + 1) : [1] }), L('max-heap: tasks ready to run, most copies first', heap.sorted().map(tag)), L('wait: tasks that are cooling down', wait.map(e => `${tag(e)}, until slot ${e[2]} ends`), 'queue')];
     const vars = () => [['time', time], ['n', n]];
     s(3, `Count the copies of each task: ${Object.keys(count).map(t => `${t} × ${count[t]}`).join(', ')}.`, [L('tasks', tasks)], [['n', n]]);
     for (const t in count) heap.push([count[t], t]);
@@ -179,7 +179,7 @@ DSA.problem({
       }
       if (wait.length && wait[0][2] === time) {
         const [left, t] = wait.shift(); heap.push([left, t]);
-        s(16, `Slot ${time} is over, and the rest of ${t} ends with it. ${t} goes back into the heap with ${left} left.`, show(), vars());
+        s(16, `Slot ${time} is over, and the cooling of ${t} ends with it. ${t} goes back into the heap with ${left} left.`, show(), vars());
       }
     }
     s(19, `The heap and wait are both empty. All ${plural(tasks.length, 'task')} ran in ${plural(time, 'slot')}${idle ? ', with ' + idle + ' idle' : ', with no idle slot'}. Return ${time}.`, show(), vars(), { end: true });

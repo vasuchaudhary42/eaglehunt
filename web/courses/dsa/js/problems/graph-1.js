@@ -17,7 +17,7 @@ DSA.problem({
   steps: ['Scan the grid row by row.', 'Skip water and land that is already marked.', 'On unmarked land, add 1 to the count and mark the cell.', 'Push the cell on a stack. Pop a cell, then mark and push each unmarked land neighbour.', 'When the stack is empty, the whole island is marked. Continue the scan.'],
   key: 'Each time you find new land, visit its whole island. Count how often you start.',
   recap: ['Look at every cell: skip water and land you already visited.', 'New land: count one island.', 'Visit the whole island: go to all land neighbours and mark them.', 'Continue the scan: the marked island is never counted again.'],
-  cx: 'O(rows × columns) time and space. Each cell is pushed at most once.',
+  cx: 'O(rows × columns) time: each cell is scanned once and pushed at most once. O(rows × columns) space for the marks and the stack.',
   traps: ['Marking a cell when it is popped, not when it is pushed. The same cell can then enter the stack many times.', 'Counting diagonal neighbours. Only up, down, left and right join two land cells.', 'Checking the cell before checking the bounds. That reads outside the grid.'],
   follow: 'A recursive DFS is shorter, but a large island can overflow the call stack. BFS with a queue works the same way. If land is added over time, use union-find (305).',
 });
@@ -33,7 +33,7 @@ DSA.problem({
   key: 'Do not look for surrounded cells. Look for the safe ones, which touch the border.',
   recap: ['Start at every O on the border: it is safe.', 'Follow its O neighbours: mark all of them as safe.', 'Walk the whole board: every O without a mark becomes X.', 'Safe cells become O again: the board is done.'],
   cx: 'O(rows × columns) time. O(rows × columns) space for the recursion in the worst case.',
-  traps: ['Starting a search from every inner O and checking whether it reaches the border. That is slow and easy to get wrong.', 'Forgetting to turn the S marks back to O in the last pass.', 'Starting only from the corners. Every border cell must start a search.'],
+  traps: ['Turning O into X during a search from an inner O. Only at the end does that search know whether its group touches the border.', 'Forgetting to turn the S marks back to O in the last pass.', 'Starting only from the corners. Every border cell must start a search.'],
   follow: 'On LeetCode the board is a grid of characters and the function returns nothing; it changes the board. For a very large board, use BFS with a queue so the recursion cannot overflow.',
   fn: 'solve',
   code: [

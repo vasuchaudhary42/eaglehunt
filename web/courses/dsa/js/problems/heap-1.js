@@ -34,7 +34,7 @@ DSA.problem({
   steps: ['Set target = n − k, the index of the answer in sorted order.', 'Take the last value of the current range as the pivot.', 'Move every smaller value to the front of the range. w counts them.', 'Swap the pivot to index w. That is its final place.', 'If w is the target, return the pivot. Otherwise keep only the side that holds the target and repeat.'],
   key: 'Put one value in its final place. Then look only at the side that holds the answer.',
   recap: ['Work out the place of the answer: in sorted order it is n − k.', 'Pick a pivot: move all smaller values in front of it. Now the pivot is in its final place.', 'Pivot is at the wanted place: return it.', 'Otherwise: repeat on the left or the right side only.'],
-  cx: 'O(n) time on average, O(n²) in the worst case. O(1) extra space.',
+  cx: 'O(n) time on average, because the range shrinks by a good part each round. O(n²) in the worst case, when each round drops only the pivot. O(1) extra space.',
   traps: ['Always taking the last value as the pivot is O(n²) on sorted input. Swap a random value to the end first.', 'Mixing up k-th largest and k-th smallest. The target index is n − k, not k − 1.', 'The array is reordered. Copy it first if the caller still needs the old order.'],
   follow: 'The other standard answer is a min-heap of size k. Push each value and pop when the size passes k. It costs O(n log k) and also works when values arrive one by one. Problem 703 shows it.',
 });
@@ -43,7 +43,7 @@ DSA.problem({
   ask: 'Values arrive one at a time. After each new value, report the k-th largest value seen so far.',
   signals: ['The k-th largest is asked again and again while new values keep coming.', 'Only the k biggest values matter. Everything smaller can be forgotten for good.'],
   hints: ['A new value arrives. Which of the old values can still be the k-th largest later?', 'Only the k largest values seen so far matter. Among those k, the answer is the smallest one.', 'Keep a min-heap with at most k values. Push each new value. When the size passes k, pop the smallest. The top is the answer.'],
-  idea: 'The heap holds the k largest values seen so far. A popped value has k values above it, and later values cannot change that. So it can never be the k-th largest again. The smallest kept value, on top of the min-heap, is the answer.',
+  idea: 'The heap holds the k largest values seen so far. A popped value has k others at least as large, and later values cannot change that. So it can never be the k-th largest again. The smallest kept value, on top of the min-heap, is the answer.',
   steps: ['Constructor: keep k and an empty min-heap. Send every first value through add.', 'add: push the new value.', 'If the heap now has more than k values, pop the smallest.', 'Return the top of the heap. It is the k-th largest.'],
   key: 'Keep only the k largest values in a min-heap. The answer is on top.',
   recap: ['Keep a min-heap: with at most k values.', 'New value: put it in.', 'More than k values: take the smallest one out. It can never be the answer again.', 'Return the top: the smallest of the k largest is the k-th largest.'],
@@ -67,7 +67,7 @@ DSA.problem({
     '}',
   ],
   call: (C, d) => DSA.ops(C, d),
-  presets: [{ init: [3, [4, 5, 8, 2]], ops: [['add', 3], ['add', 5], ['add', 10], ['add', 9], ['add', 4]] }, { init: [1, []], ops: [['add', 7], ['add', 2], ['add', 9]] }],
+  presets: [{ init: [3, [4, 5, 8, 2]], ops: [['add', 3], ['add', 5], ['add', 10], ['add', 9], ['add', 4]] }, { init: [1, []], ops: [['add', 7], ['add', 2], ['add', 9]] }, { init: [2, [6]], ops: [['add', 6], ['add', 3], ['add', 8]] }],
   gen: () => { const k = 1 + Math.floor(Math.random() * 3); return { init: [k, R(k - 1 + Math.floor(Math.random() * 3), 1, 20)], ops: R(4, 1, 20).map(x => ['add', x]) }; },
   tests: [
     [{ init: [3, [4, 5, 8, 2]], ops: [['add', 3], ['add', 5], ['add', 10], ['add', 9], ['add', 4]] }, [4, 5, 5, 8, 8]],
@@ -86,13 +86,13 @@ DSA.problem({
       s(8, `${first ? 'First values: push' : 'add: push'} ${x}. The heap has ${kept.length} value${kept.length === 1 ? '' : 's'}.`, show(x, kept.lastIndexOf(x)), [['x', x], ['size', kept.length]]);
       if (kept.length > k) {
         const low = kept.shift();
-        s(9, `${k + 1} values are one too many. Pop the smallest, ${low}: ${k} value${k === 1 ? ' is' : 's are'} at least as large, so it can never be the answer again.`, show(), [['popped', low], ['size', kept.length]], { ask: { q: `The heap holds ${[low].concat(kept).join(', ')}, but k is ${k}. Which value leaves?`, right: `The smallest: ${low}`, wrong: [`The largest: ${kept[kept.length - 1]}`, 'None of them'] } });
+        s(9, `${k + 1} values are one too many. Pop the smallest, ${low}: ${kept.join(', ')} ${k === 1 ? 'is' : 'are'} at least as large, so this ${low} is never needed again.`, show(), [['popped', low], ['size', kept.length]], { ask: { q: `The heap holds ${[low].concat(kept).join(', ')}, but k is ${k}. Which value leaves?`, right: `The smallest: ${low}`, wrong: [`The largest: ${kept[kept.length - 1]}`, 'None of them'] } });
       }
     };
     nums.forEach(x => add(x, true));
     d.ops.forEach(([, x], i) => {
       add(x, false); out.push(kept[0]);
-      s(10, `The top is ${kept[0]}. That is the ${k === 1 ? 'largest value' : `k-th largest value (k = ${k})`} so far, so add returns ${kept[0]}.`, show(null, 0), [['returned', kept[0]]], Object.assign(i === d.ops.length - 1 ? { end: true } : {}, kept.length > 1 ? { ask: { q: `The heap holds ${kept.join(', ')}. What does add return?`, right: `The smallest kept value: ${kept[0]}`, wrong: [`The largest kept value: ${kept[kept.length - 1]}`] } } : {}));
+      s(10, `After ${x}, the ${k === 1 ? 'largest value is' : `${k} largest values are`} ${kept.join(', ')}. ${k === 1 ? 'It' : 'The smallest of them'} is on top, so add returns ${kept[0]}.`, show(null, 0), [['returned', kept[0]]], Object.assign(i === d.ops.length - 1 ? { end: true } : {}, kept.length > 1 ? { ask: { q: `The heap holds ${kept.join(', ')}. What does add return?`, right: `The smallest kept value: ${kept[0]}`, wrong: [`The largest kept value: ${kept[kept.length - 1]}`] } } : {}));
     });
     F.res = out; return F;
   },
@@ -106,7 +106,7 @@ DSA.problem({
   steps: ['lo is a max-heap for the smaller half. hi is a min-heap for the larger half.', 'To add x: push x into lo.', 'Move the largest value of lo into hi.', 'If hi is now bigger than lo, move the smallest value of hi back into lo.', 'Median: the top of lo if lo is bigger, otherwise the average of the two tops.'],
   key: 'Split the numbers into a small half and a large half. The median is where they meet.',
   recap: ['Keep two heaps: a max-heap for the small half, a min-heap for the large half.', 'New number: put it in the small half, then move the largest of it to the large half.', 'Large half has more numbers: move its smallest one back.', 'Median: the top of the small half, or the average of both tops when they have equal size.'],
-  cx: 'O(log n) time for each insert, O(1) for each median. O(n) space.',
+  cx: 'O(log n) time for each insert: at most three pushes and two pops, whatever the size. O(1) for each median, because it reads only the tops. O(n) space.',
   traps: ['Pushing x into the smaller heap only to fix the sizes. A big value can then land in the smaller half.', 'Forgetting to rebalance, so hi grows bigger than lo and the top of lo is no longer the middle.', 'Dividing with integer division in other languages. The average of 2 and 3 is 2.5.'],
   follow: 'If all values are between 0 and 100, keep 101 counters and walk them to the middle. For a sliding window median (480), the two heaps also need lazy deletion of values that left the window.',
 });
@@ -119,7 +119,7 @@ DSA.problem({
   steps: ['Push the head of every list that is not empty into a min-heap ordered by value.', 'Pop the smallest node and add its value to the answer.', 'If that node has a next node, push it.', 'Repeat until the heap is empty.'],
   key: 'The next value is always one of the k front nodes. A heap finds the smallest of them.',
   recap: ['Put the first node of every list in a min-heap: skip empty lists.', 'Take the smallest node out: attach it to the result.', 'Put the next node of that list into the heap: if there is one.', 'Repeat: until the heap is empty.'],
-  cx: 'O(N log k) time for N nodes in total. O(k) space for the heap.',
+  cx: 'O(N log k) time for N nodes in total: each node enters and leaves a heap of at most k nodes once. O(k) space for the heap.',
   traps: ['Pushing every node of every list at the start. That is a plain sort, O(N log N), and ignores that the lists are sorted.', 'Pushing an empty list. Check that the head is not null first.', 'On LeetCode the answer is a linked list, not an array. Use a dummy head and a tail pointer, and attach each popped node after the tail.'],
   follow: 'Without a heap: merge the lists in pairs, then merge the results in pairs, until one is left. That is also O(N log k), with O(1) extra space.',
 });
@@ -155,7 +155,7 @@ DSA.problem({
   steps: ['Compare points by x² + y². The square root is not needed to compare.', 'Make a max-heap ordered by that squared distance.', 'Push each point.', 'If the heap now holds more than k points, pop the farthest.', 'The points left in the heap are the answer.'],
   key: 'Keep the k nearest points in a max-heap, with the farthest of them on top.',
   recap: ['Measure the distance: x times x plus y times y. The root is not needed.', 'Put each point in the heap: the farthest one is on top.', 'More than k points: take the farthest out.', 'At the end: the points in the heap are the answer.'],
-  cx: 'O(n log k) time, O(k) space.',
+  cx: 'O(n log k) time: each point is pushed once and popped at most once, in a heap of at most k + 1 points. O(k) space for that heap.',
   traps: ['Using a min-heap of size k. It would throw away the nearest point each time. For the k smallest, keep a max-heap.', 'Calling Math.sqrt. It is slower and can give rounding errors. Squared distances keep the same order.', 'Sorting all points. It is correct but O(n log n), and the interviewer will ask for better.'],
   follow: 'Quickselect on the squared distance gives O(n) on average. The heap is better when points arrive as a stream, because it never needs all points at once.',
   fn: 'kClosest', uses: ['Heap'], code: closestCode,
@@ -214,7 +214,7 @@ DSA.problem({
   steps: ['Make an empty min-heap for the climbs that use a ladder.', 'For each step, compute the climb. Skip it if it is not above 0.', 'Push the climb into the heap.', 'If the heap holds more climbs than ladders, pop the smallest and subtract it from bricks.', 'If bricks is below 0, return the current index.', 'If the loop ends, return the last index.'],
   key: 'Ladders go to the highest climbs. Bricks pay for the rest.',
   recap: ['Walk from building to building: going down costs nothing.', 'Climb: give it a ladder first, and store its height in a min-heap.', 'More climbs than ladders: take the smallest climb out and pay it with bricks.', 'Bricks are below 0: stop. You cannot leave this building.'],
-  cx: 'O(n log L) time and O(L) space, where L is the number of ladders.',
+  cx: 'O(n log L) time and O(L) space, where L is the number of ladders. Each climb enters a heap of at most L + 1 climbs once.',
   traps: ['Using bricks first and a ladder only when bricks run out. A ladder may then be spent on a small climb.', 'Using a max-heap. The climb to move from a ladder to bricks is the smallest one, so it must be on top.', 'Returning i + 1 when bricks go below 0. Building i + 1 was not reached, so the answer is i.'],
   follow: 'The mirror version keeps the climbs paid with bricks in a max-heap. When bricks run out, it gives a ladder to the largest of them. Binary search on the answer also works, in O(n log² n).',
   fn: 'furthestBuilding', uses: ['Heap'], code: buildingCode,
@@ -366,13 +366,13 @@ DSA.problem({
   steps: ['Keep a counter as the clock. Store each tweet as a pair of time and id in the list of its user.', 'Store for each user the set of users they follow.', 'For a feed, collect the user and the followed users.', 'Push the newest tweet of each of them into a max-heap ordered by time, with the user and the position in the list.', 'Pop a tweet, add its id to the feed, and push the tweet just before it from the same list.', 'Stop when the feed has 10 ids or the heap is empty.'],
   key: 'Each user has a list sorted by time. The feed takes the newest tweet of all lists again and again.',
   recap: ['Store tweets per user: with a clock number that always grows.', 'Store who follows whom: a set for each user.', 'Feed: put the newest tweet of the user and of each followed user in a max-heap.', 'Take the newest one out: then put in the tweet before it from the same user.', 'Stop: after 10 tweets or when the heap is empty.'],
-  cx: 'Post, follow and unfollow are O(1). A feed is O(f log f) for f followed users: f pushes, then at most 10 pops with one push each.',
+  cx: 'Post, follow and unfollow are O(1). A feed is O(f log f) for f followed users: f pushes, then at most 10 pops with one push each. Space grows with the stored tweets and follows.',
   traps: ['Leaving the user out of their own feed. Add the user to the set of lists.', 'Collecting all tweets of all followed users and sorting them. That grows with every tweet ever posted.', 'Ordering by tweet id. Ids say nothing about time, so keep your own counter.', 'Unfollowing someone who was never followed. Check that the set exists first.'],
   follow: 'How would it scale? Keep only the 10 newest tweets per user, since no feed needs more. Real systems also build feeds at post time for users with few followers.',
   fn: 'Twitter', uses: ['Heap'], code: twitterCode,
   call: (C, d) => DSA.ops(C, d),
   presets: [
-    { init: [], ops: [['postTweet', 1, 5], ['postTweet', 2, 6], ['postTweet', 1, 7], ['follow', 1, 2], ['getNewsFeed', 1], ['unfollow', 1, 2], ['getNewsFeed', 1]] },
+    { init: [], ops: [['postTweet', 1, 5], ['postTweet', 2, 6], ['postTweet', 1, 7], ['follow', 1, 2], ['getNewsFeed', 1], ['unfollow', 1, 2], ['postTweet', 1, 9], ['getNewsFeed', 1]] },
     { init: [], ops: [['postTweet', 1, 11], ['postTweet', 2, 12], ['postTweet', 3, 13], ['postTweet', 2, 14], ['postTweet', 1, 15], ['follow', 3, 1], ['follow', 3, 2], ['getNewsFeed', 3], ['getNewsFeed', 2]] },
     { init: [], ops: [['follow', 1, 2], ['getNewsFeed', 1], ['postTweet', 2, 8], ['getNewsFeed', 1]] },
   ],
@@ -421,7 +421,7 @@ DSA.problem({
         s(lineOf(C, 'const users'), `Feed for user ${u}. It reads the tweets of user ${u}${fl.length ? ` and of the followed ${fl.length === 1 ? 'user' : 'users'} ${fl.join(', ')}` : ' only, because nobody is followed'}. That is ${plural(users.size, 'sorted list')}.`, show(), vars());
         for (const w of users) {
           const list = tweets.get(w) || [];
-          if (list.length) { heap.push([...list[list.length - 1], w, list.length - 1]); s(lineOf(C, 'if (list.length) heap.push'), `The newest tweet of user ${w} is ${list[list.length - 1][1]}, posted at time ${list[list.length - 1][0]}. Push it. Older tweets of user ${w} wait.`, show(), vars()); }
+          if (list.length) { heap.push([...list[list.length - 1], w, list.length - 1]); s(lineOf(C, 'if (list.length) heap.push'), `The newest tweet of user ${w} is ${list[list.length - 1][1]}, posted at time ${list[list.length - 1][0]}. Push it. ${list.length > 1 ? `Older tweets of user ${w} wait.` : `User ${w} has no other tweet.`}`, show(), vars()); }
           else s(lineOf(C, 'if (list.length) heap.push'), `User ${w} has no tweets, so nothing is pushed for this list.`, show(), vars());
         }
         while (heap.size && feed.length < 10) {
@@ -430,7 +430,7 @@ DSA.problem({
           if (ask.ask) asked++;
           const [t, id, w, at] = heap.pop();
           feed.push(id);
-          s(lineOf(C, 'feed.push(tweetId)'), `Pop the newest tweet in the heap: tweet ${id} of user ${w}, time ${t}. Add ${id} to the feed.`, show(), vars(), ask);
+          s(lineOf(C, 'feed.push(tweetId)'), `Pop the newest tweet in the heap: tweet ${id} of user ${w}, time ${t}. The feed is now [${feed.join(', ')}].`, show(), vars(), ask);
           if (at > 0) { const older = tweets.get(w)[at - 1]; heap.push([...older, w, at - 1]); s(lineOf(C, 'if (at > 0) heap.push'), `User ${w} has an older tweet, ${older[1]} at time ${older[0]}. It joins the heap as the new end of that list.`, show(), vars()); }
           else s(lineOf(C, 'if (at > 0) heap.push'), `Tweet ${id} was the oldest tweet of user ${w}. That list is finished, so nothing is pushed.`, show(), vars());
         }

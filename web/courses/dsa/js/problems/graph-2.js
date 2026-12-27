@@ -20,7 +20,7 @@ DSA.problem({
   key: 'All rotten oranges spread at the same time, one minute per level.',
   recap: ['Put every rotten orange in the queue: and count the fresh ones.', 'Work on one whole level: every fresh neighbour becomes rotten and joins the next level.', 'One level is one minute: stop when no fresh orange is left.', 'Fresh oranges remain but the queue is empty: return −1.'],
   cx: 'O(rows × columns) time and space. Each cell enters the queue at most once.',
-  traps: ['Running one BFS per rotten orange. That is too slow and gives wrong minutes; all sources must start together.', 'Adding a minute for the last level, in which nothing new rots. The loop must stop when no fresh orange is left.', 'Forgetting the case with no fresh orange at the start. The answer is 0 then.'],
+  traps: ['Running one BFS after another, one per rotten orange. The first one takes oranges that a nearer source would rot sooner, so the minutes come out too large.', 'Adding a minute for the last level, in which nothing new rots. The loop must stop when no fresh orange is left.', 'Forgetting the case with no fresh orange at the start. The answer is 0 then.'],
   follow: 'The same idea with many sources solves 542 (01 Matrix) and 286 (Walls and Gates): start from all targets and let the distances grow outward.',
 });
 
@@ -34,7 +34,7 @@ DSA.problem({
   steps: ['Put the bank in a set of genes not reached yet. If the end gene is not in it, return −1.', 'The first level holds only the start gene, and steps is 0.', 'For each gene of the level: if it is the end gene, return steps.', 'Otherwise build every gene that differs in one letter. If it is in the set, remove it and add it to the next level.', 'When the level is done, the next level takes its place and steps grows by 1.', 'If a level is empty, return −1.'],
   key: 'Each gene is a node, and changing one letter is a step. Go level by level.',
   recap: ['Put the bank in a set: the end gene must be in it, otherwise return −1.', 'Start with the first gene: 0 steps.', 'Change each letter to A, C, G and T: a gene in the set joins the next level. Remove it from the set.', 'End gene is reached: return the steps. No level left: return −1.'],
-  cx: 'O(B × L × 4) set lookups for B bank genes of length L, each on a string of length L. O(B) space.',
+  cx: 'O(B × L × 4) set lookups for B bank genes of length L, each on a string of length L. O(B) space, because the set and the levels hold each gene at most once.',
   traps: ['Marking a gene as reached only when it leaves the queue. Then the same gene is added many times.', 'Forgetting that the end gene must be in the bank. The start gene does not have to be.', 'Using DFS. It finds a path, but not the shortest one.'],
   follow: 'Word Ladder (127) is the same problem with 26 letters. With a small bank you can also compare each gene with every bank gene instead of building all changes.',
   fn: 'minMutation',
@@ -196,7 +196,7 @@ DSA.problem({
   key: 'Mark one island completely, then let it grow until it touches the other one.',
   recap: ['Find the first land cell: it belongs to island one.', 'Mark the whole island: put all its cells in a queue with distance 0.', 'Grow over the water: one ring at a time.', 'Touch land that is not marked: it is the other island. Return the water cells crossed.'],
   cx: 'O(rows × columns) time and space. Each cell is painted once.',
-  traps: ['Returning d + 1 when land is touched. The land cell is not flipped; only the water cells before it count.', 'Pushing only the border of the first island by a wrong test. Pushing every island cell is easier and costs the same.', 'Not painting the first island. Then BFS cannot tell its own land from the other island.'],
+  traps: ['Returning d + 1 when land is touched. The land cell is not flipped; only the water cells before it count.', 'Pushing only the first land cell found. The shortest bridge may start at another cell of the island, so all of them must be sources.', 'Not painting the first island. Then BFS cannot tell its own land from the other island.'],
   follow: 'On a very large grid the recursive DFS can overflow the stack. Paint the first island with a stack or a queue of your own instead.',
   fn: 'shortestBridge',
   code: [
@@ -435,8 +435,9 @@ DSA.problem({
           if (maze[nr][nc] === '+') continue;
           any = true; hit = [nr, nc];
           const edge = nr === 0 || nc === 0 || nr === rows - 1 || nc === cols - 1;
-          const ask = asked++ < 4 || edge ? { ask: { q: `${P(nr, nc)} is open and not visited. The maze has ${plural(rows, 'row')} and ${plural(cols, 'column')}. Is this cell an exit?`, right: edge ? 'Yes: it lies on the border' : 'No: it is inside the maze', wrong: [edge ? 'No: it is inside the maze' : 'Yes: it lies on the border'] } } : {};
-          if (edge) { seen[nr][nc] = steps; s(14, `${P(nr, nc)} is open and lies on the border, so it is an exit. It is ${plural(steps, 'step')} from the start. Return ${steps}.`, show(), vars().concat([['nr', nr], ['nc', nc]]), Object.assign({ end: true }, ask)); F.res = steps; return F; }
+          const ask = !edge && asked++ < 4 ? { ask: { q: `${P(nr, nc)} is open and not visited. The maze has ${plural(rows, 'row')} and ${plural(cols, 'column')}. Is this cell an exit?`, right: 'No: it is inside the maze', wrong: ['Yes: it lies on the border'] } } : {};
+          if (edge) { seen[nr][nc] = steps; s(14, `${P(nr, nc)} is open and lies on the border, so it is an exit. It is ${plural(steps, 'step')} from the start.`, show(), vars().concat([['nr', nr], ['nc', nc]]));
+            s(14, `Return ${steps}. ${steps > 1 ? 'An exit with fewer steps would have been found in an earlier round.' : 'No exit can be nearer than one step.'}`, show(), vars().concat([['nr', nr], ['nc', nc]]), { end: true }); F.res = steps; return F; }
           maze[nr][nc] = '+'; seen[nr][nc] = steps; next.push([nr, nc]);
           s(16, `${P(nr, nc)} is open but not on the border. Turn it into a wall and add it to next.`, show(), vars().concat([['nr', nr], ['nc', nc]]), ask);
         }

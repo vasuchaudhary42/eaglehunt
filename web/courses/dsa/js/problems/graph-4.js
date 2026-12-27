@@ -33,7 +33,7 @@ DSA.problem({
   steps: ['Set parent[i] = i for every node from 1 to n.', 'For each edge [a, b], find the leader of a and the leader of b.', 'If the leaders are equal, return [a, b].', 'Otherwise set the parent of one leader to the other leader.'],
   key: 'Add the edges one by one. The edge that joins two nodes of the same group is too much.',
   recap: ['Start: every node is its own group.', 'For each edge: find the group leader of both ends.', 'Different leaders: join the two groups.', 'Same leader: the two were already connected, so this edge closes the cycle. Return it.'],
-  cx: 'O(n × α(n)) time, which is nearly O(n). O(n) space.',
+  cx: 'O(n log n) time at worst, and nearly O(n) in practice, because find shortens the links it walks. O(n) space for the parent array.',
   traps: ['Joining a and b directly with parent[a] = b. You must join their leaders, or old groups fall apart.', 'Nodes are numbered from 1, so the parent array needs n + 1 places.', 'Running a DFS for every edge to look for a path. It works but costs O(n²).'],
   follow: 'Redundant Connection II (685) has directed edges. There a node can also get two parents, so you must handle that case before looking for the cycle.',
 });
@@ -46,7 +46,7 @@ DSA.problem({
   steps: ['Fill color with −1, which means "no colour yet".', 'For every node that has no colour, give it colour 0 and start a BFS from it.', 'For each neighbour of the current node: no colour yet, so give it the opposite colour and push it.', 'If the neighbour has the same colour as the current node, return false.', 'If every BFS ends without a clash, return true.'],
   key: 'Colour neighbours with opposite colours. A clash means it is impossible.',
   recap: ['Take a node without a colour: give it colour A. Do this for every separate piece.', 'Visit its neighbours: a node without a colour gets the opposite one.', 'Neighbour has the same colour: return false.', 'No clash: return true.'],
-  cx: 'O(V + E) time, O(V) space.',
+  cx: 'O(V + E) time: each node is coloured once, and each edge is looked at from both ends. O(V) space for the colours and the queue.',
   traps: ['Starting from node 0 only. The graph can be in several pieces, and each piece needs its own start.', 'Returning false when a neighbour already has a colour. Only the same colour is a clash; the opposite colour is fine.', 'Using a visited flag without the colour. You then cannot tell a clash from a normal revisit.'],
   follow: 'Possible Bipartition (886) is the same check after you build the graph from the list of pairs. DFS works as well as BFS. Union-find also works: join all neighbours of a node, then check that no node shares a group with its neighbour.',
 });
@@ -157,9 +157,9 @@ DSA.problem({
   steps: ['Set parent[i] = i and count = n.', 'find follows parent links from a node until it reaches a node that is its own parent.', 'For each edge [a, b], find the leaders ra and rb.', 'If ra equals rb, the edge changes nothing.', 'Otherwise set parent[ra] = rb and lower count by 1.', 'Return count.'],
   key: 'Start with n groups. Every edge that joins two different groups makes one less.',
   recap: ['Start: every node is its own group, so the count is n.', 'For each edge: find the group leader of both ends.', 'Different leaders: join the groups and lower the count by 1.', 'Same leader: nothing changes. At the end, return the count.'],
-  cx: 'O((n + E) × α(n)) time, which is nearly linear. O(n) space. E is the number of edges.',
+  cx: 'O(n + E × log n) time at worst, and nearly linear in practice, because find shortens the links it walks. O(n) space for the parents. E is the number of edges.',
   traps: ['Lowering the count for every edge. An edge inside one group joins nothing.', 'Writing parent[a] = b. The link must go between the two leaders, not between the two nodes.', 'Comparing parent[a] with parent[b] to test for one group. A parent is not always the leader, so compare the two results of find.'],
-  follow: 'It is a premium problem; the real signature is the same. DFS or BFS from every unvisited node also works in O(n + E). Union-find is better when edges arrive over time, as in Number of Islands II (305).',
+  follow: 'It is a premium problem; the real signature is the same. DFS or BFS from every unvisited node also works in O(n + E). Union-find is better when edges arrive over time, as in Number of Islands II (305). Joining by size as well makes each find nearly O(1); see 547.',
   fn: 'countComponents',
   code: [
     'function countComponents(n, edges) {',
@@ -232,7 +232,7 @@ DSA.problem({
   key: 'Start with n provinces. Every road between two different groups makes one less.',
   recap: ['Start: every city is its own group.', 'Look at each pair of cities with a road: find both group leaders.', 'Different leaders: join the groups and lower the count by 1.', 'At the end: the count is the number of provinces.'],
   cx: 'O(n²) time to read the table, since each find is nearly O(1). O(n) space.',
-  traps: ['Treating the table as a grid of land and water, as in Number of Islands. Row i and column j are two cities, not a place on a map.', 'Counting the 1 on the diagonal as a road. Every city is joined to itself.', 'Reading size from a city that is not a leader. Only the size stored at a leader is kept up to date.'],
+  traps: ['Treating the table as a grid of land and water, as in Number of Islands. Row i and column j are two cities, not a place on a map.', 'Lowering the count for every 1 in the table. Each road stands there twice, and the 1 on the diagonal only joins a city to itself.', 'Reading size from a city that is not a leader. Only the size stored at a leader is kept up to date.'],
   follow: 'DFS is just as good here: start from every unvisited city and mark all cities it reaches. They may ask why you add size or rank. It keeps the parent chains short, so find stays fast.',
   fn: 'findCircleNum',
   code: [
@@ -314,7 +314,7 @@ DSA.problem({
   steps: ['Make parent[i] = i for the accounts and an empty map called owner.', 'For each email of account i: if owner has it, join i with that owner.', 'If owner does not have it, store i as its owner.', 'Go over the map. Put each email in the list of the leader of its owner.', 'For each leader, return its name followed by its emails in sorted order.'],
   key: 'Two accounts with a shared email belong to one person. Join them into groups.',
   recap: ['Every account is its own group: use a map from email to the first account that has it.', 'Email is already in the map: join this account with that one.', 'Collect the emails: put each one in the list of its group leader.', 'For each group: write the name, then the emails in sorted order.'],
-  cx: 'O(N log N) time for N emails in total, because of the sort. O(N) space.',
+  cx: 'O(N log N) time for N emails in total, because of the sort. O(N) space for the map and the groups.',
   traps: ['Merging accounts by name. Two people can share a name, and only a shared email joins them.', 'Collecting emails by owner and not by the leader of the owner. Joined accounts then stay apart.', 'Building the groups from the accounts list. An email that appears in two accounts would be added twice; the map holds each email once.'],
   follow: 'Another way builds a graph with emails as nodes, links the first email of an account to its other emails, and runs DFS. It has the same cost. Be ready to say why the name alone is not enough.',
   fn: 'accountsMerge',
