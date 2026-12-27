@@ -107,7 +107,7 @@ DSA.problem({
     const show = i => [A('nums, sorted (violet = in the path)', a, { cls: k => (k === i ? 'on' : used[k] ? 'sel' : ''), ptrs: i >= 0 ? [{ n: 'i', i, c: 'p1' }] : [] }), L('path', path), results(out)];
     s(2, `Sort first: ${fmt(a)}. Equal values are neighbours now, so a repeated choice is easy to see.`, show(-1), []);
     const go = () => {
-      if (path.length === n) { out.push([...path]); s(5, `The path holds all ${plural(n, 'value')}. Save a copy: ${fmt(path)}.`, show(-1), [['results', out.length]]); return; }
+      if (path.length === n) { out.push([...path]); s(5, `${n > 1 ? `The path holds all ${n} values` : 'The path holds the only value'}. Save a copy: ${fmt(path)}.`, show(-1), [['results', out.length]]); return; }
       for (let i = 0; i < n; i++) {
         if (used[i]) continue;
         const twin = i > 0 && a[i] === a[i - 1], skip = twin && !used[i - 1];

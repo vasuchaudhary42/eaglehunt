@@ -83,7 +83,7 @@ DSA.problem({
       if (canC) {
         if (canO) back(8, open, close);
         path.push(')');
-        s(11, `${canO ? 'Now the other choice. ' : `All ${n} "(" are used. `}close = ${close} is below open = ${open}, so ")" has a partner. The path becomes ${text()}.`, show(path.length - 1, 'on'), vars, take());
+        s(11, `${canO ? 'Now the other choice. ' : `${n > 1 ? `All ${n} "(" are` : 'The only "(" is'} used. `}close = ${close} is below open = ${open}, so ")" has a partner. The path becomes ${text()}.`, show(path.length - 1, 'on'), vars, take());
         go(open, close + 1);
         gone.push(path.pop());
       }
