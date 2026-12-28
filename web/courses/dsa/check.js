@@ -268,7 +268,12 @@ function checkProblem(p, ctx, rPanel) {
   if (p.follow) out.push(...textIssues('follow', p.follow));
   if (ctx.__DSA.thinks[p.num] && ctx.__DSA.playable(p.num)) { const weak = weakSpots(ctx.__DSA, p.num).filter(x => x !== 'full'); if (weak.length) out.push(`weak spots: ${weak.join(' ')} (section 3c of the dsa-course skill)`); }
   out.push(...recapIssues(p), ...exampleIssues(p, ctx), ...fullIssues(p, ctx), ...thinkIssues(p, ctx));
-  if (p.anim) { if (!ctx.__X.find(a => a.id === p.anim)) out.push(`anim "${p.anim}" does not exist`); return out; }
+  if (p.anim) {
+    if (!ctx.__X.find(a => a.id === p.anim)) return out.concat(`anim "${p.anim}" does not exist`);
+    // The typed answers of an older animation: compared with the animation's own answer.
+    for (const [d, want] of p.tests || []) { const got = ctx.__DSA.truth(p.num, d); if (!ctx.__DSA.sameOf(p.num)(clone(got), want, d)) out.push(`literal test fails for ${JSON.stringify(d)}: the animation gives ${JSON.stringify(got)}, expected ${JSON.stringify(want)}`); }
+    return out;
+  }
   for (const k of ['fn', 'code', 'call', 'presets', 'gen', 'tests', 'brute', 'run']) if (!p[k]) out.push(`${k} is missing`);
   if (out.some(x => x.endsWith('is missing'))) return out;
   p.code.forEach((ln, i) => { if (ln.length > 92) out.push(`code line ${i + 1} is over 92 characters`); });
