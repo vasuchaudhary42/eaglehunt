@@ -47,6 +47,7 @@ DSA.problem({
 });
 DSA.problem({
   num: 33, anim: 'rotated',
+  tests: [[{ a: [3, 1], x: 1 }, 1], [{ a: [3, 1, 2], x: 2 }, 2]],
   full: {
     text: [
       'Someone took an array of different whole numbers in rising order and may have rotated it. That means: a block from the front was moved to the end, in the same order. For example, [1, 2, 3, 4] can become [3, 4, 1, 2]. It can also be unchanged.',
@@ -76,6 +77,7 @@ DSA.problem({
 });
 DSA.problem({
   num: 162, anim: 'peak',
+  same: (got, want, d) => Number.isInteger(got) && got >= 0 && got < d.a.length && (got === 0 || d.a[got] > d.a[got - 1]) && (got === d.a.length - 1 || d.a[got] > d.a[got + 1]),   // any peak is right
   full: {
     text: [
       'You get an array of whole numbers in no special order. The only promise is that two neighbours are never equal.',

@@ -52,17 +52,17 @@ A tick means: written, reviewed and checked.
 - [x] 981. Time Based Key Value Store (Medium)
 
 `bs-2.js`
-- [ ] 875. Koko Eating Bananas (Medium)
-- [ ] 33. Search In Rotated Sorted Array (Medium)
-- [ ] 162. Find Peak Element (Medium)
-- [ ] 4. Median of Two Sorted Arrays (Hard)
-- [ ] 2300. Successful Pairs of Spells and Potions (Medium)
+- [x] 875. Koko Eating Bananas (Medium)
+- [x] 33. Search In Rotated Sorted Array (Medium)
+- [x] 162. Find Peak Element (Medium)
+- [x] 4. Median of Two Sorted Arrays (Hard)
+- [x] 2300. Successful Pairs of Spells and Potions (Medium)
 
 `bs-2b.js`
-- [ ] 410. Split Array Largest Sum (Hard)
-- [ ] 1011. Capacity To Ship Packages Within D Days (Medium)
-- [ ] 153. Find Minimum In Rotated Sorted Array (Medium)
-- [ ] 540. Single Element in a Sorted Array (Medium)
+- [x] 410. Split Array Largest Sum (Hard)
+- [x] 1011. Capacity To Ship Packages Within D Days (Medium)
+- [x] 153. Find Minimum In Rotated Sorted Array (Medium)
+- [x] 540. Single Element in a Sorted Array (Medium)
 
 ### Intervals
 
