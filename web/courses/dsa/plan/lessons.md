@@ -367,14 +367,14 @@ A tick means: written, reviewed and checked.
 ### Math and bits
 
 `math-1.js`
-- [ ] 136. Single Number (Easy)
-- [ ] 191. Number of 1 Bits (Easy)
-- [ ] 338. Counting Bits (Easy)
-- [ ] 50. Pow(x, n) (Medium)
-- [ ] 268. Missing Number (Easy)
-- [ ] 201. Bitwise AND of Numbers Range (Medium)
-- [ ] 149. Max Points on a Line (Hard)
-- [ ] 7. Reverse Integer (Medium)
+- [x] 136. Single Number (Easy)
+- [x] 191. Number of 1 Bits (Easy)
+- [x] 338. Counting Bits (Easy)
+- [x] 50. Pow(x, n) (Medium)
+- [x] 268. Missing Number (Easy)
+- [x] 201. Bitwise AND of Numbers Range (Medium)
+- [x] 149. Max Points on a Line (Hard)
+- [x] 7. Reverse Integer (Medium)
 
 `math-2.js`
 - [x] 9. Palindrome Number (Easy)
@@ -385,12 +385,12 @@ A tick means: written, reviewed and checked.
 - [x] 190. Reverse Bits (Easy)
 
 `math-3.js`
-- [ ] 371. Sum of Two Integers (Medium)
-- [ ] 1318. Minimum Flips to Make a OR b Equal to c (Medium)
-- [ ] 172. Factorial Trailing Zeroes (Easy)
-- [ ] 1823. Find the Winner of the Circular Game (Medium)
-- [ ] 202. Happy Number (Easy)
-- [ ] 2013. Detect Squares (Medium)
+- [x] 371. Sum of Two Integers (Medium)
+- [x] 1318. Minimum Flips to Make a OR b Equal to c (Medium)
+- [x] 172. Factorial Trailing Zeroes (Easy)
+- [x] 1823. Find the Winner of the Circular Game (Medium)
+- [x] 202. Happy Number (Easy)
+- [x] 2013. Detect Squares (Medium)
 
 ## Wave 6: new problems (8)
 
