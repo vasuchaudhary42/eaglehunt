@@ -195,6 +195,13 @@ DSA.problem({
 
 DSA.problem({
   num: 236, anim: 'lca',
+  // The value of the answer, found another way: write down the way from the root to p and to q; the last node both ways share.
+  brute: d => {
+    const { nodes } = buildTree(d.lv), at = i => Math.min(i, nodes.length - 1);
+    const way = (i, goal) => { if (i < 0) return null; if (i === goal) return [i]; const w = way(nodes[i].l, goal) || way(nodes[i].r, goal); return w && [i, ...w]; };
+    const a = way(0, at(d.p)), b = way(0, at(d.q));
+    return nodes[a.filter((x, k) => x === b[k]).pop()].v;
+  },
   full: {
     text: [
       'You get the root of a binary tree and two different nodes of it, p and q. The values are in no special order.',

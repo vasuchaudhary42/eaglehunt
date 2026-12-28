@@ -131,24 +131,21 @@ DSA.lesson(235, {
 
 // ---------- 236 ----------
 const MIX = [3, 5, 1, 6, 2, 0, 8, null, null, 7, 4];
-// The page knows the nodes of this problem by their number in the level list. So the picture of the input shows only the numbers,
-// in the circles, and no values: a number and a value cannot be mixed up.
-const numbered = d => {
+const withPQ = d => {
   const t = buildTree(d.lv), P = Math.min(d.p, t.nodes.length - 1), Q = Math.min(d.q, t.nodes.length - 1);
-  t.nodes.forEach((n, i) => { n.v = i; });
-  return TR('root: the nodes are numbered level by level, and their values are hidden', t, i => (i === P || i === Q ? 'sel' : ''), i => (i === P ? 'p' : i === Q ? 'q' : ''));
+  return TR('root, with p and q marked', t, i => (i === P || i === Q ? 'sel' : ''), i => (i === P ? 'p' : i === Q ? 'q' : ''));
 };
 
 DSA.lesson(236, {
-  call: (f, d) => { const root = DSA.tree.from(d.lv), all = [root]; for (const n of all) for (const c of [n.left, n.right]) if (c) all.push(c); const at = i => all[Math.min(i, all.length - 1)]; return all.indexOf(f(root, at(d.p), at(d.q))); },
-  pic: d => [numbered(d)],
+  call: (f, d) => { const root = DSA.tree.from(d.lv), all = [root]; for (const n of all) for (const c of [n.left, n.right]) if (c) all.push(c); const at = i => all[Math.min(i, all.length - 1)]; const r = f(root, at(d.p), at(d.q)); return r ? r.val : null; },
+  pic: d => [withPQ(d)],
   hand: {
     preset: 1,
-    ask: 'Each circle shows the number of a node, not its value. Which node is the lowest common ancestor of p and q?',
-    why: 'q is below p: the way down is number 1, number 4, number 8. A node is its own ancestor, so the answer is node number 1. Its value is 5, and that is what example 2 shows.',
+    ask: 'p is the node 5 and q is the node 4. Which node is their lowest common ancestor?',
+    why: 'q is below p: the way down is 5, 2, 4. A node is its own ancestor, so the answer is 5.',
     wrong: [
-      [0, 'Number 0 is the root. It is above both, but number 1 is lower and counts as an ancestor of itself.'],
-      [4, 'Number 4 is the parent of q. But p is not below it.'],
+      [3, 'The 3 is the root. It is above both, but 5 is lower and counts as an ancestor of itself.'],
+      [2, 'The 2 is the parent of q. But p is not below it.'],
     ],
   },
   ideas: [
@@ -165,7 +162,7 @@ DSA.lesson(236, {
   see: () => {
     const pq = paint('sel', 6, 7);
     return [
-      { note: 'From here on, a circle shows the value again. p is 6 and q is 7. The value 3 at the root says nothing about where they are. So node 3 asks its left child and its right child: "What did you find?" Then it waits. Every node does the same.', panels: [T('p = 6, q = 7', MIX, { ...pq, 3: 'on' }, { 3: 'asks both', 6: 'p', 7: 'q' })] },
+      { note: 'Now p is 6 and q is 7. The value 3 at the root says nothing about where they are. So node 3 asks its left child and its right child: "What did you find?" Then it waits. Every node does the same.', panels: [T('p = 6, q = 7', MIX, { ...pq, 3: 'on' }, { 3: 'asks both', 6: 'p', 7: 'q' })] },
       { ask: { q: 'The question reaches node 6, and node 6 is p. What should it give back to its parent?', right: 'Itself, node 6', wrong: ['null, because q is still missing', 'Its parent, node 5'] },
         note: 'Node 6 reports itself, and node 7 reports itself too. Node 4 is neither p nor q and has nothing below it, so it reports null. null means "nothing found here".', panels: [T('the first reports', MIX, { ...pq, 4: 'pre' }, { 6: '→ 6', 7: '→ 7', 4: '→ null' })] },
       { ask: { q: 'Node 2 gets 7 from the left and null from the right. What does it report?', right: '7, the node it received', wrong: ['2, because q is below it', 'null, because one side is empty'] },
@@ -186,7 +183,7 @@ DSA.lesson(236, {
   ],
   build: {
     gaps: [
-      { line: 2, q: 'When does a node report without asking its children?', wrong: ['if (!root) return null;', 'if (!root || root === p) return root;'], why: ['Nobody ever reports p or q. Every call gives null. The page writes −1 for null.', 'q is never reported. When q is not below p, the search ends with p alone.'] },
+      { line: 2, q: 'When does a node report without asking its children?', wrong: ['if (!root) return null;', 'if (!root || root === p) return root;'], why: ['Nobody ever reports p or q. Every call gives null.', 'q is never reported. When q is not below p, the search ends with p alone.'] },
       { line: 5, q: 'When is this node the answer?', wrong: ['if (L || R) return root;', 'if (L && R) return L;'], why: ['One report is not enough. Every node above p would report itself, up to the root.', 'L is only what the left side found. The node where both sides meet is root.'] },
       { line: 6, q: 'What do we report in all other cases?', wrong: ['return L;', 'return root;'], why: ['Everything found on the right side is lost.', 'Now nodes with nothing below them report themselves, as if they were p or q.'] },
     ],
