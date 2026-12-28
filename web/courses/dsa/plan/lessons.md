@@ -95,19 +95,19 @@ A tick means: written, reviewed and checked.
 ### Stacks, queues and monotonic structures
 
 `stack-2.js`
-- [ ] 739. Daily Temperatures (Medium)
-- [ ] 84. Largest Rectangle In Histogram (Hard)
-- [ ] 150. Evaluate Reverse Polish Notation (Medium)
-- [ ] 503. Next Greater Element II (Medium)
-- [ ] 853. Car Fleet (Medium)
-- [ ] 901. Online Stock Span (Medium)
-- [ ] 907. Sum of Subarray Minimums (Medium)
+- [x] 739. Daily Temperatures (Medium)
+- [x] 84. Largest Rectangle In Histogram (Hard)
+- [x] 150. Evaluate Reverse Polish Notation (Medium)
+- [x] 503. Next Greater Element II (Medium)
+- [x] 853. Car Fleet (Medium)
+- [x] 901. Online Stock Span (Medium)
+- [x] 907. Sum of Subarray Minimums (Medium)
 
 `stack-3.js`
-- [ ] 224. Basic Calculator (Hard)
-- [ ] 155. Min Stack (Medium)
-- [ ] 649. Dota2 Senate (Medium)
-- [ ] 933. Number of Recent Calls (Easy)
+- [x] 224. Basic Calculator (Hard)
+- [x] 155. Min Stack (Medium)
+- [x] 649. Dota2 Senate (Medium)
+- [x] 933. Number of Recent Calls (Easy)
 
 ### Linked lists
 

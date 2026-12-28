@@ -14,6 +14,8 @@ DSA.LESSON_FILE = {
   238: 'prefix-2', 560: 'prefix-2', 974: 'prefix-2', 1094: 'prefix-2',
   164: 'sort-1', 179: 'sort-1', 274: 'sort-1', 451: 'sort-1', 912: 'sort-1',
   20: 'stack-1', 71: 'stack-1', 394: 'stack-1', 402: 'stack-1', 735: 'stack-1', 2390: 'stack-1',
+  84: 'stack-2', 150: 'stack-2', 503: 'stack-2', 739: 'stack-2', 853: 'stack-2', 901: 'stack-2', 907: 'stack-2',
+  155: 'stack-3', 224: 'stack-3', 649: 'stack-3', 933: 'stack-3',
   3: 'sw-1', 76: 'sw-1', 424: 'sw-1', 713: 'sw-1', 1004: 'sw-1', 1493: 'sw-1',
   30: 'sw-2', 209: 'sw-2', 438: 'sw-2', 567: 'sw-2',
   239: 'sw-3', 643: 'sw-3', 992: 'sw-3', 1248: 'sw-3', 1456: 'sw-3',
