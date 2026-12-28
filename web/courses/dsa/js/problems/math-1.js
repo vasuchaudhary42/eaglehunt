@@ -96,6 +96,8 @@ DSA.problem({
 });
 DSA.problem({
   num: 50, anim: 'fpow',
+  // The task allows a tiny rounding error, measured against the size of the result.
+  same: (got, want) => typeof got === 'number' && typeof want === 'number' && Math.abs(got - want) <= 1e-9 * Math.max(1e-3, Math.abs(want)),
   full: {
     text: [
       'You get a decimal number x and a whole number n. Return x to the power n. For a positive n, this is the product of n factors that are all x. So 2 to the power 3 is 2 × 2 × 2 = 8.',
@@ -275,7 +277,7 @@ DSA.problem({
   key: 'Points on one line through a fixed point all have the same direction.',
   recap: ['Fix one point: look at all points after it.', 'Compute the direction: steps in x and y, divided by their greatest common divisor.', 'Make the sign the same for both directions: then count each direction in a map.', 'Best line: highest count plus 1 for the fixed point. Keep the largest.'],
   cx: 'O(n² log m) time: every pair of points is handled once, and its gcd takes O(log m) steps for coordinates up to m. O(n) space for the map.',
-  traps: ['Using dy / dx as a decimal key. Two different slopes can round to the same number, and a vertical line divides by zero.', 'Not fixing the sign. The steps 1, 2 and −1, −2 are the same line but give different keys.', 'Forgetting to add 1 for the fixed point itself.', 'Keeping one map for all points. A slope alone names a line only together with a fixed point.'],
+  traps: ['Using dy / dx as a decimal key. A vertical line divides by zero and gives Infinity or −Infinity, so one line gets two keys. With very large coordinates two slopes can also round to the same number.', 'Not fixing the sign. The steps 1, 2 and −1, −2 are the same line but give different keys.', 'Forgetting to add 1 for the fixed point itself.', 'Keeping one map for all points. A slope alone names a line only together with a fixed point.'],
   follow: 'Why is it enough to look at later points only? A line with the most points is counted in full when its first point is the fixed one. They may also ask about equal points: count them apart and add them to every line.',
   fn: 'maxPoints',
   code: [
@@ -367,7 +369,7 @@ DSA.problem({
   key: 'Take digits from the end and put them on the new number. Check the limit before each step.',
   recap: ['Remember the sign: work with the positive number.', 'Take the last digit off: it is the next digit of the result.', 'Check first: if one more digit would pass the 32-bit limit, return 0.', 'Result times 10 plus the digit: repeat until nothing is left. Then put the sign back.'],
   cx: 'O(number of digits) time, because each round removes one digit: at most 10 rounds. O(1) space, only a few numbers.',
-  traps: ['Checking the limit after the push. In a 32-bit language the value has already overflowed by then.', 'Using Math.floor on a negative number. It rounds away from zero, so work on the absolute value or use Math.trunc.', 'Turning the number into a string and back. It works, but the interviewer wants the arithmetic.', 'Zeros at the end of the input, as in 120. They vanish in the result, and that is correct.'],
+  traps: ['Checking the limit after the push. In a 32-bit language the value has already overflowed by then.', 'Using Math.floor on a negative number. It rounds away from zero, so work on the absolute value or use Math.trunc.', 'Forgetting that the positive form of −2³¹ does not fit in 32 bits. JavaScript has room for it. In Java or C, test for this input first and return 0.', 'Turning the number into a string and back. It works, but the interviewer wants the arithmetic.', 'Zeros at the end of the input, as in 120. They vanish in the result, and that is correct.'],
   follow: 'Is one limit enough for both signs? Yes. The negative limit is one larger, but a reversed number that large would need an input outside the 32-bit range. Palindrome Number (9) uses the same loop.',
   fn: 'reverse',
   code: [
