@@ -256,12 +256,12 @@ A tick means: written, reviewed and checked.
 - [x] 286. Walls And Gates (Medium)
 
 `graph-2.js`
-- [ ] 994. Rotting Oranges (Medium)
-- [ ] 433. Minimum Genetic Mutation (Medium)
-- [ ] 909. Snakes and Ladders (Medium)
-- [ ] 934. Shortest Bridge (Medium)
-- [ ] 1091. Shortest Path in Binary Matrix (Medium)
-- [ ] 1926. Nearest Exit from Entrance in Maze (Medium)
+- [x] 994. Rotting Oranges (Medium)
+- [x] 433. Minimum Genetic Mutation (Medium)
+- [x] 909. Snakes and Ladders (Medium)
+- [x] 934. Shortest Bridge (Medium)
+- [x] 1091. Shortest Path in Binary Matrix (Medium)
+- [x] 1926. Nearest Exit from Entrance in Maze (Medium)
 
 `graph-3.js`
 - [x] 210. Course Schedule II (Medium)
@@ -276,13 +276,13 @@ A tick means: written, reviewed and checked.
 ### Graphs
 
 `graph-4.js`
-- [ ] 684. Redundant Connection (Medium)
-- [ ] 785. Is Graph Bipartite? (Medium)
-- [ ] 1631. Path With Minimum Effort (Medium)
-- [ ] 323. Number of Connected Components In An Undirected Graph (Medium)
-- [ ] 547. Number of Provinces (Medium)
-- [ ] 721. Accounts Merge (Medium)
-- [ ] 261. Graph Valid Tree (Medium)
+- [x] 684. Redundant Connection (Medium)
+- [x] 785. Is Graph Bipartite? (Medium)
+- [x] 1631. Path With Minimum Effort (Medium)
+- [x] 323. Number of Connected Components In An Undirected Graph (Medium)
+- [x] 547. Number of Provinces (Medium)
+- [x] 721. Accounts Merge (Medium)
+- [x] 261. Graph Valid Tree (Medium)
 
 `graph-5.js`
 - [x] 133. Clone Graph (Medium)

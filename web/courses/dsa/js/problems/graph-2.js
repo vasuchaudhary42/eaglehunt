@@ -193,7 +193,7 @@ DSA.problem({
   call: (f, d) => f(d.board),
   presets: [{ board: [[-1, -1, -1, -1], [-1, 3, -1, -1], [-1, -1, 15, -1], [-1, -1, -1, -1]] }, { board: [[-1, -1, -1], [-1, 9, 8], [-1, 8, 9]] }, { board: [[1, 1, -1], [1, 1, 1], [-1, 1, 1]] }],
   gen: () => { const n = 2 + Math.floor(Math.random() * 3), last = n * n, flat = Array.from({ length: last }, (_, i) => { if (i === 0 || i === last - 1 || Math.random() > 0.22) return -1; let t = 1 + Math.floor(Math.random() * last); if (t === i + 1) t = t === last ? 1 : t + 1; return t; }); return { board: Array.from({ length: n }, (_, i) => { const r = n - 1 - i, row = flat.slice(r * n, r * n + n); return r % 2 === 0 ? row : row.reverse(); }) }; },
-  tests: [[{ board: [[-1, -1, -1, -1, -1, -1], [-1, -1, -1, -1, -1, -1], [-1, -1, -1, -1, -1, -1], [-1, 35, -1, -1, 13, -1], [-1, -1, -1, -1, -1, -1], [-1, 15, -1, -1, -1, -1]] }, 4], [{ board: [[-1, -1], [-1, 3]] }, 1], [{ board: [[-1, -1], [-1, -1]] }, 1], [{ board: [[-1, -1, -1], [-1, 9, 8], [-1, 8, 9]] }, 1], [{ board: [[1, 1, -1], [1, 1, 1], [-1, 1, 1]] }, -1]],
+  tests: [[{ board: [[-1, -1, -1, -1, -1, -1], [-1, -1, -1, -1, -1, -1], [-1, -1, -1, -1, -1, -1], [-1, 35, -1, -1, 13, -1], [-1, -1, -1, -1, -1, -1], [-1, 15, -1, -1, -1, -1]] }, 4], [{ board: [[-1, -1, 2, -1], [-1, -1, -1, -1], [-1, 14, -1, -1], [-1, -1, -1, -1]] }, 2], [{ board: [[-1, -1], [-1, 3]] }, 1], [{ board: [[-1, -1], [-1, -1]] }, 1], [{ board: [[-1, -1, -1], [-1, 9, 8], [-1, 8, 9]] }, 1], [{ board: [[1, 1, -1], [1, 1, 1], [-1, 1, 1]] }, -1]],
   // Independent: lay the board out as one flat list by walking it, then relax all squares until nothing improves.
   brute: d => {
     const n = d.board.length, last = n * n, flat = [];
