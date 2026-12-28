@@ -340,20 +340,20 @@ A tick means: written, reviewed and checked.
 - [x] 62. Unique Paths (Medium)
 
 `dp-4.js`
-- [ ] 64. Minimum Path Sum (Medium)
-- [ ] 63. Unique Paths II (Medium)
-- [ ] 120. Triangle (Medium)
-- [ ] 221. Maximal Square (Medium)
-- [ ] 329. Longest Increasing Path In a Matrix (Hard)
-- [ ] 123. Best Time to Buy and Sell Stock III (Hard)
+- [x] 64. Minimum Path Sum (Medium)
+- [x] 63. Unique Paths II (Medium)
+- [x] 120. Triangle (Medium)
+- [x] 221. Maximal Square (Medium)
+- [x] 329. Longest Increasing Path In a Matrix (Hard)
+- [x] 123. Best Time to Buy and Sell Stock III (Hard)
 
 `dp-5.js`
-- [ ] 309. Best Time to Buy And Sell Stock With Cooldown (Medium)
-- [ ] 188. Best Time to Buy and Sell Stock IV (Hard)
-- [ ] 312. Burst Balloons (Hard)
-- [ ] 714. Best Time to Buy and Sell Stock with Transaction Fee (Medium)
-- [ ] 53. Maximum Subarray (Medium)
-- [ ] 152. Maximum Product Subarray (Medium)
+- [x] 309. Best Time to Buy And Sell Stock With Cooldown (Medium)
+- [x] 188. Best Time to Buy and Sell Stock IV (Hard)
+- [x] 312. Burst Balloons (Hard)
+- [x] 714. Best Time to Buy and Sell Stock with Transaction Fee (Medium)
+- [x] 53. Maximum Subarray (Medium)
+- [x] 152. Maximum Product Subarray (Medium)
 
 `dp-6.js`
 - [ ] 918. Maximum Sum Circular Subarray (Medium)
