@@ -49,4 +49,4 @@ You did not write these lessons. Read as a learner who has only the problem stat
 5. A yes/no problem has exactly one wrong value in `hand.wrong`.
 6. Fix what you find directly in the lesson file. Do not rewrite what is already good. Run the check with seeds 1, 7 and 42 (`--seed`), and read the changed lessons once more.
 7. Report: one line per problem with your mark out of 10 before and after, and what you changed. Say plainly what is still weak.
-8. Run the check with `--seeds 60` once. A wrong line that only rare inputs catch must go, or the problem gets a typed test that always catches it.
+8. Run the check with `--seeds 60` (one process; never several seed runs side by side, the computer is shared) once. A wrong line that only rare inputs catch must go, or the problem gets a typed test that always catches it.
