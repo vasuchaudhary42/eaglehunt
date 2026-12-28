@@ -92,6 +92,8 @@ const COURSES = [
       "js/lessons/tp-4.js",
       "js/lessons/tree-1.js",
       "js/lessons/tree-2.js",
+      "js/lessons/tree-3.js",
+      "js/lessons/tree-4.js",
       "js/problems/arrays-1.js",
       "js/problems/arrays-2.js",
       "js/problems/arrays-3.js",

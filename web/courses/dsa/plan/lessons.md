@@ -175,25 +175,25 @@ A tick means: written, reviewed and checked.
 - [x] 987. Vertical Order Traversal of a Binary Tree (Medium)
 
 `tree-3.js`
-- [ ] 1161. Maximum Level Sum of a Binary Tree (Medium)
-- [ ] 235. Lowest Common Ancestor of a Binary Search Tree (Medium)
-- [ ] 236. Lowest Common Ancestor of a Binary Tree (Medium)
-- [ ] 173. Binary Search Tree Iterator (Medium)
-- [ ] 230. Kth Smallest Element In a Bst (Medium)
-- [ ] 530. Minimum Absolute Difference in BST (Easy)
-- [ ] 105. Construct Binary Tree From Preorder And Inorder Traversal (Medium)
-- [ ] 106. Construct Binary Tree from Inorder and Postorder Traversal (Medium)
+- [x] 1161. Maximum Level Sum of a Binary Tree (Medium)
+- [x] 235. Lowest Common Ancestor of a Binary Search Tree (Medium)
+- [x] 236. Lowest Common Ancestor of a Binary Tree (Medium)
+- [x] 173. Binary Search Tree Iterator (Medium)
+- [x] 230. Kth Smallest Element In a Bst (Medium)
+- [x] 530. Minimum Absolute Difference in BST (Easy)
+- [x] 105. Construct Binary Tree From Preorder And Inorder Traversal (Medium)
+- [x] 106. Construct Binary Tree from Inorder and Postorder Traversal (Medium)
 
 ## Wave 3 (57 problems)
 
 ### Trees
 
 `tree-4.js`
-- [ ] 297. Serialize And Deserialize Binary Tree (Hard)
-- [ ] 100. Same Tree (Easy)
-- [ ] 101. Symmetric Tree (Easy)
-- [ ] 104. Maximum Depth of Binary Tree (Easy)
-- [ ] 108. Convert Sorted Array to Binary Search Tree (Easy)
+- [x] 297. Serialize And Deserialize Binary Tree (Hard)
+- [x] 100. Same Tree (Easy)
+- [x] 101. Symmetric Tree (Easy)
+- [x] 104. Maximum Depth of Binary Tree (Easy)
+- [x] 108. Convert Sorted Array to Binary Search Tree (Easy)
 
 `tree-5.js`
 - [ ] 222. Count Complete Tree Nodes (Medium)

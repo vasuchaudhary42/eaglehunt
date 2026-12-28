@@ -462,6 +462,9 @@ DSA.problem({
   cx: 'O(n) time: each value is a root once, and the map finds its place in one step. O(n) space for the map and the call stack.',
   traps: ['Searching inorder with indexOf in every call. That makes the whole method O(n²).', 'Building the right child before the left one. Preorder lists the left subtree first, so the pointer would read wrong roots.', 'Copying sub-arrays with slice in every call. Pass two indexes instead.'],
   follow: 'Why must the values be different? With equal values, the root cannot be found in inorder for sure. Problem 106 does the same with postorder: read it from the end and build right first.',
+  // The animation answers with the two lists of its tree. The lesson asks for the tree itself, so it needs this answer.
+  // Slow and independent: put the values into a search tree in preorder, ordered by their place in inorder.
+  brute: d => { const at = v => d.ino.indexOf(v), add = (n, v) => { if (!n) return { val: v, left: null, right: null }; if (at(v) < at(n.val)) n.left = add(n.left, v); else n.right = add(n.right, v); return n; }; return DSA.tree.to(d.pre.reduce(add, null)); },
 });
 
 DSA.problem({

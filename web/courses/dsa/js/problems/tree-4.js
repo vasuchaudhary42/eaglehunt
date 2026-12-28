@@ -417,8 +417,8 @@ DSA.problem({
     h(root);
     return ok && JSON.stringify(ino) === JSON.stringify(d.nums);
   },
-  // Slow and independent: copy the two halves into new arrays in every call, and take the upper middle (another valid answer).
-  brute: d => { const b = a => { if (!a.length) return null; const m = a.length >> 1; return mk(a[m], b(a.slice(0, m)), b(a.slice(m + 1))); }; return DSA.tree.to(b(d.nums)); },
+  // Slow and independent: copy the two halves into new arrays in every call. It takes the lower middle, like the code, so that the page shows one tree everywhere.
+  brute: d => { const b = a => { if (!a.length) return null; const m = (a.length - 1) >> 1; return mk(a[m], b(a.slice(0, m)), b(a.slice(m + 1))); }; return DSA.tree.to(b(d.nums)); },
   run(d) {
     const nums = d.nums, F = [], s = rec(F), made = new Set(), linked = new Set(), full = new Set(), used = new Set();
     const fin = (lo, hi) => { if (lo > hi) return null; const m = (lo + hi) >> 1; return mk(nums[m], fin(lo, m - 1), fin(m + 1, hi)); };
