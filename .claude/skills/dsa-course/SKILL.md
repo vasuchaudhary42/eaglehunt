@@ -202,7 +202,7 @@ DSA.lesson(73, {
   pic: d => [panel, ...],            // optional: a better picture of the input than the drawn value
   hand: { ask, why, wrong: [[value, why], ...], preset: 0 },   // 2 or 3 wrong outputs, each one a real misunderstanding (exactly 1 when the answer is true or false)
   ideas: [{ name, cx: [time, space], say, code: [...], uses?, learn,        // 1 to 3, from the first thought to the last step before the best
-            fails: { d, why } | slow: { steps: n => n * n, why } | extra: 'uses more memory because ...' }],
+            fails: { d, why } | slow: { steps: n => n * n, why } | extra: 'uses more memory because ...', but?: 'builds texts' }],   // but: the label after "Right, but", when memory is not the reason
   best: { name, cx, steps?, tag? },   // tag: 'Least memory' instead of 'Best', when an earlier idea is faster
   sizes: { of: 'bars', n: [10, 1000, 20000] },  // sizes and best.steps go with a slow idea; the last n is the real limit
   see: () => [{ note, panels, ask?: { q, right, wrong: [2], show? } }],     // 3 to 8 pictures, 2 or more with a question

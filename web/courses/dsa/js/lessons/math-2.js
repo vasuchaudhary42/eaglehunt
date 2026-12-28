@@ -280,6 +280,7 @@ DSA.lesson(190, {
       name: 'Text with 32 places', cx: ['O(1)', 'O(1)'],
       say: 'Fill the text with zeroes up to 32 characters first. Then turn it round.',
       code: ['function reverseBits(n) {', "  const bits = n.toString(2).padStart(32, '0').split('');", "  return parseInt(bits.reverse().join(''), 2);", '}'],
+      but: 'builds texts to move bits',
       extra: 'It is right, and it is O(1) too, because the length is always 32. But it builds texts and a list of 32 characters only to move bits. The interviewer wants to see bit steps on the number itself.',
       learn: 'Reading a number from the back needs no text: take its last bit, 32 times.',
     },

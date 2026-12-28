@@ -227,6 +227,7 @@ function lessonIssues(num, ctx, rPanel) {
     const l = `ideas[${i}]`; T(l + '.say', x.say, 45); T(l + '.learn', x.learn, 25);
     if (x.code.some(c => c.length > 100) || x.code.length > 30) out.push(`lesson ${l}: code is over 30 lines or 100 characters`);
     if ([x.fails, x.slow, x.extra].filter(Boolean).length !== 1) { out.push(`lesson ${l} needs exactly one of fails, slow, extra`); return; }
+    if (x.but !== undefined && !(x.extra && typeof x.but === 'string' && x.but && x.but.length <= 40)) out.push(`lesson ${l}: but is a short text (40 characters) and goes with extra only`);
     if (x.fails) { T(l + '.fails.why', x.fails.why, 60); const r = exec(x.code, x.uses, [x.fails.d]); if (!r) out.push(`lesson ${l} is called wrong, but it is right on its input`); else if (!r.startsWith('gives')) out.push(`lesson ${l} ${r}; it must return a wrong answer, not crash`); }
     else { const r = exec(x.code, x.uses, inputs); if (r) out.push(`lesson ${l} ${r}`); T(l + ' why', x.slow ? x.slow.why : x.extra, 45); }
     if (x.slow) { const n = L.sizes && L.sizes.n; if (!Array.isArray(n) || !L.sizes.of || typeof L.best.steps !== 'function') out.push('lesson: a slow idea needs sizes { of, n: [...] } and best.steps'); else { const m = n[n.length - 1], s = x.slow.steps(m), b = L.best.steps(m); if (!(Number.isFinite(s) && s > 5 * b && b > 0)) out.push(`lesson ${l}: ${s} steps is not clearly slower than ${b}`); } }

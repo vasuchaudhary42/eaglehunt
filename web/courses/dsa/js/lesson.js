@@ -58,7 +58,7 @@ const LNVIEW = {
       ${done ? `<div class="call ${LN.hand ? 'no' : 'ok'}" role="status"><b>${LN.hand ? 'Not quite.' : 'Right.'}</b> ${LN.hand ? `${esc(opts[LN.hand][1])} ` : ''}${esc(h.why)}</div>` : '<p class="muted">Work it out yourself, then tap your answer.</p>'}`;
   },
   idea(i) {
-    const x = LN.L.ideas[i], b = LN.L.best, tag = x.fails ? ['no', 'Wrong answer'] : x.slow ? ['warn', 'Right, but slow'] : ['warn', 'Right, but uses extra memory'];
+    const x = LN.L.ideas[i], b = LN.L.best, tag = x.fails ? ['no', 'Wrong answer'] : x.slow ? ['warn', 'Right, but slow'] : ['warn', 'Right, but ' + (x.but || 'uses extra memory')];
     let proof = '';
     if (x.fails) {
       const got = lnRunHere(x, x.fails.d), want = DSA.truth(LN.num, x.fails.d), diff = Array.isArray(got) && Array.isArray(got[0]) && Array.isArray(want) ? (r, c) => (got[r][c] !== want[r][c] ? 'bad' : '') : null;
