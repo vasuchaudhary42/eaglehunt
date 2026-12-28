@@ -35,7 +35,7 @@ for (const num of process.argv.slice(2).filter(x => /^\d+$/.test(x)).map(Number)
   const h = L.hand, d = a.presets[h.preset || 0];
   console.log(`\n1 BY HAND  ${h.ask}\n   input ${str(d)}`); if (L.pic) L.pic(d).forEach(x => console.log(panel(x)));
   console.log(`   RIGHT ${str(D.truth(num, d))}: ${h.why}`); h.wrong.forEach(([v, w]) => console.log(`   wrong ${str(v)}: ${w}`));
-  L.ideas.forEach((x, i) => { console.log(`\nIDEA ${i + 1}  ${x.name}  [${x.cx.join(' time, ')} space]  ${x.fails ? 'WRONG' : x.slow ? 'SLOW' : 'EXTRA MEMORY'}\n   ${x.say}\n${lines(x.code)}`);
+  L.ideas.forEach((x, i) => { console.log(`\nIDEA ${i + 1}  ${x.name}  [${x.cx.join(' time, ')} space]  ${x.fails ? 'WRONG' : x.slow ? 'SLOW' : (x.but || 'extra memory').toUpperCase()}\n   ${x.say}\n${lines(x.code)}`);
     if (x.fails) console.log(`   on ${str(x.fails.d)} gives ${run(num, x.code, x.uses, x.fails.d)}, right is ${str(D.truth(num, x.fails.d))}`);
     if (x.slow) L.sizes.n.forEach(n => console.log(`   ${n} ${L.sizes.of}: ${x.slow.steps(n)} steps, best ${L.best.steps(n)}`));
     console.log(`   why: ${x.fails ? x.fails.why : x.slow ? x.slow.why : x.extra}\n   KEEP: ${x.learn}`); });

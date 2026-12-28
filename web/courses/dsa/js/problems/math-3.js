@@ -181,7 +181,7 @@ DSA.problem({
   key: 'Each zero at the end needs a 5. So count the fives.',
   recap: ['Divide n by 5, rounded down: this counts the multiples of 5.', 'Divide again and again: multiples of 25 have one more 5, multiples of 125 one more.', 'Add up all results: that is the answer.'],
   cx: 'O(log n) time: each round makes n five times smaller. O(1) space: only the count.',
-  traps: ['Returning only n / 5 rounded down. That misses the second 5 in 25, 50, 75 and the third in 125.', 'Building the factorial and counting zeroes. It overflows after about 20!.', 'Multiplying a power of 5 upward (5, 25, 125 …) in a language with 32-bit integers. The power can overflow before it passes n. Dividing n down never overflows.'],
+  traps: ['Returning only n / 5 rounded down. That misses the second 5 in 25, 50, 75 and the third in 125.', 'Building the factorial and counting zeroes. A 64-bit integer overflows after 20!, and a JavaScript number soon loses exact digits.', 'Multiplying a power of 5 upward (5, 25, 125 …) in a language with 32-bit integers. The power can overflow before it passes n. Dividing n down never overflows.'],
   follow: 'The reverse question (793) asks how many n give exactly k zeroes. The count never goes down as n grows, so a binary search on n works.',
   fn: 'trailingZeroes',
   code: [

@@ -272,7 +272,7 @@ What it cannot check, so a reviewer must: that the explanation is correct and cl
 
 - Three older labs remain as stand-alone pages (two pointers, sliding window, prefix sums), each with its own copy of the animation code and practice lists without progress sync. The other 15 lab files are redirects; their chooser and quiz are in `js/labs.js`.
 - The older animations' shown code was repaired by the "Listing fixes" block at the end of `js/algos.js` (a line replaced in place, helpers added after the last line). Change a listing there, not in the animation, and the check runs it on the presets.
-- `#selftest` was last run on 2026-12-26: 323 pages, 919 examples, 0 errors. Run it after any large change.
+- `#selftest` was last run on 2026-12-28: 331 pages, 995 examples, 0 errors. Run it after any large change.
 - The `key` and `recap` texts were written from each page's own idea and steps and re-read once by the same author. The check proves their form, not their meaning.
 - A few problems sit under a strategy that fits loosely (reviewers named 217 and 383). `STRAT` in `js/data.js` is the place to change that.
 - Interview mode judges the topic only, and its timer drifts when the tab is in the background.

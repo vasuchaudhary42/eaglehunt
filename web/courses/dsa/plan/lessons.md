@@ -1,7 +1,7 @@
 # Full lessons: the list
 
 The owner asked for a full lesson on every problem (2026-12-28), published once all are done.
-Done before this list: 66 (arrays and strings, two pointers, sliding window, prefix sums). On this list: 257.
+Done before this list: 66 (arrays and strings, two pointers, sliding window, prefix sums). On this list: 257, and 8 new problems (204, 227, 232, 240, 304, 516, 528, 863). All 265 were finished on 2026-12-28, so every problem of the course has a full lesson.
 How to write and review one: `lesson-brief.md`. One writer per lesson file, one reviewer per two files, a commit after each wave.
 A tick means: written, reviewed and checked.
 

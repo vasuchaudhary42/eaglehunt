@@ -25,7 +25,8 @@ aside a[aria-current="page"]{background:color-mix(in srgb,var(--p1) 12%,transpar
 aside .grp{font-size:13px;color:var(--muted);margin:14px 10px 4px;font-weight:700}
 aside .mini{display:block;height:4px;border-radius:2px;background:var(--soft);margin-top:4px;overflow:hidden}
 aside .mini i{display:block;height:100%;background:var(--good)}
-aside .cnt{float:right;color:var(--muted);font-size:13px}
+aside a:has(>.cnt){display:grid;grid-template-columns:minmax(0,1fr) auto;column-gap:10px;align-items:baseline}aside a>.mini{grid-column:1/-1}
+aside .cnt{color:var(--muted);font-size:13px;white-space:nowrap}aside .grp .cnt{float:right}
 .mobnav{display:none}
 @media (max-width:900px){.wrap{grid-template-columns:1fr}aside{display:none}.mobnav{display:block;margin:14px 0 0}.mobnav select{width:100%}}
 main{min-width:0;padding-top:10px}
@@ -59,9 +60,11 @@ details.tpl summary{cursor:pointer;color:var(--p1);font-size:14.5px;font-weight:
 pre.code{font-family:"JetBrains Mono",ui-monospace,Menlo,monospace;font-size:13px;background:var(--paper);border:1px solid var(--line);border-radius:10px;padding:10px 12px;overflow-x:auto;margin:8px 0 0;line-height:1.5}
 .kw{color:var(--kw);font-weight:600}.nm{color:var(--num)}
 .copy{position:absolute;right:8px;top:36px;font-size:12.5px;padding:2px 8px;background:var(--surface)}
+select{max-width:100%}
 .ptable{width:100%;border-collapse:collapse;font-size:15.5px;margin-top:8px}
 .ptable th,.ptable td{text-align:left;padding:8px 8px;border-bottom:1px solid var(--line);vertical-align:middle}
 .ptable th{font-size:13px;color:var(--muted)}
+@media(min-width:1000px){.ptable td.t{min-width:230px}}
 .ptable td.ck{width:34px;text-align:center}
 .ptable input[type=checkbox]{width:18px;height:18px;accent-color:var(--good);cursor:pointer}
 .ptable tr.done td.t a{color:var(--muted);text-decoration:line-through}
@@ -230,12 +233,7 @@ details.rev>a,details.quick>a{display:inline-block;margin:10px 0 4px;font-size:1
 .problem ul{margin:0 0 12px;padding-left:20px}
 .problem li{margin:4px 0;max-width:73ch}
 .problem h3{font-size:16px;margin:16px 0 6px}
-.ptable{display:grid;grid-template-columns:minmax(0,max-content) minmax(0,1fr);gap:8px 16px;margin:0}
-.ptable dt{overflow-wrap:anywhere}
-.ptable dt span{display:block;color:var(--muted);font-size:13.5px}
-.ptable dd{margin:0}
 .exwhy{margin:10px 0 0;font-size:15px}
-@media(max-width:560px){.ptable{grid-template-columns:minmax(0,1fr);gap:2px}.ptable dd{margin-bottom:8px}}
 .examples .lsvg,.lesson .lsvg{max-width:100%;height:auto}
 
 /* DSA problem page: jump bar, statement in two columns, drawn examples, solution in blocks */

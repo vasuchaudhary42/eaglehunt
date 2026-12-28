@@ -298,7 +298,7 @@ function viewTopic(id) {
   <h2>Traps and JavaScript notes</h2>
   <div class="card"><ul class="sig">${t.traps.map(x => `<li>${tip(esc(x))}</li>`).join('')}</ul></div>
   ${LABX[id] ? `<h2 id="quiz">Quick quiz</h2><p class="lede">${LABX[id].quiz.length} questions on the ideas of this topic. The order of the answers changes every time.</p><div class="card" id="qzBox"></div>` : ''}
-  ${ps.length ? `<h2>Problems (${ps.length})</h2><p class="lede">Sorted by priority, then by level. Tick “Solved” when you can solve it without help. Tick “Re-solved” after you solve it again from scratch, a week later.</p>${LEGEND}${table(ps, false)}` : ''}
+  ${ps.length ? `<h2>Problems (${ps.length})</h2><p class="lede">Sorted by priority, then by level. Tick “Solved” when you can solve it without help. Tick “Mastered” after you solve it again from scratch, a week later.</p>${LEGEND}${table(ps, false)}` : ''}
   <div class="filters" style="margin-top:24px">${prev ? `<a class="chip" href="#t-${prev}">Previous: ${esc(TOPIC[prev].n)}</a>` : ''}${next ? `<a class="chip primary" href="#t-${next}">Next: ${esc(TOPIC[next].n)}</a>` : ''}</div>`;
 }
 

@@ -153,7 +153,7 @@ DSA.problem({
   key: 'XOR all indexes and all values. Each present number meets its partner and disappears.',
   recap: ['Start with n: the indexes only go up to n − 1.', 'XOR each index and each value: into one number.', 'What stays: the missing number.'],
   cx: 'O(n) time: each index and each value is used once. O(1) space: one number holds everything.',
-  traps: ['Starting acc at 0. Then the number n from the range is never put in, and the answer is wrong whenever n is present.', 'Sorting first costs O(n log n) and is not needed.', 'Thinking index i must cancel with nums[i]. A value cancels with its equal index, wherever that index is.'],
+  traps: ['Starting acc at 0. Then the number n from the range is never put in, and the answer is always wrong: for [3, 0, 1] we get 1, not 2.', 'Sorting first costs O(n log n) and is not needed.', 'Thinking index i must cancel with nums[i]. A value cancels with its equal index, wherever that index is.'],
   follow: 'The sum version: n × (n + 1) / 2 minus the sum of the array. It is also O(n) and O(1). In languages with fixed-size integers the sum can overflow, and XOR cannot.',
   fn: 'missingNumber',
   code: [
@@ -305,7 +305,7 @@ DSA.problem({
   call: (f, d) => f(d.points),
   presets: [{ points: [[0, 0], [2, 1], [1, 2], [4, 2], [2, 4]] }, { points: [[1, 1], [3, 2], [5, 3], [4, 1], [2, 3], [1, 4]] }, { points: [[1, 3], [1, 0], [3, 0], [1, 1], [2, 0]] }],
   gen: () => { const n = 1 + Math.floor(Math.random() * 6), seen = new Set(), points = []; while (points.length < n) { const p = R(2, 0, 4); if (!seen.has(p.join())) { seen.add(p.join()); points.push(p); } } return { points }; },
-  tests: [[{ points: [[1, 1], [2, 2], [3, 3]] }, 3], [{ points: [[1, 1], [3, 2], [5, 3], [4, 1], [2, 3], [1, 4]] }, 4], [{ points: [[0, 0]] }, 1], [{ points: [[0, 0], [5, -7]] }, 2], [{ points: [[2, 0], [2, 5], [2, -3], [1, 1]] }, 3], [{ points: [[0, 0], [-1, -1], [1, 1], [2, 3]] }, 3], [{ points: [[0, 0], [4, 6], [-2, -3], [2, 3], [1, 1]] }, 4]],
+  tests: [[{ points: [[0, 0], [1, 1], [1, -1]] }, 2], [{ points: [[1, 1], [2, 2], [3, 3]] }, 3], [{ points: [[1, 1], [3, 2], [5, 3], [4, 1], [2, 3], [1, 4]] }, 4], [{ points: [[0, 0]] }, 1], [{ points: [[0, 0], [5, -7]] }, 2], [{ points: [[2, 0], [2, 5], [2, -3], [1, 1]] }, 3], [{ points: [[0, 0], [-1, -1], [1, 1], [2, 3]] }, 3], [{ points: [[0, 0], [4, 6], [-2, -3], [2, 3], [1, 1]] }, 4]],
   // Slow and independent: take every pair, then test every point with a cross product. No slopes, no map.
   brute: d => { const p = d.points, n = p.length; let best = Math.min(n, 1); for (let a = 0; a < n; a++) for (let b = a + 1; b < n; b++) { let c = 0; for (let k = 0; k < n; k++) if ((p[b][0] - p[a][0]) * (p[k][1] - p[a][1]) === (p[b][1] - p[a][1]) * (p[k][0] - p[a][0])) c++; best = Math.max(best, c); } return best; },
   run(d) {
