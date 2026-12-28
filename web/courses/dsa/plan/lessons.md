@@ -139,14 +139,14 @@ A tick means: written, reviewed and checked.
 ### Backtracking
 
 `bt-1.js`
-- [ ] 78. Subsets (Medium)
-- [ ] 46. Permutations (Medium)
-- [ ] 39. Combination Sum (Medium)
-- [ ] 90. Subsets II (Medium)
-- [ ] 47. Permutations II (Medium)
-- [ ] 77. Combinations (Medium)
-- [ ] 216. Combination Sum III (Medium)
-- [ ] 40. Combination Sum II (Medium)
+- [x] 78. Subsets (Medium)
+- [x] 46. Permutations (Medium)
+- [x] 39. Combination Sum (Medium)
+- [x] 90. Subsets II (Medium)
+- [x] 47. Permutations II (Medium)
+- [x] 77. Combinations (Medium)
+- [x] 216. Combination Sum III (Medium)
+- [x] 40. Combination Sum II (Medium)
 
 `bt-2.js`
 - [ ] 51. N Queens (Hard)
@@ -168,11 +168,11 @@ A tick means: written, reviewed and checked.
 - [x] 103. Binary Tree Zigzag Level Order Traversal (Medium)
 
 `tree-2.js`
-- [ ] 117. Populating Next Right Pointers in Each Node II (Hard)
-- [ ] 199. Binary Tree Right Side View (Medium)
-- [ ] 637. Average of Levels in Binary Tree (Easy)
-- [ ] 662. Maximum Width of Binary Tree (Medium)
-- [ ] 987. Vertical Order Traversal of a Binary Tree (Medium)
+- [x] 117. Populating Next Right Pointers in Each Node II (Hard)
+- [x] 199. Binary Tree Right Side View (Medium)
+- [x] 637. Average of Levels in Binary Tree (Easy)
+- [x] 662. Maximum Width of Binary Tree (Medium)
+- [x] 987. Vertical Order Traversal of a Binary Tree (Medium)
 
 `tree-3.js`
 - [ ] 1161. Maximum Level Sum of a Binary Tree (Medium)
