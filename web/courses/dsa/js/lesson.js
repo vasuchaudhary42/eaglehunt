@@ -48,7 +48,7 @@ const lnVal = (v, cls) => valueHTML(v, { grid: lnGrid() && Array.isArray(v) && v
 const lnInput = d => (LN.L.pic ? LN.L.pic(d).map(rPanel).join('') : (DSA.example(LN.a, d, LN.a.run(JSON.parse(JSON.stringify(d)))).raw || []).map(([n, v]) => `<div class="plab">${esc(n)}</div>${valueHTML(v, { grid: DSA.isGrid(n, v), idx: true })}`).join(''));
 const lnCode = (code, o = {}) => `<pre class="code lcode lncode">${code.map((l, i) => `<div class="cl ${o.on && o.on(i + 1) ? 'cur' : ''}"><i>${(o.from || 1) + i}</i><span>${hl(l) || ' '}</span></div>`).join('')}</pre>`;
 const lnTag = (l, t) => `<span class="ctag"><small>${l}</small>${esc(t)}</span>`;
-const big = n => (n >= 1e9 ? `${+(n / 1e9).toPrecision(3)} billion` : n >= 1e6 ? `${+(n / 1e6).toPrecision(3)} million` : Math.round(n).toLocaleString('en-US'));
+const big = n => (n >= 1e15 ? 'over a million billion' : n >= 1e9 ? `${+(n / 1e9).toPrecision(3)} billion` : n >= 1e6 ? `${+(n / 1e6).toPrecision(3)} million` : Math.round(n).toLocaleString('en-US'));
 
 const LNVIEW = {
   hand() {
