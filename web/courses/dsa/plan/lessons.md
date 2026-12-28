@@ -10,18 +10,18 @@ A tick means: written, reviewed and checked.
 ### Hash maps and sets
 
 `hash-1.js`
-- [ ] 1. Two Sum (Easy)
-- [ ] 49. Group Anagrams (Medium)
-- [ ] 128. Longest Consecutive Sequence (Medium)
-- [ ] 347. Top K Frequent Elements (Medium)
-- [ ] 380. Insert Delete GetRandom O(1) (Medium)
+- [x] 1. Two Sum (Easy)
+- [x] 49. Group Anagrams (Medium)
+- [x] 128. Longest Consecutive Sequence (Medium)
+- [x] 347. Top K Frequent Elements (Medium)
+- [x] 380. Insert Delete GetRandom O(1) (Medium)
 
 `hash-1b.js`
-- [ ] 219. Contains Duplicate II (Easy)
-- [ ] 242. Valid Anagram (Easy)
-- [ ] 2352. Equal Row and Column Pairs (Medium)
-- [ ] 217. Contains Duplicate (Easy)
-- [ ] 383. Ransom Note (Easy)
+- [x] 219. Contains Duplicate II (Easy)
+- [x] 242. Valid Anagram (Easy)
+- [x] 2352. Equal Row and Column Pairs (Medium)
+- [x] 217. Contains Duplicate (Easy)
+- [x] 383. Ransom Note (Easy)
 
 `hash-2.js`
 - [ ] 205. Isomorphic Strings (Easy)
