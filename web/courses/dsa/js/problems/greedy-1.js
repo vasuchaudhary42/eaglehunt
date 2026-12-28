@@ -92,7 +92,7 @@ DSA.problem({
   key: 'Give the smallest cookie that is big enough to the child who wants the least.',
   recap: ['Sort the children and the cookies: from small to large.', 'Cookie is big enough for the current child: give it, and go to the next child.', 'Cookie is too small: throw it away. It is too small for all others too.', 'Return the number of happy children: one for each cookie given.'],
   cx: 'O(n log n + m log m) time for the two sorts, then one walk over the cookies. O(1) extra space: only the index of the next child.',
-  traps: ['Sorting numbers with sort() and no compare function. JavaScript then sorts them as text, so 10 comes before 9.', 'Forgetting the check i < g.length. When every child is happy, g[i] is undefined.', 'Moving to the next child when the cookie is too small. The child stays; only the cookie is dropped.'],
+  traps: ['Sorting numbers with sort() and no compare function. JavaScript then sorts them as text, so 10 comes before 9.', 'Leaving out the check i < g.length. JavaScript forgives it, because comparing with undefined gives false. In Java or Python the program stops with an error.', 'Moving to the next child when the cookie is too small. The child stays; only the cookie is dropped.'],
   follow: 'The same answer comes from the other end: give the largest cookie to the greediest child it fits. Be ready to prove either one with a swap.',
 });
 DSA.problem({

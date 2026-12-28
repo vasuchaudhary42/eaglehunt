@@ -86,7 +86,7 @@ const FILES = {
   "courses/dsa/js/problems/graph-3.js": 'a8d8cc84d2205a3a',
   "courses/dsa/js/problems/graph-4.js": '7e6c22c823e79308',
   "courses/dsa/js/problems/graph-5.js": '027dc2a0da35ef24',
-  "courses/dsa/js/problems/greedy-1.js": '9032df6569007756',
+  "courses/dsa/js/problems/greedy-1.js": 'fba0abab3a03bf86',
   "courses/dsa/js/problems/greedy-2.js": '5d20c0ba5b15d7ce',
   "courses/dsa/js/problems/hash-1.js": 'fb7e4be9591274dd',
   "courses/dsa/js/problems/hash-2.js": '85676a93431fb78f',
