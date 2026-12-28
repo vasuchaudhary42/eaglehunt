@@ -93,7 +93,7 @@ const LNVIEW = {
     return `${work}<div class="filters"><button class="chip primary" type="button" id="lnRun" ${left || r === 'run' ? 'disabled' : ''}>Run my code</button><button class="chip" type="button" id="lnReset">Start again</button>${left ? `<span class="muted">${left} line${left > 1 ? 's' : ''} still open</span>` : ''}</div><div id="lnOut" aria-live="polite">${out}</div>`;
   },
   say() {
-    const L = LN.L, rows = L.ideas.map(x => [x.name, ...x.cx, x.fails ? ['no', 'Wrong'] : x.slow ? ['warn', 'Slow'] : ['warn', 'Extra memory']]).concat([[L.best.name, ...L.best.cx, ['ok', L.best.tag || 'Best']]]);
+    const L = LN.L, rows = L.ideas.map(x => [x.name, ...x.cx, x.fails ? ['no', 'Wrong'] : x.slow ? ['warn', 'Slow'] : ['warn', x.but ? 'Right, but ' + x.but : 'Extra memory']]).concat([[L.best.name, ...L.best.cx, ['ok', L.best.tag || 'Best']]]);
     return `<p class="lnlead">Say these sentences aloud. This is how you explain the answer in an interview.</p><ol class="lnsay">${L.say.map(x => `<li>${esc(x)}</li>`).join('')}</ol>
       <div class="tw"><table class="lntab"><thead><tr><th>Idea</th><th>Time</th><th>Space</th><th></th></tr></thead><tbody>${rows.map(([n, t, s, v]) => `<tr><td>${esc(n)}</td><td><code>${esc(t)}</code></td><td><code>${esc(s)}</code></td><td><span class="verdict ${v[0]}">${v[1]}</span></td></tr>`).join('')}</tbody></table></div>`;
   },
