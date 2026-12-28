@@ -248,12 +248,12 @@ A tick means: written, reviewed and checked.
 ### Graphs
 
 `graph-1.js`
-- [ ] 200. Number of Islands (Medium)
-- [ ] 130. Surrounded Regions (Medium)
-- [ ] 417. Pacific Atlantic Water Flow (Medium)
-- [ ] 695. Max Area of Island (Medium)
-- [ ] 127. Word Ladder (Hard)
-- [ ] 286. Walls And Gates (Medium)
+- [x] 200. Number of Islands (Medium)
+- [x] 130. Surrounded Regions (Medium)
+- [x] 417. Pacific Atlantic Water Flow (Medium)
+- [x] 695. Max Area of Island (Medium)
+- [x] 127. Word Ladder (Hard)
+- [x] 286. Walls And Gates (Medium)
 
 `graph-2.js`
 - [ ] 994. Rotting Oranges (Medium)
@@ -264,12 +264,12 @@ A tick means: written, reviewed and checked.
 - [ ] 1926. Nearest Exit from Entrance in Maze (Medium)
 
 `graph-3.js`
-- [ ] 210. Course Schedule II (Medium)
-- [ ] 743. Network Delay Time (Medium)
-- [ ] 207. Course Schedule (Medium)
-- [ ] 269. Alien Dictionary (Hard)
-- [ ] 778. Swim In Rising Water (Hard)
-- [ ] 787. Cheapest Flights Within K Stops (Medium)
+- [x] 210. Course Schedule II (Medium)
+- [x] 743. Network Delay Time (Medium)
+- [x] 207. Course Schedule (Medium)
+- [x] 269. Alien Dictionary (Hard)
+- [x] 778. Swim In Rising Water (Hard)
+- [x] 787. Cheapest Flights Within K Stops (Medium)
 
 ## Wave 4 (63 problems)
 
