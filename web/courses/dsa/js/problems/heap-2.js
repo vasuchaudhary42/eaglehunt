@@ -476,7 +476,7 @@ DSA.problem({
   call: (f, d) => f(d.costs, d.k, d.candidates),
   presets: [{ costs: [17, 12, 10, 2, 7, 2, 11, 20, 8], k: 3, candidates: 4 }, { costs: [1, 2, 4, 1], k: 3, candidates: 3 }, { costs: [3, 1, 3, 1], k: 2, candidates: 1 }],
   gen: () => { const n = 1 + Math.floor(Math.random() * 8); return { costs: R(n, 1, 9), k: 1 + Math.floor(Math.random() * n), candidates: 1 + Math.floor(Math.random() * Math.min(4, n)) }; },
-  tests: [[{ costs: [17, 12, 10, 2, 7, 2, 11, 20, 8], k: 3, candidates: 4 }, 11], [{ costs: [1, 2, 4, 1], k: 3, candidates: 3 }, 4], [{ costs: [5], k: 1, candidates: 1 }, 5], [{ costs: [3, 1, 3, 1], k: 2, candidates: 1 }, 4], [{ costs: [4, 9, 1, 8, 2], k: 5, candidates: 2 }, 24]],
+  tests: [[{ costs: [17, 12, 10, 2, 7, 2, 11, 20, 8], k: 3, candidates: 4 }, 11], [{ costs: [1, 2, 4, 1], k: 3, candidates: 3 }, 4], [{ costs: [5], k: 1, candidates: 1 }, 5], [{ costs: [3, 1, 3, 1], k: 2, candidates: 1 }, 4], [{ costs: [4, 9, 1, 8, 2], k: 5, candidates: 2 }, 24], [{ costs: [2, 1, 9, 2], k: 2, candidates: 1 }, 3]],
   // Slow and independent: keep the line of unhired workers and scan both ends in every round.
   brute: d => { const rest = d.costs.slice(); let total = 0; for (let h = 0; h < d.k; h++) { const m = rest.length; let best = -1; rest.forEach((c, p) => { if ((p < d.candidates || p >= m - d.candidates) && (best < 0 || c < rest[best])) best = p; }); total += rest[best]; rest.splice(best, 1); } return total; },
   run(d) {

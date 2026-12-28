@@ -228,22 +228,22 @@ A tick means: written, reviewed and checked.
 - [x] 373. Find K Pairs with Smallest Sums (Medium)
 
 `heap-2.js`
-- [ ] 1046. Last Stone Weight (Easy)
-- [ ] 502. IPO (Hard)
-- [ ] 621. Task Scheduler (Medium)
-- [ ] 767. Reorganize String (Medium)
-- [ ] 2336. Smallest Number in Infinite Set (Medium)
-- [ ] 2462. Total Cost to Hire K Workers (Medium)
+- [x] 1046. Last Stone Weight (Easy)
+- [x] 502. IPO (Hard)
+- [x] 621. Task Scheduler (Medium)
+- [x] 767. Reorganize String (Medium)
+- [x] 2336. Smallest Number in Infinite Set (Medium)
+- [x] 2462. Total Cost to Hire K Workers (Medium)
 
 ### Tries
 
 `trie-1.js`
-- [ ] 208. Implement Trie Prefix Tree (Medium)
-- [ ] 212. Word Search II (Hard)
-- [ ] 1268. Search Suggestions System (Medium)
-- [ ] 211. Design Add And Search Words Data Structure (Medium)
-- [ ] 648. Replace Words (Medium)
-- [ ] 421. Maximum XOR of Two Numbers in an Array (Medium)
+- [x] 208. Implement Trie Prefix Tree (Medium)
+- [x] 212. Word Search II (Hard)
+- [x] 1268. Search Suggestions System (Medium)
+- [x] 211. Design Add And Search Words Data Structure (Medium)
+- [x] 648. Replace Words (Medium)
+- [x] 421. Maximum XOR of Two Numbers in an Array (Medium)
 
 ### Graphs
 
