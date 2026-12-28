@@ -3,7 +3,7 @@
 // How many rounds a search needs when each round halves n places (and the answer may also be "after the last one").
 const halvings = n => Math.ceil(Math.log2(n + 1));
 // A sorted row with one more place at the end. Grey: too small. Second colour: from hi on. o: { mid, hit, no 'end' }.
-const range = (label, vals, lo, hi, o = {}) => A(label, vals.concat(['end']), {
+const range = (label, vals, lo, hi, o = {}) => A(label, vals.concat([o.last || 'end']), {
   cls: i => (o.hit === i ? 'hit' : o.mid === i ? 'on' : i < lo ? 'out' : i >= hi ? 'r2' : ''),
   ptrs: [{ n: 'lo', i: lo, c: 'p1' }, { n: 'hi', i: hi, c: 'p2' }].concat(o.mid === undefined ? [] : [{ n: 'mid', i: o.mid, c: 'p3' }]),
 });
@@ -149,7 +149,7 @@ DSA.lesson(34, {
   best: { name: 'Two border searches', cx: ['O(log n)', 'O(1)'], steps: n => 2 * halvings(n) },
   sizes: { of: 'equal values', n: [10, 1000, 100000] },
   see: () => [
-    { ask: { q: 'The middle of the range is index 7, and an 8 stands there. What do we know about the first 8?', right: 'It is here or further left', wrong: ['It is exactly here', 'It is one place further left'], show: [range('the target is 8', N34, 5, 9, { mid: 7 })] },
+    { ask: { q: 'The middle of the range is index 7, and an 8 stands there. What do we know about the first 8?', right: 'It is here or further left', wrong: ['It is exactly here', 'It is one place further left'], show: [range('the target is 8 (– is the end of the row)', N34, 5, 9, { mid: 7, last: '–' })] },
       note: 'A match is not the end of the search. We ask only: "is this value at least 8?" Every copy says yes. So hi moves to mid, the search goes on to the left, and it stops at the first yes: index 5.', panels: [run34('the first value that is at least 8', { ...from(0, 4, 'out'), 5: 'hit', ...from(6, 8, 'r2') }, [{ n: 'first', i: 5, c: 'p1' }])] },
     { ask: { q: 'Our search can only find the first value of some kind. Which first value shows us where the 8s end?', right: 'The first value larger than 8', wrong: ['The first value that is at least 8', 'The first value smaller than 8'] },
       note: 'The first larger value is the 10 at index 8. All 8s stand before it, with nothing between. So the last 8 is one place earlier: 8 − 1 = 7.', panels: [run34('the first value larger than 8', { ...from(0, 4, 'out'), ...from(5, 7, 'sel'), 8: 'hit' }, [{ n: 'last', i: 7, c: 'p2' }])] },
