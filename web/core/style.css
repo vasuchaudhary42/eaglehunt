@@ -66,6 +66,8 @@ select{max-width:100%}
 .ptable th{font-size:13px;color:var(--muted)}
 .ptable td.t{min-width:180px}@media(min-width:1200px){.ptable td.t{min-width:230px}}
 @media(max-width:560px){.ptable th,.ptable td{padding:8px 5px}}
+.planbar{display:grid;gap:6px;max-width:620px;margin:4px 0 12px;font-size:15px}.planbar b{color:var(--ink)}
+.pfill{display:block;height:8px;border-radius:4px;background:var(--soft);overflow:hidden}.pfill i{display:block;height:100%;background:var(--good)}
 .ptable .no{text-align:right;white-space:nowrap}.ptable td.no{color:var(--muted);font-size:14px;font-variant-numeric:tabular-nums}
 .ptable td.ck{width:34px;text-align:center}
 .ptable input[type=checkbox]{width:18px;height:18px;accent-color:var(--good);cursor:pointer}

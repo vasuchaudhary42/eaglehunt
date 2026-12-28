@@ -406,3 +406,15 @@ Added after a review of the whole set (2026-12-28). Each one teaches something t
 - [x] 204. Count Primes (Medium): the sieve
 
 Looked at and left out, because the idea is here already or interviews ask it rarely: 1249, 460, 378, 698 (set as a bit mask), 307 (Fenwick tree), 1192, 218, 862.
+
+## Added 2026-12-28 after the comparison with NeetCode 250 (6 problems)
+
+`new-3.js`
+- [ ] 706. Design HashMap (Easy)
+- [ ] 680. Valid Palindrome II (Easy)
+- [ ] 658. Find K Closest Elements (Medium)
+
+`new-4.js`
+- [ ] 310. Minimum Height Trees (Medium)
+- [ ] 877. Stone Game (Medium)
+- [ ] 895. Maximum Frequency Stack (Hard)

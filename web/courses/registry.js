@@ -6,10 +6,10 @@ const COURSES = [
   {
     id: 'dsa',
     title: 'Data structures and algorithms',
-    blurb: 'Coding interviews: 19 topics, 331 problems, each explained and animated step by step, with an interview mode.',
+    blurb: 'Coding interviews: 19 topics, 337 problems, each explained and animated step by step, with an interview mode.',
     path: 'courses/dsa/',
     colour: '#2f5fd0',
-    progress: { key: 'dsa.p', total: 331, done: v => Object.values(v || {}).filter(x => x && x.s).length, label: 'problems solved' },
+    progress: { key: 'dsa.p', total: 337, done: v => Object.values(v || {}).filter(x => x && x.s).length, label: 'problems solved' },
     // What core/sync.js keeps in step across devices. Filters, theme and other settings stay per device.
     sync: {
       // dsa.p: { slug: { s: solved, d: date solved, r: mastered, v: reviews passed, n: next review date, l: last review } }
@@ -154,6 +154,8 @@ const COURSES = [
       "js/problems/math-3.js",
       "js/problems/new-1.js",
       "js/problems/new-2.js",
+      "js/problems/new-3.js",
+      "js/problems/new-4.js",
       "js/problems/prefix-1.js",
       "js/problems/prefix-2.js",
       "js/problems/sort-1.js",
@@ -208,6 +210,8 @@ const COURSES = [
       "js/think/math-3.js",
       "js/think/new-1.js",
       "js/think/new-2.js",
+      "js/think/new-3.js",
+      "js/think/new-4.js",
       "js/think/prefix-1.js",
       "js/think/prefix-2.js",
       "js/think/sort-1.js",
