@@ -6,7 +6,7 @@ const FILES = {
   "index.html": '0e0838c26ed56591',
   "manifest.webmanifest": 'c30e5c8316992ee9',
   "courses/registry.js": '67855e6a5bc5db25',
-  "core/style.css": 'e7e5db7f21821e1d',
+  "core/style.css": '488853c0279308ce',
   "core/sync.js": '3242806fe9764230',
   "core/push.js": '115fccb258cb7d47',
   "core/review.js": '187f409d6cab0695',
