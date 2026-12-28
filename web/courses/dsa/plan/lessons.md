@@ -415,6 +415,6 @@ Looked at and left out, because the idea is here already or interviews ask it ra
 - [ ] 658. Find K Closest Elements (Medium)
 
 `new-4.js`
-- [ ] 310. Minimum Height Trees (Medium)
-- [ ] 877. Stone Game (Medium)
-- [ ] 895. Maximum Frequency Stack (Hard)
+- [x] 310. Minimum Height Trees (Medium)
+- [x] 877. Stone Game (Medium)
+- [x] 895. Maximum Frequency Stack (Hard)
