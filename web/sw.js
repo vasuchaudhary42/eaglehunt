@@ -5,7 +5,7 @@ const VERSION = 'eaglehunt-v50';
 const FILES = {
   "index.html": '0e0838c26ed56591',
   "manifest.webmanifest": 'c30e5c8316992ee9',
-  "courses/registry.js": '9b9bb84c2d14041d',
+  "courses/registry.js": '67eb9b11a2fd0768',
   "core/style.css": 'c7fd4df1e2ab7a8e',
   "core/sync.js": '3242806fe9764230',
   "core/push.js": '115fccb258cb7d47',

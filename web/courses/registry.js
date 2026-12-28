@@ -6,10 +6,10 @@ const COURSES = [
   {
     id: 'dsa',
     title: 'Data structures and algorithms',
-    blurb: 'Coding interviews: 19 topics, 323 problems, each explained and animated step by step, with an interview mode.',
+    blurb: 'Coding interviews: 19 topics, 331 problems, each explained and animated step by step, with an interview mode.',
     path: 'courses/dsa/',
     colour: '#2f5fd0',
-    progress: { key: 'dsa.p', total: 323, done: v => Object.values(v || {}).filter(x => x && x.s).length, label: 'problems solved' },
+    progress: { key: 'dsa.p', total: 331, done: v => Object.values(v || {}).filter(x => x && x.s).length, label: 'problems solved' },
     // What core/sync.js keeps in step across devices. Filters, theme and other settings stay per device.
     sync: {
       // dsa.p: { slug: { s: solved, d: date solved, r: mastered, v: reviews passed, n: next review date, l: last review } }

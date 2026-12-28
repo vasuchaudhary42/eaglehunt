@@ -39,7 +39,7 @@ If you replace any file, open `web/sw.js`, change `VERSION` (for example `eagleh
 |---|---|
 | `web/index.html` | Home: the courses and your progress in each |
 | `web/courses/registry.js` | The list of courses and the files each one serves |
-| `web/courses/dsa/` | The DSA course: 19 topics, a page and an animation for each of 323 problems, Interview mode |
+| `web/courses/dsa/` | The DSA course: 19 topics, a page and an animation for each of 331 problems, Interview mode |
 | `web/courses/python/` | The Python course: 21 chapters of notes in two tracks (the language for JS developers; Python for AI), with reviews and notes |
 | `web/courses/english/` | The English course: a 20-minute session a day for 24 weeks (story, sentence pattern, words, sound, a paragraph read aloud, writing, speaking), a Words tab (a word bank of about 1,240 words and phrases in eight lists, eight a day), long passages to read aloud, reference lists such as the verb forms, four short games, a Grammar tab (a 40-topic grammar syllabus with animations and practice: all 12 tenses, articles, prepositions, modals, voice, reported speech and more; and the course's own lessons) and a Write tab, both open at any time, a weekly talk with ChatGPT or Claude, and a word check for recordings |
 | `web/core/` | The shared look, fonts and icons |
