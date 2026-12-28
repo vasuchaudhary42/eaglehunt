@@ -356,11 +356,11 @@ A tick means: written, reviewed and checked.
 - [x] 152. Maximum Product Subarray (Medium)
 
 `dp-6.js`
-- [ ] 918. Maximum Sum Circular Subarray (Medium)
-- [ ] 139. Word Break (Medium)
-- [ ] 1235. Maximum Profit in Job Scheduling (Hard)
-- [ ] 5. Longest Palindromic Substring (Medium)
-- [ ] 647. Palindromic Substrings (Medium)
+- [x] 918. Maximum Sum Circular Subarray (Medium)
+- [x] 139. Word Break (Medium)
+- [x] 1235. Maximum Profit in Job Scheduling (Hard)
+- [x] 5. Longest Palindromic Substring (Medium)
+- [x] 647. Palindromic Substrings (Medium)
 
 ## Wave 5 (20 problems)
 
@@ -377,12 +377,12 @@ A tick means: written, reviewed and checked.
 - [ ] 7. Reverse Integer (Medium)
 
 `math-2.js`
-- [ ] 9. Palindrome Number (Easy)
-- [ ] 43. Multiply Strings (Medium)
-- [ ] 66. Plus One (Easy)
-- [ ] 67. Add Binary (Easy)
-- [ ] 137. Single Number II (Medium)
-- [ ] 190. Reverse Bits (Easy)
+- [x] 9. Palindrome Number (Easy)
+- [x] 43. Multiply Strings (Medium)
+- [x] 66. Plus One (Easy)
+- [x] 67. Add Binary (Easy)
+- [x] 137. Single Number II (Medium)
+- [x] 190. Reverse Bits (Easy)
 
 `math-3.js`
 - [ ] 371. Sum of Two Integers (Medium)
