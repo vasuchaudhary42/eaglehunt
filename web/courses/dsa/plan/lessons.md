@@ -323,21 +323,21 @@ A tick means: written, reviewed and checked.
 - [x] 213. House Robber II (Medium)
 
 `dp-2.js`
-- [ ] 322. Coin Change (Medium)
-- [ ] 300. Longest Increasing Subsequence (Medium)
-- [ ] 746. Min Cost Climbing Stairs (Easy)
-- [ ] 416. Partition Equal Subset Sum (Medium)
-- [ ] 494. Target Sum (Medium)
-- [ ] 518. Coin Change II (Medium)
-- [ ] 673. Number of Longest Increasing Subsequence (Medium)
+- [x] 322. Coin Change (Medium)
+- [x] 300. Longest Increasing Subsequence (Medium)
+- [x] 746. Min Cost Climbing Stairs (Easy)
+- [x] 416. Partition Equal Subset Sum (Medium)
+- [x] 494. Target Sum (Medium)
+- [x] 518. Coin Change II (Medium)
+- [x] 673. Number of Longest Increasing Subsequence (Medium)
 
 `dp-3.js`
-- [ ] 72. Edit Distance (Medium)
-- [ ] 1143. Longest Common Subsequence (Medium)
-- [ ] 10. Regular Expression Matching (Hard)
-- [ ] 97. Interleaving String (Medium)
-- [ ] 115. Distinct Subsequences (Hard)
-- [ ] 62. Unique Paths (Medium)
+- [x] 72. Edit Distance (Medium)
+- [x] 1143. Longest Common Subsequence (Medium)
+- [x] 10. Regular Expression Matching (Hard)
+- [x] 97. Interleaving String (Medium)
+- [x] 115. Distinct Subsequences (Hard)
+- [x] 62. Unique Paths (Medium)
 
 `dp-4.js`
 - [ ] 64. Minimum Path Sum (Medium)
