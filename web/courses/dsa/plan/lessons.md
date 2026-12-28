@@ -112,13 +112,13 @@ A tick means: written, reviewed and checked.
 ### Linked lists
 
 `ll-1.js`
-- [ ] 206. Reverse Linked List (Easy)
-- [ ] 21. Merge Two Sorted Lists (Easy)
-- [ ] 92. Reverse Linked List II (Medium)
-- [ ] 25. Reverse Nodes In K Group (Hard)
-- [ ] 2. Add Two Numbers (Medium)
-- [ ] 82. Remove Duplicates from Sorted List II (Medium)
-- [ ] 86. Partition List (Medium)
+- [x] 206. Reverse Linked List (Easy)
+- [x] 21. Merge Two Sorted Lists (Easy)
+- [x] 92. Reverse Linked List II (Medium)
+- [x] 25. Reverse Nodes In K Group (Hard)
+- [x] 2. Add Two Numbers (Medium)
+- [x] 82. Remove Duplicates from Sorted List II (Medium)
+- [x] 86. Partition List (Medium)
 
 `ll-2.js`
 - [ ] 19. Remove Nth Node From End of List (Medium)
@@ -159,13 +159,13 @@ A tick means: written, reviewed and checked.
 ### Trees
 
 `tree-1.js`
-- [ ] 543. Diameter of Binary Tree (Easy)
-- [ ] 98. Validate Binary Search Tree (Medium)
-- [ ] 102. Binary Tree Level Order Traversal (Medium)
-- [ ] 110. Balanced Binary Tree (Easy)
-- [ ] 124. Binary Tree Maximum Path Sum (Hard)
-- [ ] 1448. Count Good Nodes In Binary Tree (Medium)
-- [ ] 103. Binary Tree Zigzag Level Order Traversal (Medium)
+- [x] 543. Diameter of Binary Tree (Easy)
+- [x] 98. Validate Binary Search Tree (Medium)
+- [x] 102. Binary Tree Level Order Traversal (Medium)
+- [x] 110. Balanced Binary Tree (Easy)
+- [x] 124. Binary Tree Maximum Path Sum (Hard)
+- [x] 1448. Count Good Nodes In Binary Tree (Medium)
+- [x] 103. Binary Tree Zigzag Level Order Traversal (Medium)
 
 `tree-2.js`
 - [ ] 117. Populating Next Right Pointers in Each Node II (Hard)

@@ -58,6 +58,7 @@ DSA.problem({
 });
 DSA.problem({
   num: 98, anim: 'isbst',
+  tests: [[{ lv: [5, 5] }, false], [{ lv: [5, null, 5] }, false]],
   full: {
     text: [
       'You get the root of a binary tree. Decide whether it is a valid binary search tree. It is valid when these rules hold at every node:',
