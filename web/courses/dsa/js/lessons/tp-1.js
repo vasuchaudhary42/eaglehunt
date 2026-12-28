@@ -34,7 +34,7 @@ DSA.lesson(42, {
   best: { name: 'Two pointers', cx: ['O(n)', 'O(1)'], steps: n => n },
   sizes: { of: 'bars', n: [10, 1000, 20000] },
   see: () => [
-    { ask: { q: 'Look at the 0 at place 2. The highest bar on its left is 3, on its right 4. How high does the water stand?', right: '3, the lower side decides', wrong: ['4, the higher side decides', '7, both sides together'] },
+    { ask: { q: 'Look at the 0 at place 2. The highest bar on its left is 3, on its right 4. How high does the water stand?', right: '3, the lower side decides', wrong: ['4, the higher side decides', '7, both sides together'], show: [bars('look at place 2', [], [2])] },
       note: 'The water would run over the lower side, so it stands at height 3. The bar itself is 0 high, so it holds 3 units.', panels: [bars('water above one bar', [0, 0, 3], [2])] },
     { note: 'Now put one pointer at each end. We know only the bars at l and r. Everything between them is still unknown.', panels: [bars('l and r at the ends', [], [0, 6], lr(0, 6))] },
     { ask: { q: 'The bar at l is 3 high and the bar at r is 1 high. Which bar can we settle now?', right: 'The bar at r', wrong: ['The bar at l', 'None, the middle is unknown'] },

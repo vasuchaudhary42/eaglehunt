@@ -214,7 +214,7 @@ DSA.lesson(73, {
 
 - The page runs everything: the wrong answer of a first idea, and the code the learner builds (in `js/runner.js`, a Worker that is stopped after 3 seconds). `check.js` proves that a `fails` idea is wrong on its input, that `slow` and `extra` ideas are right on all inputs, that every wrong gap or order fails, and that each has a reason.
 - `learn` is the thread: each idea leaves one sentence that the next idea builds on. The last `learn` must lead to the key idea.
-- A question in `see` is shown over the picture **before** it, so the answer is not visible. Use `show` when that picture is not enough.
+- A question in `see` is shown over the picture **before** it, so the answer is not visible. Use `show` when that picture is not enough; a question on the first picture always needs it.
 - Pictures show one change each. Use the same example in `hand`, `see` and example 1 where it fits.
 - A first idea must be what a developer really writes first, not a silly version made to fail.
 - Extra panel: `WB(label, heights, water, { cls, ptrs })`, bars with water on top.

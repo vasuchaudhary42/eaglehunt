@@ -231,6 +231,7 @@ function lessonIssues(num, ctx, rPanel) {
   if (see.filter(f => f.ask).length < 2) out.push('lesson see needs at least 2 questions');
   see.forEach((f, i) => { T(`see[${i}].note`, f.note, 60); if (f.ask) { T(`see[${i}].ask.q`, f.ask.q, 40); if (!f.ask.right || !Array.isArray(f.ask.wrong) || f.ask.wrong.length !== 2 || new Set([f.ask.right, ...f.ask.wrong]).size < 3) out.push(`lesson see[${i}].ask needs right and 2 different wrong answers`); }
     if (!f.panels || !f.panels.length) out.push(`lesson see[${i}] has no picture`); else for (const pn of f.panels.concat((f.ask && f.ask.show) || [])) { const html = rPanel(pn); if (!html || /undefined|NaN/.test(html)) out.push(`lesson see[${i}]: the picture "${pn.label}" is broken`); } });
+  if (see[0].ask && !see[0].ask.show) out.push('lesson see[0]: a question on the first picture needs ask.show, else its own picture gives the answer away');
   const asks = see.filter(f => f.ask && Array.isArray(f.ask.wrong)).map(f => f.ask);
   if (asks.length > 1 && asks.every(q => String(q.right).length > Math.max(...q.wrong.map(w => String(w).length)))) out.push('lesson see: the right answer is the longest one in every question, so it can be guessed');
   const seen = new Set(); let to = 0;
