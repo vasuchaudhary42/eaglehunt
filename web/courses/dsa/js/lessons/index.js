@@ -10,6 +10,7 @@ DSA.LESSON_FILE = {
   217: 'hash-1b', 219: 'hash-1b', 242: 'hash-1b', 383: 'hash-1b', 2352: 'hash-1b',
   56: 'intervals-1', 228: 'intervals-1', 252: 'intervals-1', 435: 'intervals-1', 1288: 'intervals-1',
   57: 'intervals-2', 253: 'intervals-2', 452: 'intervals-2', 986: 'intervals-2', 1851: 'intervals-2',
+  138: 'll-3', 143: 'll-3', 146: 'll-3', 148: 'll-3', 234: 'll-3', 2130: 'll-3',
   303: 'prefix-1', 525: 'prefix-1', 724: 'prefix-1', 1732: 'prefix-1',
   238: 'prefix-2', 560: 'prefix-2', 974: 'prefix-2', 1094: 'prefix-2',
   164: 'sort-1', 179: 'sort-1', 274: 'sort-1', 451: 'sort-1', 912: 'sort-1',

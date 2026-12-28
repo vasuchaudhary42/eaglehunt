@@ -129,12 +129,12 @@ A tick means: written, reviewed and checked.
 - [ ] 61. Rotate List (Medium)
 
 `ll-3.js`
-- [ ] 143. Reorder List (Medium)
-- [ ] 234. Palindrome Linked List (Easy)
-- [ ] 2130. Maximum Twin Sum of a Linked List (Medium)
-- [ ] 138. Copy List With Random Pointer (Medium)
-- [ ] 146. LRU Cache (Medium)
-- [ ] 148. Sort List (Medium)
+- [x] 143. Reorder List (Medium)
+- [x] 234. Palindrome Linked List (Easy)
+- [x] 2130. Maximum Twin Sum of a Linked List (Medium)
+- [x] 138. Copy List With Random Pointer (Medium)
+- [x] 146. LRU Cache (Medium)
+- [x] 148. Sort List (Medium)
 
 ### Backtracking
 

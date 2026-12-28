@@ -69,6 +69,7 @@ const COURSES = [
       "js/lessons/hash-1b.js",
       "js/lessons/intervals-1.js",
       "js/lessons/intervals-2.js",
+      "js/lessons/ll-3.js",
       "js/lessons/prefix-1.js",
       "js/lessons/prefix-2.js",
       "js/lessons/sort-1.js",
