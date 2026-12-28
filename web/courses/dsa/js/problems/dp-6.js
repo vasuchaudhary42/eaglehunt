@@ -340,7 +340,7 @@ DSA.problem({
   key: 'Grow from every middle and count each step that works.',
   recap: ['Try every middle: one letter, and also the gap between two letters.', 'Both ends are equal: count one palindrome and grow by one.', 'Letters differ or the text ends: go to the next middle.'],
   cx: 'O(n²) time: 2n − 1 centres, and each grows at most n steps. O(1) space: only two ends and a counter.',
-  traps: ['Using only the n letter centres. Palindromes of even length such as "aa" are then missed.', 'Counting different palindromes with a set. The question counts positions, so "aaa" gives 6, not 3.', 'Testing s[l] === s[r] before the range checks. With l = −1 both sides can be undefined and the loop goes on.'],
+  traps: ['Using only the n letter centres. Palindromes of even length such as "aa" are then missed.', 'Counting different palindromes with a set. The question counts positions, so "aaa" gives 6, not 3.', 'Leaving out the range checks. Outside the string both sides are undefined, so they are equal and the loop never ends.'],
   follow: 'Longest Palindromic Substring (5) uses the same growth and keeps the longest piece. The table dp[i][j] also counts them in O(n²), but it needs O(n²) space.',
   fn: 'countSubstrings',
   code: [

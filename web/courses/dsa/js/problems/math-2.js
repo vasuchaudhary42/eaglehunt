@@ -384,7 +384,7 @@ DSA.problem({
   key: 'Take bits from the right end of the number and push them into the result.',
   recap: ['Start with 0: repeat exactly 32 times.', 'Shift the result left: this makes a free place at the end.', 'Copy the last bit of the number there: then shift the number right.', 'At the end: read the result as a number without a sign.'],
   cx: 'O(1) time: always 32 rounds, whatever n is. O(1) space: only the result.',
-  traps: ['Stopping when n becomes 0. The bits already in res have not reached their final places; the loop must run 32 times.', 'Returning res directly in JavaScript. Bit operators give signed 32-bit values, so a set top bit shows as a negative number; use >>> 0.', 'Using >> on n. For a value with the top bit set it copies the sign bit in. Use >>>.'],
+  traps: ['Stopping when n becomes 0. The bits already in res have not reached their final places; the loop must run 32 times.', 'Returning res directly in JavaScript. Bit operators give signed 32-bit values, so a set top bit shows as a negative number; use >>> 0.', 'Waiting for n to become 0 with >>. If the top bit is set, >> copies it in again and again, so n never becomes 0. Use >>> and count 32 rounds.'],
   follow: 'If the function is called many times: reverse each of the 256 byte values once, store them in a table, and build the answer from four lookups. Another way swaps halves, then quarters, with masks.',
   fn: 'reverseBits',
   code: [
