@@ -285,12 +285,12 @@ A tick means: written, reviewed and checked.
 - [ ] 261. Graph Valid Tree (Medium)
 
 `graph-5.js`
-- [ ] 133. Clone Graph (Medium)
-- [ ] 332. Reconstruct Itinerary (Hard)
-- [ ] 1584. Min Cost to Connect All Points (Medium)
-- [ ] 399. Evaluate Division (Medium)
-- [ ] 841. Keys and Rooms (Medium)
-- [ ] 1466. Reorder Routes to Make All Paths Lead to the City Zero (Medium)
+- [x] 133. Clone Graph (Medium)
+- [x] 332. Reconstruct Itinerary (Hard)
+- [x] 1584. Min Cost to Connect All Points (Medium)
+- [x] 399. Evaluate Division (Medium)
+- [x] 841. Keys and Rooms (Medium)
+- [x] 1466. Reorder Routes to Make All Paths Lead to the City Zero (Medium)
 
 ### Greedy
 
@@ -314,13 +314,13 @@ A tick means: written, reviewed and checked.
 ### Dynamic programming
 
 `dp-1.js`
-- [ ] 198. House Robber (Medium)
-- [ ] 790. Domino and Tromino Tiling (Medium)
-- [ ] 983. Minimum Cost For Tickets (Medium)
-- [ ] 1137. N-th Tribonacci Number (Easy)
-- [ ] 70. Climbing Stairs (Easy)
-- [ ] 91. Decode Ways (Medium)
-- [ ] 213. House Robber II (Medium)
+- [x] 198. House Robber (Medium)
+- [x] 790. Domino and Tromino Tiling (Medium)
+- [x] 983. Minimum Cost For Tickets (Medium)
+- [x] 1137. N-th Tribonacci Number (Easy)
+- [x] 70. Climbing Stairs (Easy)
+- [x] 91. Decode Ways (Medium)
+- [x] 213. House Robber II (Medium)
 
 `dp-2.js`
 - [ ] 322. Coin Change (Medium)
