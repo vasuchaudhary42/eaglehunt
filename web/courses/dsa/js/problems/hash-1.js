@@ -121,7 +121,7 @@ DSA.problem({
   key: 'A value cannot appear more than n times, so use the count as a place in an array.',
   recap: ['Count every value: use a map.', 'Make buckets by count: bucket 3 holds the values that appear 3 times.', 'Read from the highest bucket down: collect values until you have k.'],
   cx: 'O(n) time: one pass to count and one walk over n buckets, no sorting. O(n) space for the map and the buckets.',
-  traps: ['Making only n buckets. A value that fills the whole array needs index n.', 'Indexing buckets by value instead of by count. Values can be huge or negative; counts cannot.', 'Taking a whole bucket can give more than k values when counts tie. Cut the answer to k at the end.'],
+  traps: ['Making only n buckets. A value that fills the whole array needs index n.', 'Indexing buckets by value instead of by count. A value can be negative, and it says nothing about how often it appears.', 'Keeping one value per bucket. Two values can have the same count, so each bucket must be a list.'],
   follow: 'The other standard answer also counts first, then keeps a min-heap with the k best counts: O(n log k). It needs no n + 1 buckets.',
 });
 DSA.problem({

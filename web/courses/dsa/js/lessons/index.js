@@ -6,6 +6,8 @@ DSA.LESSON_FILE = {
   13: 'arrays-1c', 28: 'arrays-1c', 58: 'arrays-1c', 151: 'arrays-1c', 448: 'arrays-1c',
   6: 'arrays-2', 14: 'arrays-2', 41: 'arrays-2', 289: 'arrays-2', 1431: 'arrays-2',
   12: 'arrays-3', 68: 'arrays-3', 271: 'arrays-3', 1071: 'arrays-3',
+  56: 'intervals-1', 228: 'intervals-1', 252: 'intervals-1', 435: 'intervals-1', 1288: 'intervals-1',
+  57: 'intervals-2', 253: 'intervals-2', 452: 'intervals-2', 986: 'intervals-2', 1851: 'intervals-2',
   303: 'prefix-1', 525: 'prefix-1', 724: 'prefix-1', 1732: 'prefix-1',
   238: 'prefix-2', 560: 'prefix-2', 974: 'prefix-2', 1094: 'prefix-2',
   3: 'sw-1', 76: 'sw-1', 424: 'sw-1', 713: 'sw-1', 1004: 'sw-1', 1493: 'sw-1',

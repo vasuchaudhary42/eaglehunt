@@ -20,6 +20,7 @@ The reader is a working developer who reads English as a second language. After 
 ## What reviewers had to fix in the first 66 lessons. Do not repeat it
 - A `why` of a wrong gap line that was false or did not name the real failure. Run the wrong line, look at what it gives, then write the reason.
 - A question whose answer was visible in the picture on screen, was the only sensible form ("no" against two "yes"), or had two answers that can be defended.
+- A yes/no question with one "No" against two "Yes" (or the reverse). The check refuses it. Ask for the reason or the result instead.
 - A word, pointer or counter that appears in a picture before it was explained. Show each variable of the code in the pictures from the first moment it matters, with the same name as in the code.
 - A step taken as known ("a piece is one total minus an earlier one"). If the method stands on it, it gets its own picture.
 - An example that never reaches the hard case. Choose the input of the pictures so that the hard case happens; when it is not example 1, say so in the label.

@@ -67,18 +67,18 @@ A tick means: written, reviewed and checked.
 ### Intervals
 
 `intervals-1.js`
-- [ ] 56. Merge Intervals (Medium)
-- [ ] 435. Non Overlapping Intervals (Medium)
-- [ ] 228. Summary Ranges (Easy)
-- [ ] 252. Meeting Rooms (Easy)
-- [ ] 1288. Remove Covered Intervals (Medium)
+- [x] 56. Merge Intervals (Medium)
+- [x] 435. Non Overlapping Intervals (Medium)
+- [x] 228. Summary Ranges (Easy)
+- [x] 252. Meeting Rooms (Easy)
+- [x] 1288. Remove Covered Intervals (Medium)
 
 `intervals-2.js`
-- [ ] 253. Meeting Rooms II (Medium)
-- [ ] 57. Insert Interval (Medium)
-- [ ] 452. Minimum Number of Arrows to Burst Balloons (Medium)
-- [ ] 986. Interval List Intersections (Medium)
-- [ ] 1851. Minimum Interval to Include Each Query (Hard)
+- [x] 253. Meeting Rooms II (Medium)
+- [x] 57. Insert Interval (Medium)
+- [x] 452. Minimum Number of Arrows to Burst Balloons (Medium)
+- [x] 986. Interval List Intersections (Medium)
+- [x] 1851. Minimum Interval to Include Each Query (Hard)
 
 ### Stacks, queues and monotonic structures
 
