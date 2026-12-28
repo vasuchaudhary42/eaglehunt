@@ -400,9 +400,9 @@ Added after a review of the whole set (2026-12-28). Each one teaches something t
 - [ ] 240. Search a 2D Matrix II (Medium): start in a corner, rule out a row or a column with one look
 - [ ] 227. Basic Calculator II (Medium): multiply and divide before plus and minus (224 has only plus, minus and brackets)
 - [ ] 232. Implement Queue using Stacks (Easy): why one slow step can still be O(1) on average
-- [ ] 863. All Nodes Distance K in Binary Tree (Medium): walk a tree as a graph, also up to the parent
-- [ ] 516. Longest Palindromic Subsequence (Medium): DP over ranges on an easy case, before 312
-- [ ] 528. Random Pick with Weight (Medium): prefix sums and binary search together, and a random choice
-- [ ] 204. Count Primes (Medium): the sieve
+- [x] 863. All Nodes Distance K in Binary Tree (Medium): walk a tree as a graph, also up to the parent
+- [x] 516. Longest Palindromic Subsequence (Medium): DP over ranges on an easy case, before 312
+- [x] 528. Random Pick with Weight (Medium): prefix sums and binary search together, and a random choice
+- [x] 204. Count Primes (Medium): the sieve
 
 Looked at and left out, because the idea is here already or interviews ask it rarely: 1249, 460, 378, 698 (set as a bit mask), 307 (Fenwick tree), 1192, 218, 862.
