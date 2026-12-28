@@ -127,7 +127,7 @@ const FILES = {
   "courses/dsa/js/problems/sort-1.js": '78d9eddbfaacbd8d',
   "courses/dsa/js/problems/stack-1.js": '9f5f10ac7fbab377',
   "courses/dsa/js/problems/stack-2.js": 'bc26791b6f156f00',
-  "courses/dsa/js/problems/stack-3.js": 'd1be7ff64e72255c',
+  "courses/dsa/js/problems/stack-3.js": '52578b0747c73210',
   "courses/dsa/js/problems/sw-1.js": 'd36836ec2942df0d',
   "courses/dsa/js/problems/sw-2.js": '41b9037e13e8bb6a',
   "courses/dsa/js/problems/sw-3.js": '80b52c5af0f5b787',

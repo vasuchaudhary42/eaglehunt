@@ -199,6 +199,7 @@ DSA.problem({
   tests: [
     [{ init: [], ops: [['push', -2], ['push', 0], ['push', -3], ['getMin'], ['pop'], ['top'], ['getMin']] }, [null, null, null, -3, null, 0, -2]],
     [{ init: [], ops: [['push', 4], ['top'], ['getMin']] }, [null, 4, 4]],
+    [{ init: [], ops: [['push', 1], ['push', 5], ['push', 3], ['getMin']] }, [null, null, null, 1]],
     [{ init: [], ops: [['push', 2], ['push', 2], ['pop'], ['getMin'], ['pop'], ['push', 9], ['getMin']] }, [null, null, null, 2, null, null, 9]],
     [{ init: [], ops: [] }, []],
   ],
