@@ -121,12 +121,12 @@ A tick means: written, reviewed and checked.
 - [x] 86. Partition List (Medium)
 
 `ll-2.js`
-- [ ] 19. Remove Nth Node From End of List (Medium)
-- [ ] 328. Odd Even Linked List (Medium)
-- [ ] 160. Intersection of Two Linked Lists (Easy)
-- [ ] 2095. Delete the Middle Node of a Linked List (Medium)
-- [ ] 141. Linked List Cycle (Easy)
-- [ ] 61. Rotate List (Medium)
+- [x] 19. Remove Nth Node From End of List (Medium)
+- [x] 328. Odd Even Linked List (Medium)
+- [x] 160. Intersection of Two Linked Lists (Easy)
+- [x] 2095. Delete the Middle Node of a Linked List (Medium)
+- [x] 141. Linked List Cycle (Easy)
+- [x] 61. Rotate List (Medium)
 
 `ll-3.js`
 - [x] 143. Reorder List (Medium)
@@ -149,12 +149,12 @@ A tick means: written, reviewed and checked.
 - [x] 40. Combination Sum II (Medium)
 
 `bt-2.js`
-- [ ] 51. N Queens (Hard)
-- [ ] 22. Generate Parentheses (Medium)
-- [ ] 52. N-Queens II (Hard)
-- [ ] 79. Word Search (Medium)
-- [ ] 131. Palindrome Partitioning (Medium)
-- [ ] 17. Letter Combinations of a Phone Number (Medium)
+- [x] 51. N Queens (Hard)
+- [x] 22. Generate Parentheses (Medium)
+- [x] 52. N-Queens II (Hard)
+- [x] 79. Word Search (Medium)
+- [x] 131. Palindrome Partitioning (Medium)
+- [x] 17. Letter Combinations of a Phone Number (Medium)
 
 ### Trees
 
