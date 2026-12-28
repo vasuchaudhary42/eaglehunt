@@ -196,36 +196,36 @@ A tick means: written, reviewed and checked.
 - [x] 108. Convert Sorted Array to Binary Search Tree (Easy)
 
 `tree-5.js`
-- [ ] 222. Count Complete Tree Nodes (Medium)
-- [ ] 226. Invert Binary Tree (Easy)
-- [ ] 427. Construct Quad Tree (Medium)
-- [ ] 572. Subtree of Another Tree (Easy)
-- [ ] 872. Leaf-Similar Trees (Easy)
-- [ ] 337. House Robber III (Medium)
+- [x] 222. Count Complete Tree Nodes (Medium)
+- [x] 226. Invert Binary Tree (Easy)
+- [x] 427. Construct Quad Tree (Medium)
+- [x] 572. Subtree of Another Tree (Easy)
+- [x] 872. Leaf-Similar Trees (Easy)
+- [x] 337. House Robber III (Medium)
 
 `tree-6.js`
-- [ ] 1372. Longest ZigZag Path in a Binary Tree (Medium)
-- [ ] 114. Flatten Binary Tree to Linked List (Medium)
-- [ ] 112. Path Sum (Easy)
-- [ ] 129. Sum Root to Leaf Numbers (Medium)
-- [ ] 437. Path Sum III (Medium)
-- [ ] 450. Delete Node in a BST (Medium)
-- [ ] 700. Search in a Binary Search Tree (Easy)
+- [x] 1372. Longest ZigZag Path in a Binary Tree (Medium)
+- [x] 114. Flatten Binary Tree to Linked List (Medium)
+- [x] 112. Path Sum (Easy)
+- [x] 129. Sum Root to Leaf Numbers (Medium)
+- [x] 437. Path Sum III (Medium)
+- [x] 450. Delete Node in a BST (Medium)
+- [x] 700. Search in a Binary Search Tree (Easy)
 
 ### Heaps
 
 `heap-1.js`
-- [ ] 215. Kth Largest Element In An Array (Medium)
-- [ ] 703. Kth Largest Element In a Stream (Easy)
-- [ ] 295. Find Median From Data Stream (Hard)
-- [ ] 23. Merge K Sorted Lists (Hard)
-- [ ] 973. K Closest Points to Origin (Medium)
+- [x] 215. Kth Largest Element In An Array (Medium)
+- [x] 703. Kth Largest Element In a Stream (Easy)
+- [x] 295. Find Median From Data Stream (Hard)
+- [x] 23. Merge K Sorted Lists (Hard)
+- [x] 973. K Closest Points to Origin (Medium)
 
 `heap-1b.js`
-- [ ] 1642. Furthest Building You Can Reach (Medium)
-- [ ] 2542. Maximum Subsequence Score (Medium)
-- [ ] 355. Design Twitter (Medium)
-- [ ] 373. Find K Pairs with Smallest Sums (Medium)
+- [x] 1642. Furthest Building You Can Reach (Medium)
+- [x] 2542. Maximum Subsequence Score (Medium)
+- [x] 355. Design Twitter (Medium)
+- [x] 373. Find K Pairs with Smallest Sums (Medium)
 
 `heap-2.js`
 - [ ] 1046. Last Stone Weight (Easy)

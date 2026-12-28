@@ -14,6 +14,8 @@ DSA.LESSON_FILE = {
   1: 'hash-1', 49: 'hash-1', 128: 'hash-1', 347: 'hash-1', 380: 'hash-1',
   217: 'hash-1b', 219: 'hash-1b', 242: 'hash-1b', 383: 'hash-1b', 2352: 'hash-1b',
   36: 'hash-2', 205: 'hash-2', 290: 'hash-2', 1207: 'hash-2', 1657: 'hash-2', 2215: 'hash-2',
+  23: 'heap-1', 215: 'heap-1', 295: 'heap-1', 703: 'heap-1', 973: 'heap-1',
+  355: 'heap-1b', 373: 'heap-1b', 1642: 'heap-1b', 2542: 'heap-1b',
   56: 'intervals-1', 228: 'intervals-1', 252: 'intervals-1', 435: 'intervals-1', 1288: 'intervals-1',
   57: 'intervals-2', 253: 'intervals-2', 452: 'intervals-2', 986: 'intervals-2', 1851: 'intervals-2',
   2: 'll-1', 21: 'll-1', 25: 'll-1', 82: 'll-1', 86: 'll-1', 92: 'll-1', 206: 'll-1',
@@ -37,4 +39,6 @@ DSA.LESSON_FILE = {
   117: 'tree-2', 199: 'tree-2', 637: 'tree-2', 662: 'tree-2', 987: 'tree-2',
   105: 'tree-3', 106: 'tree-3', 173: 'tree-3', 230: 'tree-3', 235: 'tree-3', 236: 'tree-3', 530: 'tree-3', 1161: 'tree-3',
   100: 'tree-4', 101: 'tree-4', 104: 'tree-4', 108: 'tree-4', 297: 'tree-4',
+  222: 'tree-5', 226: 'tree-5', 337: 'tree-5', 427: 'tree-5', 572: 'tree-5', 872: 'tree-5',
+  112: 'tree-6', 114: 'tree-6', 129: 'tree-6', 437: 'tree-6', 450: 'tree-6', 700: 'tree-6', 1372: 'tree-6',
 };
