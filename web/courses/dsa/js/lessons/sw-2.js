@@ -17,7 +17,6 @@ DSA.lesson(567, {
     why: 'At index 3 of s2 stands "ba". It has one a and one b, just like "ab". One such piece is enough, so the answer is true.',
     wrong: [
       [false, 'This looks only for "ab" itself. The letters may come in any order, so "ba" counts too.'],
-      [3, 'The piece does start at index 3. But the task asks only if there is one, so the output is true or false.'],
     ],
   },
   ideas: [
@@ -39,7 +38,7 @@ DSA.lesson(567, {
   best: { name: 'Count the equal letters', cx: ['O(n)', 'O(1)'], steps: n => 2 * n },
   sizes: { of: 'letters in s2', n: [10, 1000, 10000] },
   see: () => [
-    { note: 'The first window is "ei". Four letters differ: a and b are missing, e and i are too many. The other 22 letters are equal. Most of them are 0 in both rows. So matches starts at 22.', panels: perm('ab', 'eidbaooo', 0, 1, L1) },
+    { note: 's1 is "ab" and the first window is "ei". Four letters differ: a and b are missing, e and i are too many. The other 22 letters are equal. Most of them are 0 in both rows. We call the number of equal letters matches. It starts at 22.', panels: perm('ab', 'eidbaooo', 0, 1, L1) },
     { ask: { q: 'The window moves by one: d enters and e leaves. What happens to matches?', right: 'One pair breaks and one is repaired, so it stays 22', wrong: ['It goes up, because one wrong letter left the window', 'We must compare all 26 pairs again to know'] },
       note: 'd was equal at 0 and is now 1, so that pair breaks: 21. e falls back to 0, so its pair is equal again: 22. The other counts did not move.', panels: perm('ab', 'eidbaooo', 1, 2, L1) },
     { note: 'b enters and i leaves. Both pairs become equal, so matches goes up by two, to 24. Only a and d still differ.', panels: perm('ab', 'eidbaooo', 2, 3, L1) },
@@ -61,7 +60,7 @@ DSA.lesson(567, {
     gaps: [
       { line: 13, q: 'Which letters enter and leave?', wrong: ['const add = s2.charCodeAt(i) - A, drop = s2.charCodeAt(i - k + 1) - A;'], why: ['The window covers i − k to i − 1 before the move. Its first letter stands at i − k.'] },
       { line: 16, q: 'A letter came in and its pair is not equal. When does matches fall?', wrong: ['else matches--;', 'else if (have[add] > want[add]) matches--;'], why: ['The pair may have been unequal before too. Then there is no match to take away.', 'A second or third extra copy lowers matches again, but the pair can break only once.'] },
-      { line: 19, q: 'A letter left and its pair is not equal. When does matches fall?', wrong: ['else matches--;', 'else if (have[drop] === want[drop] + 1) matches--;'], why: ['If the pair was already unequal, nothing is lost by this step.', 'The count goes down here. One above the goal means that it was two above before, so it was never equal.'] },
+      { line: 19, q: 'A letter left and its pair is not equal. When does matches fall?', wrong: ['else matches--;', 'else if (have[drop] === want[drop] + 1) matches--;'], why: ['If the pair was already unequal, nothing is lost by this step.', 'The count goes down here. One above the goal means that it was two above just before. That pair was not equal, so nothing breaks.'] },
       { line: 21, q: 'What do we return after the loop?', wrong: ['return false;'], why: ['The last window was completed in the last round, and nobody has checked it yet.'] },
     ],
   },
@@ -100,14 +99,14 @@ DSA.lesson(209, {
   see: () => [
     { ask: { q: 'From index 0 we first reach 7 at index 3, with length 4. Can a later end give this start a shorter piece?', right: 'No, a later end only makes it longer', wrong: ['Yes, if the next values are large', 'Yes, if the sum then becomes exactly 7'], show: win(0, 3) },
       note: 'So the start at index 0 is finished with length 4. Its value 2 leaves the window and never comes back. The sum falls to 6.', panels: win(1, 3) },
-    { ask: { q: 'The new start is index 1. Must right go back and try the ends 1 and 2 for it?', right: 'No, those pieces are below 7', wrong: ['Yes, a new start needs all its ends', 'Yes, but only if the sum is below 7'] },
+    { ask: { q: 'The new start is index 1. Must right go back and try the ends 1 and 2 for it?', right: 'No, those pieces are below 7', wrong: ['Yes, a new start needs all its ends', 'Yes, one of them may give a length below 4'] },
       note: 'With the extra 2 in front, the ends 1 and 2 gave only 5 and 6. Without the 2 they give even less, because all values are positive. So right only goes forward. It takes in the 4.', panels: win(1, 4) },
     { note: 'The sum 10 is enough, so this piece of length 4 is noted. Then 3 leaves. The sum is 7, and that is still enough.', panels: win(2, 4) },
     { ask: { q: 'We just removed one value, and 1 + 2 + 4 still reaches 7. What comes next?', right: 'Note length 3 and remove one more', wrong: ['Take in the next value on the right', 'Stop, because the sum is exactly 7'] },
       note: 'One new value on the right can allow several steps on the left. We shrink until the sum is below 7. Now it is 6, and the best length is 3.', panels: win(3, 4) },
     { note: 'The last value 3 comes in and the sum is 9. The length is 3 again. Then 2 leaves, and 4 + 3 is still 7. The best length is now 2.', panels: win(4, 5) },
     { ask: { q: 'The shrinking loop stands inside the loop over right. How many values can it remove in the whole run, for 6 values?', right: '6 at most', wrong: ['36 at most, 6 in each round', '21 at most, one for each possible piece'] },
-      note: 'A value enters once and leaves at most once. Here 6 values entered and 5 left. That makes 11 steps, not 6 × 6. The time is O(n).', panels: [A('steps over each value: entered + left', [2, 2, 2, 2, 2, 1], { cls: i => (i < 5 ? 'pre' : 'sel') })] },
+      note: 'A value enters once and leaves at most once. Here 6 values entered. 5 left, because the 4 also goes out after length 2 is noted. That makes 11 steps, not 6 × 6. The time is O(n).', panels: [A('steps over each value: entered + left', [2, 2, 2, 2, 2, 1], { cls: i => (i < 5 ? 'pre' : 'sel') })] },
   ],
   parts: [
     { name: 'Set up', lines: [2, 2], what: 'An empty window with sum 0, and no best length yet.', why: 'Infinity is larger than any real length, so the first good window always replaces it.' },
@@ -134,7 +133,7 @@ DSA.lesson(209, {
 const T30 = 'barfoothefoobarman';
 const cuts = (label, cls = () => '') => G(label, [0, 1, 2].map(c => Array.from({ length: 6 }, (_, j) => { const w = T30.slice(c + 3 * j, c + 3 * j + 3); return w.length === 3 ? { v: w, c: cls(c, j) } : { v: '', c: 'out' }; })), { rh: ['from 0', 'from 1', 'from 2'] });
 const pieces = (label, vals, from, to, words, extra) => [row(label, vals, from, to, [], extra), G('copies in the window', [words.map(w => ({ v: vals.slice(from, to + 1).filter(x => x === w).length, c: '' })), words.map(() => ({ v: 1, c: '' }))], { rh: ['window', 'list'], ch: words })];
-const P1 = ['bar', 'foo', 'the', 'foo', 'bar', 'man'], P2 = ['ab', 'cd', 'ab', 'ef'], W2 = ['ab', 'cd', 'ef'];
+const P1 = ['bar', 'foo', 'the', 'foo', 'bar', 'man'], P2 = ['cd', 'ab', 'ef', 'ab', 'cd'], W2 = ['ab', 'cd', 'ef'];
 
 DSA.lesson(30, {
   hand: {
@@ -168,11 +167,11 @@ DSA.lesson(30, {
       note: 'A cut from index 3 gives the same pieces as the cut from 0, only without the first one. So three cuts cover every possible start. In each row we can now slide a window over whole pieces.', panels: [cuts('the same text, cut in three ways')] },
     { note: 'Look at the first row. The list is "foo", "bar". The window takes in "bar" and "foo". It holds two pieces, as many as the list, so index 0 is an answer.', panels: pieces('cut from 0', P1, 0, 1, ['foo', 'bar']) },
     { ask: { q: 'The next piece is "the". It is not in the list. Where can the next match in this row start?', right: 'After "the"', wrong: ['At "foo", one piece further', 'Inside "the", one letter further'] },
-      note: 'Every window that contains "the" is wrong. So the window is emptied and begins again behind it, at index 9. Starts inside a piece belong to the other two rows.', panels: pieces('the window begins after "the"', P1, 3, 3, ['foo', 'bar'], { 2: 'bad' }) },
-    { ask: { q: 'A new list: "ab", "cd", "ef". The window holds "ab", "cd", and the next piece is "ab" again. What must leave?', right: 'Only the first "ab"', wrong: ['The whole window, as with "the"', 'The new "ab", because we have one already'], show: pieces('text "abcdabef", cut from 0', P2, 0, 1, W2) },
-      note: 'The list has one "ab", so no window may hold two. We drop pieces from the left until one copy is gone. "cd" can stay, because it may still be part of a match with the new "ab".', panels: pieces('one "ab" was dropped on the left', P2, 1, 2, W2) },
-    { ask: { q: '"ef" comes in. The window holds 3 pieces and the list has 3 words. Must we still compare the copies of each word?', right: 'No, the number 3 is enough', wrong: ['Yes, a word may be there twice', 'Yes, a word may still be missing'] },
-      note: 'We never allow more copies than the list has. So 3 allowed pieces can only be the whole list. The window starts at piece 1, and that is index 2 in the text.', panels: pieces('all three words', P2, 1, 3, W2) },
+      note: 'Every window that contains "the" is wrong. So the window is emptied and begins again behind it. That is piece 3, or index 9 in the text. Starts inside a piece belong to the other two rows.', panels: pieces('the window begins after "the"', P1, 3, 3, ['foo', 'bar'], { 2: 'bad' }) },
+    { ask: { q: 'A new list: "ab", "cd", "ef". This window is a match. The next piece is "ab" again. What must leave?', right: '"cd" and the first "ab"', wrong: ['Only the first "ab"', 'The whole window, as with "the"'], show: pieces('text "cdabefabcd", cut from 0', P2, 0, 2, W2) },
+      note: 'The list has one "ab", so no window may hold two. A window has no holes, so we drop pieces from the left until one "ab" is gone. "cd" stands before it and goes too. "ef" can stay: it may still be in a match with the new "ab".', panels: pieces('two pieces were dropped on the left', P2, 2, 3, W2) },
+    { ask: { q: '"cd" comes in. The window holds 3 pieces and the list has 3 words. Must we still compare the copies of each word?', right: 'No, the number 3 is enough', wrong: ['Yes, a word may be there twice', 'Yes, a word may still be missing'] },
+      note: 'We never allow more copies than the list has. So 3 allowed pieces can only be the whole list. The window starts at piece 2, and that is index 4 in the text.', panels: pieces('all three words', P2, 2, 4, W2) },
   ],
   parts: [
     { name: 'Count the list', lines: [2, 4], what: 'Store how often each word is in the list.', why: 'The same word can be in the list twice, so a set is not enough.' },
@@ -209,7 +208,7 @@ DSA.lesson(438, {
     ask: 'At which indexes of s does a piece with the letters a, b and c start?',
     why: '"cba" starts at index 0 and "bac" starts at index 6. Every other piece of three letters has a wrong letter or one letter twice.',
     wrong: [
-      [[0, 5, 6], 'At index 5 stands "aba". All its letters are in p, but it has two a and no c.'],
+      [[0, 4, 5, 6], 'At index 4 stands "bab" and at index 5 "aba". All their letters are in p, but one letter is there twice and c is missing.'],
       [[2, 8], 'These are the indexes where the pieces end. The task asks where they start.'],
     ],
   },
@@ -239,7 +238,7 @@ DSA.lesson(438, {
       note: 'A need above 0 is a real gap: the window has no c any more. missing is always the sum of the numbers above 0.', panels: need(1, 3, 'c') },
     { note: 'Three moves later the window is "bab". The second b is an extra copy, so need of b is −1. Only c is still missing.', panels: need(4, 6, 'b') },
     { ask: { q: 'Now a enters and the left b leaves. That b belongs to p, and its need rises from −1 to 0. Does missing rise too?', right: 'No, one b is still in the window', wrong: ['Yes, a letter of p has left the window', 'Yes, because need of b went up'] },
-      note: 'Only an extra copy left. missing rises only when need gets above 0. This is the step where the simple counter went wrong.', panels: need(5, 7, 'b') },
+      note: 'Only an extra copy left. missing rises only when need gets above 0. The simple counter would raise missing here, because it cannot see the second b.', panels: need(5, 7, 'b') },
     { note: 'c enters and was needed, so missing falls to 0. The left a leaves, but it was an extra copy. Three needed letters fill all three places, so index 6 is an answer.', panels: need(6, 8, 'c') },
   ],
   parts: [

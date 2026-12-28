@@ -88,7 +88,7 @@ footer{max-width:1280px;margin:0 auto;padding:20px 20px 60px;color:var(--muted);
 .stage{min-width:0;overflow-x:auto}
 .panel{margin-bottom:14px}
 .plab{font-size:13.5px;color:var(--muted);font-weight:700;margin-bottom:5px}
-.lrow{display:flex;gap:5px}
+.lrow{display:flex;gap:var(--g,5px)}
 .lc{flex:0 0 auto;width:var(--w);height:var(--w);max-height:44px;border-radius:9px;border:1.5px solid var(--line);display:flex;align-items:center;justify-content:center;font-weight:700;font-size:15px;background:var(--surface);transition:background .25s,border-color .25s,opacity .25s}
 .lidx span{flex:0 0 auto;width:var(--w);text-align:center;font-size:11.5px;color:var(--muted)}
 .lc.on,.lgrid td.on{border-color:var(--p1);border-width:2.5px;background:color-mix(in srgb,var(--p1) 14%,transparent)}
@@ -109,7 +109,7 @@ footer{max-width:1280px;margin:0 auto;padding:20px 20px 60px;color:var(--muted);
 .lgrid th{color:var(--muted);font-size:12px;border-color:transparent;padding:0 4px}
 .lgrid td.out{opacity:.35}.lgrid td.water{background:color-mix(in srgb,var(--p1) 8%,transparent);color:var(--muted)}
 .lgrid td.isl0{background:color-mix(in srgb,#2563C9 26%,transparent)}.lgrid td.isl1{background:color-mix(in srgb,#1E7F55 28%,transparent)}.lgrid td.isl2{background:color-mix(in srgb,#C8641C 28%,transparent)}.lgrid td.isl3{background:color-mix(in srgb,#7A4FD0 28%,transparent)}.lgrid td.isl4{background:color-mix(in srgb,#B23B3B 26%,transparent)}.lgrid td.isl5{background:color-mix(in srgb,#5A6478 30%,transparent)}
-.lbars{display:flex;gap:5px;align-items:flex-end;height:140px}
+.lbars{display:flex;gap:var(--g,5px);align-items:flex-end;height:140px}
 .lbc{flex:0 0 auto;width:var(--w);height:100%;position:relative}
 .lb{position:absolute;left:5px;right:5px;bottom:0;border-radius:5px 5px 0 0;background:var(--muted);transition:height .3s,background .25s}
 .lb.on{background:var(--p1)}.lb.sel{background:var(--p3)}.lb.best{background:var(--good)}
@@ -235,7 +235,7 @@ details.rev>a,details.quick>a{display:inline-block;margin:10px 0 4px;font-size:1
 .ptable dd{margin:0}
 .exwhy{margin:10px 0 0;font-size:15px}
 @media(max-width:560px){.ptable{grid-template-columns:minmax(0,1fr);gap:2px}.ptable dd{margin-bottom:8px}}
-.examples .lsvg{max-width:100%;height:auto}
+.examples .lsvg,.lesson .lsvg{max-width:100%;height:auto}
 
 /* DSA problem page: jump bar, statement in two columns, drawn examples, solution in blocks */
 .jump{display:flex;flex-wrap:wrap;gap:4px;margin:0 0 4px;padding:6px 0}
@@ -357,7 +357,7 @@ details.rev>a,details.quick>a{display:inline-block;margin:10px 0 4px;font-size:1
 .lnsay li::before{content:"“"}.lnsay li::after{content:"”"}
 .lnnav{display:flex;justify-content:space-between;gap:10px;padding:12px 18px;border-top:1px solid var(--line)}
 @media(max-width:760px){.lncols,.lnparts li{grid-template-columns:minmax(0,1fr);gap:12px}.lnbody{padding:14px}.lntabs button{padding:9px 2px}.lntabs button span{display:none}.lntabs button b{font-size:15px}.lnblocks li{align-items:stretch;flex-direction:column}.lnblocks pre.code{flex:none}.lnblocks li>span{justify-content:flex-end}.lncode,.lnblocks pre.code{font-size:12px}}
-.examples .ltime{min-width:0;margin-right:14px}
+.examples .ltime,.lesson .ltime{min-width:0;margin-right:14px}
 .examples .panel .ltb{overflow:visible;white-space:nowrap}
 .exv .panel,.exout .panel{margin-top:0}
 .exv,.exout{min-width:0}.vtext{display:block;max-width:100%}

@@ -103,10 +103,12 @@ function lnRunHere(x, d) { const s = DSA.source(LN.num, x.code, x.uses), f = new
 
 function lnDraw() {
   const [id, name] = LN.tabs[LN.t], last = LN.t === LN.tabs.length - 1, m = id.match(/^idea(\d+)/);
+  ROOM = $('lessonBox').clientWidth - (innerWidth <= 760 ? 28 : 36);
   $('lessonBox').innerHTML = `<div class="lntabs">${LN.tabs.map(([, n], i) => `<button type="button" data-lntab="${i}" aria-pressed="${i === LN.t}"><b>${i + 1}</b><span>${esc(n)}</span></button>`).join('')}</div>
     <div class="lnbody"><h3><span class="muted">Part ${LN.t + 1} of ${LN.tabs.length}</span>${m ? `${LN.L.ideas.length > 1 ? `Idea ${Number(m[1]) + 1}` : 'First idea'}: ${esc(name)}` : esc({ hand: 'Do it by hand', see: 'The key idea in pictures', code: 'The code, block by block', build: 'Build it yourself', say: 'Explain it' }[id])}</h3>
     ${m ? LNVIEW.idea(Number(m[1])) : LNVIEW[id]()}</div>
     <div class="lnnav"><button class="chip" type="button" id="lnBack" ${LN.t || LN.k ? '' : 'disabled'}>Back</button><button class="chip primary" type="button" id="lnNext" ${LN.ask || last ? 'disabled' : ''}>${last ? 'Last part' : id === 'see' && LN.k < LN.see.length - 1 ? 'Next picture' : `Next: ${esc(LN.tabs[LN.t + 1][1])}`}</button></div>`;
+  ROOM = 0;
 }
 // Open one picture. A picture with a question asks first, over the picture before it.
 function lnSee(k) { LN.k = k; LN.said = ''; const q = LN.see[k].ask; if (!q) { LN.ask = null; return; } const o = lnShuffle(q.wrong.length + 1, LN.num + k + 1), all = [q.right, ...q.wrong]; LN.ask = { q: q.q, opts: o.map(i => all[i]), ans: o.indexOf(0), right: q.right, show: q.show ? q.show : null }; }

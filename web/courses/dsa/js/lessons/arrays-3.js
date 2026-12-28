@@ -200,7 +200,9 @@ DSA.lesson(68, {
 
 // 1071: two texts of blocks; every second block has another colour, so the eye can count them.
 const blocks = (label, s, len) => row(label, s, i => (Math.floor(i / len) % 2 ? 'r2' : 'sel'));
-const S1 = 'ABABABABAB', S2 = 'ABABAB';
+const S1 = 'ABABABABAB', S2 = 'ABABAB', REST = S1.slice(S2.length);
+// Several strings behind each other in one row, each [text, colour].
+const joined = (label, ...parts) => { const cls = parts.flatMap(([t, c]) => [...t].map(() => c)); return row(label, parts.map(p => p[0]).join(''), i => cls[i]); };
 
 DSA.lesson(1071, {
   hand: {
@@ -233,10 +235,12 @@ DSA.lesson(1071, {
       note: 'Put two short blocks together, and you have one block of length 2. This always works, because a shared length divides the gcd. So if the gcd length fails, every other length fails too.', panels: [blocks('10 letters, seen as blocks of 2', 'AAAAAAAAAA', 2), blocks('6 letters, seen as blocks of 2', 'AAAAAA', 2)] },
     { ask: { q: 'Now we look for a test that a shared block exists. Say "AB" builds both strings. We join them in both orders. What do we get?', right: 'The same text twice', wrong: ['Two texts of different length', 'The same letters, but in another order'], show: [blocks('str1: 5 blocks', S1, 2), blocks('str2: 3 blocks', S2, 2)] },
       note: '5 blocks and 3 blocks, or 3 blocks and 5 blocks: both are 8 blocks in a row. So if the two joined texts are different, no shared block exists.', panels: [blocks('str1 + str2', S1 + S2, 2), blocks('str2 + str1', S2 + S1, 2)] },
-    { ask: { q: 'Now the other way round. We only know that both joined texts are equal. Write str1 + str2 on a ring and turn it by 10 letters. What do we see?', right: 'The same ring as before', wrong: ['The letters in reverse order', 'A ring that starts with another letter'] },
-      note: 'The turn moves str1 behind str2. That is str2 + str1, and we know it is the same text. A full turn is 16 letters, so a turn by the other 6 changes nothing either.', panels: [row('the ring, opened at its start', S1 + S2, i => (i < 10 ? 'sel' : 'r2')), row('after a turn by 10: str1 is behind str2', S2 + S1, i => (i < 6 ? 'r2' : 'sel'))] },
-    { ask: { q: 'Turns by 10 and by 6 change nothing. Which smaller turn must then change nothing too?', right: '4, which is 10 forward and 6 back', wrong: ['5, which is half of the turn by 10', '3, which is half of the turn by 6'] },
-      note: 'Then 6 − 4 = 2 works as well, and here it ends: 2 is the gcd. Each letter equals the letter 2 places later. So the first 2 letters, repeated, build everything.', panels: [G('turns that change nothing', [[cell(10, 'pre'), cell(6, 'pre'), cell('10 − 6 = 4', 'sel'), cell('6 − 4 = 2', 'hit')]]), blocks('so the ring is one block of 2, repeated', S1 + S2, 2)] },
+    { ask: { q: 'Now the other way round. We know only that both joined texts are equal, place by place. What must the first 6 letters of str1 be?', right: 'Exactly str2', wrong: ['Any 6 letters, because only the lengths matter', 'The first half of str2, written twice'], show: [joined('str1 + str2', [S1, 'sel'], [S2, 'r2']), joined('str2 + str1', [S2, 'r2'], [S1, 'sel'])] },
+      note: 'Look at places 0 to 5. In the upper text they are the start of str1. In the lower text they are str2. The texts are equal, so str1 is str2 and then a rest of 4 letters.', panels: [joined('str1 + str2', [S2, 'hit'], [REST, 'sel'], [S2, 'r2']), joined('str2 + str1', [S2, 'hit'], [S1, 'sel'])] },
+    { ask: { q: 'Cut these first 6 letters off both joined texts. What is left?', right: 'Above: rest + str2. Below: str2 + rest', wrong: ['Above and below: rest + rest', 'Above: str2 + str2. Below: only the rest'] },
+      note: 'We cut the same letters off equal texts, so what is left is equal too. It is the same puzzle with smaller strings: the rest "ABAB" and str2. So we may cut again: the shorter string always stands at the start of the longer one.', panels: [joined('rest + str2', [REST, 'sel'], [S2, 'r2']), joined('str2 + rest', [S2, 'r2'], [REST, 'sel'])] },
+    { ask: { q: 'We go on and cut the shorter string off the longer one each time. The lengths were 10 and 6, now they are 4 and 6. Where does it end?', right: 'At 2 and 0', wrong: ['At 4 and 2', 'At 1 and 0'] },
+      note: 'Now "AB" is left. Read the table from the bottom up: the longer string of a row is made of the two strings in the row below. So "AB" builds all of them. The last length is the gcd. In the code, a % b does all cuts by the same length at once.', panels: [G('the lengths after each cut', [[cell(10), cell(6)], [cell(4, 'on'), cell(6)], [cell(4), cell(2, 'on')], [cell(2, 'on'), cell(2)], [cell(2, 'hit'), cell(0, 'out')]], { rh: ['start', 'cut 6', 'cut 4', 'cut 2', 'cut 2'], ch: ['from str1', 'from str2'] })] },
   ],
   parts: [
     { name: 'Does a block exist?', lines: [2, 2], what: 'Join the strings in both orders. If the texts differ, return an empty string.', why: 'Equal texts prove a shared block, and different texts rule it out. So one test is enough.' },
@@ -252,7 +256,7 @@ DSA.lesson(1071, {
   },
   say: [
     'If one block builds both strings, joining them in either order gives the same row of blocks.',
-    'It works the other way too: if both joined texts are equal, a shared block exists. So I test that first.',
+    'It works the other way too. If the joined texts are equal, I can cut the shorter string off the longer one again and again, until one block is left. So I test that first.',
     'The block must divide both lengths, and I want the longest. So its length is the gcd of the two lengths.',
     'I find the gcd with remainders and return that many letters. Joining and comparing is O(m + n) time and space.',
   ],

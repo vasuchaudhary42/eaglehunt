@@ -19,7 +19,7 @@ DSA.lesson(1732, {
     ask: 'You start at altitude 0, and these are the changes along the path. What is the highest altitude?',
     why: 'The altitudes are 0, −5, −4, 1, 1 and −6. The highest of these six points is 1.',
     wrong: [
-      [5, '5 is the biggest climb between two points. That climb starts at −4, so it ends only at altitude 1.'],
+      [5, '5 is the largest single change. But that step starts at altitude −4, so it ends only at altitude 1.'],
       [6, 'This is the climb from the lowest point: 1 + 5. An altitude is measured from the start, not from the lowest point.'],
       [-6, 'This is the altitude at the end of the path. The highest point can come earlier.'],
     ],
@@ -47,7 +47,7 @@ DSA.lesson(1732, {
       note: 'The altitude 1 already contains every change before it. So 1 + 0 = 1, and the older altitudes are not needed to go on. One variable, alt, is enough.', panels: [path('only the last altitude is used', [0, -5, -4, 1, 1, ''], { 0: 'out', 1: 'out', 2: 'out', 3: 'sel', 4: 'on' }, { 3: 'on' })] },
     { ask: { q: 'We forget the old altitudes. But one of them may be the highest. What do we keep so that we do not lose it?', right: 'One number: the highest so far', wrong: ['The largest change so far', 'The whole list, to search it at the end'] },
       note: 'A second variable, best, starts at 0 for the start point. At points 1 and 2 we are below 0, so best stays 0. At point 3 it becomes 1.', panels: [path('best moves from point 0 to point 3', [0, -5, -4, 1, '', ''], { 0: 'sel', 1: 'pre', 2: 'pre', 3: 'hit' }), G('the two numbers at point 3', [[{ v: 1, c: 'on' }, { v: 1, c: 'hit' }]], { ch: ['alt', 'best'] })] },
-    { ask: { q: 'The last change is −7. It is the biggest change of all. Can it change the answer?', right: 'No, a step down never makes a new highest point', wrong: ['Yes, the answer is where the path ends', 'Yes, the biggest change decides'] },
+    { ask: { q: 'The last change is −7, the longest step of the whole path. Can it change the answer?', right: 'No, a step down never makes a new highest point', wrong: ['Yes, the answer is where the path ends', 'Yes, the longest step decides'] },
       note: 'alt falls to −6, but best still says 1. The two variables have two jobs: alt moves up and down with the path, and best only goes up.', panels: [path('the path ends at −6', [0, -5, -4, 1, 1, -6], { 3: 'hit', 5: 'on' }, { 4: 'on' }), G('the two numbers at point 5', [[{ v: -6, c: 'on' }, { v: 1, c: 'hit' }]], { ch: ['alt', 'best'] })] },
   ],
   parts: [
@@ -80,7 +80,7 @@ const PIV = [1, 7, 3, 6, 5, 6];
 DSA.lesson(724, {
   hand: {
     ask: 'At which index is the sum on the left equal to the sum on the right?',
-    why: 'Left of index 3 stand 1 + 7 + 3 = 11. Right of it stand 5 + 6 = 11. The 6 at index 3 belongs to no side.',
+    why: 'Left of index 3 stand 1 + 7 + 3 = 11. Right of it stand 5 + 6 = 11. The 6 at index 3 belongs to neither side.',
     wrong: [
       [6, 'This is the value at the pivot. The task asks for its index.'],
       [-1, 'This counts the 6 at index 3 on the right side, 11 against 17. The value at the index belongs to neither side.'],
@@ -159,12 +159,12 @@ DSA.lesson(525, {
   best: { name: 'First place of a balance', cx: ['O(n)', 'O(n)'], steps: n => n }, sizes: { of: 'values', n: [10, 1000, 100000] },
   see: () => [
     { note: 'We do not count again for each start. We keep one running balance from the beginning: +1 for a 1, −1 for a 0. Under each value you see the balance after it.', panels: [bal('one balance for the whole walk')] },
-    { ask: { q: 'After index 2 the balance is 1. After index 4 it is 1 again. What do we know about the values at index 3 and 4?', right: 'They hold as many 0s as 1s', wrong: ['They are both 1', 'They hold one 1 more than 0s'], show: [bal('the balance 1 comes back', {}, { 3: 'on', 5: 'on' })] },
-      note: 'The balance left 1 and came back to 1. So the values between added 0 in total: one 0 and one 1. The same balance twice means an equal piece between.', panels: [bal('the piece between two equal balances', { 3: 'sel', 4: 'sel' }, { 3: 'hit', 5: 'hit' })] },
+    { ask: { q: 'Two values are covered. The balance before them is 1, and after them it is 1 again. What do we know about the two values?', right: 'One is a 0 and one is a 1', wrong: ['Both are 1, like the balance', 'Nothing, until we uncover them'], show: [walk('index 3 and 4 are covered', 'balance', [0, 1, 1, '?', '?'], [0, -1, 0, 1, '?', 1], { 3: 'sel', 4: 'sel' }, { 3: 'on', 5: 'on' })] },
+      note: 'A piece adds the balance at its end minus the balance just before it. Here that is 1 − 1 = 0, so the counts are equal. An equal piece ends here exactly when the current balance was there before.', panels: [bal('the piece between two equal balances', { 3: 'sel', 4: 'sel' }, { 3: 'hit', 5: 'hit' })] },
     { ask: { q: 'After index 6 the balance is 1 for the third time. We saw it after index 2 and after index 4. Which one do we use?', right: 'The one after index 2', wrong: ['The one after index 4', 'It does not matter'] },
-      note: 'The earlier place gives the longer piece: 6 − 2 = 4 values. So for each balance we store only the first index, and we never write over it.', panels: [bal('the first place gives the longest piece', { 3: 'sel', 4: 'sel', 5: 'sel', 6: 'sel' }, { 3: 'hit', 5: 'out', 7: 'on' })] },
+      note: 'The earlier place gives the longer piece. It begins just after index 2, at index 3, so it has 6 − 2 = 4 values. For each balance we store only the first index, and we never write over it.', panels: [bal('the first place gives the longest piece', { 3: 'sel', 4: 'sel', 5: 'sel', 6: 'sel' }, { 3: 'hit', 5: 'out', 7: 'on' })] },
     { ask: { q: 'After index 3 the balance is 0. Where was the balance 0 for the first time?', right: 'At the start, before any value', wrong: ['After index 1', 'Nowhere: index 3 is the first place'] },
-      note: 'So the piece begins at index 0 and has 4 values. For the formula, the start needs an index too. It is one place before index 0, so −1: 3 − (−1) = 4.', panels: [bal('a piece from the very beginning', { 0: 'sel', 1: 'sel', 2: 'sel', 3: 'sel' }, { 0: 'hit', 2: 'out', 4: 'on' })] },
+      note: 'The start stands one place before index 0, so we store balance 0 with index −1. The length is 3 − (−1) = 4. Without this entry, index 1 would be the first place of balance 0, and we would get only 3 − 1 = 2.', panels: [bal('a piece from the very beginning', { 0: 'sel', 1: 'sel', 2: 'sel', 3: 'sel' }, { 0: 'hit', 2: 'out', 4: 'on' })] },
     { note: 'This is all we store after the full walk: one first index per balance. At each value we look up its balance once. A known balance gives a length, and a new balance is stored.', panels: [bal('the first place of each balance', {}, { 0: 'hit', 1: 'hit', 3: 'hit', 6: 'hit' }), G('the map', [[{ v: -1, c: 'hit' }, { v: 0, c: 'hit' }, { v: 2, c: 'hit' }, { v: 5, c: 'hit' }]], { rh: ['first index'], ch: ['balance 0', 'balance −1', 'balance 1', 'balance 2'] })] },
   ],
   parts: [

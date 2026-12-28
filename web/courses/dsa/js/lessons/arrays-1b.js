@@ -18,7 +18,7 @@ DSA.lesson(48, {
       say: 'Row i becomes column n − 1 − i. So visit each cell and write its value straight into its new place.',
       code: ['function rotateImage(m) {', '  const n = m.length;', '  for (let i = 0; i < n; i++)', '    for (let j = 0; j < n; j++)', '      m[j][n - 1 - i] = m[i][j];', '  return m;', '}'],
       fails: { d: { m: [[1, 2, 3], [4, 5, 6], [7, 8, 9]] }, why: 'The first write puts the 1 into the top right corner. The 3 stood there and had not moved yet, so it is lost. Later the loop reads that corner and copies the 1 again.' },
-      learn: 'The place is right, but every write destroys a value that still has to move.',
+      learn: 'The place is right, but a write can destroy a value that still has to move.',
     },
     {
       name: 'A second grid', cx: ['O(n²)', 'O(n²)'],
@@ -37,8 +37,8 @@ DSA.lesson(48, {
         note: 'The two cells want each other\'s place. So one swap moves both, and no value is lost. That is why we split the way: the full turn has no such pairs.', panels: [grid('one swap', b, [[0, 1, 'r2'], [1, 0, 'on']])] },
       { ask: { q: 'We want to swap every such pair exactly once. Which cells should the loops visit?', right: 'Only the cells above the diagonal', wrong: ['All cells of the grid, row by row', 'Only the cells in the first row and the first column'] },
         note: 'Each cell above the diagonal has its partner below it. A visit to both would swap them back. The cells 1, 5 and 9 on the diagonal have no partner and stay.', panels: [grid('flipped over the diagonal', c, [[0, 1, 'on'], [0, 2, 'on'], [1, 2, 'on'], [1, 0, 'r2'], [2, 0, 'r2'], [2, 1, 'r2'], [0, 0, 'pre'], [1, 1, 'pre'], [2, 2, 'pre']])] },
-      { ask: { q: 'The 2 is now at (1, 0) and must reach (1, 2). What is still wrong, for the 2 and for every other value?', right: 'Only the column', wrong: ['Only the row', 'Both the row and the column'] },
-        note: 'Every value is already in its final row. Reversing a row sends column c to column n − 1 − c, and that is the second half of the way. Here row 1 is done.', panels: [grid('row 1 is reversed', d, [[1, 0, 'hit'], [1, 1, 'hit'], [1, 2, 'hit']])] },
+      { ask: { q: 'The top row is 1, 4, 7 now, and the goal has 7, 4, 1 there. Which move finishes the turn of the whole grid?', right: 'Reverse each row', wrong: ['Reverse the order of the rows', 'Flip over the other diagonal'] },
+        note: 'Every value is already in its final row, so only columns may change. Reversing a row sends column c to n − 1 − c, the second half of the way. Row 1 is done here, and the 2 has reached (1, 2).', panels: [grid('row 1 is reversed', d, [[1, 0, 'hit'], [1, 1, 'hit'], [1, 2, 'hit']])] },
       { note: 'The other rows get the same step. The old top row 1, 2, 3 is now the right column, so the grid is turned. Both halves used only swaps, so no second grid was needed.', panels: [grid('all rows are reversed', e, [[0, 2, 'hit'], [1, 2, 'hit'], [2, 2, 'hit']])] },
     ];
   },
@@ -259,7 +259,7 @@ DSA.lesson(169, {
 
 // 189: the last k values are one block (sel), the values before them the other block (r2).
 const blocks = (label, vals, ptrs = []) => A(label, vals, { cls: i => (vals[i] > 4 ? 'sel' : 'r2'), ptrs });
-const ends = (i, j) => [{ n: 'i', i, c: 'p1' }, { n: 'j', i: j, c: 'p2' }];
+const ends = (i, j) => [{ n: 'from', i, c: 'p1' }, { n: 'to', i: j, c: 'p2' }];   // the part that was reversed
 
 DSA.lesson(189, {
   call: (f, d) => { const a = d.a; f(a, d.k); return a; },
@@ -292,7 +292,7 @@ DSA.lesson(189, {
   see: () => [
     { note: 'Here k is 3. The last three values form one block, and the four values before them form the other. In the goal the blocks have changed place. They have different sizes, so we cannot just swap them.', panels: [blocks('start', [1, 2, 3, 4, 5, 6, 7]), blocks('goal', [5, 6, 7, 1, 2, 3, 4])] },
     { ask: { q: 'We need a move that uses only swaps and brings the end of the array to the front. Which one does that?', right: 'Reverse the whole array', wrong: ['Reverse only the last three values', 'Swap each value with its right neighbour'] },
-      note: 'Swaps from both ends inwards turn the array around. Now each block stands in its final places, whatever the sizes are. The price: inside each block the order is backwards.', panels: [blocks('the whole array is reversed', [7, 6, 5, 4, 3, 2, 1], ends(0, 6))] },
+      note: 'Swaps from both ends inwards turn the array around. The last three values are now the first three, so each block stands in its final places. The price: inside each block the order is backwards.', panels: [blocks('the whole array is reversed', [7, 6, 5, 4, 3, 2, 1], ends(0, 6))] },
     { ask: { q: 'The front block reads 7, 6, 5. How do we repair its order and leave the other block alone?', right: 'Reverse only the first three places', wrong: ['Reverse the whole array again', 'Rotate the first three places by one step'] },
       note: 'A block that is reversed twice has its old order again. So the front block, index 0 to k − 1, is finished.', panels: [blocks('the front block is repaired', [5, 6, 7, 4, 3, 2, 1], ends(0, 2))] },
     { note: 'The other block, index k to the end, gets the same repair. Both blocks are in their new places and in their old order. This is the goal.', panels: [blocks('the other block is repaired', [5, 6, 7, 1, 2, 3, 4], ends(3, 6))] },

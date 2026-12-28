@@ -14,7 +14,6 @@ DSA.lesson(125, {
     why: 'Only letters and digits count, and capitals do not matter. What is left is "nolemonnomelon". It reads the same from both sides, so the answer is true.',
     wrong: [
       [false, 'This compares spaces, the comma or the capital N too. By the rules, only letters and digits count, and N equals n.'],
-      ['nolemonnomelon', 'This is the text that counts. But the task asks a yes or no question, so the output is true or false.'],
     ],
   },
   ideas: [
@@ -46,7 +45,7 @@ DSA.lesson(125, {
   ],
   parts: [
     { name: 'Set up', lines: [2, 3], what: 'A small test for "does this character count", and one pointer at each end.', why: 'With the test in one place, both sides follow the same rule.' },
-    { name: 'Skip', lines: [4, 6], what: 'If one pointer stands on a character that does not count, move only that one.', why: 'One step per round keeps the test l < r true for every move. The pointers cannot run out of the text.' },
+    { name: 'Skip', lines: [4, 6], what: 'If one pointer stands on a character that does not count, move only that one.', why: 'The loop tests l < r again before every single step. So a pointer cannot run out of the text.' },
     { name: 'Compare', lines: [7, 8], what: 'Now both characters count. If they differ, stop. If they match, move both.', why: 'They are equally far from their ends, counted in letters and digits. So they must be equal.' },
     { name: 'Answer', lines: [10, 10], what: 'Return true when the pointers have met.', why: 'Every pair was checked. A single character in the middle needs no partner.' },
   ],
@@ -101,7 +100,7 @@ DSA.lesson(167, {
   see: () => [
     { ask: { q: 'Smallest plus largest: 1 + 11 = 12. We need 10. Which value can never be in the answer?', right: 'The 11', wrong: ['The 1', 'Both of them'], show: [ends('target 10', S, 0, 5)] },
       note: '11 already had the smallest partner there is. Every other partner makes the sum even bigger. So one look settles all pairs with 11, and it goes out.', panels: [ends('11 is out', S, 0, 4, mark('out', 5)), sums(11, [1, 3, 4, 6, 8])] },
-    { ask: { q: 'Now 1 + 8 = 9, and that is too small. What does this prove?', right: 'The 1 has no partner', wrong: ['The 8 is too small', 'The target needs the 11 after all'] },
+    { ask: { q: 'Now 1 + 8 = 9, and that is too small. What does this prove?', right: 'The 1 has no partner', wrong: ['The 8 has no partner', 'The target needs the 11 after all'] },
       note: '8 is the largest value still in play, and even 8 is not enough for the 1. All its other partners give less. So the 1 goes out.', panels: [ends('1 is out', S, 1, 4, mark('out', 0, 5)), sums(1, [3, 4, 6, 8])] },
     { ask: { q: '3 + 8 = 11 is too big, so r moves away from 8. But we never tried 4 + 8. Is that a risk?', right: 'No, 4 + 8 is even bigger', wrong: ['Yes, we must come back to it later', 'No, because 4 was ruled out before'] },
       note: 'The values between the pointers are at least as big as the 3. With 8 they all give 11 or more. We do not have to look at them.', panels: [ends('8 is out', S, 1, 3, mark('out', 0, 4, 5)), sums(8, [3, 4, 6])] },
@@ -117,7 +116,7 @@ DSA.lesson(167, {
   ],
   build: {
     gaps: [
-      { line: 2, q: 'Where do the pointers start?', wrong: ['let l = 0, r = 1;'], why: ['When both start on the left, a sum that is too small could move either one. Then no step is certain.'] },
+      { line: 2, q: 'Where do the pointers start?', wrong: ['let l = 0, r = 1;'], why: ['When both start on the left, moving either one makes the sum bigger. Then no step is certain.'] },
       { line: 5, q: 'What do we return for the right pair?', wrong: ['if (sum === target) return [l, r];', 'if (sum === target) return [numbers[l], numbers[r]];'], why: ['These are indexes from 0. The task counts positions from 1.', 'These are the values. The task asks for their positions.'] },
       { line: 6, q: 'When does the left pointer move?', wrong: ['if (sum > target) l++;', 'if (numbers[l] < numbers[r]) l++;'], why: ['The sum is already too big, and a step of l can only make it bigger.', 'The left value is nearly always the smaller one. Compare the sum with the target instead.'] },
     ],
@@ -172,7 +171,7 @@ DSA.lesson(15, {
     { ask: { q: 'The next value to fix is −1 again. What would a search from here find?', right: 'Only groups we already have', wrong: ['New groups, it is another position', 'The group −1, −1, 2 once more'] },
       note: 'The first −1 searched all these values and one more. So the second −1 can find nothing new, and we skip it as a fixed value. As a partner it was still useful.', panels: [trio('skip the second −1', Q, 2, undefined, undefined, mark('bad', 2)), groups('−1, −1, 2', '−1, 0, 1')] },
     { ask: { q: 'Other numbers: −2 is fixed and −2, 0, 2 is found. Both pointers move one place. What do they find?', right: 'The same group again', wrong: ['A new group', 'A sum that is not 0'], show: [trio('fixed: −2', Z, 0, 1, 4, mark('hit', 1, 4)), groups('−2, 0, 2')] },
-      note: 'There is a second 0 and a second 2. So after a group, l must also step over equal values. If l has a new value, the sum with an old 2 is too big, and r moves by itself.', panels: [trio('l jumps over the second 0', Z, 0, 3, 3, mark('bad', 2)), groups('−2, 0, 2')] },
+      note: 'There is a second 0 and a second 2. So after a group, l must also step over equal values. r needs no such loop: with a bigger left value, an old right value makes the sum too big, and r moves by itself.', panels: [trio('l jumps over the second 0', Z, 0, 3, 3, mark('bad', 2)), groups('−2, 0, 2')] },
   ],
   parts: [
     { name: 'Sort', lines: [2, 3], what: 'Sort the numbers by value.', why: 'Sorting helps twice: two pointers work, and equal values stand together.' },
@@ -225,7 +224,7 @@ DSA.lesson(11, {
   see: () => [
     { ask: { q: 'The outer walls are 1 and 7, and they hold 1 × 8 = 8. Keep the wall 1 and take any other partner. Can that pair hold more?', right: 'No, it always holds less', wrong: ['Yes, if the partner is an 8', 'Never more, but some hold 8 too'], show: [walls('the widest pair', 0, 8)] },
       note: 'The water can never stand higher than the wall 1, and each other partner is closer. So the best pair of this wall is already counted. The wall is finished.', panels: [walls('wall 1 is out', 1, 8, [0]), holds(0, [1, 2, 3, 4, 5, 6, 7, 8], 8)] },
-    { ask: { q: 'Now the walls are 8 and 7: 7 × 7 = 49. Suppose we move away from the higher wall, the 8. What is the most the next pair can hold?', right: '42, which is 7 × 6', wrong: ['48, which is 8 × 6', 'More than 49, if a high wall comes'] },
+    { ask: { q: 'Now the walls are 8 and 7: 7 × 7 = 49. Suppose we drop the higher wall, the 8. Whatever wall comes next, what is the most that pair can hold?', right: '42, which is 7 × 6', wrong: ['48, which is 8 × 6', 'More than 49, if a high wall comes'] },
       note: 'The 7 stays, so the level is 7 at most, and the width is now 6. No wall can change that. Here the next wall is 6, and the pair holds only 36. This was the wrong move.', panels: [walls('the wrong move: 6 × 6 = 36', 2, 8, [0])] },
     { ask: { q: 'We go back to 8 and 7. Which wall is finished?', right: 'The 7', wrong: ['The 8', 'Neither, this pair is the best so far'], show: [walls('back to 7 × 7 = 49', 1, 8, [0])] },
       note: 'The 7 is the lower wall, and the 8 was its farthest partner. All its other pairs are worse. We keep the 49 in best and let the wall go.', panels: [walls('wall 7 is out', 1, 7, [0, 8]), holds(8, [1, 2, 3, 4, 5, 6, 7], 1)] },

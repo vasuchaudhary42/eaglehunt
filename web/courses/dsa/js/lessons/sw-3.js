@@ -175,7 +175,7 @@ DSA.lesson(1456, {
   build: {
     gaps: [
       { line: 5, q: 'The first piece is counted. What is the best so far?', wrong: ['let best = 0;'], why: ['The loop below starts with the second piece. If the first piece is the best one, its count is lost.'] },
-      { line: 7, q: 'What does the new letter do to the count?', wrong: ['if (isVowel(s[i])) count++; else count = 0;', 'count += isVowel(s[i]) ? 1 : -1;'], why: ['This looks for vowels in an unbroken line. Here other letters may stand between them.', 'A letter that is no vowel adds nothing. It does not take a counted vowel away.'] },
+      { line: 7, q: 'What does the new letter do to the count?', wrong: ['if (isVowel(s[i])) best++;', 'count += isVowel(s[i]) ? 1 : -1;'], why: ['A new vowel does not always give a new best. An old vowel may go out in the same move.', 'A letter that is no vowel adds nothing. It does not take a counted vowel away.'] },
       { line: 8, q: 'Which letter goes out, and what does it change?', wrong: ['if (isVowel(s[i - k + 1])) count--;', 'count--;'], why: ['Place i − k + 1 is the first letter of the new piece, so it stays.', 'The letter that goes out may be no vowel. Then the count must not fall.'] },
     ],
   },
@@ -291,10 +291,10 @@ DSA.lesson(992, {
   see: () => [
     { ask: { q: 'k is 2, and the piece must end at place 3. How many starts give exactly 2 different values?', right: '3', wrong: ['1', '4'], show: [qrow('the end is fixed at place 3', [{ n: 'end', i: 3, c: 'p2' }], [0, 3, 'sel'])] },
       note: 'Starts 0, 1 and 2 are good, all for the same end. In one single window, left would have to stand at three places at the same time.', panels: [qrow('good starts for the end at place 3', [{ n: 'end', i: 3, c: 'p2' }], [0, 2, 'hit']), A('different values from this start to place 3', [2, 2, 2, 1], { cls: span([0, 2, 'hit']) })] },
-    { ask: { q: 'Look at the numbers 2, 2, 2, 1. When the start moves right, can this number ever grow?', right: 'No, in no row', wrong: ['Yes, in a row with more values', 'Yes, when a rare value comes to the front'] },
+    { ask: { q: 'Look at the numbers 2, 2, 2, 1. When the start moves right, can this number ever grow?', right: 'No, it stays or falls', wrong: ['Yes, in a row with more values', 'Yes, when a rare value comes to the front'] },
       note: 'Cutting a value off never brings a new one in. So with at most 2 different values, one good start makes all later starts good. A bad start stays bad for later ends, so left may pass it. Here we count 3 − 0 + 1 = 4.', panels: [qrow('at most 2 different: 4 starts', ends(0, 3), [0, 3, 'sel'])] },
     { ask: { q: 'We want 3 starts but have 4. What do we subtract?', right: 'The starts with at most 1 different value', wrong: ['Always 1, for the last start', 'The starts whose value appears twice'] },
-      note: 'With the limit 1, left stands at place 3 and counts one start. 4 − 1 = 3. The starts with exactly 2 different values are what stays.', panels: [qrow('at most 2 different: 4 starts', ends(0, 3), [0, 3, 'sel']), qrow('at most 1 different: 1 start', ends(3, 3), [3, 3, 'r2'])] },
+      note: 'With the limit 1, left stands at place 3 and counts one start. 4 − 1 = 3. It is not always one start: in a row like 1, 2, 2 the last end has two of them.', panels: [qrow('at most 2 different: 4 starts', ends(0, 3), [0, 3, 'sel']), qrow('at most 1 different: 1 start', ends(3, 3), [3, 3, 'r2'])] },
     { ask: { q: 'The limit is 2 again, and the 3 comes in. That makes 3 different values. left passes the 1 at place 0. How many are in the window now?', right: 'Still 3', wrong: ['2, because the 1 is gone', '4, one for each place'], show: [qrow('the 3 has come in', ends(0, 4), [0, 3, 'sel'], [4, 4, 'on']), copies([[1, 2], [2, 2], [3, 1]])] },
       note: 'There is another 1 at place 2. So one cut does not always remove a value. The map must know how many copies of each value are in the window.', panels: [qrow('one copy of 1 is cut off', ends(1, 4), [0, 0, 'out'], [1, 4, 'sel']), copies([[1, 1], [2, 2], [3, 1]])] },
     { ask: { q: 'left goes on. It passes a 2 and then the last 1. What must happen to the 1 in the map?', right: 'Its entry must be deleted', wrong: ['Its count is set to 0 and it stays', 'Nothing, it may come back later'] },

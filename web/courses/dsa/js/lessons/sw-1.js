@@ -98,7 +98,7 @@ DSA.lesson(424, {
   ],
   best: { name: 'Window with counts', cx: ['O(n)', 'O(1)'], steps: n => 2 * n }, sizes: { of: 'letters', n: [10, 1000, 100000] },
   see: () => [
-    { note: 'k is 1. The window "AABA" has length 4, and its highest count is 3, for A. So it needs 4 − 3 = 1 change. It works, and best is 4.', panels: w424('one letter to change', 0, 3, 3, 1, { 2: 'on' }) },
+    { note: 'k is 1. The window "AABA" has length 4, and its highest count is 3, for A. So it needs 4 − 3 = 1 change. It works. We save two records: maxFreq = 3 and best = 4.', panels: [...w424('one letter to change', 0, 3, 3, 1, { 2: 'on' }), L('saved highest count', ['maxFreq = 3', 'best = 4'])] },
     { ask: { q: 'A second B comes in, so the window needs 5 − 3 = 2 changes. Can a longer piece from index 0 work again?', right: 'No, more letters never lower the need', wrong: ['Yes, if many A follow, because A then wins', 'Yes, if many B follow, because B then wins'], show: w424('two letters to change', 0, 4, 3, 2, { 2: 'on', 4: 'on' }) },
       note: 'A new letter adds 1 to the length and at most 1 to the highest count. So the need stays or grows. Start 0 is out for good, and left moves to 1.', panels: w424('start 0 is out', 1, 4, 2, 2) },
     { ask: { q: 'An A has left, so the highest count is now 2, not 3. What if we do not correct our saved 3?', right: 'Nothing bad: length 4 was really reached', wrong: ['best can become too large', 'The next windows are cut too short'] },
@@ -110,14 +110,14 @@ DSA.lesson(424, {
   parts: [
     { name: 'Set up', lines: [2, 3], what: 'Start with no counts, an empty window, and both records at 0.', why: 'maxFreq is a record like best. It never goes down.' },
     { name: 'Take in a letter', lines: [4, 6], what: 'Count the new letter and raise maxFreq if this count is a new high.', why: 'Only the count of the new letter grew, so only that one can set a new high.' },
-    { name: 'Repair', lines: [7, 10], what: 'While more than k letters need a change, take letters out on the left and lower their counts.', why: 'A start that needs too many changes will need too many for each later end too.' },
+    { name: 'Repair', lines: [7, 10], what: 'While more than k letters need a change, take letters out on the left and lower their counts.', why: 'Such a start needs too many changes for each later end too. One letter came in, so one drop is enough here: if would also work.' },
     { name: 'Measure', lines: [11, 13], what: 'Keep the longest length. Return it at the end.', why: 'An old maxFreq can only let a window pass that is no longer than best.' },
   ],
   build: {
     gaps: [
       { line: 6, q: 'How do we keep the highest count?', wrong: ['maxFreq = count[s[r]];', 'maxFreq++;'], why: ['The new letter may be a rare one. In "AAB" the B would set it to 1, but A stands twice.', 'Not each letter makes a new high. The code would then think that every letter is the same.'] },
       { line: 7, q: 'When is the window too expensive?', wrong: ['while (r - left + 1 - maxFreq >= k) {', 'while (r - left + 1 > k) {'], why: ['Exactly k changes are allowed. Only more than k is too many.', 'This compares the whole length with k. The letters we keep cost nothing.'] },
-      { line: 8, q: 'Which count goes down?', wrong: ['count[s[r]]--;', 'count[s[left]] = 0;'], why: ['The letter at r has just come in. The one that leaves stands at left.', 'Only one copy leaves. Other copies of this letter may still be inside.'] },
+      { line: 8, q: 'The letter at left goes out. What must we correct?', wrong: ['count[s[r]]--;', 'maxFreq = Math.max(...Object.values(count));'], why: ['The letter at r has just come in. The one that leaves stands at left.', 'This searches the counts, but the letter that left is still in them. So letters outside the window are counted too.'] },
     ],
   },
   say: [
@@ -129,7 +129,7 @@ DSA.lesson(424, {
 });
 
 // 76: the window with the needed letters. "B → −1" means one copy more than needed.
-const S76 = 'ADOBECODEBANC', w76 = (label, l, r, a, b, c, at) => [win(label, S76, l, r, { at, n: ['l', 'r'] }), L('still needed', [`A → ${a}`, `B → ${b < 0 ? '−' + -b : b}`, `C → ${c}`])];
+const S76 = 'ADOBECODEBANC', w76 = (label, l, r, a, b, c, at) => [win(label, S76, l, r, { at, n: ['l', 'r'] }), L('still needed', [`A → ${a}`, `B → ${b < 0 ? '−' + -b : b}`, `C → ${c}`]), L('letters with a count above 0', [`missing = ${[a, b, c].filter(x => x > 0).length}`])];
 
 DSA.lesson(76, {
   call: (f, d) => f(d.s, d.t),
@@ -160,15 +160,15 @@ DSA.lesson(76, {
   ],
   best: { name: 'Window with need counts', cx: ['O(n + m)', 'O(m)'], steps: n => 2 * n }, sizes: { of: 'letters in s', n: [10, 1000, 100000] },
   see: () => [
-    { note: 'The window has grown to "ADOBEC". All three counts are 0, so nothing is missing. This is the first complete window, with length 6.', panels: w76('first complete window', 0, 5, 0, 0, 0) },
+    { note: 'The window has grown to "ADOBEC". No count is above 0, so missing is 0. This one number tells us that the window is complete. Its length is 6.', panels: w76('first complete window', 0, 5, 0, 0, 0) },
     { ask: { q: 'We noted this window. May start 0 leave now, and never come back?', right: 'Yes, a later end only makes it longer', wrong: ['No, a shorter piece may still start at 0', 'Only when the first letter is not needed'] },
       note: 'Start 0 has given its best piece, so it is finished. The A leaves, and we need one A again. The window is not complete now, so the right side must grow.', panels: w76('start 0 is finished', 1, 5, 1, 0, 0) },
     { ask: { q: 'The window grows and meets a second B at index 9. What should the count of B say?', right: '−1, one copy too many', wrong: ['0, because B is already covered', '1, because the new B must be paid for'] },
       note: 'Below 0 means "we have extra". This is the fact that the last idea forgot. The window still needs an A.', panels: w76('two B inside', 1, 9, 1, -1, 0, { 3: 'on', 9: 'on' }) },
     { ask: { q: 'An A came in at index 10, so the window is complete again. We drop D and O, and then the B at index 3. Is it still complete?', right: 'Yes, B only goes from −1 to 0', wrong: ['No, a needed letter has left', 'No, the order of the letters is broken'] },
       note: 'The B at index 9 takes over. The window breaks only when a count goes above 0. So we can go on and drop more letters.', panels: w76('the extra B paid for it', 4, 10, 0, 0, 0, { 9: 'on' }) },
-    { ask: { q: 'The last C makes "ODEBANC" complete. When do we compare lengths with the best window?', right: 'Before each letter that we drop', wrong: ['Once, when the C comes in', 'Once, after the window has become incomplete'], show: w76('complete again', 6, 12, 0, 0, 0) },
-      note: 'The window shrinks from 7 to 6, 5 and 4 letters, and it is complete each time. The last one is "BANC". One step later the B leaves, and the window is broken.', panels: w76('the shortest complete window', 9, 12, 0, 0, 0, { 9: 'hit', 10: 'hit', 11: 'hit', 12: 'hit' }) },
+    { ask: { q: 'The last C makes "ODEBANC" complete. We compare its length, 7, with the best one. Is one comparison enough for this end?', right: 'No, a later start may work too', wrong: ['Yes, one comparison for each end is enough', 'Yes, dropping a letter always breaks the window'], show: w76('complete again', 6, 12, 0, 0, 0) },
+      note: 'The window shrinks from 7 to 6, 5 and 4 letters, and it is complete each time. So we compare before each drop. The last one is "BANC". Then the B leaves, and the window is broken.', panels: w76('the shortest complete window', 9, 12, 0, 0, 0, { 9: 'hit', 10: 'hit', 11: 'hit', 12: 'hit' }) },
   ],
   parts: [
     { name: 'Count the need', lines: [2, 2], what: 'Count the letters of t. missing says how many different letters are not covered yet.', why: 'One number tells us if the window is complete. We never compare whole maps.' },
@@ -225,7 +225,7 @@ DSA.lesson(1004, {
   best: { name: 'Window of k zeros', cx: ['O(n)', 'O(1)'], steps: n => 2 * n }, sizes: { of: 'values', n: [10, 1000, 100000] },
   see: () => [
     { note: 'k is 1. This window holds one 0, so it can become three ones. We only count the 0. The array stays as it is.', panels: [w1004('zeros = 1', 0, 2, { 2: 'on' })] },
-    { ask: { q: 'The next value is a 0 too. Now two zeros are inside, and only one is allowed. How far must left move?', right: 'Just past the 0 at index 2', wrong: ['One place, to index 1', 'Past both zeros, to index 4'], show: [w1004('zeros = 2, one too many', 0, 3, { 2: 'bad', 3: 'bad' })] },
+    { ask: { q: 'The next value is a 0 too. Now two zeros are inside, and only one is allowed. How far must left go until the window is good again?', right: 'Just past the 0 at index 2', wrong: ['One place, to index 1', 'Past both zeros, to index 4'], show: [w1004('zeros = 2, one too many', 0, 3, { 2: 'bad', 3: 'bad' })] },
       note: 'Dropping a 1 does not lower the number of zeros. So left goes on until the oldest 0 is out. The new 0 may stay.', panels: [w1004('zeros = 1 again', 3, 3, { 3: 'on' })] },
     { ask: { q: 'We threw away the starts 0, 1 and 2. Could one of them still win with a later end?', right: 'No, a longer piece never holds fewer zeros', wrong: ['Yes, if a long run of ones follows', 'Yes, if best is still small at the end'] },
       note: 'From these starts, both zeros are inside for every later end. So left never has to go back. The window grows over three ones, and its length is 4.', panels: [w1004('starts 0 to 2 are out for good', 3, 6, { 3: 'on' })] },
@@ -285,23 +285,23 @@ DSA.lesson(1493, {
   best: { name: 'Window with one zero', cx: ['O(n)', 'O(1)'], steps: n => n }, sizes: { of: 'values', n: [10, 1000, 100000] },
   see: () => [
     { note: 'This piece has length 6 and holds one 0. Delete the 0, and 6 − 1 = 5 ones stand together.', panels: [w1493('a piece with one 0', 1, 6, { 4: 'bad' })] },
-    { ask: { q: 'Now think of another array: only [1, 1, 1]. Is "length − 1" still the right count?', right: 'Yes, one of the ones must go', wrong: ['No, with no 0 we keep all three', 'No, two of the ones must go'] },
-      note: 'With one 0 or with none, the piece loses exactly one value and becomes all ones. So we look for the longest window with at most one 0.', panels: [win('a piece with no 0', [1, 1, 1], 0, 2, { at: { 2: 'bad' } })] },
-    { ask: { q: 'Back to the first array. The window is 0, 1, 1, 1, and a second 0 comes at index 4. What is the first start that works now?', right: 'Index 1, just after the older 0', wrong: ['Index 4, at the new 0', 'Index 5, just after the new 0'], show: [w1493('a second 0 comes in', 0, 4, { 0: 'bad', 4: 'bad' }), vars1493(0, 3)] },
-      note: 'The older 0 must go, and the ones after it may stay. The new 0 is now the only one in the window.', panels: [w1493('left = 0 + 1', 1, 4, { 4: 'on' }), vars1493(4, 3)] },
+    { ask: { q: 'This piece has no 0. Its length minus one is 2. But we can delete a 0 beside it and keep all 3 ones. Do we lose an answer?', right: 'No, the piece with that 0 gives 3', wrong: ['Yes, a piece without a 0 must count in full', 'Yes, such pieces need a second rule'], show: [w1493('a piece with no 0', 1, 3)] },
+      note: 'With the 0 beside it, the piece has length 4, and 4 − 1 = 3. If the array has no 0 at all, a 1 must go, so minus one is right there too. We look for the longest window with at most one 0.', panels: [w1493('the same ones with a 0 beside them', 0, 3, { 0: 'bad' })] },
+    { ask: { q: 'The window is 0, 1, 1, 1, and a second 0 comes at index 4. What is the first start that works now?', right: 'Index 1, just after the older 0', wrong: ['Index 4, at the new 0', 'Index 5, just after the new 0'], show: [w1493('a second 0 comes in', 0, 4, { 0: 'bad', 4: 'bad' }), vars1493(0, 3)] },
+      note: 'The older 0 must go, and the ones after it may stay. We had saved its index as lastZero, so left jumps there without a loop. Now lastZero is 4, the only 0 in the window.', panels: [w1493('left = 0 + 1', 1, 4, { 4: 'on' }), vars1493(4, 3)] },
     { note: 'Two more ones come in. The window goes from 1 to 6, and 6 − 1 gives 5. The length minus one is r − left, so the code needs no extra step for the deletion.', panels: [w1493('6 − 1 = 5', 1, 6, { 4: 'on' }), vars1493(4, 5)] },
-    { ask: { q: 'The next 0 comes at index 7. How can left find its new place without a loop?', right: 'We saved the index of the last 0', wrong: ['It moves one place for each new 0', 'It always goes to the new 0'] },
-      note: 'lastZero was 4, so left jumps to 5. Only after that do we save 7. In the other order, left would land at 8, outside the window.', panels: [w1493('left = 4 + 1', 5, 7, { 7: 'on' }), vars1493(7, 5)] },
+    { ask: { q: 'The next 0 comes at index 7. We must move left, and we must save the 7 in lastZero. What comes first?', right: 'Moving left', wrong: ['Saving the 7', 'Either one, the result is the same'] },
+      note: 'left needs the older index: lastZero is still 4, so left jumps to 5. Then we save 7. In the other order, the 4 is lost and left lands at 8, outside the window.', panels: [w1493('left = 4 + 1', 5, 7, { 7: 'on' }), vars1493(7, 5)] },
   ],
   parts: [
     { name: 'Set up', lines: [2, 2], what: 'Start at index 0. There was no 0 yet, so lastZero is −1.', why: 'With −1, the first 0 sends left to −1 + 1 = 0. So nothing is lost.' },
     { name: 'Jump at a zero', lines: [3, 5], what: 'When a 0 comes in, move left to the place after the zero before it.', why: 'The window may keep one 0 only, and the older one must leave.' },
-    { name: 'Save the zero', lines: [6, 6], what: 'Remember this 0 for the next jump.', why: 'It comes after the jump, because the jump still needs the older index.' },
+    { name: 'Save the zero', lines: [6, 6], what: 'Remember this 0 for the next jump.', why: 'Only the newest 0 matters from here on. All older ones have left the window.' },
     { name: 'Measure', lines: [8, 10], what: 'Compare r − left with best. Return best at the end.', why: 'The window length is r − left + 1. One value is deleted, so the + 1 falls away.' },
   ],
   build: {
     gaps: [
-      { line: 2, q: 'Which values do we start with?', wrong: ['let left = 0, lastZero = 0, best = 0;'], why: ['This says that a 0 stands at index 0. The first real 0 would then push left to 1 and lose a value.'] },
+      { line: 2, q: 'Which values do we start with?', wrong: ['let left = 0, lastZero = 0, best = 0;', 'let left = -1, lastZero = -1, best = 0;'], why: ['This says that a 0 stands at index 0. The first real 0 would then push left to 1 and lose a value.', 'The window starts at index 0. From −1 it is one place too long, and [1, 1, 1] gives 3.'] },
       { line: 5, q: 'A 0 has come in. Where does the window start now?', wrong: ['left = r;', 'left = lastZero;'], why: ['This throws away the ones before the new 0. They are the first half of the joined run.', 'The older 0 is still inside then, so the window holds two zeros.'] },
       { line: 8, q: 'How many ones does this window give?', wrong: ['best = Math.max(best, r - left + 1);', 'best = Math.max(best, r - lastZero);'], why: ['This counts the deleted value too.', 'This counts only the ones after the last 0. The ones before it belong to the run too.'] },
     ],
@@ -315,6 +315,7 @@ DSA.lesson(1493, {
 });
 
 // 713: the window with its product, and the pieces that are counted in this step.
+const k1 = (label, left, prod) => [A(label, [10, 5, 2, 6], { cls: i => (i < left ? 'out' : ''), ptrs: [{ n: 'r', i: 0, c: 'p2' }, { n: 'left', i: left, c: 'p1' }] }), L('product of the window', [prod])];
 const w713 = (label, l, r, prod, at) => [win(label, [10, 5, 2, 6], l, r, { at }), L('product of the window', [prod])];
 
 DSA.lesson(713, {
@@ -346,14 +347,14 @@ DSA.lesson(713, {
   see: () => [
     { ask: { q: 'k is 100. The window [10, 5] has the product 50, so it is good. Must we also test [5] alone?', right: 'No, a shorter piece cannot be bigger', wrong: ['Yes, each piece has its own product', 'No, [5] is not a piece of the array'], show: w713('the window is good', 0, 1, 50) },
       note: 'All values are 1 or more. So a piece never gets a bigger product when a value leaves. Each start in the window works: 2 pieces end at index 1.', panels: [...w713('2 starts, 2 pieces', 0, 1, 50), L('pieces that end at index 1', ['[10, 5] = 50', '[5] = 5'])] },
-    { ask: { q: 'The 2 comes in, and the product is exactly 100. What must happen?', right: 'The 10 leaves', wrong: ['Nothing, 100 is still allowed', 'The new 2 leaves'], show: w713('the product is 100', 0, 2, 100, { 0: 'bad' }) },
+    { ask: { q: 'The 2 comes in, and the product is exactly 100. What must happen?', right: 'The 10 leaves', wrong: ['Nothing, 100 is still allowed', 'The new 2 leaves'], show: w713('the product is 100', 0, 2, 100) },
       note: 'The product must be smaller than 100. We divide the 10 out and get 10. Start 0 is out for good, because each longer piece from there has a product of 100 or more.', panels: w713('100 / 10 = 10', 1, 2, 10) },
     { ask: { q: 'The window is now [5, 2]. How many pieces do we add in this step?', right: '2, one for each start in the window', wrong: ['1, only the window itself', '3, one for each value we have read'] },
       note: 'The starts are index 1 and index 2. That is r − left + 1 = 2 − 1 + 1 = 2. We add them without testing them.', panels: [...w713('2 starts, 2 pieces', 1, 2, 10), L('pieces that end at index 2', ['[5, 2] = 10', '[2] = 2'])] },
     { ask: { q: 'The 6 comes in, and nothing leaves. [5, 2] is still inside the window. Is it counted a second time?', right: 'No, we count only pieces that end at the 6', wrong: ['Yes, so we must subtract the old pieces', 'Yes, but only when nothing leaves the window'] },
       note: 'Each piece has one last index, so it is counted in one step only. The steps gave 1 + 2 + 2 + 3 = 8.', panels: [...w713('3 starts, 3 pieces', 1, 3, 60), L('pieces that end at index 3', ['[5, 2, 6] = 60', '[2, 6] = 12', '[6] = 6'])] },
-    { ask: { q: 'Now let k be 1. The 10 came in and went out again, so the window is empty and the product is 1. Does the shrinking loop stop?', right: 'No, 1 is not smaller than 1', wrong: ['Yes, an empty window is always good', 'Yes, the product is back at its start value'] },
-      note: 'The loop would go on and divide by a 5 that never came in. No product of these values is below 1. So for k of 1 or 0, the code returns 0 before it starts.', panels: [A('k = 1: left has passed r', [10, 5, 2, 6], { cls: i => (i === 0 ? 'out' : ''), ptrs: [{ n: 'r', i: 0, c: 'p2' }, { n: 'left', i: 1, c: 'p1' }] }), L('product of the window', [1])] },
+    { ask: { q: 'Now let k be 1. The 10 came in and went out again, so the window is empty and the product is 1. Does the shrinking loop stop?', right: 'No, 1 is not smaller than 1', wrong: ['Yes, an empty window is always good', 'Yes, the product is back at its start value'], show: k1('k = 1: left has passed r', 1, 1) },
+      note: 'The loop divides by a 5 that never came in. Now left is 2, and this step adds 0 − 2 + 1 = −1 pieces. No product of these values is below 1. So for k of 1 or 0, we return 0 before the loop.', panels: k1('left has gone too far', 2, 0.2) },
   ],
   parts: [
     { name: 'Guard', lines: [2, 2], what: 'Return 0 at once when k is 1 or 0.', why: 'An empty window has the product 1. For such a k even that is too big, and the loop below would not stop in time.' },

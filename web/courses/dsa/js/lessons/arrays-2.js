@@ -97,7 +97,7 @@ DSA.lesson(6, {
         note: 'After the first A comes row 2, but after the second P comes row 0. Both letters stand in row 1. So we must also remember the direction: step is +1 on the way down and −1 on the way up.', panels: [zig('row 1 is left in two ways', PAY.slice(0, 5), 3, i => (i === 1 || i === 3 ? 'on' : i === 2 || i === 4 ? 'sel' : ''))] },
       { ask: { q: 'When must step change?', right: 'In the top row and in the bottom row', wrong: ['After every numRows letters', 'In every row, after each letter'] },
         note: 'In the top row the only way is down, so step becomes +1. In the bottom row the only way is up, so step becomes −1. In all other rows step stays as it is.', panels: [zig('the turns', PAY, 3, (i, r) => (r === 1 ? '' : 'hit'))] },
-      { ask: { q: 'Now numRows is 1. Row 0 is the top row and also the bottom row. Where does the next letter go with our rule?', right: 'Into row 1, which does not exist', wrong: ['Into row 0 again, because it turns at once', 'Nowhere, because step becomes 0'], show: [A('one row, numRows = 1', ['A', 'B', 'C'], { cls: i => (i === 0 ? 'on' : '') })] },
+      { ask: { q: 'Now numRows is 1. Row 0 is the top row and also the bottom row. Where does the next letter go with our rule?', right: 'Into a row that does not exist', wrong: ['Into row 0 again, because it turns at once', 'Nowhere, because step becomes 0'], show: [A('one row, numRows = 1', ['A', 'B', 'C'], { cls: i => (i === 0 ? 'on' : '') })] },
         note: 'The top rule sets step to +1, and r leaves the rows. With one row there is nothing to fold, so we return s at once. The same is true when the letters only go down once.', panels: [A('one row: the answer is s itself', ['A', 'B', 'C'], { cls: () => 'hit' })] },
     ];
   },
@@ -161,8 +161,8 @@ DSA.lesson(289, {
       note: 'A cell that stays the same keeps its 0 or 1. A live cell that dies gets 2. A dead cell that becomes alive gets 3.', panels: [codes('one number for each pair', [[0, 0, 0], [1, 1, 1], [1, 0, 2], [0, 1, 3]], (i, j) => (j < 2 ? '' : i > 1 ? 'hit' : 'pre'))] },
     { ask: { q: 'We stand on the middle cell. Three of its neighbours hold 2, 3 and 1, all others 0. How many were alive before the step?', right: 'Two: the 2 and the 1', wrong: ['One: only the cell that holds 1', 'Three: every number above 0'], show: [board('the first cells are already marked', [[0, 2, 0], [3, 1, 0], [0, 1, 0]], at([1, 1, 'on']))] },
       note: 'A 2 means "was alive, will die", so it still counts. A 3 means "was dead", so it does not count yet. The middle cell finds 2 live neighbours, as on the old board, and stays 1.', panels: [board('1 and 2 count as alive', [[0, 2, 0], [3, 1, 0], [0, 1, 0]], at([1, 1, 'on'], [0, 1, 'hit'], [2, 1, 'hit'], [1, 0, 'out']))] },
-    { ask: { q: 'Row 0 is finished. May we turn its marks into 0 and 1 now, before we work on row 1?', right: 'No, row 1 still counts the cells of row 0', wrong: ['Yes, nobody writes into row 0 any more', 'Yes, because a finished row holds only final states'] },
-      note: 'The middle cell of row 1 needs to know that the cell above it was alive. A clean 0 would hide that. So all marks stay until every cell has counted.', panels: [board('row 1 still reads row 0', [[0, 2, 0], [3, 1, 0], [0, 1, 0]], (i, j) => (i === 0 ? 'sel' : i === 1 && j === 1 ? 'on' : ''))] },
+    { ask: { q: 'Row 0 is finished. May we turn its marks into 0 and 1 now, before we work on row 1?', right: 'No, row 1 still counts the cells of row 0', wrong: ['Yes, nobody writes into row 0 any more', 'Only the marks 3, because they do not count as alive'] },
+      note: 'The middle cell of row 1 needs to know that the cell above it was alive. A clean 0 would hide that, and a 3 turned into 1 would count too early. So all marks stay until every cell has counted.', panels: [board('row 1 still reads row 0', [[0, 2, 0], [3, 1, 0], [0, 1, 0]], (i, j) => (i === 0 ? 'sel' : i === 1 && j === 1 ? 'on' : ''))] },
     { ask: { q: 'All cells are marked. What turns 0, 1, 2, 3 into the new states 0, 1, 0, 1?', right: 'The remainder after dividing by 2', wrong: ['Half of the number, rounded down', 'The number minus 2'], show: [board('all cells have counted', [[0, 2, 0], [3, 1, 3], [0, 2, 0]])] },
       note: 'That is why the numbers were chosen this way: even means dead after the step, odd means alive after it. A second walk keeps only this part.', panels: [board('after the second walk', [[0, 0, 0], [1, 1, 1], [0, 0, 0]], (i) => (i === 1 ? 'hit' : 'pre'))] },
   ],
@@ -188,8 +188,8 @@ DSA.lesson(289, {
   ],
 });
 
-// 1431: the piles as bars, with the extra candies on top of the kids in `who`.
-const piles = (label, c, extra, who, cls = {}) => WB(label, c, c.map((_, i) => (who.includes(i) ? extra : 0)), { cls: i => cls[i] || '' });
+// 1431: the piles as bars, with the extra candies on top of kid `who`. The label says the sum, because the number above a bar is only the own pile.
+const piles = (label, c, extra, who, cls = {}) => WB(`${label}. Kid ${who}: ${c[who]} own + ${extra} extra (light part) = ${c[who] + extra}`, c, c.map((_, i) => (i === who ? extra : 0)), { cls: i => cls[i] || '' });
 
 DSA.lesson(1431, {
   hand: {
@@ -214,14 +214,14 @@ DSA.lesson(1431, {
   see: () => {
     const c = [2, 3, 5, 1, 3];
     return [
-      { ask: { q: 'Kid 3 would have 1 + 3 = 4 candies. Which one comparison is enough to answer for this kid?', right: 'With the biggest pile, 5', wrong: ['With the pile of the kid before', 'With the pile just above its own, 3'], show: [piles('kid 3 gets the 3 extra candies', c, 3, [3], { 3: 'on' })] },
-        note: 'A kid who reaches the biggest pile reaches all the smaller ones too. A kid who stays below it is not at the top. So 5 is the only number we need: 4 is below it, and kid 3 gets false.', panels: [piles('4 does not reach 5', c, 3, [3], { 2: 'hit', 3: 'on' })] },
+      { ask: { q: 'Kid 3 would have 1 + 3 = 4 candies. Which one comparison is enough to answer for this kid?', right: 'With the biggest pile, 5', wrong: ['With the pile of the kid before', 'With the pile just above its own, 3'], show: [piles('One kid gets the candies', c, 3, 3, { 3: 'on' })] },
+        note: 'A kid who reaches the biggest pile reaches all the smaller ones too. A kid who stays below it is not at the top. So 5 is the only number we need: 4 is below it, and kid 3 gets false.', panels: [piles('4 does not reach 5', c, 3, 3, { 2: 'hit', 3: 'on' })] },
       { ask: { q: 'Kid 2 owns the biggest pile. Does this kid need a special case?', right: 'No, 5 + 3 reaches 5 anyway', wrong: ['Yes, compare it with the second biggest pile', 'Yes, a kid must not be compared with itself'] },
-        note: 'The extra candies never make a pile smaller. So the kid with the biggest pile always passes the same test, and one rule works for all kids.', panels: [piles('kid 2 passes the same test', c, 3, [2], { 2: 'hit' })] },
+        note: 'The extra candies never make a pile smaller. So the kid with the biggest pile always passes the same test, and one rule works for all kids.', panels: [piles('The same test for kid 2', c, 3, 2, { 2: 'hit' })] },
       { ask: { q: 'Kid 2 had 8 in the last picture. Now it is the turn of kid 4. Which number must kid 4 reach?', right: '5', wrong: ['8', '3'] },
-        note: 'Each kid is a separate question, and the candies are never really given away. The biggest pile is still 5. Kid 4 would have 6, so the answer is true.', panels: [piles('the piles are as before', c, 3, [4], { 2: 'hit', 4: 'on' })] },
-      { ask: { q: 'Other piles: 1 and 9, with 2 extra. Can one loop find the biggest pile and answer for each kid on the way?', right: 'No, a bigger pile may still come', wrong: ['Yes, compare with the biggest pile so far', 'Yes, if the kid is checked before the biggest is updated'], show: [piles('two kids, 2 extra candies', [1, 9], 2, [0], { 0: 'on' })] },
-        note: 'At kid 0 the biggest pile so far is 1, and 3 reaches it. That would give true. But kid 1 has 9, so the right answer is false. First finish the search, then answer.', panels: [piles('the 9 comes later', [1, 9], 2, [0], { 0: 'on', 1: 'hit' })] },
+        note: 'Each kid is a separate question, and the candies are never really given away. The biggest pile is still 5. Kid 4 would have 6, so the answer is true.', panels: [piles('The other piles are as before', c, 3, 4, { 2: 'hit', 4: 'on' })] },
+      { ask: { q: 'Other piles: 1 and 9, with 2 extra. Can one loop find the biggest pile and answer for each kid on the way?', right: 'No, a bigger pile may still come', wrong: ['Yes, compare with the biggest pile so far', 'Yes, if the kid is checked before the biggest is updated'], show: [piles('Two kids', [1, 9], 2, 0, { 0: 'on' })] },
+        note: 'At kid 0 the biggest pile so far is 1, and 3 reaches it. That would give true. But kid 1 has 9, so the right answer is false. First finish the search, then answer.', panels: [piles('The 9 comes later', [1, 9], 2, 0, { 0: 'on', 1: 'hit' })] },
     ];
   },
   parts: [
@@ -278,7 +278,7 @@ DSA.lesson(41, {
     { ask: { q: 'An array has 4 places. What is the largest answer it can ever give?', right: '5', wrong: ['4', 'There is no limit'], show: [row('any 4 values', ['?', '?', '?', '?'])] },
       note: 'At best the 4 places hold 1, 2, 3 and 4, and then 5 is missing. Any other content leaves a gap below 5. So only the values 1 to 4 matter. Negative numbers, 0 and large numbers can be ignored.', panels: [row('the best case', [1, 2, 3, 4], { 0: 'hit', 1: 'hit', 2: 'hit', 3: 'hit' })] },
     { ask: { q: 'We need 4 answers: is 1 there, is 2, is 3, is 4? The array has 4 places. Which place can answer for the value 3?', right: 'Index 2', wrong: ['Index 3', 'Any place that is free'], show: [row('nums', [3, 4, -1, 1])] },
-      note: 'Give each value a fixed home: 1 at index 0, 2 at index 1, and v at index v − 1. If a value stands at home, the answer is yes. The array itself takes the job of the set.', panels: [row('nums', [3, 4, -1, 1]), homes(4, { 2: 'hit' })] },
+      note: 'Give each value a fixed home: 1 at index 0, 2 at index 1, and v at index v − 1. With v at index v, the 4 would have no place. If a value stands at home, the answer is yes. The array itself takes the job of the set.', panels: [row('nums', [3, 4, -1, 1]), homes(4, { 2: 'hit' })] },
     { ask: { q: 'We start at index 0. The 3 must go to index 2, but −1 stands there. What do we do with the −1?', right: 'Swap it to index 0', wrong: ['Write over it, it is useless', 'Leave it, and send the 3 later'] },
       note: 'A swap loses nothing. The 3 is home now and never moves again. The −1 has no home, so it can stay at index 0 and we go to the next index. For −1 it does not matter, but the next value could be needed.', panels: [row('3 is home', [-1, 4, 3, 1], { 0: 'on', 2: 'hit' }, 0), homes(4, { 2: 'hit' })] },
     { ask: { q: 'At index 1, the 4 changed places with the 1. The 4 is home. Do we go to index 2 now?', right: 'No, first look at the value that arrived', wrong: ['Yes, one swap for each index is enough', 'Yes, the loop will meet the 1 again later'], show: [row('after the swap', [-1, 1, 3, 4], { 1: 'on', 2: 'hit', 3: 'hit' }, 1)] },

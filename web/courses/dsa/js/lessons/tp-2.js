@@ -282,7 +282,7 @@ DSA.lesson(611, {
   best: { name: 'Fix the longest', cx: ['O(n²)', 'O(1)'], steps: n => n * (n - 1) / 2 },
   sizes: { of: 'sticks', n: [10, 100, 1000] },
   see: () => [
-    { ask: { q: 'Fix the longest side, 7. The test is 2 + 4 > 7, and it fails. What is proved?', right: 'The first 2 fits no triangle with the 7', wrong: ['The 4 fits no triangle with the 7', 'Nothing yet, as with the shortest side fixed'], show: [bars('nums (sorted)', S, { sel: [4], on: [0, 3] }, lrk(0, 3, 4))] },
+    { ask: { q: 'Fix the longest side, 7. The test is 2 + 4 > 7, and it fails. What does this one test prove?', right: 'The first 2 fits no triangle with the 7', wrong: ['The 4 fits no triangle with the 7', 'Nothing yet, as with the shortest side fixed'], show: [bars('nums (sorted)', S, { sel: [4], on: [0, 3] }, lrk(0, 3, 4))] },
       note: 'The 4 is the longest partner this 2 can get. If that is too short, every partner is. Now a failed test rules somebody out, so l moves on.', panels: [bars('the first 2 is ruled out', S, { sel: [4], out: [0] }, lrk(1, 3, 4))] },
     { note: 'The second 2 fails in the same way. The 3 fails too, because 3 + 4 is only equal to 7. So no triangle has the 7 as its longest side.', panels: [bars('nothing fits the 7', S, { sel: [4], out: [0, 1, 2] }, lrk(3, 3, 4))] },
     { ask: { q: 'Next, the longest side is 4. The test 2 + 3 > 4 passes. How many triangles does this one test prove?', right: '2', wrong: ['1', '3'], show: [bars('nums (sorted)', S, { sel: [3], on: [0, 2], out: [4] }, lrk(0, 2, 3))] },

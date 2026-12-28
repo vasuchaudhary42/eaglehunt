@@ -41,7 +41,7 @@ DSA.lesson(13, {
   see: () => [
     { note: 'This is LXXVI, with one bar for the value of each letter. The bars never go up from left to right. So there is no pair to subtract, and we add everything: 76.', panels: [steps('LXXVI = 50, 10, 10, 5, 1', 'LXXVI')] },
     { ask: { q: 'Now the numeral is LXXIX. Which letter is subtracted?', right: 'The I', wrong: ['The last X', 'The first X'], show: [row('a new numeral', 'LXXIX')] },
-      note: 'The bars go up in one place only: from I to the last X. The I is the low bar before the step up, so it counts −1. The X after it still counts +10.', panels: [steps('LXXIX = 50, 10, 10, 1, 10', 'LXXIX', { 3: 'bad', 4: 'hit' })] },
+      note: 'The bars go up in one place only: at IX. There the I counts −1, and the X still counts +10. Together they give 9.', panels: [steps('LXXIX = 50, 10, 10, 1, 10', 'LXXIX', { 3: 'bad', 4: 'hit' })] },
     { ask: { q: 'You stand on the I. Which other letter tells you its sign?', right: 'The one after it', wrong: ['The one before it', 'The first letter of the numeral'] },
       note: 'In both numerals the letters before the I are the same: LXX. Still, the I has a different sign. Only the letter after it is different, so that is where we must look.', panels: [signs('LXXI: nothing comes after the I', 'LXXI', ['?', '?', '?', '+'], [3]), signs('LXXIX: a larger letter comes after the I', 'LXXIX', ['?', '?', '?', '−', '?'], [3])] },
     { ask: { q: 'The first X stands before another X. Both are 10. Which sign does the first X get?', right: 'Plus', wrong: ['Minus', 'It depends on the letter before'] },
@@ -108,12 +108,12 @@ DSA.lesson(28, {
     return [
       { note: 'We put needle under haystack at index 1. Four letters fit. At index 5 haystack has s, but needle wants p. This start is out.', panels: [under('start 1', h, n, 1, 4)] },
       { ask: { q: 'Start 1 failed at index 5. Which start do we try next?', right: 'Start 2', wrong: ['Start 5, where it failed', 'Start 6, after the wrong letter'] },
-        note: 'The failed try only proves that start 1 is wrong. It says nothing about starts 2 to 5. So we move needle by one place and begin with its first letter again. Start 2 fails at once.', panels: [under('start 2', h, n, 2, 0, { old: 5 })] },
+        note: 'The failed try only proves that start 1 is wrong. A match may still begin at 2, 3, 4 or 5. So we move needle by one place and begin with its first letter again. Start 2 fails at once.', panels: [under('start 2', h, n, 2, 0, { old: 5 })] },
       { note: 'Start 3 fails at once too. Start 4 fits completely. The letters at 4 and 5 were read before, in the try from start 1. Reading them again is what saves this match.', panels: [under('start 4', h, n, 4, 5, { old: 5 })] },
       { ask: { q: 'haystack has 11 letters and needle has 5. Suppose no start fits. Which is the last start worth a try?', right: 'Start 6', wrong: ['Start 5', 'Start 10'] },
         note: 'From start 6, needle covers the indexes 6 to 10. That is just enough: 6 + 5 = 11. From start 7 one letter would be missing. So the rule is start + needle length ≤ haystack length.', panels: [under('start 6, the last place where needle has room', h, n, 6, 0)] },
       { ask: { q: 'Now a bad case. How many letters does the try from start 0 compare?', right: '4', wrong: ['1', '8'], show: [row('haystack', 'aaaaaaab'), row('needle', 'aaab')] },
-        note: 'Three letters fit and only the fourth is wrong. Starts 1, 2 and 3 go the same way. This is the O(n × m) worst case. In normal text most tries end at the first letter.', panels: [under('start 0', 'aaaaaaab', 'aaab', 0, 3)] },
+        note: 'Three letters fit and only the fourth is wrong. Starts 1, 2 and 3 go the same way. With lengths n and m, this is the O(n × m) worst case. In normal text most tries end at the first letter.', panels: [under('start 0', 'aaaaaaab', 'aaab', 0, 3)] },
     ];
   },
   parts: [
@@ -168,12 +168,12 @@ DSA.lesson(58, {
     const s = 'the moon  ', out = span(8, 9, 'out'), word = span(4, 7, 'hit');
     return [
       { note: 'We take a shorter text and put i on the last character. It is a space.', panels: [row('i begins at the right end', s, { 9: 'on' }, { i: 9 })] },
-      { ask: { q: 'i stands on a space. What does this space tell us?', right: 'The last word has not begun yet', wrong: ['The last word has just ended, so we can stop', 'The text has no last word'] },
+      { ask: { q: 'i stands on a space. What does this space tell us?', right: 'We have not reached the last word yet', wrong: ['The last word has just ended, so we can stop', 'The text has no last word'] },
         note: 'We have seen no letter yet, so this space is not the end of our count. We skip spaces until i stands on a letter. That is the last letter of the last word.', panels: [row('the spaces at the end are skipped', s, { ...out, 7: 'on' }, { i: 7 })] },
       { note: 'Now we count each letter and move left. At index 3 we meet a space again. This time it means something else: we already have letters, so the word is complete. The count is 4.', panels: [row('4 letters counted', s, { ...out, ...word, 3: 'on' }, { i: 3 })] },
       { ask: { q: 'The word "the" is still on the left. What do we do with it?', right: 'Nothing, we are done', wrong: ['Count it to compare the lengths', 'Skip over it to reach index 0'] },
         note: 'Nothing on the left can change the last word. We never read those letters. The split idea built a piece for each of them.', panels: [row('the left part is never read', s, { ...out, ...word, ...span(0, 2, 'out') })] },
-      { ask: { q: 'Now the whole text is one word, with no space before it. What must stop the count?', right: 'i leaves the text at the left end', wrong: ['The space before the word', 'The first letter, because it is the last one we count'], show: [row('only one word', 'moon', {}, { i: 3 })] },
+      { ask: { q: 'Now the whole text is one word. What must stop the count?', right: 'A check that i is still 0 or more', wrong: ['The test for a space, as before', 'The first loop, which skips spaces'], show: [row('only one word', 'moon', {}, { i: 3 })] },
         note: 'After the m, i becomes −1 and no space ever comes. So the count needs two stops: a space, or the beginning of the text.', panels: [row('all 4 letters counted, i is −1', 'moon', span(0, 3, 'hit'))] },
     ];
   },
@@ -190,7 +190,7 @@ DSA.lesson(58, {
   },
   say: [
     'I only need the last word, so I read from the right end.',
-    'A space before the first letter means "not begun yet". A space after a letter means "finished". So I use two loops.',
+    'If I have seen no letter yet, a space means "go on". After the first letter, a space means "finished". So I use two loops.',
     'The first loop skips the spaces at the end. The second one counts letters until a space or the start of the text.',
     'It is O(n) time in the worst case and O(1) space. Splitting works too, but it stores every word.',
   ],
@@ -234,8 +234,8 @@ DSA.lesson(151, {
         note: 'j stands on the space, so the word begins one place after it. We cut out 5 to 7 in one piece. That is why the letters keep their order, although we walk from the right.', panels: [row('cut out j + 1 to i', s, { ...span(5, 7, 'hit'), 8: 'out' }, { i: 7, j: 4 }), L('words found', ['sky'])] },
       { ask: { q: 'i goes on from index 4. There are two spaces. What do they add to the list?', right: 'Nothing', wrong: ['One empty word', 'One space for the answer'] },
         note: 'The skip loop passes both spaces, and i stops on the end of the next word. One, two or ten spaces make no difference. The empty pieces of split never appear.', panels: [row('both spaces are skipped', s, { ...old, 2: 'on' }, { i: 2 }), L('words found', ['sky'])] },
-      { ask: { q: 'We collect "hi". Only the space at index 0 is left. What must we do after skipping it?', right: 'Stop, there is no word left', wrong: ['Collect one more word', 'Put a space at the end of the answer'] },
-        note: 'i falls off the left end. Without a check here, we would collect an empty word. The list already has the order of the answer, so join only sets one space between the words: "sky hi".', panels: [row('the whole text is read', s, span(0, 8, 'out')), L('words found', ['sky', 'hi'])] },
+      { ask: { q: 'We collect "hi", and i stands on the space at index 0. Suppose we skip it and then look for a word without any check. What happens?', right: 'An empty word goes into the list', wrong: ['The word "hi" is collected again', 'The loop never ends'] },
+        note: 'The skip moves i to −1, so i and j are equal and the piece between them is empty. We leave the loop before that. The list already has the order of the answer, so join gives "sky hi".', panels: [row('the whole text is read', s, span(0, 8, 'out')), L('words found', ['sky', 'hi'])] },
     ];
   },
   parts: [

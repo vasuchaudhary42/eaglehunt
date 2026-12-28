@@ -57,7 +57,7 @@ DSA.lesson(88, {
   ],
   build: {
     gaps: [
-      { line: 2, q: 'Where do the three pointers start?', wrong: ['let i = nums1.length - 1, j = n - 1, w = m + n - 1;'], why: ['The end of nums1 is a free place. Its 0 is not a value. The last real value stands at m − 1.'] },
+      { line: 2, q: 'Where do the three pointers start?', wrong: ['let i = nums1.length - 1, j = n - 1, w = m + n - 1;', 'let i = m, j = n, w = m + n;'], why: ['The end of nums1 is a free place. Its 0 is not a value. The last real value stands at m − 1.', 'Places are counted from 0. So each pointer starts one place behind the last one.'] },
       { line: 3, q: 'How long does the merge run?', wrong: ['while (i >= 0 && j >= 0) {', 'while (w >= 0) {'], why: ['If nums1 is used up first, the rest of nums2 is never written.', 'When nums2 is empty, the code still writes from it, and there is no value to read.'] },
       { line: 4, q: 'When does a value of nums1 move to the back?', wrong: ['if (i >= 0 && nums1[i] < nums2[j]) nums1[w--] = nums1[i--];'], why: ['We fill from the back, so the larger value must go first.'] },
     ],
@@ -79,13 +79,12 @@ DSA.lesson(392, {
     why: 'Delete b and d from "abcde". The letters a, c, e are left, in this order. So the answer is true.',
     wrong: [
       [false, 'You may have looked for "ace" in one piece. The letters do not have to be neighbours in t.'],
-      [3, 'All 3 letters are found, but the task does not ask for a count. It asks for yes or no.'],
     ],
   },
   ideas: [
     {
-      name: 'Is each letter there?', cx: ['O(s × t)', 'O(1)'],
-      say: 'Take each letter of s and look if t has it. If one letter is missing, the answer is false.',
+      name: 'Is each letter there?', cx: ['O(m × n)', 'O(1)'],
+      say: 'Take each of the m letters of s and look if t, with its n letters, has it. If one letter is missing, the answer is false.',
       code: ['function isSubsequence(s, t) {', '  for (const letter of s) {', '    if (!t.includes(letter)) return false;', '  }', '  return true;', '}'],
       fails: { d: { s: 'acb', t: 'abc' }, why: 'All three letters are in t. But in t the b stands before the c, and s wants it after. Each search starts at the front of t again, so the code never sees the order.' },
       learn: 'After a match, search only to the right of it. But which match do we take when a letter stands there twice?',
@@ -110,7 +109,7 @@ DSA.lesson(392, {
   ],
   build: {
     gaps: [
-      { line: 4, q: 'When do we go to the next letter of s?', wrong: ['if (t.includes(s[i])) i++;'], why: ['This looks at the whole of t again, so it forgets the order of the letters.'] },
+      { line: 4, q: 'When do we go to the next letter of s?', wrong: ['if (t.includes(s[i])) i++;', 'if (s[i] === t[j]) i++; else i = 0;'], why: ['This looks at the whole of t again, so it forgets the order of the letters.', 'This starts s again at every other letter of t. So it finds s only when it stands in t in one piece.'] },
       { line: 5, q: 'When does j move?', wrong: ['else j++;'], why: ['After a match j stays, so one letter of t can be used twice. Then "aa" is found in "a".'] },
       { line: 7, q: 'When is the answer true?', wrong: ['return j === t.length;', 'return i === s.length && j === t.length;'], why: ['This only says that t was read to its end. It says nothing about the letters of s.', 'The walk may stop before the end of t. The letters left there may all be deleted.'] },
     ],
@@ -171,7 +170,7 @@ DSA.lesson(1768, {
     { name: 'How long', lines: [4, 4], what: 'Go on while one of the words has a letter left.', why: 'With "or", the loop also covers the rest of the longer word.' },
     { name: 'word1 gives', lines: [5, 5], what: 'If word1 has a letter left, add it and move i.', why: 'It stands first because the result starts with word1.' },
     { name: 'word2 gives', lines: [6, 7], what: 'Ask word2 in the same way, in the same round.', why: 'It is a second if, not an else. In one round both words may give a letter.' },
-    { name: 'Answer', lines: [8, 8], what: 'Join the letters into one string.', why: 'Adding to a list and joining once is cheap in every language.' },
+    { name: 'Answer', lines: [8, 8], what: 'Join the letters into one string.', why: 'In many languages, adding to a string copies the whole string each time. A list with one join at the end does not.' },
   ],
   build: {
     gaps: [
@@ -192,6 +191,8 @@ DSA.lesson(1768, {
 const rw = (label, s, w, r, on = []) => [A(label, [...s], { cls: i => (on.includes(i) ? 'on' : i < w ? 'hit' : i < r ? 'pre' : ''), ptrs: [...(w < s.length ? pt(['w', w, 'p1']) : []), ...(r < s.length ? pt(['r', r, 'p2']) : [])] })];
 
 DSA.lesson(443, {
+  // As the page's own call, but a kept cell with more than one character is shown as the fault it is. Joined, "12" in one cell would look right.
+  call: (f, d) => { const c = d.chars.slice(), n = f(c), k = c.slice(0, n), bad = k.find(x => String(x).length > 1); return bad === undefined ? k.join('') : `One cell holds ${bad}, more than one character`; },
   hand: {
     ask: 'Write this array in its short form. What stands in the first k places?',
     why: 'The groups are aa, bbb and c. They become a2, b3 and c, so k is 5.',
@@ -221,7 +222,7 @@ DSA.lesson(443, {
   see: () => [
     { note: 'r reads and w writes. The group aa is read and counted: 2. We know all about it now, so its two cells (grey) may be written over.', panels: rw('chars: the group aa is read', 'aabbbc', 0, 2) },
     { ask: { q: 'A group gives back the cells it stood in. Which group could need more cells than that for its short form?', right: 'No group', wrong: ['A group of one', 'A group of ten or more'] },
-      note: 'Compare the two rows: the short form always fits into the cells of its own group. This is also why a single character gets no number. "c1" would need two cells, and only one is free.', panels: [G('cells of one group', [[1, 2, 3, 9, 10, 12].map(v => ({ v, c: 'pre' })), [1, 2, 2, 2, 3, 3].map(v => ({ v, c: 'hit' })), ['c', 'c2', 'c3', 'c9', 'c10', 'c12'].map(v => ({ v, c: '' }))], { rh: ['cells read', 'cells written', 'short form'] })] },
+      note: 'Compare the first two rows: the short form always fits. One more digit comes only at 10, 100 and 1000 cells, and then there is more than enough room. This is also why a single character gets no number: "c1" would need two cells, and only one is free.', panels: [G('cells of one group', [[1, 2, 3, 9, 10, 12].map(v => ({ v, c: 'pre' })), [1, 2, 2, 2, 3, 3].map(v => ({ v, c: 'hit' })), ['c', 'c2', 'c3', 'c9', 'c10', 'c12'].map(v => ({ v, c: '' }))], { rh: ['cells read', 'cells written', 'short form'] })] },
     { note: 'So we write a2 over aa. Then r reads bbb. Between w and r are three cells that nobody needs any more.', panels: rw('chars: a2 is written, bbb is read', 'a2bbbc', 2, 5) },
     { ask: { q: 'Now we write b3 into places 2 and 3. Place 3 holds a b. Is it a problem that this b is lost?', right: 'No, it is already in the count', wrong: ['Yes, the group then has one b less', 'Yes, we must first move it to the right'] },
       note: 'b3 fits into the three cells, and one is left over. So w can fall behind r, but it can never pass r. The c is safe.', panels: rw('chars: b3 is written', 'a2b3bc', 4, 5, [2, 3]) },
@@ -239,6 +240,7 @@ DSA.lesson(443, {
     gaps: [
       { line: 6, q: 'How is one group read?', wrong: ['if (r < chars.length && chars[r] === ch) { r++; count++; }'], why: ['An if reads only one cell, so every group has size 1 and nothing gets shorter.'] },
       { line: 7, q: 'Which character is written, and where?', wrong: ['chars[w++] = chars[r];', 'chars[w] = ch;'], why: ['r has already left the group. It stands on the first character of the next one.', 'w does not move here, so the next write goes over this character.'] },
+      { line: 9, q: 'How is the size of the group written?', wrong: ['chars[w++] = String(count);', 'for (let x = count; x > 0; x = Math.floor(x / 10)) chars[w++] = String(x % 10);'], why: ['A size of 10 or more then stands in one cell. It must take one cell for each digit.', 'This takes the last digit first. A group of 12 gets the number 21.'] },
       { line: 12, q: 'What is the length of the answer?', wrong: ['return r;'], why: ['r counts the cells we read, and that is always the whole array.'] },
     ],
   },
@@ -286,14 +288,14 @@ DSA.lesson(31, {
     { ask: { q: 'Place i needs a new number from the tail 5, 4, 2. Which one gives the smallest step up?', right: '4', wrong: ['5', '2'] },
       note: '2 is smaller than 3, so the arrangement would go down. 5 goes up too far. 4 is the smallest number above 3. The tail grows from right to left, so 4 is the first one above 3 from the right.', panels: row('j is the smallest larger number', [1, 3, 5, 4, 2], { 0: 'pre', 1: 'on', 3: 'hit', 2: 'sel', 4: 'sel' }, ['i', 1, 'p1'], ['j', 3, 'p2']) },
     { ask: { q: 'We swap 3 and 4. In which order does the tail stand after the swap?', right: 'It still falls: 5, 3, 2', wrong: ['It is mixed and must be sorted', 'It rises now: 2, 3, 5'] },
-      note: 'The 3 takes the place of the 4. In the tail, the 5 before it is larger and the 2 behind it is smaller. So the tail still falls from left to right.', panels: row('after the swap', [1, 4, 5, 3, 2], { 0: 'pre', 1: 'hit', 2: 'sel', 3: 'on', 4: 'sel' }, ['i', 1, 'p1']) },
+      note: 'The 3 takes the place of the 4. Everything before that place is larger than 3. Everything behind it is not, because the 4 was the first larger number from the right. So the tail still falls, for any input.', panels: row('after the swap', [1, 4, 5, 3, 2], { 0: 'pre', 1: 'hit', 2: 'sel', 3: 'on', 4: 'sel' }, ['i', 1, 'p1']) },
     { ask: { q: 'The start 1, 4 is fixed. We want the first arrangement with this start. What must the tail be?', right: '2, 3, 5', wrong: ['5, 3, 2', '3, 2, 5'] },
       note: 'The first arrangement has its tail in the smallest order. A tail that falls becomes a tail that rises when we reverse it. No sorting is needed.', panels: row('the tail is reversed', [1, 4, 2, 3, 5], { 0: 'pre', 1: 'pre', 2: 'hit', 3: 'hit', 4: 'hit' }) },
     { ask: { q: 'Another input: 3, 2, 1. From the right we find no place that can grow. What does that tell us?', right: 'This is the last arrangement', wrong: ['We must swap the 3 and the 1', 'The array must stay as it is'], show: row('another input', [3, 2, 1], { 0: 'sel', 1: 'sel', 2: 'sel' }) },
       note: 'The whole array is the tail, and i is −1. There is nothing to swap. Reversing the tail gives the first arrangement, and that is what the task wants here.', panels: row('no place i: only reverse', [1, 2, 3], { 0: 'hit', 1: 'hit', 2: 'hit' }) },
   ],
   parts: [
-    { name: 'Find the place', lines: [2, 3], what: 'Go left while the number is not smaller than its right neighbour.', why: 'All these numbers belong to the tail, and the tail is already at its largest.' },
+    { name: 'Find the place', lines: [2, 3], what: 'Go left while the number is not smaller than its right neighbour.', why: 'These numbers are the tail, already at its largest. Equal neighbours belong to it too: swapping them changes nothing.' },
     { name: 'Find the number', lines: [4, 6], what: 'If there is a place i, search from the right for the first larger number.', why: 'The tail grows from right to left, so the first larger number is also the smallest one.' },
     { name: 'Swap', lines: [7, 7], what: 'Exchange the two numbers.', why: 'Place i grows by the smallest step, and the tail still falls.' },
     { name: 'Reverse the tail', lines: [9, 13], what: 'Two pointers swap the ends of the tail and move to its middle.', why: 'This stands outside the if. With i = −1 it reverses the whole array.' },
@@ -301,7 +303,7 @@ DSA.lesson(31, {
   ],
   build: {
     gaps: [
-      { line: 3, q: 'How do we walk over the tail?', wrong: ['while (i >= 0 && nums[i] > nums[i + 1]) i--;', 'while (i >= 0 && nums[i] <= nums[i + 1]) i--;'], why: ['Equal neighbours belong to the tail too. Here the walk stops at a number that may have nothing larger behind it.', 'This walks over rising numbers. The tail is the part that falls.'] },
+      { line: 3, q: 'How do we walk over the tail?', wrong: ['while (i >= 0 && nums[i] > nums[i + 1]) i--;', 'while (i >= 0 && nums[i] <= nums[i + 1]) i--;'], why: ['This stops at two equal neighbours. The number there may have nothing larger behind it, so no swap can help.', 'This walks over rising numbers. The tail is the part that falls.'] },
       { line: 6, q: 'How do we find the number to swap with?', wrong: ['while (nums[j] < nums[i]) j--;', 'while (nums[j] > nums[i]) j--;'], why: ['This can stop at an equal number. The swap then changes nothing at place i.', 'This stops at a number that is not larger, so the arrangement does not go up.'] },
       { line: 9, q: 'Which part is reversed?', wrong: ['let lo = i, hi = nums.length - 1;', 'let lo = 0, hi = nums.length - 1;'], why: ['Place i already has its new number. It must stay out of the reversal.', 'The start of the array is already right. Only the part behind i may change.'] },
     ],
@@ -341,29 +343,36 @@ DSA.lesson(532, {
       say: 'Keep the smaller value of each pair in a set. The larger one is always k more, so one number names the pair.',
       code: ['function findPairs(nums, k) {', '  const smaller = new Set();', '  for (let i = 0; i < nums.length; i++)', '    for (let j = i + 1; j < nums.length; j++)', '      if (Math.abs(nums[i] - nums[j]) === k) smaller.add(Math.min(nums[i], nums[j]));', '  return smaller.size;', '}'],
       slow: { steps: n => n * (n - 1) / 2, why: 'Each value is compared with all others, but only one value can be its partner: the one that is k larger.' },
-      learn: 'Each value needs one partner, k larger. In sorted order we know in which direction to look.',
+      learn: 'Do not search for a partner among all values. We know its exact value: k more.',
+    },
+    {
+      name: 'Count in a map', cx: ['O(n)', 'O(n)'],
+      say: 'Count how often each value appears. Then ask for each different value if the map also has the one that is k larger. For k = 0, the value must appear at least twice.',
+      code: ['function findPairs(nums, k) {', '  const times = new Map();', '  for (const x of nums) times.set(x, (times.get(x) || 0) + 1);', '  let count = 0;', '  for (const [x, t] of times) {', '    if (k === 0 ? t > 1 : times.has(x + k)) count++;', '  }', '  return count;', '}'],
+      extra: 'It is right and very fast, and a good answer. But the map can hold all n values. An interviewer may ask for a way without it.',
+      learn: 'Without a map, order can help: in a sorted array the partner never stands to the left.',
     },
   ],
-  best: { name: 'Sort, two pointers', cx: ['O(n log n)', 'O(1)'], steps: n => n * Math.log2(n) + 2 * n },
+  best: { tag: 'Least memory', name: 'Sort, two pointers', cx: ['O(n log n)', 'O(1)'], steps: n => n * Math.log2(n) + 2 * n },
   sizes: { of: 'numbers', n: [10, 1000, 10000] },
   see: () => [
-    { ask: { q: 'The values are sorted, and k is 4. The gap between i and j is 4 − 1 = 3, which is too small. Which pointer moves?', right: 'j, to the right', wrong: ['i, to the right', 'j, back to the left'], show: gap('sorted, k = 4', [1, 3, 4, 7], 0, 2, {}) },
-      note: 'Only a larger right value makes the gap bigger. If i moves to the right, the gap gets smaller. Now the gap is 7 − 1 = 6.', panels: gap('sorted, k = 4: the gap is 6', [1, 3, 4, 7], 0, 3, {}) },
+    { ask: { q: 'We start with a new input, not example 1: the sorted values 1, 3, 4, 7 and k = 4. The gap from i to j is 4 − 1 = 3, which is too small. Which pointer moves?', right: 'j, to the right', wrong: ['i, to the right', 'j, back to the left'], show: gap('new input, k = 4: the gap is 3', [1, 3, 4, 7], 0, 2, {}) },
+      note: 'Only a larger right value makes the gap bigger. If i moves to the right, the gap gets smaller. Now the gap is 7 − 1 = 6.', panels: gap('new input, k = 4: the gap is 6', [1, 3, 4, 7], 0, 3, {}) },
     { ask: { q: 'Now the gap is 6, which is too big. What do we know about the 1?', right: 'It has no partner', wrong: ['Its partner stands further right', 'Its partner may be the 4 after all'] },
-      note: 'All values before the 7 were too near to the 1. The 7 and all values after it are too far away. So the 1 is finished, and i moves on to the 3.', panels: gap('the 1 is ruled out', [1, 3, 4, 7], 1, 3, { 0: 'out' }) },
+      note: 'All values before the 7 were too near to the 1. The 7 and all values after it are too far away. So the 1 is finished, and i moves on to the 3.', panels: gap('new input, k = 4: the 1 is ruled out', [1, 3, 4, 7], 1, 3, { 0: 'out' }) },
     { ask: { q: 'i has a new value, the 3. Must j go back and look at the 4 again?', right: 'No, the 4 was too near even for the 1', wrong: ['Yes, the 4 was never compared with the 3', 'Yes, every new i starts a new search'] },
-      note: 'The 4 is even nearer to the 3 than to the 1. So j never goes back. Both pointers only move right, and that is at most 2n moves. Here the gap is 7 − 3 = 4: a pair.', panels: gap('j stays: the pair (3, 7)', [1, 3, 4, 7], 1, 3, { 0: 'out', 1: 'hit', 2: 'pre', 3: 'hit' }) },
-    { ask: { q: 'Back to our first example, sorted, with k = 2. We just counted (1, 3). Where does i go now?', right: 'To place 2', wrong: ['To place 1', 'It stays, and only j moves'], show: gap('sorted, k = 2: the pair (1, 3)', [1, 1, 3, 4, 5], 0, 2, { 0: 'hit', 2: 'hit' }) },
-      note: 'Place 1 holds another 1. It would give the pair (1, 3) again. After sorting, equal values are neighbours, so i can jump over all copies.', panels: gap('i jumps over the copies', [1, 1, 3, 4, 5], 2, 2, { 0: 'pre', 1: 'out' }) },
-    { ask: { q: 'Now i and j stand on the same 3. If k were 0, the gap would be exactly k. Is that a pair?', right: 'No', wrong: ['Yes, because the gap is k', 'Yes, but only when k is 0'] },
-      note: 'A pair needs two positions. So when i and j meet, j moves on before we compare anything. With k = 0, only two equal values at different places count.', panels: gap('j moves away from i', [1, 1, 3, 4, 5], 2, 3, { 0: 'pre', 1: 'pre' }) },
+      note: 'The 4 is even nearer to the 3 than to the 1. So j never goes back. Both pointers only move right, and that is at most 2n moves. Here the gap is 7 − 3 = 4: a pair.', panels: gap('new input, k = 4: j stays, the pair is (3, 7)', [1, 3, 4, 7], 1, 3, { 0: 'out', 1: 'hit', 2: 'pre', 3: 'hit' }) },
+    { ask: { q: 'Now back to example 1. Its sorted values are 1, 1, 3, 4, 5, and k is 2. We just counted (1, 3). Where does i go now?', right: 'To place 2', wrong: ['To place 1', 'It stays, and only j moves'], show: gap('example 1, k = 2: the pair (1, 3)', [1, 1, 3, 4, 5], 0, 2, { 0: 'hit', 2: 'hit' }) },
+      note: 'Place 1 holds another 1. It would give the pair (1, 3) again. After sorting, equal values are neighbours, so i can jump over all copies.', panels: gap('example 1, k = 2: i jumps over the copies', [1, 1, 3, 4, 5], 2, 2, { 0: 'pre', 1: 'out' }) },
+    { ask: { q: 'Now i and j stand on the same 3. Say k were 0. Would (3, 3) be a pair here?', right: 'No, there is only one 3', wrong: ['Yes, because 3 − 3 is 0', 'No, equal values are never a pair'] },
+      note: 'A pair needs two positions. So when i and j meet, j moves on before we compare anything. With k = 0, only two equal values at different places count.', panels: gap('example 1, k = 2: j moves away from i', [1, 1, 3, 4, 5], 2, 3, { 0: 'pre', 1: 'pre' }) },
   ],
   parts: [
     { name: 'Sort and set up', lines: [2, 3], what: 'Sort from small to large. Both pointers start at the left.', why: 'Now one move changes the gap in a known direction, and copies are neighbours.' },
     { name: 'Too near', lines: [4, 6], what: 'Measure the gap. If it is too small, or both pointers are on one place, move j.', why: 'The test for the same place comes first. With k = 0 one value would be a pair with itself.' },
     { name: 'Too far', lines: [7, 7], what: 'If the gap is too big, move i.', why: 'Values further right are even further away, so this i has no partner.' },
     { name: 'A pair', lines: [8, 12], what: 'Count it, move i, and jump over all copies of the old value.', why: 'Each smaller value may start only one pair.' },
-    { name: 'Answer', lines: [14, 14], what: 'Return the count when a pointer leaves the array.', why: 'Without a value on each side there is no gap to measure.' },
+    { name: 'Answer', lines: [14, 14], what: 'Return the count when a pointer leaves the array.', why: 'When j has left the array, even the largest value was too near to this i. It is not further away from any later i.' },
   ],
   build: {
     gaps: [
@@ -377,7 +386,7 @@ DSA.lesson(532, {
     'I sort first. If the gap is too small, I move the right pointer. If it is too big, I move the left one.',
     'Neither pointer ever goes back, because a value that was too near for one left value is even nearer to the next.',
     'After a pair I skip all copies of the left value. And when both pointers meet, the right one moves on.',
-    'Sorting costs O(n log n) and the walk O(n). A map of counts is O(n) time, but it needs O(n) space.',
+    'Sorting costs O(n log n) and the walk O(n). A map of counts needs only O(n) time, but also O(n) space.',
   ],
 });
 })();

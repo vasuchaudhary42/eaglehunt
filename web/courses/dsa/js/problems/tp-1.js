@@ -129,7 +129,7 @@ DSA.problem({
   call: (f, d) => f(d.nums),
   presets: [{ nums: [-1, 0, 1, 2, -1, -4] }, { nums: [-2, 0, 0, 2, 2] }, { nums: [0, 0, 0, 0] }],
   gen: () => ({ nums: R(3 + Math.floor(Math.random() * 5), -4, 4) }),
-  tests: [[{ nums: [-1, 0, 1, 2, -1, -4] }, [[-1, -1, 2], [-1, 0, 1]]], [{ nums: [0, 1, 1] }, []], [{ nums: [0, 0, 0] }, [[0, 0, 0]]], [{ nums: [-2, 0, 0, 2, 2] }, [[-2, 0, 2]]], [{ nums: [3, -2, 1, 0, -1, -1] }, [[-2, -1, 3], [-1, 0, 1]]], [{ nums: [1, 2] }, []], [{ nums: [] }, []], [{ nums: [-1, -1, -1, 2, 2] }, [[-1, -1, 2]]], [{ nums: [1, 2, 3] }, []]],
+  tests: [[{ nums: [-2, -2, -1, 0, 1] }, [[-1, 0, 1]]], [{ nums: [-1, 0, 1, 2, -1, -4] }, [[-1, -1, 2], [-1, 0, 1]]], [{ nums: [0, 1, 1] }, []], [{ nums: [0, 0, 0] }, [[0, 0, 0]]], [{ nums: [-2, 0, 0, 2, 2] }, [[-2, 0, 2]]], [{ nums: [3, -2, 1, 0, -1, -1] }, [[-2, -1, 3], [-1, 0, 1]]], [{ nums: [1, 2] }, []], [{ nums: [] }, []], [{ nums: [-1, -1, -1, 2, 2] }, [[-1, -1, 2]]], [{ nums: [1, 2, 3] }, []]],
   // Independent: try every three positions, and keep each sorted triplet once by its text key.
   brute: d => { const a = d.nums, seen = {}, out = []; for (let i = 0; i < a.length; i++) for (let j = i + 1; j < a.length; j++) for (let k = j + 1; k < a.length; k++) if (a[i] + a[j] + a[k] === 0) { const t = [a[i], a[j], a[k]].sort((x, y) => x - y), key = t.join(','); if (!seen[key]) { seen[key] = true; out.push(t); } } return out; },
   same: DSA.same.unordered2,
