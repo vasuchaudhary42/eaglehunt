@@ -633,6 +633,13 @@ if (reg) for (const k of ['english.p', 'english.notes', 'english.log', 'english.
   console.log(`Confidence: ${D.points.length} diary points, ${C.MISSIONS.length} missions, ${I.questions.length} interview questions (${gids.map(g => `${g} ${I.questions.filter(q => q.g === g).length}`).join(', ')}).`);
 }
 
+// A constant that app.js uses but no longer defines stops the page at "Loading the course": it still parses, so look for the names.
+{
+  const src = fs.readFileSync(path.join(ROOT, 'js/app.js'), 'utf8').replace(/^\s*\/\/.*$/gm, '');
+  const names = new Set([...src.matchAll(/(?<![.\w$'"])[A-Z][A-Z0-9]*_[A-Z0-9_]+\b(?!['":])/g)].map(m => m[0]));
+  for (const n of names) if (!new RegExp(`(?:const|let|var|function|,)\\s*${n}\\b\\s*[=(]`).test(src)) fail(`app.js uses ${n}, but nothing defines it`);
+}
+
 const mins = Object.values(EN.DAYS).map(d => Math.round(EN.dayTime(d, 12).total / 60));
 console.log(`${days} day${days === 1 ? '' : 's'} written of ${EN.TOTAL_DAYS}, ${itemIds.size} exercise items, ${wordIds.size} words. Longest session: about ${Math.max(0, ...mins)} minutes.`);
 console.log(bad ? `english: ${bad} problem${bad === 1 ? '' : 's'}.` : 'english: all good.');

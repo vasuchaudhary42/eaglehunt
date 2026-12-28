@@ -1613,6 +1613,8 @@
     const sentences = (text.match(/[^.!?]+[.!?]+["')\]]*|[^.!?]+$/g) || []).map(s => s.trim().replace(/([,;:])\s+/g, '$1 | ')).filter(Boolean);
     return { title: 'My own text', names: [], text: sentences };
   };
+  // The key to the respelling hints (WENZ-day) used by the grammar comparisons and the passages. One tap to open; closed by default.
+  const PR_KEY = '<details class="prkey"><summary>How to read the sound hints</summary><p class="small"><b>CAPITALS</b> are the strong part. <b>uh</b> is the weak vowel in "about". <b>UR</b> is the vowel in "work". <b>U</b> is the vowel in "cup". <b>uu</b> is the vowel in "good". <b>dh</b> is the buzzing th in "this". There is no r after a vowel: "car" is KAH.</p></details>';
   function viewRead(arg, arg2) {
     const tool = (title, kick, story, key, unit, back) => {
       paint(`<div data-c="read"><p class="kick">${esc(kick)}</p><h1>${esc(title)}</h1></div><div id="tool"></div>${back || ''}`, {});
