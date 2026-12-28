@@ -3,6 +3,7 @@
 //
 //   node courses/dsa/check.js            run everything
 //   node courses/dsa/check.js --seed 7   use another random seed (default 1)
+//   node courses/dsa/check.js --file x.js --seeds 60   only the lessons of a file, with the seeds 1 to 60
 //   node courses/dsa/check.js --runs 300 random inputs per animation (default 300)
 //   node courses/dsa/check.js --file js/problems/arrays.js   check one problem file only
 //   node courses/dsa/check.js --strict   also fail when a problem has no page or no strategy
@@ -19,6 +20,7 @@ const ROOT = __dirname;   // the course folder: courses/dsa
 const arg = (name, dflt) => { const i = process.argv.indexOf('--' + name); return i > 0 ? process.argv[i + 1] : dflt; };
 const SEED = Number(arg('seed', 1));
 const RUNS = Number(arg('runs', 300));
+const SEEDS = Number(arg('seeds', 0));   // --seeds 60: only the lessons, each one checked with the seeds 1 to 60
 
 // Small seeded generator, so a failure can be repeated with the same seed.
 function seeded(seed) {
@@ -216,7 +218,8 @@ function lessonIssues(num, ctx, rPanel) {
   const bad0 = exec(a.code, undefined, inputs); if (bad0) return ['lesson: the page code ' + bad0];
   const h = L.hand || {}; T('hand.ask', h.ask, 30); T('hand.why', h.why, 50);
   const yesNo = typeof D.truth(num, a.presets[h.preset || 0]) === 'boolean';   // a yes/no answer has only one wrong value
-  if (!Array.isArray(h.wrong) || h.wrong.length < (yesNo ? 1 : 2) || h.wrong.length > (yesNo ? 1 : 3)) out.push(`lesson hand.wrong needs ${yesNo ? '1 pair' : '2 or 3 pairs'} [value, why]`);
+  const results = new Set(a.presets.map(d => JSON.stringify(D.truth(num, d))).concat((a.tests || []).map(t => JSON.stringify(t[1])))), two = results.size === 2 && [...results].every(x => x[0] === '"');   // only two texts are possible, as in 649
+  if (!Array.isArray(h.wrong) || h.wrong.length < (yesNo || two ? 1 : 2) || h.wrong.length > (yesNo ? 1 : 3)) out.push(`lesson hand.wrong needs ${yesNo ? '1 pair' : '2 or 3 pairs'} [value, why]`);
   else { const d = a.presets[h.preset || 0]; h.wrong.forEach(([v, w], i) => { T(`hand.wrong[${i}]`, w, 40); if (same(clone(v), D.truth(num, d), d)) out.push(`lesson hand.wrong[${i}] is a right answer`); }); if (new Set(h.wrong.map(x => str(x[0]))).size < h.wrong.length) out.push('lesson hand has two equal answers'); }
   if (!Array.isArray(L.ideas) || !L.ideas.length || L.ideas.length > 3) return out.concat('lesson needs 1 to 3 first ideas');
   L.ideas.concat([L.best]).forEach(x => { if (!x || !x.name || x.name.length > 24 || !Array.isArray(x.cx) || x.cx.length !== 2) out.push(`lesson idea "${x && x.name}" needs a name of at most 24 letters and cx [time, space]`); });
@@ -338,6 +341,7 @@ function main() {
   lp.issues.forEach(x => { bad++; console.log('FAIL ' + x); });
   const probs = vm.runInContext('DSA.problems', ctx); let pc = 0, pbad = 0;
   for (const num of Object.keys(probs)) {
+    if (SEEDS) break;
     if (only && !only.includes(lp.owner[num])) continue;
     pc++; const issues = checkProblem(probs[num], ctx, rPanel);
     if (issues.length) { pbad++; console.log(`FAIL problem ${num} (${lp.owner[num]})`); issues.slice(0, 8).forEach(x => console.log('     ' + x)); }
@@ -349,7 +353,7 @@ function main() {
   for (const f of fs.readdirSync(ldir).filter(x => x.endsWith('.js') && x !== 'index.js').sort()) {
     if (only && !only.includes(f.replace(/^(.+-\d+)[b-z]\.js$/, '$1.js'))) continue; const was = new Set(Object.keys(ctx.__DSA.lessons));
     try { vm.runInContext(fs.readFileSync(path.join(ldir, f), 'utf8'), ctx, { filename: 'js/lessons/' + f }); } catch (e) { bad++; console.log(`FAIL js/lessons/${f} does not load: ${e.message}`); continue; }
-    for (const n of Object.keys(ctx.__DSA.lessons)) if (!was.has(n)) { have[n] = f.slice(0, -3); lc++; let is; try { is = probs[n] ? lessonIssues(Number(n), ctx, rPanel) : ['there is no such problem']; } catch (e) { is = ['lesson check threw: ' + e.message]; } if (!only && where[n] !== have[n]) is.push(`js/lessons/index.js says "${where[n]}", the lesson is in "${have[n]}"`); if (is.length) { bad++; console.log(`FAIL lesson ${n} (${f})`); is.slice(0, 10).forEach(x => console.log('     ' + x)); } }
+    for (const n of Object.keys(ctx.__DSA.lessons)) if (!was.has(n)) { have[n] = f.slice(0, -3); lc++; let is; try { is = probs[n] ? lessonIssues(Number(n), ctx, rPanel) : ['there is no such problem']; for (let k = 1; k <= SEEDS && !is.length; k++) { vm.runInContext('Math', ctx).random = seeded(k); is = lessonIssues(Number(n), ctx, rPanel).map(x => `seed ${k}: ${x}`); } } catch (e) { is = ['lesson check threw: ' + e.message]; } if (!only && where[n] !== have[n]) is.push(`js/lessons/index.js says "${where[n]}", the lesson is in "${have[n]}"`); if (is.length) { bad++; console.log(`FAIL lesson ${n} (${f})`); is.slice(0, 10).forEach(x => console.log('     ' + x)); } }
   }
   if (!only) for (const n of Object.keys(where)) if (!have[n]) { bad++; console.log(`FAIL js/lessons/index.js lists problem ${n}, but ${where[n]}.js has no lesson for it`); }
   console.log(`${lc} full lessons checked.`);

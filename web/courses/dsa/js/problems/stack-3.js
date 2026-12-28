@@ -259,14 +259,14 @@ DSA.problem({
     ],
   },
   ask: 'A string of R (Radiant) and D (Dire) gives the order in which senators act, round after round. On each turn, a senator removes one senator of the other party for good. Both play as well as they can. Which party remains?',
-  signals: ['People act in a fixed order, round after round, and some drop out on the way.', 'After his turn, a person waits for the next round: the front of a line moves to the back.'],
-  hints: ['A senator must remove one opponent. Which opponent is the most dangerous for his party right now?', 'It is the next opponent who would get a turn. Removing him stops one ban against your own party as early as possible.', 'Keep one queue of positions per party. Compare the two fronts. The smaller position acts first, removes the other, and goes to the back with n added.'],
-  idea: 'Banning the next opponent in line is always best, because that opponent would act before any later one. So each step is a fight between the two fronts. The earlier position wins and gets a turn in the next round. Adding n to his position keeps the queues sorted by turn order.',
+  signals: ['People act in a fixed order, round after round, and some drop out on the way.', 'After their turn, a person waits for the next round: the front of a line moves to the back.'],
+  hints: ['A senator must remove one opponent. Which opponent is the most dangerous for their party right now?', 'It is the next opponent who would get a turn. Removing that senator stops one ban against your own party as early as possible.', 'Keep one queue of positions per party. Compare the two fronts. The smaller position acts first, removes the other, and goes to the back with n added.'],
+  idea: 'Banning the next opponent in line is always best, because that opponent would act before any later one. So each step is a fight between the two fronts. The earlier position wins and gets a turn in the next round. Adding n to the position keeps the queues sorted by turn order.',
   steps: ['Put the position of each R in one queue and of each D in another.', 'While both queues have someone: take the front of each.', 'The smaller position acts first. Put it at the back of its own queue as position + n.', 'The larger position is removed and never comes back.', 'The party whose queue still has someone wins.'],
   key: 'Every senator bans the next opponent in line, because that one would act first.',
   recap: ['Make two queues: the places of the R senators and of the D senators.', 'Compare the two fronts: the smaller place acts first and bans the other one.', 'The winner goes to the back: with its place plus n, for the next round.', 'One queue is empty: the other party wins.'],
   cx: 'O(n) time: each fight removes one senator, so there are fewer than n fights. O(n) space for the positions in the two queues.',
-  traps: ['Banning any opponent, such as the last one. The next opponent in line still acts and bans one of yours.', 'Putting the winner back with the same position. He would then seem to act before senators who still wait in this round.', 'Counting the letters and returning the larger party. Order matters: in "DDRRR" the two D senators act first and Dire wins.', 'Using shift on the arrays. It costs O(n) each time, so keep a head index per queue.'],
+  traps: ['Banning any opponent, such as the last one. The next opponent in line still acts and bans one of yours.', 'Putting the winner back with the same position. That senator would then seem to act before senators who still wait in this round.', 'Counting the letters and returning the larger party. Order matters: in "DDRRR" the two D senators act first and Dire wins.', 'Using shift on the arrays. It costs O(n) each time, so keep a head index per queue.'],
   follow: 'They may ask for one pass without queues of positions. Walk the string in rounds and keep a count of bans that wait for each party. A senator with a waiting ban against him is skipped.',
   fn: 'predictPartyVictory',
   code: [
@@ -315,7 +315,7 @@ DSA.problem({
     ];
     const vars = () => [['r', r], ['d', h], ['n', n]];
     for (let i = 0; i < n; i++) (str[i] === 'R' ? rad : dire).push(i);
-    s(3, `Each senator goes into the queue of his party with his position. Radiant: [${rad.join(', ')}]. Dire: [${dire.join(', ')}].`, show(-1, -1), [['n', n]]);
+    s(3, `Each senator goes into the queue of their party with their position. Radiant: [${rad.join(', ')}]. Dire: [${dire.join(', ')}].`, show(-1, -1), [['n', n]]);
     s(4, 'r and d are the head indexes of the two queues. Taking from the front is then one step, with no shift.', show(-1, -1), vars());
     while (r < rad.length && h < dire.length) {
       const a = rad[r++], b = dire[h++];
@@ -324,10 +324,10 @@ DSA.problem({
       asked++;
       if (a < b) {
         rad.push(a + n); gone[b % n] = true;
-        s(7, `${a} < ${b}: the Radiant senator acts first and removes Dire senator ${b % n}. He waits for the next round as ${a} + ${n} = ${a + n}.`, show(a, b), vars().concat([['a', a], ['b', b]]), ask);
+        s(7, `${a} < ${b}: the Radiant senator acts first and removes Dire senator ${b % n}. The winner waits for the next round as ${a} + ${n} = ${a + n}.`, show(a, b), vars().concat([['a', a], ['b', b]]), ask);
       } else {
         dire.push(b + n); gone[a % n] = true;
-        s(8, `${b} < ${a}: the Dire senator acts first and removes Radiant senator ${a % n}. He waits for the next round as ${b} + ${n} = ${b + n}.`, show(a, b), vars().concat([['a', a], ['b', b]]), ask);
+        s(8, `${b} < ${a}: the Dire senator acts first and removes Radiant senator ${a % n}. The winner waits for the next round as ${b} + ${n} = ${b + n}.`, show(a, b), vars().concat([['a', a], ['b', b]]), ask);
       }
     }
     const res = r < rad.length ? 'Radiant' : 'Dire';

@@ -25,7 +25,7 @@ The reader is a working developer who reads English as a second language. After 
 - A step taken as known ("a piece is one total minus an earlier one"). If the method stands on it, it gets its own picture.
 - An example that never reaches the hard case. Choose the input of the pictures so that the hard case happens; when it is not example 1, say so in the label.
 - A proof by a clever image that needs help itself. Prefer a small argument the reader can repeat.
-- A wrong gap line that only rare inputs catch. Run the check with seeds 1 to 60: `seq 1 60 | xargs -P 4 -I{} sh -c 'node web/courses/dsa/check.js --file <file>.js --seed {} | grep -v "green\|checked"'` must print nothing.
+- A wrong gap line that only rare inputs catch. Run the check with seeds 1 to 60: `node web/courses/dsa/check.js --file <file>.js --seeds 60` must be green (one process; do not start 60 of them).
 - When an earlier idea is faster and the page's answer only saves memory, use `best.tag`.
 
 ## Pictures for lists, trees, graphs, tables and classes
@@ -49,4 +49,4 @@ You did not write these lessons. Read as a learner who has only the problem stat
 5. A yes/no problem has exactly one wrong value in `hand.wrong`.
 6. Fix what you find directly in the lesson file. Do not rewrite what is already good. Run the check with seeds 1, 7 and 42 (`--seed`), and read the changed lessons once more.
 7. Report: one line per problem with your mark out of 10 before and after, and what you changed. Say plainly what is still weak.
-8. Run the check with seeds 1 to 60 once. A wrong line that only rare inputs catch must go, or the problem gets a typed test that always catches it.
+8. Run the check with `--seeds 60` once. A wrong line that only rare inputs catch must go, or the problem gets a typed test that always catches it.
