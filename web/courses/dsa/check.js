@@ -231,6 +231,8 @@ function lessonIssues(num, ctx, rPanel) {
   if (see.filter(f => f.ask).length < 2) out.push('lesson see needs at least 2 questions');
   see.forEach((f, i) => { T(`see[${i}].note`, f.note, 60); if (f.ask) { T(`see[${i}].ask.q`, f.ask.q, 40); if (!f.ask.right || !Array.isArray(f.ask.wrong) || f.ask.wrong.length !== 2 || new Set([f.ask.right, ...f.ask.wrong]).size < 3) out.push(`lesson see[${i}].ask needs right and 2 different wrong answers`); }
     if (!f.panels || !f.panels.length) out.push(`lesson see[${i}] has no picture`); else for (const pn of f.panels.concat((f.ask && f.ask.show) || [])) { const html = rPanel(pn); if (!html || /undefined|NaN/.test(html)) out.push(`lesson see[${i}]: the picture "${pn.label}" is broken`); } });
+  const asks = see.filter(f => f.ask && Array.isArray(f.ask.wrong)).map(f => f.ask);
+  if (asks.length > 1 && asks.every(q => String(q.right).length > Math.max(...q.wrong.map(w => String(w).length)))) out.push('lesson see: the right answer is the longest one in every question, so it can be guessed');
   const seen = new Set(); let to = 0;
   if (!Array.isArray(L.parts) || L.parts.length < 2 || L.parts.length > 7) out.push('lesson parts needs 2 to 7 blocks');
   else { L.parts.forEach((x, i) => { T(`parts[${i}].what`, x.what, 35); T(`parts[${i}].why`, x.why, 35); if (x.lines[0] <= to) out.push(`lesson parts[${i}] overlaps the block before it`); to = x.lines[1]; for (let n = x.lines[0]; n <= to; n++) seen.add(n); });
@@ -341,9 +343,9 @@ function main() {
   vm.runInContext(fs.readFileSync(path.join(ROOT, 'js/lessons/index.js'), 'utf8'), ctx);
   const where = ctx.__DSA.LESSON_FILE, ldir = path.join(ROOT, 'js/lessons'), have = {}; let lc = 0;
   for (const f of fs.readdirSync(ldir).filter(x => x.endsWith('.js') && x !== 'index.js').sort()) {
-    if (only && !only.includes(f)) continue; const was = new Set(Object.keys(ctx.__DSA.lessons));
+    if (only && !only.includes(f.replace(/^(.+-\d+)[b-z]\.js$/, '$1.js'))) continue; const was = new Set(Object.keys(ctx.__DSA.lessons));
     try { vm.runInContext(fs.readFileSync(path.join(ldir, f), 'utf8'), ctx, { filename: 'js/lessons/' + f }); } catch (e) { bad++; console.log(`FAIL js/lessons/${f} does not load: ${e.message}`); continue; }
-    for (const n of Object.keys(ctx.__DSA.lessons)) if (!was.has(n)) { have[n] = f.slice(0, -3); lc++; let is; try { is = probs[n] ? lessonIssues(Number(n), ctx, rPanel) : ['there is no such problem']; } catch (e) { is = ['lesson check threw: ' + e.message]; } if (where[n] !== have[n]) is.push(`js/lessons/index.js says "${where[n]}", the lesson is in "${have[n]}"`); if (is.length) { bad++; console.log(`FAIL lesson ${n} (${f})`); is.slice(0, 10).forEach(x => console.log('     ' + x)); } }
+    for (const n of Object.keys(ctx.__DSA.lessons)) if (!was.has(n)) { have[n] = f.slice(0, -3); lc++; let is; try { is = probs[n] ? lessonIssues(Number(n), ctx, rPanel) : ['there is no such problem']; } catch (e) { is = ['lesson check threw: ' + e.message]; } if (!only && where[n] !== have[n]) is.push(`js/lessons/index.js says "${where[n]}", the lesson is in "${have[n]}"`); if (is.length) { bad++; console.log(`FAIL lesson ${n} (${f})`); is.slice(0, 10).forEach(x => console.log('     ' + x)); } }
   }
   if (!only) for (const n of Object.keys(where)) if (!have[n]) { bad++; console.log(`FAIL js/lessons/index.js lists problem ${n}, but ${where[n]}.js has no lesson for it`); }
   console.log(`${lc} full lessons checked.`);

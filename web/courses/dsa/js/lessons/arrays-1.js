@@ -38,12 +38,12 @@ DSA.lesson(73, {
     const T = true, N = false, X = null, a = [[1, 2, 0, 4], [5, 6, 7, 8], [9, 0, 3, 1]], b = [[1, 2, 0, 4], [5, 6, 7, 8], [0, 0, 3, 1]], c = [[1, 0, 0, 4], [5, 6, 7, 8], [0, 0, 3, 1]];
     return [
       { note: 'Here are the two lists, already filled. The row list stands on the left and the column list on top. Each list has the same size as the line of the grid beside it. Could that line hold the list?', panels: [lists('the grid with its two lists', a, [T, N, T], [N, T, T, N])] },
-      { ask: { q: 'Row 2 must be cleared. Its first cell holds 9. May we write the mark over the 9?', right: 'Yes, that 9 must become 0 anyway', wrong: ['No, the 9 is needed later', 'Only if we first copy the row'] },
+      { ask: { q: 'Row 2 must be cleared. Its first cell holds 9. May we write the mark over the 9?', right: 'Yes, that 9 must become 0 anyway', wrong: ['No, the 9 is still needed later on', 'Only if we first keep a copy of the whole row'] },
         note: 'The row 2 mark moves into the first cell of row 2. All of row 2 must end as 0, so this 0 is only written early. Nothing is lost.', panels: [lists('the row list moves into column 0', b, [T, X, X], [N, T, T, N], at([2, 0, 'hit'], [1, 0, 'pre']))] },
       { note: 'The marks for columns 1 and 2 move into row 0 in the same way. Column 2 already had a 0 there, so its mark was free.', panels: [lists('the column list moves into row 0', c, [T, X, X], [N, X, X, X], at([0, 1, 'hit'], [0, 2, 'hit'], [2, 0, 'sel'], [1, 0, 'pre'], [0, 3, 'pre']))] },
       { ask: { q: 'Two list places are left: row 0 and column 0. Which cell would each of them use?', right: 'Both would need the same corner cell', wrong: ['Two different cells', 'Any cell that is free'] },
         note: 'Row 0 says yes and column 0 says no. One corner cell cannot say both. So these two answers stay outside the grid, in two variables: firstRow and firstCol.', panels: [lists('two answers do not fit', c, [T, X, X], [N, X, X, X], at([0, 0, 'bad'], [2, 0, 'sel'], [0, 1, 'sel'], [0, 2, 'sel']))] },
-      { ask: { q: 'Look only at row 0 now: 1, 0, 0, 4. Which 0 was in the input?', right: 'Nobody can tell from the grid', wrong: ['The first one', 'The second one'] },
+      { ask: { q: 'Look only at row 0 now: 1, 0, 0, 4. Which 0 was in the input?', right: 'You cannot tell', wrong: ['The first one, in column 1', 'The second one, in column 2'] },
         note: 'A mark and a real 0 look the same. So the order matters: first save firstRow and firstCol, and only then write marks.', panels: [lists('a mark looks like a real 0', c, [T, X, X], [N, X, X, X], at([0, 1, 'on'], [0, 2, 'on'], [2, 0, 'sel']))] },
     ];
   },
