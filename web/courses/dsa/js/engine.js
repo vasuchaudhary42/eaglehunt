@@ -103,7 +103,9 @@ const DSA = {
   // The source of one listing with its helpers, and the name it defines.
   source(num, code, uses) {
     const p = DSA.problems[num], src = code.join('\n'), name = p.fn || (src.match(/^(?:async )?(?:function\*?|class) +(\w+)/m) || [])[1];
-    return { src: `${(uses || p.uses || []).map(u => TPL[u].code).join('\n')}\n${src}`, name };
+    // The older animations use Heap without naming it in `uses`: the learner's worker has no Heap of its own, so it is added here.
+    const need = (uses || p.uses || []).slice(); if (/\bnew Heap\(/.test(src) && !need.includes('Heap')) need.push('Heap');
+    return { src: `${need.map(u => TPL[u].code).join('\n')}\n${src}`, name };
   },
   callOf(num) { const c = (DSA.lessons[num] || {}).call || DSA.problems[num].call; return String(c).replace(/^(?!function\b|async\b)(\w+\s*\([^)]*\)\s*\{)/, 'function $1'); },
   // The right answer for one input: brute force when the problem has one, else the checked animation.
