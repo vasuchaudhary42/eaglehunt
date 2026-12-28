@@ -272,7 +272,7 @@ What it cannot check, so a reviewer must: that the explanation is correct and cl
 
 - Three older labs remain as stand-alone pages (two pointers, sliding window, prefix sums), each with its own copy of the animation code and practice lists without progress sync. The other 15 lab files are redirects; their chooser and quiz are in `js/labs.js`.
 - The older animations' shown code was repaired by the "Listing fixes" block at the end of `js/algos.js` (a line replaced in place, helpers added after the last line). Change a listing there, not in the animation, and the check runs it on the presets.
-- `#selftest` was last run on 2026-12-28: 331 pages, 995 examples, 0 errors. Run it after any large change.
+- `#selftest` was last run on 2026-12-28: 337 pages, 1013 examples, 0 errors. Run it after any large change.
 - The `key` and `recap` texts were written from each page's own idea and steps and re-read once by the same author. The check proves their form, not their meaning.
 - A few problems sit under a strategy that fits loosely (reviewers named 217 and 383). `STRAT` in `js/data.js` is the place to change that.
 - **S. No.** (the owner, 2026-12-28: "in more than 300 problems it is hard to identify or refer to any problem"): `SNO` in `index.html` is the fixed place of a problem in the full bank, the same with any filter, in topic lists and on the problem page. The first 331 follow topic, priority, level and number; a new problem goes to the end of `BANK` and gets the next number, so no number ever moves.
