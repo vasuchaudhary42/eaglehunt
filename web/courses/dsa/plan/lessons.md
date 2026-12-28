@@ -34,11 +34,11 @@ A tick means: written, reviewed and checked.
 ### Sorting and selection
 
 `sort-1.js`
-- [ ] 274. H-Index (Medium)
-- [ ] 179. Largest Number (Medium)
-- [ ] 912. Sort an Array (Medium)
-- [ ] 164. Maximum Gap (Hard)
-- [ ] 451. Sort Characters By Frequency (Medium)
+- [x] 274. H-Index (Medium)
+- [x] 179. Largest Number (Medium)
+- [x] 912. Sort an Array (Medium)
+- [x] 164. Maximum Gap (Hard)
+- [x] 451. Sort Characters By Frequency (Medium)
 
 ### Binary search
 
@@ -83,12 +83,12 @@ A tick means: written, reviewed and checked.
 ### Stacks, queues and monotonic structures
 
 `stack-1.js`
-- [ ] 20. Valid Parentheses (Easy)
-- [ ] 71. Simplify Path (Medium)
-- [ ] 394. Decode String (Medium)
-- [ ] 735. Asteroid Collision (Medium)
-- [ ] 2390. Removing Stars From a String (Medium)
-- [ ] 402. Remove K Digits (Medium)
+- [x] 20. Valid Parentheses (Easy)
+- [x] 71. Simplify Path (Medium)
+- [x] 394. Decode String (Medium)
+- [x] 735. Asteroid Collision (Medium)
+- [x] 2390. Removing Stars From a String (Medium)
+- [x] 402. Remove K Digits (Medium)
 
 ## Wave 2 (64 problems)
 
