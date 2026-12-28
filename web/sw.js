@@ -20,7 +20,7 @@ const FILES = {
   "core/icons/icon-192.png": 'b3db82fd869dc833',
   "core/icons/icon-512.png": 'be6145a7326e812f',
   "courses/dsa/index.html": '272028636680f21a',
-  "courses/dsa/js/data.js": '480422b6c319f78d',
+  "courses/dsa/js/data.js": 'dc09281bf93271df',
   "courses/dsa/js/engine.js": 'aa2e3bef69ce04f0',
   "courses/dsa/js/algos.js": '79115e2bf9633898',
   "courses/dsa/js/examples.js": 'eb73473e9e214150',
