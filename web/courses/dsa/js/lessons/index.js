@@ -15,6 +15,8 @@ DSA.LESSON_FILE = {
   127: 'graph-1', 130: 'graph-1', 200: 'graph-1', 286: 'graph-1', 417: 'graph-1', 695: 'graph-1',
   207: 'graph-3', 210: 'graph-3', 269: 'graph-3', 743: 'graph-3', 778: 'graph-3', 787: 'graph-3',
   133: 'graph-5', 332: 'graph-5', 399: 'graph-5', 841: 'graph-5', 1466: 'graph-5', 1584: 'graph-5',
+  45: 'greedy-1', 55: 'greedy-1', 122: 'greedy-1', 134: 'greedy-1', 135: 'greedy-1', 455: 'greedy-1', 846: 'greedy-1', 1029: 'greedy-1',
+  334: 'greedy-2', 605: 'greedy-2', 678: 'greedy-2', 763: 'greedy-2', 1899: 'greedy-2',
   1: 'hash-1', 49: 'hash-1', 128: 'hash-1', 347: 'hash-1', 380: 'hash-1',
   217: 'hash-1b', 219: 'hash-1b', 242: 'hash-1b', 383: 'hash-1b', 2352: 'hash-1b',
   36: 'hash-2', 205: 'hash-2', 290: 'hash-2', 1207: 'hash-2', 1657: 'hash-2', 2215: 'hash-2',

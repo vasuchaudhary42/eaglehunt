@@ -295,21 +295,21 @@ A tick means: written, reviewed and checked.
 ### Greedy
 
 `greedy-1.js`
-- [ ] 55. Jump Game (Medium)
-- [ ] 134. Gas Station (Medium)
-- [ ] 455. Assign Cookies (Easy)
-- [ ] 135. Candy (Hard)
-- [ ] 45. Jump Game II (Medium)
-- [ ] 1029. Two City Scheduling (Medium)
-- [ ] 846. Hand of Straights (Medium)
-- [ ] 122. Best Time to Buy and Sell Stock II (Medium)
+- [x] 55. Jump Game (Medium)
+- [x] 134. Gas Station (Medium)
+- [x] 455. Assign Cookies (Easy)
+- [x] 135. Candy (Hard)
+- [x] 45. Jump Game II (Medium)
+- [x] 1029. Two City Scheduling (Medium)
+- [x] 846. Hand of Straights (Medium)
+- [x] 122. Best Time to Buy and Sell Stock II (Medium)
 
 `greedy-2.js`
-- [ ] 334. Increasing Triplet Subsequence (Medium)
-- [ ] 605. Can Place Flowers (Easy)
-- [ ] 1899. Merge Triplets to Form Target Triplet (Medium)
-- [ ] 763. Partition Labels (Medium)
-- [ ] 678. Valid Parenthesis String (Medium)
+- [x] 334. Increasing Triplet Subsequence (Medium)
+- [x] 605. Can Place Flowers (Easy)
+- [x] 1899. Merge Triplets to Form Target Triplet (Medium)
+- [x] 763. Partition Labels (Medium)
+- [x] 678. Valid Parenthesis String (Medium)
 
 ### Dynamic programming
 

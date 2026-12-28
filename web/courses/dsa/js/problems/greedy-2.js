@@ -49,7 +49,7 @@ DSA.problem({
   call: (f, d) => f(d.nums),
   presets: [{ nums: [2, 1, 5, 0, 4, 6] }, { nums: [5, 4, 3, 2, 1] }, { nums: [2, 6, 1, 1, 6] }],
   gen: () => ({ nums: Math.random() < 0.3 ? R(1 + Math.floor(Math.random() * 8), 1, 3) : R(1 + Math.floor(Math.random() * 8), 1, 9) }),
-  tests: [[{ nums: [1, 2, 3, 4, 5] }, true], [{ nums: [5, 4, 3, 2, 1] }, false], [{ nums: [2, 1, 5, 0, 4, 6] }, true], [{ nums: [1, 1, 1] }, false], [{ nums: [7] }, false], [{ nums: [1, 2] }, false], [{ nums: [2, 6, 1, 1, 6] }, false], [{ nums: [5, 1, 6, 0, 7] }, true]],
+  tests: [[{ nums: [1, 2, 3, 4, 5] }, true], [{ nums: [5, 4, 3, 2, 1] }, false], [{ nums: [2, 1, 5, 0, 4, 6] }, true], [{ nums: [1, 1, 1] }, false], [{ nums: [7] }, false], [{ nums: [1, 2] }, false], [{ nums: [2, 6, 1, 1, 6] }, false], [{ nums: [5, 1, 6, 0, 7] }, true], [{ nums: [3, 1, 2] }, false]],
   brute: d => { const a = d.nums; for (let i = 0; i < a.length; i++) for (let j = i + 1; j < a.length; j++) for (let k = j + 1; k < a.length; k++) if (a[i] < a[j] && a[j] < a[k]) return true; return false; },
   run(d) {
     const a = d.nums, F = [], s = rec(F); let first = Infinity, second = Infinity, fa = -1, sa = -1, under = -1, res = false;
