@@ -24,12 +24,12 @@ A tick means: written, reviewed and checked.
 - [x] 383. Ransom Note (Easy)
 
 `hash-2.js`
-- [ ] 205. Isomorphic Strings (Easy)
-- [ ] 290. Word Pattern (Easy)
-- [ ] 36. Valid Sudoku (Medium)
-- [ ] 2215. Find the Difference of Two Arrays (Easy)
-- [ ] 1207. Unique Number of Occurrences (Easy)
-- [ ] 1657. Determine if Two Strings Are Close (Medium)
+- [x] 205. Isomorphic Strings (Easy)
+- [x] 290. Word Pattern (Easy)
+- [x] 36. Valid Sudoku (Medium)
+- [x] 2215. Find the Difference of Two Arrays (Easy)
+- [x] 1207. Unique Number of Occurrences (Easy)
+- [x] 1657. Determine if Two Strings Are Close (Medium)
 
 ### Sorting and selection
 
@@ -43,13 +43,13 @@ A tick means: written, reviewed and checked.
 ### Binary search
 
 `bs-1.js`
-- [ ] 35. Search Insert Position (Easy)
-- [ ] 704. Binary Search (Easy)
-- [ ] 34. Find First and Last Position of Element in Sorted Array (Medium)
-- [ ] 69. Sqrt(x) (Easy)
-- [ ] 74. Search a 2D Matrix (Medium)
-- [ ] 374. Guess Number Higher or Lower (Easy)
-- [ ] 981. Time Based Key Value Store (Medium)
+- [x] 35. Search Insert Position (Easy)
+- [x] 704. Binary Search (Easy)
+- [x] 34. Find First and Last Position of Element in Sorted Array (Medium)
+- [x] 69. Sqrt(x) (Easy)
+- [x] 74. Search a 2D Matrix (Medium)
+- [x] 374. Guess Number Higher or Lower (Easy)
+- [x] 981. Time Based Key Value Store (Medium)
 
 `bs-2.js`
 - [ ] 875. Koko Eating Bananas (Medium)
