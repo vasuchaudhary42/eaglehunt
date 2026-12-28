@@ -38,5 +38,6 @@ for (const c of COURSES) {
   const r = spawnSync(process.execPath, [chk, ...pass], { stdio: 'inherit' });
   if (r.status !== 0) fail(`${c.id}: its check failed`);
 }
+if (!only) { const { stamped, SW } = require('./stamp.js'); try { if (stamped() !== fs.readFileSync(SW, 'utf8')) fail('web/sw.js: the file list is old. Run: node tools/stamp.js'); } catch (e) { fail('web/sw.js: ' + e.message); } }
 console.log(`\n${COURSES.length} course${COURSES.length === 1 ? '' : 's'} in the registry. ${bad ? 'FAILED' : 'All green.'}`);
 process.exit(bad ? 1 : 0);

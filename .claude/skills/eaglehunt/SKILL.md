@@ -22,7 +22,7 @@ description: How the EagleHunt repo is organised and how to add a new course to 
   ```
 
 - `web/index.html` (home) draws one card per entry and reads the progress from `localStorage[progress.key]`.
-- `web/sw.js` caches the core files plus every `path + file` in the registry. One missing file makes the whole offline cache fail to install, which is why the check below exists.
+- `web/sw.js` caches the core files plus every `path + file` in the registry. The list and a fingerprint of each file are written into it by `node tools/stamp.js`. One missing or old file makes the whole offline cache fail to install, which is why the check below exists.
 - `tools/check.js` checks for every course: the folder and `check.js` exist; every listed file exists; every script a course page loads is listed; every `.html`/`.js`/`.css` file in the folder is listed. Then it runs `web/courses/<id>/check.js`.
 
 ## 2. Rules for a course folder

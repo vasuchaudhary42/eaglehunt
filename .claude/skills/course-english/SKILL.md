@@ -189,7 +189,7 @@ Week 1 was written by hand. Week 2 (2026-12-19) was written by three authors in 
 
 1. Write `js/weeks/wNN.js` to the contract. Set that week's `ready` in `js/plan.js` to the number of days written.
 2. Add the file to the registry `files`.
-3. Bump `VERSION` in `web/sw.js`.
+3. Bump `VERSION` in `web/sw.js`, then run `node tools/stamp.js`.
 4. `node tools/check.js` must end "All green."
 5. Run the new days in a browser at phone width: story audio, the animation and its predict question, every drill type, a wrong answer returning in the next warm-up.
 

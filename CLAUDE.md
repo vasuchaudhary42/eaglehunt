@@ -13,7 +13,7 @@ The web app is static (no build step, works offline) and lives in `web/`. Everyt
 | `web/courses/registry.js` | The list of courses and every file each one serves. Home, `sw.js` and the checks read it |
 | `web/courses/<id>/` | One course: its own `index.html`, its content, its `check.js`. DSA's rules: `dsa-course` skill; Python's: `course-python` skill; English's: `course-english` skill |
 | `web/core/` | Shared by every course: `style.css`, `fonts/`, `icons/`, `push.js` (daily reminder sign-up), `sync.js` (progress across devices; a course opts in with a `sync` entry in the registry and calls `EH.sync.touched(key)` after saving) |
-| `web/sw.js` | Offline cache: the core files plus every file in the registry |
+| `web/sw.js` | Offline cache: the core files plus every file in the registry, each with a fingerprint, so a browser takes a new version only as a whole |
 | `api/app.mjs` | The API: plain Request -> Response, takes `db.query(text, params)`, so it runs on any host |
 | `api/push.mjs` | Web Push (RFC 8291 encryption, RFC 8292 VAPID) with WebCrypto only; the daily reminder uses it |
 | `api/worker.mjs`, `wrangler.jsonc` | The Cloudflare Worker: `web/` as static files, `/api/*` to the API with Neon. Also the every-30-minute schedule for reminders. Secrets `DATABASE_URL`, `ACCESS_KEY`, `VAPID_PUBLIC_KEY`, `VAPID_PRIVATE_KEY` live on Cloudflare only (`tools/setup-push.mjs` makes the VAPID pair) |
@@ -30,7 +30,7 @@ The web app is static (no build step, works offline) and lives in `web/`. Everyt
 2. Each course is its own page and loads only its own scripts, so courses cannot break each other.
 3. Run `node tools/check.js` before every commit. It must end with "All green." After an API or migration change, also run `api/test.mjs` on a local database.
 4. A new file a course serves goes into its registry entry; the check fails otherwise.
-5. Any change to a served file needs a `VERSION` bump in `web/sw.js`.
+5. Any change to a served file needs a `VERSION` bump in `web/sw.js`, then `node tools/stamp.js` (it writes the fingerprint of every offline file into `sw.js`; the check fails when it was forgotten).
 6. Plain, simple English. Short sentences, common words. No Hindi.
 7. Content in our own words. Never copy from LeetCode, books or other courses.
 8. The code or answer shown to the learner is the one the check ran.

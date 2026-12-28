@@ -265,7 +265,7 @@ What it cannot check, so a reviewer must: that the explanation is correct and cl
 
 1. `node tools/check.js` (repo root) ends with "All green."
 2. Serve locally (`python3 -m http.server 8766 --directory <repo root>` and open `/courses/dsa/`) and open the changed pages. While testing, the service worker serves old files: unregister it and clear caches in DevTools, or test in a private window.
-3. Bump `VERSION` in `web/sw.js`.
+3. Bump `VERSION` in `web/sw.js`, then run `node tools/stamp.js`.
 4. Commit. Ask the owner before pushing.
 
 ## 8. Known gaps

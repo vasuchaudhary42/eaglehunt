@@ -54,7 +54,7 @@ It also parses every `python` block with `python3 -I`. A block that does not par
 1. Put the `.md` in `notes/`.
 2. Add it to a track in `js/data.js` with a new unique id.
 3. Add `notes/<file>` to the registry `files`, and bump `progress.total`.
-4. Bump `VERSION` in `web/sw.js`.
+4. Bump `VERSION` in `web/sw.js`, then run `node tools/stamp.js`.
 5. Run `node tools/check.js`.
 
 ## Next steps (not built)
