@@ -294,7 +294,7 @@ DSA.lesson(448, {
   best: { name: 'Marks in the signs', cx: ['O(n)', 'O(1)'], steps: n => 2 * n }, sizes: { of: 'numbers', n: [10, 1000, 100000] },
   see: () => [
     { note: 'Four values, so the numbers are 1 to 4. We give each number its own place: number 1 gets index 0, number 2 gets index 1, and so on. The mark for a number will go into its place.', panels: [marks('each place belongs to one number', [2, 4, 2, 1])] },
-    { ask: { q: 'The first value is 2, so we mark index 1. That cell holds a 4 which we have not read yet. May we write 0 there?', right: 'No, we would lose the 4', wrong: ['Yes, the 4 will come again later', 'Yes, 0 is not a value of the input'] },
+    { ask: { q: 'The first value is 2, so we mark index 1. That cell holds a 4 which we have not read yet. What goes wrong if we write 0 there?', right: 'We lose the 4', wrong: ['Nothing, the 4 will come again later', 'The 0 looks like a value of the input'] },
       note: 'One cell must now hold two facts: its own value and the mark. All values are positive, so the sign is free. −4 says: a 4 stands here, and the number 2 was seen.', panels: [marks('read 2, mark index 1', [2, -4, 2, 1], { 0: 'on', 1: 'hit' }, { 0: 'read', 1: 'mark' })] },
     { ask: { q: 'Next we read index 1 and find −4. Which index do we mark?', right: 'Index 3', wrong: ['None, this cell is marked already', 'Index 1 again'] },
       note: 'The minus belongs to the number 2, not to the value in the cell. Without the sign the value is 4, and the number 4 owns index 3. So the 1 there becomes −1.', panels: [marks('read 4, mark index 3', [2, -4, 2, -1], { 1: 'on', 3: 'hit' }, { 1: 'read', 3: 'mark' })] },

@@ -30,7 +30,7 @@ The reader is a working developer who reads English as a second language. After 
 
 ## Pictures for lists, trees, graphs, tables and classes
 - Linked list: `CH`; tree: `TR(label, buildTree(lv), cls, lab)`; graph: `GR`; DP table or board: `G`; stack or queue: `L` with its kind. Finished examples: a graph in 287 (`tp-3.js`), a class with its own `pic` in 303 (`prefix-1.js`), tables in 560 (`prefix-2.js`).
-- Keep them small: at most 7 nodes in a list, 9 in a tree or graph, 7 columns in a table. A phone is 375 px wide.
+- Keep them small: at most 7 nodes in a list, 9 in a tree or graph, 7 columns in a table. A phone is 375 px wide: a graph is drawn about 300 px wide there, so a text on an arrow has at most 4 characters when arrows stand side by side ("+5", "no"), and a text in a circle at most 4.
 - Recursion: show which call is open and what it gives back, not only the visited node. DP: first say in words what one cell means, then show from which cells one cell gets its value and why these are enough.
 
 ## Rules

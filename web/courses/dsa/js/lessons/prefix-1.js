@@ -47,7 +47,7 @@ DSA.lesson(1732, {
       note: 'The altitude 1 already contains every change before it. So 1 + 0 = 1, and the older altitudes are not needed to go on. One variable, alt, is enough.', panels: [path('only the last altitude is used', [0, -5, -4, 1, 1, ''], { 0: 'out', 1: 'out', 2: 'out', 3: 'sel', 4: 'on' }, { 3: 'on' })] },
     { ask: { q: 'We forget the old altitudes. But one of them may be the highest. What do we keep so that we do not lose it?', right: 'One number: the highest so far', wrong: ['The largest change so far', 'The whole list, to search it at the end'] },
       note: 'A second variable, best, starts at 0 for the start point. At points 1 and 2 we are below 0, so best stays 0. At point 3 it becomes 1.', panels: [path('best moves from point 0 to point 3', [0, -5, -4, 1, '', ''], { 0: 'sel', 1: 'pre', 2: 'pre', 3: 'hit' }), G('the two numbers at point 3', [[{ v: 1, c: 'on' }, { v: 1, c: 'hit' }]], { ch: ['alt', 'best'] })] },
-    { ask: { q: 'The last change is −7, the longest step of the whole path. Can it change the answer?', right: 'No, a step down never makes a new highest point', wrong: ['Yes, the answer is where the path ends', 'Yes, the longest step decides'] },
+    { ask: { q: 'The last change is −7, the longest step of the whole path. What does it do to our two numbers?', right: 'alt falls, best stays', wrong: ['alt falls, best falls too', 'alt falls, best becomes 7'] },
       note: 'alt falls to −6, but best still says 1. The two variables have two jobs: alt moves up and down with the path, and best only goes up.', panels: [path('the path ends at −6', [0, -5, -4, 1, 1, -6], { 3: 'hit', 5: 'on' }, { 4: 'on' }), G('the two numbers at point 5', [[{ v: -6, c: 'on' }, { v: 1, c: 'hit' }]], { ch: ['alt', 'best'] })] },
   ],
   parts: [
@@ -109,7 +109,7 @@ DSA.lesson(724, {
     { ask: { q: 'Now i moves from 1 to 2. What happens to the 7?', right: 'It joins the left side', wrong: ['It goes to the right side', 'It belongs to neither side from now on'] },
       note: 'The left sum becomes 1 + 7 = 8. The right sum follows from it: 28 − 8 − 3 = 17. The total never changes, so the left sum is the only number we carry along.', panels: [cut('the 7 is now on the left', PIV, 2), sums(8, 3, 17, 28)] },
     { note: 'One more step: the 3 joins the left side. Left is 11 and right is 28 − 11 − 6 = 11. They are equal, so the answer is index 3. We walk from the left, so the first match is the leftmost one.', panels: [cut('both sides are equal', PIV, 3), sums(11, 6, 11, 28, 'hit')] },
-    { ask: { q: 'Here is another array. At index 1, left is 5 and right is only 1. May we stop, because left is already too big?', right: 'No, left can still become smaller', wrong: ['Yes, left only grows from here on', 'Yes, the pivot must be before index 1'], show: [cut('another array', [5, 1, -3, 1, 3], 1), sums(5, 1, 1, 7)] },
+    { ask: { q: 'Here is another array. At index 1, left is 5 and right is only 1. Where can the pivot still be?', right: 'Further to the right', wrong: ['Only before index 1', 'Nowhere, left is already too big'], show: [cut('another array', [5, 1, -3, 1, 3], 1), sums(5, 1, 1, 7)] },
       note: 'The −3 pulls the left sum down again: 5 + 1 − 3 = 3. At index 3 both sides are 3. With negative values we must check every index until one fits.', panels: [cut('the sides meet later', [5, 1, -3, 1, 3], 3), sums(3, 1, 3, 7, 'hit')] },
   ],
   parts: [
