@@ -122,7 +122,8 @@ DSA.problem({
   follow: 'Majority Element II (more than n/3 times) keeps two candidates and two counts, then checks both.',
 });
 DSA.problem({
-  num: 448, anim: 'disap',
+  num: 448,
+  same: DSA.same.unordered, anim: 'disap',
   full: {
     text: [
       'You get an array called nums of length n. Every value in it is a whole number from 1 to n. Some values may appear more than once, so others may not appear at all.',

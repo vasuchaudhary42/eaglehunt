@@ -9,7 +9,8 @@ const countTable = (label, letters, count, on, cls) => G(label, [letters.length 
 
 // ---- Problems that reuse an existing animation: text only, the code comes from the animation.
 DSA.problem({
-  num: 1, anim: 'twosum',
+  num: 1,
+  same: DSA.same.unordered, anim: 'twosum',
   full: {
     text: [
       'You get an array of whole numbers called nums and a number called target. Find two values in the array that add up to exactly target, and return the indexes where they stand.',
@@ -38,7 +39,8 @@ DSA.problem({
   follow: 'LeetCode promises exactly one answer, so the final "return null" of this code is never reached. If the array is already sorted (167), two pointers from both ends need only O(1) space.',
 });
 DSA.problem({
-  num: 49, anim: 'anagrams',
+  num: 49,
+  same: DSA.same.unordered2, anim: 'anagrams',
   full: {
     text: [
       'You get a list of words called strs. Two words are anagrams of each other when one can be made by putting the letters of the other in a new order. Every letter must be used exactly as often in both.',
@@ -96,7 +98,8 @@ DSA.problem({
   follow: 'They may ask why two nested loops are still O(n). The inner loop runs only from starts, so each number is stepped over once in total.',
 });
 DSA.problem({
-  num: 347, anim: 'topk',
+  num: 347,
+  same: DSA.same.unordered, anim: 'topk',
   full: {
     text: [
       'You get an array of whole numbers called nums and a number k. Return the k different values that appear most often in the array.',

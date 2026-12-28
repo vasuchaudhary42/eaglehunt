@@ -33,6 +33,12 @@ const miniHeap = cmp => {
 // ---- Problems that reuse an existing animation: text only, the code comes from the animation.
 DSA.problem({
   num: 210, anim: 'kahn',
+  // Any order of all the courses is right in which each first course stands before the one that needs it.
+  same: (got, want, d) => {
+    if (!Array.isArray(got) || !Array.isArray(want) || got.length !== want.length) return false;
+    const at = {}; got.forEach((c, i) => { at[c] = i; });
+    return !want.length || (want.every(c => c in at) && d.pre.every(([c, first]) => at[first] < at[c]));
+  },
   full: {
     text: [
       'There are numCourses courses with the numbers 0 to numCourses − 1. Some courses need another course first. You get these rules as pairs.',

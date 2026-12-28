@@ -7,7 +7,8 @@ const once = ask => () => { const a = ask; ask = null; return a ? { ask: a } : {
 
 // ---- A problem that reuses an existing animation: text only, the code comes from the animation.
 DSA.problem({
-  num: 51, anim: 'queens',
+  num: 51,
+  same: DSA.same.unordered, anim: 'queens',
   full: {
     text: [
       'You get a number n. Think of a chess board with n rows and n columns. Place n queens on it so that no queen attacks another one.',

@@ -181,6 +181,7 @@ DSA.problem({
 
 DSA.problem({
   num: 438,
+  same: DSA.same.unordered,
   full: {
     text: [
       'You get two strings called s and p. Find every place in s where an anagram of p begins.',

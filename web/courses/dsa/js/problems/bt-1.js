@@ -11,7 +11,8 @@ const pickSome = (a, ok) => { const seen = new Set(), out = []; for (let m = 0; 
 
 // ---- Problems that reuse an existing animation: text only, the code comes from the animation.
 DSA.problem({
-  num: 78, anim: 'subsets',
+  num: 78,
+  same: DSA.same.unordered2, anim: 'subsets',
   full: {
     text: [
       'You get an array nums. All its numbers are different.',
@@ -41,7 +42,8 @@ DSA.problem({
   follow: 'A second well-known way uses a start index: save the path at every call, then loop over the later numbers. They may also ask for bit masks: count from 0 to 2ⁿ − 1 and read each bit as take or leave.',
 });
 DSA.problem({
-  num: 46, anim: 'perm',
+  num: 46,
+  same: DSA.same.unordered, anim: 'perm',
   full: {
     text: [
       'You get an array nums. All its numbers are different.',
@@ -70,7 +72,8 @@ DSA.problem({
   follow: 'They may ask for a version without the used array: swap the chosen number into position k, recurse on k + 1, then swap back. The next question is 47, where the input has repeated values.',
 });
 DSA.problem({
-  num: 39, anim: 'combsum',
+  num: 39,
+  same: DSA.same.unordered2, anim: 'combsum',
   full: {
     text: [
       'You get an array candidates of different positive numbers, and a positive number target.',
@@ -100,7 +103,8 @@ DSA.problem({
   follow: 'If only the number of groups is asked, it becomes a dynamic programming problem like Coin Change II. If each number may be used once and the input has repeats, it is 40.',
 });
 DSA.problem({
-  num: 90, anim: 'subdup',
+  num: 90,
+  same: DSA.same.unordered2, anim: 'subdup',
   full: {
     text: [
       'You get an array nums. The same number may stand in it more than once.',
@@ -133,6 +137,7 @@ DSA.problem({
 // ---- Problems with their own code and animation.
 DSA.problem({
   num: 47,
+  same: DSA.same.unordered,
   full: {
     text: [
       'You get an array nums. The same number may stand in it more than once.',
@@ -212,6 +217,7 @@ DSA.problem({
 
 DSA.problem({
   num: 77,
+  same: DSA.same.unordered2,
   full: {
     text: [
       'You get two whole numbers, n and k. Look at the numbers 1, 2, 3 and so on up to n.',
@@ -287,6 +293,7 @@ DSA.problem({
 
 DSA.problem({
   num: 216,
+  same: DSA.same.unordered2,
   full: {
     text: [
       'You get two whole numbers, k and n. You may use the numbers from 1 to 9.',
@@ -371,6 +378,7 @@ DSA.problem({
 
 DSA.problem({
   num: 40,
+  same: DSA.same.unordered2,
   full: {
     text: [
       'You get an array candidates of positive numbers, and a positive number target. The same number may stand in candidates more than once.',

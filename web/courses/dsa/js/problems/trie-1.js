@@ -47,7 +47,8 @@ DSA.problem({
   follow: 'They may ask how to delete a word: clear the end mark, then remove nodes that have no children and no mark, from the bottom up. They may also ask for an array of 26 children in place of an object.',
 });
 DSA.problem({
-  num: 212, anim: 'wsearch2',
+  num: 212,
+  same: DSA.same.unordered, anim: 'wsearch2',
   full: {
     text: [
       'You get a grid of letters called board, and a list words. Find out which words of the list can be found in the grid.',

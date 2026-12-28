@@ -74,6 +74,7 @@ DSA.problem({
 
 DSA.problem({
   num: 27,
+  same: DSA.same.unordered,
   full: {
     text: [
       'You get an array of whole numbers called nums and a number val. Remove every copy of val from the array.',
