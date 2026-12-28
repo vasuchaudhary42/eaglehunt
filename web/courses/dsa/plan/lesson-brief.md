@@ -17,6 +17,21 @@ The reader is a working developer who reads English as a second language. After 
 - **Say it** is spoken language: idea, reason, cost.
 - Do not repeat one sentence in several parts.
 
+## What reviewers had to fix in the first 66 lessons. Do not repeat it
+- A `why` of a wrong gap line that was false or did not name the real failure. Run the wrong line, look at what it gives, then write the reason.
+- A question whose answer was visible in the picture on screen, was the only sensible form ("no" against two "yes"), or had two answers that can be defended.
+- A word, pointer or counter that appears in a picture before it was explained. Show each variable of the code in the pictures from the first moment it matters, with the same name as in the code.
+- A step taken as known ("a piece is one total minus an earlier one"). If the method stands on it, it gets its own picture.
+- An example that never reaches the hard case. Choose the input of the pictures so that the hard case happens; when it is not example 1, say so in the label.
+- A proof by a clever image that needs help itself. Prefer a small argument the reader can repeat.
+- A wrong gap line that only rare inputs catch. Run the check with seeds 1 to 60: `seq 1 60 | xargs -P 4 -I{} sh -c 'node web/courses/dsa/check.js --file <file>.js --seed {} | grep -v "green\|checked"'` must print nothing.
+- When an earlier idea is faster and the page's answer only saves memory, use `best.tag`.
+
+## Pictures for lists, trees, graphs, tables and classes
+- Linked list: `CH`; tree: `TR(label, buildTree(lv), cls, lab)`; graph: `GR`; DP table or board: `G`; stack or queue: `L` with its kind. Finished examples: a graph in 287 (`tp-3.js`), a class with its own `pic` in 303 (`prefix-1.js`), tables in 560 (`prefix-2.js`).
+- Keep them small: at most 7 nodes in a list, 9 in a tree or graph, 7 columns in a table. A phone is 375 px wide.
+- Recursion: show which call is open and what it gives back, not only the visited node. DP: first say in words what one cell means, then show from which cells one cell gets its value and why these are enough.
+
 ## Rules
 - Plain English, short sentences, common words. Our own words; nothing copied from LeetCode or a course. No Hindi.
 - Touch only your own lesson file. Do not edit the check, the engine, the problem files, the registry or `index.js`. No git commands. If a problem page has a mistake, report it.
