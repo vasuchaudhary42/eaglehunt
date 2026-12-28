@@ -95,6 +95,7 @@ const COURSES = [
       "js/lessons/ll-2.js",
       "js/lessons/ll-3.js",
       "js/lessons/math-2.js",
+      "js/lessons/new-1.js",
       "js/lessons/new-2.js",
       "js/lessons/prefix-1.js",
       "js/lessons/prefix-2.js",
