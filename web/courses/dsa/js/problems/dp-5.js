@@ -37,7 +37,7 @@ DSA.problem({
   key: 'Each day you are in one of three states: holding a share, just sold, or resting.',
   recap: ['Holding: you held before, or you buy today after a rest.', 'Just sold: you held yesterday and sell at today’s price.', 'Resting: you rested before, or you sold yesterday.', 'Update all three from the old values: at the end, return the larger of sold and resting.'],
   cx: 'O(n) time: three small updates for each day. O(1) space: only the three values of yesterday are kept.',
-  traps: ['Updating hold first and then using the new hold for sold. All three new values must come from yesterday’s values.', 'Buying from "sold" instead of "rest". That skips the cooldown day.', 'Starting hold at 0. You cannot hold a share before the first day, so it must be −∞.', 'Returning hold. The best answer never ends with an unsold share.'],
+  traps: ['Letting rest read the new value of sold. Then you can sell and buy on the same day, and the rest day is lost: 1, 2, 3, 0, 2 gives 4, not 3.', 'Buying from "sold" instead of "rest". That skips the cooldown day.', 'Starting hold at 0. You cannot hold a share before the first day, so it must be −∞.', 'Returning hold. The best answer never ends with an unsold share.'],
   follow: 'With a fee and no cooldown (714) two states are enough: cash and hold. With at most k trades (188) each state also counts the trades.',
 });
 
