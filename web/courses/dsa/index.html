@@ -17,7 +17,7 @@
 <link rel="stylesheet" href="../../core/style.css">
 </head>
 <body>
-<header class="bar"><div class="bar-in">
+<header class="bar many"><div class="bar-in">
   <a class="brand" href="../../index.html" title="All courses">EagleHunt</a><a class="chip" href="#home">DSA</a>
   <span class="sp"></span>
   <a class="chip primary" href="#today">Today</a>
@@ -41,6 +41,8 @@
 <script src="js/algos.js"></script>
 <script src="js/examples.js"></script>
 <script src="js/labs.js"></script>
+<script src="js/lesson.js"></script>
+<script src="js/lessons/index.js"></script>
 <script src="js/problems/arrays-1.js"></script>
 <script src="js/problems/arrays-2.js"></script>
 <script src="js/problems/arrays-3.js"></script>
@@ -403,18 +405,25 @@ const exampleOf = (a, d, html) => html(DSA.example(a, d, a.run(JSON.parse(JSON.s
 // the first frame. No colours or labels, because they would give the method away. full.pic: false hides a graph that is not the input.
 const examplePic = (a, d, full) => {
   const F = a.run(JSON.parse(JSON.stringify(d))), trees = (DSA.example(a, d, F).raw || []).filter(([n, v]) => /root/i.test(n) && Array.isArray(v) && v.length && v[0] !== null);
-  const ps = trees.map(([n, v]) => TR(n, buildTree(v))).concat(full && full.pic === false ? [] : F[0].panels.filter(p => p.t === 'graph').map(p => GR('the graph', p.nodes.map(n => ({ ...n, c: '', lab: '' })), p.edges.map(e => ({ ...e, c: '' })))));
+  const ps = trees.map(([n, v]) => TR(trees.length > 1 ? n : '', buildTree(v))).concat(full && full.pic === false ? [] : F[0].panels.filter(p => p.t === 'graph').map(p => GR('the graph', p.nodes.map(n => ({ ...n, c: '', lab: '' })), p.edges.map(e => ({ ...e, c: '' })))));
   return ps.map(rPanel).join('');
 };
-// The full statement: the task and its rules, what goes in, what comes out, and the limits.
-const statementHTML = w => {
-  const f = w.full; if (!f) return `<h2>Problem</h2><div class="card"><p style="margin:0">${tip(esc(w.ask))}</p></div>`;
-  const rows = xs => `<dl class="ptable">${xs.map(([n, t, m]) => `<dt><code>${esc(n)}</code>${t ? `<span>${esc(t)}</span>` : ''}</dt><dd>${esc(m)}</dd>`).join('')}</dl>`;
-  return `<h2>Problem</h2><div class="card problem">${f.text.map(x => Array.isArray(x) ? `<ul>${x.map(y => `<li>${esc(y)}</li>`).join('')}</ul>` : `<p>${esc(x)}</p>`).join('')}
-    ${f.methods ? `<h3>Methods to write</h3>${rows(f.methods.map(([c, m]) => [c, '', m]))}` : `<h3>Input</h3>${rows(f.input)}<h3>Output</h3>${rows([['return', f.output[0], f.output[1]]])}`}
-    <h3>Limits</h3><ul>${f.limits.map(x => `<li>${esc(x)}</li>`).join('')}</ul></div>`;
+// Names and costs inside a sentence are shown as code: nums[i], O(n), maxProfit, and the inputs that are not plain words.
+const codeText = (t, names = []) => {
+  const own = names.filter(n => /^[A-Za-z]\w*$/.test(n) && !/^(a|I)$/.test(n) && (n.length === 1 || /[A-Z0-9]|^nums$/.test(n)));
+  const re = new RegExp(`O\\((?:[^()]|\\([^()]*\\))*\\)|\\b[A-Za-z]\\w*(?:\\[[^\\]\\s]+(?: [+−-] [^\\]\\s]+)?\\])+|\\b[a-z]+[A-Z]\\w*\\b${own.length ? `|\\b(?:${own.join('|')})\\b(?!['’])` : ''}`, 'g');
+  let out = '', at = 0; for (const m of t.matchAll(re)) { out += esc(t.slice(at, m.index)) + `<code class="ic">${esc(m[0])}</code>`; at = m.index + m[0].length; } return out + esc(t.slice(at));
 };
-const examplesHTML = (a, full) => `<h2>Examples</h2><div class="examples">${a.presets.map((d, k) => `<div class="card"><h3>Example ${k + 1}</h3>${exampleOf(a, d, DSA.exampleHTML)}${examplePic(a, d, full)}${full ? `<p class="exwhy"><b>Why:</b> ${esc(full.notes[k])}</p>` : ''}</div>`).join('')}</div>`;
+// The full statement: the task and its rules on the left, what goes in and out and the limits beside it.
+const statementHTML = w => {
+  const f = w.full; if (!f) return `<h2 id="problem">Problem</h2><div class="card"><p style="margin:0">${tip(esc(w.ask))}</p></div>`;
+  const names = (f.input || []).map(x => x[0]), T = t => codeText(t, names);
+  const row = ([n, t, m]) => `<div class="prow"><code>${esc(n)}</code>${t ? `<span class="ptype">${esc(t)}</span>` : ''}<p>${T(m)}</p></div>`;
+  const limits = `<div class="pbox"><h3>Limits</h3><ul class="plimits">${f.limits.map(x => `<li>${esc(x)}</li>`).join('')}</ul></div>`;
+  return `<h2 id="problem">Problem</h2><div class="card problem"><div class="ptext">${f.text.map(x => Array.isArray(x) ? `<ul>${x.map(y => `<li>${T(y)}</li>`).join('')}</ul>` : `<p>${T(x)}</p>`).join('')}</div>
+    <div class="pside">${f.methods ? `<div class="pbox"><h3>Methods to write</h3>${f.methods.map(([c, m]) => row([c, '', m])).join('')}</div>` : `<div class="pbox"><h3>Input</h3>${f.input.map(row).join('')}</div><div class="pbox out"><h3>Output</h3>${row(['return', f.output[0], f.output[1]])}</div>`}${limits}</div></div>`;
+};
+const examplesHTML = (a, full) => `<h2 id="examples">Examples</h2><div class="examples">${a.presets.map((d, k) => `<div class="card"><h3>Example ${k + 1}</h3>${exampleOf(a, d, ex => DSA.exampleHTML(ex, examplePic(a, d, full)))}${full ? `<p class="exwhy"><b>Why:</b> ${esc(full.notes[k])}</p>` : ''}</div>`).join('')}</div>`;
 // The key idea and the method in plain words: "Action: what it does or why".
 function recapHTML(w) {
   const step = x => { const i = x.indexOf(': '); return `<li><b>${esc(x.slice(0, i + 1))}</b> ${esc(x.slice(i + 2))}</li>`; };
@@ -446,6 +455,7 @@ document.addEventListener('click', e => {
 });
 
 /* ---------------- problem page ---------------- */
+document.addEventListener('click', e => { const b = e.target.closest('[data-jump]'), el = b && $(b.dataset.jump); if (el) el.scrollIntoView({ block: 'start', behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' }); });
 function viewProblem(slug) {
   const p = BYSLUG[slug]; if (!p) return viewHome();
   const w = DSA.problems[p.num], so = stratOf(p), st = PROG[p.slug] || {}, code = playCode(p.num), algos = problemAlgos(p);
@@ -457,21 +467,24 @@ function viewProblem(slug) {
     <label><input type="checkbox" data-slug="${p.slug}" data-f="s" ${st.s ? 'checked' : ''}> Solved</label><label title="No more reviews"><input type="checkbox" data-slug="${p.slug}" data-f="r" ${st.r ? 'checked' : ''}> Mastered</label>
     <a class="chip" href="https://leetcode.com/problems/${p.slug}/" target="_blank" rel="noopener">Solve it on LeetCode ↗</a></div>
   ${st.s ? `<div class="card revbox">${isDue(st) ? `<b>Review due.</b> Solve it again on LeetCode without opening the solution, then record how it went: <button class="chip primary" type="button" data-review="${p.slug}" data-ok="1">Solved it alone</button> <button class="chip" type="button" data-review="${p.slug}" data-ok="0">Needed help</button>` : dueOn(st) ? `Next review: <b>${fmtDay(dueOn(st))}</b> (review ${(st.v || 0) + 1} of ${INTERVALS.length}).` : 'Mastered: no more reviews for this one.'}</div>` : ''}
+  <nav class="jump" aria-label="Parts of this page">${[['problem', 'Problem'], ['examples', 'Examples'], ['hints', 'Hints'], lnFile(p.num) && ['lesson', 'Lesson'], algos.length && ['playground', 'Playground'], ['solution', 'Solution'], ['notes', 'My notes']].filter(Boolean).map(([k, n]) => `<button type="button" data-jump="${k}">${n}</button>`).join('')}</nav>
   ${w ? statementHTML(w) : ''}
   ${algos.length ? examplesHTML(algos[0], w && w.full) : ''}
-  ${w ? `<h2>Try it first</h2><p class="lede">Give it 20 minutes on LeetCode before you read on. Stuck? Open one hint at a time.</p>
-  <details class="hint"><summary>How to spot this kind of problem</summary>${li(w.signals)}</details>
-  ${w.hints.map((x, i) => `<details class="hint"><summary>Hint ${i + 1}</summary><p style="margin:8px 0 0">${tip(esc(x))}</p></details>`).join('')}` : `<p class="lede">The written explanation for this problem is not here yet.${so ? ' Its strategy card explains the idea.' : ''}</p>`}
+  ${w ? `<h2 id="hints">Try it first</h2><p class="lede">Give it 20 minutes on LeetCode before you read on. Stuck? Open one hint at a time.</p>
+  <div class="hints"><details class="hint"><summary>How to spot this kind of problem</summary>${li(w.signals)}</details>
+  ${w.hints.map((x, i) => `<details class="hint"><summary>Hint ${i + 1}<span>${['a small push', 'the key fact', 'the whole method'][i]}</span></summary><p style="margin:8px 0 0">${tip(esc(x))}</p></details>`).join('')}</div>` : `<p class="lede">The written explanation for this problem is not here yet.${so ? ' Its strategy card explains the idea.' : ''}</p>`}
   ${w ? `<details class="sol quick" ${st.s && !isDue(st) ? 'open' : ''}><summary>Quick revision: the method in ${w.recap.length} plain steps</summary>${recapHTML(w)}<a href="#rev-${p.topic}">Revise the whole topic</a></details>` : ''}
+  ${lessonHTML(p)}
   ${labHTML(algos)}
-  ${w ? `<details class="sol"><summary>Show the solution</summary>
-    <dl class="kv" style="margin-top:12px"><dt>Why it works</dt><dd>${tip(esc(w.idea))}</dd>
-    <dt>Steps</dt><dd><ol class="steps">${w.steps.map(x => `<li>${esc(x)}</li>`).join('')}</ol></dd>
-    ${code.length ? `<dt>Code</dt><dd><div class="codebox"><button class="chip copy" type="button" data-copyp="${p.num}">Copy</button><pre class="code">${hl(code.join('\n'))}</pre></div></dd>` : ''}
-    <dt>Complexity</dt><dd>${tip(esc(w.cx))}</dd>
-    <dt>Bugs to avoid</dt><dd>${li(w.traps)}</dd>
-    ${w.follow ? `<dt>If they ask more</dt><dd>${tip(esc(w.follow))}</dd>` : ''}</dl></details>` : ''}
-  <h2>My notes</h2><p class="lede" style="margin-bottom:8px">The bug you made, the idea you missed, the case you forgot. Saved as you type, and collected in the <a href="#notes">mistake log</a>.</p>
+  ${w ? `<h2 id="solution">Solution</h2><details class="sol" style="margin-top:0"><summary>Show the solution</summary><div class="solin">
+    <div class="call keep"><b>The key idea</b><p>${tip(esc(w.key))}</p></div>
+    <h3>The method</h3><ol class="stepcards">${w.steps.map(x => `<li>${codeText(x)}</li>`).join('')}</ol>
+    ${code.length ? `<h3>The code</h3><div class="codebox"><button class="chip copy" type="button" data-copyp="${p.num}">Copy</button><pre class="code">${hl(code.join('\n'))}</pre></div>` : ''}
+    <h3>Why it works</h3><div class="whybox">${tip(esc(w.idea))}</div>
+    <h3>What it costs</h3>${costHTML(w.cx)}
+    <h3>Bugs to avoid</h3><ul class="bugs">${w.traps.map(x => `<li>${tip(esc(x))}</li>`).join('')}</ul>
+    ${w.follow ? `<h3>If they ask more</h3><div class="whybox">${tip(esc(w.follow))}</div>` : ''}</div></details>` : ''}
+  <h2 id="notes">My notes</h2><p class="lede" style="margin-bottom:8px">The bug you made, the idea you missed, the case you forgot. Saved as you type, and collected in the <a href="#notes">mistake log</a>.</p>
   <textarea class="note" id="noteBox" data-slug="${p.slug}" rows="4" aria-label="My notes on ${esc(p.title)}">${esc((NOTES[p.slug] || {}).b || '')}</textarea><div class="muted" id="noteMsg" style="font-size:13.5px;min-height:1.2em"></div>
   ${so ? (tr => tr.length ? `<h2>Same strategy</h2><div class="trains">${tr.map(plink).join(' ')}</div>` : '')(trainedBy(so.topic, so.k).filter(x => x !== p)) : ''}
   <div class="filters" style="margin-top:24px">${prev ? `<a class="chip" href="#p-${prev.slug}">Previous: ${prev.num}. ${esc(prev.title)}</a>` : ''}${next ? `<a class="chip primary" href="#p-${next.slug}">Next: ${next.num}. ${esc(next.title)}</a>` : ''}</div>`;
@@ -488,7 +501,7 @@ function route() {
   $('mobsel').addEventListener('change', e => { location.hash = e.target.value; });
   renderSide(h);
   if (h.startsWith('t-')) { labInit(topicAlgos(h.slice(2))); chooserInit(h.slice(2)); quizInit(h.slice(2)); }
-  if (h.startsWith('p-')) { const p = BYSLUG[h.slice(2)]; labInit(p ? problemAlgos(p) : []); }
+  if (h.startsWith('p-')) { const p = BYSLUG[h.slice(2)]; labInit(p ? problemAlgos(p) : []); lessonInit(p); }
   if (h === 'interview') { ivRender(); const r = $('ivReset'); if (r) r.addEventListener('click', () => { if (confirm('Clear your interview-mode history?')) { IV = { hist: [], cleared: Date.now() }; store.set(IVK, IV); route(); } }); }
   if (h === 'bank') {
     ['fTopic', 'fTier', 'fDiff', 'fStatus'].forEach((id, k) => { const key = ['topic', 'tier', 'diff', 'status'][k]; $(id).value = F[key]; $(id).addEventListener('change', e => { F[key] = e.target.value; store.set('dsa.filters', F); renderBankTable(); }); });

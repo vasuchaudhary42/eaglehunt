@@ -3,6 +3,8 @@
 const A = (label, vals, o = {}) => ({ t: 'arr', label, cells: vals.map((v, i) => ({ v, c: o.cls ? o.cls(i, v) || '' : '' })), ptrs: o.ptrs || [] });
 const L = (label, items, kind = 'list') => ({ t: 'list', label, items: items.map(String), kind });
 const G = (label, rows, o = {}) => ({ t: 'grid', label, rows, rh: o.rh, ch: o.ch });
+// Bars with water on top (water[i] units above bar i).
+const WB = (label, vals, water, o = {}) => ({ t: 'water', label, vals, water, cls: o.cls || (() => ''), ptrs: o.ptrs || [] });
 const B = (label, vals, o = {}) => ({ t: 'bars', label, vals, cls: o.cls || (() => ''), ptrs: o.ptrs || [] });
 const R = (n, lo, hi) => Array.from({ length: n }, () => lo + Math.floor(Math.random() * (hi - lo + 1)));
 const pick = a => a[Math.floor(Math.random() * a.length)];

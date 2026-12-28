@@ -200,6 +200,54 @@ function thinkIssues(p, ctx) {
   return out;
 }
 
+// Full lessons (js/lessons/*.js). Every listing is run: a wrong idea must be wrong on its input, a slow or bigger one must be
+// right everywhere, the finished "build it" task must be right, and every wrong choice in it must fail on some input.
+function lessonIssues(num, ctx, rPanel) {
+  const D = ctx.__DSA, L = D.lessons[num], p = D.problems[num], out = [], a = D.playable(num);
+  const T = (label, t, max) => out.push(...textIssues('lesson ' + label, t, max)), str = JSON.stringify, same = D.sameOf(Number(num));
+  const exec = (code, uses, inputs) => {   // null when every answer is right, else what went wrong first
+    const s = D.source(num, code, uses); let f, run;
+    try { f = vm.runInContext(`(() => { ${s.src}\n; return ${s.name}; })()`, ctx, { timeout: 2000 }); run = vm.runInContext(`(${D.callOf(num)})`, ctx); } catch (e) { return 'does not compile: ' + e.message; }
+    for (const d of inputs) { ctx.__job = () => run(f, clone(d)); let v; try { v = vm.runInContext('__job()', ctx, { timeout: 500 }); } catch (e) { return `${/timed out/.test(e.message) ? 'never ends' : e.message} for ${str(d).slice(0, 80)}`; } const want = D.truth(num, d); if (!same(clone(v === undefined ? null : v), want, d)) return `gives ${str(v)}, not ${str(want)} for ${str(d).slice(0, 80)}`; }
+    return null;
+  };
+  const inputs = D.inputsOf(num, 60);
+  if (!p.call && !L.call) return ['lesson.call is missing: how to run the shown code'];
+  const bad0 = exec(a.code, undefined, inputs); if (bad0) return ['lesson: the page code ' + bad0];
+  const h = L.hand || {}; T('hand.ask', h.ask, 30); T('hand.why', h.why, 50);
+  if (!Array.isArray(h.wrong) || h.wrong.length < 2 || h.wrong.length > 3) out.push('lesson hand.wrong needs 2 or 3 pairs [value, why]');
+  else { const d = a.presets[h.preset || 0]; h.wrong.forEach(([v, w], i) => { T(`hand.wrong[${i}]`, w, 40); if (same(clone(v), D.truth(num, d), d)) out.push(`lesson hand.wrong[${i}] is a right answer`); }); if (new Set(h.wrong.map(x => str(x[0]))).size < h.wrong.length) out.push('lesson hand has two equal answers'); }
+  if (!Array.isArray(L.ideas) || !L.ideas.length || L.ideas.length > 3) return out.concat('lesson needs 1 to 3 first ideas');
+  L.ideas.concat([L.best]).forEach(x => { if (!x || !x.name || x.name.length > 24 || !Array.isArray(x.cx) || x.cx.length !== 2) out.push(`lesson idea "${x && x.name}" needs a name of at most 24 letters and cx [time, space]`); });
+  L.ideas.forEach((x, i) => {
+    const l = `ideas[${i}]`; T(l + '.say', x.say, 45); T(l + '.learn', x.learn, 25);
+    if (x.code.some(c => c.length > 100) || x.code.length > 30) out.push(`lesson ${l}: code is over 30 lines or 100 characters`);
+    if ([x.fails, x.slow, x.extra].filter(Boolean).length !== 1) { out.push(`lesson ${l} needs exactly one of fails, slow, extra`); return; }
+    if (x.fails) { T(l + '.fails.why', x.fails.why, 60); const r = exec(x.code, x.uses, [x.fails.d]); if (!r) out.push(`lesson ${l} is called wrong, but it is right on its input`); else if (!r.startsWith('gives')) out.push(`lesson ${l} ${r}; it must return a wrong answer, not crash`); }
+    else { const r = exec(x.code, x.uses, inputs); if (r) out.push(`lesson ${l} ${r}`); T(l + ' why', x.slow ? x.slow.why : x.extra, 45); }
+    if (x.slow) { const n = L.sizes && L.sizes.n; if (!Array.isArray(n) || !L.sizes.of || typeof L.best.steps !== 'function') out.push('lesson: a slow idea needs sizes { of, n: [...] } and best.steps'); else { const m = n[n.length - 1], s = x.slow.steps(m), b = L.best.steps(m); if (!(Number.isFinite(s) && s > 5 * b && b > 0)) out.push(`lesson ${l}: ${s} steps is not clearly slower than ${b}`); } }
+  });
+  const see = L.see(); if (see.length < 3 || see.length > 8) out.push('lesson see needs 3 to 8 pictures');
+  if (see.filter(f => f.ask).length < 2) out.push('lesson see needs at least 2 questions');
+  see.forEach((f, i) => { T(`see[${i}].note`, f.note, 60); if (f.ask) { T(`see[${i}].ask.q`, f.ask.q, 40); if (!f.ask.right || !Array.isArray(f.ask.wrong) || f.ask.wrong.length !== 2 || new Set([f.ask.right, ...f.ask.wrong]).size < 3) out.push(`lesson see[${i}].ask needs right and 2 different wrong answers`); }
+    if (!f.panels || !f.panels.length) out.push(`lesson see[${i}] has no picture`); else for (const pn of f.panels.concat((f.ask && f.ask.show) || [])) { const html = rPanel(pn); if (!html || /undefined|NaN/.test(html)) out.push(`lesson see[${i}]: the picture "${pn.label}" is broken`); } });
+  const seen = new Set(); let to = 0;
+  if (!Array.isArray(L.parts) || L.parts.length < 2 || L.parts.length > 7) out.push('lesson parts needs 2 to 7 blocks');
+  else { L.parts.forEach((x, i) => { T(`parts[${i}].what`, x.what, 35); T(`parts[${i}].why`, x.why, 35); if (x.lines[0] <= to) out.push(`lesson parts[${i}] overlaps the block before it`); to = x.lines[1]; for (let n = x.lines[0]; n <= to; n++) seen.add(n); });
+    a.code.forEach((c, i) => { if (i && /[A-Za-z0-9]/.test(c.replace(/\/\/.*$/, '')) && !/^\s*}?\s*else\s*{?$/.test(c) && !seen.has(i + 1)) out.push(`lesson parts: code line ${i + 1} is in no block`); }); }
+  const b = L.build || {};
+  if (b.gaps) { if (b.gaps.length < 2 || b.gaps.length > 4) out.push('lesson build needs 2 to 4 gaps'); const zero = b.gaps.map(() => 0);
+    b.gaps.forEach((g, i) => { T(`gap ${i + 1} question`, g.q, 25); if (!Array.isArray(g.why) || g.why.length !== g.wrong.length) { out.push(`lesson gap ${i + 1}: every wrong line needs a why`); return; } g.wrong.forEach((w, k) => { T(`gap ${i + 1} why`, g.why[k], 35); const pick = zero.slice(); pick[i] = k + 1; if (!exec(D.built(a.code, b, pick), undefined, inputs)) out.push(`lesson gap ${i + 1}: "${w}" is never wrong`); }); }); }
+  else if (b.blocks) { const n = b.blocks.length; if (n < 3 || n > 5) out.push('lesson build needs 3 to 5 blocks'); else {
+    const perms = xs => xs.length < 2 ? [xs] : xs.flatMap((x, i) => perms(xs.filter((_, j) => j !== i)).map(r => [x, ...r])), all = perms(b.blocks.map((_, i) => i)), first = exec(D.built(a.code, b, all[0]), undefined, inputs);
+    if (first) out.push('lesson build: the right order ' + first);
+    const wrong = all.slice(1).filter(o => exec(D.built(a.code, b, o), undefined, inputs)); if (wrong.length < (all.length - 1) / 2) out.push(`lesson build: only ${wrong.length} of ${all.length - 1} other orders fail; use gaps`);
+    (b.tips || []).forEach((t, i) => T(`tips[${i}]`, t[2], 35)); wrong.forEach(o => { if (!(b.tips || []).some(([x, y]) => o.indexOf(x) < o.indexOf(y))) out.push(`lesson build: no tip explains the order ${o.join(' ')}`); }); } }
+  else out.push('lesson build needs blocks or gaps');
+  if (!Array.isArray(L.say) || L.say.length < 3 || L.say.length > 5) out.push('lesson say needs 3 to 5 sentences'); else L.say.forEach((x, i) => T(`say[${i}]`, x, 40));
+  return [...new Set(out)];
+}
+
 function checkProblem(p, ctx, rPanel) {
   const out = [], bank = ctx.__BANK.find(b => b.num === p.num);
   if (!bank) return [`${p.num} is not in BANK`];
@@ -289,6 +337,16 @@ function main() {
     if (issues.length) { pbad++; console.log(`FAIL problem ${num} (${lp.owner[num]})`); issues.slice(0, 8).forEach(x => console.log('     ' + x)); }
   }
   bad += pbad;
+  // Lessons: the list in js/lessons/index.js and the files must agree, and every lesson is run.
+  vm.runInContext(fs.readFileSync(path.join(ROOT, 'js/lessons/index.js'), 'utf8'), ctx);
+  const where = ctx.__DSA.LESSON_FILE, ldir = path.join(ROOT, 'js/lessons'), have = {}; let lc = 0;
+  for (const f of fs.readdirSync(ldir).filter(x => x.endsWith('.js') && x !== 'index.js').sort()) {
+    if (only && !only.includes(f)) continue; const was = new Set(Object.keys(ctx.__DSA.lessons));
+    try { vm.runInContext(fs.readFileSync(path.join(ldir, f), 'utf8'), ctx, { filename: 'js/lessons/' + f }); } catch (e) { bad++; console.log(`FAIL js/lessons/${f} does not load: ${e.message}`); continue; }
+    for (const n of Object.keys(ctx.__DSA.lessons)) if (!was.has(n)) { have[n] = f.slice(0, -3); lc++; let is; try { is = probs[n] ? lessonIssues(Number(n), ctx, rPanel) : ['there is no such problem']; } catch (e) { is = ['lesson check threw: ' + e.message]; } if (where[n] !== have[n]) is.push(`js/lessons/index.js says "${where[n]}", the lesson is in "${have[n]}"`); if (is.length) { bad++; console.log(`FAIL lesson ${n} (${f})`); is.slice(0, 10).forEach(x => console.log('     ' + x)); } }
+  }
+  if (!only) for (const n of Object.keys(where)) if (!have[n]) { bad++; console.log(`FAIL js/lessons/index.js lists problem ${n}, but ${where[n]}.js has no lesson for it`); }
+  console.log(`${lc} full lessons checked.`);
   const strat = vm.runInContext('STRAT', ctx);
   const missing = ctx.__BANK.filter(b => !probs[b.num]), noStrat = ctx.__BANK.filter(b => !strat[b.num]);
   if (!only) {

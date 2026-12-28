@@ -82,6 +82,7 @@ const SPEC = {
   diffarr: { names: { u: 'updates' } },
 };
 
+DSA.txt = txt; DSA.isGrid = isGrid;
 DSA.example = (a, d, F) => {
   const spec = SPEC[a.num] || SPEC[a.id] || SPEC[a.lc] || {}, res = F.res;
   if (spec.calls || d.ops) return { calls: [[`new ${(a.code.join('\n').match(/class (\w+)/) || [])[1]}(${(d.init || []).map(txt).join(', ')})`, '']].concat(spec.calls ? spec.calls(d, res) : d.ops.map(([m, ...args], i) => [call(m, args), res[i] === null ? '' : txt(res[i])])) };
@@ -89,13 +90,21 @@ DSA.example = (a, d, F) => {
   const input = spec.input ? spec.input(d) : Object.keys(d).map(k => [names[k] || k, d[k]]);
   // An answer with the shape of an input grid is a grid too.
   const grid = (n, v) => !spec.flat && isGrid(n, v), like = input.find(([n, v]) => grid(n, v) && Array.isArray(res) && res.length === v.length && res.every((r, i) => r !== null && r.length === v[i].length));
-  return { raw: input, input: input.map(([n, v]) => [n, grid(n, v) ? gridText(v) : wide(v)]), output: spec.output ? spec.output(d, res, F) : like ? gridText(res) : wide(res) };
+  return { raw: input, out: spec.output ? undefined : res, like: like && like[1], flat: !!spec.flat, input: input.map(([n, v]) => [n, grid(n, v) ? gridText(v) : wide(v)]), output: spec.output ? spec.output(d, res, F) : like ? gridText(res) : wide(res) };
 };
 // The same as HTML, for the Examples section of a problem page.
-DSA.exampleHTML = ex => {
+DSA.exampleHTML = (ex, pic = '') => {
   if (ex.calls) return `<table class="excalls"><thead><tr><th>Input (calls in order)</th><th>Output</th></tr></thead><tbody>${ex.calls.map(([c, o]) => `<tr><td>${esc(c)}</td><td>${o === '' ? '<span class="muted">–</span>' : esc(o)}</td></tr>`).join('')}</tbody></table>`;
-  const named = ex.input.map(([n, v]) => `${n} = ${v.replace(/\n/g, '\n' + ' '.repeat(n.length + 3))}`).join('\n');
-  return `<dl class="exio"><dt>Input</dt><dd><pre>${esc(named)}</pre></dd><dt>Output</dt><dd><pre class="out">${esc(ex.output)}</pre></dd></dl>`;
+  if (typeof valueHTML !== 'function') { const named = ex.input.map(([n, v]) => `${n} = ${v}`).join('\n'); return `<pre>${esc(named)}</pre><pre class="out">${esc(ex.output)}</pre>`; }   // node: the text only
+  const LISTS = /^(head|l1|l2|list1|list2|listA|listB)$/, chain = ex.raw.some(([n]) => LISTS.test(n));
+  // Intervals are drawn on one time line, the same scale for input and output.
+  const TIME = /^(intervals|firstList|secondList|newInterval)$/, pairs = v => Array.isArray(v) && v.length > 0 && v.length <= 8 && v.every(x => Array.isArray(x) && x.length === 2 && x.every(Number.isFinite) && x[0] <= x[1]);
+  const spans = (n, v) => (n === 'newInterval' ? [v] : v), timed = ex.raw.filter(([n, v]) => TIME.test(n) && pairs(spans(n, v))), ends = timed.flatMap(([n, v]) => spans(n, v)).concat(timed.length && pairs(ex.out) ? ex.out : []).flat();
+  const line = v => rPanel({ t: 'time', label: '', items: v.map(([a, b]) => ({ a, b, c: '', lab: `${a} – ${b}` })), lo: Math.min(...ends), hi: Math.max(...ends) });
+  const box = (n, v, i) => timed.some(t => t[0] === n) ? `<div class="exv"><span class="exn">${esc(n)}</span>${line(spans(n, v))}</div>` : `<div class="exv"><span class="exn">${esc(n)}</span>${valueHTML(v, { grid: !ex.flat && isGrid(n, v), chain: LISTS.test(n), idx: !LISTS.test(n), text: ex.input[i][1] })}</div>`;
+  const old = ex.like, res = ex.out, changed = (i, j) => (old && String(old[i][j]) !== String(res[i][j]) ? 'hit' : '');
+  const out = timed.length && pairs(res) && ex.input.some(([n]) => n !== 'queries') ? line(res) : res === undefined || typeof res === 'string' ? valueHTML(null, { text: ex.output }) : valueHTML(res, { grid: !!old, cls: changed, chain, text: ex.output });
+  return `<div class="exin">${ex.raw.map(([n, v], i) => box(n, v, i)).join('')}${pic}</div><div class="exout"><span class="exn">Output</span>${out}</div>`;
 };
 // One line each, for the input that the Playground is playing. hide: do not give the answer away in Predict mode.
 DSA.exampleLine = (ex, hide) => {

@@ -6,6 +6,7 @@ function rPanel(p) {
   const lab = p.label ? `<div class="plab">${esc(p.label)}</div>` : '';
   if (p.t === 'arr') { const w = cw(p.cells.length), W = w + 5; return `<div class="panel">${lab}<div class="lrow" style="--w:${w}px">${p.cells.map(c => `<div class="lc ${c.c}">${esc(c.v)}</div>`).join('')}</div><div class="lrow lidx" style="--w:${w}px">${p.cells.map((_, i) => `<span>${i}</span>`).join('')}</div>${ptrLane(p.ptrs, W)}</div>`; }
   if (p.t === 'bars') { const w = cw(p.vals.length), W = w + 5, mx = Math.max(1, ...p.vals), u = 110 / mx; return `<div class="panel">${lab}<div class="lbars" style="--w:${w}px">${p.vals.map((v, i) => `<div class="lbc"><div class="lb ${p.cls(i)}" style="height:${v * u}px"></div><div class="lbv" style="bottom:${v * u + 2}px">${v}</div></div>`).join('')}</div><div class="lrow lidx" style="--w:${w}px">${p.vals.map((_, i) => `<span>${i}</span>`).join('')}</div>${ptrLane(p.ptrs, W)}</div>`; }
+  if (p.t === 'water') { const w = cw(p.vals.length), W = w + 5, mx = Math.max(1, ...p.vals.map((v, i) => v + (p.water[i] || 0))), u = Math.min(26, 130 / mx); return `<div class="panel">${lab}<div class="lbars" style="--w:${w}px;height:${mx * u + 24}px">${p.vals.map((v, i) => { const q = p.water[i] || 0; return `<div class="lbc" style="height:${mx * u + 24}px"><div class="lb ${p.cls(i)}" style="height:${v * u}px"></div><div class="lwat" style="bottom:${v * u}px;height:${q * u}px">${q ? '+' + q : ''}</div><div class="lbv" style="bottom:${(v + q) * u + 2}px">${v}</div></div>`; }).join('')}</div><div class="lrow lidx" style="--w:${w}px">${p.vals.map((_, i) => `<span>${i}</span>`).join('')}</div>${ptrLane(p.ptrs, W)}</div>`; }
   if (p.t === 'list') { const pre = p.kind === 'stack' ? '<span class="muted">bottom</span>' : p.kind === 'queue' ? '<span class="muted">front</span>' : ''; const post = p.kind === 'stack' ? '<span class="muted">top</span>' : ''; return `<div class="panel">${lab}<div class="lchips">${pre}${p.items.length ? p.items.map(x => `<span class="lchip">${esc(x)}</span>`).join('') : '<span class="muted">empty</span>'}${post}</div></div>`; }
   if (p.t === 'grid') { const head = p.ch ? `<tr>${p.rh ? '<th></th>' : ''}${p.ch.map(x => `<th>${esc(x)}</th>`).join('')}</tr>` : ''; return `<div class="panel">${lab}<div class="tw"><table class="lgrid">${head}${p.rows.map((r, i) => `<tr>${p.rh ? `<th>${esc(p.rh[i])}</th>` : ''}${r.map(c => `<td class="${c.c}">${esc(c.v)}</td>`).join('')}</tr>`).join('')}</table></div></div>`; }
   if (p.t === 'time') { const span = Math.max(1, p.hi - p.lo), X = v => ((v - p.lo) / span * 100); return `<div class="panel">${lab}<div class="ltime">${p.items.length ? p.items.map(it => `<div class="ltr"><div class="ltb ${it.c}" style="left:${X(it.a)}%;width:${Math.max(1.5, X(it.b) - X(it.a))}%"><span>${esc(it.lab)}</span></div></div>`).join('') : '<div class="muted">empty</div>'}${p.mark !== undefined && p.mark !== null ? `<div class="ltm" style="left:${X(p.mark)}%"></div>` : ''}<div class="ltax"><span>${p.lo}</span><span>${p.hi}</span></div></div></div>`; }
@@ -83,6 +84,26 @@ const DSA = {
     unordered: (a, b) => Array.isArray(a) && Array.isArray(b) && JSON.stringify(a.map(x => JSON.stringify(x)).sort()) === JSON.stringify(b.map(x => JSON.stringify(x)).sort()),
     unordered2: (a, b) => { const n = x => Array.isArray(x) ? x.map(y => JSON.stringify(Array.isArray(y) ? y.slice().sort() : y)).sort() : null; return Array.isArray(a) && Array.isArray(b) && JSON.stringify(n(a)) === JSON.stringify(n(b)); },
     approx: (a, b) => typeof a === 'number' && typeof b === 'number' && Math.abs(a - b) < 1e-6,
+  },
+  // Full lessons (js/lessons/*.js, loaded when the page opens). See section 3d of the dsa-course skill.
+  lessons: {},
+  lesson(num, L) { if (DSA.lessons[num]) throw new Error('DSA.lesson: ' + num + ' is registered twice'); DSA.lessons[num] = L; },
+  // The source of one listing with its helpers, and the name it defines.
+  source(num, code, uses) {
+    const p = DSA.problems[num], src = code.join('\n'), name = p.fn || (src.match(/^(?:async )?(?:function\*?|class) +(\w+)/m) || [])[1];
+    return { src: `${(uses || p.uses || []).map(u => TPL[u].code).join('\n')}\n${src}`, name };
+  },
+  callOf(num) { const c = (DSA.lessons[num] || {}).call || DSA.problems[num].call; return String(c).replace(/^(?!function\b|async\b)(\w+\s*\([^)]*\)\s*\{)/, 'function $1'); },
+  // The right answer for one input: brute force when the problem has one, else the checked animation.
+  truth(num, d) { const p = DSA.problems[num], c = JSON.parse(JSON.stringify(d)); return p.brute ? p.brute(c) : DSA.playable(num).run(c).res; },
+  sameOf(num) { return DSA.problems[num].same || DSA.same.exact; },
+  // The inputs that "Run my code" uses: the examples, the typed tests and some random ones.
+  inputsOf(num, n = 25) { const p = DSA.problems[num], a = DSA.playable(num), out = a.presets.concat((p.tests || []).map(t => t[0])); for (let i = 0; i < n; i++) out.push(a.gen()); return JSON.parse(JSON.stringify(out)); },
+  // The code of a "build it" task. pick: the order of the blocks, or the chosen line for every gap (0 = the real one).
+  built(code, b, pick) {
+    if (b.gaps) return code.map((ln, i) => { const g = b.gaps.findIndex(x => x.line === i + 1); return g < 0 || !pick[g] ? ln : ln.match(/^\s*/)[0] + b.gaps[g].wrong[pick[g] - 1]; });
+    const bl = b.blocks, cut = ([from, to]) => code.slice(from - 1, to);
+    return code.slice(0, bl[0][0] - 1).concat(pick.flatMap(i => cut(bl[i])), code.slice(bl[bl.length - 1][1]));
   },
   // What the player needs to play a problem: its own animation, or the existing one it points at.
   playable(num) {

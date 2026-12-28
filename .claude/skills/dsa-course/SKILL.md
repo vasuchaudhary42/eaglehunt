@@ -190,6 +190,42 @@ Rules:
 
 The tool sees form, not meaning. Never satisfy it with filler: no empty frames, no notes reworded only to differ, no example that teaches nothing.
 
+### 3d. Full lessons (`js/lessons/<file>.js`, added 2026-12-28)
+
+The owner's request: "start the full lessons, even for all", and "content must be structured and designed well at every page, not just a simple paragraph with some bold content. Think according to developer." A lesson is the part "Learn it step by step" of a problem page, one part on screen at a time. It follows the way a developer gets to an answer: do it by hand, try the first idea, see why it fails or is slow, see the key idea in pictures, read the code in blocks, build it and run it, explain it.
+
+Models: `js/lessons/arrays-1.js` (73: the first idea is **wrong**) and `js/lessons/tp-1.js` (42: the first idea is **slow**). Read both before writing. A lesson stands in the file with the same name as its problem file, and `js/lessons/index.js` lists it (number -> file). A new lesson file also goes into the registry. The page loads a lesson file only when its problem is opened.
+
+```js
+DSA.lesson(73, {
+  call: (f, d) => { const m = d.m; f(m); return m; },   // only when the problem has no `call` (it uses `anim`)
+  pic: d => [panel, ...],            // optional: a better picture of the input than the drawn value
+  hand: { ask, why, wrong: [[value, why], ...], preset: 0 },   // 2 or 3 wrong outputs, each one a real misunderstanding
+  ideas: [{ name, cx: [time, space], say, code: [...], uses?, learn,        // 1 to 3, from the first thought to the last step before the best
+            fails: { d, why } | slow: { steps: n => n * n, why } | extra: 'uses more memory because ...' }],
+  best: { name, cx, steps? }, sizes: { of: 'bars', n: [10, 1000, 20000] },  // sizes and best.steps go with a slow idea; the last n is the real limit
+  see: () => [{ note, panels, ask?: { q, right, wrong: [2], show? } }],     // 3 to 8 pictures, 2 or more with a question
+  parts: [{ name, lines: [from, to], what, why }],                          // blocks of the page's own code; every statement is in one
+  build: { blocks: [[from, to], ...], tips: [[x, y, 'x stands before y: what goes wrong'], ...] }     // whole steps that can change place
+      or { gaps: [{ line, q, wrong: ['a line', ...], why: ['...', ...] }] },                          // for a loop whose lines depend on each other
+  say: ['...'],                                                             // 3 to 5 sentences to say aloud
+});
+```
+
+- The page runs everything: the wrong answer of a first idea, and the code the learner builds (in `js/runner.js`, a Worker that is stopped after 3 seconds). `check.js` proves that a `fails` idea is wrong on its input, that `slow` and `extra` ideas are right on all inputs, that every wrong gap or order fails, and that each has a reason.
+- `learn` is the thread: each idea leaves one sentence that the next idea builds on. The last `learn` must lead to the key idea.
+- A question in `see` is shown over the picture **before** it, so the answer is not visible. Use `show` when that picture is not enough.
+- Pictures show one change each. Use the same example in `hand`, `see` and example 1 where it fits.
+- A first idea must be what a developer really writes first, not a silly version made to fail.
+- Extra panel: `WB(label, heights, water, { cls, ptrs })`, bars with water on top.
+
+### 3e. How a page is laid out
+
+The page draws the structure; authors write plain fields. Jump bar; Problem (task left; input, output and limits beside it); Examples (grids, lists, linked lists, trees and intervals are drawn, changed cells are marked); hints; Lesson; Playground; Solution (key idea, numbered method, code, why, cost as Time and Space tiles, bugs, follow-up). So:
+- `cx` reads "O(...) time: reason. O(...) space: reason." The page splits it into two tiles; another form is shown as one tile.
+- `steps` are actions, one per step. `traps` are one bug each. Rules in `full.text` go in a list, not in a long paragraph.
+- Costs, `nums[i]` and camelCase names inside a sentence are shown as code by `codeText`.
+
 ## 4. Writing rules (the test enforces most of them)
 
 - Plain, simple English for a reader whose first language is not English. Short sentences (aim for under 25 words; the check fails at 29). Common words. One idea per sentence.
