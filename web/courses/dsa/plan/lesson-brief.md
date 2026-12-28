@@ -23,3 +23,13 @@ The reader is a working developer who reads English as a second language. After 
 - A lesson file is one IIFE; small helper functions for its pictures stand at the top. Names inside it cannot clash with other files.
 - Check: `node web/courses/dsa/check.js --file <problem file>.js`. It must be green. Then read each lesson with `node tools/dsa-lesson.js <num>` from top to bottom as a learner, and fix what is unclear, wrong or repeated.
 - Report in a few lines: the lessons done, anything you are unsure of, faults found on a page. No long summary.
+
+## For the reviewer
+You did not write these lessons. Read as a learner who has only the problem statement.
+1. Before you open a lesson, solve the problem in your head and name its hard point in one sentence. Then read the lesson with `node tools/dsa-lesson.js <num>`. Do the pictures really explain that point? Would you be able to write the code after them?
+2. Answer every question before you read its answer. Fix it when two answers can be defended, when the right one can be guessed from its form, or when the picture on screen gives it away.
+3. Check facts: every value, index and count in a note or picture, every cost, every "why". Work it out; run code when in doubt.
+4. Look for: a first idea nobody would write, a reason that is only a description, a word not explained, a sentence repeated from another part, a gap whose wrong line is silly or whose answer stands in a twin line nearby, a `why` that does not name the real cause.
+5. A yes/no problem has exactly one wrong value in `hand.wrong`.
+6. Fix what you find directly in the lesson file. Do not rewrite what is already good. Run the check with seeds 1, 7 and 42 (`--seed`), and read the changed lessons once more.
+7. Report: one line per problem with your mark out of 10 before and after, and what you changed. Say plainly what is still weak.

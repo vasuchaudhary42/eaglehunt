@@ -98,7 +98,7 @@ const DSA = {
   truth(num, d) { const p = DSA.problems[num], c = JSON.parse(JSON.stringify(d)); return p.brute ? p.brute(c) : DSA.playable(num).run(c).res; },
   sameOf(num) { return DSA.problems[num].same || DSA.same.exact; },
   // The inputs that "Run my code" uses: the examples, the typed tests and some random ones.
-  inputsOf(num, n = 25) { const p = DSA.problems[num], a = DSA.playable(num), out = a.presets.concat((p.tests || []).map(t => t[0])); for (let i = 0; i < n; i++) out.push(a.gen()); return JSON.parse(JSON.stringify(out)); },
+  inputsOf(num, n = 200) { const p = DSA.problems[num], a = DSA.playable(num), out = a.presets.concat((p.tests || []).map(t => t[0])); for (let i = 0; i < n; i++) out.push(a.gen()); return JSON.parse(JSON.stringify(out)); },
   // The code of a "build it" task. pick: the order of the blocks, or the chosen line for every gap (0 = the real one).
   built(code, b, pick) {
     if (b.gaps) return code.map((ln, i) => { const g = b.gaps.findIndex(x => x.line === i + 1); return g < 0 || !pick[g] ? ln : ln.match(/^\s*/)[0] + b.gaps[g].wrong[pick[g] - 1]; });

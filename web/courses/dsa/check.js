@@ -215,7 +215,8 @@ function lessonIssues(num, ctx, rPanel) {
   if (!p.call && !L.call) return ['lesson.call is missing: how to run the shown code'];
   const bad0 = exec(a.code, undefined, inputs); if (bad0) return ['lesson: the page code ' + bad0];
   const h = L.hand || {}; T('hand.ask', h.ask, 30); T('hand.why', h.why, 50);
-  if (!Array.isArray(h.wrong) || h.wrong.length < 2 || h.wrong.length > 3) out.push('lesson hand.wrong needs 2 or 3 pairs [value, why]');
+  const yesNo = typeof D.truth(num, a.presets[h.preset || 0]) === 'boolean';   // a yes/no answer has only one wrong value
+  if (!Array.isArray(h.wrong) || h.wrong.length < (yesNo ? 1 : 2) || h.wrong.length > (yesNo ? 1 : 3)) out.push(`lesson hand.wrong needs ${yesNo ? '1 pair' : '2 or 3 pairs'} [value, why]`);
   else { const d = a.presets[h.preset || 0]; h.wrong.forEach(([v, w], i) => { T(`hand.wrong[${i}]`, w, 40); if (same(clone(v), D.truth(num, d), d)) out.push(`lesson hand.wrong[${i}] is a right answer`); }); if (new Set(h.wrong.map(x => str(x[0]))).size < h.wrong.length) out.push('lesson hand has two equal answers'); }
   if (!Array.isArray(L.ideas) || !L.ideas.length || L.ideas.length > 3) return out.concat('lesson needs 1 to 3 first ideas');
   L.ideas.concat([L.best]).forEach(x => { if (!x || !x.name || x.name.length > 24 || !Array.isArray(x.cx) || x.cx.length !== 2) out.push(`lesson idea "${x && x.name}" needs a name of at most 24 letters and cx [time, space]`); });

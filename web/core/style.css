@@ -265,7 +265,7 @@ details.rev>a,details.quick>a{display:inline-block;margin:10px 0 4px;font-size:1
 .examples .exwhy{border-top:1px solid var(--line);padding-top:10px;margin-top:12px}
 .vcells{display:flex;flex-wrap:wrap;gap:4px;align-items:flex-start}
 .vcells i{font-style:normal;color:var(--muted);line-height:32px}
-.vc{min-width:32px;height:32px;padding:0 6px;border:1.5px solid var(--line);border-radius:7px;background:var(--surface);display:grid;place-items:center;font-weight:700;font-size:14px;position:relative}
+.vc{white-space:pre;min-width:32px;height:32px;padding:0 6px;border:1.5px solid var(--line);border-radius:7px;background:var(--surface);display:grid;place-items:center;font-weight:700;font-size:14px;position:relative}
 .vc.rnd{border-radius:16px}
 .exin .vcells{padding-bottom:2px}
 .vc small{position:absolute;top:100%;font-weight:400;font-size:11px;line-height:15px;color:var(--muted)}
