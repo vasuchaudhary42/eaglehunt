@@ -410,9 +410,9 @@ Looked at and left out, because the idea is here already or interviews ask it ra
 ## Added 2026-12-28 after the comparison with NeetCode 250 (6 problems)
 
 `new-3.js`
-- [ ] 706. Design HashMap (Easy)
-- [ ] 680. Valid Palindrome II (Easy)
-- [ ] 658. Find K Closest Elements (Medium)
+- [x] 706. Design HashMap (Easy)
+- [x] 680. Valid Palindrome II (Easy)
+- [x] 658. Find K Closest Elements (Medium)
 
 `new-4.js`
 - [x] 310. Minimum Height Trees (Medium)

@@ -40,6 +40,7 @@ DSA.LESSON_FILE = {
   172: 'math-3', 202: 'math-3', 371: 'math-3', 1318: 'math-3', 1823: 'math-3', 2013: 'math-3',
   227: 'new-1', 232: 'new-1', 240: 'new-1', 304: 'new-1',
   204: 'new-2', 516: 'new-2', 528: 'new-2', 863: 'new-2',
+  658: 'new-3', 680: 'new-3', 706: 'new-3',
   310: 'new-4', 877: 'new-4', 895: 'new-4',
   303: 'prefix-1', 525: 'prefix-1', 724: 'prefix-1', 1732: 'prefix-1',
   238: 'prefix-2', 560: 'prefix-2', 974: 'prefix-2', 1094: 'prefix-2',
