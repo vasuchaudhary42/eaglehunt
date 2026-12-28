@@ -164,6 +164,8 @@ const TOPIC = Object.fromEntries(TOPICS.map(t => [t.id, t]));
 const ORDER = TOPICS.map(t => t.id);
 BANK.forEach(p => { p.tier = tierOf(p); });
 const byTopic = id => BANK.filter(p => p.topic === id).sort((a, b) => TIERS.indexOf(a.tier) - TIERS.indexOf(b.tier) || DIFF[a.diff] - DIFF[b.diff] || a.num - b.num);
+// The serial number of a problem: its fixed place in the full bank. The same in every list, with any filter.
+const SNO = {}; ORDER.flatMap(byTopic).forEach((p, i) => { SNO[p.slug] = i + 1; });
 let PROG = store.get('dsa.p', {});
 const solved = p => !!(PROG[p.slug] && PROG[p.slug].s);
 const today = () => { const d = new Date(); return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`; };   // the learner's own date, not UTC
@@ -184,13 +186,13 @@ function hl(code) {
 }
 function row(p, showTopic) {
   const st = PROG[p.slug] || {};
-  return `<tr class="${st.s ? 'done' : ''}"><td class="ck"><input type="checkbox" data-slug="${p.slug}" data-f="s" ${st.s ? 'checked' : ''} aria-label="Solved ${esc(p.title)}"></td><td class="ck"><input type="checkbox" data-slug="${p.slug}" data-f="r" ${st.r ? 'checked' : ''} aria-label="Mastered ${esc(p.title)}"></td>
+  return `<tr class="${st.s ? 'done' : ''}"><td class="no">${SNO[p.slug]}</td><td class="ck"><input type="checkbox" data-slug="${p.slug}" data-f="s" ${st.s ? 'checked' : ''} aria-label="Solved ${esc(p.title)}"></td><td class="ck"><input type="checkbox" data-slug="${p.slug}" data-f="r" ${st.r ? 'checked' : ''} aria-label="Mastered ${esc(p.title)}"></td>
     <td class="t">${plink(p)} <a class="lcx" href="https://leetcode.com/problems/${p.slug}/" target="_blank" rel="noopener" title="Open on LeetCode">LC ↗</a> ${p.prem ? '<span class="prem">Premium</span>' : ''}${(s2 => s2 ? `<span class="sname2">${esc(s2.st.n)}</span>` : '')(stratOf(p))}</td>
     <td><span class="diff ${p.diff}">${p.diff}</span></td><td>${badge(p)}</td>${showTopic ? `<td><a href="#t-${p.topic}">${esc(TOPIC[p.topic].n)}</a></td>` : ''}<td class="lists">${esc(listsText(p))}</td></tr>`;
 }
 function table(ps, showTopic) {
   if (!ps.length) return '<div class="empty">No problems match these filters.</div>';
-  return `<div class="tw"><table class="ptable"><thead><tr><th>Solved</th><th>Mastered</th><th>Problem</th><th>Level</th><th>Priority</th>${showTopic ? '<th>Topic</th>' : ''}<th>Appears in</th></tr></thead><tbody>${ps.map(p => row(p, showTopic)).join('')}</tbody></table></div>`;
+  return `<div class="tw"><table class="ptable"><thead><tr><th class="no">S. No.</th><th>Solved</th><th>Mastered</th><th>Problem</th><th>Level</th><th>Priority</th>${showTopic ? '<th>Topic</th>' : ''}<th>Appears in</th></tr></thead><tbody>${ps.map(p => row(p, showTopic)).join('')}</tbody></table></div>`;
 }
 function topicStats(id) { const ps = byTopic(id); return { n: ps.length, d: ps.filter(solved).length, core: ps.filter(p => p.tier === 'top' || p.tier === 'must'), coreDone: ps.filter(p => (p.tier === 'top' || p.tier === 'must') && solved(p)).length }; }
 function nextUp() {
@@ -304,19 +306,19 @@ function viewTopic(id) {
 
 const F = Object.assign({ topic: 'all', tier: 'all', diff: 'all', status: 'all', q: '' }, store.get('dsa.filters', {}));
 function viewBank() {
-  return `<h1>Problem bank</h1><p class="lede">All ${BANK.length} problems. Filter by topic, priority, level or status. The core set for interviews is “top priority” plus “must know”.</p>${LEGEND}
+  return `<h1>Problem bank</h1><p class="lede">All ${BANK.length} problems. Each has a fixed serial number (S. No.), the same on every page. Filter by topic, priority, level or status. The core set for interviews is “top priority” plus “must know”.</p>${LEGEND}
   <div class="filters">
     <select class="sel" id="fTopic" aria-label="Topic"><option value="all">All topics</option>${TOPICS.map(t => `<option value="${t.id}">${esc(t.n)}</option>`).join('')}</select>
     <select class="sel" id="fTier" aria-label="Priority"><option value="all">Any priority</option><option value="core">Core: top priority and must know</option>${TIERS.map(t => `<option value="${t}">${TIER_NAME[t]}</option>`).join('')}</select>
     <select class="sel" id="fDiff" aria-label="Level"><option value="all">Any level</option><option>Easy</option><option>Medium</option><option>Hard</option></select>
     <select class="sel" id="fStatus" aria-label="Status"><option value="all">Any status</option><option value="todo">Not solved</option><option value="done">Solved</option><option value="due">Due for re-solve</option></select>
-    <input class="txt" id="fQ" placeholder="Search by name or number" aria-label="Search" style="flex:1 1 200px">
+    <input class="txt" id="fQ" placeholder="Search by name, S. No. or LeetCode number" aria-label="Search" style="flex:1 1 200px">
   </div><div class="muted" id="bankCount"></div><div id="bankTable"></div>`;
 }
 function renderBankTable() {
   const due = new Set(dueList().map(p => p.slug)), q = F.q.trim().toLowerCase();
   const ps = BANK.filter(p => (F.topic === 'all' || p.topic === F.topic) && (F.tier === 'all' || (F.tier === 'core' ? (p.tier === 'top' || p.tier === 'must') : p.tier === F.tier)) && (F.diff === 'all' || p.diff === F.diff)
-    && (F.status === 'all' || (F.status === 'done' ? solved(p) : F.status === 'todo' ? !solved(p) : due.has(p.slug))) && (!q || p.title.toLowerCase().includes(q) || String(p.num) === q))
+    && (F.status === 'all' || (F.status === 'done' ? solved(p) : F.status === 'todo' ? !solved(p) : due.has(p.slug))) && (!q || p.title.toLowerCase().includes(q) || String(p.num) === q || String(SNO[p.slug]) === q.replace(/^#/, '')))
     .sort((a, b) => ORDER.indexOf(a.topic) - ORDER.indexOf(b.topic) || TIERS.indexOf(a.tier) - TIERS.indexOf(b.tier) || DIFF[a.diff] - DIFF[b.diff] || a.num - b.num);
   $('bankCount').textContent = `${ps.length} problem${ps.length === 1 ? '' : 's'} · ${ps.filter(solved).length} solved`;
   $('bankTable').innerHTML = table(ps, true);
@@ -466,7 +468,7 @@ function viewProblem(slug) {
   const sibs = byTopic(p.topic), at = sibs.indexOf(p), prev = sibs[at - 1], next = sibs[at + 1];
   const li = xs => `<ul class="sig">${xs.map(x => `<li>${tip(esc(x))}</li>`).join('')}</ul>`;
   return `<div class="muted" style="margin-top:22px"><a href="#t-${p.topic}">${esc(TOPIC[p.topic].n)}</a>${so ? ` · strategy: <a href="#t-${so.topic}" data-goto="${so.topic}:${so.k}">${esc(so.st.n)}</a>` : ''}</div>
-  <h1 style="margin-top:6px">${p.num}. ${esc(p.title)}</h1>
+  <div class="muted" style="font-size:14px;margin-top:6px">S. No. ${SNO[p.slug]} of ${BANK.length}</div><h1 style="margin-top:0">${p.num}. ${esc(p.title)}</h1>
   <div class="pmeta"><span class="diff ${p.diff}">${p.diff}</span>${badge(p)}<span class="muted">${esc(listsText(p))}</span>${p.prem ? '<span class="prem">Premium</span>' : ''}
     <label><input type="checkbox" data-slug="${p.slug}" data-f="s" ${st.s ? 'checked' : ''}> Solved</label><label title="No more reviews"><input type="checkbox" data-slug="${p.slug}" data-f="r" ${st.r ? 'checked' : ''}> Mastered</label>
     <a class="chip" href="https://leetcode.com/problems/${p.slug}/" target="_blank" rel="noopener">Solve it on LeetCode ↗</a></div>

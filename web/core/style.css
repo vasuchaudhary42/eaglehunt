@@ -64,7 +64,9 @@ select{max-width:100%}
 .ptable{width:100%;border-collapse:collapse;font-size:15.5px;margin-top:8px}
 .ptable th,.ptable td{text-align:left;padding:8px 8px;border-bottom:1px solid var(--line);vertical-align:middle}
 .ptable th{font-size:13px;color:var(--muted)}
-@media(min-width:1000px){.ptable td.t{min-width:230px}}
+.ptable td.t{min-width:180px}@media(min-width:1200px){.ptable td.t{min-width:230px}}
+@media(max-width:560px){.ptable th,.ptable td{padding:8px 5px}}
+.ptable .no{text-align:right;white-space:nowrap}.ptable td.no{color:var(--muted);font-size:14px;font-variant-numeric:tabular-nums}
 .ptable td.ck{width:34px;text-align:center}
 .ptable input[type=checkbox]{width:18px;height:18px;accent-color:var(--good);cursor:pointer}
 .ptable tr.done td.t a{color:var(--muted);text-decoration:line-through}
