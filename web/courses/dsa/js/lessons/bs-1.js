@@ -128,7 +128,7 @@ DSA.lesson(35, {
 
 // ---------- 34 ----------
 const N34 = [1, 3, 5, 6, 7, 8, 8, 8, 10], M34 = [5, 7, 7, 8, 8, 10];
-const run34 = (label, cls, ptrs = []) => A(label, N34.concat(['end']), { cls: i => cls[i] || '', ptrs });
+const run34 = (label, cls, ptrs = []) => A(label, N34, { cls: i => cls[i] || '', ptrs });
 DSA.lesson(34, {
   hand: {
     ask: 'Where do the copies of 8 begin and end? Give the first and the last index.',
@@ -150,9 +150,9 @@ DSA.lesson(34, {
   sizes: { of: 'equal values', n: [10, 1000, 100000] },
   see: () => [
     { ask: { q: 'The middle of the range is index 7, and an 8 stands there. What do we know about the first 8?', right: 'It is here or further left', wrong: ['It is exactly here', 'It is one place further left'], show: [range('the target is 8', N34, 5, 9, { mid: 7 })] },
-      note: 'A match is not the end of the search. We ask only: "is this value at least 8?" Every copy says yes. So hi moves to mid, the search goes on to the left, and it stops at the first yes: index 5.', panels: [run34('the first value that is at least 8', { ...from(0, 4, 'out'), 5: 'hit', ...from(6, 9, 'r2') }, [{ n: 'first', i: 5, c: 'p1' }])] },
+      note: 'A match is not the end of the search. We ask only: "is this value at least 8?" Every copy says yes. So hi moves to mid, the search goes on to the left, and it stops at the first yes: index 5.', panels: [run34('the first value that is at least 8', { ...from(0, 4, 'out'), 5: 'hit', ...from(6, 8, 'r2') }, [{ n: 'first', i: 5, c: 'p1' }])] },
     { ask: { q: 'Our search can only find the first value of some kind. Which first value shows us where the 8s end?', right: 'The first value larger than 8', wrong: ['The first value that is at least 8', 'The first value smaller than 8'] },
-      note: 'The first larger value is the 10 at index 8. All 8s stand before it, with nothing between. So the last 8 is one place earlier: 8 − 1 = 7.', panels: [run34('the first value larger than 8', { ...from(0, 4, 'out'), ...from(5, 7, 'sel'), 8: 'hit', 9: 'r2' }, [{ n: 'last', i: 7, c: 'p2' }])] },
+      note: 'The first larger value is the 10 at index 8. All 8s stand before it, with nothing between. So the last 8 is one place earlier: 8 − 1 = 7.', panels: [run34('the first value larger than 8', { ...from(0, 4, 'out'), ...from(5, 7, 'sel'), 8: 'hit' }, [{ n: 'last', i: 7, c: 'p2' }])] },
     { ask: { q: 'We have a helper that finds the first value that is at least x. Which x makes it stop at the first value larger than 8?', right: '9', wrong: ['8', '7'] },
       note: 'All values are whole numbers, and none lies between 8 and 9. So "larger than 8" and "at least 9" mean the same. The 9 does not have to be in the array. One helper, called with 8 and with 9, finds both ends.', panels: [table('the same helper, two questions', [4, 5, 6, 7, 8, 'end'], [['value', [7, 8, 8, 8, 10, '']], ['≥ 8?', ['no', 'yes', 'yes', 'yes', 'yes', 'yes'], { 1: 'hit' }], ['≥ 9?', ['no', 'no', 'no', 'no', 'yes', 'yes'], { 4: 'hit' }]])] },
     { ask: { q: 'Example 2: the target 6 is missing. The helper runs with x = 6 and with x = 7. Where does it stop?', right: 'Both times at index 1', wrong: ['At index 1 and at index 3', 'Both times at the end'], show: [A('the target is 6', M34.concat(['end']))] },

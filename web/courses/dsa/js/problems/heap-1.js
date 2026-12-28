@@ -323,7 +323,7 @@ DSA.problem({
   call: (f, d) => f(d.heights, d.bricks, d.ladders),
   presets: [{ heights: [4, 2, 7, 6, 9, 14, 12], bricks: 5, ladders: 1 }, { heights: [1, 5, 6, 12, 13, 20], bricks: 6, ladders: 2 }, { heights: [3, 9, 4, 6], bricks: 2, ladders: 0 }],
   gen: () => ({ heights: R(1 + rnd(8), 1, 9), bricks: rnd(9), ladders: rnd(3) }),
-  tests: [[{ heights: [4, 2, 7, 6, 9, 14, 12], bricks: 5, ladders: 1 }, 4], [{ heights: [4, 12, 2, 7, 3, 18, 20, 3, 19], bricks: 10, ladders: 2 }, 7], [{ heights: [14, 3, 19, 3], bricks: 17, ladders: 0 }, 3], [{ heights: [5], bricks: 0, ladders: 0 }, 0], [{ heights: [1, 2], bricks: 0, ladders: 0 }, 0]],
+  tests: [[{ heights: [4, 2, 7, 6, 9, 14, 12], bricks: 5, ladders: 1 }, 4], [{ heights: [4, 12, 2, 7, 3, 18, 20, 3, 19], bricks: 10, ladders: 2 }, 7], [{ heights: [14, 3, 19, 3], bricks: 17, ladders: 0 }, 3], [{ heights: [1, 6, 7, 11], bricks: 5, ladders: 1 }, 3], [{ heights: [5], bricks: 0, ladders: 0 }, 0], [{ heights: [1, 2], bricks: 0, ladders: 0 }, 0]],
   // Independent: at every climb try both choices, bricks and a ladder, and keep the better result.
   brute: d => { const h = d.heights, go = (i, b, l) => { if (i === h.length - 1) return i; const c = h[i + 1] - h[i]; if (c <= 0) return go(i + 1, b, l); let best = i; if (b >= c) best = Math.max(best, go(i + 1, b - c, l)); if (l > 0) best = Math.max(best, go(i + 1, b, l - 1)); return best; }; return go(0, d.bricks, d.ladders); },
   run(d) {
@@ -604,7 +604,7 @@ const samePairs = (got, want, d) => {
   const left = {};
   for (const u of d.nums1) for (const v of d.nums2) left[u + ',' + v] = (left[u + ',' + v] || 0) + 1;
   for (const p of got) { if (!Array.isArray(p) || p.length !== 2 || !left[p.join(',')]) return false; left[p.join(',')]--; }
-  const sums = list => JSON.stringify(list.map(p => p[0] + p[1]).sort(byNum));
+  const sums = list => JSON.stringify(list.map(p => p[0] + p[1]));   // the task asks for the smallest sum first
   return sums(got) === sums(want);
 };
 DSA.problem({
