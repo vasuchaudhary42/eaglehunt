@@ -227,7 +227,7 @@ DSA.problem({
   key: 'Ask both sides if they found p or q. The node where both say yes is the answer.',
   recap: ['Empty place: return nothing.', 'Node is p or q: return it.', 'Ask the left and the right side: each returns what it found.', 'Both found something: this node is the answer. Only one: pass its result up.'],
   cx: 'O(n) time: each node is visited at most once. O(h) space for the call stack, where h is the height of the tree.',
-  traps: ['Testing the node after its children. If q is below p, the report of q then passes p on the way up. In example 2, p = 5 and q = 4 give 4 and not 5.', 'Ending with return L and not L || R. A report from the right side is lost. The root returns null when p and q are both on its right.', 'Using this when p or q may be missing. Then one found node is returned as if it were the answer.'],
+  traps: ['Passing up the report of a child before testing the node itself. If q is below p, the report of q then passes p on the way up. In example 2, p = 5 and q = 4 give 4 and not 5.', 'Ending with return L and not L || R. A report from the right side is lost. The root returns null when p and q are both on its right.', 'Using this when p or q may be missing. Then one found node is returned as if it were the answer.'],
   follow: 'What if p or q may be missing? Then never stop early. Visit both sides first and count how many of p and q were found; p and q still report themselves. Accept the answer only when the count is 2. A chain of 100,000 nodes overflows the call stack in plain Node; a stack of your own avoids that.',
 });
 
@@ -425,7 +425,7 @@ DSA.problem({
       cur = i;
       if (prev !== null) {
         const diff = v - prev, nb = Math.min(best, diff);
-        const ask = asked++ < 4 ? { ask: { q: `Now at ${v}. prev = ${prev} and best = ${inf(best)}. What is best after this line?`, right: String(inf(nb)), wrong: others(inf(nb), [inf(best), diff, nb + 1, v]) } } : {};
+        const ask = asked++ < 4 ? { ask: { q: `Now at ${v}. prev = ${prev} and best = ${inf(best)}. What is best after the update?`, right: String(inf(nb)), wrong: others(inf(nb), [inf(best), diff, nb + 1, v]) } } : {};
         const better = diff < best; if (better) pair = [prevAt, i]; best = nb;
         s(6, `${v} − ${prev} = ${diff}. ${better ? `That is smaller than before, so best = ${best}.` : `That is not smaller than ${best}, so best stays ${best}.`}`, show(), vars(), ask);
       }

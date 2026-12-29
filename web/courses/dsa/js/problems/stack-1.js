@@ -190,7 +190,7 @@ DSA.problem({
         const wrong = [...new Set([inner.repeat(k), prev + inner, inner, done + (inner || 'a')])].filter(w => w !== done).slice(0, 2).map(qt);
         s(10, `The group closes. Pop the top: ${prev ? 'the text before it was ' + qt(prev) : 'no text was before it'}, and its count is ${k}.`, show(i), vars().concat([['prev', qt(prev)], ['k', k]]));
         cur = done;
-        s(11, `Repeat ${qt(inner)} ${k} time${k === 1 ? '' : 's'}${prev ? ' and put it after ' + qt(prev) : ''}. cur is now ${qt(cur)}.`, show(i), vars().concat([['prev', qt(prev)], ['k', k]]), done.length <= 22 && shut++ ? { ask: { q: `cur is ${qt(inner)}. The popped text is ${qt(prev)} and the count is ${k}. What is cur after this line?`, right: qt(done), wrong } } : {});
+        s(11, `Repeat ${qt(inner)} ${k} time${k === 1 ? '' : 's'}${prev ? ' and put it after ' + qt(prev) : ''}. cur is now ${qt(cur)}.`, show(i), vars().concat([['prev', qt(prev)], ['k', k]]), done.length <= 22 && shut++ ? { ask: { q: `cur is ${qt(inner)}. The popped text is ${qt(prev)} and the count is ${k}. What is cur after the update?`, right: qt(done), wrong } } : {});
       } else {
         cur += c;
         s(12, `"${c}" is a letter. Add it to cur: ${qt(cur)}.`, show(i), vars());

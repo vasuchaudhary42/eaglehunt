@@ -321,7 +321,7 @@ DSA.problem({
   recap: ['Empty place: depth 0.', 'Ask both children: how deep are you?', 'Return 1 plus the larger answer: the 1 is the node itself.'],
   cx: 'O(n) time: each node is visited once and gets a fixed amount of work. O(h) space for the call stack, where h is the height of the tree.',
   traps: ['Returning 1 for a missing node. Every answer is then too big by 1.', 'Adding L and R. The path goes down one side only, so take the larger one.', 'Writing max(depth(left), depth(right)) and forgetting the + 1 for the node itself.'],
-  follow: 'Counting levels with a queue gives the same answer without recursion. Minimum Depth (111) looks alike, but there a missing child must not count as a leaf.',
+  follow: 'Counting levels with a queue gives the same answer without recursion. A tree that is one chain of 10,000 nodes can overflow the call stack in plain Node, and the queue avoids that. Minimum Depth (111) looks alike, but there a missing child must not count as a leaf.',
   fn: 'maxDepth',
   code: [
     'function maxDepth(root) {',

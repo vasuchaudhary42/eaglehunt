@@ -17,7 +17,7 @@ DSA.think(173, [
 ]);
 DSA.think(230, [
   { at: 0, q: 'The k-th smallest node has k - 1 smaller values. Where in the tree can they stand?', right: 'In its left subtree and also outside it', wrong: ['Only in its left subtree', 'Only on the levels below it'], why: 'A node in a right part is larger than the node it hangs under, and larger than the left part of that node. So the size of the left subtree alone does not give the rank.' },
-  { at: 7, q: 'Suppose the popped node has no right child, so cur becomes null. How does the walk find the next value?', right: 'It pops the nearest node above that is still waiting', wrong: ['It starts again from the root and skips the counted nodes', 'It stops, because cur is null'], why: 'The loop runs while cur or the stack has something. A node waits on the stack until its whole left part is finished.' },
+  { at: 7, q: 'Several nodes can wait on the stack. Why is the one on top always the smallest of them?', right: 'The walk pushes a node, then goes left', wrong: ['The stack is sorted again after each push', 'The top is always a leaf, and leaves are small'], why: 'So a node that is pushed later lies on the left side of every node that is already waiting, and is smaller than all of them.' },
   { at: 'end', q: 'A developer writes k-- === 0 and not --k === 0. What does the tree [2, 1, 3] return for k = 1?', right: '2', wrong: ['1', '3'], why: 'k-- hands the old value to the test, so the walk stops one node late. With k = 3 it finds nothing and returns undefined.', proof: { swap: ['--k === 0', 'k-- === 0'], run: f => f(DSA.tree.from([2, 1, 3]), 1), gives: 2 } },
 ]);
 DSA.think(235, [
@@ -27,7 +27,7 @@ DSA.think(235, [
 ]);
 DSA.think(236, [
   { at: 0, q: 'A child returns a node. How does the parent know if it is only p or already the final answer?', right: 'It need not know: it treats both the same', wrong: ['It compares the returned node with p and with q', 'It checks if the returned node is a leaf'], why: 'If the other side returns null, the report goes up unchanged. One rule for both cases is what keeps this code so short.' },
-  { at: 5, q: 'Both sides returned a node. Why can no lower node be the answer?', right: 'No lower node has both of them below it', wrong: ['The lower nodes have not been visited yet', 'The two sides always return the same node'], why: 'p is on one side and q is on the other. Going one step down to either side always loses one of them.' },
+  { at: 5, q: 'Suppose both sides of a node returned a node. Why can no lower node be the answer?', right: 'No lower node has both of them below it', wrong: ['The lower nodes have not been visited yet', 'The two sides always return the same node'], why: 'p is on one side and q is on the other. Going one step down to either side always loses one of them.' },
   { at: 'end', q: 'The test if (L && R) becomes if (L || R). What is returned for the tree [1, 2, 3, 4, 5] with p = 4 and q = 5?', right: 'Node 1', wrong: ['Node 2', 'Node 4'], why: 'Now each node above a hit returns itself, up to the root. With only one hit, a node must pass on the report and not its own name.', proof: { swap: ['L && R', 'L || R'], run: f => { const t = DSA.tree.from([1, 2, 3, 4, 5]); return f(t, t.left.left, t.left.right).val; }, gives: 1 } },
 ]);
 DSA.think(530, [

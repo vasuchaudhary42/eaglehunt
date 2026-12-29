@@ -236,7 +236,7 @@ ALG.push({ id: 'rooms', topic: 'intervals', name: 'Meeting rooms by event sweep'
   run(d) { const iv = d.iv, F = [], s = rec(F), ev = []; for (const [a, b] of iv) ev.push([a, 1], [b, -1]); ev.sort((x, y) => x[0] - y[0] || x[1] - y[1]); let cur = 0, best = 0; const lo = Math.min(...iv.map(x => x[0])), hi = Math.max(...iv.map(x => x[1]));
     const show = (k, t) => [TM('meetings', iv.map(x => ({ a: x[0], b: x[1], c: t !== undefined && x[0] <= t && t < x[1] ? 'on' : '', lab: `[${x[0]}, ${x[1]})` })), lo, hi, t), L('events (time, +1 start / −1 end)', ev.map(([tt, dd], i) => `${i === k ? "▶ " : ""}(${tt}, ${dd > 0 ? "+1" : "−1"})`))];
     const rooms = n => `${n} room${n === 1 ? "" : "s"}`;
-    s(4, 'Each meeting becomes +1 at its start and −1 at its end. Sort by time, and put ends before starts at the same time: a meeting that ends at 10 frees its room for one that starts at 10.', show(-1), [['events', ev.length]]);
+    s(4, 'Each meeting becomes +1 at its start and −1 at its end. Sort by time, and put ends before starts at the same time: a meeting that ends frees its room for one that starts at that moment.', show(-1), [['events', ev.length]]);
     ev.forEach(([t, dd], k) => { const was = best; cur += dd; best = Math.max(best, cur);
       const ask = dd > 0 && k ? { ask: { q: `Time ${t}: a meeting starts while ${cur - 1} ${cur === 2 ? "is" : "are"} running. The highest count so far is ${was}. Does it change?`, right: best > was ? `Yes: it becomes ${best}` : `No: it stays ${was}`, wrong: [best > was ? `No: it stays ${was}` : `Yes: it becomes ${was + 1}`] } } : {};
       s(6, dd > 0 ? `Time ${t}: a meeting starts, so ${rooms(cur)} in use. ${best > was ? `That is the highest count so far: best = ${best}` : `best stays ${best}, because a room was free`}.` : `Time ${t}: a meeting ends and frees its room. ${rooms(cur)} still in use; best stays ${best}.`, show(k, t), [['time', t], ['cur', cur], ['best', best]], ask); });
@@ -376,7 +376,7 @@ ALG.push({ id: 'diam', topic: 'tree', name: 'Diameter: return one thing, update 
       s(4, `Visit node ${v}. ${leaf ? 'It has no children, so both sides have height 0.' : 'Its two sides must report their heights first.'}`, show(i), [['best', best]]); const l = h(tr.nodes[i].l), r = h(tr.nodes[i].r), old = best;
       if (l + r > best) { best = l + r; bestAt = i; }
       const wrong = [...new Set([l + r + 1, old, Math.max(l, r), best + 2])].filter(x => x !== best).slice(0, 2).map(String);
-      s(6, `Node ${v} has left height ${l} and right height ${r}. The path that bends here has ${l} + ${r} = ${l + r} edges. ${best > old ? `That beats ${old}, so best = ${best}.` : `best stays ${best}.`}`, show(i), [['L', l], ['R', r], ['best', best]], leaf ? {} : { ask: { q: `Node ${v} has left height ${l} and right height ${r}. best is ${old}. What is best after this line?`, right: String(best), wrong } });
+      s(6, `Node ${v} has left height ${l} and right height ${r}. The path that bends here has ${l} + ${r} = ${l + r} edges. ${best > old ? `That beats ${old}, so best = ${best}.` : `best stays ${best}.`}`, show(i), [['L', l], ['R', r], ['best', best]], leaf ? {} : { ask: { q: `Node ${v} has left height ${l} and right height ${r}. best is ${old}. What is best after the update?`, right: String(best), wrong } });
       H[i] = 1 + Math.max(l, r);
       s(7, `Node ${v} returns 1 + max(${l}, ${r}) = ${H[i]}. ${i === tr.root ? 'It has no parent, so nobody uses this height. The answer is in best.' : 'A path through its parent can use only one side, so the larger height counts.'}`, show(i), [['L', l], ['R', r], ['best', best]]); return H[i]; };
     h(tr.root); s(10, `Return best = ${best}. The longest path has ${best} edge${best === 1 ? '' : 's'}. Each node was visited once, so the work is O(n).`, show(-1), [['best', best]], { end: true }); F.res = best; return F; },
@@ -952,7 +952,7 @@ push({ topic: 'tree', si: 3, id: 'lca', name: 'Lowest common ancestor (return-va
     const nm = i => i < 0 ? 'null' : `node ${tr.nodes[i].v}`;
     s(1, `p is ${nm(P)} and q is ${nm(Q)} (orange). Every call reports what it found in its subtree: p, q, or the node where they meet. It reports null if it found nothing.`, show(-1), [['p', tr.nodes[P].v], ['q', tr.nodes[Q].v]]);
     const go = i => { if (i < 0) return -1; const n = tr.nodes[i], v = n.v;
-      if (i === P || i === Q) { ret[i] = i; s(2, `This is ${i === P ? 'p' : 'q'}, node ${v}. Return it at once. If the other node is below it, node ${v} is the answer anyway, so nothing below must be searched.`, show(i), [['root', v]]); return i; }
+      if (i === P || i === Q) { ret[i] = i; s(2, `This is ${i === P ? 'p' : 'q'}, node ${v}. Return it at once. If the other node is below it, node ${v} is the answer anyway, so there is no need to search below it.`, show(i), [['root', v]]); return i; }
       const leaf = n.l < 0 && n.r < 0;
       if (!leaf) s(2, `Node ${v} is not p and not q. Ask its left side and then its right side what they found.`, show(i), [['root', v]]);
       const l = go(n.l), r = go(n.r), vars = [['root', v], ['L', l < 0 ? 'null' : tr.nodes[l].v], ['R', r < 0 ? 'null' : tr.nodes[r].v]], one = l >= 0 ? l : r;

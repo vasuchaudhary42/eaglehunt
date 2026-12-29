@@ -12,7 +12,7 @@ DSA.think(101, [
 ]);
 DSA.think(104, [
   { at: 0, q: 'What must a call know about the nodes above it?', right: 'Nothing: it measures only its own subtree', wrong: ['Its own level, counted down from the root', 'The largest depth found so far'], why: 'So the same function works for every node. Each parent adds 1 to the answer from below. Passing the level down is another method.' },
-  { at: 5, q: 'Before a node can run this line, what must be finished?', right: 'Both of its subtrees, down to the leaves', wrong: ['Only its two children, not the nodes below them', 'All nodes on the levels above it'], why: 'The numbers are made on the way back up. The leaves finish first and the root finishes last. This order is called postorder.' },
+  { at: 5, q: 'Before a node can return 1 + max(L, R), what must be finished?', right: 'Both of its subtrees, down to the leaves', wrong: ['Only its two children, not the nodes below them', 'All nodes on the levels above it'], why: 'The numbers are made on the way back up. Each node finishes after everything below it, so the root finishes last. This order is called postorder.' },
   { at: 'end', q: 'A developer changes max to min to get the shortest way to a leaf. What does the tree [1, null, 2] return?', right: '1, but the only leaf is on level 2', wrong: ['2, which is the right answer', '0, because one child is missing'], why: 'The missing left child gives 0 and wins the min. But an empty place is not a leaf, so the shortest way needs an extra case.', proof: { swap: ['Math.max(L, R)', 'Math.min(L, R)'], run: f => f(DSA.tree.from([1, null, 2])), gives: 1 } },
 ]);
 DSA.think(108, [

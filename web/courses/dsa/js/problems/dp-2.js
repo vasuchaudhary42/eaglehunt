@@ -235,7 +235,7 @@ DSA.problem({
   key: 'Choosing signs is the same as choosing which numbers are positive.',
   recap: ['Work out the sum of the positive numbers: total plus target, divided by 2.', 'Not a whole number, or the target is out of reach: return 0.', 'Count the ways to reach this sum: sum 0 has 1 way.', 'For each number, go from large sums to small ones: add the ways of "sum minus this number".'],
   cx: 'O(n × need) time: each number walks once over the sums up to need. O(need) space: one row for all numbers.',
-  traps: ['Skipping the checks. When total + target is odd, need is not whole, and new Array stops with an error. A target far below −total makes the length negative.', 'Walking s upwards, which uses the same number more than once.', 'Skipping zeros, or stopping the inner loop before s reaches x. A zero must double every count, because +0 and −0 are two different ways.'],
+  traps: ['Skipping the checks. When total + target is odd, need is not whole, and new Array stops with an error. A target far below −total makes the length negative.', 'Walking s upwards, which uses the same number more than once.', 'Skipping zeros. A zero must double every count, because +0 and −0 are two different ways.', 'Stopping the inner loop before s reaches x. The pick of x alone is then lost: [1] with target 1 gives 0.'],
   follow: 'The direct way tries both signs with recursion and a memo on index and sum so far. It is easier to explain but its table is larger.',
   fn: 'findTargetSumWays',
   code: [

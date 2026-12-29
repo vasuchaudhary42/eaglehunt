@@ -443,7 +443,7 @@ DSA.lesson(7, {
   say: [
     'I take the last digit with modulo 10 and push it onto the result: times 10, plus the digit.',
     'The push can go over the 32-bit limit, so I test before it. I compare the result with the limit minus the digit, divided by 10.',
-    'That way no number above the limit is ever built. If the digit does not fit, I return 0.',
+    'That way no push builds a number above the limit. If the digit does not fit, I return 0.',
     'I work without the sign and put it back at the end. It takes one round per digit, at most 10, and O(1) space.',
   ],
 });

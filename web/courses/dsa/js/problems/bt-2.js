@@ -256,7 +256,7 @@ DSA.problem({
     '  const dfs = (r, c, k) => {',
     '    if (k === word.length) return true;                 // every letter has a cell',
     '    if (r < 0 || c < 0 || r >= rows || c >= cols) return false;',
-    '    if (board[r][c] !== word[k]) return false;          // wrong letter, or already used',
+    '    if (board[r][c] !== word[k]) return false;          // not the next letter',
     "    board[r][c] = '#';                                  // mark: used on this path",
     '    const found = dfs(r + 1, c, k + 1) || dfs(r - 1, c, k + 1) ||',
     '                  dfs(r, c + 1, k + 1) || dfs(r, c - 1, k + 1);',

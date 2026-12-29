@@ -470,7 +470,7 @@ DSA.problem({
     ],
   },
   ask: 'In a sorted array every value appears exactly twice, except one value that appears once. Find that single value in O(log n) time and O(1) space.',
-  signals: ['Sorted input, pairs, and a required O(log n). XOR over everything would be O(n).', 'One odd item shifts the pattern of everything after it.'],
+  signals: ['Sorted input, pairs, and a required O(log n). XOR over everything would be O(n).', 'The single value shifts the pattern of everything after it.'],
   hints: ['Before the single value, at which indexes does each pair start: even or odd? And after it?', 'Before the single value, a pair starts at an even index. After it, every pair is shifted by one and starts at an odd index.', 'Binary search with mid made even. If nums[mid] equals nums[mid + 1], the single value is further right: lo = mid + 2. Otherwise hi = mid.'],
   idea: 'Left of the single value, pairs sit at indexes (0, 1), (2, 3) and so on. The single value shifts every later pair by one. So take an even index and its right neighbour. If they are equal, no pair has shifted yet, and the single value is further right. If they differ, the single value is at this index or before it.',
   steps: ['Set lo = 0 and hi = the last index.', 'Take mid. If it is odd, subtract 1 so that it is even.', 'If nums[mid] equals nums[mid + 1], the pairs are still in step: lo = mid + 2.', 'Otherwise the single value is at mid or left of it: hi = mid.', 'When lo equals hi, return nums[lo].'],

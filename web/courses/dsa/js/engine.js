@@ -50,13 +50,15 @@ const DSA = {
   visit(F, line, n = 1) { const at = F.map((f, k) => k > 0 && f.line === line ? k : -1).filter(k => k > 0); return at.length ? at[Math.min(n, at.length) - 1] : -1; },
   // Every question of one run: frame index -> list. All developer questions, and at most three "what happens
   // next" questions of the frames, each with a different kind of answer, so the same one is not asked ten times.
+  // On one step "what happens" comes before "why", so the reason does not give the answer away. Only the opening
+  // question (at: 0) stays first.
   questions(num, F) {
     const out = {}, add = (i, q) => (out[i] = out[i] || []).push(q), kinds = new Set(), last = F.length - 1;
     for (const t of DSA.thinks[num] || []) { const i = t.at === 0 ? Math.min(1, last) : t.at === 'end' ? last : DSA.visit(F, t.at, t.visit); if (i > 0) add(i, t); }
     F.forEach((f, i) => {
       if (!i || !f.ask) return;
       const right = f.ask.right !== undefined ? f.ask.right : f.ask.opts[f.ask.ans], kind = String(right).replace(/"[^"]*"|[-−]?\d+/g, '#');
-      if (kinds.size < 3 && !kinds.has(kind)) { kinds.add(kind); add(i, f.ask); }
+      if (kinds.size < 3 && !kinds.has(kind)) { kinds.add(kind); const l = out[i] = out[i] || []; l.splice(l.filter(q => q.at === 0).length, 0, f.ask); }
     });
     return out;
   },

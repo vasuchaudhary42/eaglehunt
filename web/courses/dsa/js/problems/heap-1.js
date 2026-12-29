@@ -428,7 +428,7 @@ DSA.problem({
       }
       if (heap.size === k) {
         const score = sum * b[i], better = score > best, self = dropped.has(i);
-        const ask = p < 5 ? { ask: { q: `sum is ${sum} and nums2 of index ${i} is ${b[i]}. best is ${best}. What is best after this line?`, right: String(Math.max(best, score)), wrong: others(String(Math.max(best, score)), [String(better ? best : score), String(sum + b[i]), String(best + score)], String(Math.max(best, score) + 1)) } } : {};
+        const ask = p < 5 ? { ask: { q: `sum is ${sum} and nums2 of index ${i} is ${b[i]}. best is ${best}. What is best after the update?`, right: String(Math.max(best, score)), wrong: others(String(Math.max(best, score)), [String(better ? best : score), String(sum + b[i]), String(best + score)], String(Math.max(best, score) + 1)) } } : {};
         if (better) best = score;
         s(lineOf(C, 'best = Math.max'), `The heap holds exactly ${k}. ${self ? `Index ${i} itself was popped, so the real minimum is at least ${b[i]}` : `Score with nums2 = ${b[i]} as the minimum`}: ${sum} × ${b[i]} = ${score}. ${better ? `That beats the old best, so best = ${best}.` : `Not above best = ${best}.`}`, show(), vars([['score', score]]), ask);
       } else s(lineOf(C, 'best = Math.max'), `The heap holds ${plural(heap.size, 'value')}, fewer than k = ${k}. No score yet.`, show(), vars());

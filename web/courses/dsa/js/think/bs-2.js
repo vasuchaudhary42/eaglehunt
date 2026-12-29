@@ -32,7 +32,7 @@ DSA.think(540, [
 ]);
 DSA.think(875, [
   { at: 0, q: 'Why is there no need to try a speed above the largest pile?', right: 'Koko eats from one pile per hour, so more speed saves nothing', wrong: ['A higher speed can need more hours', 'At that speed, all piles are finished in one hour'], why: 'At the speed of the largest pile, every pile takes exactly one hour. If h is smaller than the number of piles, no speed can help.' },
-  { at: 5, q: 'Suppose speed 11 needs 5 hours, and 6 are allowed. What should happen now?', right: 'Keep 11 as a candidate and try slower speeds', wrong: ['Return 11, because it is fast enough', 'Drop 11, because the hours must be exactly 6'], why: 'The hours fall in jumps, so the best speed may not use all of them. That is why the test is "at most h" and not "equal to h".' },
+  { at: 5, q: 'Suppose speed 11 needs 5 hours, and 6 are allowed. The code sets hi = 11 and not 10. Why?', right: 'All slower speeds may fail, and then 11 is the answer', wrong: ['11 is one of the piles, and the answer must be a pile', 'The hours must be exactly 6, so 11 has to be tested again'], why: 'The hours fall in jumps, so the best speed may not use all of them. That is why the test is "at most h" and not "equal to h".' },
   { at: 'end', q: 'Someone uses Math.floor in place of Math.ceil. What is returned for one pile of 3 and h = 1?', right: '2', wrong: ['3', '1'], why: 'Speed 2 leaves one banana, and it costs a second hour. In Java or C++, dividing two integers rounds down in the same way without any warning.', proof: { swap: ['Math.ceil(p / speed)', 'Math.floor(p / speed)'], run: f => f([3], 1), gives: 2 } },
 ]);
 DSA.think(1011, [

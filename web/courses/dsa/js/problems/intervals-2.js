@@ -45,7 +45,7 @@ DSA.problem({
   key: 'Count how many meetings run at the same time. The highest count is the number of rooms.',
   recap: ['Make two events per meeting: +1 at the start, −1 at the end.', 'Sort by time: at the same time, the end comes first, because that room is free again.', 'Walk through the events: keep a running sum.', 'Keep the highest sum: that is the answer.'],
   cx: 'O(n log n) time for the sort of 2n events, then one pass. O(n) space for the events.',
-  traps: ['Putting a start before an end at the same time. Then [5, 10] and [10, 15] seem to need two rooms.', 'Sorting by start and comparing only neighbours. For [1, 9], [2, 3], [4, 8], [5, 6] this gives 2, because [1, 9] is forgotten after [2, 3]. Between 5 and 6 three meetings run.'],
+  traps: ['Putting a start before an end at the same time. Then [5, 10] and [10, 15] seem to need two rooms.', 'Sorting by start and counting the longest run of neighbours that overlap. For [1, 9], [2, 3], [4, 8], [5, 6] this gives 2, because [1, 9] is forgotten after [2, 3]. Between 5 and 6 three meetings run.'],
   follow: 'The other well-known answer sorts by start and keeps a min-heap of end times. If the earliest end is not after the new start, reuse that room. Both are O(n log n).',
 });
 DSA.problem({

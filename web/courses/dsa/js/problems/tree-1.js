@@ -264,7 +264,7 @@ DSA.problem({
       const through = v + L + R, old = best;
       if (through > best) { best = through; bestAt = i; }
       const wrong = [...new Set([v + Math.max(L, R), old, through].concat(best < 0 ? [0] : [], [through + 1]).filter(x => x !== best && x !== -Infinity).map(String))].slice(0, 2);
-      const ask = n.l >= 0 || n.r >= 0 || i === tr.root ? { ask: { q: `At ${nm(i)}: the value is ${v}, L = ${L} and R = ${R}. best is ${inf(old)}. What is best after this line?`, right: String(best), wrong } } : {};
+      const ask = n.l >= 0 || n.r >= 0 || i === tr.root ? { ask: { q: `At ${nm(i)}: the value is ${v}, L = ${L} and R = ${R}. best is ${inf(old)}. What is best after the update?`, right: String(best), wrong } } : {};
       s(7, `The path that bends at ${nm(i)} has the sum ${v} + ${L} + ${R} = ${through}. ${through > old ? `That beats ${inf(old)}, so best = ${through}.` : `That does not beat ${old}, so best stays ${best}.`}`, show(i), [['L', L], ['R', R], ['best', inf(best)]], ask);
       G[i] = v + Math.max(L, R);
       s(8, `Return ${v} + max(${L}, ${R}) = ${G[i]}. ${i === tr.root ? 'The root has no parent, so nobody uses this value.' : L && R ? 'A parent can continue one side only, so the smaller side is dropped.' : 'This is the best path a parent can continue through this node.'}`, show(i), [['L', L], ['R', R], ['best', inf(best)]]);
