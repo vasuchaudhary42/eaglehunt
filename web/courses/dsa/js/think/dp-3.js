@@ -2,7 +2,7 @@
 (() => {
 DSA.think(10, [
   { at: 0, q: 'What does it mean when dp[i][j] is true?', right: 'The first j pattern characters match all of the first i letters', wrong: ['The first j pattern characters match somewhere in the first i letters', 'Letter number i fits pattern character number j'], why: 'The bottom right cell is then the whole question. The star counts as a pattern character, so it has a column of its own.' },
-  { at: 11, q: 'For "one more letter", the code goes up a row but stays in column j. What does staying allow?', right: 'The star item can take one more letter again', wrong: ['The same letter can be matched a second time', 'The pattern can be read again from its start'], why: 'The cell above has the same two choices again. So one small rule covers any number of copies, with no loop over the count.' },
+  { at: 11, q: 'For "one more letter", the code goes up a row but stays in column j. What does staying allow?', right: 'The star item can take one more letter again', wrong: ['The same letter of s can be matched a second time', 'The pattern can be read again from its start'], why: 'The cell above has the same two choices again. So one small rule covers any number of copies, with no loop over the count.' },
   { at: 'end', q: 'For "one more letter", someone reads the diagonal cell dp[i − 1][j − 1]. What does "a" with pattern "a*" return?', right: 'false: the item "a*" is cut in half', wrong: ['true: the letter still fits', 'true: the star takes no letters'], why: 'The item "a*" fills two columns. One step to the left asks whether "a" matches the empty string, and it does not.', proof: { swap: ['fits && dp[i - 1][j])', 'fits && dp[i - 1][j - 1])'], run: f => f('a', 'a*'), gives: false } },
 ]);
 DSA.think(62, [

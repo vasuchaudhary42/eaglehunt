@@ -57,7 +57,7 @@ DSA.problem({
   ask: 'Return the length of the longest strictly increasing subsequence of an array. A subsequence keeps the original order but may skip values.',
   signals: ['The words "longest increasing subsequence", or a chain where each item must be bigger than the one before.', 'They ask for better than O(n²), which points at binary search.'],
   hints: ['Suppose you have two increasing subsequences of the same length. Which one is easier to extend later?', 'The one that ends in the smaller value. So for each length, only the smallest possible last value matters.', 'Keep tails, where tails[k] is the smallest last value for length k + 1. For each x, binary search the first tail that is not below x and put x there.'],
-  idea: 'tails[k] holds the smallest value that can end an increasing subsequence of length k + 1. A smaller end can only help later values. The list stays sorted, so binary search finds the first end that is not smaller than x. The end just before that place is smaller than x, so x can follow it. That is why x is a true end for this length.',
+  idea: 'tails[k] holds the smallest value that can end an increasing subsequence of length k + 1. A smaller end can only help later values, so one end per length is enough. The list is sorted: cut off the last value, and a shorter subsequence with a smaller end is left. So binary search finds the first end that is not smaller than x. The end just before it is smaller, so x can follow it. A longer subsequence cannot end with x, because no end from this place on is smaller than x.',
   steps: ['Start with an empty list called tails.', 'For each value x, binary search for the first index lo where tails[lo] is not smaller than x.', 'Write x at tails[lo]. If lo is the size of tails, this makes the list one longer.', 'Return the size of tails.'],
   key: 'For each length, remember the smallest value that can end such a sequence.',
   recap: ['Keep a sorted list of ends: place 0 is for length 1, place 1 for length 2.', 'For each value: binary search the first end that is not smaller.', 'Replace that end: a smaller end is better for later values.', 'No such end: add the value, so the longest length grows. Return the size of the list.'],
@@ -88,13 +88,13 @@ DSA.problem({
   },
   ask: 'Each stair has a cost that you pay when you step on it. From a stair you climb one or two stairs. You may start on stair 0 or stair 1. Return the smallest total cost to get past the last stair.',
   signals: ['At each position you choose between two short moves, and you want the cheapest total.', 'The best cost at one place depends only on the two places just before it.'],
-  hints: ['From which stairs can you arrive at stair i in one move?', 'Only from stair i − 1 or stair i − 2. You pay the cost of the stair you leave, so compare those two totals.', 'Keep the cheapest cost to reach the last two stairs. For each next stair, take the smaller of "one below plus its cost" and "two below plus its cost".'],
-  idea: 'Every way to reach stair i comes from stair i − 1 or stair i − 2. If the cheapest costs for those two are known, the cheapest for i is the smaller of the two totals. Stairs 0 and 1 are free starts, so the chain has a base.',
-  steps: ['Let prev2 and prev1 be the cheapest cost to stand on the two stairs below. Both start at 0.', 'For i from 2 to n, compute prev1 + cost[i − 1] and prev2 + cost[i − 2].', 'The smaller one is the cheapest cost to reach i.', 'Shift: prev2 takes prev1, and prev1 takes the new value.', 'After i = n, prev1 is the answer. Position n is the top.'],
+  hints: ['From which stairs can you arrive at stair i in one move?', 'Only from stair i − 1 or stair i − 2. Each stair is paid once, so you may pay it when you leave it. Compare those two totals.', 'Keep the cheapest cost to reach the last two stairs. For each next stair, take the smaller of "one below plus its cost" and "two below plus its cost".'],
+  idea: 'Each stair you use is paid once, so we may pay it when we leave it. Then standing on stair 0 or stair 1 has cost nothing yet. The last move to place i starts on stair i − 1 or stair i − 2. What comes later costs the same, however you came there. So only the cheapest way to each of these two stairs matters, and the smaller total is the best for i.',
+  steps: ['Let prev2 and prev1 be the cheapest cost to arrive on the two stairs below, without their own price. Both start at 0.', 'For i from 2 to n, compute prev1 + cost[i − 1] and prev2 + cost[i − 2].', 'The smaller one is the cheapest cost to reach i.', 'Shift: prev2 takes prev1, and prev1 takes the new value.', 'After i = n, prev1 is the answer. Position n is the top.'],
   key: 'You reach a stair from one or two below. Take the cheaper way.',
-  recap: ['Start: standing on stair 0 or stair 1 costs nothing.', 'Each next stair: compare "one below plus its cost" with "two below plus its cost".', 'Take the smaller one: then shift the two numbers.', 'Go one past the last stair: that is the top.'],
+  recap: ['Start on stair 0 or stair 1: nothing is paid yet, because a stair is paid when you leave it.', 'Each next stair: compare "one below plus its cost" with "two below plus its cost".', 'Take the smaller one: then shift the two numbers.', 'Go one past the last stair: that is the top.'],
   cx: 'O(n) time: each stair compares two totals. O(1) space: only the last two costs are kept.',
-  traps: ['Stopping at the last stair. The top is one place after the last index, so the loop must reach i = n.', 'Paying for the stair you land on and also for the stair you leave. Pay once, on leaving.', 'Greedy: always stepping to the cheaper next stair. A cheap stair now can force an expensive one later.'],
+  traps: ['Stopping at the last stair. The top is one place after the last index, so the loop must reach i = n.', 'Paying for the stair you land on and also for the stair you leave. Pay once, on leaving.', 'Greedy: always stepping to the cheaper next stair. With 10, 15, 20 it pays 10 + 15, but starting on the 15 is enough.'],
   follow: 'House Robber (198) is the same shape with max in place of min: take this house plus the best two back, or skip it.',
   fn: 'minCostClimbingStairs',
   code: [
@@ -118,7 +118,7 @@ DSA.problem({
     const c = d.cost, n = c.length, F = [], s = rec(F), reach = new Array(n + 1).fill('');
     let prev2 = 0, prev1 = 0; reach[0] = 0; if (n >= 1) reach[1] = 0;
     const show = (i, from) => (n ? [B('cost of each stair', c, { cls: k => (k === from ? 'on' : k === i - 1 || k === i - 2 ? 'sel' : '') })] : []).concat([A(`cheapest cost to reach each position (${n} = the top)`, reach, { cls: k => (k === i ? 'on' : k === i - 1 || k === i - 2 ? 'sel' : reach[k] !== '' ? 'pre' : ''), ptrs: i >= 0 && i <= n ? [{ n: i === n ? 'top' : 'i', i, c: 'p1' }] : [] })]);
-    s(2, 'You may start on stair 0 or stair 1 for free. So the cheapest cost to stand on each of them is 0.', show(-9, -1), [['prev2', 0], ['prev1', 0]]);
+    s(2, 'You may start on stair 0 or stair 1. The code pays for a stair when you leave it, so arriving on either of them has cost 0.', show(-9, -1), [['prev2', 0], ['prev1', 0]]);
     for (let i = 2; i <= n; i++) {
       const oneStep = prev1 + c[i - 1], twoSteps = prev2 + c[i - 2], name = i === n ? 'the top' : 'stair ' + i;
       s(4, `Reach ${name} from stair ${i - 1}: standing there costs ${prev1}, leaving it costs ${c[i - 1]}. Total ${oneStep}.`, show(i, i - 1), [['i', i], ['prev2', prev2], ['prev1', prev1], ['oneStep', oneStep]]);
@@ -154,13 +154,13 @@ DSA.problem({
   ask: 'Decide whether an array of positive whole numbers can be split into two groups with the same sum. Every number goes into exactly one group.',
   signals: ['Each number is used once or not at all, and a chosen group must hit an exact sum.', 'The target is half of the total, and the sums are small enough for a table.'],
   hints: ['If the two groups have the same sum, what must each sum be? What if the total is odd?', 'Each group adds up to half of the total. So the question is only: can some of the numbers add up to exactly that half?', 'Keep a true or false table over the sums 0 to half. For each number x, walk s from half down to x and mark s if s − x is marked.'],
-  idea: 'One group reaching half of the total leaves the other half for the rest. dp[s] says whether some of the numbers seen so far add up to s. A new number x makes s reachable when s − x was reachable without x.',
+  idea: 'If one group adds up to half of the total, the other numbers make the other half. So look at one group only. dp[s] says whether some of the numbers seen so far add up to s. With a new number x, a group with sum s either leaves x out or takes it. Without x, dp[s] was already true. With x, the other numbers must make s − x. Walking s downwards reads dp[s − x] before x has changed it, so x is used at most once.',
   steps: ['Add up all numbers. If the total is odd, return false.', 'Set half = total / 2. Make dp with half + 1 places, all false, and set dp[0] = true.', 'For each number x, walk s from half down to x.', 'If dp[s − x] is true, set dp[s] to true.', 'Return dp[half].'],
   key: 'Two equal groups means: some numbers add up to half of the total.',
   recap: ['Total is odd: return false.', 'Mark which sums are possible: sum 0 always is.', 'For each number: a sum is possible if "sum minus this number" was possible.', 'Go from large sums to small ones: so each number is used only once.', 'Return the mark for half of the total: true or false.'],
   cx: 'O(n × half) time: each of the n numbers walks once over the sums up to half. O(half) space: one row for all numbers.',
-  traps: ['Walking s upwards. Then dp[s − x] may already include x, and the same number is used twice.', 'Forgetting the odd total check. An odd total divided by 2 is not a whole index.', 'Greedy: giving the next largest number to the smaller group. With 5, 4, 3, 3, 3 it ends with sums 8 and 10, but 5 + 4 equals 3 + 3 + 3.'],
-  follow: 'They may ask for a faster way in practice. Keep the reachable sums as bits of one big number: for each x, do bits |= bits << x.',
+  traps: ['Walking s upwards. Then dp[s − x] may already include x, and the same number is used twice.', 'Forgetting the odd total check. For a total of 3, half is 1.5, and new Array(2.5) stops the program with an error.', 'Greedy: giving the next largest number to the smaller group. With 5, 4, 3, 3, 3 it ends with sums 8 and 10, but 5 + 4 equals 3 + 3 + 3.'],
+  follow: 'They may ask for a faster way in practice. Keep the reachable sums as the bits of one BigInt that starts at 1n. For each x, do bits |= bits << BigInt(x). The answer is the bit at place half.',
   fn: 'canPartition',
   code: [
     'function canPartition(nums) {',
@@ -201,7 +201,7 @@ DSA.problem({
         if (!can && t !== half) continue;
         if (can) dp[t] = true;
         const note = can ? (was ? `dp[${t - x}] is true, so ${t - x} + ${x} = ${t} is reachable. dp[${t}] was already true.` : `dp[${t - x}] is true, so ${t - x} + ${x} = ${t} is reachable. Set dp[${t}] to true.`) : `dp[${t - x}] is false: no group of earlier numbers adds up to ${t - x}, so ${x} cannot complete ${t}. dp[${t}] stays ${was ? 'true' : 'false'}.`;
-        s(9, note, show(xi, t, t - x), [['x', x], ['s', t], ['s − x', t - x]], t === half ? { ask: { q: `x = ${x} and s = ${half}. Can x complete the sum ${half}? Look at dp[${half - x}].`, right: can ? `Yes, dp[${half - x}] is true` : `No, dp[${half - x}] is false`, wrong: [can ? `No, dp[${half - x}] is false` : `Yes, dp[${half - x}] is true`] } } : null);
+        s(9, note, show(xi, t, t - x), [['x', x], ['s', t], ['s − x', t - x]], t === half ? { ask: { q: `x = ${x} and s = ${half}. dp[${half}] is ${was}${x === half ? '' : ` and dp[${half - x}] is ${can}`}. What happens to dp[${half}] in this step?`, right: was ? 'It stays true' : can ? 'It becomes true' : 'It stays false', wrong: [was ? 'It becomes false' : can ? 'It stays false' : 'It becomes true'] } } : null);
       }
     });
     s(12, dp[half] ? `dp[${half}] is true. Some numbers add up to ${half}, and the rest add up to ${half} too. Answer: true.` : `dp[${half}] is false. No group of numbers adds up to ${half}. Answer: false.`, show(a.length, half, half), [['half', half], ['answer', dp[half]]], { end: true });
@@ -230,12 +230,12 @@ DSA.problem({
   ask: 'Put a plus or a minus sign in front of every number of an array, then add everything up. Count the ways to choose the signs so that the result equals the target.',
   signals: ['Every number gets one of two roles, and you count the ways to hit an exact total.', 'The numbers and their sum are small, so a table over sums is possible.'],
   hints: ['Call the sum of the numbers that get a plus P. What is the sum of the numbers that get a minus?', 'It is total − P. So P − (total − P) must equal the target, which fixes P as half of total + target.', 'Count the subsets that add up to that P. Use a table of counts over sums and walk each number from the top sum downwards.'],
-  idea: 'Choosing the signs is the same as choosing which numbers get a plus. Call their sum P. The other numbers add up to total − P and get a minus, so P − (total − P) = target. This gives P = (total + target) / 2. So the answer is the count of subsets with sum P, which is a knapsack count.',
+  idea: 'Choosing the signs is the same as choosing which numbers get a plus. Call their sum P. The other numbers add up to total − P and get a minus, so P − (total − P) = target. This gives P = (total + target) / 2. Each pick of numbers with the sum P is exactly one choice of signs, so count the picks. A pick with sum s either leaves the new number x out, which is the old dp[s], or takes it, which is dp[s − x].',
   steps: ['Add up all numbers to get total.', 'If the target is out of reach or total + target is odd, return 0.', 'Set need = (total + target) / 2. Make dp with need + 1 zeros and set dp[0] = 1.', 'For each number x, walk s from need down to x and add dp[s − x] to dp[s].', 'Return dp[need].'],
   key: 'Choosing signs is the same as choosing which numbers are positive.',
   recap: ['Work out the sum of the positive numbers: total plus target, divided by 2.', 'Not a whole number, or the target is out of reach: return 0.', 'Count the ways to reach this sum: sum 0 has 1 way.', 'For each number, go from large sums to small ones: add the ways of "sum minus this number".'],
   cx: 'O(n × need) time: each number walks once over the sums up to need. O(need) space: one row for all numbers.',
-  traps: ['Skipping the checks. A target outside −total to total, or an odd total + target, has zero ways.', 'Walking s upwards, which uses the same number more than once.', 'Skipping zeros, or stopping the inner loop before s reaches x. A zero must double every count, because +0 and −0 are two different ways.'],
+  traps: ['Skipping the checks. When total + target is odd, need is not whole, and new Array stops with an error. A target far below −total makes the length negative.', 'Walking s upwards, which uses the same number more than once.', 'Skipping zeros, or stopping the inner loop before s reaches x. A zero must double every count, because +0 and −0 are two different ways.'],
   follow: 'The direct way tries both signs with recursion and a memo on index and sum so far. It is easier to explain but its table is larger.',
   fn: 'findTargetSumWays',
   code: [
@@ -253,7 +253,7 @@ DSA.problem({
   ],
   call: (f, d) => f(d.nums, d.target),
   presets: [{ nums: [1, 1, 1, 1, 1], target: 3 }, { nums: [2, 1, 3, 2], target: 2 }, { nums: [1, 2], target: 4 }],
-  gen: () => { const nums = R(1 + Math.floor(Math.random() * 6), 0, 5), t = sum(nums); return { nums, target: Math.floor(Math.random() * (2 * t + 3)) - t - 1 }; },
+  gen: () => { const nums = R(1 + Math.floor(Math.random() * 6), 0, 5), t = sum(nums); return { nums, target: Math.floor(Math.random() * (2 * t + 5)) - t - 2 }; },
   tests: [[{ nums: [1, 1, 1, 1, 1], target: 3 }, 5], [{ nums: [1], target: 1 }, 1], [{ nums: [1], target: 2 }, 0], [{ nums: [0, 0, 1], target: 1 }, 4], [{ nums: [2, 1, 3, 2], target: 2 }, 3], [{ nums: [1, 2], target: -3 }, 1], [{ nums: [1, 2], target: 2 }, 0], [{ nums: [0], target: 0 }, 2]],
   brute: d => { const a = d.nums, go = (i, acc) => (i === a.length ? (acc === d.target ? 1 : 0) : go(i + 1, acc + a[i]) + go(i + 1, acc - a[i])); return go(0, 0); },
   run(d) {
@@ -275,7 +275,7 @@ DSA.problem({
         if (!add && t !== need) continue;
         dp[t] += add;
         const note = x === 0 ? `x is 0, so s − x is s itself. dp[${t}] doubles from ${was} to ${dp[t]}: a zero can get a plus or a minus.` : add ? `${plural(add, 'way')} already ${add === 1 ? 'reaches' : 'reach'} ${t - x}. Adding this ${x} to ${add === 1 ? 'it' : 'each'} gives sum ${t}. dp[${t}] = ${was} + ${add} = ${dp[t]}.` : `dp[${t - x}] is 0: nothing reaches ${t - x} yet, so ${x} adds no way to reach ${t}. dp[${t}] stays ${was}.`;
-        s(8, note, show(xi, t, t - x), [['x', x], ['s', t], ['s − x', t - x], ['dp[s]', dp[t]]], t === need && add ? { ask: { q: `x = ${x} and s = ${need}. dp[${need}] is ${was} and dp[${need - x}] is ${add}. What is dp[${need}] after this step?`, right: String(was + add), wrong: others(was + add, [was, add, was + add + 1, was * add, was + add + 2]) } } : null);
+        s(8, note, show(xi, t, t - x), [['x', x], ['s', t], ['s − x', t - x], ['dp[s]', dp[t]]], t === need && add && (was || xi === a.length - 1) ? { ask: { q: `x = ${x} and s = ${need}. dp[${need}] is ${was} and dp[${need - x}] is ${add}. What is dp[${need}] after this step?`, right: String(was + add), wrong: others(was + add, [was, add, was + add + 1, was * add, was + add + 2]) } } : null);
       }
     });
     s(10, `dp[${need}] = ${dp[need]}. There ${dp[need] === 1 ? 'is 1 way' : `are ${dp[need]} ways`} to choose plus numbers with sum ${need}, so ${plural(dp[need], 'way')} to reach the target ${target}.`, show(a.length, need, need), [['need', need], ['answer', dp[need]]], { end: true });
@@ -304,7 +304,7 @@ DSA.problem({
   ask: 'You have coin values and may use each value as often as you like. Count the different sets of coins that add up to the amount. The order of the coins does not matter.',
   signals: ['Unlimited copies of each item, an exact total, and you count the ways.', 'Order does not matter: 1 + 2 and 2 + 1 are the same way.'],
   hints: ['How can you make sure that 1 + 2 and 2 + 1 are counted as one way and not two?', 'Fix an order for the coins. Finish everything about the first coin before you allow the second, and so on.', 'Let dp[s] be the ways to make s with the coins allowed so far. For each coin c, walk s upwards from c and add dp[s − c] to dp[s].'],
-  idea: 'With the coin loop outside, every way is built in one fixed coin order, so it is counted once. Walking s upwards means dp[s − c] may already contain coin c. That is what lets a coin repeat.',
+  idea: 'dp[s] counts the ways that use only the coins seen so far. For a new coin c, the ways to make s fall into two groups. The ways without c are the old dp[s]. From a way with at least one c, take one c away, and a way to make s − c is left. That way may still contain c, so s walks upwards and dp[s − c] already includes this coin. No set is in both groups and none is missing, so each set is counted once.',
   steps: ['Make dp with amount + 1 zeros and set dp[0] = 1.', 'Take the coins one at a time.', 'For the coin c, walk s from c up to amount and add dp[s − c] to dp[s].', 'Return dp[amount].'],
   key: 'Take one coin type at a time, so each mix is counted only once.',
   recap: ['Amount 0 has 1 way: take nothing.', 'Go through the coins: one coin type in the outer loop.', 'For each amount from small to large: add the ways of "amount minus this coin".', 'Why small to large: the same coin may be used again.'],
@@ -340,7 +340,7 @@ DSA.problem({
         dp[t] += add;
         const again = t - c >= c && add > 0 ? ` dp[${t - c}] was already updated with coin ${c}, so ${c} can repeat.` : '';
         const note = add ? `Put one coin ${c} on top of each way to make ${t - c}: ${plural(add, 'new way')} to make ${t}. dp[${t}] = ${was} + ${add} = ${dp[t]}.${again}` : `dp[${t - c}] is 0: ${t - c} cannot be made, so coin ${c} adds no way to make ${t}. dp[${t}] stays ${was}.`;
-        s(5, note, show(ci, t, t - c), [['c', c], ['s', t], ['s − c', t - c], ['dp[s]', dp[t]]], t === amount ? { ask: { q: `Coin ${c} and s = ${amount}. dp[${amount}] is ${was} and dp[${amount - c}] is ${add}. What is dp[${amount}] after this step?`, right: String(was + add), wrong: others(was + add, [was, add, was + add + 1, was * add, was + add + 2]) } } : null);
+        s(5, note, show(ci, t, t - c), [['c', c], ['s', t], ['s − c', t - c], ['dp[s]', dp[t]]], t === amount && (was || ci === coins.length - 1) ? { ask: { q: `Coin ${c} and s = ${amount}. dp[${amount}] is ${was} and dp[${amount - c}] is ${add}. What is dp[${amount}] after this step?`, right: String(was + add), wrong: others(was + add, [was, add, was + add + 1, was * add, was + add + 2]) } } : null);
       }
     });
     s(7, `dp[${amount}] = ${dp[amount]}. There ${dp[amount] === 1 ? 'is 1 set' : `are ${dp[amount]} sets`} of coins that add up to ${amount}.`, show(coins.length, amount, amount), [['answer', dp[amount]]], { end: true });
@@ -369,12 +369,12 @@ DSA.problem({
   ask: 'Count how many strictly increasing subsequences of an array have the longest possible length. Two subsequences are different when they use different positions, even if the values are equal.',
   signals: ['It is the longest increasing subsequence question, but it asks "how many" and not "how long".', 'A count must travel together with a best value.'],
   hints: ['For the plain length question you keep, for each index, the best length ending there. What else must you keep to count them?', 'Keep a second number per index: how many increasing subsequences of that best length end there.', 'For each i, look at every earlier j with a smaller value. A longer length replaces the count with the count of j. An equal length adds the count of j.'],
-  idea: 'Take a longest subsequence that ends at i and remove its last value. What stays is a longest one that ends at an earlier, smaller j. So the count at i is the sum of the counts of all j that give the best length. A subsequence has only one last place and only one place before it, so none is counted twice.',
+  idea: 'Take a longest subsequence that ends at i and remove its last value. What stays ends at an earlier j with a smaller value. It is a longest one for j, or a longer one there would make the one at i longer too. So the count at i is the sum of the counts of all j that give the best length. A subsequence has only one last place and only one place before it, so none is counted twice.',
   steps: ['Give every index len = 1 and cnt = 1: the value alone.', 'For each i, look at every j before i with nums[j] < nums[i].', 'If len[j] + 1 is larger than len[i], set len[i] to it and copy cnt[j] into cnt[i].', 'If len[j] + 1 equals len[i], add cnt[j] to cnt[i].', 'After the j loop, compare len[i] with best: a larger one restarts the answer at cnt[i], an equal one adds cnt[i].'],
   key: 'For each value, keep the longest length that ends there and in how many ways.',
   recap: ['Start: every value alone has length 1 and 1 way.', 'Look at all smaller values before it: can they make it longer?', 'Longer than before: take the new length and copy the ways.', 'Same length: add the ways.', 'At the end: add up the ways of all values that have the longest length.'],
   cx: 'O(n²) time: each value looks at every value before it. O(n) space: a length and a count for each index.',
-  traps: ['Adding cnt[j] when a longer length is found. A longer length makes the old count useless: replace it.', 'Adding 1 in place of cnt[j]. Many subsequences can end at j, and each one extends to i.', 'Returning the count of only one index. Several indexes can end a longest subsequence.', 'Using <= in the comparison of values. Equal values are not strictly increasing.'],
+  traps: ['Adding cnt[j] when a longer length is found. A longer length makes the old count useless: replace it.', 'Adding 1 in place of cnt[j]. Many subsequences can end at j, and each one extends to i.', 'Returning the count of only one index. Several indexes can end a longest subsequence.', 'Letting a value follow an equal one, with nums[j] <= nums[i]. Then 2, 2, 2 gives 1 and not 3, because all three values seem to form one subsequence.'],
   follow: 'An O(n log n) answer exists with a segment tree or a Fenwick tree over the values that stores a length and count pair. Say the O(n²) one first.',
   fn: 'findNumberOfLIS',
   code: [

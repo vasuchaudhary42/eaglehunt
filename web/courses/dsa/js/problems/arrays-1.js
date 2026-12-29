@@ -26,12 +26,12 @@ DSA.problem({
   ask: 'Move every value of an array k places to the right. Values that fall off the end come back at the front. Do it inside the same array.',
   signals: ['The words "rotate" and "in place" together.', 'A block from the end must move to the front without a second array.'],
   hints: ['After the rotation, which values sit at the front? Look at where they were before.', 'Reversing the whole array brings those last k values to the front, but in the wrong order.', 'Reverse the whole array, then reverse the first k values, then reverse the rest.'],
-  idea: 'Reversing everything puts the last k values at the front, but backwards. Reversing each of the two parts again fixes their order. Three reversals move every value to its final place.',
+  idea: 'The rotation makes two blocks change places: the last k values and the values before them. Reversing everything puts each block in its new place, but backwards. Reversing a block again restores its order, and no value leaves its block. So every value ends in its final place.',
   steps: ['Set k = k % n, because rotating n times changes nothing.', 'Reverse the whole array.', 'Reverse the first k values.', 'Reverse the remaining n − k values.'],
   key: 'Three reversals: the whole array, then the first k, then the rest.',
   recap: ['Make k small: use the remainder of k divided by n, because n steps change nothing.', 'Reverse the whole array: the last k values are now in front, but backwards.', 'Reverse the first k values: their order is right again.', 'Reverse the rest: its order is right again too.'],
   cx: 'O(n) time: every value is moved at most twice. O(1) extra space: each swap works inside the same array.',
-  traps: ['Forgetting k % n: k can be larger than the array, and then the reversal runs past its end.', 'Rotating left instead of right. For a left rotation, reverse the two parts first and the whole array last.'],
+  traps: ['Forgetting k % n: k can be larger than the array, and then the reversal runs past its end.', 'Reversing the whole array last instead of first. That rotates to the left: [1, 2, 3, 4, 5] with k = 2 becomes [3, 4, 5, 1, 2].'],
   follow: 'They may ask for a second way: copy into a new array at index (i + k) % n. It is easier but uses O(n) space.',
 });
 DSA.problem({
@@ -55,12 +55,12 @@ DSA.problem({
   ask: 'Return all values of a matrix in spiral order. Go along the top row, down the right side, back along the bottom and up the left side. Then do the same for the inner part.',
   signals: ['You must visit a grid layer by layer, from the outside in.', 'The path turns each time it reaches an edge or a visited cell.'],
   hints: ['Think of the cells not yet visited as a rectangle. What changes after you walk its top row?', 'Keep four numbers: top, bottom, left and right. Each walk along one side moves one of them inward.', 'Walk top row, right column, bottom row, left column. Before the last two walks, check that a row or column is still left.'],
-  idea: 'Four borders describe the rectangle that is still unvisited. Walking one side uses it up, so that border moves inward. When the borders cross, every cell has been visited once.',
+  idea: 'Four borders describe the rectangle that is still unvisited. Walking one side uses it up, so its border moves inward, and the rest is a rectangle again. The top and right walks can use up the last row or column. The two checks then stop the way back from reading it twice. When the borders cross, nothing is left.',
   steps: ['Set top, bottom, left and right to the edges of the matrix.', 'Walk the top row left to right, then top++.', 'Walk the right column top to bottom, then right−−.', 'If top ≤ bottom, walk the bottom row right to left, then bottom−−.', 'If left ≤ right, walk the left column bottom to top, then left++.', 'Repeat while top ≤ bottom and left ≤ right.'],
   key: 'Walk around the edge, move that edge inward, and repeat on the smaller rectangle.',
   recap: ['Set four borders: top, bottom, left and right.', 'Walk the top row, then the right column: after each walk, move that border inward.', 'Check that a row and a column are left: without this check, a single row is read twice.', 'Walk the bottom row back, then the left column up: move those two borders inward too.', 'Repeat: stop when the borders cross.'],
   cx: 'O(rows × columns) time: every cell is read once. O(1) extra space besides the answer: four borders are all we remember.',
-  traps: ['A single row or single column gets walked twice if you skip the two checks in the middle.', 'Mixing up which border moves after which walk.'],
+  traps: ['Leaving out the check before the left column: the single column [[1], [2], [3]] gives [1, 2, 3, 2]. A single row needs the check before the bottom row in the same way.', 'Moving the wrong border. After the right column, right moves and not bottom. If bottom moves, [[1, 2], [3, 4]] gives [1, 2, 4] and the 3 is lost.'],
   follow: 'Spiral Matrix II asks you to fill a matrix in spiral order. The same four borders work.',
 });
 DSA.problem({
@@ -84,12 +84,12 @@ DSA.problem({
   ask: 'If a cell of a matrix is 0, set its whole row and whole column to 0. Change the matrix itself.',
   signals: ['You must remember facts about rows and columns but may not use extra arrays.', 'Changing cells too early would create new zeroes that were not in the input.'],
   hints: ['If you set zeroes while scanning, later cells see zeroes that you created. So first remember, then change.', 'You need one mark per row and one per column. The first row and first column have exactly that many cells.', 'Use the first row and column as the marks. Keep two extra flags to remember whether they themselves had a zero.'],
-  idea: 'The first cell of each row and the top cell of each column become the marks. The marks are written first and read later, so no new zero is mistaken for an original one. A marked cell loses nothing: its whole row or column must become 0 anyway.',
+  idea: 'The first cell of each row and the top cell of each column become the marks. The marks are written first and read later, so no new zero is mistaken for an original one. A marked cell loses nothing: its whole row or column must become 0 anyway. Only the first row and column stay in doubt, because a mark there looks like a zero of the input. So two flags save their own state before the first mark.',
   steps: ['Remember whether the first row has a zero, and whether the first column has one.', 'For every other cell that is 0, write 0 into the start of its row and the top of its column.', 'For every other cell, set it to 0 if its row mark or column mark is 0.', 'Last, clear the first row and first column if their flags say so.'],
   key: 'Use the first row and the first column as a notebook for which lines must become zero.',
   recap: ['Check the notebook first: remember if the first row or first column already has a zero.', 'Mark: for every zero inside, put a zero at the start of its row and the top of its column.', 'Fill the inside: a cell becomes zero if its row mark or its column mark is zero.', 'The first row and column come last: clear them only if they had a zero at the start.'],
   cx: 'O(rows × columns) time: each cell is visited a few times at most. O(1) extra space: the marks sit in the matrix, and only two flags are added.',
-  traps: ['Clearing the first row or column before using the marks destroys the marks.', 'Using one flag for both the first row and the first column: they need one each.'],
+  traps: ['Clearing the first row before the marks are used: all its cells are 0 then, so every column looks marked. [[0, 3], [2, 2]] becomes all zeroes, and the last 2 is lost.', 'Using one flag for both the first row and the first column. In [[3, 1], [0, 2]] only the first column has a zero. A shared flag clears the first row too, and the 1 is lost.'],
   follow: 'A simpler version with two arrays of marks uses O(rows + columns) space. Say it first, then improve it. You can also save one flag by letting the corner cell speak for the first row and filling from the bottom row up.',
 });
 DSA.problem({
@@ -112,13 +112,13 @@ DSA.problem({
   },
   ask: 'Find the value that appears more than half the time in an array. Such a value always exists.',
   signals: ['One value is guaranteed to fill more than half of the array.', 'They ask for O(1) extra space, so a counting map is not enough.'],
-  hints: ['A map of counts works in O(n) space. How could different values cancel each other instead?', 'Pair each copy of the majority value with a different value and remove both. Some majority copies are always left.', 'Keep one candidate and a count. Same value: count up. Different value: count down. At zero, take the current value as the new candidate.'],
-  idea: 'Each step down cancels a pair of two different values. Such a pair holds at most one copy of the majority value. The majority fills more than half of the array, so there are too few pairs to use up all its copies. What is left at the end must be the majority.',
+  hints: ['A map of counts works, but it needs O(n) space. The majority has more copies than all other values together. How could you use that lead?', 'Pair each copy of the majority value with a different value and remove both. Some majority copies are always left.', 'Keep one candidate and a count. Same value: count up. Different value: count down. At zero, take the current value as the new candidate.'],
+  idea: 'Each step down cancels a pair of two different values. Such a pair holds at most one copy of the majority value. The majority fills more than half of the array, so there are too few pairs to use up all its copies. All values that are not cancelled at the end are equal to the candidate. So the candidate is the majority.',
   steps: ['Start with count = 0.', 'For each value: if count is 0, make it the candidate.', 'Add 1 to count if the value equals the candidate, otherwise subtract 1.', 'Return the candidate.'],
   key: 'Let different values cancel each other. The majority has too many copies to be cancelled.',
   recap: ['Keep one candidate and a count: start with a count of 0.', 'Count is 0: the current value becomes the new candidate.', 'Same value adds 1, a different value takes 1 away: this is the cancelling.', 'Return the candidate: it is the one that survives.'],
   cx: 'O(n) time: one pass over the array. O(1) space: only one candidate and one count.',
-  traps: ['If a majority is not guaranteed, you must count the candidate in a second pass.', 'Resetting the candidate when the count goes below zero instead of when it is zero.'],
+  traps: ['If a majority is not guaranteed, you must count the candidate in a second pass.', 'Changing the candidate only when the count is below 0. At 0, no copy of the old candidate is left, so the next value must take over. With this bug, [2] returns null.'],
   follow: 'Majority Element II (more than n/3 times) keeps two candidates and two counts, then checks both.',
 });
 DSA.problem({
@@ -142,13 +142,13 @@ DSA.problem({
   },
   ask: 'An array of length n holds values from 1 to n, some of them more than once. Return the values from 1 to n that never appear.',
   signals: ['Values are in the range 1 to n and the array has n places.', 'They ask for no extra space, so a set is not allowed.'],
-  hints: ['Each value v can point at one place in the same array. Which place?', 'Value v points at index v − 1. You can leave a mark there without losing the number stored there.', 'Make the number at index v − 1 negative. In a second pass, every index that is still positive was never pointed at.'],
-  idea: 'The array is its own notebook. The sign of a place records whether its index was seen, and the size of the number is still readable with Math.abs. A place that stays positive was never pointed at, so its value is missing.',
+  hints: ['There are n places, and the values go from 1 to n. How could the array itself remember which values you have seen?', 'Value v points at index v − 1. You can leave a mark there without losing the number stored there.', 'Make the number at index v − 1 negative. In a second pass, every index that is still positive was never pointed at.'],
+  idea: 'Each value v owns the place at index v − 1. All numbers start positive, so a minus sign there can say that v was seen. The number itself stays readable with Math.abs. A place that is still positive at the end was never pointed at, so its value is missing.',
   steps: ['For each value v, take i = |v| − 1.', 'If a[i] is positive, make it negative.', 'Walk the array again: every index i with a positive a[i] gives the missing value i + 1.'],
   key: 'Use the minus sign as a tick: a negative value means "this number was seen".',
   recap: ['Read a value without its sign: value 4 belongs to place 3.', 'Tick that place: make the number stored there negative. The size of the number stays readable.', 'Walk again: every place that is still positive belongs to a missing number.'],
   cx: 'O(n) time: two passes over the array. O(1) extra space besides the answer: the marks are the signs of the input itself.',
-  traps: ['Reading a value without Math.abs after it has been made negative.', 'Flipping the sign again when a value appears a second time: the mark is gone, and the value looks missing.'],
+  traps: ['Reading a value without Math.abs after it has been made negative. The index is then outside the array, and the mark is lost.', 'Flipping the sign again when a value appears a second time: the mark is gone. For [2, 2] the code then reports 1 and 2, but only 1 is missing.'],
   follow: 'Find All Duplicates uses the same marks: a place that is already negative means the value was seen before.',
 });
 
@@ -175,12 +175,12 @@ DSA.problem({
   signals: ['Word order is reversed but the letters inside each word stay the same.', 'Extra spaces must disappear from the result.'],
   hints: ['The last word of the input is the first word of the answer. From which end should you read?', 'Reading from the right, skip spaces until you hit a letter. That letter is the end of a word.', 'Keep moving left until the next space to find where the word starts. Copy the word, then repeat from there.'],
   idea: 'Reading from the right meets the words in exactly the order the answer needs. Skipping spaces before each word removes all the extra ones, so no cleanup is needed later.',
-  steps: ['Start i at the last character.', 'Move i left over spaces.', 'Set j = i and move j left until a space or the start.', 'The word is s[j + 1 .. i]. Add it to the list.', 'Continue from i = j. At the end, join the list with single spaces.'],
+  steps: ['Start i at the last character.', 'Move i left over spaces. If i is before the start now, no word is left, so stop.', 'Set j = i and move j left until a space or the start.', 'The word is s[j + 1 .. i]. Add it to the list.', 'Continue from i = j. At the end, join the list with single spaces.'],
   key: 'Read from the right and collect whole words. They come out in the order you need.',
   recap: ['Skip spaces: start at the end and move left to the last letter of a word.', 'Find the start of the word: keep moving left until a space.', 'Save the word: add it to the list, then look for the next one.', 'Join the list with one space: extra spaces are already gone.'],
   cx: 'O(n) time: i and j only move left, so no character is scanned again and again. O(n) space for the words and the answer.',
-  traps: ['Joining with a space after every word leaves one extra space at the end.', 'split(" ") keeps empty strings between double spaces. Filter them out if you use it.', 'Forgetting that the string may start or end with spaces.'],
-  follow: 'With an array of characters and O(1) extra space: reverse the whole array, then reverse each word. That is the "reverse three times" idea from 189.',
+  traps: ['Joining with a space after every word leaves one extra space at the end.', 'split(" ") keeps empty strings between double spaces. Filter them out if you use it.', 'Not stopping when only the spaces before the first word are left. An empty word then goes into the list, and the answer ends with a space.'],
+  follow: 'With an array of characters and O(1) extra space: remove the extra spaces in place, reverse the whole array, then reverse each word. That is the "reverse three times" idea from 189.',
   fn: 'reverseWords',
   code: [
     'function reverseWords(s) {',
@@ -204,16 +204,15 @@ DSA.problem({
   brute: d => d.s.split(' ').filter(w => w !== '').reverse().join(' '),
   run(d) {
     const s0 = d.s, F = [], s = rec(F), out = []; let i = s0.length - 1, j = i;
-    const all = s0.split(' ').filter(Boolean);
     const show = (lo, hi) => [A('s', chars(s0), { cls: x => (x >= lo && x <= hi ? 'sel' : x > i ? 'pre' : ''), ptrs: [{ n: 'i', i, c: 'p1' }].concat(j >= 0 && j !== i ? [{ n: 'j', i: j, c: 'p2' }] : []).filter(p => p.i >= 0) }), L('out', out)];
     s(3, 'Start at the right end. The last word of the input must come first in the answer.', show(1, 0), [['i', i]]);
     while (i >= 0) {
       const before = i; while (i >= 0 && s0[i] === ' ') i--; j = i;
-      if (before !== i) s(5, `Skipped ${before - i > 1 ? `${before - i} spaces` : `the space at index ${before}`}. ${i < 0 ? 'Nothing is left to read.' : `i is on "${s0[i]}" now, the last letter of the next word.`}`, show(1, 0), [['i', i]]);
+      if (before !== i) s(5, `Skipped ${before - i > 1 ? `${before - i} spaces` : `the space at index ${before}`}. ${i < 0 ? 'Nothing is left to read.' : `i is on "${s0[i]}" now, the last letter of the next word.`}`, show(1, 0), [['i', i]], before - i > 1 ? { ask: { q: `i is at index ${before}, and ${before - i} spaces stand side by side here. What do they add to out?`, right: 'Nothing', wrong: ['One empty word', 'One space'] } } : {});
       if (i < 0) { s(6, 'Only spaces were left, so the loop stops.', show(1, 0), [['i', i]]); break; }
       while (j >= 0 && s0[j] !== ' ') j--;
-      const word = s0.slice(j + 1, i + 1), wrong = all.filter(w => w !== word).slice(0, 2);
-      s(8, `j walked left to ${j < 0 ? 'before the start' : 'the space at index ' + j}. The word is s[${j + 1}..${i}].`, show(j + 1, i), [['i', i], ['j', j]], { ask: { q: 'Which word goes into out now?', right: word, wrong: wrong.length ? wrong : ['(nothing)'] } });
+      const word = s0.slice(j + 1, i + 1);
+      s(8, `j walked left to ${j < 0 ? 'before the start' : 'the space at index ' + j}. The word is s[${j + 1}..${i}].`, show(j + 1, i), [['i', i], ['j', j]], { ask: { q: `i stays at index ${i}. j moves left and stops ${j < 0 ? 'before the start, at −1' : `on the space at index ${j}`}. Which indexes belong to the word?`, right: `${j + 1} to ${i}`, wrong: [`${j < 0 ? '−1' : j} to ${i}`, `${j + 1} to ${i + 1}`] } });
       out.push(word);
       s(9, `Add "${word}" to out. ${j < 0 ? 'The start of the text is reached.' : `Then i jumps to index ${j}, where j stopped.`}`, show(j + 1, i), [['i', i], ['j', j]]);
       i = j;
@@ -249,7 +248,7 @@ DSA.problem({
   key: 'For every selling day, only the cheapest day before it matters.',
   recap: ['Remember the lowest price so far: start with the first day.', 'Sell in your head every day: profit is today’s price minus that lowest price.', 'Keep the best profit: if no day gives a profit, the answer stays 0.'],
   cx: 'O(n) time: one pass over the prices. O(1) space: only the lowest price and the best profit are kept.',
-  traps: ['Taking the global minimum and global maximum: the minimum may come after the maximum.', 'Returning a negative number when prices only fall. The answer is 0 then.'],
+  traps: ['Taking the global maximum minus the global minimum: the minimum may come after the maximum. For [3, 9, 1, 5] that gives 8, but the answer is 6.', 'Starting best with the first difference instead of 0. When prices only fall, as in [7, 6, 4], that returns −1, but doing nothing gives 0.'],
   follow: 'With as many trades as you like (122), add up every rise from one day to the next.',
   fn: 'maxProfit',
   code: [
@@ -309,8 +308,8 @@ DSA.problem({
   key: 'A letter smaller than the next one is subtracted. Every other letter is added.',
   recap: ['Know the value of each letter: I 1, V 5, X 10, L 50, C 100, D 500, M 1000.', 'Look one letter ahead: compare this value with the next one.', 'Smaller than the next: subtract it, like the I in IV. Otherwise add it.'],
   cx: 'O(n) time: each letter is read once. O(1) space: the table always has seven entries.',
-  traps: ['Comparing with the letter before instead of the letter after: that small letter was already added, so it must be taken away twice.', 'Asking for the letter after the last one. There is none, so treat its value as 0.', 'Writing six special cases (IV, IX, XL, …) when one comparison covers all of them.'],
-  follow: 'The opposite direction is 12 Integer to Roman: take the largest symbol that fits, again and again.',
+  traps: ['Comparing with the letter before instead of the letter after. The I in VI is smaller than the V before it, so VI becomes 4 instead of 6.', 'Adding the whole pair at once, and then the larger letter again on its own turn. IV becomes 4 + 5 = 9.'],
+  follow: 'The opposite direction is 12 Integer to Roman: take the largest table entry that fits, again and again. The six pairs, such as CM = 900 and IV = 4, must be in that table too.',
   fn: 'romanToInt',
   code: [
     'function romanToInt(s) {',
@@ -371,7 +370,7 @@ DSA.problem({
   key: 'Try every start from left to right. The first full match wins.',
   recap: ['Pick a start: only places where the whole needle still fits.', 'Compare letter by letter: stop at the first wrong letter and try the next start.', 'All letters match: return this start.', 'No start works: return −1.'],
   cx: 'O(n × m) time in the worst case: about n starts, and each one may compare m letters. O(1) space: two counters. n and m are the two lengths.',
-  traps: ['Reading on after a mismatch without going back to the next start: a match that begins inside the letters just read is missed.', 'Letting i run to the end of haystack. Fewer than m letters are left there, and many languages stop with an error. Stop when i + m > n.', 'Returning the first index where only the first letter matches.'],
+  traps: ['Reading on after a mismatch without going back to the next start: a match that begins inside the letters just read is missed. For "aab" in "aaab" that gives −1 instead of 1.', 'Leaving out j < needle.length in the inner loop. When both strings end together, both sides are undefined and so they are equal. JavaScript then loops forever.', 'Returning the first index where only the first letter matches. For "issip" in "mississippi" that gives 1 instead of 4.'],
   follow: 'For O(n + m), they expect the name KMP: a table tells how far to shift needle after a mismatch, so the code never goes back in haystack.',
   fn: 'strStr',
   code: [
@@ -393,9 +392,11 @@ DSA.problem({
     const h = d.hay, nd = d.needle, m = nd.length, F = [], s = rec(F); let res = -1;
     const show = (i, j) => [A('haystack', h.split(''), { cls: x => (x >= i && x < i + j ? 'hit' : x === i + j && j < m && i >= 0 ? 'bad' : x < i ? 'out' : ''), ptrs: i >= 0 && i < h.length ? [{ n: 'i', i, c: 'p1' }] : [] }), A('needle', nd.split(''), { cls: x => (x < j ? 'hit' : x === j && i >= 0 ? 'bad' : '') })];
     s(2, m > h.length ? 'needle is longer than haystack, so no start position fits.' : `haystack has ${h.length} letters and needle has ${m}. A start after index ${h.length - m} leaves too few letters, so try 0 to ${h.length - m}.`, show(-1, 0), [['last start', h.length - m]]);
+    // Ask about the first start where at least one letter matches; without one, about start 0.
+    const fit = h.split('').findIndex((c, i) => i + m <= h.length && c === nd[0]), askAt = Math.max(0, fit);
     for (let i = 0; i + m <= h.length; i++) {
       let j = 0; while (j < m && h[i + j] === nd[j]) j++;
-      s(4, j === m ? `Start ${i}: all ${m} letters match.` : `Start ${i}: ${j} letter${j === 1 ? '' : 's'} matched, then "${h[i + j]}" is not "${nd[j]}".`, show(i, j), [['i', i], ['j', j]], { ask: { q: `Try start ${i}. How many letters match before the comparison stops?`, right: String(j), wrong: [0, 1, 2, 3].filter(x => x !== j && x <= m).slice(0, 2).map(String) } });
+      s(4, j === m ? `Start ${i}: all ${m} letters match.` : `Start ${i}: ${j} letter${j === 1 ? '' : 's'} matched, then "${h[i + j]}" is not "${nd[j]}".`, show(i, j), [['i', i], ['j', j]], i === askAt ? { ask: { q: `Try start ${i}. How many letters match before the comparison stops?`, right: String(j), wrong: [j + 1, j - 1, j + 2, j - 2].filter(x => x >= 0 && x <= m).slice(0, 2).map(String) } } : {});
       if (j === m) { res = i; s(5, `j reached the length of needle, so the answer is ${i}.`, show(i, j), [['i', i], ['j', j]], { end: true }); break; }
     }
     if (res < 0) s(7, 'No start position worked. Return −1.', show(h.length, 0), [], { end: true });
@@ -429,7 +430,7 @@ DSA.problem({
   recap: ['Skip the spaces at the end: move left until you find a letter.', 'Count letters: keep moving left until a space or the start of the text.'],
   cx: 'O(n) time in the worst case: i only moves left. O(1) space: one position and one count.',
   traps: ['Starting the count at the last character when the string ends with spaces gives 0.', 'Leaving out i >= 0 in the second loop. With a one-word text, s[−1] is never a space, so JavaScript loops forever.'],
-  follow: 'Using split and taking the last piece also works, but it builds a whole array. Say why the scan from the right is cheaper.',
+  follow: 'Using trim, then split, and taking the last piece also works. Without trim, spaces at the end make the last piece empty. Say why the scan from the right is cheaper: split builds an array of all words.',
   fn: 'lengthOfLastWord',
   code: [
     'function lengthOfLastWord(s) {',
@@ -449,10 +450,12 @@ DSA.problem({
     const str = d.s, F = [], s = rec(F); let i = str.length - 1, len = 0; const end0 = i;
     const show = (lo, hi) => [A('s', chars(str), { cls: x => (x >= lo && x <= hi ? 'hit' : x > hi && x <= end0 && lo <= hi + 1 && x > i ? 'out' : ''), ptrs: i >= 0 ? [{ n: 'i', i, c: 'p1' }] : [] })];
     s(2, 'Start at the right end. Only the last word matters.', show(1, 0), [['i', i]]);
-    while (str[i] === ' ') { i--; s(3, `Index ${i + 1} is a space after the last word, so step over it. i moves to index ${i}.`, show(i + 1, i), [['i', i]]); }
+    while (str[i] === ' ') { i--; s(3, `Index ${i + 1} is a space after the last word, so step over it. i moves to index ${i}.`, show(i + 1, i), [['i', i]], i + 1 === end0 ? { ask: { q: `Index ${end0} holds a space, and no letter is counted yet. What does this space mean?`, right: 'We are not at the last word yet: step over it', wrong: ['The last word is finished: stop here', 'It is part of the last word: count it'] } } : {}); }
     const last = i;
-    while (i >= 0 && str[i] !== ' ') { len++; i--; if (len <= 6 || i < 0 || str[i] === ' ') s(5, `Counted "${str[i + 1]}": len = ${len}.${i < 0 ? ' Reached the start.' : str[i] === ' ' ? ' Next is a space, so the word ends.' : ''}`, show(i + 1, last), [['i', i], ['len', len]], i < 0 || str[i] === ' ' ? {} : len === 1 ? { ask: { q: `The next character to the left is "${str[i]}". What happens?`, right: 'Count it and keep moving left', wrong: ['Stop: the word is finished'] } } : {}); }
-    s(6, `The last word is "${str.slice(i + 1, last + 1)}", so the answer is ${len}.`, show(i + 1, last), [['len', len]], { end: true, ask: { q: 'The scan stopped. What is returned?', right: String(len), wrong: [String(len + 1), String(len + 2)] } });
+    while (i >= 0 && str[i] !== ' ') { len++; i--; if (len <= 6 || i < 0 || str[i] === ' ') s(5, `Counted "${str[i + 1]}": len = ${len}. i moves to ${i < 0 ? '−1' : 'index ' + i}.`, show(i + 1, last), [['i', i], ['len', len]]); }
+    s(6, `${i < 0 ? 'The start of the text is passed' : `Index ${i} holds a space`}, so the word is complete. The last word is "${str.slice(i + 1, last + 1)}", and the answer is ${len}.`, show(i + 1, last), [['len', len]], { end: true, ask: i < 0
+      ? { q: `i is −1 now, and len is ${len}. What happens?`, right: 'Stop: the text has no more letters', wrong: ['Go on until a space comes', 'Return 0, because no space was found'] }
+      : { q: `i is on the space at index ${i} now, and len is ${len}. What happens?`, right: 'Stop: the word is complete', wrong: ['Step over this space and count on', 'Set len back to 0 for the next word'] } });
     F.res = len; return F;
   },
 });
@@ -483,7 +486,7 @@ DSA.problem({
   key: 'A clockwise quarter turn is two easy flips: over the diagonal, then left to right.',
   recap: ['Swap across the diagonal: row 1 becomes column 1, row 2 becomes column 2, and so on.', 'Reverse every row: the first value goes to the end of its row. The matrix is now turned.', 'Turning the other way: do the same swap, then reverse every column.'],
   cx: 'O(n²) time: every cell is moved at most twice. O(1) extra space: only one pair is swapped at a time.',
-  traps: ['Looping j from 0 instead of i + 1 swaps every pair twice and changes nothing.', 'Reversing columns instead of rows turns it the other way.'],
+  traps: ['Looping j from 0 instead of i + 1 swaps every pair twice, so the flip undoes itself. Then only the rows are mirrored, and the grid is not turned.', 'Reversing columns instead of rows turns it the other way.'],
   follow: 'For a turn the other way, flip over the diagonal and then reverse each column. They may also ask for the version that moves four cells at a time, ring by ring.',
   fn: 'rotateImage',
   code: [
@@ -504,9 +507,9 @@ DSA.problem({
   run(d) {
     const m = d.m.map(r => r.slice()), n = m.length, F = [], s = rec(F);
     const show = cls => [G('matrix', m.map((row, i) => row.map((v, j) => ({ v, c: cls(i, j) || '' }))))];
-    s(2, 'A quarter turn is made of two easy moves: flip over the main diagonal, then reverse each row.', show((i, j) => (i === j ? 'sel' : '')), [['n', n]]);
-    for (let i = 0; i < n; i++) for (let j = i + 1; j < n; j++) { [m[i][j], m[j][i]] = [m[j][i], m[i][j]]; s(5, `Swap cell (${i}, ${j}) with cell (${j}, ${i}): the ${m[j][i]} goes down, the ${m[i][j]} goes up.${i === 0 && j === 1 ? ' Cells on the diagonal stay.' : ''}`, show((r, c) => ((r === i && c === j) || (r === j && c === i) ? 'on' : r === c ? 'sel' : '')), [['i', i], ['j', j]]); }
-    for (let r = 0; r < n; r++) { const ask = r === 0 ? { ask: { q: 'Rows and columns are swapped now. What finishes the clockwise turn?', right: 'Reverse each row', wrong: ['Reverse each column', 'Flip over the diagonal again'] } } : {}; m[r].reverse(); s(6, `Reverse row ${r}: [${m[r].join(', ')}].`, show(i => (i === r ? 'on' : i < r ? 'hit' : '')), [['row', r]], ask); }
+    s(2, 'A direct turn would write over values that have not moved yet. So we use only swaps. The first move is a flip over the marked diagonal.', show((i, j) => (i === j ? 'sel' : '')), [['n', n]]);
+    for (let i = 0; i < n; i++) for (let j = i + 1; j < n; j++) { [m[i][j], m[j][i]] = [m[j][i], m[i][j]]; s(5, `Swap cell (${i}, ${j}) with cell (${j}, ${i}): the ${m[j][i]} goes down, the ${m[i][j]} goes up.${i === 0 && j === 1 ? ' Cells on the diagonal stay.' : ''}`, show((r, c) => ((r === i && c === j) || (r === j && c === i) ? 'on' : r === c ? 'sel' : '')), [['i', i], ['j', j]], i === Math.min(1, n - 2) && j === i + 1 ? { ask: { q: `Row ${i} is next. Which of its cells still need a swap?`, right: 'Only the cells right of the diagonal', wrong: ['Only the cells left of the diagonal', i ? 'All its cells except the one on the diagonal' : 'None: every cell is in place'] } } : {}); }
+    for (let r = 0; r < n; r++) { m[r].reverse(); s(6, `Reverse row ${r}: [${m[r].join(', ')}].${r === 0 ? ' The old top row is the left column after the flip. Reversing every row brings it to the right side.' : ''}`, show(i => (i === r ? 'on' : i < r ? 'hit' : '')), [['row', r]]); }
     s(7, `Done. The old top row [${d.m[0].join(', ')}] is now the right column, read from top to bottom. That is a clockwise quarter turn.`, show(() => 'hit'), [['n', n]], { end: true });
     F.res = m; return F;
   },

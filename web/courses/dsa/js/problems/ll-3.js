@@ -20,21 +20,23 @@ const line = v => (v.length ? v.join(' → ') : 'empty');
 const halfReverse = (a, s) => {
   const n = a.length, vals = a.slice(), nx = a.map((_, i) => (i < n - 1 ? i + 1 : -1));
   const V = i => (i === -1 ? 'null' : vals[i]);
+  // While the list is still in its old order, equal values are told apart by their index.
+  const dup = new Set(vals).size < n, P = i => (i !== -1 && dup ? `${vals[i]} (index ${i})` : V(i));
   let slow = n ? 0 : -1, fast = slow, prev = -1, phase = 1, todo = -1, done = -1;   // todo / done: heads of the two parts drawn in phase 2
   const show = () => (phase === 1
     ? [drawList('list', vals, nx, n ? walk(nx, 0) : [], { ptrs: [{ n: 'slow', i: slow, c: 'p1' }, { n: 'fast', i: fast, c: 'p2' }] })]
     : [drawList('from head', vals, nx, n ? walk(nx, 0) : [], { cls: id => (id === slow ? 'r2' : '') }),
       drawList('still to reverse', vals, nx, walk(nx, todo), { cls: () => 'r2', ptrs: [{ n: 'slow', i: slow, c: 'p1' }] }),
       drawList('reversed so far', vals, nx, walk(nx, done), { cls: () => 'pre', ptrs: [{ n: 'slow', i: slow, c: 'p1' }, { n: 'prev', i: prev, c: 'p3' }] })]);
-  const vars = () => (phase === 1 ? [['slow', V(slow)], ['fast', V(fast)]] : [['slow', V(slow)], ['prev', V(prev)]]);
+  const vars = () => (phase === 1 ? [['slow', P(slow)], ['fast', P(fast)]] : [['slow', V(slow)], ['prev', V(prev)]]);
   s(2, n ? `slow and fast both start on the head, ${vals[0]}. slow takes one step each round, fast takes two.` : 'The list is empty, so slow and fast are both null.', show(), vars());
   while (fast !== -1 && nx[fast] !== -1) {
     slow = nx[slow]; fast = nx[nx[fast]];
-    s(5, `slow moves one step, to ${V(slow)}. fast moves two steps, to ${V(fast)}.`, show(), vars());
+    s(5, `slow moves one step, to ${P(slow)}. fast moves two steps, to ${P(fast)}.`, show(), vars());
   }
   const why = !n ? 'fast is null, so the loop never runs.' : fast === -1 ? 'fast is null, so the loop stops.' : 'fast is on the last node, so the loop stops.';
   phase = 2; todo = slow;
-  s(7, `${why} ${n ? `slow is on ${V(slow)}, the first node of the second half.` : 'slow is null too.'} prev = null is the reversed part, still empty.`, show(), vars());
+  s(7, `${why} ${n ? `slow is on ${P(slow)}, the first node of the second half.` : 'slow is null too.'} prev = null is the reversed part, still empty.`, show(), vars());
   while (slow !== -1) {
     const next = nx[slow], was = prev;
     nx[slow] = prev; todo = next; done = slow;
@@ -188,13 +190,13 @@ DSA.problem({
   ask: 'Decide if a singly linked list reads the same from the front and from the back. Return true or false. Try to use only O(1) extra space.',
   signals: ['The first value must be compared with the last, the second with the second to last, and so on.', 'The list has no back links, and extra memory should stay constant.'],
   hints: ['A palindrome needs the first and the last value together. What stops you from walking a singly linked list from the back?', 'If the second half ran the other way, one pointer could start at each end. Both would then walk toward the middle.', 'Find the middle with slow and fast pointers. Reverse the list from the middle on. Walk from the head and from the old last node, and compare the values.'],
-  idea: 'A list is a palindrome when its first half equals its second half read backwards. Reversing the second half in place lets one pointer read it backwards. The middle node of an odd list has no partner, and comparing it with itself does no harm.',
+  idea: 'A list is a palindrome when its first half equals its second half read backwards. Reversing the second half in place lets one pointer read it backwards. The middle node of an odd list has no partner, and comparing it with itself does no harm. The first half still leads into the second, so left never runs out before right. That is why the loop asks right.',
   steps: ['Move slow one step and fast two steps while fast and fast.next exist. slow stops at the start of the second half.', 'Reverse the list from slow on, with prev starting at null.', 'Set left to the head and right to prev, the old last node.', 'While right exists, compare the two values. If they differ, return false.', 'If right runs out, return true.'],
   key: 'Reverse the second half and compare it with the first.',
   recap: ['Find the middle: slow and fast pointer.', 'Reverse the second half: now you can read it backwards.', 'Compare both halves: node by node. A difference means false.', 'Second half is finished: return true.'],
   cx: 'O(n) time: one walk finds the middle, then two half walks reverse and compare. O(1) extra space: no copy of the values.',
-  traps: ['Looping while left exists. The first half still links into the middle, so left can go one node further. Then right is null and reading right.val fails.', 'Comparing the nodes instead of their values. Two different nodes are never the same object.', 'Leaving the list changed. If the caller still needs it, reverse the second half back before returning.'],
-  follow: 'They ask if the input may be changed. If not, reverse the second half again at the end. The easy O(n) space version copies the values into an array and uses two indexes.',
+  traps: ['Looping while left exists. The first half still links into the middle, so left can go one node further. Then right is null and reading right.val fails.', 'Comparing the nodes instead of their values. Two different nodes are never the same object.', 'Moving on with slow = slow.next after the link was turned. That link leads back now, so the reversal stops after one node and most values are never compared.'],
+  follow: 'They ask if the input may be changed. If not, reverse the second half again before every return, also before the early false. The easy O(n) space version copies the values into an array and uses two indexes.',
   fn: 'isPalindrome',
   code: [
     'function isPalindrome(head) {',
@@ -241,7 +243,8 @@ DSA.problem({
       left = nx[left]; right = nx[right];
       s(18, `Both move one step: left = ${V(left)}, right = ${V(right)}.`, show(), vars());
     }
-    if (res) s(20, st.n ? 'right is null: every pair matched. Return true.' : 'right is null, so the loop never runs. An empty list is a palindrome. Return true.', show(), vars(), { end: true });
+    const last = st.n > 1 ? { ask: { q: `right is null and left is ${V(left)}. What does the code do now?`, right: 'Return true: all pairs were compared', wrong: ['Return false: right has no value to compare', left === -1 ? 'Compare once more: null equals null' : 'Go on until left is null too'] } } : {};
+    if (res) s(20, st.n ? `right is null: every pair matched.${left === -1 ? '' : ` left still stands on ${V(left)}, but right has compared that node already.`} Return true.` : 'right is null, so the loop never runs. An empty list is a palindrome. Return true.', show(), vars(), Object.assign({ end: true }, last));
     F.res = res; return F;
   },
 });
@@ -267,7 +270,7 @@ DSA.problem({
   ask: 'A linked list has an even number of nodes, all with values above 0. The first node and the last node are twins, then the second and the second to last, and so on. Return the largest sum of two twins.',
   signals: ['Each node is paired with the node at the same distance from the other end.', 'The list is singly linked, so the back half cannot be read backwards as it is.'],
   hints: ['Twins sit at the same distance from the two ends. How could two pointers stand on a pair of twins at the same time?', 'Turn the second half around. Then a walk from the head and a walk from the old last node meet twins step by step.', 'Find the second half with slow and fast pointers and reverse it. Walk both halves together, add the two values, and keep the largest sum.'],
-  idea: 'After the second half is reversed, node i of the first half and node i of the reversed half are twins. One walk over both halves together sees every pair once. The largest sum seen is the answer.',
+  idea: 'After the reversal, node i of the second half is the old node n − 1 − i. That is the twin of node i in the first half. So one walk over both halves together sees every pair once, and the largest sum seen is the answer.',
   steps: ['Move slow one step and fast two steps while fast and fast.next exist. slow stops on the first node of the second half.', 'Reverse the list from slow on, with prev starting at null.', 'Set left to the head and right to prev.', 'While right exists, update best with left.val + right.val and move both.', 'Return best.'],
   key: 'Reverse the second half. Then twins stand side by side.',
   recap: ['Find the middle: slow and fast pointer.', 'Reverse the second half: the last node becomes its first.', 'Walk both halves together: add the two values.', 'Keep the largest sum: that is the answer.'],
@@ -317,9 +320,9 @@ DSA.problem({
       on = [left, right]; if (sum > best) bestPair = [left, right];
       s(16, `Twins ${x} and ${y} add up to ${sum}. ${sum > best ? `That is more than ${best}, so best = ${sum}.` : `That is not more than ${best}, so best stays ${best}.`}`, show(), [['best', nb], ['left', x], ['right', y]], ask);
       best = nb; left = nx[left]; right = nx[right]; on = [];
-      s(18, `Both move one step: left = ${V(left)}, right = ${V(right)}.${right === -1 ? ' right is null, so every pair was seen.' : ''}`, show(), vars());
+      s(18, `Both move one step: left = ${V(left)}, right = ${V(right)}.${right === -1 ? ' right is null, so the loop stops.' : ''}`, show(), vars());
     }
-    s(20, `Return best = ${best}. The filled nodes are the twins with the largest sum.`, show(), [['best', best]], { end: true });
+    s(20, `Every pair was added once, so return best = ${best}. The filled nodes are the twins with the largest sum.`, show(), [['best', best]], { end: true, ask: { q: `right is null, but left stands on ${V(left)}. Is a pair of twins missing?`, right: `No: right has added this ${V(left)} already`, wrong: [`Yes: this ${V(left)} still needs its twin`, 'Yes: the pair in the middle was skipped'] } });
     F.res = best; return F;
   },
 });
@@ -350,9 +353,9 @@ DSA.problem({
   steps: ['Make a map from original node to copy. Store null → null, so null needs no special case.', 'Pass 1: walk the list and make one copy per node, with both pointers still null.', 'Pass 2: walk the list again. For each node, take its copy from the map.', 'Set copy.next to the copy of the original next, and copy.random to the copy of the original random.', 'Return the copy of the head.'],
   key: 'Make all copies first and remember who belongs to whom. Then connect them.',
   recap: ['First walk: make a copy of every node and store original to copy in a map.', 'Second walk: set next and random of each copy. The map gives the right copy.', 'Return the copy of the head: ask the map for it.'],
-  cx: 'O(n) time: two walks with one or two map lookups for each node. O(n) extra space: the map holds one entry per node.',
+  cx: 'O(n) time: two walks, each with at most three map steps for a node. O(n) extra space: the map holds one entry per node.',
   traps: ['Writing copy.random = cur.random. The copy then points into the original list, which is not a full copy.', 'Using the value as the map key. Values can repeat, so the key must be the node object itself.', 'Forgetting null. Without the null → null entry, a null pointer becomes undefined in the copy.'],
-  follow: 'O(1) extra space: put each copy right after its original, set copy.random = original.random.next, then pull the two lists apart. On LeetCode the input is the head node; here the test builds it from two arrays.',
+  follow: 'O(1) extra space: put each copy right after its original, set copy.random = original.random.next (or null when there is no random), then pull the two lists apart. On LeetCode the input is the head node; here the test builds it from two arrays.',
   fn: 'copyRandomList',
   code: [
     'function copyRandomList(head) {',
@@ -509,7 +512,7 @@ DSA.problem({
         const v = map[at][1];
         s(8, `get(${key}): the key exists and its value is ${v}. Reading it counts as a use.`, show(), vars([['key', key], ['value', v]]), ask);
         map.splice(at, 1); map.push([key, v]);
-        s(10, at === map.length - 1 ? `Delete key ${key} and set it again. It was already the newest, so the order stays the same.` : `Delete key ${key} and set it again. It moves to the newest end, so it will be removed last.`, show(), vars([['key', key], ['value', v]]));
+        s(10, at === map.length - 1 ? `Delete key ${key} and set it again. It was already the newest, so the order stays the same.` : `Delete key ${key} and set it again. It moves to the newest end, so every other key would be removed before it.`, show(), vars([['key', key], ['value', v]]));
         res.push(v);
         s(11, `Return ${v}.`, show(), vars([['key', key], ['value', v]]));
       } else {
@@ -558,8 +561,8 @@ DSA.problem({
   key: 'Cut in half, sort both halves, merge them.',
   recap: ['No node or one node: it is already sorted.', 'Find the middle: slow and fast pointer. Cut the list there.', 'Sort both halves: with the same function.', 'Merge them: always attach the smaller front node.'],
   cx: 'O(n log n) time: about log n levels of halving, with n nodes merged on each. O(log n) space for the recursion stack.',
-  traps: ['Starting fast on the head. For two nodes, slow then ends on the last node, the first half is the whole list, and the recursion never ends.', 'Forgetting slow.next = null. The first half still runs into the second, so the halves never get smaller.', 'Using < instead of <= in the merge. Equal values then swap places, and the sort is no longer stable.'],
-  follow: 'O(1) space needs the bottom-up version: merge runs of length 1, then 2, then 4, with loops and no recursion. Sorting k lists at once is 23, Merge k Sorted Lists.',
+  traps: ['Starting fast on the head. For two nodes, slow then ends on the last node, the first half is the whole list, and the recursion never ends.', 'Forgetting slow.next = null. The first half still runs into the second, so the halves never get smaller.', 'Forgetting tail.next = a || b. When one half is empty, the nodes left in the other half are lost.'],
+  follow: 'O(1) space needs the bottom-up version: merge runs of length 1, then 2, then 4, with loops and no recursion. Is the sort stable? Yes: <= takes the left node on a tie, so equal values keep their order. Sorting k lists at once is 23, Merge k Sorted Lists.',
   fn: 'sortList',
   code: [
     'function sortList(head) {',

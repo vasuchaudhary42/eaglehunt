@@ -315,7 +315,7 @@ DSA.lesson(51, {
   },
   say: [
     'Each row holds exactly one queen, so I go row by row and choose a column.',
-    'If a square is attacked, no full board can contain it, so I skip it. If a row has no free square, I go back.',
+    'If a square is attacked, no full board with the earlier queens can use it, so I skip it. If a row has no free square, I go back.',
     'On one diagonal r − c stays the same, on the other r + c. With the column, that is three set lookups per square.',
     'After each try I delete the three marks. The time is about O(n!), and the space is O(n) besides the boards.',
   ],

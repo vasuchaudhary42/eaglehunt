@@ -363,7 +363,7 @@ DSA.lesson(127, {
       name: 'Compare with the list', cx: ['O(n² × L)', 'O(n)'],
       say: 'Take all words 1 step away, then all words 2 steps away, and so on. To find the next words, compare each word with every word that is left.',
       code: ['function ladderLength(beginWord, endWord, wordList) {', '  const near = (a, b) => [...a].filter((ch, i) => ch !== b[i]).length === 1;', '  let rest = wordList.filter(w => w !== beginWord);', '  let queue = [beginWord], steps = 1;', '  while (queue.length) {', '    if (queue.includes(endWord)) return steps;', '    const next = rest.filter(w => queue.some(q => near(q, w)));', '    rest = rest.filter(w => !next.includes(w));', '    queue = next; steps++;', '  }', '  return 0;', '}'],
-      slow: { steps: n => n * n, why: 'Each word is compared with thousands of others, and few of them are neighbours. The best answer makes 130 tries for each word of 5 letters. So for 10 words comparing is even cheaper, but for 5000 it is far slower.' },
+      slow: { steps: n => n * n, why: 'Each word is compared with thousands of others, and few of them are neighbours. The best answer makes 130 tries for each word of 5 letters. For 10 words comparing is cheaper. For 5000 it needs up to 5000 comparisons for each word.' },
       learn: 'Going level by level is right. Only the search for neighbours is slow, and a word has few possible neighbours.',
     },
   ],

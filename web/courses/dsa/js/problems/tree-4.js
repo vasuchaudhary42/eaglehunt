@@ -61,7 +61,7 @@ DSA.problem({
     fits: d => isTree(d.lv, 0, 1e4, -1000, 1000),
     notes: [
       'The tree that comes back has the same five nodes in the same places: 2 and 3 under the root, 4 and 5 under node 3. Your own string may look different.',
-      'The value 3 appears twice, and every node has only a left child. Both facts survive: the tree that comes back is the same chain to the left.',
+      'The value 3 appears twice, and no node has a right child. Both facts survive: the tree that comes back is the same chain to the left.',
       'A tree with one node comes back as a tree with one node, and both of its children are missing.',
     ],
   },
@@ -74,7 +74,7 @@ DSA.problem({
   recap: ['Write: the value, then the left side, then the right side. An empty place becomes #.', 'Join with commas: this is the text.', 'Read: take the pieces one by one, in the same order.', 'Piece is #: empty place. Otherwise make a node, build its left side, then its right side.'],
   cx: 'O(n) time for both functions: a tree of n nodes gives 2n + 1 pieces, and each piece is written once and read once. O(n) space for the pieces.',
   traps: ['Leaving out the null markers. Without them, many different trees give the same list of values.', 'Taking the next piece with shift on the array. It can cost O(n) each time; keep an index instead.', 'Joining without a separator. The values 1 and 23 then look the same as 12 and 3.', 'Forgetting Number when reading. The values come back as strings, and "5" is not 5.'],
-  follow: 'On LeetCode the two functions are methods of a Codec class. A level-order version with a queue also works; it is the format LeetCode shows. For a binary search tree (449) no markers are needed: the preorder values and the search tree rule fix the shape.',
+  follow: 'Does a level-order text work too? Yes, with a queue and the same marks for empty places. LeetCode shows its trees in that form. For a binary search tree (449) no marks are needed: the preorder values and the search tree rule fix the shape. On LeetCode the two functions are methods of a Codec class.',
   fn: 'codec',
   code: [
     'function serialize(root) {',
@@ -383,12 +383,12 @@ DSA.problem({
   ask: 'An array is sorted in rising order with no repeated values. Build a height-balanced binary search tree from it. Balanced means: at every node, the heights of the two subtrees differ by at most 1.',
   signals: ['Sorted input and a search tree: the sorted order is the inorder of the tree.', 'Balanced means both sides of every node need about the same number of values.'],
   hints: ['In a search tree, smaller values go left of the root and larger values go right. Which value must be the root so that both sides get equally many values?', 'The middle value. Then the part of the array left of it must become the left subtree, and the part right of it the right subtree. That is the same problem again, only smaller.', 'Write build for a range from lo to hi. An empty range gives null. Otherwise the middle index becomes the node. The range left of it builds the left child, the range right of it the right child.'],
-  idea: 'The middle value splits the other values into two groups whose sizes differ by at most 1. A tree built this way is as low as possible, so its height depends only on how many values it has. One value more adds at most one level, so the two heights differ by at most 1. All values left of the middle are smaller, so the search tree rule holds as well.',
+  idea: 'The middle value splits the other values into two groups whose sizes differ by at most 1. The height of a tree built this way depends only on how many values it has. One value more makes the larger half at most one value bigger, so it adds at most one level. So the two heights differ by at most 1. All values left of the middle are smaller, so the search tree rule holds as well.',
   steps: ['build(lo, hi) makes a tree from nums[lo..hi].', 'If lo > hi, the range is empty: return null.', 'Take mid = the middle index and make a node from nums[mid].', 'The left child is build(lo, mid − 1).', 'The right child is build(mid + 1, hi).', 'Return the node. The answer is build(0, n − 1).'],
   key: 'The middle value becomes the root. Then both halves have almost the same size.',
   recap: ['Take the middle value: it is the root of this part.', 'Build the left side: from the values before the middle.', 'Build the right side: from the values after the middle.', 'No values left: empty place.'],
   cx: 'O(n) time: each value becomes one node, and its place is found in one step. O(log n) space for the recursion, because every range is half of the one before.',
-  traps: ['Slicing the array in every call. It works, but it copies values again and again. Pass lo and hi instead.', 'Giving a child a range that still contains mid. The ranges are lo to mid − 1 and mid + 1 to hi; otherwise the recursion never ends.', 'Expecting one fixed answer. With an even number of values, either of the two middle values is a valid root.'],
+  traps: ['Slicing the array in every call. The tree is right, but the copies cost O(n log n) time in total. Pass lo and hi instead.', 'Giving a child a range that still contains mid. The ranges are lo to mid − 1 and mid + 1 to hi; otherwise the recursion never ends.', 'Forgetting to round the middle index. For two values (0 + 1) / 2 is 0.5, and there is no value at index 0.5. The node then holds undefined.'],
   follow: 'For a sorted linked list (109) there is no index. Find the middle with a slow and a fast pointer, or build the tree in inorder while walking the list once.',
   fn: 'sortedArrayToBST',
   code: [

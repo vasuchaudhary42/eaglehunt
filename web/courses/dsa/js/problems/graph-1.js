@@ -29,12 +29,12 @@ DSA.problem({
   ask: 'A grid holds land cells "1" and water cells "0". Land cells that touch side by side belong to one island. Count the islands.',
   signals: ['A grid where cells are joined to their four neighbours.', 'You must count groups of joined cells, not single cells.'],
   hints: ['If you count every land cell, one island is counted many times. How can each island be counted only once?', 'When the scan meets a land cell that is not marked yet, count one island. Then mark every land cell joined to it.', 'Scan all cells. On unmarked land, add 1 and run a DFS with a stack. Mark a cell when you push it, and push its unmarked land neighbours.'],
-  idea: 'The search from one land cell marks its whole island and nothing else. So the scan can meet unmarked land only once per island. The number of searches started is the number of islands.',
+  idea: 'The search goes on from land to land until no marked cell has an unmarked land neighbour. So it marks everything joined to the start, which is the whole island. The scan can then meet unmarked land only once per island, so the number of searches is the number of islands.',
   steps: ['Scan the grid row by row.', 'Skip water and land that is already marked.', 'On unmarked land, add 1 to the count and mark the cell.', 'Push the cell on a stack. Pop a cell, then mark and push each unmarked land neighbour.', 'When the stack is empty, the whole island is marked. Continue the scan.'],
   key: 'Each time you find new land, visit its whole island. Count how often you start.',
   recap: ['Look at every cell: skip water and land you already visited.', 'New land: count one island.', 'Visit the whole island: go to all land neighbours and mark them.', 'Continue the scan: the marked island is never counted again.'],
   cx: 'O(rows × columns) time: each cell is scanned once and pushed at most once. O(rows × columns) space for the marks and the stack.',
-  traps: ['Marking a cell when it is popped, not when it is pushed. The same cell can then enter the stack many times.', 'Counting diagonal neighbours. Only up, down, left and right join two land cells.', 'Checking the cell before checking the bounds. That reads outside the grid.'],
+  traps: ['Marking a cell when it is popped, not when it is pushed. The count stays right, but several neighbours push the same cell. With a queue it gets much worse: a 10 × 10 block of land makes over 180,000 pushes, not 100.', 'Counting diagonal neighbours. Only up, down, left and right join two land cells.', 'Reading the cell before checking the bounds. Above the first row there is no row to read from, so the code stops with an error.'],
   follow: 'A recursive DFS is shorter, but a large island can overflow the call stack. BFS with a queue works the same way. If land is added over time, use union-find (305).',
 });
 
@@ -61,10 +61,10 @@ DSA.problem({
   signals: ['Cells in a grid are kept or changed depending on whether their group touches the border.', 'It is easier to find the cells that stay than the cells that change.'],
   hints: ['Which O cells can never be captured? Think about where they lie.', 'An O on the border is safe. Every O joined to a safe O is safe too. All other O cells are captured.', 'Run a DFS from every O on the border and mark what it reaches with a third letter. Then one pass turns marked cells back to O and all others to X.'],
   idea: 'An O stays exactly when a path of O cells joins it to the border. A search that starts on the border finds all such cells and no others. So every O the search did not mark is surrounded.',
-  steps: ['Write a DFS that marks an O cell with S for safe and then visits its four neighbours.', 'Start that DFS from every cell in the left and right columns.', 'Start it from every cell in the top and bottom rows.', 'Walk the whole board: S becomes O again, every other cell becomes X.'],
+  steps: ['Write a DFS that stops outside the board and on every cell that is not O. Otherwise it marks the cell with S for safe and visits the four neighbours.', 'Start that DFS from every cell in the left and right columns.', 'Start it from every cell in the top and bottom rows.', 'Walk the whole board: S becomes O again, every other cell becomes X.'],
   key: 'Do not look for surrounded cells. Look for the safe ones, which touch the border.',
   recap: ['Start at every O on the border: it is safe.', 'Follow its O neighbours: mark all of them as safe.', 'Walk the whole board: every O without a mark becomes X.', 'Safe cells become O again: the board is done.'],
-  cx: 'O(rows × columns) time. O(rows × columns) space for the recursion in the worst case.',
+  cx: 'O(rows × columns) time: each O is marked at most once, and the last pass visits each cell once. O(rows × columns) space: on a board full of O, the calls for all cells can be open at once.',
   traps: ['Turning O into X during a search from an inner O. Only at the end does that search know whether its group touches the border.', 'Forgetting to turn the S marks back to O in the last pass.', 'Starting only from the corners. Every border cell must start a search.'],
   follow: 'On LeetCode the board is a grid of characters and the function returns nothing; it changes the board. In plain Node, a board of 100 × 100 cells full of O already overflows the call stack. BFS with a queue avoids that.',
   fn: 'solve',
@@ -122,7 +122,7 @@ DSA.problem({
     s(8, `Every cell of the left and right columns has started a search. Safe cells so far: ${safeCount}.`, show(), [['safe cells', safeCount]]);
     for (let c = 0; c < Cn; c++) { dfs(0, c, null); dfs(Rn - 1, c, null); }
     cur = null;
-    s(9, `Every cell of the top and bottom rows has started a search. ${safeCount === 1 ? '1 cell carries an S' : safeCount ? safeCount + ' cells carry an S' : 'No cell carries an S'}. Every O without an S is surrounded.`, show(), [['safe cells', safeCount]]);
+    s(9, `Every cell of the top and bottom rows has started a search. ${safeCount === 1 ? '1 cell carries an S' : safeCount ? safeCount + ' cells carry an S' : 'No cell carries an S'}. No other search follows.`, show(), [['safe cells', safeCount]]);
     let captured = 0, askedRow = false;
     for (let r = 0; r < Rn; r++) {
       let back = 0, cap = 0, capAt = -1;
@@ -131,7 +131,7 @@ DSA.problem({
       if (cap) askedRow = true;
       for (let c = 0; c < Cn; c++) g[r][c] = g[r][c] === 'S' ? 'O' : 'X';
       captured += cap;
-      s(12, `Row ${r}: ${back ? plural(back, 'S cell') + ' turned back to O' : 'no S cell'}, ${cap ? plural(cap, 'unmarked O cell') + ' turned to X' : 'no O to capture'}.`, show(), [['r', r], ['captured', captured]], ask);
+      s(12, `Row ${r}: ${back ? plural(back, 'S cell') + ' turned back to O' : 'no S cell'}, ${cap ? plural(cap, 'O cell') + ` turned to X, because no search from the border reached ${cap === 1 ? 'it' : 'them'}` : 'no O to capture'}.`, show(), [['r', r], ['captured', captured]], ask);
     }
     s(13, captured ? `Done. ${plural(captured, 'O cell')} had no path to the border and became X.` : 'Done. No O was surrounded, so the board looks the same as at the start.', show(), [['captured', captured]], { end: true });
     F.res = g.map(row => row.join('')); return F;
@@ -160,11 +160,11 @@ DSA.problem({
   ask: 'A grid gives the height of each cell of an island. The Pacific touches the top and left edges, the Atlantic the bottom and right edges. Rain flows to a neighbour that is not higher. List the cells whose water can reach both oceans.',
   signals: ['Many start cells, and the question is which of them can reach a fixed target.', 'Searching backwards from the target answers all start cells in one search.'],
   hints: ['Searching from every cell down to the oceans repeats the same work many times. Where else could a search start?', 'Start at an ocean and walk backwards, to neighbours that are the same height or higher. Every cell you reach can send water to that ocean.', 'Do one DFS from all Pacific edge cells and one from all Atlantic edge cells, each with its own table of marks. The answer is every cell marked in both tables.'],
-  idea: 'Water flows from a cell to the ocean exactly when the ocean can walk back to that cell without stepping down. So one backwards search per ocean finds every cell that reaches it. A cell in both sets reaches both oceans.',
+  idea: 'On its way to the ocean, water never goes up. Read that way backwards, and it never goes down, so the search from the ocean can walk it. The other way round, each way of the search is a way for water. So each search finds exactly the cells that reach its ocean, and a cell in both sets reaches both.',
   steps: ['Make two tables of marks, one per ocean.', 'Write a DFS that stops outside the grid, on a marked cell, or on a cell lower than the one it came from.', 'Otherwise it marks the cell and visits the four neighbours.', 'Run it from the left and top edges with the Pacific table.', 'Run it from the right and bottom edges with the Atlantic table.', 'Collect every cell marked in both tables.'],
   key: 'Start at the oceans and walk uphill. A cell that both oceans reach is an answer.',
   recap: ['Start from the Pacific borders: the top row and the left column.', 'Walk only to cells that are equal or higher: mark them.', 'Do the same from the Atlantic borders: the bottom row and the right column.', 'Collect the cells with both marks: water from there reaches both oceans.'],
-  cx: 'O(rows × columns) time and space. Each cell is marked at most once per ocean.',
+  cx: 'O(rows × columns) time: each cell is marked at most once per ocean and tries four neighbours. O(rows × columns) space: two tables of marks and the open calls.',
   traps: ['Walking downhill in the backwards search. From the ocean you must go to the same height or higher.', 'Using one table of marks for both oceans. A cell reached from the Pacific would block the Atlantic search.', 'Using > instead of ≥ in the height test. Water also flows between cells of equal height.'],
   follow: 'The brute force searches downhill from every cell and costs O((rows × columns)²). In plain Node, a flat grid of 100 × 100 cells already overflows the call stack here. BFS from the edges finds the same cells and avoids that.',
   fn: 'pacificAtlantic',
@@ -282,8 +282,8 @@ DSA.problem({
   steps: ['Write area(r, c): outside the grid or on water it returns 0.', 'Otherwise set the cell to 0, so it is never counted again.', 'Return 1 plus the areas from the four neighbours.', 'Scan the grid. On every land cell, call area and keep the largest result in best.', 'Return best.'],
   key: 'Visit each island once and count its cells.',
   recap: ['Look at every cell: start only on land.', 'Count the cell and turn it into water: then it is never counted twice.', 'Add the four neighbours: each returns the size of its part.', 'Keep the largest island: that is the answer.'],
-  cx: 'O(rows × columns) time. O(rows × columns) space for the recursion in the worst case.',
-  traps: ['Sinking the cell after the four calls, not before. The neighbours then call back and the recursion never ends.', 'Returning 1 from water or from outside the grid. Those calls must return 0.', 'Changing the input when the interviewer wants it kept. Use a separate table of marks then.'],
+  cx: 'O(rows × columns) time: each land cell is sunk once and makes four calls. O(rows × columns) space: when the whole grid is land, the calls for all cells can be open at once.',
+  traps: ['Sinking the cell after the four calls, not before. The neighbours then call back and the recursion never ends.', 'Returning 1 from water or from outside the grid. Those calls must return 0.', 'Calling only the neighbours below and on the right, because the scan goes that way. An island can also turn left or up: [[0, 1], [1, 1]] then gives 2, not 3.'],
   follow: 'If the grid must stay unchanged, keep a seen table. For a huge island, use a stack or a queue and count the cells you pop. Union-find with sizes also works.',
   fn: 'maxAreaOfIsland',
   code: [
@@ -322,7 +322,7 @@ DSA.problem({
   },
   run(d) {
     const g = d.grid.map(row => row.slice()), Rn = g.length, Cn = g[0].length, F = [], s = rec(F), id = g.map(row => row.map(() => 0));
-    let best = 0, bestId = 0, isl = 0, cells = 0, cur = null, done = false;
+    let best = 0, bestId = 0, isl = 0, cells = 0, cur = null, done = false, askedSum = false;
     const show = () => [G('grid (colour = island already sunk to 0)', g.map((row, i) => row.map((v, j) => ({ v, c: cur && cur[0] === i && cur[1] === j ? 'on' : done && id[i][j] === bestId && bestId ? 'hit' : id[i][j] ? `isl${(id[i][j] - 1) % 6}` : v === 1 ? '' : 'water' }))))];
     const vars = () => [['best', best]].concat(isl ? [['cells in this island', cells]] : []);
     const area = (r, c) => {
@@ -331,7 +331,10 @@ DSA.problem({
       s(5, `${at(r, c)} is land. Set it to 0 so no other call counts it again. Cells of this island so far: ${cells}.`, show(), vars());
       const part = DIRS.map(([x, y]) => area(r + x, c + y)), total = 1 + part[0] + part[1] + part[2] + part[3];
       cur = [r, c];
-      s(6, `The call for ${at(r, c)} returns 1 + ${part[0]} (down) + ${part[1]} (up) + ${part[2]} (right) + ${part[3]} (left) = ${total}.`, show(), vars().concat([['returns', total]]));
+      const add = !askedSum && total > 2;
+      if (add) askedSum = true;
+      const ask = add ? { ask: { q: `The four calls from ${at(r, c)} returned ${part[0]} (down), ${part[1]} (up), ${part[2]} (right) and ${part[3]} (left). What does the call for ${at(r, c)} return?`, right: `${total}: its own cell and the ${total - 1} from the calls`, wrong: [`${total - 1}: the sum of the four calls`, '1: a call counts only its own cell'] } } : {};
+      s(6, `The call for ${at(r, c)} returns 1 + ${part[0]} (down) + ${part[1]} (up) + ${part[2]} (right) + ${part[3]} (left) = ${total}.`, show(), vars().concat([['returns', total]]), ask);
       return total;
     };
     s(8, 'best = 0. Scan the grid row by row. Every land cell the scan meets belongs to an island that is not measured yet.', show(), vars());
@@ -341,7 +344,7 @@ DSA.problem({
       const a = area(r, c), was = best, right = String(Math.max(best, a));
       if (a > best) { best = a; bestId = isl; }
       cur = null;
-      s(11, a > was ? `The island found at ${at(r, c)} has area ${a}. That beats ${was}, so best = ${a}.` : `The island found at ${at(r, c)} has area ${a}. That does not beat ${was}, so best stays ${was}.`, show(), vars(), isl <= 3 ? { ask: { q: `The island found at ${at(r, c)} has area ${a}. best was ${was}. What is best now?`, right, wrong: others(right, [String(a + was), String(Math.min(a, was)), String(Math.max(a, was) + 1)], '0') } } : {});
+      s(11, a > was ? `The island found at ${at(r, c)} has area ${a}. That beats ${was}, so best = ${a}.` : `The island found at ${at(r, c)} has area ${a}. That does not beat ${was}, so best stays ${was}.`, show(), vars(), isl > 1 && isl <= 4 ? { ask: { q: `The island found at ${at(r, c)} has area ${a}. best was ${was}. What is best now?`, right, wrong: others(right, [String(a + was), String(Math.min(a, was)), String(Math.max(a, was) + 1)], '0') } } : {});
     }
     done = true; cur = null;
     s(12, best ? `No land is left. The largest island has ${plural(best, 'cell')}.` : 'The grid has no land, so the answer is 0.', show(), [['best', best]], { end: true });
@@ -375,9 +378,9 @@ DSA.problem({
   steps: ['Put the word list into a set. If endWord is not in it, return 0.', 'Start a queue with beginWord and set steps = 1.', 'For each word in the queue: if it is endWord, return steps.', 'Build every word that differs in one letter. If it is in the set, remove it and add it to the next level.', 'When the level is done, the next level becomes the queue and steps grows by 1.', 'If the queue runs empty, return 0.'],
   key: 'Each word is a node, and changing one letter is a step. Go level by level.',
   recap: ['Put all words in a set: the end word must be in it, otherwise return 0.', 'Start with the first word: step 1.', 'Change each letter to all 26 letters: a word in the set joins the next level. Remove it from the set.', 'End word is reached: return the number of steps. No level left: return 0.'],
-  cx: 'O(n × L² × 26) time, O(n × L) space. n is the number of words and L their length. Each word has L × 26 candidates, and building one costs O(L).',
-  traps: ['Returning the number of moves. The answer counts words, so it starts at 1.', 'Marking a word as used when it leaves the queue, not when it enters. The same word then enters the queue many times.', 'Comparing every pair of words to build the graph. With 5000 words that is far slower than trying 26 letters per position.', 'Forgetting that endWord must be in the list, while beginWord need not be.'],
-  follow: 'Bidirectional BFS searches from both ends and always grows the smaller side. It visits far fewer words. Word Ladder II (126) asks for all shortest chains: keep the parents of each word per level.',
+  cx: 'O(n × L² × 26) time: each of the n words of length L has L × 26 candidates, and building one costs O(L). O(n × L) space: the set and the queues hold at most n words, each with L letters.',
+  traps: ['Returning the number of moves. The answer counts words, so it starts at 1.', 'Marking a word as used when it leaves the queue, not when it enters. The answer stays right, but the same word enters the queue many times. One test with 5000 words made over 55,000 entries.', 'Comparing every pair of words to build the graph. With 5000 words that is about 12.5 million comparisons. Trying 26 letters per position needs only 650,000 tries for words of 5 letters.', 'Forgetting that endWord must be in the list, while beginWord need not be.'],
+  follow: 'Bidirectional BFS searches from both ends and always grows the smaller side. It usually visits far fewer words. Word Ladder II (126) asks for all shortest chains: keep the parents of each word per level.',
   fn: 'ladderLength',
   code: [
     'function ladderLength(beginWord, endWord, wordList) {',
@@ -494,8 +497,8 @@ DSA.problem({
   steps: ['Collect every gate in a queue.', 'Take the cells of the current level one by one and look at their four neighbours.', 'Skip a neighbour that is outside the grid or does not hold infinity. That covers walls, gates and rooms already filled.', 'Otherwise write the distance of the current cell plus 1 and add the neighbour to the next level.', 'The next level becomes the queue. Stop when it is empty.'],
   key: 'Start from all gates at once. The first distance a room gets is its shortest.',
   recap: ['Put every gate in the queue: with distance 0.', 'Look at the four neighbours: only rooms that have no distance yet.', 'Write the distance: one more than the current cell. Then add the room to the queue.', 'Queue is empty: every reachable room is filled.'],
-  cx: 'O(rows × columns) time and space. Every room enters the queue at most once.',
-  traps: ['One BFS per gate, or one per room. That costs O((rows × columns)²).', 'Adding a room to the queue without writing its distance at once. It can then be added again by another neighbour.', 'Adding 1 to a cell that still holds infinity. In a 32-bit language that overflows. Only gates and filled rooms may enter the queue.'],
+  cx: 'O(rows × columns) time: every cell enters the queue at most once and looks at four neighbours. O(rows × columns) space: the queue can hold a large part of the grid.',
+  traps: ['One BFS per gate, or one per room. That costs O((rows × columns)²). With one gate in a corner of a 250 × 250 grid, a BFS per room takes almost 3 billion steps.', 'Adding a room to the queue without writing its distance at once. Several neighbours then add the same room, and the copies multiply on every level. One gate in a corner of an open 10 × 10 grid gives over 180,000 entries, not 100.', 'Putting the empty rooms into the queue at the start too. They hold no distance yet, so 2147483647 + 1 is written into their neighbours.'],
   follow: 'The real function gets the grid, returns nothing and changes the grid. This page returns the grid so it can be checked. The same many-source BFS solves 994 Rotting Oranges and 542 01 Matrix.',
   fn: 'wallsAndGates',
   code: [
@@ -556,7 +559,7 @@ DSA.problem({
       G('rooms (G = gate, █ = wall, ∞ = empty room not reached yet)', g.map((row, i) => row.map((v, j) => ({ v: v === -1 ? '█' : v === 0 ? 'G' : v === INF ? '∞' : v, c: cur && cur[0] === i && cur[1] === j ? 'on' : from && from[0] === i && from[1] === j ? 'sel' : v === -1 ? 'pre' : v === 0 ? 'hit' : v === INF ? '' : has(next, i, j) ? 'isl2' : 'isl0' })))),
       L('queue (this level)', queue.map(p => at(p[0], p[1])), 'queue'), L('next level', next.map(p => at(p[0], p[1]))),
     ];
-    const vars = () => [['distance of this level', level]];
+    const vars = () => (queue.length ? [['distance of this level', level]] : []);
     s(3, 'The queue is empty at first. The search will start from the gates, not from the rooms.', show(), []);
     for (let r = 0; r < Rn; r++) for (let c = 0; c < Cn; c++) if (g[r][c] === 0) queue.push([r, c]);
     s(6, queue.length ? `The scan found ${plural(queue.length, 'gate')}: ${queue.map(p => at(p[0], p[1])).join(', ')}. ${queue.length === 1 ? 'It enters' : 'All of them enter'} the queue with distance 0.` : 'The scan found no gate, so the queue stays empty and no room can be filled.', show(), vars());

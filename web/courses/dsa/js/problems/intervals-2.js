@@ -40,12 +40,12 @@ DSA.problem({
   ask: 'You get the start and end time of each meeting. Two meetings that overlap need different rooms. Return the smallest number of rooms that fits all meetings. A meeting may start at the moment another one ends.',
   signals: ['They ask for the largest number of things that are active at the same moment.', 'Which meeting sits in which room does not matter. Only the count matters.'],
   hints: ['At one moment in time, how many rooms are busy? When is that number the highest?', 'The number of busy rooms changes only when a meeting starts or ends. A start adds one and an end takes one away.', 'Write every meeting as two events, +1 at the start and −1 at the end. Sort all events by time and keep a running sum. The largest sum is the answer.'],
-  idea: 'At any moment you need one room for each meeting that is running, and a room is free again when its meeting ends. So the answer is the largest number of meetings running at once. The running sum of +1 and −1 events is exactly that number after every event.',
+  idea: 'At any moment you need one room for each meeting that is running. So you need at least the largest number of meetings that run at once. That many rooms are also enough: when a meeting starts, fewer other meetings than that are running, so one room is free. The running sum of the +1 and −1 events counts the running meetings.',
   steps: ['For every meeting, add the events (start, +1) and (end, −1).', 'Sort the events by time. When two times are equal, put the −1 first.', 'Walk through the events and add each +1 or −1 to cur.', 'Keep the largest value cur ever had. Return it.'],
   key: 'Count how many meetings run at the same time. The highest count is the number of rooms.',
   recap: ['Make two events per meeting: +1 at the start, −1 at the end.', 'Sort by time: at the same time, the end comes first, because that room is free again.', 'Walk through the events: keep a running sum.', 'Keep the highest sum: that is the answer.'],
   cx: 'O(n log n) time for the sort of 2n events, then one pass. O(n) space for the events.',
-  traps: ['Putting a start before an end at the same time. Then [5, 10] and [10, 15] seem to need two rooms.', 'Sorting the meetings by start and only comparing neighbours. A long early meeting can overlap many later ones.'],
+  traps: ['Putting a start before an end at the same time. Then [5, 10] and [10, 15] seem to need two rooms.', 'Sorting by start and comparing only neighbours. For [1, 9], [2, 3], [4, 8], [5, 6] this gives 2, because [1, 9] is forgotten after [2, 3]. Between 5 and 6 three meetings run.'],
   follow: 'The other well-known answer sorts by start and keeps a min-heap of end times. If the earliest end is not after the new start, reuse that room. Both are O(n log n).',
 });
 DSA.problem({
@@ -69,7 +69,7 @@ DSA.problem({
   ask: 'A list of intervals is sorted by start and no two of them overlap. Add one new interval. Merge it with everything it overlaps or touches, so the result is again sorted with no overlaps.',
   signals: ['The list is already sorted and free of overlaps. Only one new item arrives.', 'Sorting again would work but wastes the order you were given.'],
   hints: ['Compared with the new interval, an old interval can be in three places. Which three?', 'An old interval is fully to the left, fully to the right, or it overlaps. Because the list is sorted, these three groups come one after the other.', 'Copy the intervals that end before the new one starts. Then merge every interval that starts at or before the new end. Add the merged interval and copy the rest.'],
-  idea: 'The list is sorted, so the intervals that overlap the new one form one unbroken block. Everything before the block and after it stays unchanged. The block and the new interval become one interval from the smallest start to the largest end.',
+  idea: 'The list is sorted and nothing in it overlaps, so both the starts and the ends grow from left to right. The intervals that end before the new one come first, and those that start after it come last. All between them share a point with it, so they form one block. The block and the new interval become one interval, from the smallest start to the largest end.',
   steps: ['Copy every interval whose end is smaller than the new start.', 'While the current interval starts at or before the new end, widen the new interval to cover it.', 'Add the widened new interval to the output.', 'Copy all intervals that are left.'],
   key: 'Three parts: intervals before the new one, those that touch it, and those after it.',
   recap: ['Copy the intervals that end before the new one starts: they do not change.', 'Merge the ones that touch it: take the smallest start and the largest end.', 'Add the merged interval: once.', 'Copy the rest: they start after it ends.'],
@@ -104,9 +104,9 @@ DSA.problem({
   steps: ['Sort the balloons by end.', 'Remember x, the position of the last arrow. At first there is none.', 'For each balloon: if it starts after x, shoot a new arrow at its end and count it.', 'Otherwise the last arrow already bursts it.', 'Return the count.'],
   key: 'Shoot at the end of the balloon that ends first. It hits everything that overlaps there.',
   recap: ['Sort by end: the earliest end comes first.', 'Balloon starts after the last arrow: it needs a new arrow, placed at its own end.', 'Otherwise: the last arrow already hits it.', 'Return the number of arrows: count one for each new arrow.'],
-  cx: 'O(n log n) time for the sort, then one pass. O(1) extra space, because only the last arrow matters.',
+  cx: 'O(n log n) time for the sort, then one pass. O(1) extra space besides the sort, because only the last arrow matters.',
   traps: ['Sorting by start and shooting at the end of the first balloon. A long first balloon then puts the arrow too far right.', 'Asking for start ≥ x before a new arrow. A balloon that starts exactly at x is already burst.', 'In languages with fixed-size integers, a[1] − b[1] in the comparator can overflow. Compare with < there.'],
-  follow: 'Non-overlapping Intervals (435) is the same greedy with one change: intervals that only touch do not overlap there, so the test becomes start ≥ end.',
+  follow: 'Non-overlapping Intervals (435) uses the same sort and the same walk. Intervals that only touch do not overlap there, so the test becomes start ≥ end. And it asks how many to remove, so the answer is the number you skip.',
   fn: 'findMinArrowShots',
   code: [
     'function findMinArrowShots(points) {',
@@ -145,9 +145,9 @@ DSA.problem({
     s(3, 'No arrow has been shot yet, so x starts at −∞ and arrows at 0.', show(-1), [['arrows', arrows], ['x', xs()]]);
     p.forEach(([start, end], k) => {
       const need = start > x;
-      const ask = { ask: { q: `Balloon ${iv2(p[k])}. The last arrow is at ${xs()}. What happens?`, right: need ? 'Shoot a new arrow' : 'The last arrow bursts it', wrong: [need ? 'The last arrow bursts it' : 'Shoot a new arrow'] } };
+      const ask = k === 0 ? {} : { ask: { q: `Balloon ${iv2(p[k])}. The last arrow is at ${xs()}. What happens?`, right: need ? 'Shoot a new arrow' : 'The last arrow bursts it', wrong: [need ? 'The last arrow bursts it' : 'Shoot a new arrow'] } };
       if (need) {
-        s(5, `${iv2(p[k])} starts at ${start}. That is after x = ${xs()}, so the last arrow misses it.`, show(k), [['start', start], ['end', end], ['x', xs()], ['arrows', arrows]], ask);
+        s(5, k === 0 ? `No arrow has been shot yet, so nothing has hit ${iv2(p[k])}. With x = −∞ the test start > x is true.` : `${iv2(p[k])} starts at ${start}. That is after x = ${xs()}, so the last arrow misses it.`, show(k), [['start', start], ['end', end], ['x', xs()], ['arrows', arrows]], ask);
         arrows++; x = end; shots.push(x); by[k] = arrows - 1;
         s(7, `Shoot arrow ${arrows} at ${x}, the right edge. That is the best place to catch later balloons too.`, show(k), [['x', x], ['arrows', arrows]]);
       } else {
@@ -228,10 +228,10 @@ DSA.problem({
     while (i < fa.length && j < sb.length) {
       const a = fa[i], b = sb[j], lo = Math.max(a[0], b[0]), hi = Math.min(a[1], b[1]);
       const union = `[${Math.min(a[0], b[0])}, ${Math.max(a[1], b[1])}]`, right = lo <= hi ? `[${lo}, ${hi}]` : 'Nothing';
-      s(6, `Compare ${iv2(a)} with ${iv2(b)}. The later start is lo = ${lo}. The earlier end is hi = ${hi}.`, show(false), [['i', i], ['j', j], ['lo', lo], ['hi', hi]]);
-      const ask = { ask: { q: `${iv2(a)} and ${iv2(b)}: lo = ${lo}, hi = ${hi}. What do they share?`, right, wrong: [...new Set(['Nothing', union, lo <= hi ? `[${lo}, ${hi + 1}]` : `[${hi}, ${lo}]`])].filter(w => w !== right).slice(0, 2) } };
-      if (lo <= hi) { out.push([lo, hi]); s(7, `${lo} ≤ ${hi}, so both intervals cover [${lo}, ${hi}]. Add it to the answer.`, show(true), [['lo', lo], ['hi', hi]], ask); }
-      else s(7, `${lo} > ${hi}, so the two intervals share nothing. Add nothing.`, show(false), [['lo', lo], ['hi', hi]], ask);
+      const ask = round === 0 ? {} : { ask: { q: `Next are ${iv2(a)} and ${iv2(b)}. What do they share?`, right, wrong: [...new Set(['Nothing', union, lo <= hi ? `[${lo}, ${hi + 1}]` : `[${hi}, ${lo}]`])].filter(w => w !== right).slice(0, 2) } };
+      s(6, `Compare ${iv2(a)} with ${iv2(b)}. The later start is lo = ${lo}. The earlier end is hi = ${hi}.`, show(false), [['i', i], ['j', j], ['lo', lo], ['hi', hi]], ask);
+      if (lo <= hi) { out.push([lo, hi]); s(7, `${lo} ≤ ${hi}, so both intervals cover [${lo}, ${hi}]. Add it to the answer.`, show(true), [['lo', lo], ['hi', hi]]); }
+      else s(7, `${lo} > ${hi}, so the two intervals share nothing. Add nothing.`, show(false), [['lo', lo], ['hi', hi]]);
       const moveI = a[1] < b[1];
       const ask2 = round < 3 && a[1] !== b[1] ? { ask: { q: `${iv2(a)} ends at ${a[1]} and ${iv2(b)} ends at ${b[1]}. Which pointer does the code move?`, right: moveI ? 'i, in the first list' : 'j, in the second list', wrong: [moveI ? 'j, in the second list' : 'i, in the first list', 'Both pointers'] } } : {};
       if (moveI) { i++; s(8, `${iv2(a)} ends first, at ${a[1]}. It cannot meet a later interval, so move i to ${i}.`, show(false), [['i', i], ['j', j]], ask2); }
@@ -266,12 +266,12 @@ DSA.problem({
   ask: 'You get a list of closed intervals and a list of query points. The size of [l, r] is r − l + 1. For each query, return the size of the smallest interval that contains the point, or −1 if none does.',
   signals: ['Many queries ask the same kind of question, and the answers may be computed in any order.', 'Each query needs the smallest item among those that are "active" at one point.'],
   hints: ['Checking every interval for every query is too slow. Would it help to answer the queries in another order?', 'Answer the queries from small to large. Then intervals only ever enter the set of candidates by start, and they leave it for good once they end.', 'Sort intervals by start and queries by value. For each query, push the intervals that have started into a min-heap by size. Pop tops that end before the query. The top is the answer.'],
-  idea: 'With queries in rising order, an interval that has started stays started, and one that ended before a query has ended for all later queries too. So each interval is pushed once and popped at most once. The heap top is the smallest interval that has started and, after the pops, has not ended.',
+  idea: 'An interval contains q when it has started and has not ended. With queries in rising order, a started interval stays started, and an ended one is never needed again. So each interval is pushed at most once and popped at most once. After the pops the top contains q, and nothing in the heap is smaller. So its size is the answer, even if ended intervals lie below it.',
   steps: ['Sort the intervals by start.', 'Sort the queries by value, and keep each original position.', 'For each query q: push [size, end] for every interval with start ≤ q.', 'Pop while the top of the heap has end < q.', 'If the heap is not empty, the size on top is the answer for this query.', 'Store it at the original position of the query.'],
   key: 'Answer the queries from small to large and keep the open intervals in a heap, smallest first.',
   recap: ['Sort the intervals by start and the queries by value: remember the original place of each query.', 'Push every interval that has started: with its size and its end.', 'Remove from the top the ones that already ended: they are too old for all later queries too.', 'Read the top: its size is the answer. An empty heap gives −1.'],
   cx: 'O(n log n + q log q) time for n intervals and q queries: two sorts, and each interval enters and leaves the heap at most once. O(n + q) space for the heap and the answers.',
-  traps: ['Writing answers in sorted order. Each answer must go back to the original position of its query.', 'Trying to remove every ended interval from the heap. Only the top matters, so remove ended intervals when they reach the top.', 'Forgetting the + 1 in the size. The interval [4, 4] has size 1.'],
+  traps: ['Writing answers in sorted order. Each answer must go back to the original position of its query.', 'Searching the whole heap for ended intervals. That costs O(n) for every query. Only the top is read, so remove an ended interval when it reaches the top.', 'Forgetting the + 1 in the size. The interval [4, 4] has size 1.'],
   follow: 'If queries arrive one at a time, you cannot sort them. With small coordinates, compute the answer for every point first. Take intervals from small to large and paint their unpainted points. A union-find skips the painted points.',
   fn: 'minInterval',
   uses: ['Heap'],
@@ -332,16 +332,17 @@ DSA.problem({
         s(10, `${iv2([l, r])} starts at ${l}, which is not after q = ${q}. Push (size ${r - l + 1}, end ${r}) into the heap.`, show(i - 1, q), [['q', q], ['i', i], ['top', top() ? fm(top()) : 'none']]);
       }
       let popped = 0;
+      const t0 = top(), ask = k === 0 || !t0 ? {} : { ask: { q: `Query ${q}: the top of the heap is ${tp()}. What does the code do with it?`, ...(t0[1] < q
+        ? { right: `Pop it: it ended before ${q}`, wrong: [`Read its size ${t0[0]} as the answer`, 'Keep it: a later query may need it'] }
+        : { right: `Read its size ${t0[0]} as the answer`, wrong: ['Pop it: an earlier query has used it', 'Look below it for a smaller size'] }) } };
       while (heap.a.length && top()[1] < q) {
         const t = heap.pop(); st[t[2]] = 'gone'; popped++;
-        s(12, `The top (${fm(t)}) ended before q = ${q}. It cannot contain this query or any later one, so pop it.`, show(-1, q), [['q', q], ['top', top() ? fm(top()) : 'none']]);
+        s(12, `The top (${fm(t)}) ended before q = ${q}. It cannot contain this query or any later one, so pop it.`, show(-1, q), [['q', q], ['top', top() ? fm(top()) : 'none']], popped === 1 ? ask : {});
       }
-      if (!popped) s(12, top() ? `The top ${tp()} does not end before q = ${q}. Nothing to pop.` : `The heap is empty, so there is nothing to pop for q = ${q}.`, show(-1, q), [['q', q], ['top', top() ? fm(top()) : 'none']]);
-      const val = top() ? top()[0] : -1, right = String(val).replace('-', '−');
-      const wrong = [...new Set(['−1'].concat(iv.map(x => String(x[1] - x[0] + 1))))].filter(w => w !== right).slice(0, 2);
-      const ask = { ask: { q: `Query ${q}: the heap holds ${heap.a.length ? heap.a.map(e => `(${fm(e)})`).join(', ') : 'nothing'}. What is the answer?`, right, wrong: wrong.length ? wrong : ['0'] } };
-      if (top()) { ans[idx] = val; done.add(idx); s(13, `The top ${tp()} started by ${q} and has not ended, so it contains ${q}. It is the smallest such interval. Write ${val} at ans[${idx}].`, show(top()[2], q), [['q', q], ['idx', idx], ['ans[idx]', val]], ask); }
-      else { done.add(idx); s(13, `The heap is empty, so no interval contains ${q}. ans[${idx}] stays −1.`, show(-1, q), [['q', q], ['idx', idx], ['ans[idx]', -1]], ask); }
+      if (!popped) s(12, top() ? `The top ${tp()} does not end before q = ${q}. Nothing to pop.` : `The heap is empty, so there is nothing to pop for q = ${q}.`, show(-1, q), [['q', q], ['top', top() ? fm(top()) : 'none']], ask);
+      const val = top() ? top()[0] : -1;
+      if (top()) { ans[idx] = val; done.add(idx); s(13, `The top ${tp()} started by ${q} and has not ended, so it contains ${q}. It is the smallest such interval. Write ${val} at ans[${idx}].`, show(top()[2], q), [['q', q], ['idx', idx], ['ans[idx]', val]]); }
+      else { done.add(idx); s(13, `The heap is empty, so no interval contains ${q}. ans[${idx}] stays −1.`, show(-1, q), [['q', q], ['idx', idx], ['ans[idx]', -1]]); }
     });
     pos = order.length;
     s(15, `All queries are answered. In the original order the answers are [${ans.join(', ').replace(/-/g, '−')}].`, show(-1, null), [], { end: true });

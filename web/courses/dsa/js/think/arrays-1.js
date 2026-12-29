@@ -2,7 +2,7 @@
 (() => {
 DSA.think(13, [
   { at: 0, q: 'You read the numeral from left to right. How much must you see to know the sign of one letter?', right: 'This letter and the next one', wrong: ['Only this letter', 'This letter and every letter before it'], why: 'Values normally fall from left to right. A bigger letter right after this one is the only sign of a subtracting pair.' },
-  { at: 6, visit: 2, q: 'A letter smaller than the next one is subtracted. Why may we do that before the next letter is added?', right: 'The next letter is added in full on its own turn', wrong: ['This step adds the whole pair, and the next letter is skipped', 'The total is corrected after the loop'], why: 'The order does not change a sum: for XC, −10 and then +100 is 90. Each letter only decides its own sign, so no pair needs special code.' },
+  { at: 6, visit: 2, q: 'The pair XC is worth 90, but no line of this code handles a pair. Why is the total still right?', right: 'X and C each count on their own turn: −10, then +100', wrong: ['The step for X adds 90, and C is skipped', 'The total is corrected after the loop'], why: 'The order does not change a sum. Each letter only decides its own sign, so the six pairs need no special code.' },
   { at: 'end', q: 'A teammate writes this. What does "II" return now?', right: '0', wrong: ['2, the change is harmless', '1'], why: 'Equal letters are not a subtracting pair. With <= the first I is subtracted and the second is added.', proof: { swap: ['cur < next', 'cur <= next'], run: f => f('II'), gives: 0 } },
 ]);
 DSA.think(28, [
@@ -21,7 +21,7 @@ DSA.think(54, [
   { at: 'end', q: 'The check before the bottom row is removed. What does the matrix [[1, 2, 3]] give?', right: '[1, 2, 3, 2, 1]', wrong: ['[1, 2, 3]', '[1, 2, 3, 3, 2, 1]'], why: 'After the top row, no rows are left. Without the check, the same row is read again from right to left.', proof: { swap: ['if (top <= bot) {', '{'], run: f => f([[1, 2, 3]]), gives: [1, 2, 3, 2, 1] } },
 ]);
 DSA.think(58, [
-  { at: 0, q: 'Splitting on spaces also works. What does reading from the right improve?', right: 'It needs no extra memory and stops after the last word', wrong: ['It is the only way to handle spaces at the end', 'It changes the worst case from O(n²) to O(n)'], why: 'Split builds every word although only the last one matters. The worst case is O(n) for both.' },
+  { at: 0, q: 'Trimming the text and then splitting it at spaces also works. What does reading from the right improve?', right: 'It needs no extra memory and stops after the last word', wrong: ['It is the only way to handle spaces at the end', 'It changes the worst case from O(n²) to O(n)'], why: 'Split builds every word although only the last one matters. The worst case is O(n) for both.' },
   { at: 5, q: 'Take "go home  ". The first loop has ended. Where is i before we count?', right: 'On the last letter of "home"', wrong: ['On the first letter of "home"', 'On the space before "home"'], why: 'Knowing what is true after each loop lets the second loop only count. It does not have to think about spaces at the end.' },
   { at: 'end', q: 'The line that skips spaces is deleted. What does "hi " return?', right: '0', wrong: ['2', '3'], why: 'The counting loop meets the space at once and stops with len = 0.', proof: { swap: ["while (s[i] === ' ') i--;", ''], run: f => f('hi '), gives: 0 } },
 ]);
@@ -32,7 +32,7 @@ DSA.think(73, [
 ]);
 DSA.think(121, [
   { at: 0, q: 'Checking every pair of days is O(n²). What makes one pass enough?', right: 'For a selling day, only the cheapest earlier day matters', wrong: ['The best selling day is always the highest price', 'The best buying day is always the lowest price of all'], why: 'The lowest price of all may come after the highest one. The question must be asked for each selling day.' },
-  { at: 4, q: 'A new lowest price appears. The old low may have given a profit already. Why may we forget the old low?', right: 'On every later day, the new low gives more profit', wrong: ['A new lowest price always leads to the best profit', 'Its profit is worked out again after the loop'], why: 'A profit that was found is safe in best. The old price could only help a later sale, and there the lower price is always the better buy.' },
+  { at: 5, visit: 3, q: 'Suppose a new lowest price has replaced an old low that gave a profit. Why may we forget the old low?', right: 'On every later day, the new low gives more profit', wrong: ['A new lowest price always leads to the best profit', 'Its profit is worked out again after the loop'], why: 'A profit that was found is safe in best. The old price could only help a later sale, and there the lower price is always the better buy.' },
   { at: 'end', q: 'A developer starts low at 0 instead of the first price. What does [7, 6, 4] return?', right: '6', wrong: ['0', '7'], why: 'No price is below 0, so low never changes. The code sells for 6 after buying on a day that does not exist.', proof: { swap: ['low = prices[0]', 'low = 0'], run: f => f([7, 6, 4]), gives: 6 } },
 ]);
 DSA.think(151, [
@@ -42,7 +42,7 @@ DSA.think(151, [
 ]);
 DSA.think(169, [
   { at: 0, q: 'What does count mean in this method?', right: 'Copies of the candidate that are not cancelled yet', wrong: ['Copies of the candidate seen since the array started', 'How far the candidate is above half of the array'], why: 'A different value cancels one copy. So count can be 1 even when the candidate has appeared many times.' },
-  { at: 4, visit: 2, q: 'At count 0, any value can take over, even when the majority was the candidate. Why is the answer still safe?', right: 'Each cancelled pair used at most one majority copy', wrong: ['The first candidate is kept and compared at the end', 'The old count goes on when that value comes back'], why: 'So the majority still fills more than half of the values that are left. The same method can start again there, with nothing to remember.' },
+  { at: 5, visit: 4, q: 'Suppose the majority was the candidate, but the count fell to 0 and another value took over. Why is the answer still safe?', right: 'Each cancelled pair used at most one majority copy', wrong: ['The first candidate is kept and compared at the end', 'The old count goes on when that value comes back'], why: 'So the majority still fills more than half of the values that are left. The same method can start again there, with nothing to remember.' },
   { at: 'end', q: 'The array is [1, 2, 3], so there is no majority. What does this code return?', right: '3, which is wrong, and nothing warns you', wrong: ['null', 'It throws an error'], why: 'The method only finds a candidate. Without the promise of a majority, count the candidate in a second pass.', proof: { run: f => f([1, 2, 3]), gives: 3 } },
 ]);
 DSA.think(189, [

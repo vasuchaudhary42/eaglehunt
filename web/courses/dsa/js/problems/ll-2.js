@@ -34,9 +34,9 @@ DSA.problem({
   steps: ['Put a dummy node in front of the head. Start fast and slow on it.', 'Move fast forward n + 1 times.', 'Move fast and slow together until fast is null.', 'Set slow.next = slow.next.next to skip the target.', 'Return dummy.next.'],
   key: 'Keep two pointers n + 1 nodes apart. When the front one falls off, the back one stands before the target.',
   recap: ['Put a dummy node in front: it helps when the head itself is removed.', 'Move fast n + 1 steps ahead: slow stays on the dummy.', 'Move both together: until fast leaves the list.', 'Skip the next node of slow: that is the one to remove.'],
-  cx: 'O(length) time: one pass is enough, because the gap replaces the counting. O(1) space: two pointers and a dummy node.',
-  traps: ['No dummy node: removing the head needs a special case, because no node is in front of it.', 'A gap of n instead of n + 1. Then slow stops on the target and cannot reach the link in front of it.', 'Returning head instead of dummy.next. When the head is removed, head is the wrong node.'],
-  follow: 'The two-pass version counts the length first, then walks length − n steps. It is the same O(length) time. Say it first if you get stuck, then give the gap version.',
+  cx: 'O(length) time: fast passes each node once, and slow never goes further than fast. O(1) space: two pointers and a dummy node.',
+  traps: ['No dummy node, with both pointers starting on the head. When n is the length, fast cannot go n + 1 nodes ahead, and the code fails on null.', 'A gap of n instead of n + 1. Then slow stops on the target, and the node after it is removed. For n = 1 there is no node after it, and the code fails.', 'Returning head instead of dummy.next. When the head is removed, head is the wrong node.'],
+  follow: 'The two-pass version counts the length first, then walks length − n steps from the dummy to the node in front of the target. It is the same O(length) time. Say it first if you get stuck, then give the gap version.',
 });
 
 // ---- Problems with their own code and animation.
@@ -61,7 +61,7 @@ DSA.problem({
   ask: 'Reorder a linked list so that the nodes at odd positions come first, then the nodes at even positions. Positions count from 1. Inside each group the order stays the same. Use O(1) extra space.',
   signals: ['One list must be split into two groups and joined again, keeping the order inside each group.', 'The group depends on the position of a node, not on its value.'],
   hints: ['If you had two separate lists, one per group, how would you finish the job?', 'Walk the list once. Add each node to the end of the odd chain or the even chain, in turn. An empty chain is a special case unless something stands in front of it.', 'Give each chain a dummy head and a tail pointer. Add nodes in turn. At the end set the even tail to null and point the odd tail at the first even node.'],
-  idea: 'Every node goes to the end of one of two chains, so the order inside each chain is the input order. A dummy head means a chain is never empty, so adding a node is always the same two moves. Joining the chains needs one link.',
+  idea: 'Every node goes to the end of one of two chains, so the order inside each chain is the input order. A dummy head means a chain is never empty, so adding a node is always the same two moves. Only nodes behind cur get new links, so the walk is never broken. Joining the chains needs one link.',
   steps: ['Make two dummy nodes. odd and even point at the last node of each chain.', 'Walk the list with cur. A flag says whether the position is odd.', 'Odd position: odd.next = cur, then odd = cur. Even position: the same with even.', 'Flip the flag after every node.', 'Set even.next = null.', 'Set odd.next = evenDummy.next and return oddDummy.next.'],
   key: 'Build one chain of odd places and one of even places, then join them.',
   recap: ['Make two chains: both start with a dummy node.', 'Walk the list: put nodes into the odd chain and the even chain in turn.', 'End the even chain: its last node must point to nothing.', 'Join them: the odd chain first, then the even one.'],
@@ -101,10 +101,10 @@ DSA.problem({
     const vars = () => [['cur', cur === -1 ? 'null' : vals[cur]], ['isOdd', String(isOdd)], ['odd', tailOf(oddIds, 'D1')], ['even', tailOf(evenIds, 'D2')]];
     s(3, 'Two dummy nodes start two chains: D1 for odd positions, D2 for even positions. odd and even point at the last node of each chain. At the start that is the dummy itself.', show(), [['odd', 'D1'], ['even', 'D2']]);
     s(4, 'isOdd = true, because the first node is at position 1.', show(), [['isOdd', 'true'], ['odd', 'D1'], ['even', 'D2']]);
-    const askAt = n >= 3 ? 2 : 0;
+    const askAt = n >= 3 ? 2 : 0, cap = t => t[0].toUpperCase() + t.slice(1);
     for (let i = 0; i < n; i++) {
       cur = i;
-      const ask = i === askAt ? { ask: { q: `cur is node ${vals[i]} at position ${i + 1}. Which chain gets it?`, right: isOdd ? 'The odd chain, after ' + tailName(oddIds, 'D1') : 'The even chain, after ' + tailName(evenIds, 'D2'), wrong: [isOdd ? 'The even chain, after ' + tailName(evenIds, 'D2') : 'The odd chain, after ' + tailName(oddIds, 'D1'), 'No chain: it is skipped'] } } : {};
+      const ask = i === askAt ? { ask: { q: `cur is node ${vals[i]} at position ${i + 1}. Which node gets a new link that leads to it?`, right: `${cap(tailName(oddIds, 'D1'))}, the end of the odd chain`, wrong: [`${cap(tailName(evenIds, 'D2'))}, the end of the even chain`, i ? 'None: the node in front of it leads to it already' : 'None: it is the head already'] } } : {};
       if (isOdd) {
         const before = tailName(oddIds, 'D1'); oddIds.push(i);
         s(6, `Position ${i + 1} is odd. odd.next = cur links ${before} to node ${vals[i]}. Then odd moves onto node ${vals[i]}, the new end of the odd chain.`, show(), vars(), ask);
@@ -113,7 +113,7 @@ DSA.problem({
         s(7, `Position ${i + 1} is even. even.next = cur links ${before} to node ${vals[i]}. Then even moves onto node ${vals[i]}, the new end of the even chain.`, show(), vars(), ask);
       }
       isOdd = !isOdd;
-      s(8, `isOdd flips to ${isOdd}. ${i + 1 < n ? `The next node is at position ${i + 2}, which is ${isOdd ? 'odd' : 'even'}.` : 'No node is left, so the loop ends.'}`, show(), vars());
+      s(8, `isOdd flips to ${isOdd}. ${i + 1 < n ? `The next node is at position ${i + 2}.` : 'No node is left, so the loop ends.'}`, show(), vars());
     }
     cur = -1;
     const stale = n >= 3 && n % 2 === 1;
@@ -149,12 +149,12 @@ DSA.problem({
   ask: 'Two linked lists may join at some node and share every node from there to the end. Return the node where they join, or null if they never join. Do not change the lists.',
   signals: ['Two lists share the same tail nodes, not only equal values.', 'They want O(1) extra space, so a set of visited nodes is not the final answer.'],
   hints: ['If both lists had the same length, how would you find the first shared node?', 'The shared part has the same length in both lists. Only the parts in front differ. Remove that difference and two pointers will arrive together.', 'Walk one pointer on each list. When a pointer runs off the end, continue it at the head of the other list. Stop when the two pointers are the same.'],
-  idea: 'Each pointer walks its own list and then the other one, so both cover the same total distance: m + n nodes. The shared part is the end of both walks. So the two pointers enter it in the same step, and that is where they first meet. With no shared part, both become null in the same step.',
+  idea: 'Each pointer walks its own list and then the other one, so both cover the same total distance: m + n nodes. The shared part is the end of both walks, so both enter it in the same step. If the parts in front are equally long, this happens in the first round. If not, the difference keeps the pointers apart until both have changed lists. With no shared part, both become null in the same step.',
   steps: ['Start pA at the head of A and pB at the head of B.', 'While pA and pB are different nodes, move each one step.', 'A pointer that is null continues at the head of the other list.', 'When they are equal, return that node. It is the shared node, or null.'],
   key: 'Let each pointer walk both lists. Then both walk the same distance and meet at the shared node.',
   recap: ['Start one pointer on each list: at the head.', 'Move both one step at a time: together.', 'End of a list: continue at the head of the other list.', 'They are equal: this is the shared node, or nothing if there is none.'],
   cx: 'O(m + n) time for lists of m and n nodes: each pointer walks each list at most once. O(1) space: only two pointers.',
-  traps: ['Comparing values. Two different nodes can hold the same value; compare the nodes themselves.', 'Switching when p.next is null instead of when p is null. Then lists that never join make the loop run forever.', 'Sending a pointer back to the head of its own list. Then the lengths never even out.'],
+  traps: ['Comparing values. Two different nodes can hold the same value; compare the nodes themselves.', 'Switching when p.next is null instead of when p is null. Then lists that never join make the loop run forever.', 'Sending each pointer back to the head of its own list. The answer is still right, but it can take about m × n steps until both arrive together.'],
   follow: 'The same gap can be made by hand: measure both lengths, move the longer list ahead by the difference, then walk together. The real function gets two heads that already share nodes; here the test passes a, b and common and builds them.',
   fn: 'getIntersectionNode',
   code: [
@@ -187,16 +187,19 @@ DSA.problem({
     const cids = d.common.map((_, i) => la + lb + i), lists = { A: d.a.map((_, i) => i).concat(cids), B: d.b.map((_, i) => la + i).concat(cids) };
     const headA = lists.A.length ? lists.A[0] : -1, headB = lists.B.length ? lists.B[0] : -1;
     const nextOf = (id, on) => { const k = lists[on].indexOf(id); return k + 1 < lists[on].length ? lists[on][k + 1] : -1; };
-    let pA = headA, pB = headB, onA = 'A', onB = 'B', steps = 0, asked = false, switched = 0;   // onA: the list pA is walking now
+    let pA = headA, pB = headB, onA = 'A', onB = 'B', steps = 0, asked = false, switched = 0, mid = false;   // onA: the list pA is walking now
     const where = (p, on) => (p === -1 ? 'null' : `node ${vals[p]} at index ${lists[on].indexOf(p)} of list ${on}`);
     const panel = name => CH(`list ${name}: ${plural(lists[name].length, 'node')}${lc ? ', shared nodes are ringed' : ''}`, lists[name].map(id => vals[id]), seq(lists[name].length), {
-      cls: k => (lists[name][k] === pA && pA === pB ? 'hit' : lists[name][k] >= la + lb ? 'r2' : ''),
+      cls: k => (!mid && lists[name][k] === pA && pA === pB ? 'hit' : lists[name][k] >= la + lb ? 'r2' : ''),
       ptrs: (pA !== -1 && onA === name ? [{ n: 'pA', i: lists[name].indexOf(pA), c: 'p1' }] : []).concat(pB !== -1 && onB === name ? [{ n: 'pB', i: lists[name].indexOf(pB), c: 'p2' }] : []) });
     const show = () => [panel('A'), panel('B')];
     const vars = () => [['pA', V(vals, pA)], ['pB', V(vals, pB)], ['steps each', steps]];
     const move = (name, line) => {
       const isA = name === 'pA', p = isA ? pA : pB, on = isA ? onA : onB, own = isA ? 'A' : 'B', other = isA ? 'B' : 'A', headOther = isA ? headB : headA;
       let note, extra = {};
+      // Equal values on two different nodes: the loop goes on, and the learner is told why.
+      const twin = isA && pA !== -1 && pB !== -1 && vals[pA] === vals[pB];
+      if (twin) extra = { ask: { q: `pA is on a node ${vals[pA]} of list ${onA}, and pB is on a node ${vals[pB]} of list ${onB}. Does the loop stop here?`, right: 'No: the values are equal, but the nodes are not the same', wrong: [`Yes: both pointers hold the value ${vals[pA]}`, 'Yes: both pointers have moved the same number of times'] } };
       if (p !== -1) {
         const np = nextOf(p, on);
         note = np === -1 ? `${name} leaves node ${vals[p]}, the last node of list ${on}. ${name} is null now. Null counts as one stop on the way.` : `${name} moves one node forward: ${where(np, on)}.`;
@@ -207,6 +210,9 @@ DSA.problem({
         switched++;
         note = headOther === -1 ? `${name} was null, so it continues at the head of list ${other}. That list is empty, so ${name} stays null.` : `${name} was null: it finished list ${own}. It continues at the head of list ${other}: node ${vals[headOther]}.${switched === 2 ? ' Both pointers have now switched lists, so they will finish their walks together.' : ''}`;
       }
+      if (twin) note = `Both nodes hold ${vals[p]}, but they are two different nodes, so the loop goes on. ${note}`;
+      mid = isA;
+      if (mid && pA === pB) note += ` Both pointers are ${pA === -1 ? 'null' : 'on the same node'} for a moment, but the loop compares them only after pB has moved too.`;
       s(line, note, show(), vars(), extra);
     };
     s(2, `pA starts at the head of list A and pB at the head of list B. List A has ${plural(lists.A.length, 'node')} and list B has ${lists.B.length}.${lists.A.length !== lists.B.length ? ' The lengths differ, so the pointers are not side by side yet.' : ''}`, show(), vars());
@@ -242,7 +248,7 @@ DSA.problem({
   ask: 'Delete the middle node of a linked list and return the head. For n nodes, the middle is the node at index n / 2 rounded down, counting from 0. A list with one node becomes empty.',
   signals: ['The target is the middle of a linked list, and the length is not given.', 'To delete a node you need the node in front of it.'],
   hints: ['Two passes work: count the nodes, then walk to the middle. Can one pass find it?', 'A pointer that moves two nodes per step reaches the end when a one-node pointer is halfway. To delete, the slow pointer must stop one node early.', 'Start slow at the head and fast two nodes ahead of it. Move slow by one and fast by two until fast runs out. Then slow.next is the middle; skip over it.'],
-  idea: 'Fast moves twice as far as slow, so slow is always halfway to fast. Starting fast two nodes ahead makes slow finish one node before the middle. That node owns the link that must change.',
+  idea: 'When slow is at index i, fast is at index 2i + 2. The loop stops with fast at index n − 1 when n is odd, or just past the end, at n, when n is even. In both cases i + 1 is n / 2 rounded down: the middle. So slow stands one node before it and owns the link that must change.',
   steps: ['If the list has one node, return null.', 'Set slow = head and fast = head.next.next.', 'While fast and fast.next exist: slow moves one node, fast moves two.', 'Set slow.next = slow.next.next.', 'Return head.'],
   key: 'Give fast a head start of two nodes, so slow stops just before the middle.',
   recap: ['Only one node: the result is an empty list.', 'Start fast two nodes ahead: slow starts at the head.', 'Move slow one step and fast two: until fast runs out.', 'Skip the next node of slow: that is the middle.'],
@@ -277,7 +283,7 @@ DSA.problem({
       s(2, `head.next is null: the list has one node, node ${vals[0]}. It is its own middle, so the list becomes empty. Return null.`, show(), [], { end: true });
       F.res = []; return F;
     }
-    s(2, `head.next exists, so the list has at least 2 nodes. The middle of ${n} nodes is index ${Math.floor(n / 2)}.`, show(), [['n', n]]);
+    s(2, 'head.next exists, so the list has at least two nodes. The head stays, and fast can start two nodes ahead without an error.', show(), [['head', vals[0]], ['head.next', vals[1]]]);
     fast = n > 2 ? 2 : -1; live = true;
     s(3, `slow starts on the head, node ${vals[0]}. fast starts two nodes ahead: ${fast === -1 ? 'that is past the end, so fast is null' : `node ${vals[fast]} at index 2`}.`, show(), vars());
     while (fast !== -1 && nx[fast] !== -1) {
@@ -318,12 +324,12 @@ DSA.problem({
   ask: 'Decide whether a linked list has a cycle. A cycle exists when following next pointers brings you back to a node you have already visited. Return true or false.',
   signals: ['Following next pointers may never end.', 'They want O(1) extra space, so you cannot store the visited nodes.'],
   hints: ['A set of visited nodes solves it in O(n) space. What could show a loop without remembering anything?', 'Think of two runners on a round track. The faster one passes the slower one again and again. On a straight road it never happens.', 'Move slow one node and fast two nodes per step. If they ever stand on the same node, a cycle exists. If fast reaches null, it does not.'],
-  idea: 'Without a cycle, fast reaches the end and the loop stops. Inside a cycle, fast gains exactly one node on slow in every step. So the distance between them shrinks to zero, and they must meet. Fast cannot jump over slow.',
+  idea: 'Without a cycle, fast reaches the end and the loop stops. In a cycle, count the steps that fast needs to reach slow. In every move, slow adds one and fast takes away two, so this distance falls by exactly one. It cannot skip zero, so they must meet and fast never jumps over slow.',
   steps: ['Start slow and fast on the head.', 'While fast and fast.next exist: move slow one node and fast two nodes.', 'If slow and fast are the same node, return true.', 'If the loop ends, fast found the end of the list: return false.'],
   key: 'In a loop, the fast runner always catches the slow one.',
   recap: ['Start both at the head: slow takes one step, fast takes two.', 'They stand on the same node: there is a cycle, so return true.', 'Fast reaches the end: there is no cycle, so return false.'],
-  cx: 'O(n) time: once slow is in the cycle, fast catches it within one lap. O(1) space: two pointers replace the set of visited nodes.',
-  traps: ['Comparing before moving. Both start on the head, so the answer would always be true.', 'Checking only fast in the loop condition. fast.next.next fails when fast is the last node.', 'Comparing values instead of nodes. Two different nodes can hold the same value.'],
+  cx: 'O(n) time: slow enters the cycle in fewer than n steps, and then fast catches it within one lap. O(1) space: two pointers replace the set of visited nodes.',
+  traps: ['Comparing before moving. Both start on the head, so every list with two or more nodes gives true.', 'Checking only fast in the loop condition. fast.next.next fails when fast is the last node.', 'Comparing values instead of nodes. Two different nodes can hold the same value.'],
   follow: 'Linked List Cycle II asks where the cycle starts. After the meeting, move one pointer back to the head and step both by one; they meet at the start. The real input is only a head; here the test gives pos, the index the last node points back to, or −1.',
   fn: 'hasCycle',
   code: [
@@ -360,7 +366,8 @@ DSA.problem({
       const s0 = slow, f0 = fast;
       slow = nx[slow]; fast = nx[nx[fast]];
       const wrapped = d.pos < 0 ? '' : s0 === n - 1 ? ' Both went through the back link.' : f0 >= n - 2 ? ' fast went through the back link.' : '';
-      s(5, `slow moves one node: index ${s0} to ${at(slow)}. fast moves two nodes: index ${f0} to ${at(fast)}.${wrapped}`, show(), vars());
+      const wrapAsk = f0 === n - 1 && n > 2 ? { ask: { q: `fast is on index ${f0}, the last node, and moves two nodes. Where does it land?`, right: `On index ${fast}`, wrong: ['On null, past the end', fast === d.pos ? 'It stays, because it cannot move' : `On index ${d.pos}`] } } : {};
+      s(5, `slow moves one node: index ${s0} to ${at(slow)}. fast moves two nodes: index ${f0} to ${at(fast)}.${wrapped}`, show(), vars(), wrapAsk);
       met = slow === fast;
       const ask = round === 1 || met ? { ask: { q: `slow is on ${at(slow)} and fast is ${fast === -1 ? 'null' : 'on ' + at(fast)}. What does the check slow === fast do?`, right: met ? 'Same node: return true' : 'Different: keep going', wrong: [met ? 'Different: keep going' : 'Same node: return true', 'Return false'] } } : {};
       if (met) {
@@ -369,7 +376,7 @@ DSA.problem({
       }
       s(6, fast === -1 ? 'slow is a node and fast is null. They are different, so the check fails.' : `Index ${slow} and index ${fast} are different nodes${vals[slow] === vals[fast] ? ', even though both hold ' + vals[slow] : ''}. Keep going.`, show(), vars(), ask);
     }
-    s(3, n === 0 ? 'fast is null, so the loop does not run.' : fast === -1 ? 'fast is null: it ran off the end of the list. The loop stops.' : `fast is on index ${fast}, the last node, and fast.next is null. fast cannot take two more steps, so the loop stops.`, show(), vars());
+    s(3, n === 0 ? 'fast is null, so the loop does not run.' : fast === -1 ? 'fast is null: it ran off the end of the list. The loop stops.' : `fast is on index ${fast}, the last node, and fast.next is null. fast cannot take two more steps, so the loop stops.`, show(), vars(), n > 2 && fast !== -1 ? { ask: { q: `fast is on index ${fast}, the last node. Does the loop run once more?`, right: 'No: fast.next is null', wrong: ['Yes: fast moves one node, to null', 'Yes: slow has not reached the end yet'] } } : {});
     s(8, 'Return false. fast found the end of the list, and a list with a cycle has no end.', show(), vars(), { end: true });
     F.res = false; return F;
   },
@@ -394,14 +401,14 @@ DSA.problem({
     ],
   },
   ask: 'Rotate a linked list to the right by k places: each time, the last node moves to the front. Return the new head. k can be much larger than the length of the list.',
-  signals: ['The end of a list must move to the front, with the order inside both parts unchanged.', 'k has no upper limit, so some of the rotations repeat.'],
+  signals: ['The end of a list must move to the front, with the order inside both parts unchanged.', 'k can be much larger than the list, so some of the rotations repeat.'],
   hints: ['Rotating a list of n nodes n times gives the same list again. What does that say about a large k?', 'After the rotation, the last k nodes are in front. The list is only cut at one place and joined at another place.', 'Walk to the last node and count n. Link the last node to the head to make a ring. Walk n − k % n − 1 steps from the head to the new last node and cut after it.'],
-  idea: 'A rotation changes no order inside the list; it only moves the starting point. Closing the list into a ring keeps every link correct. Then one cut, in front of the last k nodes, gives the answer. Taking k % n removes the full turns.',
+  idea: 'A rotation changes no order inside the list; it only moves the starting point. Closing the list into a ring keeps every link correct. Then one cut, in front of the last k nodes, gives the answer. After n places every node is back where it was, so only k % n places count.',
   steps: ['If the list has fewer than two nodes, return it.', 'Walk to the last node and count the length n.', 'Set k = k % n. If k is 0, return the head.', 'Link the last node to the head: the list is a ring.', 'Walk n − k − 1 steps from the head. That node is the new last node.', 'The node after it is the new head. Cut the link between them and return the new head.'],
   key: 'Close the list into a ring, then cut it at the right place.',
   recap: ['Find the length and the last node: in one walk.', 'Make k small: use the remainder of k divided by the length. If it is 0, change nothing.', 'Link the last node to the head: now it is a ring.', 'Walk length minus k nodes: cut after that node. The next one is the new head.'],
   cx: 'O(n) time: one walk to the end and one walk to the cut. A huge k costs nothing after k % n. O(1) space: only pointers.',
-  traps: ['Rotating one place at a time, k times. With k near 2 billion, that is 2 billion walks over the list.', 'Skipping k % n. For a large k, n − k is 0 or negative. The loop does not run, and the cut is at the wrong place.', 'Reading the new head after the cut. Save newTail.next first, then set it to null.', 'Linking the last node to the head and then returning early when k % n is 0. The ring stays closed and the list never ends.'],
+  traps: ['Rotating one place at a time, k times. With k near 2 billion, that is 2 billion walks over the list.', 'Skipping k % n. When k is n or more, n − k is 0 or negative, and the loop does not run. The cut is then always after the first node, which is right only by luck.', 'Reading the new head after the cut. Save newTail.next first, then set it to null.', 'Linking the last node to the head and then returning early when k % n is 0. The ring stays closed and the list never ends.'],
   follow: 'Without the ring: walk two pointers with a gap of k, as in problem 19. When the front one is on the last node, the back one is on the new last node. The same two links change. For a left rotation by k, the new last node is k − 1 steps from the head.',
   fn: 'rotateRight',
   code: [

@@ -28,7 +28,7 @@ DSA.problem({
   ask: 'The array is a circle: after the last value comes the first one again. Find the largest sum of a run of neighbours. The run must hold at least one value and may use each value only once.',
   signals: ['The best sum of a run of neighbours, which is the Kadane problem.', 'The word "circular": a run may leave at the right end and come back at the left end.'],
   hints: ['A run either stays inside the array or wraps around the end. The first kind is the normal best-run problem. What does the second kind leave out?', 'A wrapping run leaves out one plain run in the middle. To make the wrapping run large, the part left out must be as small as possible.', 'In one pass keep the largest run sum, the smallest run sum and the total. Return the larger of largest and total minus smallest. If every value is negative, return largest.'],
-  idea: 'A wrapping run is the whole circle minus one plain run in the middle. Its sum is total minus that run, so the best wrap removes the smallest run. Kadane finds the largest and the smallest run in the same pass.',
+  idea: 'A wrapping run is the whole circle minus one plain run in the middle. Its sum is total minus that run, so the best wrap removes the smallest run. If the smallest run is the whole circle, nothing is left and the difference is 0. That beats best only when every value is negative, so this case returns best.',
   steps: ['Keep curMax and curMin: the largest and the smallest run that ends at the current value.', 'For each value x: curMax = max(curMax + x, x) and curMin = min(curMin + x, x).', 'Update best with curMax and worst with curMin. Add x to total.', 'If best is below 0, every value is negative: return best.', 'Otherwise return max(best, total − worst).'],
   key: 'A part that wraps around is everything except one piece in the middle.',
   recap: ['Find the largest part: the normal way.', 'Find the smallest part: in the same walk.', 'Wrapped result: total minus the smallest part.', 'All values are negative: return the largest part. Otherwise return the better of the two.'],
@@ -75,7 +75,7 @@ DSA.problem({
       curMin = Math.min(extMin, x);
       if (curMin < worst) { worst = curMin; worstR = [minS, i]; }
       total += x;
-      s(10, `Smallest run ending here: min(${pm} + ${sg(x)}, ${x}) = ${curMin}. worst = ${worst}. total = ${total}.`, show(i, minS, 'r2'), vars());
+      s(10, (i === 0 ? `The smallest run that ends here is also only ${x}, so curMin = ${x}.` : `The smallest run that ends here: extend to ${pm} + ${sg(x)} = ${extMin} or restart at ${x}. The smaller one is curMin = ${curMin}.`) + ` worst = ${worst}. total = ${total}.`, show(i, minS, 'r2'), vars());
     }
     const wrap = total - worst, inR = (x, r) => x >= r[0] && x <= r[1];
     if (best < 0) {
@@ -110,12 +110,12 @@ DSA.problem({
   ask: 'Given a string and a list of words, decide whether the string can be cut into pieces so that every piece is a word from the list. A word may be used many times.',
   signals: ['A yes or no question about splitting one string into known words.', 'What comes after a cut does not depend on how the part before it was cut.'],
   hints: ['Suppose the first 4 letters can be cut into words. Does it matter which words were used when you look at the rest?', 'Keep one true or false value for each prefix length. A prefix can be cut if a shorter prefix can be cut and the letters after it form a word.', 'Set dp[0] = true. For each i from 1 to n, try every j below i. If dp[j] is true and s.slice(j, i) is a word, set dp[i] = true and stop.'],
-  idea: 'Any valid cut of the first i letters ends with one last word. In front of that word stands a shorter prefix that is itself cut into words. So dp[i] needs only the answers for shorter prefixes, and each is computed once.',
+  idea: 'Any valid cut of the first i letters ends with one last word. In front of that word stands a shorter prefix that is itself cut into words. The other way round, such a prefix plus one word is always a valid cut. So dp[i] needs only the answers for shorter prefixes, and each is computed once.',
   steps: ['Put the words into a set.', 'dp[0] = true: the empty prefix needs no words.', 'For each length i, try each cut point j before it.', 'If dp[j] is true and the letters from j to i are a word, set dp[i] = true and stop trying.', 'Return dp[n].'],
   key: 'A text can be cut if a shorter beginning can be cut and the rest is a word.',
   recap: ['Put the words in a set: the empty beginning is always fine.', 'For each length: try every cut point before it.', 'Beginning is fine and the last part is a word: this length is fine too.', 'Return the result for the whole text: true or false.'],
-  cx: 'O(n³) time in the worst case: n² pairs of i and j, and each slice copies up to n letters. O(n) space for dp, besides the word set.',
-  traps: ['Greedy: always taking the longest word that fits. "aaaaaa" with the words aaaa and aaa fails that way.', 'Plain recursion without remembering answers. It tries the same rest of the string again and again and becomes exponential.', 'Making dp only n long. There are n + 1 prefix lengths, from 0 to n.'],
+  cx: 'O(n³) time in the worst case: about n² pairs of i and j, and each slice copies up to n letters. O(n) space: dp has n + 1 entries, besides the word set.',
+  traps: ['Greedy: always taking the longest word that fits. "aaaaaa" with the words aaaa and aaa fails that way.', 'Plain recursion without remembering answers. It tries the same rest again and again. With the words a, aa and aaa, 25 letters a and then one b already take over 5 million calls.', 'Leaving out dp[0] = true. Then no first word can start, every entry stays false, and even "leetcode" gives false.'],
   follow: 'To make it faster, let j go back only as far as the longest word. Word Break II (140) asks for every sentence: use the same table, then build the sentences with backtracking.',
   fn: 'wordBreak',
   code: [
@@ -141,7 +141,7 @@ DSA.problem({
   // Independent: plain recursion from the front. Take any word that starts the rest, then solve what is left.
   brute: d => { const can = rest => rest === '' || d.words.some(w => rest.startsWith(w) && can(rest.slice(w.length))); return can(d.s); },
   run(d) {
-    const str = d.s, n = str.length, words = new Set(d.words), dp = new Array(n + 1).fill(false), F = [], s = rec(F); let asks = 0;
+    const str = d.s, n = str.length, words = new Set(d.words), dp = new Array(n + 1).fill(false), F = [], s = rec(F); let asks = 0, askedJ = false;
     const show = (i, j) => [A('s', str.split(''), { cls: x => (j >= 0 && x >= j && x < i ? 'sel' : j >= 0 && x < j ? 'pre' : '') }), A('dp (index = how many letters of s)', dp.map(v => (v ? 'T' : 'F')), { cls: x => (dp[x] ? 'hit' : x > i ? '' : 'out'), ptrs: [].concat(j >= 0 ? [{ n: 'j', i: j, c: 'p2' }] : [], i >= 0 ? [{ n: 'i', i, c: 'p1' }] : []) }), L('words', d.words)];
     dp[0] = true;
     s(4, 'dp[0] = true: zero letters need no words. Every other entry starts as false. A cut point j with dp[j] false cannot help, so those steps are not shown.', show(-1, -1), []);
@@ -149,7 +149,9 @@ DSA.problem({
       const cuts = []; for (let j = 0; j < i; j++) if (dp[j]) cuts.push(j);
       for (let c = 0; c < cuts.length; c++) {
         const j = cuts[c], piece = str.slice(j, i), hit = words.has(piece), last = c === cuts.length - 1;
-        const ask = asks++ < 6 ? { ask: { q: `i = ${i}, j = ${j}. dp[${j}] is true. Is "${piece}" in the word list?`, right: hit ? `Yes: dp[${i}] becomes true` : 'No: this cut does not work', wrong: [hit ? 'No: this cut does not work' : `Yes: dp[${i}] becomes true`] } } : {};
+        const which = !askedJ && c === 0 && cuts.length > 1 && cuts.length < i;
+        if (which) askedJ = true;
+        const ask = which ? { ask: { q: `Now i = ${i}. Which cut points j can still give a valid cut of the first ${i} letters?`, right: `Only j = ${cuts.join(" and ")}, where dp[j] is true`, wrong: [`Every j from 0 to ${i - 1}`, `Only j = ${cuts[cuts.length - 1]}, the longest front that works`] } } : asks++ < 6 ? { ask: { q: `i = ${i}, j = ${j}. dp[${j}] is true. Is "${piece}" in the word list?`, right: hit ? `Yes: dp[${i}] becomes true` : 'No: this cut does not work', wrong: [hit ? 'No: this cut does not work' : `Yes: dp[${i}] becomes true`] } } : {};
         s(7, hit ? `i = ${i}, j = ${j}: dp[${j}] is true and "${piece}" is a word. This cut works.` : `i = ${i}, j = ${j}: dp[${j}] is true, but "${piece}" is not a word.${last ? ` No other true dp[j] is left, so dp[${i}] stays false.` : ''}`, show(i, j), [['i', i], ['j', j], ['piece', piece]], ask);
         if (hit) { dp[i] = true; s(9, `dp[${i}] = true: the first ${plural(i, 'letter')} can be cut, ending with "${piece}". Stop trying other j.`, show(i, j), [['i', i], ['j', j]]); break; }
       }
@@ -180,13 +182,13 @@ DSA.problem({
   ask: 'Each job has a start time, an end time and a profit. Two chosen jobs may not overlap, but one may start exactly when another ends. Return the largest total profit.',
   signals: ['Pick intervals that do not overlap, and each one has its own value.', 'Greedy by end time is not enough, because a long job may pay more than several short ones.'],
   hints: ['Put the jobs in order of end time. For the last job there are only two choices: leave it out or take it. What is left to solve in each case?', 'If you take a job, only jobs that end at or before its start can join it. In the sorted order those jobs form a prefix.', 'dp[i] is the best profit from the first i sorted jobs. dp[i] = max(dp[i − 1], profit + dp[k]). Binary search finds k, the number of earlier jobs that end by the start.'],
-  idea: 'After sorting by end time, the jobs that fit in front of a job are always the first k jobs. So "the best of everything that fits in front" is one table entry, dp[k]. Each job is then one choice between skipping it and taking it.',
+  idea: 'Sorted by end time, job i ends last among the first i jobs. If you take it, every other chosen job must end by its start. Those jobs are the first k in the order, and dp[k] is their best plan. If you skip it, dp[i − 1] is the best. There is no third case, so the larger one is dp[i].',
   steps: ['Build [start, end, profit] triples and sort them by end time.', 'dp[0] = 0. dp[i] is the best profit using only the first i jobs.', 'For job i, binary search the earlier jobs for lo: how many of them end at or before its start.', 'dp[i] = max(dp[i − 1], dp[lo] + profit).', 'Return dp[n].'],
   key: 'For each job: skip it, or take it and add the best that is over when it starts.',
   recap: ['Sort the jobs: by end time.', 'Skip the job: the best stays the same as before.', 'Take the job: binary search how many jobs are over when it starts. Add their best profit.', 'Keep the larger one: the last result is the answer.'],
-  cx: 'O(n log n) time for the sort and the n binary searches. O(n) space for the sorted jobs and dp.',
+  cx: 'O(n log n) time: one sort, then one binary search of O(log n) per job. O(n) space: the sorted jobs and dp.',
   traps: ['Searching for jobs that end strictly before the start. A job that ends at 3 fits in front of a job that starts at 3.', 'Sorting the three input arrays one by one. Build triples first, or each job loses its own profit.', 'Looking back with a plain loop to find the last job that fits. That is O(n²) and too slow for 50,000 jobs.'],
-  follow: 'A second well-known version sorts by start time and uses a heap of finished jobs ordered by end time. If every profit is 1, it becomes 435 and greedy by end time is enough.',
+  follow: 'A second well-known version sorts by start time and keeps a heap of plans, ordered by the end of their last job. If every profit is 1, you only need as many jobs as possible. Then greedy by end time is enough, as in 435.',
   fn: 'jobScheduling',
   code: [
     'function jobScheduling(startTime, endTime, profit) {',
@@ -233,7 +235,7 @@ DSA.problem({
         else { hi = mid; s(12, `mid = ${mid}. Job #${mid} ends at ${e}, after ${start}, so it overlaps with job #${i - 1}. The jobs after #${mid} do not end earlier, so they do not fit in front either. hi = ${hi}.`, show(i, lo, hi, mid), [['i', i], ['start', start], ['mid', mid], ['lo', lo], ['hi', hi]]); }
       }
       const skip = dp[i - 1], take = dp[lo] + gain; dp[i] = Math.max(skip, take); filled = i;
-      const ask = asks++ < 5 ? { ask: { q: `Skip job #${i - 1}: dp[${i - 1}] = ${skip}. Take it: dp[${lo}] + ${gain} = ${take}. What is dp[${i}]?`, right: String(dp[i]), wrong: others(dp[i], [Math.min(skip, take), skip + gain, skip + take], String(dp[i] + 1)) } } : {};
+      const ask = i > 1 && asks++ < 5 ? { ask: { q: `Job #${i - 1} pays ${gain}. The search is over: ${lo === 1 ? '1 earlier job ends' : lo + ' earlier jobs end'} in time. dp so far is ${dp.slice(0, i).join(', ')}. What is dp[${i}]?`, right: String(dp[i]), wrong: others(dp[i], [skip + gain, Math.min(skip, take), skip + take], String(dp[i] + 1)) } } : {};
       s(14, `lo = ${lo}: ${plural(lo, 'earlier job')} can stand in front. Skip: dp[${i - 1}] = ${skip}. Take: dp[${lo}] + ${gain} = ${take}. dp[${i}] = ${dp[i]}.`, show(i, lo, lo, -1, true), [['i', i], ['lo', lo], ['skip', skip], ['take', take]], ask);
     }
     s(16, `dp[${n}] = ${dp[n]} is the best profit when all ${plural(n, 'job')} are allowed.`, show(0, 0, 0, -1), [['answer', dp[n]]], { end: true });
@@ -261,14 +263,14 @@ DSA.problem({
   },
   ask: 'Return the longest part of a string that reads the same forwards and backwards. The part must be one unbroken piece of the string. If several have the same length, any one is accepted.',
   signals: ['A palindrome that must be one unbroken piece of the string.', 'A palindrome is fixed by its middle, and a string has only 2n − 1 possible middles.'],
-  hints: ['Checking every piece of the string costs O(n³). What do all palindromes have in common that could reduce the work?', 'Every palindrome has a middle. If you remove its first and last letter, a palindrome with the same middle is left.', 'For each index, grow outwards from the letter itself and from the gap after it. Move both ends while the two letters are equal. Keep the longest result.'],
+  hints: ['Checking every piece of the string costs O(n³). Suppose you know that "bab" is a palindrome. What is left to compare for the piece that is one letter longer on each side?', 'Every palindrome has a middle. If you remove its first and last letter, a palindrome with the same middle is left.', 'For each index, grow outwards from the letter itself and from the gap after it. Move both ends while the two letters are equal. Keep the longest result.'],
   idea: 'A palindrome stays a palindrome when its two outer letters are removed. So every palindrome can be reached by growing from its middle, one equal pair at a time. Trying all 2n − 1 middles reaches every palindrome, also the longest one.',
   steps: ['Keep start and len of the best palindrome found.', 'For each index i, grow from (i, i) for odd lengths and from (i, i + 1) for even lengths.', 'Growing: while both ends are inside and the two letters are equal, move l left and r right.', 'After the loop the palindrome is s[l + 1 .. r − 1], with length r − l − 1.', 'If that is longer than len, save its start and length.'],
   key: 'Every palindrome grows from its middle.',
   recap: ['Try every middle: one letter for odd lengths, two letters for even lengths.', 'Grow: move both ends outward while the letters are equal.', 'Letters differ or the text ends: stop. The palindrome is one step back inside.', 'Keep the longest: save its start and its length.'],
-  cx: 'O(n²) time: 2n − 1 centres, each grows at most n steps. O(1) extra space.',
+  cx: 'O(n²) time: 2n − 1 centres, each grows at most n steps. O(1) space: only two ends, a start and a length.',
   traps: ['Trying only single letters as the middle. Then "abba" is never found: even lengths have their middle between two letters.', 'Wrong length after the loop. l and r stand one step outside the palindrome, so the length is r − l − 1.', 'Reversing the string and taking the longest common substring. It fails for strings such as "abcdxydcba".'],
-  follow: 'The table version sets dp[i][j] true when the ends match and dp[i + 1][j − 1] is true. It is also O(n²) but needs O(n²) space. Manacher’s algorithm is O(n); naming it is usually enough.',
+  follow: 'The table version sets dp[i][j] true when the ends match and the inside, dp[i + 1][j − 1], is true. Pieces of one or two letters have no inside to check. It is also O(n²) but needs O(n²) space. Manacher’s algorithm is O(n); naming it is usually enough.',
   fn: 'longestPalindrome',
   code: [
     'function longestPalindrome(s) {',
@@ -335,12 +337,12 @@ DSA.problem({
   ask: 'Count the pieces of a string that are palindromes. A piece is an unbroken run of letters. Two pieces at different positions count separately, even when they hold the same letters.',
   signals: ['Count all palindromes that are unbroken pieces of one string.', 'Each palindrome has exactly one middle, so counting per middle counts nothing twice.'],
   hints: ['A single letter is a palindrome. When does it become a longer one if you add a letter on each side?', 'Grow from a middle while the two new outer letters are equal. Every step that works is one more palindrome with that middle.', 'Number the centres from 0 to 2n − 2. An even number is a letter, an odd number is a gap. Grow from each, and add 1 for every equal pair.'],
-  idea: 'Every palindrome has exactly one centre, and growing from that centre passes through it exactly once. So adding 1 for each step that works, over all 2n − 1 centres, counts every palindrome once and nothing else.',
+  idea: 'Every palindrome has exactly one centre. All smaller pieces around that centre are palindromes too, so growing does not stop before it and passes through it exactly once. So adding 1 for each step that works counts every palindrome once and nothing else.',
   steps: ['Loop c from 0 to 2n − 2.', 'Set l to c divided by 2, rounded down. Set r = l for an even c and r = l + 1 for an odd c.', 'While l and r are inside and s[l] equals s[r]: count one palindrome, then move l left and r right.', 'Return the count.'],
   key: 'Grow from every middle and count each step that works.',
   recap: ['Try every middle: one letter, and also the gap between two letters.', 'Both ends are equal: count one palindrome and grow by one.', 'Letters differ or the text ends: go to the next middle.'],
   cx: 'O(n²) time: 2n − 1 centres, and each grows at most n steps. O(1) space: only two ends and a counter.',
-  traps: ['Using only the n letter centres. Palindromes of even length such as "aa" are then missed.', 'Counting different palindromes with a set. The question counts positions, so "aaa" gives 6, not 3.', 'Leaving out the range checks. Outside the string both sides are undefined, so they are equal and the loop never ends.'],
+  traps: ['Using only the n letter centres. Palindromes of even length such as "aa" are then missed.', 'Counting different palindromes with a set. The question counts positions, so "aaa" gives 6, not 3.', 'Leaving out the range checks. When the whole string is a palindrome, such as "aba", both ends leave it together. Then undefined equals undefined, and the loop never ends.'],
   follow: 'Longest Palindromic Substring (5) uses the same growth and keeps the longest piece. The table dp[i][j] also counts them in O(n²), but it needs O(n²) space.',
   fn: 'countSubstrings',
   code: [

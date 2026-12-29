@@ -47,7 +47,7 @@ DSA.problem({
   key: 'Turn one arrow at a time. Always save the next node before you turn.',
   recap: ['Use two pointers: the node before, empty at first, and the current node.', 'Save the next node: otherwise the rest of the list is lost.', 'Turn the arrow: current now points to the node before.', 'Move both one step: at the end, the node before is the new head.'],
   cx: 'O(n) time: each arrow is turned once. O(1) space: only the pointers prev, cur and next.',
-  traps: ['Setting cur.next = prev before saving cur.next. The rest of the list is lost.', 'Returning cur at the end. cur is null then; the new head is prev.', 'Starting prev at head instead of null. The old head must end up pointing at null.'],
+  traps: ['Setting cur.next = prev before saving cur.next. The rest of the list is lost.', 'Returning cur at the end. cur is null then; the new head is prev.', 'Starting prev at head instead of null. The old head then points at itself, and the new list never ends.'],
   follow: 'They often ask for the recursive version too: reverse the rest, then set head.next.next = head and head.next = null. It uses O(n) stack space.',
 });
 DSA.problem({
@@ -107,7 +107,7 @@ DSA.problem({
   key: 'Walk to the node before the part, reverse the part, then repair the two outer links.',
   recap: ['Put a dummy node in front: the part may start at the head.', 'Walk to the node just before the part: and stay there.', 'Reverse the nodes of the part: the normal way, one arrow at a time.', 'Repair two links: the node before points to the new first, and the old first points to the rest.'],
   cx: 'O(n) time: one pass, and each node of the part turns one link. O(1) extra space: only four pointers and the dummy.',
-  traps: ['No dummy head: when left is 1 there is no node in front of the part, and the code needs a special case.', 'Fixing the outer links in the wrong order. Setting before.next first loses the old first node.', 'Counting wrong by one. The loop must run right − left + 1 times.'],
+  traps: ['No dummy head: when left is 1 there is no node in front of the part, and the code needs a special case.', 'Fixing the outer links in the wrong order. Setting before.next first loses the old first node.', 'Running the loop only right − left times. The last node of the part is then not turned: positions 2 to 4 of 1, 2, 3, 4, 5 give 1, 3, 2, 4, 5.'],
   follow: 'A second way moves one node at a time to the front of the part and needs no fixing step. Both are one pass. The next question is often 25, which reverses every group of k.',
   fn: 'reverseBetween',
   code: [
@@ -188,7 +188,7 @@ DSA.problem({
   steps: ['Put a dummy node in front. groupPrev = dummy is the node in front of the next group.', 'Walk k nodes from groupPrev to find kth. If the list ends first, stop.', 'Remember groupNext = kth.next.', 'Reverse the group with prev = groupNext and cur = groupPrev.next, until cur reaches groupNext.', 'Save the old first node, point groupPrev at kth, and make the old first node the new groupPrev.', 'Return dummy.next.'],
   key: 'Take k nodes, reverse them, connect both ends, and go to the next group.',
   recap: ['Put a dummy node in front: it is the node before the first group.', 'Find the last node of the group: if fewer than k nodes are left, stop.', 'Reverse the group: its old first node must point to the node after the group.', 'Connect the node before: to the new first node of the group.', 'Move on: the old first node is now the node before the next group.'],
-  cx: 'O(n) time: each node is visited twice, once to count and once to reverse. O(1) extra space: only links change.',
+  cx: 'O(n) time: each node is visited at most twice, once to count and once to reverse. O(1) extra space: only links change.',
   traps: ['Starting prev at null, as in the plain reversal. Then the group is cut off from the rest of the list.', 'Reversing the last group when it has fewer than k nodes. Count first, then reverse.', 'Reading groupPrev.next after setting it to kth. Save the old first node before that line.'],
   follow: 'They may ask for the recursive version: reverse the first k nodes, then call the function on the rest. It is shorter but uses O(n / k) stack space.',
   fn: 'reverseKGroup',
@@ -233,13 +233,13 @@ DSA.problem({
       for (let i = 0; i < k && kth !== -1; i++) { kth = nx[kth]; if (kth !== -1) steps++; }
       phase = 1;
       if (kth !== -1) group = walk(nx, nx[gp]).slice(0, k);
-      const ask = round === 1 || kth === -1 ? { ask: { q: kth !== -1 ? `kth walked ${plural(k, 'step')} from ${N(gp)} and still stands on a node. What happens?` : `kth tried to walk ${plural(k, 'step')} from ${N(gp)}, but ${steps ? `only ${plural(steps, 'node')} ${steps === 1 ? 'is' : 'are'}` : 'no node is'} left. What happens?`, right: kth !== -1 ? `Reverse the next ${plural(k, 'node')}` : 'Stop: the rest stays as it is', wrong: [kth !== -1 ? 'Stop: the rest stays as it is' : steps ? `Reverse the last ${plural(steps, 'node')}` : 'Reverse one more group'] } } : {};
+      const ask = round === 1 || kth === -1 ? { ask: { q: kth !== -1 ? `kth walked ${plural(k, 'step')} from ${N(gp)} and still stands on a node. What happens?` : `kth tried to walk ${plural(k, 'step')} from ${N(gp)}, but ${steps ? `only ${plural(steps, 'node')} ${steps === 1 ? 'is' : 'are'}` : 'no node is'} left. What happens?`, right: kth !== -1 ? (k === 1 ? 'Reverse this group of one node' : `Reverse the next ${k} nodes`) : 'Stop: the rest stays as it is', wrong: [kth !== -1 ? 'Stop: the rest stays as it is' : steps ? (steps === 1 ? 'Reverse the last node too' : `Reverse the last ${steps} nodes`) : 'Reverse one more group'] } } : {};
       s(6, kth !== -1 ? `kth walked ${plural(k, 'step')} from ${N(gp)} and stands on node ${vals[kth]}. So a full group of ${k} exists.` : `kth walked from ${N(gp)} and fell off the end after ${plural(steps, 'node')}. That is fewer than ${k}.`, show(), vars(), ask);
       if (kth === -1) { s(7, steps ? `kth is null, so the loop stops. ${steps === 1 ? 'The last node stays where it is.' : 'The last ' + steps + ' nodes keep their order.'}` : 'kth is null and no nodes are left, so the loop stops.', show(), vars()); break; }
       gNext = nx[kth];
       s(8, `groupNext = ${V(gNext)}: what comes after this group. Remember it now, because the link from node ${vals[kth]} is about to change.`, show(), vars().concat([['groupNext', V(gNext)]]));
       prev = gNext; cur = nx[gp]; phase = 2; const firstId = cur;
-      s(9, `prev starts at groupNext (${V(gNext)}), not at null. cur = node ${vals[cur]}, the first node of the group.`, show(), vars());
+      s(9, `prev starts at groupNext, ${gNext === -1 ? 'which is null here: no node follows this group' : `node ${vals[gNext]}, not at null`}. cur = node ${vals[cur]}, the first node of the group.`, show(), vars());
       while (cur !== gNext) {
         const next = nx[cur], isFirst = cur === firstId;
         s(11, `Save next = ${V(next)} before the link of node ${vals[cur]} changes.`, show(), vars().concat([['next', V(next)]]));
@@ -417,7 +417,7 @@ DSA.problem({
       }
     }
     const res = walk(nx, nx[0]).map(i => vals[i]);
-    s(14, res.length ? `cur is null, so the loop stops. Return dummy.next: ${res.join(' → ')}.` : 'cur is null, so the loop stops. Every value was repeated or the list was empty. dummy.next is null: an empty list.', drawList('result (D = dummy head)', vals, nx, walk(nx, 0), {}).concat([L('removed', removed)]), [], { end: true });
+    s(14, res.length ? `cur is null, so the loop stops. Return dummy.next: ${res.join(' → ')}.` : `cur is null, so the loop stops. ${n ? 'Every value was repeated, so no node is left.' : 'The list was empty from the start.'} Return dummy.next, which is null.`, drawList('result (D = dummy head)', vals, nx, walk(nx, 0), {}).concat([L('removed', removed)]), [], { end: true });
     F.res = res; return F;
   },
 });

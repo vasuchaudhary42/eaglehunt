@@ -63,13 +63,13 @@ DSA.problem({
   },
   ask: 'Count the ways to cover a 2 × n board completely. You have 2 × 1 dominoes and L-shaped trominoes made of three squares, and you may turn them. Return the count modulo 1 000 000 007.',
   signals: ['Count all the ways to build something of size n, and the count is huge.', 'A board of width n can end in a few fixed shapes, and each one leaves a smaller board.'],
-  hints: ['Draw the boards of width 1, 2, 3 and 4 by hand. Can you see how each count depends on earlier counts?', 'Ask how a full tiling can end on the right side. Each ending leaves a smaller full board behind it.', 'Let dp[i] be the ways for width i. Then dp[i] = 2 × dp[i − 1] + dp[i − 3], with dp[0] = 1, dp[1] = 1 and dp[2] = 2.'],
-  idea: 'Sort the tilings by their last block, the part after the last straight vertical cut. A standing domino leaves dp[i − 1] ways. Two flat dominoes leave dp[i − 2] ways. A block closed by a tromino at each side can be 3, 4, 5 or more columns wide, and each width has 2 mirror forms. So dp[i] is dp[i − 1] + dp[i − 2] + 2 × (dp[i − 3] + … + dp[0]). Write the same sum for dp[i − 1] and subtract it. Most terms cancel, and dp[i] = 2 × dp[i − 1] + dp[i − 3] is left.',
+  hints: ['Draw all coverings of width 1, 2 and 3 by hand. Can you see how each count depends on earlier counts?', 'Ask how a full tiling can end on the right side. Each ending leaves a smaller full board behind it.', 'The last block is a standing domino, two flat dominoes, or a wider block with an L piece at each end. Add the counts of the boards they leave. Then subtract the same sum for width i − 1.'],
+  idea: 'Sort the tilings by their last block, the part after the last straight vertical cut. A standing domino leaves dp[i − 1] ways. Two flat dominoes leave dp[i − 2] ways. A block closed by a tromino at each side can be 3, 4, 5 or more columns wide. After its first tromino one square sticks out, and every next piece is forced. So each width has 2 forms, one the mirror image of the other. So dp[i] is dp[i − 1] + dp[i − 2] + 2 × (dp[i − 3] + … + dp[0]). Write the same sum for dp[i − 1] and subtract it. Most terms cancel, and dp[i] = 2 × dp[i − 1] + dp[i − 3] is left.',
   steps: ['State: dp[i] is the number of ways to cover a 2 × i board completely.', 'Transition: dp[i] = 2 × dp[i − 1] + dp[i − 3], taken modulo 1 000 000 007.', 'Base cases: dp[0] = 1 for the empty board, dp[1] = 1 and dp[2] = 2.', 'Order: fill i from 3 up to n, because each cell reads smaller cells only.', 'Answer: dp[n].'],
   key: 'The formula is: two times the count before, plus the count three before.',
   recap: ['Know the first values: 1 way for width 0, 1 way for width 1, 2 ways for width 2.', 'Each next width: 2 times the last value, plus the value three widths before.', 'Why it works: the last block is one standing domino, two flat ones, or a wider block with a tromino at each side. Adding these up gives the formula.', 'Use the remainder of 1 000 000 007: the numbers get very large.'],
-  cx: 'O(n) time: each width is one small sum. O(n) space for the table, or O(1) if you keep only the last three values.',
-  traps: ['Forgetting the modulo inside the loop. The counts soon grow past what a JavaScript number holds exactly.', 'Counting only one tromino direction. An L piece and its mirror image give two different endings.', 'Setting dp[0] = 0. The empty board has exactly one tiling: place nothing.'],
+  cx: 'O(n) time: each width is one small sum. O(n) space: the table has one cell per width. Keeping only the last three values makes it O(1).',
+  traps: ['Forgetting the modulo inside the loop. From n = 48 on, the counts are too large for a JavaScript number to hold exactly.', 'Counting only one of the two mirror forms of a wide block. Then n = 3 gives 4, not 5.', 'Setting dp[0] = 0. The empty board has exactly one tiling: place nothing. With 0, n = 3 gives 4, not 5.'],
   follow: 'Another well-known version keeps two states per column: fully covered, and covered with one square sticking out. It is easier to derive and gives the same numbers.',
   fn: 'numTilings',
   code: [
@@ -119,9 +119,9 @@ DSA.problem({
     s(3, 'State: dp[i] is the number of ways to cover a 2 × i board. Base cases: dp[0] = 1 (place nothing), dp[1] = 1 and dp[2] = 2.', show(-1), [['n', n]]);
     for (let i = 3; i <= n; i++) {
       const raw = 2 * dp[i - 1] + dp[i - 3], v = raw % MOD;
-      const ask = i <= 6 ? { ask: { q: `dp[${i - 1}] = ${dp[i - 1]} and dp[${i - 3}] = ${dp[i - 3]}. What is dp[${i}]?`, right: String(v), wrong: others(v, [dp[i - 1] + dp[i - 2], dp[i - 1] + dp[i - 2] + dp[i - 3], 2 * dp[i - 1]]) } } : {};
+      const ask = i === Math.min(n, 4) ? { ask: { q: `dp[${i - 1}] = ${dp[i - 1]} and dp[${i - 3}] = ${dp[i - 3]}. What is dp[${i}]?`, right: String(v), wrong: others(v, [dp[i - 1] + dp[i - 2], dp[i - 1] + dp[i - 2] + dp[i - 3], 2 * dp[i - 1]]) } } : {};
       dp[i] = v;
-      s(5, `dp[${i}] = 2 × dp[${i - 1}] + dp[${i - 3}] = 2 × ${dp[i - 1]} + ${dp[i - 3]} = ${raw}.${raw !== v ? ' After the modulo it is ' + v + '.' : ''}`, show(i), [['i', i], ['dp[i]', v]], ask);
+      s(5, `dp[${i}] = 2 × dp[${i - 1}] + dp[${i - 3}] = 2 × ${dp[i - 1]} + ${dp[i - 3]} = ${raw}.${raw !== v ? ' After the modulo it is ' + v + '.' : ''}${i <= 9 ? ` Sorted by the last block, the sum is the same: ${dp.slice(0, i).reverse().map((x, k) => (k < 2 ? x : `2 × ${x}`)).join(' + ')}.` : ''}`, show(i), [['i', i], ['dp[i]', v]], ask);
     }
     s(7, n < 3 ? `n = ${n} is a base case, so the loop never runs. The answer is dp[${n}] = ${dp[n]}.` : `The table is filled up to n. The answer is dp[${n}] = ${dp[n]}.`, show(-1, true), [['answer', dp[n]]], { end: true });
     F.res = dp[n]; return F;
@@ -155,8 +155,8 @@ DSA.problem({
   steps: ['State: dp[d] is the lowest cost that covers every travel day from day 1 to day d.', 'Transition, no trip on day d: dp[d] = dp[d − 1].', 'Transition, trip on day d: the smallest of dp[d − 1] + day price, dp[d − 7] + week price and dp[d − 30] + month price.', 'Base case: dp[0] = 0. An index below 0 also means day 0.', 'Order: d from 1 up to the last travel day. Answer: dp of the last travel day.'],
   key: 'For each travel day, try the three passes that could end today.',
   recap: ['Go through the calendar: from day 1 to the last travel day.', 'No trip today: the cost is the same as yesterday.', 'Trip today: compare a 1-day, 7-day and 30-day pass. Each adds its price to the cost before it began.', 'Keep the cheapest: the last day has the answer.'],
-  cx: 'O(D) time and space, where D is the last travel day: one cell for each day, and three passes to compare in it.',
-  traps: ['Reading dp[d − 7] when d is smaller than 7. Clamp the index at 0.', 'Paying on days with no trip. On those days copy dp[d − 1].', 'Assuming a longer pass always costs more. A 30-day pass can be cheaper than a 7-day pass, so always try all three.'],
+  cx: 'O(D) time: for each day up to the last travel day D, at most three passes are compared. O(D) space: the table has one cell for each of these days.',
+  traps: ['Reading dp[d − 7] when d is smaller than 7. That cell does not exist, and the minimum becomes NaN. Use 0 for an index below 0.', 'Paying on days with no trip. On those days copy dp[d − 1].', 'Trying the 30-day pass only after day 7. A longer pass can be cheaper: with prices 9, 9, 3 a single trip costs 3, not 9.'],
   follow: 'A second version loops over the travel days only, with two pointers that trail 7 and 30 days behind. It takes O(n) for n travel days and does not depend on the length of the year.',
   fn: 'mincostTickets',
   code: [
@@ -185,17 +185,18 @@ DSA.problem({
     let upto = 0;
     const show = (d, src) => [L('prices: 1 day, 7 days, 30 days', costs), A('dp[d] = lowest cost for days 1..d (travel days are coloured)', dp.map((v, x) => (x <= upto ? v : '·')), { cls: x => (x === d ? 'on' : src && src.includes(x) ? 'r2' : travel.has(x) ? (x <= upto ? 'hit' : 'sel') : x <= upto ? 'pre' : ''), ptrs: d >= 1 && d <= last ? ptrsOf([['d', d, 'p1']].concat(src ? [['day', src[0], 'p2'], ['week', src[1], 'p3'], ['month', src[2], 'p3']] : [])) : [] })];
     s(4, `State: dp[d] is the lowest cost that covers all travel days up to day d. dp[0] = 0. The last travel day is ${last}, so the answer will be dp[${last}].`, show(0), [['last', last]]);
-    let asked = 0;
+    let asked = false, free = 0;
     for (let d = 1; d <= last; d++) {
-      if (!travel.has(d)) { dp[d] = dp[d - 1]; upto = d; s(6, `Day ${d} has no trip. Nothing to buy, so dp[${d}] = dp[${d - 1}] = ${dp[d]}.`, show(d), [['d', d], ['dp[d]', dp[d]]]); continue; }
+      if (!travel.has(d)) { const first = !free++ && d > 1; dp[d] = dp[d - 1]; upto = d; s(6, `Day ${d} has no trip. Nothing to buy, so dp[${d}] = dp[${d - 1}] = ${dp[d]}.`, show(d), [['d', d], ['dp[d]', dp[d]]], first ? { ask: { q: `Day ${d} has no trip. What goes into its cell dp[${d}]?`, right: 'The cost of the day before', wrong: ['0, because nothing is bought', 'The cost of the day before plus a 1-day pass'] } } : {}); continue; }
       const w = Math.max(0, d - 7), m = Math.max(0, d - 30), src = [d - 1, w, m];
       const day = dp[d - 1] + costs[0], week = dp[w] + costs[1], month = dp[m] + costs[2], best = Math.min(day, week, month);
       upto = d - 1;
-      s(9, `Day ${d} is a travel day. 1-day pass: dp[${d - 1}] + ${costs[0]} = ${day}. 7-day pass: dp[${w}] + ${costs[1]} = ${week}. 30-day pass: dp[${m}] + ${costs[2]} = ${month}.`, show(d, src), [['d', d], ['day', day], ['week', week], ['month', month]]);
-      const ask = asked++ < 4 ? { ask: { q: `Day ${d}: the three totals are ${day} (1 day), ${week} (7 days) and ${month} (30 days). What goes into dp[${d}]?`, right: String(best), wrong: others(best, [day, week, month, Math.max(day, week, month) + 1]) } } : {};
+      const ask = d >= 8 && !asked ? { ask: { q: `A 7-day pass ends on day ${d}. Its price is added to which cell?`, right: `dp[${d - 7}]`, wrong: [`dp[${d - 6}]`, `dp[${d - 1}]`] } } : {};
+      if (ask.ask) asked = true;
+      s(9, `Day ${d} is a travel day. 1-day pass: dp[${d - 1}] + ${costs[0]} = ${day}. 7-day pass: dp[${w}] + ${costs[1]} = ${week}. 30-day pass: dp[${m}] + ${costs[2]} = ${month}.`, show(d, src), [['d', d], ['day', day], ['week', week], ['month', month]], ask);
       dp[d] = best; upto = d;
       const who = [day === best ? '1-day' : '', week === best ? '7-day' : '', month === best ? '30-day' : ''].filter(Boolean);
-      s(10, `The smallest total is ${best}, from the ${who.join(' or the ')} pass ending today. dp[${d}] = ${best}.`, show(d, src), [['d', d], ['dp[d]', best]], ask);
+      s(10, `The smallest total is ${best}, from the ${who.join(' or the ')} pass ending today. dp[${d}] = ${best}.`, show(d, src), [['d', d], ['dp[d]', best]]);
     }
     s(12, `Every day up to ${last} is filled. The lowest total price is dp[${last}] = ${dp[last]}.`, show(-1), [['answer', dp[last]]], { end: true });
     F.res = dp[last]; return F;
@@ -228,7 +229,7 @@ DSA.problem({
   key: 'Each number is the sum of the three before it.',
   recap: ['Start with 0, 1, 1: return these directly for a small n.', 'Add the last three numbers: this is the next one.', 'Shift: drop the oldest number. Repeat until n.'],
   cx: 'O(n) time: one addition step for each index. O(1) space: only the last three numbers are kept.',
-  traps: ['Plain recursion without a memo repeats the same work and takes exponential time.', 'Missing the small cases: n = 0 gives 0, but n = 1 and n = 2 both give 1.', 'Updating a, b and c one after another in the wrong order, so a new value is used too early.'],
+  traps: ['Plain recursion without a memo repeats the same work and takes exponential time.', 'Returning n for a small n, as in Fibonacci. Then n = 2 gives 2, but the answer is 1.', 'Writing a = b, b = c, c = a + b + c as three steps. The sum then reads the new a and b, and n = 3 gives 3, not 2.'],
   follow: 'How would you reach O(log n)? Raise a 3 × 3 matrix to a power by repeated squaring. Here n is at most 37, so the loop is enough.',
   fn: 'tribonacci',
   code: [
@@ -257,7 +258,7 @@ DSA.problem({
     s(4, 'Start with the three base values: a = 0, b = 1, c = 1. They are the numbers at indexes 0, 1 and 2.', show(-1), [['a', a], ['b', b], ['c', c]]);
     for (let i = 3; i <= n; i++) {
       const sum = a + b + c;
-      const ask = i <= 5 ? { ask: { q: `a = ${a}, b = ${b}, c = ${c}. What is the number at index ${i}?`, right: String(sum), wrong: others(sum, [b + c, 2 * c, sum + a + 1, sum + 1, sum - 1]) } } : {};
+      const ask = i === 6 || (i === n && n > 3 && n < 6) ? { ask: { q: `The newest number is ${c}. Which sum gives the number at index ${i}?`, right: `${a} + ${b} + ${c}`, wrong: [`${b} + ${c}`, `${seq[i - 4]} + ${a} + ${b}`] } } : {};
       const note = `Index ${i}: ${a} + ${b} + ${c} = ${sum}. Shift one place: a = ${b}, b = ${c}, c = ${sum}.`;
       [a, b, c] = [b, c, sum]; seq.push(c);
       s(6, note, show(i), [['i', i], ['a', a], ['b', b], ['c', c]], ask);
@@ -292,8 +293,8 @@ DSA.problem({
   key: 'The last move is one step or two, so add the ways of the two steps before.',
   recap: ['Start: there is 1 way for step 0 and 1 way for step 1.', 'Each next step: ways of the step before plus ways of the one before that.', 'Keep only two numbers: older values are never used again.'],
   cx: 'O(n) time: one addition for each step. O(1) space: only the last two counts are kept.',
-  traps: ['Plain recursion without a memo takes exponential time. It is far too slow for n = 45.', 'Wrong base values. There is 1 way for 1 step and there are 2 ways for 2 steps.', 'Counting moves instead of ways. The question asks how many different orders of moves exist.'],
-  follow: 'If moves of 1 to k steps are allowed, add the last k counts. With a price on each step it becomes 746 Min Cost Climbing Stairs: replace the sum by a minimum.',
+  traps: ['Plain recursion without a memo takes exponential time. It is far too slow for n = 45.', 'Starting the loop at i = 1. The start values already cover step 1, so n = 3 gives 5, not 3.', 'Treating 1 + 2 and 2 + 1 as the same way. The order counts, so n = 3 has 3 ways, not 2.'],
+  follow: 'If moves of 1 to k steps are allowed, add the last k counts. With a price on each step it becomes 746 Min Cost Climbing Stairs: take the cheaper of the two steps before, and add the price.',
   fn: 'climbStairs',
   code: [
     'function climbStairs(n) {',
@@ -316,7 +317,7 @@ DSA.problem({
     s(2, 'There is 1 way to stand on step 0 (do nothing) and 1 way to reach step 1. So prev = 1 and cur = 1.', show(-1), [['prev', prev], ['cur', cur]]);
     for (let i = 2; i <= n; i++) {
       const sum = prev + cur;
-      const ask = i <= 5 ? { ask: { q: `Step ${i - 2} has ${prev} way${prev === 1 ? '' : 's'} and step ${i - 1} has ${cur}. How many ways reach step ${i}?`, right: String(sum), wrong: others(sum, [cur + 1, 2 * cur, cur * prev, sum + 1]) } } : {};
+      const ask = i === 5 || (i === n && n > 2 && n < 5) ? { ask: { q: `Step ${i - 2} has ${prev} way${prev === 1 ? '' : 's'} and step ${i - 1} has ${cur}. How many ways reach step ${i}?`, right: String(sum), wrong: others(sum, [cur + 1, 2 * cur, cur * prev, sum + 1]) } } : {};
       const note = `Step ${i}: the last move was 2 steps from step ${i - 2} (${prev} way${prev === 1 ? '' : 's'}) or 1 step from step ${i - 1} (${cur}). ${prev} + ${cur} = ${sum}.`;
       [prev, cur] = [cur, sum]; seq.push(cur);
       s(4, note, show(i), [['i', i], ['prev', prev], ['cur', cur]], ask);
@@ -353,8 +354,8 @@ DSA.problem({
   key: 'The last letter comes from one digit or from two digits. Add both ways.',
   recap: ['Start: an empty text has 1 way.', 'Last digit is not 0: add the ways of the text without this digit.', 'Last two digits are 10 to 26: add the ways of the text without these two.', 'Neither is possible: there are 0 ways.'],
   cx: 'O(n) time: two checks for each digit. O(1) space: only the last two counts are kept.',
-  traps: ['Treating 0 as a letter. "0" alone is not valid, and "06" is not the same as "6".', 'Accepting every pair below 27. A pair such as "05" starts with 0 and is not valid.', 'Starting the count for the empty prefix at 0. Then a first pair such as "12" is never counted.'],
-  follow: '639 Decode Ways II adds a "*" that can be any digit from 1 to 9. The shape stays the same, but each choice is multiplied by the number of digits the star can stand for.',
+  traps: ['Adding cur without a check for 0. The 0 then counts as a letter, and "10" gives 2, not 1.', 'Accepting every pair below 27. The pair "05" in "105" is then a letter, and the result is 2, not 1.', 'Starting prev at 0. The empty prefix then has no way, and "12" gives 1, not 2.'],
+  follow: '639 Decode Ways II adds a "*" that can be any digit from 1 to 9. The shape stays the same, but each choice is multiplied by the number of valid ways to fill in its stars. A single "*" gives 9 ways, and "1*" as a pair gives 9 too.',
   fn: 'numDecodings',
   code: [
     'function numDecodings(s) {',
@@ -420,7 +421,7 @@ DSA.problem({
     ],
   },
   ask: 'Houses stand in a circle, each with some money. You may not rob two neighbours, and the first and the last house are neighbours too. Return the most money you can take.',
-  signals: ['A row problem you already know, but the two ends are joined.', 'Cutting the circle at one place turns it back into the row problem.'],
+  signals: ['A row problem you already know, but the two ends are joined.', 'Leave one house out, and the rest of the circle is a row again.'],
   hints: ['What is the only new rule compared with houses in a row? Which two houses does it concern?', 'The first and the last house cannot both be robbed. So every plan leaves at least one of them alone.', 'Solve the row problem twice: once on all houses but the last, once on all houses but the first. Return the larger result.'],
   idea: 'Every valid plan leaves out the first house or the last house, or both. A plan without the last house is a plain row plan on houses 0 to n − 2. A plan without the first is a row plan on houses 1 to n − 1. The better of the two row answers covers every plan.',
   steps: ['If there is one house, return its money.', 'Write the row method for a range lo..hi: take and skip start at 0.', 'For each house in the range: the new take is the old skip plus its money, the new skip is the larger old value.', 'Run it on houses 0 to n − 2, and again on houses 1 to n − 1.', 'Return the larger of the two results.'],
@@ -461,7 +462,7 @@ DSA.problem({
       s(4, `Row run on houses ${lo} to ${hi}: ${name}. Start with take = 0 and skip = 0.`, show(lo, hi), [['lo', lo], ['hi', hi], ['take', take], ['skip', skip]]);
       for (let i = lo; i <= hi; i++) {
         const nt = skip + a[i], ns = Math.max(take, skip);
-        const ask = asked++ < 3 ? { ask: { q: `House ${i} has ${a[i]}. Now take = ${take} and skip = ${skip}. What are the new values?`, right: `take ${nt}, skip ${ns}`, wrong: others(`take ${nt}, skip ${ns}`, [`take ${take + a[i]}, skip ${ns}`, `take ${nt}, skip ${Math.max(nt, skip)}`, `take ${nt}, skip ${Math.min(take, skip)}`, `take ${nt + 1}, skip ${ns}`, `take ${nt}, skip ${ns + 1}`]) } } : {};
+        const ask = i > lo && asked++ < 3 ? { ask: { q: `House ${i} has ${a[i]}. Now take = ${take} and skip = ${skip}. What are the new values?`, right: `take ${nt}, skip ${ns}`, wrong: others(`take ${nt}, skip ${ns}`, [`take ${take + a[i]}, skip ${ns}`, `take ${nt}, skip ${Math.max(nt, skip)}`, `take ${nt}, skip ${Math.min(take, skip)}`, `take ${nt + 1}, skip ${ns}`, `take ${nt}, skip ${ns + 1}`]) } } : {};
         const note = `House ${i} (${a[i]}): take = old skip + ${a[i]} = ${skip} + ${a[i]} = ${nt}. skip = max(${take}, ${skip}) = ${ns}.`;
         [take, skip] = [nt, ns];
         s(6, note, show(lo, hi, i), [['i', i], ['take', take], ['skip', skip]], ask);

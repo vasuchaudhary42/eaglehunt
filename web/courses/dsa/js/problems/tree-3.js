@@ -53,7 +53,7 @@ DSA.problem({
   ask: 'The root of a binary tree is level 1, its children are level 2, and so on. Add up the values on each level. Return the level with the largest sum. If two levels tie, return the smaller level number.',
   signals: ['The question is about whole levels, not about paths or subtrees.', 'You need one number for each level: here, the sum of its values.'],
   hints: ['Which traversal meets all nodes of level 1, then all of level 2, then all of level 3?', 'Keep one whole level in a list. Walk it to get its sum and to collect the children, which form the next level.', 'Compare each level sum with the best sum so far. Replace the best only when the new sum is strictly larger, so the first level wins a tie.'],
-  idea: 'A level-by-level walk holds exactly one level at a time, so the sum of that list is the sum of the level. Levels come in order 1, 2, 3. A strictly larger test therefore keeps the smallest level among equal sums.',
+  idea: 'Every node of the next level is a child of one node of this level. So the children of one whole level are the complete next level, with nothing else. The sum of the list is then the sum of the level. Levels come in order 1, 2, 3, so a strictly larger test keeps the smallest number among equal sums.',
   steps: ['Put the root in the list q. Set level = 1, best = 1 and bestSum = −Infinity.', 'Walk q: add every value to sum and push every child into next.', 'If sum is larger than bestSum, remember sum and this level.', 'Replace q with next and add 1 to level.', 'When q is empty, return best.'],
   key: 'Go level by level and remember the level with the largest sum.',
   recap: ['Put the root in a list: this is level 1.', 'Add up the values: and collect the children at the same time.', 'Sum is larger than the best: remember this level. An equal sum changes nothing.', 'Children are the next level: repeat until a level is empty.'],
@@ -139,13 +139,13 @@ DSA.problem({
   ask: 'In a binary search tree, find the lowest node that has both p and q below it. A node also counts as below itself. Both p and q are in the tree.',
   signals: ['The tree is a binary search tree, so one comparison tells you which side a value is on.', 'Two nodes are given and you need the place where their paths from the root separate.'],
   hints: ['In a search tree, how can you tell on which side of a node p lies without looking at that side?', 'If p and q are both smaller than the node, both are in its left subtree. The answer must be there too.', 'Walk down from the root. Go left if both are smaller, go right if both are larger. Otherwise stop: this node is the answer.'],
-  idea: 'While p and q are on the same side, every common ancestor further down is on that side too. At the first node where they split, or that equals one of them, no lower node holds both. That node is the lowest common ancestor.',
+  idea: 'The walk always stands on a common ancestor. When both values are smaller, both nodes hang below the left child. So that child is a common ancestor too, and it is lower. The right side works the same way. When p and q lie on different sides, or the node is one of them, every step down loses one of the two. So this node is the lowest.',
   steps: ['Start at the root.', 'If both p and q are smaller than the node, move to its left child.', 'If both are larger, move to its right child.', 'Otherwise return the node.'],
   key: 'Walk down from the root. The answer is the node where the two values split.',
   recap: ['Both values are smaller: go left.', 'Both values are larger: go right.', 'They split, or one of them is this node: this is the answer.'],
   cx: 'O(h) time, because each step goes one level down in a tree of height h. O(1) space, only one pointer moves. A balanced tree has h near log n.',
-  traps: ['Forgetting that a node can be its own ancestor. If the node equals p or q, it is the answer.', 'Assuming p is smaller than q. Test "both smaller" and "both larger", then the order does not matter.', 'Using the general tree method that visits every node. It works, but it wastes the search tree order.'],
-  follow: 'The real function gets p and q as node objects and returns a node. Here the test passes two values and reads the value of the result. For a tree with no order, see problem 236.',
+  traps: ['Walking past a node that equals p or q. A node counts as its own ancestor, so that node is the answer.', 'Assuming p is smaller than q, and testing only q < node and p > node. In example 3, with p = 5 and q = 2, the walk then runs out of the tree.', 'Using the general tree method of problem 236. The answer is right, but it can visit all n nodes, and one path is enough here.'],
+  follow: 'What if p or q may be missing? The walk can still return a node, so that proves nothing. Search for p and for q from that node downward: two more walks of O(h). If one is missing, return null. For a tree with no order, see problem 236.',
   fn: 'lowestCommonAncestor',
   code: [
     'function lowestCommonAncestor(root, p, q) {',
@@ -222,13 +222,13 @@ DSA.problem({
   ask: 'In a binary tree with no special order, find the lowest node that has both p and q below it. A node counts as below itself. Both nodes are in the tree.',
   signals: ['Two nodes of a plain binary tree, and you need the deepest node above both.', 'There is no order and no parent pointer, so the answer must come back up from the subtrees.'],
   hints: ['Stand at one node. What do you need to know about its left side and its right side to decide if it is the answer?', 'Let every subtree report one thing: a node if it holds p or q, or nothing. If both sides report a node, they split here.', 'Return the node itself if it is null, p or q. Otherwise ask both children. Two results: return this node. One result: pass it up.'],
-  idea: 'Each call reports p, q, their meeting point, or null. The first node that gets a report from both sides is where the two paths join. Above it only one side reports, so that node travels up unchanged.',
+  idea: 'A call reports p or q if its subtree holds one of them, their meeting point if it holds both, and null if it holds none. The two sides share no node. So when both sides report, p is on one side and q on the other, and no lower node has both. Above it only one side reports, so that node travels up unchanged. If q is below p, the call stops at p and reports p, which is the answer.',
   steps: ['If the node is null, p or q, return it.', 'Get the result of the left child and of the right child.', 'If both results are not null, return this node.', 'Otherwise return the result that is not null, or null if both are.'],
   key: 'Ask both sides if they found p or q. The node where both say yes is the answer.',
   recap: ['Empty place: return nothing.', 'Node is p or q: return it.', 'Ask the left and the right side: each returns what it found.', 'Both found something: this node is the answer. Only one: pass its result up.'],
   cx: 'O(n) time: each node is visited at most once. O(h) space for the call stack, where h is the height of the tree.',
-  traps: ['Thinking the early return at p is wrong when q is below p. It is right: then p is the answer, and p is what travels up.', 'Comparing values instead of nodes. In the real problem, p and q are node objects, so compare with ===.', 'Using this when p or q may be missing. Then one found node is returned as if it were the answer.'],
-  follow: 'What if p or q may be missing? Do not return early. Search both sides first and count how many of p and q were found. Accept the answer only when the count is 2.',
+  traps: ['Testing the node after its children. If q is below p, the report of q then passes p on the way up. In example 2, p = 5 and q = 4 give 4 and not 5.', 'Ending with return L and not L || R. A report from the right side is lost. The root returns null when p and q are both on its right.', 'Using this when p or q may be missing. Then one found node is returned as if it were the answer.'],
+  follow: 'What if p or q may be missing? Then never stop early. Visit both sides first and count how many of p and q were found; p and q still report themselves. Accept the answer only when the count is 2. A chain of 100,000 nodes overflows the call stack in plain Node; a stack of your own avoids that.',
 });
 
 // ---- In-order means sorted
@@ -252,13 +252,13 @@ DSA.problem({
   ask: 'Build an iterator over a binary search tree. Each call to next returns the next smallest value. hasNext says if a value is left. Use memory for about one root-to-leaf path only, not for all values.',
   signals: ['Values of a search tree are wanted in sorted order, one at a time.', 'The memory limit is the height of the tree, so you cannot copy all values into an array first.'],
   hints: ['An in-order walk gives the values in sorted order. How can you pause that walk after every value?', 'A recursive walk remembers the nodes it will come back to. Keep those nodes on your own stack instead.', 'Push the root and then every left child on the way down. For next, pop a node, then push its right child and all left children below that. Return the popped value.'],
-  idea: 'The stack holds a path of nodes whose values are not returned yet. Each node is smaller than the node under it in the stack, so the top is the smallest value left. After a node is returned, the next larger values are in its right subtree, starting at the leftmost node there.',
+  idea: 'Every value not returned yet is on the stack or in the right subtree of a node on the stack. Values in a right subtree are larger than their node, so they can wait. Each node is smaller than the one under it in the stack, so the top is the smallest value left. After the top is popped, the values of its right subtree come next. pushLeft puts the left path of that subtree on top, so the rule holds again.',
   steps: ['Write a helper pushLeft: push a node, move to its left child, and repeat until there is no node.', 'Constructor: call pushLeft with the root.', 'next: pop a node. Call pushLeft with its right child. Return the value of the popped node.', 'hasNext: return true if the stack is not empty.'],
   key: 'Keep the path to the next smallest node on a stack.',
   recap: ['Start: push the root and go left as far as possible, pushing every node.', 'Next: take the top node off. It is the next value.', 'Then look at its right child: push it and everything to its left.', 'hasNext: true while the stack is not empty.'],
-  cx: 'next is O(1) on average over all calls (amortised), because each node is pushed once and popped once. hasNext is O(1). Space is O(h) for height h.',
-  traps: ['Calling pushLeft on the popped node again and not on its right child. That pushes the same nodes forever.', 'Saying next is O(1) in the worst case. One call can push a whole path. It is O(1) only on average over all calls.', 'Copying all values into an array in the constructor. It works, but it uses O(n) memory and breaks the limit.'],
-  follow: 'How would you add hasPrev and prev? Keep the values already returned in a list with a position. prev moves the position back. next moves it forward and only uses the stack when it is at the end.',
+  cx: 'O(1) time on average for next: over all calls, each node is pushed once and popped once. A single call can take O(h). O(h) space: all nodes on the stack lie on one way down a tree of height h.',
+  traps: ['Calling pushLeft on the popped node and not on its right child. The node goes back on the stack, so next returns the same value every time.', 'Forgetting the right child of the popped node. Its whole right subtree is lost: example 1 gives only 3 and 7.', 'Copying all values into an array in the constructor. It works, but it uses O(n) memory and breaks the limit.'],
+  follow: 'How would you add hasPrev and prev? Keep the values already returned in a list with a position. prev moves the position back. next moves it forward and only uses the stack when it is at the end. The list can grow to O(n) memory.',
   fn: 'BSTIterator',
   code: [
     'class BSTIterator {',
@@ -303,7 +303,7 @@ DSA.problem({
     let cur = -1, opVar = ['call', 'constructor'];
     const show = () => [TR('search tree', tr, i => (i === cur ? 'on' : st.includes(i) ? 'sel' : gone.has(i) ? 'pre' : '')), L('this.stack', st.map(i => N[i].v), 'stack'), L('results so far', res.map(String))];
     const vars = () => [opVar, ['stack size', st.length]];
-    const pushLeft = from => { const added = []; let x = from; while (x >= 0) { st.push(x); added.push(N[x].v); cur = x; const nx = N[x].l; s(9, `Push ${N[x].v}. ${nx >= 0 ? `Then move to its left child ${N[nx].v}, which is smaller.` : 'It has no left child, so pushLeft stops here.'}`, show(), vars()); x = nx; } return added; };
+    const pushLeft = (from, ask) => { const added = []; let x = from; while (x >= 0) { st.push(x); added.push(N[x].v); cur = x; const nx = N[x].l; s(9, `Push ${N[x].v}. ${nx >= 0 ? `Then move to its left child ${N[nx].v}, which is smaller.` : 'It has no left child, so pushLeft stops here.'}`, show(), vars(), x === from ? ask : undefined); x = nx; } return added; };
     s(3, 'The stack starts empty. It will hold the nodes whose value is still to be returned, with the smallest on top.', show(), vars());
     const first = pushLeft(tr.root); cur = -1;
     s(4, first.length ? `The constructor pushed the left path from the root: ${first.join(', ')}. The top, ${first[first.length - 1]}, is the smallest value in the tree.` : 'The tree is empty, so nothing was pushed.', show(), vars());
@@ -317,13 +317,13 @@ DSA.problem({
         s(18, `hasNext(): the stack has ${st.length} node${st.length === 1 ? '' : 's'}, so return ${r}. ${r ? 'The top is the next value.' : 'Every value was returned.'}`, show(), vars(), ask);
         return;
       }
-      const top = st[st.length - 1], below = st.length > 1 ? N[st[st.length - 2]].v : null;
-      const ask = asked++ < 4 ? { ask: { q: `next() is called. The stack from bottom to top is [${st.map(i => N[i].v).join(', ')}]. Which value is returned?`, right: String(N[top].v), wrong: others(N[top].v, [below, N[top].r >= 0 ? N[N[top].r].v : null, N[tr.root].v, N[top].v + 1].filter(x => x !== null)) } } : {};
       const node = st.pop(); cur = node;
-      s(13, `next(): pop ${N[node].v}. Everything smaller was returned before, so ${N[node].v} is the next value.`, show(), vars(), ask);
-      const r = N[node].r;
-      if (r >= 0) { const added = pushLeft(r); cur = node; s(14, `pushLeft on the right child of ${N[node].v} pushed ${added.join(', ')}. The values that come right after ${N[node].v} are in that subtree, and the top, ${added[added.length - 1]}, is the smallest of them.`, show(), vars()); }
-      else s(14, `${N[node].v} has no right child, so pushLeft pushes nothing. ${st.length ? `The next value is the new top, ${N[st[st.length - 1]].v}.` : 'The stack is now empty.'}`, show(), vars());
+      s(13, `next(): pop ${N[node].v}. Everything smaller was returned before, so ${N[node].v} is the next value.`, show(), vars());
+      const r = N[node].r, path = []; for (let x = r; x >= 0; x = N[x].l) path.push(N[x].v);
+      const right = path.length ? path.join(', ') : 'No node', side = under(tr, r).map(i => N[i].v);
+      const ask = asked++ < 4 ? { ask: { q: `next() popped ${N[node].v}. ${r >= 0 ? `Its right child is ${N[r].v}` : 'It has no right child'}. Which nodes go on the stack before next() returns?`, right, wrong: others(right, r >= 0 ? [side.length > path.length ? side.join(', ') : 'No node', path[0], `${N[node].v} again`] : [`${N[node].v} again`, ...(st.length ? [`${N[st[st.length - 1]].v} again`] : [])]) } } : {};
+      if (r >= 0) { const added = pushLeft(r, ask); cur = node; s(14, `pushLeft on the right child of ${N[node].v} pushed ${added.join(', ')}. The values that come right after ${N[node].v} are in that subtree, and the top, ${added[added.length - 1]}, is the smallest of them.`, show(), vars()); }
+      else s(14, `${N[node].v} has no right child, so pushLeft pushes nothing. ${st.length ? `The next value is the new top, ${N[st[st.length - 1]].v}.` : 'The stack is now empty.'}`, show(), vars(), ask);
       gone.add(node); res.push(N[node].v);
       s(15, `Return ${N[node].v}.`, show(), vars());
     });
@@ -359,7 +359,7 @@ DSA.problem({
   key: 'Visit left, node, right. In a search tree this gives the values in sorted order.',
   recap: ['Go left as far as possible: put every node on a stack.', 'Take the top node off: it is the next smallest value.', 'Count it: if it is number k, return it.', 'Go to its right child: and repeat.'],
   cx: 'O(h + k) time: one way down to the smallest value, then k visits. O(h) space, because the stack holds one path of a tree of height h.',
-  traps: ['Walking the whole tree into an array first. It is correct but does O(n) work when k is small.', 'With recursion, forgetting to stop after the answer is found. The walk then goes on and may overwrite the result.', 'Counting from 0. k = 1 is the first popped node.'],
+  traps: ['Walking the whole tree into an array first. It is correct but does O(n) work when k is small.', 'With recursion, passing k as a parameter. Each call then lowers its own copy of k, so the visited nodes are not counted together. Keep k outside the calls.', 'Counting from 0. k = 1 is the first popped node.'],
   follow: 'What if the tree changes often and k-th smallest is asked often? Store in every node the size of its left subtree. Then each query walks one path: O(h).',
 });
 
@@ -462,12 +462,12 @@ DSA.problem({
   ask: 'You get the preorder and the inorder list of the same binary tree. All values are different. Build the tree and return its root.',
   signals: ['Two traversal lists of one tree, and the tree itself is asked for.', 'One list tells you the root first. The other list tells you what is left and right of a root.'],
   hints: ['Which value in the preorder list do you know for sure is the root of the whole tree?', 'The first one. Find it in the inorder list: everything before it is the left subtree, everything after it is the right subtree.', 'Recurse on a range of inorder. Take the next unused preorder value as the root, split the range at its position, build left first, then right.'],
-  idea: 'Preorder writes a root, then its whole left subtree, then its whole right subtree. So the next unused preorder value is always the root of the part being built. Inorder then shows which values belong to its left and to its right.',
+  idea: 'Preorder writes a root, then its whole left subtree, then its whole right subtree. The left side is built first and uses up exactly its own preorder values. So the next unused value is always the root of the part being built. Inorder then shows which values belong to its left and to its right.',
   steps: ['Store the index of every value of inorder in a map.', 'Keep a pointer p at the start of preorder.', 'To build a range lo to hi of inorder: if it is empty, return null.', 'Take preorder[p] as the root and move p forward. Find its index m in the map.', 'Build the left child from lo to m − 1, then the right child from m + 1 to hi.'],
   key: 'Preorder tells who the root is. Inorder tells what is left and what is right of it.',
   recap: ['Take the next value of preorder: it is the root of this part.', 'Find it in inorder: a map gives its place at once.', 'Values before it are the left side: values after it are the right side.', 'Build the left side first, then the right: preorder lists them in this order.'],
   cx: 'O(n) time: each value is a root once, and the map finds its place in one step. O(n) space for the map and the call stack.',
-  traps: ['Searching inorder with indexOf in every call. That makes the whole method O(n²).', 'Building the right child before the left one. Preorder lists the left subtree first, so the pointer would read wrong roots.', 'Copying sub-arrays with slice in every call. Pass two indexes instead.'],
+  traps: ['Searching inorder with indexOf in every call. That makes the whole method O(n²).', 'Building the right child before the left one. Preorder lists the left subtree first, so the pointer would read wrong roots.', 'Copying sub-arrays with slice in every call. For a tree that is one long chain, this copies O(n²) values in total. Pass two indexes instead.'],
   follow: 'Why must the values be different? With equal values, the root cannot be found in inorder for sure. Problem 106 does the same with postorder: read it from the end and build right first.',
   // The animation answers with the two lists of its tree. The lesson asks for the tree itself, so it needs this answer.
   // Slow and independent: put the values into a search tree in preorder, ordered by their place in inorder.
@@ -495,12 +495,12 @@ DSA.problem({
   ask: 'You get the inorder and the postorder list of the same binary tree. All values are different. Build the tree and return its root.',
   signals: ['Two traversal lists of one tree, and the tree itself is asked for.', 'Postorder puts every root after its two subtrees, so roots are found from the end.'],
   hints: ['Where in the postorder list is the root of the whole tree?', 'It is the last value. Find it in inorder to split the rest into left and right. Just before the root, postorder holds the whole right subtree.', 'Read postorder from the end. Each value is the root of the inorder range being built. Split the range at its position. Build the right child first, then the left.'],
-  idea: 'Postorder is left subtree, right subtree, root. Read from the end, it is root, right subtree, left subtree. So the last unused value is the root of the current part, and the right part must be built before the left one.',
+  idea: 'Postorder is left subtree, right subtree, root. Read from the end, it is root, right subtree, left subtree. So the last unused value is the root of the current part, as long as the right part is built before the left one. Inorder has the left values before this root and the right values after it, so it shows what belongs to each part.',
   steps: ['Store the index of every value of inorder in a map.', 'Keep a pointer p at the last index of postorder.', 'To build a range lo to hi of inorder: if it is empty, return null.', 'Take postorder[p] as the root and move p back. Find its index m in the map.', 'Build the right child from m + 1 to hi, then the left child from lo to m − 1.'],
   key: 'Postorder ends with the root, so read it from the back and build the right side first.',
   recap: ['Take the last unused value of postorder: it is the root of this part.', 'Find it in inorder: a map gives its place at once.', 'Values before it are the left side: values after it are the right side.', 'Build the right side first, then the left: read from the back, they come in this order.'],
   cx: 'O(n) time: each value is a root once, and the map finds its place in one step. O(n) space for the map and the call stack.',
-  traps: ['Building the left child first, as in problem 105. Read from the end, the right subtree comes first, so the pointer would read wrong roots.', 'Searching inorder with indexOf in every call. That makes the whole method O(n²).', 'Copying sub-arrays with slice in every call. Pass two indexes instead.'],
+  traps: ['Building the left child first, as in problem 105. Read from the end, the right subtree comes first, so the pointer would read wrong roots.', 'Searching inorder with indexOf in every call. That makes the whole method O(n²).', 'Copying sub-arrays with slice in every call. For a tree that is one long chain, this copies O(n²) values in total. Pass two indexes instead.'],
   follow: 'Can you build a tree from preorder and postorder only? Not always in one way: a node with one child looks the same as left or right. Problem 889 accepts any valid tree.',
   fn: 'buildTree',
   code: [
@@ -539,12 +539,12 @@ DSA.problem({
     // Draw each node under its inorder position, so nodes never move while the tree grows.
     const tree = () => { const t = { nodes: nodes.map(n => ({ v: n.v, l: n.l, r: n.r, x: at.get(n.v), y: n.dep })), root }; return t; };
     const show = (lo, hi, m) => [
-      A('postorder (read from the end: the last unused value is the next root)', post, { cls: i => (i > p ? 'pre' : i === p ? 'on' : ''), ptrs: p >= 0 ? [{ n: 'p', i: p, c: 'p1' }] : [] }),
+      A('postorder (read from the end, p = the next unused value)', post, { cls: i => (i > p ? 'pre' : i === p ? 'on' : ''), ptrs: p >= 0 ? [{ n: 'p', i: p, c: 'p1' }] : [] }),
       A('inorder (the range being built is marked)', ino, { cls: i => (i === m ? 'hit' : i >= lo && i <= hi ? 'sel' : '') }),
       TR('tree so far', tree(), i => (i === cur ? 'on' : '')),
     ];
     const part = (lo, hi) => (lo > hi ? 'nothing' : `[${ino.slice(lo, hi + 1).join(', ')}]`);
-    s(4, p < 0 ? 'Both lists are empty, so there is nothing to build.' : `The map knows where each value sits in inorder. p starts at the last index, ${p}. The last postorder value, ${post[p]}, is the root of the whole tree.`, show(0, ino.length - 1, -1), [['p', p]]);
+    s(4, p < 0 ? 'Both lists are empty, so there is nothing to build.' : `The map knows where each value sits in inorder. p starts at the last index, ${p}, because postorder is read from its end.`, show(0, ino.length - 1, -1), [['p', p]]);
     const build = (lo, hi, dep) => {
       if (lo > hi) return -1;
       const v = post[p], m = at.get(v), id = nodes.length;
