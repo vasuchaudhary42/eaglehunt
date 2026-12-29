@@ -11,12 +11,13 @@ const { BANK, TOPICS, TPL, STRAT } = JSON.parse(JSON.stringify(ctx.X)), [cmd, ..
 const TEXT = ['n', 'when', 'idea', 'ex', 'cx', 'trap'];
 function faults(f) {
   const j = JSON.parse(fs.readFileSync(f, 'utf8')), t = TOPICS.find(x => x.id === j.id), out = [];
-  if (!t || j.cards.length !== t.strat.length) return ['wrong topic or number of cards'];
+  if (!t || j.cards.length < t.strat.length) return ['wrong topic, or cards are missing (new cards go at the end)'];
   j.cards.forEach((c, i) => {
-    const o = t.strat[i], at = `${j.id} ${i + 1} (${c.n})`;
+    const o = t.strat[i] || c, at = `${j.id} ${i + 1} (${c.n})`;
     for (const k of TEXT) if (typeof c[k] !== 'string' || !c[k].trim()) out.push(`${at}: ${k} is missing`);
     if (!Array.isArray(c.steps) || c.steps.length < 3 || c.steps.length > 6) out.push(`${at}: 3 to 6 steps`);
     for (const k of ['anim', 'tpl']) if ((c[k] ?? null) !== (o[k] ?? null)) out.push(`${at}: ${k} was changed`);
+    if (c.tpl && !TPL[c.tpl]) out.push(`${at}: no template ${c.tpl}`);
     for (const [k, v] of [...TEXT.map(k => [k, c[k]]), ...(c.steps || []).map((s, n) => ['step ' + (n + 1), s])]) {
       if (!v) continue;
       if (/\b(utilize|leverage|hence|thus|trivial|obviously|simply|straightforward|aforementioned|whereby)\b/i.test(v)) out.push(`${at}: hard word in ${k}`);
