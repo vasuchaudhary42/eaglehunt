@@ -1,6 +1,6 @@
 // Offline support for every EagleHunt page. Bump VERSION whenever you deploy changed files.
 // Then run `node tools/stamp.js`: it writes the list of files with their fingerprints.
-const VERSION = 'eaglehunt-v54';
+const VERSION = 'eaglehunt-v55';
 // <files> written by tools/stamp.js, do not edit
 const FILES = {
   "index.html": '0e0838c26ed56591',
@@ -20,11 +20,11 @@ const FILES = {
   "core/icons/icon-192.png": 'b3db82fd869dc833',
   "core/icons/icon-512.png": 'be6145a7326e812f',
   "courses/dsa/index.html": '22dd9216743957c5',
-  "courses/dsa/js/data.js": '3e01896eb474145e',
+  "courses/dsa/js/data.js": 'a22f5edbc9959e11',
   "courses/dsa/js/engine.js": 'aa2e3bef69ce04f0',
   "courses/dsa/js/algos.js": '79115e2bf9633898',
   "courses/dsa/js/examples.js": 'eb73473e9e214150',
-  "courses/dsa/js/labs.js": 'b2a2ed84ec048a9e',
+  "courses/dsa/js/labs.js": '2423f9a6aea6f806',
   "courses/dsa/js/lesson.js": '66de641af378ce4d',
   "courses/dsa/js/runner.js": 'be105a83c54a1811',
   "courses/dsa/js/lessons/index.js": '5736a0f3393f4cfd',
@@ -101,7 +101,7 @@ const FILES = {
   "courses/dsa/js/problems/dp-2.js": 'ca89b43c4b2f8125',
   "courses/dsa/js/problems/dp-3.js": 'ba9784e6c58982fb',
   "courses/dsa/js/problems/dp-4.js": 'de58046b3aa925d3',
-  "courses/dsa/js/problems/dp-5.js": '1c8336228a58edf1',
+  "courses/dsa/js/problems/dp-5.js": 'ad72ec3e4f05987e',
   "courses/dsa/js/problems/dp-6.js": '9e8ced4a76d7cab7',
   "courses/dsa/js/problems/graph-1.js": 'e160b41dcecfed65',
   "courses/dsa/js/problems/graph-2.js": 'a48881010b2af325',

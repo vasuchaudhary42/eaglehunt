@@ -3,7 +3,7 @@
 A strategy card stands on its topic page. The learner reads it before solving the problems under it, and again as revision. A developer with basic JavaScript must understand it without having seen the problems.
 
 ## The file
-`node tools/dsa-cards.js out <folder>` writes one JSON file per topic: the topic, its `cards`, and for each card `problems` (what is under it, only for you to read) and `code` (the tested template shown on the card, only for you to read). Edit the text fields of the cards. Do not change the order or number of cards. `node tools/dsa-cards.js check <folder>/<topic>.json` checks the form.
+`node tools/dsa-cards.js out <folder>` writes one JSON file per topic: the topic, its `cards`, and for each card `problems` (what is under it, only for you to read) and `code` (the tested template shown on the card, only for you to read). Edit the text fields of the cards. Do not change the order of the cards, because `STRAT` stores their places; a new card goes at the end. One card teaches one method: when the steps need labels such as "Zigzag:" and "Lines:", think about splitting it. `node tools/dsa-cards.js check <folder>/<topic>.json` checks the form.
 
 ## The fields
 - `n`: the name, a few plain words. Lessons quote names, so keep a name unless it is misleading, and report a change.
