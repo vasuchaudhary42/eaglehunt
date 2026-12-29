@@ -130,12 +130,12 @@ DSA.problem({
   ask: 'Design a word store with two calls. One adds a word. The other searches for a word in which a dot can stand for any one letter, and returns true if some added word matches.',
   signals: ['Words are added and searched many times, letter by letter.', 'A wildcard can match any letter, so one search may have to follow more than one path.'],
   hints: ['Without dots this is a plain trie search. What is different at a dot?', 'At a dot you do not know which child to take, so every child is a candidate. The search branches there.', 'Search with a recursive function that takes an index and a trie node. For a letter, go to that child or fail. For a dot, try every child. At the end of the word, check the end mark.'],
-  idea: 'A trie node stands for the letters matched so far. A letter allows only one next node, and a dot allows all children. The DFS tries each allowed node. So it finds a matching word if one exists, and never looks at words with a wrong letter.',
+  idea: 'A trie node stands for the letters matched so far. A letter allows only one next node, and a dot allows all children. The DFS tries each allowed node. So it finds a matching word if one exists, and it leaves a path at the first letter that does not fit.',
   steps: ['addWord is the usual trie insert: create missing children and set the end mark on the last node.', 'search calls dfs with index 0 and the root.', 'If the index is at the end of the word, return whether the node has the end mark.', 'If the character is a letter, return false when that child is missing. Otherwise continue in that child with the next index.', 'If the character is a dot, call dfs for every child. Return true as soon as one call returns true.', 'If no child worked, return false.'],
   key: 'A normal trie, but a dot tries every child.',
   recap: ['Add a word: walk letter by letter, make missing nodes, mark the end.', 'Search a letter: go to that child. If it is missing, return false.', 'Search a dot: try all children. One success is enough.', 'End of the word: true only if the node has the end mark.'],
-  cx: 'addWord is O(L). search is O(L) without dots and up to O(26^d × L) with d dots. Space is O(total letters added).',
-  traps: ['Returning true when the index reaches the end without checking the end mark. Then ".a" wrongly returns true when only "bad" is stored, because "ba" is a prefix of it.', 'Stopping at the first child that fails at a dot. You must try the other children before returning false.', 'Looping over the keys of a node and treating the end mark as a child.'],
+  cx: 'addWord and a search without dots take O(L) time: one step per letter. With d dots, a search takes up to O(26^d × L) time, because each dot may try 26 children. The space is O(total letters added), at most one node per letter.',
+  traps: ['Returning true when the index reaches the end without checking the end mark. Then ".a" wrongly returns true when only "bad" is stored, because "ba" is a prefix of it.', 'Stopping at the first child that fails at a dot. You must try the other children before returning false.', 'Going on without checking that the child exists. A search for "pad" then reads a letter of a missing node, and the code throws an error.'],
   follow: 'They may ask for a design without a trie. Keep one set of words for each length. A search without dots is one set lookup. A search with dots compares the pattern with every word of that length, which is slow when many words share a length.',
   fn: 'WordDictionary',
   code: [
@@ -214,8 +214,8 @@ DSA.problem({
         }
         const ks = Object.keys(nodes[node].kids);
         for (const k of ks) {
-          const nx = nodes[node].kids[k], ask = asked ? {} : { ask: { q: `Index ${i} of "${w}" is a dot. ${spot(pre)[0].toUpperCase() + spot(pre).slice(1)} has ${ks.length === 1 ? '1 child' : ks.length + ' children'}. What does the search do?`, right: 'Try each child until one returns true', wrong: ['Take the first child only', 'Return false: a dot is not a letter'] } };
-          asked = true;
+          const nx = nodes[node].kids[k], ask = asked || ks.length < 2 ? {} : { ask: { q: `Index ${i} of "${w}" is a dot. ${spot(pre)[0].toUpperCase() + spot(pre).slice(1)} has ${ks.length} children. What does the search do?`, right: 'Try each child until one returns true', wrong: ['Take the first child only', 'Return false: a dot is not a letter'] } };
+          if (ks.length > 1) asked = true;
           s(17, `Index ${i} is a dot, so any letter fits. Try the child "${k}" of ${spot(pre)} with index ${i + 1}.`, show(path.concat(nx), false, w, i), vars.concat([['k', k]]), ask);
           if (dfs(i + 1, nx, path.concat(nx), pre + k)) return true;
         }

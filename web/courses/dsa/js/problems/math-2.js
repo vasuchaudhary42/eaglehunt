@@ -20,8 +20,8 @@ DSA.problem({
     limits: ['−2³¹ ≤ x ≤ 2³¹ − 1'],
     fits: d => Number.isInteger(d.x) && d.x >= -(2 ** 31) && d.x < 2 ** 31,
     notes: [
-      'From right to left the digits are 1, 2, 3, 2, 1, the same as from left to right.',
-      'From right to left the digits are 1, 2, 2, 1, the same as from left to right.',
+      'From right to left the digits are 1, 2, 3, 2, 1, the same as from left to right. The 3 in the middle has no partner.',
+      'From right to left the digits are 1, 2, 2, 1, the same as from left to right. Here every digit has a partner.',
       'From right to left it reads 1321, and that is not 1231.',
       'From right to left it reads 01, and that is not 10.',
     ],
@@ -29,12 +29,12 @@ DSA.problem({
   ask: 'Decide whether a whole number reads the same from left to right and from right to left. 121 does. −121 does not, because of the minus sign. Try to do it without turning the number into a string.',
   signals: ['You must look at the digits of a number, not at its value.', 'They ask you not to use a string, so the digits must come out with % 10 and division by 10.'],
   hints: ['Which numbers can you reject at once, before looking at all the digits?', 'The last digit comes off with % 10. You can build the second half of the number backwards from those digits.', 'Move digits from the end of x onto a new number called half until half is at least as big as x. Then compare x with half, or with half without its last digit.'],
-  idea: 'A palindrome has a second half that is the first half backwards. Taking digits off the end of x builds that second half backwards. When x is no longer bigger, half the digits have moved, and the two parts must be equal. With an odd count, the middle digit sits at the end of half and is dropped.',
+  idea: 'A palindrome has a second half that is the first half backwards. Taking digits off the end of x builds that second half backwards. A number with more digits is always bigger. So when x is no longer bigger, at least half of the digits have moved. In a palindrome the two parts are now equal. With an odd count, the middle digit sits at the end of half and is dropped.',
   steps: ['Return false for a negative number, and for a number that ends in 0 but is not 0.', 'Start half at 0.', 'While x is bigger than half: add the last digit of x to the end of half, then remove it from x.', 'Return true if x equals half, or x equals half without its last digit.'],
   key: 'Reverse only the second half of the number and compare it with the first half.',
   recap: ['Negative, or ends in 0 but is not 0: return false.', 'Move digits from the end of x to a second number: until x is not bigger any more.', 'Even number of digits: both numbers must be equal.', 'Odd number of digits: drop the last digit of the second number, then compare.'],
-  cx: 'O(d) time for d digits, and only half of them are moved. O(1) space.',
-  traps: ['Missing the check for a number that ends in 0. For 10 the loop ends with x = 0 and half = 1, and the odd-length test would say true.', 'Reversing the whole number. In a language with 32-bit integers the reversed number can overflow; half of it never can.', 'Forgetting the odd case, where the middle digit ends up in half.'],
+  cx: 'O(d) time: each round moves one of the d digits, and about half of them move. O(1) space: only x and half are stored.',
+  traps: ['Missing the check for a number that ends in 0. For 10 the loop ends with x = 0 and half = 1, and the odd-length test would say true.', 'Reversing the whole number. In a language with 32-bit integers the reversed number can overflow; half of it never can.', 'Forgetting the odd case, where the middle digit ends up in half. For 121 the loop ends with x = 1 and half = 12, and the answer would be false.'],
   follow: 'They may allow a string first: compare it with its reverse, or use two pointers from both ends. Then they ask for no string, which is this half-reversal.',
   fn: 'isPalindrome',
   code: [
@@ -63,7 +63,7 @@ DSA.problem({
     s(3, `x = ${x} passed the quick checks. half starts at 0 and will collect the last digits of x in reverse order.`, show(false, false), [['x', x], ['half', half]]);
     for (;;) {
       const go = x > half;
-      s(4, go ? `x = ${x} is bigger than half = ${half}, so keep moving digits.` : `x = ${x} is not bigger than half = ${half}. Half of the digits have moved, so the loop stops.`, show(go, false), [['x', x], ['half', half]], { ask: { q: `x = ${x} and half = ${half}. Does the loop move another digit?`, right: go ? 'Yes: x is still bigger than half' : 'No: x is not bigger than half', wrong: [go ? 'No: x is not bigger than half' : 'Yes: x is still bigger than half'] } });
+      s(4, go ? `x = ${x} is bigger than half = ${half}, so keep moving digits.` : `x = ${x} is not bigger than half = ${half}. At least half of the digits have moved, so the loop stops.`, show(go, false), [['x', x], ['half', half]], { ask: { q: `x = ${x} and half = ${half}. Does the loop move another digit?`, right: go ? 'Yes: x is still bigger than half' : 'No: x is not bigger than half', wrong: [go ? 'No: x is not bigger than half' : 'Yes: x is still bigger than half'] } });
       if (!go) break;
       const last = x % 10; half = half * 10 + last;
       s(5, `The last digit of x is ${last}. Put it at the end of half: half = ${half}.`, show(true, true), [['x', x], ['half', half]]);

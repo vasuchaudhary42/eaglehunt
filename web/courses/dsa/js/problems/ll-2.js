@@ -401,8 +401,8 @@ DSA.problem({
   key: 'Close the list into a ring, then cut it at the right place.',
   recap: ['Find the length and the last node: in one walk.', 'Make k small: use the remainder of k divided by the length. If it is 0, change nothing.', 'Link the last node to the head: now it is a ring.', 'Walk length minus k nodes: cut after that node. The next one is the new head.'],
   cx: 'O(n) time: one walk to the end and one walk to the cut. A huge k costs nothing after k % n. O(1) space: only pointers.',
-  traps: ['Rotating one place at a time, k times. With k near 2 billion that never finishes.', 'Skipping k % n. Then n − k is negative for a large k.', 'Reading the new head after the cut. Save newTail.next first, then set it to null.', 'Linking the last node to the head and then returning early when k % n is 0. The ring stays closed and the list never ends.'],
-  follow: 'Without the ring: use gap pointers to find the node k from the end, as in problem 19, then fix three links. For a left rotation by k, the new last node is k − 1 steps from the head.',
+  traps: ['Rotating one place at a time, k times. With k near 2 billion, that is 2 billion walks over the list.', 'Skipping k % n. For a large k, n − k is 0 or negative. The loop does not run, and the cut is at the wrong place.', 'Reading the new head after the cut. Save newTail.next first, then set it to null.', 'Linking the last node to the head and then returning early when k % n is 0. The ring stays closed and the list never ends.'],
+  follow: 'Without the ring: walk two pointers with a gap of k, as in problem 19. When the front one is on the last node, the back one is on the new last node. The same two links change. For a left rotation by k, the new last node is k − 1 steps from the head.',
   fn: 'rotateRight',
   code: [
     'function rotateRight(head, k) {',

@@ -361,7 +361,7 @@ DSA.problem({
     limits: ['0 ≤ nums.length ≤ 2000', '−1 000 000 ≤ nums[i] ≤ 1 000 000', 'The answer is below 2³¹.'],
     fits: d => { const a = d.nums, L = [], C = []; if (a.length > 2000 || !a.every(v => Number.isInteger(v) && Math.abs(v) <= 1e6)) return false; a.forEach((v, i) => { const p = [...L.keys()].filter(j => a[j] < v), b = Math.max(0, ...p.map(j => L[j])); C.push(b ? p.filter(j => L[j] === b).reduce((t, j) => t + C[j], 0) : 1); L.push(b + 1); }); const m = Math.max(0, ...L); return C.reduce((t, c, i) => t + (L[i] === m ? c : 0), 0) < 2 ** 31; },
     notes: [
-      'The greatest length is 4. Two subsequences have it: 1, 3, 5, 7 and 1, 3, 4, 7.',
+      'The greatest length is 4. Two subsequences have it: 1, 3, 5, 7 and 1, 3, 4, 7. They cannot use both 5 and 4, because the smaller 4 comes later.',
       'Equal values cannot follow each other, so the greatest length is 1. Each of the three positions gives one such subsequence.',
       'The greatest length is 4. Three subsequences have it: 1, 2, 4, 5 and 1, 2, 3, 5 and 1, 2, 3, 4.',
     ],
@@ -369,7 +369,7 @@ DSA.problem({
   ask: 'Count how many strictly increasing subsequences of an array have the longest possible length. Two subsequences are different when they use different positions, even if the values are equal.',
   signals: ['It is the longest increasing subsequence question, but it asks "how many" and not "how long".', 'A count must travel together with a best value.'],
   hints: ['For the plain length question you keep, for each index, the best length ending there. What else must you keep to count them?', 'Keep a second number per index: how many increasing subsequences of that best length end there.', 'For each i, look at every earlier j with a smaller value. A longer length replaces the count with the count of j. An equal length adds the count of j.'],
-  idea: 'Every longest subsequence ending at i comes from a longest one ending at some earlier, smaller j, plus nums[i]. So the count at i is the sum of the counts of all such j that give the best length. Adding the counts of all indexes with the best length gives the answer.',
+  idea: 'Take a longest subsequence that ends at i and remove its last value. What stays is a longest one that ends at an earlier, smaller j. So the count at i is the sum of the counts of all j that give the best length. A subsequence has only one last place and only one place before it, so none is counted twice.',
   steps: ['Give every index len = 1 and cnt = 1: the value alone.', 'For each i, look at every j before i with nums[j] < nums[i].', 'If len[j] + 1 is larger than len[i], set len[i] to it and copy cnt[j] into cnt[i].', 'If len[j] + 1 equals len[i], add cnt[j] to cnt[i].', 'After the j loop, compare len[i] with best: a larger one restarts the answer at cnt[i], an equal one adds cnt[i].'],
   key: 'For each value, keep the longest length that ends there and in how many ways.',
   recap: ['Start: every value alone has length 1 and 1 way.', 'Look at all smaller values before it: can they make it longer?', 'Longer than before: take the new length and copy the ways.', 'Same length: add the ways.', 'At the end: add up the ways of all values that have the longest length.'],
