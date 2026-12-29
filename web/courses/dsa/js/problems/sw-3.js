@@ -36,7 +36,7 @@ DSA.problem({
   steps: ['Keep a deque of indexes. Their values decrease from front to back.', 'For each i: pop from the back while the value there is ≤ a[i].', 'Push i at the back.', 'If the front index is ≤ i − k, it left the window. Move the head forward.', 'From i = k − 1 on, the value at the front is the answer for this window.'],
   key: 'A value that is older and not larger than the new one can never be the maximum again.',
   recap: ['Keep a queue of indexes: their values go down from front to back.', 'New value comes: remove smaller or equal values from the back, then add it.', 'Front is too old: remove it when it has left the window.', 'Read the front: it is the maximum of this window.'],
-  cx: 'O(n) time: each index is pushed once and popped at most once. The deque holds at most k indexes at a time, so O(k) space with a real deque. With a head index, the array behind it can grow to O(n).',
+  cx: 'O(n) time: each index is pushed once and popped at most once. O(k) space with a real deque: it holds at most k indexes at a time. With a head index, the array behind it can grow to n.',
   traps: ['Storing values instead of indexes. Then you cannot tell when the front has left the window.', 'Using shift on an array to remove the front. It costs O(n) each time, so keep a head index.', 'Writing the first answer at i = k instead of i = k − 1.'],
   follow: 'A max heap of pairs also works in O(n log n): pop the top while its index is outside the window. They may ask why the deque is O(n): each index enters and leaves once.',
 });

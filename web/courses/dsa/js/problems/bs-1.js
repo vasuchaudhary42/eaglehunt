@@ -354,7 +354,7 @@ DSA.problem({
   steps: ['Set lo = 1 and hi = n. The pick is always inside lo..hi.', 'Ask about mid, the middle of lo and hi.', 'Reply 0 or −1 means the pick is mid or lower: set hi = mid.', 'Reply 1 means the pick is higher: set lo = mid + 1.', 'When lo equals hi, return lo.'],
   key: 'Every reply throws away half of the numbers.',
   recap: ['Keep a range: from 1 to n.', 'Guess the middle: read the reply.', 'The pick is higher: keep only the numbers above the middle.', 'Otherwise: keep the middle and everything below it. The last number left is the pick.'],
-  cx: 'O(log n) questions, because each reply halves the range. Time is the same. O(1) space: only two bounds are kept.',
+  cx: 'O(log n) time: each question halves the range. O(1) space: only two bounds are kept.',
   traps: ['Reading the reply the wrong way round. −1 means your number is too high, so the pick is lower.', 'Using (lo + hi) >> 1. With n near 2 billion the sum does not fit in 32 bits. Use Math.floor, or lo + (hi − lo) / 2 in other languages.', 'On LeetCode, guess is a ready-made global function and your function takes only n. Here it is passed in as a second argument so that the page can run it.'],
   follow: 'A version with three cases returns mid as soon as the reply is 0. It can stop early, but in the worst case it asks the same number of questions.',
   fn: 'guessNumber',

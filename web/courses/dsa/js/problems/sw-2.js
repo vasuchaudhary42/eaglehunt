@@ -101,7 +101,7 @@ DSA.problem({
   steps: ['Count how often each word is in the list.', 'For each start from 0 to word length − 1, begin with an empty window at that start.', 'Read the next piece. If it is not in the list, empty the window and restart after the piece.', 'Otherwise add it. While the window has too many copies of it, drop the leftmost piece.', 'If the window now holds as many pieces as there are words, record its left index.'],
   key: 'All words have one length, so read the text in word-sized pieces.',
   recap: ['Count the words of the list: this is what the window must hold.', 'Try every shift: from 0 up to the word length minus 1. Each shift cuts the text differently.', 'Add the next piece: an unknown piece empties the window.', 'Too many copies of a word: drop pieces from the left until it fits.', 'Window has as many pieces as the list: save its start.'],
-  cx: 'For a text of length n and words of length L: O(n × L) time. All L cuts together read about n pieces, and each piece has L letters. O(m × L) space for m words.',
+  cx: 'O(n × L) time for a text of length n and words of length L. All L cuts together read about n pieces, and each piece has L letters. O(m × L) space for m words.',
   traps: ['Trying only the cut that starts at index 0. A match can start at any index, so every cut is needed.', 'Using a set of words. The list can hold the same word twice, so counts are needed.', 'Emptying the whole window when a word appears too often. Only the pieces up to its first copy must go.'],
   follow: 'The plain version checks every start index with a fresh map: O(n × m × L). Say it first, then explain that sliding by one word reuses the counts.',
   fn: 'findSubstring',

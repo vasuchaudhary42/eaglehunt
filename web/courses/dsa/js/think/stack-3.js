@@ -2,7 +2,7 @@
 (() => {
 DSA.think(155, [
   { at: 0, q: 'One extra variable for the minimum looks like enough. Which operation breaks this plan?', right: 'pop: the next smallest value is not known', wrong: ['push: the old minimum cannot be compared in O(1)', 'top: it could return the minimum by mistake'], why: 'After the minimum is popped, you would have to scan the whole stack for the next one. That is O(n).' },
-  { at: 10, q: 'pop removes one pair and repairs nothing. Why is the minimum in the new top pair still right?', right: 'Nothing below that pair has changed since its push', wrong: ['pop can never remove the smallest value', 'getMin works it out again from all values'], why: 'A stack changes only at its top. So each pair is like a saved picture of the stack at the moment of its push.' },
+  { at: 10, visit: 2, q: 'pop removes one pair and repairs nothing. Why is the minimum in the new top pair still right?', right: 'Nothing below that pair has changed since its push', wrong: ['pop can never remove the smallest value', 'getMin works it out again from all values'], why: 'A stack changes only at its top. So each pair is like a saved picture of the stack at the moment of its push.' },
   { at: 'end', q: 'In push, below is read with this.top() and not with this.getMin(). After push 1, 5, 3, what does getMin return?', right: '3', wrong: ['1', '5'], why: 'push(3) compares only with the 5 on top, so the 1 is forgotten. The stored minimum is what knows about all values below.', proof: { swap: ['this.getMin()', 'this.top()'], run: f => { const s = new f(); s.push(1); s.push(5); s.push(3); return s.getMin(); }, gives: 3 } },
 ]);
 DSA.think(224, [

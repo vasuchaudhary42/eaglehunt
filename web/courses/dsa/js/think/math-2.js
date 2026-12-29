@@ -7,12 +7,12 @@ DSA.think(9, [
 ]);
 DSA.think(43, [
   { at: 0, q: 'On paper you write one row per digit and add the rows at the end. What does this code do?', right: 'It adds each small product into one shared result', wrong: ['It keeps the rows one after another in res', 'It adds the rows when all of them are ready'], why: 'i and j alone tell the place of a product. So no row has to be stored, and the space is m + n digits.' },
-  { at: 9, visit: 2, q: 'After this carry, a place in res may hold a number above 9. Why is that no problem?', right: 'The next step reads that place and splits it again', wrong: ['The last line joins numbers with two digits as well', 'A final loop over res repairs these places'], why: 'In 99 × 99 one place holds 17 for a moment. The far left place of a row has no next step, but it was still empty, so one digit fits.' },
+  { at: 9, visit: 2, q: 'After a carry is added to res[i + j], that place may hold a number above 9. Why is that no problem?', right: 'The next step reads that place and splits it again', wrong: ['The last line joins numbers with two digits as well', 'A final loop over res repairs these places'], why: 'In 99 × 99 one place holds 17 for a moment. The far left place of a row has no next step, but it was still empty, so one digit fits.' },
   { at: 'end', q: 'The line with shift is removed. What does "2" × "3" return?', right: '"06"', wrong: ['"6"', '"60"'], why: 'm and n digits give m + n or m + n − 1 digits. So there is at most one zero in front, and one if is enough.', proof: { swap: ['if (res[0] === 0) res.shift();', ''], run: f => f('2', '3'), gives: '06' } },
 ]);
 DSA.think(66, [
   { at: 0, q: 'The code has no variable for the carry. How does it know that there is one?', right: 'If the loop is still running, the carry is 1', wrong: ['It looks at the 0 written to the right', 'It looks for a digit above 9'], why: 'The function returns as soon as the carry is used up. A place in the code can store a fact, so no variable is needed.' },
-  { at: 4, q: 'This digit is below 9. Why can the code finish here without looking at the digits on its left?', right: 'A digit below 9 takes the carry and sends none on', wrong: ['The digits on the left were checked before the loop', 'Only the last digit of a number can ever change'], why: 'Even a 9 further left stays as it is. Most inputs end after one step, and only all nines need the full walk.' },
+  { at: 4, q: 'The loop reaches a digit below 9. Why can the code finish there without looking at the digits on its left?', right: 'A digit below 9 takes the carry and sends none on', wrong: ['The digits on the left were checked before the loop', 'Only the last digit of a number can ever change'], why: 'Even a 9 further left stays as it is. Every number that does not end in 9 needs only one step.' },
   { at: 'end', q: 'A teammate writes digits[0] = 1 in place of unshift. What does [9, 9] return?', right: '[1, 0]', wrong: ['[1, 0, 0]', '[1, 9]'], why: 'The first place already holds the 0 from 9 + 1. The result 100 needs one more place, so the array itself must grow.', proof: { swap: ['digits.unshift(1)', 'digits[0] = 1'], run: f => f([9, 9]), gives: [1, 0] } },
 ]);
 DSA.think(67, [
@@ -22,7 +22,7 @@ DSA.think(67, [
 ]);
 DSA.think(137, [
   { at: 0, q: 'XOR of all numbers finds a single value among pairs. Why does it fail among triples?', right: 'x ^ x ^ x is x, so a triple does not cancel', wrong: ['XOR needs equal values next to each other', 'x ^ x ^ x is 0, so the single value is lost too'], why: 'XOR counts ones modulo 2. For triples we need to count modulo 3, and that is what this code does by hand.' },
-  { at: 6, visit: 2, q: 'In a longer array, the count at a bit could be 7. What would that say about the single value?', right: 'It has a 1 at this bit', wrong: ['It has a 0 at this bit, because 7 is not 1', 'Nothing, because the triples hide it'], why: '7 is two full triples and one extra 1. Only the remainder can come from the single value.' },
+  { at: 6, visit: 2, q: 'The input keeps the promise. Can count % 3 be 2 at some bit?', right: 'No, only the single value adds an extra 1', wrong: ['Yes, when two different triples share a bit', 'Yes, at the sign bit of negative numbers'], why: 'Each triple adds 0 or 3, and the single value adds 0 or 1. So the remainder is always exactly the bit of the single value.' },
   { at: 'end', q: 'The promise is broken and the odd value appears twice: [5, 5, 2, 2, 2]. What is returned?', right: '0', wrong: ['5', '10'], why: 'At the bits of 5 the remainder is 2, and the code only accepts 1. With count % 3 !== 0 it would find the 5.', proof: { run: f => f([5, 5, 2, 2, 2]), gives: 0 } },
 ]);
 DSA.think(190, [

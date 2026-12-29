@@ -43,7 +43,7 @@ DSA.problem({
   key: 'Always take the two heaviest stones. A max-heap gives them quickly.',
   recap: ['Put all stones in a max-heap: the heaviest is on top.', 'Take the two heaviest out: smash them.', 'They differ: put the difference back.', 'At most one stone is left: return it, or 0 if there is none.'],
   cx: 'O(n log n) time: at most n − 1 rounds, each with two pops and at most one push of O(log n). O(n) space for the heap.',
-  traps: ['Sorting the array inside the loop. That costs O(n log n) per turn and O(n² log n) in total.', 'Reading the top of an empty heap at the end. When all stones vanish, the answer is 0.', 'Using a min-heap by mistake. JavaScript has no built-in heap, so check the direction of your compare function.'],
+  traps: ['Returning the top without a check for an empty heap. When all stones vanish, as in [3, 3], this gives undefined and not 0.', 'Using a min-heap by mistake. Then y is the lighter stone and y − x goes below 0: [2, 3, 4] gives −5 instead of 1.', 'Sorting all stones again in every round. The answer is right, but only one stone is new. A heap moves about log n stones, a sort goes through all of them.'],
   follow: 'They may ask how to get a max-heap from a min-heap library. Push the negative of each weight and flip the sign when you pop.',
 });
 
@@ -68,14 +68,14 @@ DSA.problem({
   },
   ask: 'You start with capital w and may finish at most k projects, one after another. A project needs some capital to start and adds its profit to your capital when done. Return the largest capital you can end with.',
   signals: ['Options unlock as a number grows, and you always want the best unlocked one.', 'A limit of k picks with "maximise the total" suggests a greedy choice from a heap.'],
-  hints: ['Starting a project costs nothing: its capital is only a minimum you must own. So which affordable project is the best one to do next?', 'Take the affordable project with the largest profit. Your capital only grows, so a project that was affordable once stays affordable.', 'Sort projects by capital needed. Before each pick, push the profits of all newly affordable projects into a max-heap. Pop the largest and add it to w.'],
-  idea: 'Capital never goes down, so doing the most profitable affordable project can never block another one. It leaves you with at least as much capital as any other choice. Sorting by capital lets one pointer unlock projects in order.',
+  hints: ['Starting a project costs nothing: its capital is only a minimum you must own. So which affordable project is the best one to do next?', 'Take the affordable project with the largest profit. Your capital never falls, so a project that was affordable once stays affordable.', 'Sort projects by capital needed. Before each pick, push the profits of all newly affordable projects into a max-heap. Pop the largest and add it to w.'],
+  idea: 'Take any best plan, and call the most profitable affordable project P. If the plan does P later, do P first: you then have at least as much capital before every other project. If the plan never does P, put P in place of its first project, which brings no more profit. Either way every step stays affordable and the end is not worse. So starting with P is always safe.',
   steps: ['Sort the project indexes by the capital they need.', 'Before each pick, move the pointer forward while the next project is affordable. Push each such profit into a max-heap.', 'If the heap is empty, stop: nothing can be started.', 'Otherwise pop the largest profit, add it to w and use up one pick.', 'After k picks, or after an early stop, return w.'],
   key: 'Of all projects you can afford now, do the one with the highest profit.',
   recap: ['Sort the projects: by the capital they need.', 'Unlock projects: put the profit of every affordable one in a max-heap.', 'Take the highest profit: add it to your capital. Now you may afford more.', 'Repeat k times: stop early if the heap is empty.'],
   cx: 'O(n log n) time for n projects: one sort, and each project enters and leaves the heap at most once. O(n) space for the order and the heap.',
   traps: ['Subtracting the needed capital from w. The capital is a condition, not a price.', 'Scanning all projects for the best one before each pick. That is O(n × k) and too slow for large inputs.', 'Forgetting the early stop. If the heap is empty, popping gives undefined and w becomes NaN.'],
-  follow: 'If the capital were spent and not kept, the greedy choice would fail and you would need dynamic programming. Say why: an expensive project could then block two cheaper ones.',
+  follow: 'What if the capital is paid and does not come back? If each profit arrives before the next project starts, the gain is profit minus capital. Take the affordable project with the largest gain and skip losses. If all profits arrive only at the end, greedy fails: one expensive project can block two cheaper ones. That is a knapsack problem for dynamic programming.',
   fn: 'findMaximizedCapital',
   uses: ['Heap'],
   code: [
@@ -118,7 +118,7 @@ DSA.problem({
         s(8, `This project needs ${capital[p]}, and w is ${w}. It is affordable, so its profit ${profits[p]} goes into the heap. i = ${i}.`, show(), vars());
       }
       if (!pushed) s(6, i < n ? `The next locked project needs ${capital[order[i]]}. That is more than w = ${w}, so nothing new goes into the heap.` : 'Every project is unlocked already, so nothing new goes into the heap.', show(), vars());
-      if (!heap.size) { s(10, `The heap is empty: no project can be started with w = ${w}. Stop early.`, show(), vars()); break; }
+      if (!heap.size) { s(10, `The heap is empty: no project can be started with w = ${w}. Stop early.`, show(), vars(), { ask: { q: `The heap is empty and k = ${k}. What happens now?`, right: 'Stop: w can never grow again', wrong: ['Use up one pick and try again', 'Start the project that needs the least'] } }); break; }
       const top = heap.peek()[0], inHeap = heap.sorted().map(e => e[0]);
       const right = `The one with profit ${top}`;
       const ask = asks++ < 4 ? { ask: { q: `w = ${w}. Affordable profits: ${inHeap.join(', ')}. Which project is done now?`, right, wrong: others(right, inHeap.slice(1).map(x => `The one with profit ${x}`).concat(i < n && profits[order[i]] !== top ? [`The locked one with profit ${profits[order[i]]}`] : []), 'None: stop here') } } : {};
@@ -153,13 +153,13 @@ DSA.problem({
   ask: 'A CPU runs one task per time slot, or stays idle. Tasks have letters. Two tasks with the same letter need at least n slots between them. Return the smallest number of slots needed to run all tasks.',
   signals: ['The same kind of item must be kept apart by a gap.', 'At every step you choose among the items that are allowed right now.'],
   hints: ['Which letter causes the most idle slots: one with many copies or one with few?', 'The letter with the most copies left is the hardest to fit. Run it as early as you can, and fill its gaps with other letters.', 'Keep counts in a max-heap. Each slot, pop the largest count and run it. Park it in a queue with the slot its cooling ends, then push it back.'],
-  idea: 'A letter with many copies left needs many gaps, so it should never wait without a reason. Running the ready letter with the most copies keeps the counts as even as possible. Then the fewest slots are left with nothing to run.',
+  idea: 'Let m be the largest count, and let c letters have it. From its first to its last copy, such a letter needs m − 1 steps of n + 1 slots. The c letters start in different slots, so the last of them starts in slot c or later. So no plan is shorter than (m − 1) × (n + 1) + c, or than the number of tasks. Our plan starts these letters first. One of them waits longer than it must only while a letter with at least as many copies left runs, so no slot is wasted. That is why it reaches the larger limit.',
   steps: ['Count the copies of each letter and push the counts into a max-heap.', 'Each slot: add 1 to time.', 'If the heap is not empty, pop the letter with the most copies and run it.', 'If it still has copies, put it in the wait queue with the last slot of its cooling, time + n.', 'If the front of the wait queue finishes cooling in this slot, move it back to the heap.', 'When heap and queue are both empty, return time.'],
   key: 'Always run the task with the most copies left. A task that just ran must wait.',
   recap: ['Count each task: put the counts in a max-heap.', 'Each moment: take the task with the most copies left and run it.', 'Copies are left: put it in a waiting line, with the time when it may run again.', 'Its waiting time is over: put it back in the heap.', 'Nothing left in the heap and in the line: return the time.'],
-  cx: 'O(T) time, where T is the answer. The heap has at most 26 entries, so each heap step is O(1). O(1) extra space.',
+  cx: 'O(T) time: T is the answer in slots. Each slot does at most one pop and one push, and the heap has at most 26 entries. O(1) extra space: at most 26 letters are stored.',
   traps: ['Running tasks in the order given. The order is free; only the counts matter.', 'Off by one in the cooling. A task run in slot t may run again in slot t + n + 1, not t + n.', 'Stopping when the heap is empty. Tasks in the wait queue still have to run, so the CPU idles.'],
-  follow: 'There is an O(1) formula. Let m be the largest count and c the number of letters that have it. The answer is the larger of tasks.length and (m − 1) × (n + 1) + c.',
+  follow: 'Can you do it without a heap? Yes. Count the letters and return the larger of the two limits: tasks.length and (m − 1) × (n + 1) + c. Here m is the largest count, and c letters have it.',
   fn: 'leastInterval',
   uses: ['Heap'],
   code: [
@@ -256,13 +256,13 @@ DSA.problem({
   ask: 'Rearrange the letters of a string so that no two neighbours are the same letter. Return any such arrangement, or an empty string if none exists.',
   signals: ['Equal items must be kept apart.', 'The item with the most copies decides whether an answer exists at all.'],
   hints: ['Which letter is the hardest to place: one with many copies or one with few?', 'Always write the letter with the most copies left. The only exception: it must not be the letter you wrote last.', 'Keep counts in a max-heap. Pop the top and write it. Hold that letter out of the heap for one turn, then push it back if copies remain.'],
-  idea: 'The letter with the most copies left needs the most other letters between its copies. Writing it at every allowed turn uses up its copies as fast as possible. If even that leaves copies over, no arrangement can place them.',
+  idea: 'A letter with x copies needs x − 1 other letters between them. So no letter may have more copies left than all other letters together, plus one. The letter just written may not even have that one more, because it cannot come next. Writing the allowed letter with the most copies keeps these limits: every other allowed letter has at most as many copies. So letters are left over only when s broke the limit at the start.',
   steps: ['Count each letter and push the pairs of count and letter into a max-heap.', 'Pop the letter with the most copies left, write it and lower its count.', 'Push back the letter held out from the turn before, if it still has copies.', 'Hold the letter just written out of the heap for the next turn.', 'When the heap is empty, return the result if it has every letter. Otherwise return an empty string.'],
   key: 'Always write the letter with the most copies left, but never the one you just wrote.',
   recap: ['Count the letters: put them in a max-heap.', 'Take the most common letter out: write it.', 'Keep it out for one turn: then put it back if copies are left.', 'Heap is empty: if some letters are missing, no order works, so return an empty text.'],
-  cx: 'O(n log k) time for n letters of k different kinds. With 26 letters that is O(n). O(k) extra space besides the answer.',
-  traps: ['Pushing the written letter straight back into the heap. It can be popped again at once, and two equal letters meet.', 'Pushing a letter with a count of 0 back. It would be written one more time than it exists.', 'Forgetting the impossible case. When the heap runs empty early, the result is too short and you must return an empty string.'],
-  follow: 'A quick test tells if an answer exists: the largest count must be at most half the length, rounded up. Without a heap, fill the even indexes with the most common letter first, then continue with the rest.',
+  cx: 'O(n log k) time: each of the n letters needs one pop and at most one push, in a heap of k different letters. With k at most 26 that is O(n). O(k) extra space: the counts and the heap, besides the answer.',
+  traps: ['Pushing the written letter straight back into the heap. It can be popped again at once, and two equal letters meet: "aaab" gives "aaba".', 'Pushing prev back without checking its count. A letter with 0 copies is then written again and again. For "ab" the loop never ends.', 'Forgetting the impossible case. When the heap runs empty early, the result is too short and you must return an empty string.'],
+  follow: 'A quick test tells if an answer exists: the largest count must be at most half the length, rounded up. Then you can do it without a heap in O(n). Write the most common letter at indexes 0, 2, 4 and so on. Go on with the other letters, one kind after the other. When the even indexes are full, continue at index 1.',
   fn: 'reorganizeString',
   uses: ['Heap'],
   code: [
@@ -303,7 +303,6 @@ DSA.problem({
       const ready = heap.sorted(), clear = ready.length === 1 || ready[0][0] > ready[1][0], held = prev && prev[0] > 0;
       let ask = {};
       if (asks < 3 && held) { asks++; ask = { ask: { q: `${prev[1]} was written last and has ${prev[0]} left. The heap holds ${ready.map(tag).join(', ')}. Which letter is written now?`, right: heap.peek()[1], wrong: others(heap.peek()[1], [prev[1], clear && ready[1] ? ready[1][1] : undefined]) } }; }
-      else if (asks < 3 && !prev && clear && ready.length > 1) { asks++; ask = { ask: { q: `The heap holds ${ready.map(tag).join(', ')}. Which letter is written first?`, right: ready[0][1], wrong: others(ready[0][1], ready.slice(1).map(e => e[1])) } }; }
       const cur = heap.pop();
       s(8, `Pop ${cur[1]}: ${ready.length === 1 ? 'it is the only letter in the heap' : clear ? `it has the most copies left (${cur[0]}) in the heap` : `no letter in the heap has more copies left than its ${cur[0]}`}.${held ? ` ${prev[1]} is held out, so it cannot be taken now.` : ''}`, show(), [['cur', tag(cur)], ['prev', prev ? tag(prev) : 'null']], ask);
       out += cur[1]; cur[0]--;
@@ -346,8 +345,8 @@ DSA.problem({
   steps: ['Start with next = 1, an empty min-heap and an empty hash set.', 'popSmallest: if the heap is not empty, pop its top, delete it from the hash set and return it.', 'Otherwise return next and add 1 to next.', 'addBack: if the number is next or larger, or is in the hash set, do nothing.', 'Otherwise push it into the heap and add it to the hash set.'],
   key: 'A counter holds the numbers never taken. A heap holds the ones that came back.',
   recap: ['Keep a counter: it starts at 1. All numbers from there on are still in the set.', 'Pop: take the smallest from the heap. If the heap is empty, take the counter and raise it.', 'Add back: only if the number is below the counter and not already in the heap.', 'Use a set next to the heap: it tells quickly if a number is already there.'],
-  cx: 'popSmallest and addBack are O(log n), where n is the count of added-back numbers. O(n) space.',
-  traps: ['Pushing an added-back number without checking for doubles. The heap then returns the same number twice.', 'Adding back a number that is next or larger. It is already in the set and must not enter the heap.', 'Returning next when the heap is not empty. Heap numbers are always smaller than next.'],
+  cx: 'O(log n) time: popSmallest and addBack each do at most one push or pop. n is how many added-back numbers the heap holds. O(n) space: the heap and the hash set hold the same n numbers.',
+  traps: ['Pushing an added-back number without checking for doubles. The heap then returns the same number twice.', 'Adding back a number that is next or larger. It is already in the set. In the heap, addBack(5) on a new set would make the first pop return 5 and not 1.', 'Returning next when the heap is not empty. Heap numbers are always smaller than next.'],
   follow: 'The limits are small (numbers up to 1000), so a sorted set or a boolean array with a scan also passes. Say that the heap version does not depend on that limit.',
   fn: 'SmallestInfiniteSet',
   uses: ['Heap'],
@@ -444,12 +443,12 @@ DSA.problem({
   ask: 'Each worker has a hiring cost. Hire k workers in k rounds. Each round looks at the first and the last “candidates” workers still unhired and hires the cheapest. A tie goes to the smaller index. Return the total cost.',
   signals: ['Each round takes the smallest item from two ends of a shrinking line.', 'After every pick, one new item joins the group that lost a member.'],
   hints: ['Each round only looks at two small groups. After a hire, how much do those groups change?', 'Only one worker leaves, and at most one new worker joins that same group. So you never need to build the groups again.', 'Keep a min-heap for the front group and one for the back group, with two pointers for the workers between them. Pop the smaller top, then refill that heap.'],
-  idea: 'The rules fix the choice: the cheapest worker in the two groups. A min-heap per group gives that worker in O(log c). Two pointers guarantee that no worker is ever in both heaps, even when the groups meet in the middle.',
+  idea: 'The rules fix the choice: the cheapest worker in the two groups, so one of the two heap tops. Every front worker has a smaller index than every back worker, so a tie goes to the front. Inside one group equal costs need no rule: the price is the same, and the same worker joins. The two pointers never hand out a worker twice, so nobody is in both heaps.',
   steps: ['Set i = 0 and j = n − 1. Push up to c workers from the front into one min-heap, moving i.', 'Push up to c workers from the back into a second min-heap, moving j. Stop when i passes j.', 'Each round, compare the two heap tops. An empty heap counts as Infinity.', 'If the front top is smaller or equal, hire it and refill the front heap from i.', 'Otherwise hire the back top and refill the back heap from j.', 'After k rounds, return the total.'],
-  key: 'Keep one min-heap for the front group and one for the back group.',
+  key: 'Keep one min-heap for each end. Hire the cheaper top, then refill that heap from its own side.',
   recap: ['Fill both heaps: with the first and the last candidates. Nobody may be in both.', 'Compare the two tops: hire the cheaper worker. If they are equal, take the front one.', 'Refill that heap: with the next worker from its side, if someone is left.', 'Repeat k times: add up the costs.'],
-  cx: 'O((c + k) log c) time, O(c) space. c is the number of candidates per side.',
-  traps: ['Putting the same worker into both heaps when 2 × c is larger than n. Always check i ≤ j before a push.', 'Breaking a tie towards the back heap. Equal costs go to the smaller index, which is the front group.', 'Reading the top of an empty heap. Treat it as Infinity so the other heap wins.'],
+  cx: 'O((c + k) log c) time: c is the number of candidates per side. Filling the heaps takes up to 2 × c pushes, and each of the k rounds one pop and at most one push. O(c) space: each heap holds at most c workers.',
+  traps: ['Putting the same worker into both heaps when 2 × c is larger than n. Always check i ≤ j before a push.', 'Breaking a tie towards the back heap. Equal costs go to the smaller index, which is the front group.', 'Comparing with the top of an empty back heap. It is undefined, so a <= b is false, the code pops from the empty heap, and the total becomes NaN. Count an empty heap as Infinity.'],
   follow: 'One heap of pairs of cost and index also works: the index tells which side to refill. If 2 × c ≥ n from the start, you can sort once and add up the k cheapest.',
   fn: 'totalCost',
   uses: ['Heap'],

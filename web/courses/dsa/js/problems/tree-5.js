@@ -397,7 +397,7 @@ DSA.problem({
   steps: ['An empty tree returns an empty list.', 'A node with no children is a leaf: return a list with its value.', 'Any other node returns the list of its left child followed by the list of its right child.', 'Build the list for each tree.', 'Return true if the two lists have the same length and the same value at every index.'],
   key: 'Read the leaves of both trees from left to right and compare the two lists.',
   recap: ['Empty place: empty list.', 'Node without children: it is a leaf, so return a list with its value.', 'Any other node: leaves of the left side, then leaves of the right side.', 'Compare both lists: same length and same values.'],
-  cx: 'O(n) calls for each tree. Joining lists copies values, so a very deep tree can cost O(n × h). O(n) space for the lists.',
+  cx: 'O(n × h) time in the worst case, for n nodes and height h: joining lists copies values again on every level. O(n) space for the lists.',
   traps: ['Treating a node with one child as a leaf. A leaf has no children at all.', 'Comparing only the number of leaves, or comparing them as sets. The order matters.', 'Visiting the right child before the left child, which reverses the list.'],
   follow: 'To avoid the copying, pass one shared array down and push each leaf into it. That is O(n). A harder follow-up compares leaf by leaf with two stacks and stops at the first difference.',
   fn: 'leafSimilar',

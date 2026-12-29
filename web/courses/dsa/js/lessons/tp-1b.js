@@ -235,7 +235,7 @@ DSA.lesson(11, {
     { name: 'Set up', lines: [2, 2], what: 'One pointer at each end, and no water yet.', why: 'This is the widest pair. From here the width can only shrink.' },
     { name: 'Measure the pair', lines: [3, 5], what: 'Lower wall times distance. Keep it if it is the largest so far.', why: 'We measure before we move, because the finished wall never comes back.' },
     { name: 'Drop the lower wall', lines: [6, 7], what: 'Move the pointer that stands on the lower wall. If both are equal, move the right one.', why: 'The lower wall sets the level, and its partner was the farthest one left.' },
-    { name: 'Answer', lines: [9, 9], what: 'Return the largest amount when the pointers meet.', why: 'Each dropped wall was measured in its best pair, so no better pair was missed.' },
+    { name: 'Answer', lines: [9, 9], what: 'Return the largest amount when the pointers meet.', why: 'A wall is dropped only when no pair it can still make holds more. So no better pair was missed.' },
   ],
   build: {
     gaps: [
@@ -247,7 +247,7 @@ DSA.lesson(11, {
   say: [
     'The water between two walls is the lower wall times the distance.',
     'I start with the two outer walls, because no other pair is wider.',
-    'The lower wall can go. The water cannot rise above it, and every other partner is closer, so its best pair is already measured.',
+    'The lower wall can go. The water cannot rise above it, and every partner still left is closer. So no pair it can still make holds more.',
     'Each step drops one wall, so it is O(n) time. I keep only two pointers and the best amount, so it is O(1) space.',
   ],
 });

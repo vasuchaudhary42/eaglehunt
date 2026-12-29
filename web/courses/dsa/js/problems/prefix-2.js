@@ -134,7 +134,7 @@ DSA.problem({
   steps: ['Find the last drop-off point.', 'Make an array diff of zeros, one cell for each point up to that last point.', 'For each trip: add num at diff[from] and subtract num at diff[to].', 'Walk the points from 0 and keep a running sum, the load.', 'If the load is ever above capacity, return false. Otherwise return true.'],
   key: 'Write only the changes: people get in at the start and get out at the end.',
   recap: ['Make one place for each point of the road: all zero.', 'For each trip: add the people at its start, subtract them at its end.', 'Walk along the road: the running sum is the number of people in the car.', 'Too many at any point: return false. Otherwise return true.'],
-  cx: 'For n trips and a last point m: O(n + m) time, two writes per trip and one walk along the road. O(m) space for one cell per point.',
+  cx: 'O(n + m) time for n trips and a last point m: two writes per trip and one walk along the road. O(m) space for one cell per point.',
   traps: ['Subtracting at to + 1. Passengers leave at to, so that seat is free for people who get in at to.', 'Checking the load while still writing the changes. All trips must be written before the running sum means anything.', 'Making diff too short, so that the last drop-off point has no cell.'],
   follow: 'If positions can be huge, an array is too big. Sort the pick-up and drop-off events by position, drop-offs first on ties, and sweep them. That is O(n log n).',
   fn: 'carPooling',

@@ -1,7 +1,7 @@
 // Developer questions for js/problems/math-3.js.
 (() => {
 DSA.think(172, [
-  { at: 0, q: 'How many rounds does this loop need for n = 1,000,000,000?', right: '12, because n gets five times smaller each round', wrong: ['200,000,000, one for each multiple of 5', '1,000,000,000, one for each factor of n!'], why: 'We never visit the multiples of 5 one by one. A division counts all of them at once, so the time is O(log n).' },
+  { at: 0, q: 'How many rounds does the loop need for n = 1,000,000,000?', right: '12, because n gets five times smaller each round', wrong: ['200,000,000, one for each multiple of 5', '1,000,000,000, one for each factor of n!'], why: 'We never visit the multiples of 5 one by one. A division counts all of them at once, so the time is O(log n).' },
   { at: 4, visit: 2, q: 'Round 1 counts the number 25 only once, but 25 holds two 5s. When is its second 5 counted?', right: 'In round 2, as a multiple of 25', wrong: ['In round 1 too, because 25 adds 2 to count', 'Never, because each number adds one zero'], why: 'Dividing by 5 twice is the same as dividing by 25. So round 2 counts the multiples of 25 without looking for them.' },
   { at: 'end', q: 'The loop condition becomes n > 5. What does n = 25 return?', right: '5', wrong: ['6', '0'], why: 'After the first round n is exactly 5. That 5 stands for the number 25 and its second factor 5, which is now missed.', proof: { swap: ['n >= 5', 'n > 5'], run: f => f(25), gives: 5 } },
 ]);
@@ -26,7 +26,7 @@ DSA.think(1823, [
   { at: 'end', q: 'Every round takes % n and not % size. What do n = 3, k = 2 return?', right: '2', wrong: ['3', '1'], why: 'In the circle of 2, seat 2 does not exist, but % 3 lets it through. The wrong seat is then carried into the next circle.', proof: { swap: ['% size', '% n'], run: f => f(3, 2), gives: 2 } },
 ]);
 DSA.think(2013, [
-  { at: 0, q: 'Three more corners are needed. Why does count loop over only one of them?', right: 'That corner fixes the places of the other two', wrong: ['The map stores the other two next to each point', 'The other two are found in later turns of the loop'], why: 'Three loops would be O(n³). One loop and two map lookups are O(n) for each query.' },
+  { at: 0, q: 'Three more corners are needed. Why does count loop over only one of them?', right: 'That corner fixes the places of the other two', wrong: ['The map stores the other two next to each point', 'The other two are found in later turns of the loop'], why: 'With p stored points, three loops would be O(p³). One loop with two map lookups is O(p) for each query.' },
   { at: 17, q: 'Suppose an opposite corner was added twice. How does the code count both copies?', right: 'The list has it twice, so the loop meets it twice', wrong: ['The product c1 × c2 becomes two times bigger', 'Its number from cnt is multiplied into the total'], why: 'Each visit adds c1 × c2 again. A loop over different points only would need one more factor: the count of this corner.' },
   { at: 'end', q: 'The test x === qx is removed. Only [1, 1] is stored and we call count for [1, 1]. What is returned?', right: '1', wrong: ['0', '4'], why: 'Both distances are 0, so they are equal. The point becomes all four corners of a square with side 0.', proof: { swap: [' || x === qx', ''], run: f => { const d = new f(); d.add([1, 1]); return d.count([1, 1]); }, gives: 1 } },
 ]);

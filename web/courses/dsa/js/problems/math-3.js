@@ -24,20 +24,20 @@ DSA.problem({
     limits: ['−1000 ≤ a, b ≤ 1000'],
     fits: d => [d.a, d.b].every(v => Number.isInteger(v) && Math.abs(v) <= 1000),
     notes: [
-      'The sum of 5 and 3 is 8.',
-      'The sum of 9 and 7 is 16.',
-      'b is negative. The sum of 6 and −2 is 4.',
+      '5 + 3 = 8. In bits this is 101 + 011 = 1000, so the result needs one more bit than the inputs.',
+      '9 + 7 = 16. In bits this is 1001 + 0111 = 10000. The carry from the last column runs through all four columns.',
+      '6 + (−2) = 4. b is negative, so the result is smaller than a.',
     ],
   },
   ask: 'Add two integers without using the + or − operators. Both numbers can be negative.',
   signals: ['Arithmetic is asked for, but the usual operators are forbidden.', 'Adding in binary has two parts: the digit of each column and the carry.'],
   hints: ['Add 5 and 3 in binary on paper. In each column you write a digit and sometimes carry a 1. Which bit operations give these two things?', 'XOR gives the digit of every column when carries are ignored. AND finds the columns where both bits are 1, and each of those sends a carry one place to the left.', 'Compute the carry as AND shifted left by one. Replace a by a XOR b and b by the carry. Repeat until the carry is 0.'],
-  idea: 'a + b always equals a XOR b plus the carry, where the carry is a AND b shifted left by one. So the pair can be replaced by these two numbers without changing the sum. Each round the lowest 1 bit of the carry moves at least one place left. After at most 32 rounds it has left the 32 bits, so the carry is 0.',
+  idea: 'In one bit column, 1 + 1 writes 0 and sends a 1 to the next column. In all other cases the digit is a XOR b, and nothing is carried. So a + b equals a XOR b plus the carries, which are a AND b shifted left by one. Replacing the pair by these two numbers keeps the sum. Each round adds at least one more 0 at the right end of b, so after at most 32 rounds b is 0.',
   steps: ['While b is not 0:', 'Compute carry = (a & b) << 1.', 'Set a = a ^ b, the sum without carries.', 'Set b = carry, the part still to add.', 'Return a.'],
   key: 'XOR adds without carry. AND shows where the carries are.',
   recap: ['Find the carries: a AND b, moved one place left.', 'Add without carries: a XOR b.', 'Repeat with these two numbers: until there is no carry left.'],
-  cx: 'O(1) time: at most 32 rounds for 32-bit numbers. O(1) space.',
-  traps: ['Computing a ^ b first and then using the new a for the carry. Save the carry before a changes.', 'Forgetting the shift. A carry belongs to the next column on the left.', 'In Python, integers have no fixed width, so the loop never ends for negative numbers. A 32-bit mask is needed there.'],
+  cx: 'O(1) time: at most 32 rounds for 32-bit numbers. O(1) space: only the carry is stored besides a and b.',
+  traps: ['Changing a before the carry is computed. For 3 + 1, a becomes 2 first. Then (2 & 1) << 1 is 0, so the result is 2, not 4.', 'Forgetting the shift. A carry belongs to the next column on the left. Without the shift, 2 + 3 gives 3.', 'Using the same code in Python. Integers have no fixed width there, so for −1 + 1 the carry grows and the loop never ends. A 32-bit mask is needed.'],
   follow: 'Subtraction: add a and the negative of b. The negative of b is ~b + 1, and that + 1 can use the same function.',
   fn: 'getSum',
   code: [
@@ -176,13 +176,13 @@ DSA.problem({
   ask: 'Return how many zeroes stand at the end of n factorial, the product 1 × 2 × … × n. Do not compute the huge product.',
   signals: ['The product is far too large to build, so a number fact must replace it.', 'A zero at the end means a factor of 10, and 10 is 2 times 5.'],
   hints: ['What must a number be divisible by to end in a zero? Break that divisor into primes.', 'Each zero needs one factor 2 and one factor 5. Factors of 2 are everywhere, so the factors of 5 decide the answer.', 'Count the multiples of 5 up to n. Then the multiples of 25, because they hold a second 5. Then 125, and so on. Add the counts.'],
-  idea: 'Every zero at the end is one pair of 2 and 5. Even numbers give more 2s than there are 5s, so the answer is the number of 5s. A multiple of 25 is counted once as a multiple of 5 and once more as a multiple of 25, which is exactly its two 5s.',
+  idea: 'Every zero at the end is one pair of 2 and 5. Every second number brings a 2 and only every fifth brings a 5, so the 2s never run out and the answer is the number of 5s. A multiple of 25 has a second 5, a multiple of 125 a third, so the multiples of 25, 125 and so on are counted again. Every fifth multiple of 5 is a multiple of 25, so dividing the last count by 5 gives the next one.',
   steps: ['Set count = 0.', 'While n is at least 5: divide n by 5 and round down.', 'Add the new n to count. It is the number of multiples of the next power of 5.', 'Return count.'],
   key: 'Each zero at the end needs a 5. So count the fives.',
   recap: ['Divide n by 5, rounded down: this counts the multiples of 5.', 'Divide again and again: multiples of 25 have one more 5, multiples of 125 one more.', 'Add up all results: that is the answer.'],
   cx: 'O(log n) time: each round makes n five times smaller. O(1) space: only the count.',
-  traps: ['Returning only n / 5 rounded down. That misses the second 5 in 25, 50, 75 and the third in 125.', 'Building the factorial and counting zeroes. A 64-bit integer overflows after 20!, and a JavaScript number soon loses exact digits.', 'Multiplying a power of 5 upward (5, 25, 125 …) in a language with 32-bit integers. The power can overflow before it passes n. Dividing n down never overflows.'],
-  follow: 'The reverse question (793) asks how many n give exactly k zeroes. The count never goes down as n grows, so a binary search on n works.',
+  traps: ['Returning only n / 5 rounded down. That misses the second 5 in 25, 50, 75 and the third in 125.', 'Building the factorial and counting zeroes. A 64-bit integer overflows after 20!, and a JavaScript number soon loses exact digits.', 'Multiplying a power of 5 upward (5, 25, 125 …) with 32-bit integers. That is safe for n up to 10⁴. When n is close to 2³¹, the power overflows before it passes n. Dividing n down never overflows.'],
+  follow: 'The reverse question (793) asks how many n give exactly k zeroes. The answer is 5 or 0. The count is the same for five values of n in a row, and at a multiple of 25 it jumps over some k. The count never goes down, so a binary search on n finds out if k is reached.',
   fn: 'trailingZeroes',
   code: [
     'function trailingZeroes(n) {',
@@ -247,7 +247,7 @@ DSA.problem({
   ask: 'n friends sit in a circle, numbered 1 to n. Start at friend 1 and count k friends clockwise. The last one counted leaves. Counting starts again at the next friend. Return the friend who is left at the end.',
   signals: ['People leave a circle at a fixed count until one is left. This is the Josephus problem.', 'A follow-up asks for O(n) time and O(1) space, so a formula must replace the simulation.'],
   hints: ['After the first friend leaves, n − 1 friends are left and counting starts again. What smaller problem is that?', 'It is the same game with n − 1 friends, only starting at a different seat. If you know who wins the smaller game, you only need to shift that seat.', 'Number seats from 0. The winner of one friend is seat 0. For each size from 2 to n, the winner seat is the old seat plus k, modulo the size. Add 1 at the end.'],
-  idea: 'In a circle of some size, seat k − 1 leaves and counting restarts at seat k. So seat k of this circle is seat 0 of the smaller game. Every seat of the smaller game, also its winner, is k seats further here, wrapped around the circle.',
+  idea: 'Count the seats from 0. Seat k − 1 leaves and counting restarts at seat k. When k is larger than the circle, both seats are found by going around. So seat k of this circle is seat 0 of the smaller game. Every seat of the smaller game, also its winner, is k seats further here, wrapped around the circle. With one friend seat 0 wins, and from there the circle can grow.',
   steps: ['Set winner = 0. That is the answer for one friend, with seats counted from 0.', 'For size = 2 up to n: winner = (winner + k) % size.', 'Return winner + 1, because friends are numbered from 1.'],
   key: 'Start with one friend and grow the circle. The winner moves k seats each time.',
   recap: ['One friend, seats counted from 0: the winner is seat 0.', 'Add one friend: the winner’s seat moves k places, around the new circle.', 'Repeat until there are n friends: then add 1, because friends are counted from 1.'],
@@ -277,7 +277,7 @@ DSA.problem({
     for (let size = 2; size <= n; size++) {
       const old = winner, out = (k - 1) % size, restart = k % size;
       winner = (winner + k) % size; table.push(`${size} friends: seat ${winner}`);
-      const ask = size <= 4 ? { ask: { q: `In a circle of ${size - 1} the winner is seat ${old}. One more friend joins and k = ${k}. What is (${old} + ${k}) % ${size}?`, right: String(winner), wrong: others(winner, [(winner + 1) % size, old, old + k, (winner + size - 1) % size], size) } } : {};
+      const ask = size >= 3 && size <= 5 ? { ask: { q: `In a circle of ${size - 1}, seat ${old} wins. One more friend joins, and k = ${k}. Which seat wins in the circle of ${size}?`, right: String(winner), wrong: others(winner, [(winner + 1) % size, old, old + k, (winner + size - 1) % size], size) } } : {};
       s(4, `Circle of ${size}: seat ${out} leaves and counting restarts at seat ${restart}. That seat is seat 0 of the smaller game. So the smaller winner, seat ${old}, is here at (${old} + ${k}) % ${size} = ${winner}.`, show(size, out), [['size', size], ['k', k], ['winner', winner]], ask);
     }
     const ring = Array.from({ length: n }, (_, i) => i + 1), gone = []; let at = 0;
@@ -308,13 +308,13 @@ DSA.problem({
   ask: 'Replace a positive number by the sum of the squares of its digits, again and again. The number is happy if this reaches 1. Otherwise the numbers repeat forever. Return true if n is happy.',
   signals: ['A rule gives exactly one next value for each value, like the next pointer of a linked list.', 'The process ends at a target or runs in a loop forever, so you must detect a cycle.'],
   hints: ['Each number leads to exactly one next number. What data structure looks like that, and what can go wrong when you walk it?', 'It is a linked list that may have a cycle. The chain of numbers ends in 1, or it comes back to a number it has seen.', 'Move a slow value one step and a fast value two steps each round. If fast reaches 1, the number is happy. If fast equals slow first, there is a cycle without 1.'],
-  idea: 'The sums stay small: a number below 1000 gives at most 243, and a longer number gets shorter in one step. So the chain must repeat a value at some point. If the repeat is 1, it stays at 1. If not, fast gets inside the loop and gains one step per round on slow, so they must meet.',
+  idea: 'The sums stay small: a number below 1000 gives at most 243, and a longer number gets shorter in one step. So the chain must repeat a value, and from there it goes around in a loop. The 1 leads to itself, so it is a loop of its own. If fast reaches it, n is happy. If not, both runners get into the same loop without 1. There fast comes one step closer to slow in each round, so it cannot jump over slow, and they meet.',
   steps: ['Write a helper that returns the sum of the squares of the digits.', 'Set slow = n and fast = the next number after n.', 'While fast is not 1 and fast is not equal to slow: move slow one step and fast two steps.', 'Return whether fast is 1.'],
   key: 'The chain ends at 1 or runs in a loop. Two runners show which one it is.',
   recap: ['Next number: add the squares of all digits.', 'Use two runners: slow takes one step, fast takes two.', 'Fast arrives at 1: the number is happy.', 'Fast meets slow somewhere else: it is a loop, so return false.'],
-  cx: 'O(log n) time for the first steps, then a bounded number of steps. O(1) space.',
-  traps: ['Looping until the number is 1 with no cycle check. For an unhappy number the loop never ends.', 'Starting slow and fast on the same number. The loop condition is then false at once.', 'Squaring the whole number instead of each digit.'],
-  follow: 'A set of seen numbers is the easier answer and uses O(log n) space. They may also ask why the chain cannot grow forever: a number with three digits gives at most 243.',
+  cx: 'O(log n) time: the first step reads every digit of n. After two steps an allowed n is at most 243, so the rest is bounded. O(1) space: only slow and fast are kept.',
+  traps: ['Looping until the number is 1 with no cycle check. For an unhappy number the loop never ends.', 'Starting slow and fast on the same number. The loop condition is then false at once, and 7 gives false.', 'Returning slow === fast. The runners also meet when n is not happy, so 2 gives true.'],
+  follow: 'A set of seen numbers is the easier answer and uses O(log n) space. They may also ask why the chain cannot grow forever: a number with three digits gives at most 243, and a longer one gets shorter.',
   fn: 'isHappy',
   code: [
     'function isHappy(n) {',
@@ -350,11 +350,13 @@ DSA.problem({
     const show = () => [CH('the chain of numbers: each one leads to the sum of the squares of its digits', seq, link, { cls: i => (i === slow && i === fast ? 'on' : i === fast ? 'r2' : i === slow ? 'sel' : seq[i] === 1 ? 'hit' : ''), ptrs: [{ n: 'slow', i: slow, c: 'p1' }, { n: 'fast', i: fast, c: 'p2' }] })];
     const vars = () => [['slow', seq[slow]], ['fast', seq[fast]]];
     s(10, `slow starts at ${n}. fast starts one step ahead: ${squares(n)} = ${seq[fast]}. The picture shows the whole chain, but the code only knows slow and fast.`, show(), vars());
+    let first = true;      // in the first round slow lands on the number where fast still stands
     while (seq[fast] !== 1 && slow !== fast) {
       const s0 = seq[slow]; slow = step(slow);
       s(12, `slow moves one step: ${squares(s0)} = ${seq[slow]}.`, show(), vars());
       const f0 = seq[fast], mid = step(fast); fast = step(mid);
-      s(13, `fast moves two steps: ${f0} → ${seq[mid]} → ${seq[fast]}.${seq[fast] === 1 ? ' fast is on 1.' : fast === slow ? ' fast is on the same number as slow.' : ''}`, show(), vars());
+      s(13, `fast moves two steps: ${f0} → ${seq[mid]} → ${seq[fast]}.${seq[fast] === 1 ? ' fast is on 1.' : fast === slow ? ' fast is on the same number as slow.' : ''}${first ? ' Only now, after both moves, the loop compares them.' : ''}`, show(), vars(), first ? { ask: { q: `slow has moved, so slow and fast are both ${f0} now. Has the code found a loop?`, right: 'No, fast moves before they are compared', wrong: ['Yes, they met, so the answer is false', 'Yes, but it goes on until they meet on 1'] } } : {});
+      first = false;
     }
     const happy = seq[fast] === 1;
     s(11, happy ? 'fast is 1, so the loop stops. From 1 the next number is always 1.' : `slow and fast are both ${seq[slow]}, so the loop stops. They can only meet inside a loop of numbers, and 1 is not in it.`, show(), vars(), { ask: { q: happy ? 'fast reached 1. What does that tell us?' : `slow and fast met on ${seq[slow]}, which is not 1. What does that tell us?`, right: happy ? 'The number is happy' : 'The numbers repeat forever, so it is not happy', wrong: [happy ? 'The numbers repeat forever, so it is not happy' : 'The number is happy', 'Nothing yet: keep moving both'] } });
@@ -384,13 +386,13 @@ DSA.problem({
   ask: 'Build a class that stores points; the same point can be added many times. For a query point, count the ways to pick three stored points that form a square with it. Sides must be parallel to the axes, with positive area.',
   signals: ['One corner is given and the other corners must be found among stored items.', 'Once two opposite corners are fixed, the other two are fully decided: a lookup, not a search.'],
   hints: ['If you know the query corner and the corner opposite to it, where must the other two corners be?', 'They take one coordinate from each: one has the x of the first and the y of the second, the other the reverse. So you only need to look them up.', 'Keep a count for every point. Try each stored point as the opposite corner. It fits when the x distance equals the y distance and is not 0. Add the product of the two partner counts.'],
-  idea: 'A square with sides along the axes is fixed by two opposite corners. So each stored point that can be the opposite corner gives exactly one square shape. Copies of a point are different choices, so the number of ways is the product of the partner counts.',
+  idea: 'A square with sides along the axes is fixed by two opposite corners. So each stored point that can be the opposite corner gives exactly one square. Each square has only one corner opposite to the query, so none is counted twice. Copies of a point are different choices. So the ways are the product of the two partner counts, added once for each copy of the opposite corner.',
   steps: ['Keep a map from each point to how many times it was added, and a list of all added points.', 'add: raise the count of the point and push it to the list.', 'count: for each point in the list, skip it unless it is diagonal to the query with a side longer than 0.', 'Look up the counts of the two partner corners and add their product.'],
   key: 'A square is fixed by two opposite corners. Try every stored point as the opposite corner.',
   recap: ['Add: count each point in a map and also put it in a list.', 'Count: go through all points in the list.', 'Point is diagonal to the question: same distance in x and in y, but not 0.', 'Look up the other two corners: multiply their counts and add the result.'],
-  cx: 'add is O(1): one map update. count is O(p) for p added points, because it tries each of them once. The map and the list take O(p) space.',
-  traps: ['Forgetting copies. Two copies of a partner corner give two different squares, so multiply the counts.', 'Accepting a point on the same row or column as the query, or the query point itself. The area would be 0.', 'Using an object or array as a map key. Build a string or one number from x and y.', 'Looping over distinct points and forgetting to multiply by the count of the diagonal point as well.'],
-  follow: 'Coordinates are at most 1000. So a second way loops over the points on the same row as the query and tries the squares above and below. Both ways are accepted.',
+  cx: 'O(1) time for add: one map update. O(p) time for count: it tries each of the p added points once. O(p) space: the map and the list hold the added points.',
+  traps: ['Forgetting copies of a partner corner. With total++ in place of the product, two copies still give only 1 way.', 'Testing only that the two distances are equal. If the query point is stored, it passes with 0 and 0 and counts as a square without area.', 'Comparing x − qx with y − qy without Math.abs. Opposite corners at the upper left and the lower right are lost.', 'Using the array [x, y] itself as the map key. Two arrays are two different keys, so the lookups find nothing and every count is 0.', 'Looping over distinct points and forgetting to multiply by the count of the diagonal point as well.'],
+  follow: 'What if the same few points are added very often? Loop over the different points in the map, and multiply three counts: the opposite corner and its two partners. Another way takes each different point on the row of the query as a partner, and tries the square above and the square below.',
   fn: 'DetectSquares',
   code: [
     'class DetectSquares {',

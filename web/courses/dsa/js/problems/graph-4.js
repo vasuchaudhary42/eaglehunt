@@ -45,13 +45,13 @@ DSA.problem({
   },
   ask: 'A tree with n nodes got one extra edge, so the graph now has exactly one cycle. Return an edge that can be removed to make it a tree again. If several edges work, return the one that comes last in the input.',
   signals: ['Edges arrive one by one and you must notice the first one that closes a cycle.', 'The question is only "are these two nodes already joined?", never "what is the path?".'],
-  hints: ['Add the edges one at a time. For which edge is the answer already clear at the moment you add it?', 'An edge is extra when its two ends were already joined by earlier edges. You need a fast way to ask "same group or not?".', 'Keep a parent array. For each edge, find the leaders of both ends. Same leader: return this edge. Different leaders: point one leader at the other.'],
-  idea: 'Before the extra edge, every edge joins two separate groups. The edge that closes the cycle is the first one whose ends already share a leader. It is also the last edge of the cycle in the input, which is the one asked for.',
+  hints: ['Add the edges one at a time. What is special about the two ends of the edge that closes the cycle?', 'An edge is extra when its two ends were already joined by earlier edges. You need a fast way to ask "same group or not?".', 'Keep a parent array. For each edge, find the leaders of both ends. Same leader: return this edge. Different leaders: point one leader at the other.'],
+  idea: 'As long as every edge joins two separate groups, there is no cycle. If both ends already share a leader, earlier edges join them, so this edge closes the cycle. The graph has only this one cycle, and its other edges all came earlier. So this is the last cycle edge in the input, the one asked for.',
   steps: ['Set parent[i] = i for every node from 1 to n.', 'For each edge [a, b], find the leader of a and the leader of b.', 'If the leaders are equal, return [a, b].', 'Otherwise set the parent of one leader to the other leader.'],
   key: 'Add the edges one by one. The edge that joins two nodes of the same group is too much.',
   recap: ['Start: every node is its own group.', 'For each edge: find the group leader of both ends.', 'Different leaders: join the two groups.', 'Same leader: the two were already connected, so this edge closes the cycle. Return it.'],
   cx: 'O(n log n) time at worst, and nearly O(n) in practice, because find shortens the links it walks. O(n) space for the parent array.',
-  traps: ['Joining a and b directly with parent[a] = b. You must join their leaders, or old groups fall apart.', 'Nodes are numbered from 1, so the parent array needs n + 1 places.', 'Running a DFS for every edge to look for a path. It works but costs O(n²).'],
+  traps: ['Joining a and b directly with parent[a] = b. You must join their leaders, or old groups fall apart.', 'Asking only whether both nodes were seen before. In [[1, 2], [3, 4], [2, 3], [1, 4]], nodes 2 and 3 were both seen, but in different groups. The answer is [1, 4], not [2, 3].', 'Running a DFS for every edge to look for a path. It works but costs O(n²).'],
   follow: 'Redundant Connection II (685) has directed edges. There a node can also get two parents, so you must handle that case before looking for the cycle.',
 });
 DSA.problem({
@@ -75,11 +75,11 @@ DSA.problem({
   ask: 'An undirected graph is given as a list of neighbours for each node. Decide whether the nodes can be split into two groups so that every edge joins nodes from different groups.',
   signals: ['Things must be split into two sides, and each link forbids putting its two ends on the same side.', 'The words "two groups", "two teams" or "bipartite".'],
   hints: ['Put one node in group A. What does that force for each of its neighbours?', 'Every neighbour must go to the other group, and their neighbours back to the first. Keep going and watch for a node that is forced into both groups.', 'Colour with BFS. An uncoloured neighbour gets the opposite colour and joins the queue. A neighbour with the same colour as the current node means the answer is false.'],
-  idea: 'Once one node of a connected piece has a colour, every other colour in that piece is forced. So there is nothing to choose. If the forced colours clash on some edge, no split exists, because that edge lies on a cycle of odd length.',
+  idea: 'Once one node of a connected piece has a colour, every other colour in that piece is forced. So there is nothing to choose. If the forced colours clash on some edge, no split exists. Such an edge lies on a cycle of odd length. If no edge clashes, the two colours are the two groups.',
   steps: ['Fill color with −1, which means "no colour yet".', 'For every node that has no colour, give it colour 0 and start a BFS from it.', 'For each neighbour of the current node: no colour yet, so give it the opposite colour and push it.', 'If the neighbour has the same colour as the current node, return false.', 'If every BFS ends without a clash, return true.'],
   key: 'Colour neighbours with opposite colours. A clash means it is impossible.',
   recap: ['Take a node without a colour: give it colour A. Do this for every separate piece.', 'Visit its neighbours: a node without a colour gets the opposite one.', 'Neighbour has the same colour: return false.', 'No clash: return true.'],
-  cx: 'O(V + E) time: each node is coloured once, and each edge is looked at from both ends. O(V) space for the colours and the queue.',
+  cx: 'O(V + E) time: each of the V nodes is coloured once, and each of the E edges is looked at from both ends. O(V) space for the colours and the queue.',
   traps: ['Starting from node 0 only. The graph can be in several pieces, and each piece needs its own start.', 'Returning false when a neighbour already has a colour. Only the same colour is a clash; the opposite colour is fine.', 'Using a visited flag without the colour. You then cannot tell a clash from a normal revisit.'],
   follow: 'Possible Bipartition (886) is the same check after you build the graph from the list of pairs. DFS works as well as BFS. Union-find also works: join all neighbours of a node, then check that no node shares a group with its neighbour.',
 });
@@ -98,7 +98,7 @@ DSA.problem({
     limits: ['1 ≤ number of rows, number of columns ≤ 100', '1 ≤ heights[r][c] ≤ 10⁶'],
     fits: d => d.heights.length >= 1 && d.heights.length <= 100 && d.heights[0].length >= 1 && d.heights[0].length <= 100 && d.heights.every(r => r.length === d.heights[0].length && r.every(v => Number.isInteger(v) && v >= 1 && v <= 1e6)),
     notes: [
-      'The path 1, 3, 5, 3, 5 has the differences 2, 2, 2, 2, so its effort is 2. The path 1, 2, 2, 2, 5 is flat at first, but its last step is 3.',
+      'The path 1, 3, 5, 3, 5 has the differences 2, 2, 2, 2, so its effort is 2. The path 1, 2, 2, 2, 5 is flat at first, but its last step is 3. Less than 2 is not possible: the goal 5 lies next to 2 and 3, so the last step is at least 2.',
       'The path 1, 2, 3, 4, 5 changes the height by only 1 in each step, so its effort is 1. The first step already costs at least 1, so 0 is not possible.',
       'The path 4, 5, 6, 7, 3 has the differences 1, 1, 1, 4, so its effort is 4. Every way through the 1 in the top row has a step of at least 6.',
     ],
@@ -106,11 +106,11 @@ DSA.problem({
   ask: 'Each cell of a grid has a height. Walk from the top-left cell to the bottom-right cell in four directions. The effort of a path is the largest height difference of one step on it. Return the smallest possible effort.',
   signals: ['A cheapest path is asked for, and steps have different costs.', 'The cost of a path is its worst step, not the sum of its steps.'],
   hints: ['BFS finds the fewest steps, but here a long flat path beats a short steep one. Which search handles steps with different costs?', 'Dijkstra works when a path can never get cheaper by growing longer. The largest step so far has that property.', 'Run Dijkstra over the cells with a min-heap. The effort for a neighbour is the larger of the effort so far and the height difference of that step.'],
-  idea: 'A path never gets a smaller largest step by growing longer. So the cell with the lowest effort in the heap cannot be reached more cheaply later, and its effort is final. That is the Dijkstra argument, with "the larger of the two" in place of "the sum".',
+  idea: 'A path never gets a smaller largest step by growing longer. Take the cell with the lowest effort in the heap. Any other way to it goes through another entry of the heap, which costs at least as much. So its effort is final. That is the Dijkstra argument, with "the larger of the two" in place of "the sum".',
   steps: ['Set the effort of every cell to ∞, and of the start to 0. Push [0, 0, 0] on a min-heap.', 'Pop the entry with the lowest effort. If it is the goal, return its effort.', 'If the entry is worse than the recorded effort of its cell, skip it.', 'For each neighbour inside the grid, compute the larger of the effort so far and the height difference.', 'If that is lower than the recorded effort of the neighbour, record it and push it.'],
   key: 'The cost of a path is its biggest step. Always go on from the lowest cost.',
   recap: ['Start cell costs 0: all others are infinite. Use a min-heap.', 'Take the cheapest cell out: if it is the goal, return its cost.', 'Try the four neighbours: the new cost is the larger of the cost so far and this step.', 'Better than before: store it and put it in the heap.'],
-  cx: 'O(R × C × log(R × C)) time and O(R × C) space, for a grid of R rows and C columns.',
+  cx: 'O(R × C × log(R × C)) time: each cell is pushed at most once per neighbour. A push or pop costs the log of the heap size. The grid has R rows and C columns. O(R × C) space: the effort table and the heap.',
   traps: ['Adding the step costs as in normal Dijkstra. The effort is the largest step, so take the larger value.', 'Marking a cell as done when it is pushed, as in BFS. A cheaper path to it may be pushed later.', 'Returning the effort when the goal is pushed. It is final only when the goal is popped.'],
   follow: 'A second accepted way is binary search on the answer. Guess a limit and check with BFS whether the goal is reachable with steps within it. A third way sorts all steps and joins cells with union-find until start and goal meet.',
   fn: 'minimumEffortPath',
@@ -185,8 +185,8 @@ DSA.problem({
         const nr = r + dr, nc = c + dc;
         if (nr < 0 || nc < 0 || nr >= RR || nc >= CC) continue;
         const step = Math.abs(h[nr][nc] - h[r][c]), ne = Math.max(e, step), old = eff[nr][nc], vars = [['e', e], ['step', step], ['ne', ne]];
-        const ask = asked < 4 ? { ask: { q: `From ${P(r, c)} (height ${h[r][c]}) to ${P(nr, nc)} (height ${h[nr][nc]}). The path so far has effort ${e}. What is the effort with this step added?`, right: String(ne), wrong: others(ne, [e + step, Math.min(e, step), ne + 1, ne + 2]) } } : {};
-        asked++;
+        const ask = asked < 4 && e > 0 && step > 0 && !done[nr][nc] ? { ask: { q: `From ${P(r, c)} (height ${h[r][c]}) to ${P(nr, nc)} (height ${h[nr][nc]}). The path so far has effort ${e}. What is the effort with this step added?`, right: String(ne), wrong: others(ne, [e + step, Math.min(e, step), ne + 1, ne + 2]) } } : {};
+        if (ask.ask) asked++;
         if (ne < old) {
           eff[nr][nc] = ne; heap.push([ne, nr, nc]);
           s(18, `Step to ${P(nr, nc)}: heights ${h[r][c]} and ${h[nr][nc]} differ by ${step}. The larger of ${e} and ${step} is ${ne}, which beats ${fmt(old)}. Record it and push [${ne}, ${nr}, ${nc}].`, show([r, c], [nr, nc]), vars, ask);
@@ -278,7 +278,7 @@ DSA.problem({
     d.edges.forEach(([a, b], k) => {
       const wa = walk(a), ra = find(a), wb = walk(b), rb = find(b), joins = ra !== rb;   // each walk is read just before its own find
       s(12, `Edge ${a}–${b}: ${wa}, and ${wb}. The leaders are ${ra} and ${rb}.`, show([a, b], false), [['ra', ra], ['rb', rb], ['count', count]],
-        k < 5 ? { ask: { q: `Edge ${a}–${b}: the leaders are ${ra} and ${rb}, and count is ${count}. What is count after this edge?`, right: String(joins ? count - 1 : count), wrong: others(joins ? count - 1 : count, [count, count - 1, count + 1]) } } : {});
+        k < 5 ? { ask: { q: `Edge ${a}–${b}: the leaders are ${ra} and ${rb}, and count is ${count}. What is count after this edge?`, right: joins ? `${count - 1}: one group less` : `${count}: nothing changes`, wrong: [joins ? `${count}: nothing changes` : `${count - 1}: one group less`, `${count + 1}: one group more`] } } : {});
       if (!joins) { used.push([a, b]); s(13, `Both ends have leader ${ra}, so ${a} and ${b} are already in one group. This edge joins nothing. count stays ${count}.`, show([a, b], true), [['ra', ra], ['rb', rb], ['count', count]]); return; }
       par[ra] = rb; count--; used.push([a, b]);
       s(15, `Leaders ${ra} and ${rb} differ. Set parent[${ra}] = ${rb}, so two groups become one. count = ${count}.`, show([a, b], false), [['ra', ra], ['rb', rb], ['count', count]]);
@@ -309,12 +309,12 @@ DSA.problem({
   ask: 'There are n cities. A square table says which pairs of cities have a direct road. A province is a set of cities joined by roads, directly or through other cities. Return the number of provinces.',
   signals: ['The links come as a table of 0 and 1, and you must count groups.', 'Being joined passes on: if a reaches b and b reaches c, all three are one group.'],
   hints: ['The table is the same on both sides of its diagonal. Which cells do you really need to read?', 'Read only the cells above the diagonal. Each 1 there is a road, and a road between two different groups makes them one.', 'Use union-find. Start with n groups. For every 1 above the diagonal, find both leaders and join them if they differ. Put the smaller group under the larger.'],
-  idea: 'Each province always has exactly one leader. A road changes the number of provinces only when its two cities have different leaders. So counting those joins, starting from n, gives the answer.',
+  idea: 'Each group always has exactly one leader. A road makes one group out of two only when its cities have different leaders. When all roads are read, the groups are the provinces. So n minus the number of those joins is the answer.',
   steps: ['Set parent[i] = i, size[i] = 1 and count = n.', 'For every pair i < j with a 1 in the table, find the leaders of i and j.', 'If the leaders are equal, go on to the next pair.', 'Otherwise put the leader of the smaller group under the leader of the larger one.', 'Add the sizes and lower count by 1.', 'Return count.'],
   key: 'Start with n provinces. Every road between two different groups makes one less.',
   recap: ['Start: every city is its own group.', 'Look at each pair of cities with a road: find both group leaders.', 'Different leaders: join the groups and lower the count by 1.', 'At the end: the count is the number of provinces.'],
-  cx: 'O(n²) time to read the table, since each find is nearly O(1). O(n) space.',
-  traps: ['Treating the table as a grid of land and water, as in Number of Islands. Row i and column j are two cities, not a place on a map.', 'Lowering the count for every 1 in the table. Each road stands there twice, and the 1 on the diagonal only joins a city to itself.', 'Reading size from a city that is not a leader. Only the size stored at a leader is kept up to date.'],
+  cx: 'O(n²) time: half of the n × n table is read, and each find is nearly O(1). O(n) space: parent and size hold one number per city.',
+  traps: ['Treating the table as a grid of land and water, as in Number of Islands. Row i and column j are two cities, not a place on a map.', 'Lowering the count for every 1 in the table. Each road stands there twice, and the 1 on the diagonal only joins a city to itself.', 'Writing parent[j] = i for a road. Link the two leaders. Otherwise a city can be cut off from its old group, a later road joins it again, and the count gets too low.'],
   follow: 'DFS is just as good here: start from every unvisited city and mark all cities it reaches. They may ask why you add size or rank. It keeps the parent chains short, so find stays fast.',
   fn: 'findCircleNum',
   code: [
@@ -408,7 +408,7 @@ DSA.problem({
   ask: 'Each account is a list: a name, then some emails. Two accounts belong to one person when they share an email. Different people can have the same name. Merge the accounts of each person and return the name with the emails in sorted order.',
   signals: ['Records must be grouped, and sharing one item is enough to put two records together.', 'Sharing passes on: A shares with B and B shares with C, so all three are one group.'],
   hints: ['Two accounts with the same name can be two people. What is the only safe proof that two accounts are one person?', 'A shared email is the proof. Remember for each email which account had it first. Seeing it again links two accounts.', 'Use union-find over the account numbers, and a map from email to its first account. Join on every repeat. At the end, collect the emails under each leader and sort them.'],
-  idea: 'Think of accounts as nodes and a shared email as an edge. A person is then one connected group. Union-find builds the groups without ever comparing two whole accounts, because each email is looked up once in a map.',
+  idea: 'Think of accounts as nodes and a shared email as an edge. A person is then one connected group. Each email joins all its accounts to the first one that had it, so they end in one group. Union-find builds the groups without ever comparing two whole accounts, because each email is looked up once in a map.',
   steps: ['Make parent[i] = i for the accounts and an empty map called owner.', 'For each email of account i: if owner has it, join i with that owner.', 'If owner does not have it, store i as its owner.', 'Go over the map. Put each email in the list of the leader of its owner.', 'For each leader, return its name followed by its emails in sorted order.'],
   key: 'Two accounts with a shared email belong to one person. Join them into groups.',
   recap: ['Every account is its own group: use a map from email to the first account that has it.', 'Email is already in the map: join this account with that one.', 'Collect the emails: put each one in the list of its group leader.', 'For each group: write the name, then the emails in sorted order.'],
@@ -524,11 +524,11 @@ DSA.problem({
   ask: 'A graph has n nodes, numbered from 0, and a list of undirected edges. Decide whether the graph is a tree: all nodes are joined, and there is no cycle.',
   signals: ['The question is whether a set of edges forms a tree.', 'Two things must hold at once: everything is joined, and nothing loops.'],
   hints: ['How many edges does a tree with n nodes have? Count them in a few small trees.', 'It always has n − 1 edges. A joined graph with exactly that many edges has no edge to spare for a cycle.', 'First return false if the number of edges is not n − 1. Then run a BFS from node 0 and count the nodes it reaches. The answer is whether it reached all n.'],
-  idea: 'Joining n nodes needs at least n − 1 edges, and each one must bring in a new node. So a joined graph with exactly n − 1 edges has none left to close a cycle. Two cheap checks replace the search for a cycle.',
+  idea: 'Start with n separate nodes. One edge can join at most two groups into one, so it takes n − 1 useful edges to join them all. An edge that closes a cycle joins nothing. So a joined graph with exactly n − 1 edges has no cycle. Two cheap checks replace the search for a cycle.',
   steps: ['If the number of edges is not n − 1, return false.', 'Build a list of neighbours for every node.', 'Start a BFS at node 0 and mark it as seen.', 'For each node taken from the queue, mark and push every neighbour not seen yet, and count it.', 'Return true when the count equals n.'],
   key: 'A tree with n nodes has exactly n − 1 edges and is all in one piece.',
   recap: ['Count the edges: if there are not n − 1, return false.', 'Start at node 0: visit everything you can reach.', 'Count the visited nodes: if it is all n, return true.'],
-  cx: 'O(n) time and space, because the walk runs only when there are n − 1 edges.',
+  cx: 'O(n) time: the walk runs only when there are n − 1 edges, and it looks at each one twice. O(n) space: the neighbour lists, the seen list and the queue.',
   traps: ['Checking only the number of edges. A triangle plus a lonely node has n − 1 edges and is not a tree.', 'Checking only that everything is joined. A joined graph can still hold a cycle.', 'Looking for a cycle with DFS and treating the edge back to the parent as a cycle. With the two checks you never need that.'],
   follow: 'It is a premium problem; the real signature is the same. Union-find also works: an edge whose two ends already share a leader closes a cycle, and at the end one group must remain. A third check, colouring with two colours, tests a different thing (785).',
   fn: 'validTree',

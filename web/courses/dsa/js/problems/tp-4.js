@@ -104,7 +104,7 @@ DSA.problem({
   steps: ['Sort the array.', 'Set i = 0 and j = 1.', 'If i and j are the same index, or the gap is below k, move j.', 'If the gap is above k, move i.', 'If the gap equals k, count it. Then move i until its value changes.', 'Stop when a pointer leaves the array.'],
   key: 'Sort, then move two pointers in the same direction to get a gap of exactly k.',
   recap: ['Sort the numbers: both pointers start on the left.', 'Gap too small, or both on the same index: move the front pointer.', 'Gap too big: move the back pointer.', 'Gap is k: count it, then skip all copies of the back value so no pair repeats.'],
-  cx: 'O(n log n) time for the sort. The two pointers add O(n). Extra space is O(1) besides the sort.',
+  cx: 'O(n log n) time for the sort, and the two pointers add only one pass. O(1) extra space besides the sort.',
   traps: ['Letting i and j stand on the same index when k is 0. One value alone is not a pair.', 'Counting the same pair again for every copy. Skip the copies of nums[i] after a match.', 'Using the opposite-ends pattern. Here both pointers move right, because the target is a gap and not a sum.'],
   follow: 'The O(n) version counts every value in a map. For k = 0, count the values seen twice or more. For k > 0, count the values v where v + k is also a key.',
   fn: 'findPairs',

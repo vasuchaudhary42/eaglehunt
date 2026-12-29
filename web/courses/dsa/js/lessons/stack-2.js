@@ -57,7 +57,7 @@ DSA.lesson(739, {
     { name: 'Set up', lines: [2, 2], what: 'All answers start at 0, and nobody waits yet.', why: 'A day that never sees a warmer day keeps the 0. No extra step is needed for it.' },
     { name: 'Find who is answered', lines: [3, 4], what: 'For each new day, go on while the top of the stack is colder.', why: 'The top is the coldest waiting day. If the new day cannot answer it, it can answer nobody.' },
     { name: 'Write the wait', lines: [5, 7], what: 'Take day j off the stack and store the distance i − j.', why: 'No day between j and i was warmer, or j would have left earlier. So i is the first.' },
-    { name: 'Start to wait', lines: [8, 11], what: 'Put the new day on top. At the end, return the answers.', why: 'All colder days are gone, so the stack still goes down from bottom to top.' },
+    { name: 'Start to wait', lines: [8, 11], what: 'Put the new day on top. At the end, return the answers.', why: 'All colder days are gone, so from bottom to top the stack still never gets warmer.' },
   ],
   build: {
     gaps: [

@@ -73,7 +73,7 @@ DSA.lesson(215, {
     'One option is a min-heap with the k largest values. Its top is the smallest of them, so it is the answer. That is O(n log k).',
     'Quickselect is faster on average. I partition around a pivot, and then the pivot is at its final index.',
     'If that index is the target, I am done. If not, I continue only on the side that holds the target.',
-    'That is O(n) on average and O(1) space. The worst case is O(n²), and a random pivot makes it very unlikely.',
+    'That is O(n) on average and O(1) space. The worst case is O(n²). A random pivot makes it very unlikely, unless many values are equal.',
   ],
 });
 
@@ -292,7 +292,7 @@ const fronts = (label, at) => G(label, LS.map((l, r) => [0, 1, 2].map(c => ({ v:
 const kheap = (label, pairs, cls) => heap(label, pairs.map(p => p[0]), cls, pairs.map(p => `list ${p[1]}`));
 
 DSA.lesson(23, {
-  call: (f, d) => f(d.ls.map(l => DSA.ll.from(l))),
+  call: (f, d) => DSA.ll.to(f(d.ls.map(l => DSA.ll.from(l)))),
   hand: {
     ask: 'Merge the three sorted lists. Which result is right?',
     why: 'All 8 nodes must be there, from small to large. 1 and 4 each stand in two lists, so each comes twice.',
@@ -304,15 +304,15 @@ DSA.lesson(23, {
   ideas: [
     {
       name: 'Collect and sort', cx: ['O(N log N)', 'O(N)'],
-      say: 'Walk through all lists and put every value into one array. Sort the array. N is the number of all nodes.',
-      code: ['function mergeKLists(lists) {', '  const out = [];', '  for (let node of lists)', '    for (; node; node = node.next) out.push(node.val);', '  return out.sort((a, b) => a - b);', '}'],
-      extra: 'It is right. But it must hold all N values before the first one of the answer is known. And it sorts from zero, although each list is already sorted.',
+      say: 'Walk through all lists and put every node into one array. Sort the array by value and join the nodes in that order. N is the number of all nodes.',
+      code: ['function mergeKLists(lists) {', '  const all = [];', '  for (let node of lists)', '    for (; node; node = node.next) all.push(node);', '  all.sort((a, b) => a.val - b.val);', '  all.forEach((n, i) => { n.next = all[i + 1] || null; });', '  return all[0] || null;', '}'],
+      extra: 'It is right. But it must hold all N nodes before the first one of the answer is known. And it sorts from zero, although each list is already sorted.',
       learn: 'In a sorted list nothing is smaller than the front node. So only the front nodes can be next.',
     },
     {
       name: 'Compare all fronts', cx: ['O(N × k)', 'O(k)'],
       say: 'Keep the front node of each list. In every round, look at all k fronts, take the smallest and move on in that list.',
-      code: ['function mergeKLists(lists) {', '  const front = [...lists], out = [];', '  while (true) {', '    let best = -1;', '    for (let i = 0; i < front.length; i++)', '      if (front[i] && (best < 0 || front[i].val < front[best].val)) best = i;', '    if (best < 0) return out;', '    out.push(front[best].val);', '    front[best] = front[best].next;', '  }', '}'],
+      code: ['function mergeKLists(lists) {', '  const front = [...lists], dummy = { next: null };', '  let tail = dummy;', '  while (true) {', '    let best = -1;', '    for (let i = 0; i < front.length; i++)', '      if (front[i] && (best < 0 || front[i].val < front[best].val)) best = i;', '    if (best < 0) return dummy.next;', '    tail.next = front[best]; tail = tail.next;', '    front[best] = front[best].next;', '  }', '}'],
       slow: { steps: n => n * n, why: 'Each value of the answer costs a look at all k lists. The table shows the worst case, where every list has one node.' },
       learn: 'After one round only one front is new. The others were compared before, so remember them in a heap.',
     },
@@ -323,32 +323,31 @@ DSA.lesson(23, {
     { ask: { q: 'Each list is sorted. Which of the 8 nodes can be the first one of the result?', right: 'Only the first node of a list', wrong: ['Any of them, until we have compared all 8', 'Only the first node of list 0'], show: [fronts('three sorted lists')] },
       note: 'Every other node has a node before it that is as small or smaller. So 3 candidates are enough, one per list. We call them the front nodes.', panels: [fronts('the front nodes', [0, 0, 0])] },
     { note: 'The front nodes go into a min-heap, ordered by value. The smallest front is on top. Below each value you see the list it comes from. Two fronts have the value 1. Either of them may come first, the result looks the same.', panels: [fronts('the front nodes', [0, 0, 0]), kheap('the heap h', [[1, 0], [1, 1], [2, 2]], { 0: 'hit' })] },
-    { ask: { q: 'The 1 of list 0 leaves the heap and goes into the result, out. Which node must come into the heap now?', right: 'The 4 of list 0', wrong: ['The 3 of list 1, because it is smaller', 'None, the heap still has two nodes'] },
-      note: 'List 0 lost its front, so its next node becomes the front. The 3 is smaller, but it waits behind a 1 that is still in the heap. The rule is: the heap holds one front for each list that is not finished.', panels: [fronts('list 0 has a new front', [1, 0, 0]), kheap('the heap h', [[1, 1], [2, 2], [4, 0]], { 0: 'hit', 2: 'on' }), L('out', [1])] },
-    { ask: { q: 'Some rounds later the 4 of list 1 is on top. It is the last node of its list. What comes into the heap after it?', right: 'Nothing', wrong: ['The next node of list 0', 'An empty node for list 1'], show: [fronts('the front nodes', [2, 2, 1]), kheap('the heap h', [[4, 1], [6, 2], [5, 0]], { 0: 'hit' }), L('out', [1, 1, 2, 3, 4])] },
-      note: 'List 1 is finished, so the heap gets smaller. The other two fronts, 5 and 6, are in it already. When the heap is empty, all lists are finished. That is the end of the loop.', panels: [fronts('list 1 is finished', [2, 3, 1]), kheap('the heap h', [[5, 0], [6, 2]], { 0: 'hit' }), L('out', [1, 1, 2, 3, 4, 4])] },
+    { ask: { q: 'The 1 of list 0 leaves the heap and joins the result. Which node must come into the heap now?', right: 'The 4 of list 0', wrong: ['The 3 of list 1, because it is smaller', 'None, the heap still has two nodes'] },
+      note: 'List 0 lost its front, so its next node becomes the front. The 3 is smaller, but it waits behind a 1 that is still in the heap. The rule is: the heap holds one front for each list that is not finished.', panels: [fronts('list 0 has a new front', [1, 0, 0]), kheap('the heap h', [[1, 1], [2, 2], [4, 0]], { 0: 'hit', 2: 'on' }), L('the result', [1])] },
+    { ask: { q: 'Some rounds later the 4 of list 1 is on top. It is the last node of its list. What comes into the heap after it?', right: 'Nothing', wrong: ['The next node of list 0', 'An empty node for list 1'], show: [fronts('the front nodes', [2, 2, 1]), kheap('the heap h', [[4, 1], [6, 2], [5, 0]], { 0: 'hit' }), L('the result', [1, 1, 2, 3, 4])] },
+      note: 'List 1 is finished, so the heap gets smaller. The other two fronts, 5 and 6, are in it already. When the heap is empty, all lists are finished. That is the end of the loop.', panels: [fronts('list 1 is finished', [2, 3, 1]), kheap('the heap h', [[5, 0], [6, 2]], { 0: 'hit' }), L('the result', [1, 1, 2, 3, 4, 4])] },
   ],
   parts: [
-    { name: 'Set up', lines: [2, 2], what: 'A min-heap that compares nodes by val, and an empty result.', why: 'The heap stores nodes, not only values. From a node we can reach the next one.' },
+    { name: 'Set up', lines: [2, 2], what: 'A min-heap that compares nodes by val, and a dummy node in front of the result.', why: 'The heap stores nodes, so from each one we can reach the next. tail is always the last node of the result.' },
     { name: 'First fronts', lines: [3, 3], what: 'Push the head of each list that is not empty.', why: 'An empty list is null and has no front node.' },
-    { name: 'Take the smallest', lines: [4, 6], what: 'While there are fronts, pop the smallest and add its value to the result.', why: 'All nodes that are still waiting stand behind a front, so none of them is smaller.' },
+    { name: 'Take the smallest', lines: [4, 6], what: 'While there are fronts, pop the smallest and join it behind tail.', why: 'All nodes that are still waiting stand behind a front, so none of them is smaller.' },
     { name: 'Next of that list', lines: [7, 7], what: 'Push the node behind it, if there is one.', why: 'Only this list lost its front. The other fronts did not change.' },
-    { name: 'Answer', lines: [9, 9], what: 'Return the result.', why: 'Every node went into the heap once and came out once.' },
+    { name: 'Answer', lines: [9, 9], what: 'Return the node behind the dummy.', why: 'Every node went into the heap once and came out once.' },
   ],
   build: {
     gaps: [
-      { line: 2, q: 'Which front node should be on top?', wrong: ['const h = new Heap((a, b) => b.val - a.val), out = [];'], why: ['Now the largest front leaves first, and smaller fronts come after it.'] },
+      { line: 2, q: 'Which front node should be on top?', wrong: ['const h = new Heap((a, b) => b.val - a.val), dummy = { next: null }; let tail = dummy;'], why: ['Now the largest front leaves first, and smaller fronts come after it.'] },
       { line: 3, q: 'What goes into the heap at the start?', wrong: ['for (const node of lists) h.push(node);', 'for (let n of lists) for (; n; n = n.next) h.push(n);'], why: ['An empty list is null. The code later reads the val of null and stops with an error.', 'All nodes are in the heap now, and line 7 pushes most of them again. Values appear too often.'] },
-      { line: 6, q: 'Which value goes into the result?', wrong: ['out.push(h.peek().val);'], why: ['n has already left the heap. peek shows the front after it, so the value of n is lost. After the last pop there is nothing left to show.'] },
-      { line: 7, q: 'What happens after n is taken?', wrong: ['h.push(n.next);', 'if (n.next) out.push(n.next.val);'], why: ['At the end of a list n.next is null. The null goes into the heap, and reading its val stops the code with an error.', 'The next node goes into the result without a look at the other fronts. And the nodes behind it are never reached.'] },
+      { line: 6, q: 'How does n join the result?', wrong: ['tail.next = n;', 'tail = n;'], why: ['tail stays on the dummy. Each new node replaces the one before it, and only the last node is left.', 'tail moves, but nothing links the dummy to the first node. The answer is an empty list.'] },
+      { line: 7, q: 'What happens after n is taken?', wrong: ['h.push(n.next);', 'if (n.next) { tail.next = n.next; tail = tail.next; }'], why: ['At the end of a list n.next is null. The null goes into the heap, and reading its val stops the code with an error.', 'The next node goes into the result without a look at the other fronts. And the nodes behind it are never reached.'] },
     ],
   },
   say: [
     'Each list is sorted, so the next value of the result is always one of the k front nodes.',
     'Comparing all fronts each time costs N times k. A min-heap of the fronts gives me the smallest one faster.',
-    'I pop the smallest node, add it to the result and push the next node of the same list.',
+    'I pop the smallest node, join it behind a tail pointer that starts at a dummy node, and push the next node of the same list.',
     'The heap never holds more than k nodes. So it is O(N log k) time and O(k) extra space.',
-    'If a linked list is asked, I attach each popped node behind a tail pointer that starts at a dummy node.',
   ],
 });
 })();

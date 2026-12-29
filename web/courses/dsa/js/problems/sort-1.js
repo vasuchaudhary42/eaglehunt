@@ -59,7 +59,7 @@ DSA.problem({
   steps: ['Turn every number into a string.', 'Sort with a comparator: a goes first when a + b is larger than b + a.', 'Join the strings.', 'If the first character is 0, all numbers were 0, so return "0".'],
   key: 'Join two numbers both ways and put the one first that makes the larger text.',
   recap: ['Turn the numbers into text: joining is then easy.', 'Sort with this rule: a comes before b if "ab" is larger than "ba".', 'Join everything: from first to last.', 'Starts with 0: all numbers were 0, so return "0".'],
-  cx: 'O(n log n) comparisons for the sort, and each one joins two short strings. O(n) space, because every number is kept as text.',
+  cx: 'O(n log n) time for the sort: each comparison joins two short strings. O(n) space, because every number is kept as text.',
   traps: ['Sorting by numeric value or by plain text order, largest first. Both put 30 before 3, but 330 is larger than 303.', 'Returning "00" when the input is all zeroes. The answer must be "0".', 'A comparator that returns only true or false. sort needs a negative number, zero or a positive number.'],
   follow: 'They ask why the comparator is safe. The short answer: it is transitive, so the sort cannot be confused. Both joined strings have the same length, so comparing them as text is the same as comparing them as numbers.',
 });

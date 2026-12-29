@@ -57,8 +57,8 @@ DSA.problem({
   key: 'Each letter needs one fixed partner, and the rule must hold in both directions.',
   recap: ['Keep two maps: one from the first string to the second, one back.', 'Read both strings together: one pair of letters at a time.', 'A letter already has another partner: return false. Check both maps.', 'No clash until the end: return true.'],
   cx: 'O(n) time: two lookups and two stores per position. O(k) space for k different characters, because each is stored once per map.',
-  traps: ['Using one map only. "ab" and "aa" pass the s to t check, but a and b both become a.', 'Comparing how often each letter appears. "aba" and "baa" have the same counts but different shapes.', 'Assuming only lowercase letters. The input can hold any ASCII character, so use a Map, not 26 slots.'],
-  follow: 'A second way needs no pair of maps. For each position, store the last index where each character was seen. Two characters match when their last indexes are equal.',
+  traps: ['Using one map only. "ab" and "aa" pass the s to t check, but a and b both become a.', 'Comparing how often each letter appears. "aba" and "baa" have the same counts but different shapes.', 'Using two arrays of 26 zeros in place of the maps, where 0 means "no partner yet". The digit "1" has no slot there and reads undefined, not 0. Then "13" and "42" return false, but the answer is true.'],
+  follow: 'A second way stores places, not partners. For each string, remember the last index where each character was seen. At every position both characters must have the same last index, or both must be new.',
   fn: 'isIsomorphic',
   code: [
     'function isIsomorphic(s, t) {',
@@ -113,12 +113,12 @@ DSA.problem({
   ask: 'You get a pattern of letters and a sentence of words separated by single spaces. Decide whether the words follow the pattern: the same letter always stands for the same word, and different letters stand for different words.',
   signals: ['Letters on one side and words on the other must pair up position by position.', 'The pairing must hold in both directions, which means a one-to-one mapping.'],
   hints: ['Cut the sentence into words. What must be true about the number of words before anything else?', 'Pair letter number i with word number i. A letter must keep its word, and a word must keep its letter.', 'Split the sentence and compare the lengths. Then keep two maps, letter to word and word to letter. Return false when either map holds a different partner.'],
-  idea: 'The words follow the pattern only if letters and words pair up one-to-one. One map checks that a letter never gets two words. The other checks that a word never gets two letters. Equal lengths make sure nothing is left unpaired.',
+  idea: 'The words follow the pattern exactly when letters and words pair up one-to-one. One map checks that a letter never gets two words. The other checks that a word never gets two letters. Equal lengths make sure nothing is left unpaired.',
   steps: ['Split the sentence at spaces.', 'If the number of words differs from the number of letters, return false.', 'For each position, read letter c and word w.', 'If c already has a different word, return false.', 'If w already has a different letter, return false.', 'Record c → w and w → c. Return true after the loop.'],
   key: 'Letters and words must pair up one to one, so check in both directions.',
   recap: ['Split the sentence into words: the number of words must equal the number of letters.', 'Keep two maps: letter to word, and word to letter.', 'Check each pair: if either side already has a different partner, return false.', 'No clash until the end: return true.'],
-  cx: 'For a sentence of n characters: O(n) time, because split and the maps read each word a fixed number of times. O(n) space for the list of words.',
-  traps: ['Skipping the length check. The loop runs over the words, so "aab" with "dog dog" passes: the b is never read.', 'Using one map only. "abba" with "dog dog dog dog" passes the letter to word check.', 'Using a plain object for words. A word such as "constructor" is already a key there. Use a Map.'],
+  cx: 'O(n) time for a sentence of n characters: split and the maps read each word a fixed number of times. O(n) space for the list of words.',
+  traps: ['Skipping the length check. The loop runs over the words, so "aab" with "dog dog" passes: the b is never read.', 'Using one map only. "abba" with "dog dog dog dog" passes the letter to word check.', 'Using a plain object for words. The name "constructor" is already there before you store anything, so "ab" with "constructor dog" returns false. Use a Map.'],
   follow: 'Word Pattern II (291) gives the sentence without spaces. Then you must try every way to cut it, with backtracking and the same two maps.',
   fn: 'wordPattern',
   code: [
@@ -188,8 +188,8 @@ DSA.problem({
   steps: ['Create 9 row sets, 9 column sets and 9 box sets.', 'Visit every cell. Skip the empty ones.', 'Compute the box number b = floor(r / 3) × 3 + floor(c / 3).', 'If the digit is in the set of row r, column c or box b, return false.', 'Otherwise add it to all three sets.', 'If every cell passes, return true.'],
   key: 'Give every row, column and box its own set. A repeated digit finds itself there.',
   recap: ['Make 27 sets: 9 for rows, 9 for columns, 9 for boxes.', 'Find the box of a cell: divide row and column by 3, rounded down. Box is 3 × that row plus that column.', 'Look in the three sets: if the digit is already in one of them, return false.', 'Otherwise add it to all three: after the last cell, return true.'],
-  cx: 'O(1) time and space, because the board is always 81 cells. For an n × n board it is O(n²) for both.',
-  traps: ['A wrong box number. Without the "× 3", boxes in different bands get the same number.', 'Treating the empty mark "." as a digit. It repeats everywhere and every board fails.', 'Trying to solve the board. A valid board may have no solution, and the question does not ask.'],
+  cx: 'O(1) time: the board always has 81 cells. O(1) space: there are always 27 sets with at most 9 digits each. For an n × n board both are O(n²).',
+  traps: ['A wrong box number. Without the "× 3", boxes in different bands get the same number.', 'Treating the empty mark "." as a digit. It repeats everywhere and every board fails.', 'Returning false because the board has no solution. Put 1 to 8 in row 0 and a 9 below its empty last cell. No digit fits there, but no rule is broken, so the answer is true.'],
   follow: 'One set of strings also works: store "5 in row 4", "5 in column 7" and "5 in box 5". For speed, use one number per group and one bit per digit.',
   fn: 'isValidSudoku',
   code: [
@@ -307,13 +307,13 @@ DSA.problem({
   ask: 'Given two arrays of numbers, return two lists. The first holds the different values that are in the first array but not in the second. The second list holds the opposite. A value appears at most once in each list.',
   signals: ['The question is about which values each collection holds, not about order or how often.', 'You need a fast "is this value in the other array?" check, many times.'],
   hints: ['Repeats do not matter here. Which structure throws repeats away for you?', 'Turn each array into a set. Then one question per value is enough: does the other set have it?', 'Build set1 and set2. Walk set1 and keep the values that set2 lacks. Walk set2 and keep the values that set1 lacks.'],
-  idea: 'A set holds each value once, so the answer lists cannot contain repeats. A set also answers "do you have this value?" in one step. So each different value is checked once against the other collection.',
+  idea: 'A set holds each value once, so the answer lists cannot contain repeats. A set also answers "do you have this value?" in one step. The first walk meets every value of nums1 and the second every value of nums2, so no value is missed.',
   steps: ['Build set1 from nums1 and set2 from nums2.', 'For each value in set1, add it to the first list if set2 does not have it.', 'For each value in set2, add it to the second list if set1 does not have it.', 'Return both lists.'],
   key: 'Turn both arrays into sets, then ask each set what the other one lacks.',
   recap: ['Make two sets: repeated values disappear.', 'First list: values of set 1 that set 2 does not have.', 'Second list: values of set 2 that set 1 does not have.'],
   cx: 'O(m + n) time for lengths m and n: each value goes into a set once and is looked up once. O(m + n) space for the two sets.',
-  traps: ['Walking the arrays in place of the sets. A value that repeats in nums1 then lands in the answer twice.', 'Using includes on the other array. Each check is a full scan, so the total is O(m × n).', 'Returning only the values that differ from one side. Both directions are asked for.'],
-  follow: 'If both arrays are sorted, two pointers find the same lists in O(1) extra space. Move the pointer at the smaller value and skip repeats.',
+  traps: ['Walking the arrays in place of the sets. A value that repeats in nums1 then lands in the answer twice.', 'Using includes on the other array. Each check is a full scan, so the total is O(m × n).', 'Walking over one set only. With [1] and [1, 2], a walk over the first set never meets the 2, so the second list stays empty.'],
+  follow: 'If both arrays are sorted, two pointers find the same lists in O(1) extra space. The smaller of the two values is only in its own array: list it once and move past its copies. At equal values, move both past all copies.',
   fn: 'findDifference',
   code: [
     'function findDifference(nums1, nums2) {',
@@ -379,7 +379,7 @@ DSA.problem({
   ask: 'Count how many times each value appears in an array. Return true if all these counts are different from each other, and false if two values appear the same number of times.',
   signals: ['The answer depends only on how often each value appears, not on where.', 'After counting, the question is "are these numbers all different?", which a set answers.'],
   hints: ['Forget the positions. Which numbers does the question really compare?', 'First count each value with a map. Then look only at the counts and ask whether any count repeats.', 'Count with a map. Put each count into a set. If a count is already in the set, return false. If all go in, return true.'],
-  idea: 'The problem has two layers. The map reduces the array to one count per value. Then the counts are a new small list, and "all different" on a list is the classic set check.',
+  idea: 'The map reduces the array to exactly one count per value. So when a count is already in the set, a different value put it there, and the two values share it. If every count is new, no two values share one.',
   steps: ['Count each value with a map.', 'Make an empty set called seen.', 'For each count in the map: if seen has it, return false.', 'Otherwise add the count to seen.', 'Return true after the loop.'],
   key: 'First count the values. Then check that no two counts are equal.',
   recap: ['Count every value: use a map.', 'Put the counts in a set: look before you add.', 'A count is already there: two values share it, so return false. Otherwise return true.'],
@@ -454,13 +454,13 @@ DSA.problem({
   ask: 'You may change a word in two ways, as often as you like. Swap any two of its letters. Or pick two letters it contains and exchange them everywhere. Decide whether the first word can become the second.',
   signals: ['The allowed moves let you reorder freely, so positions do not matter at all.', 'Moves act on whole letters at once, so think about letter counts, not single characters.'],
   hints: ['The first move lets you reach any order. So what is left to describe a word?', 'Only its letter counts are left. The second move hands the count of one letter to another letter, but creates no new letter.', 'Count the letters of both words. They must use the same set of letters. Then sort the two lists of counts and compare them.'],
-  idea: 'Swapping positions makes order free, so a word is only its letter counts. Exchanging two letters swaps their two counts, so counts can move between letters that are present. Nothing else can change: not the letters in use, and not the collection of count values.',
+  idea: 'Swapping positions reaches every order, so a word is only its letter counts. Exchanging two letters swaps their two counts, and repeated exchanges give the counts to the used letters in any order. No move changes which letters are used or which counts exist. So these two things must match, and that is enough.',
   steps: ['If the lengths differ, return false.', 'Count the letters of each word in an array of 26.', 'If some letter is used by one word only, return false.', 'Sort both arrays of counts.', 'If the sorted arrays differ at any place, return false. Otherwise return true.'],
   key: 'Order is free and counts can be traded. Only the letters used and the list of counts must match.',
   recap: ['Compare the lengths: they must be equal.', 'Count the letters of both words: 26 counters each.', 'Compare which letters are used: a letter in only one word means false.', 'Sort both lists of counts: they must be the same.'],
-  cx: 'O(n) time for counting. Sorting 26 numbers is constant work. O(1) extra space.',
-  traps: ['Comparing only the sorted counts. "aab" and "ccd" have the same counts, but the second move cannot create a new letter.', 'Comparing the counts letter by letter. "aab" and "abb" are close: exchange a and b.', 'Comparing only which letters are used. "aabb" and "abbb" use the same letters, but the counts 2, 2 can never become 1, 3.'],
-  follow: 'If asked for the fewest moves, that is a much harder question and is not expected here. A common small follow-up is to do it without sorting: count how many letters have each count.',
+  cx: 'O(n) time: every letter is counted once, and sorting 26 numbers is constant work. O(1) extra space: two lists of 26 counts, however long the words are.',
+  traps: ['Comparing only the sorted counts. "aab" and "ccd" have the same counts, but the second move cannot create a new letter.', 'Comparing the counts letter by letter. "aab" and "abb" are close: exchange a and b everywhere, then reorder.', 'Comparing only which letters are used. "aabb" and "abbb" use the same letters, but the counts 2, 2 can never become 1, 3.'],
+  follow: 'Can you do it without sorting? For each word, count how many letters have each count: "aab" has one letter with count 2 and one with count 1. The two tables must be equal. The check for the used letters stays.',
   fn: 'closeStrings',
   code: [
     'function closeStrings(word1, word2) {',
@@ -523,7 +523,7 @@ DSA.problem({
     w2.split('').forEach((ch, i) => { c2[ch]++; s(5, `"${ch}" in word2: c2 for "${ch}" is now ${c2[ch]}.`, show(2, i, used.indexOf(ch)), [['ch', ch]]); });
     for (let x = 0; x < used.length; x++) {
       const ch = used[x], one = (c1[ch] === 0) !== (c2[ch] === 0);
-      const ask = x === 0 || one ? { ask: { q: `Letter "${ch}": word1 has it ${times(c1[ch])}, word2 has it ${times(c2[ch])}. Does this letter pass the first check?`, right: one ? 'No: only one word uses it' : 'Yes: both words use it', wrong: [one ? 'Yes: both words use it' : 'No: only one word uses it', c1[ch] === c2[ch] ? 'No: the counts must differ' : 'No: the counts are not equal'] } } : {};
+      const ask = x === 0 || one ? { ask: { q: `Letter "${ch}": word1 has it ${times(c1[ch])}, word2 has it ${times(c2[ch])}. Does this letter alone prove that the answer is false?`, right: one ? 'Yes: only one word uses it' : 'No: both words use it', wrong: one ? ['No: an exchange can bring in the letter', 'No: only the sorted counts matter'] : [`Yes: no move can change how often "${ch}" appears`, c1[ch] === c2[ch] ? 'Yes: the counts must differ' : 'Yes: its two counts are not equal'] } } : {};
       if (one) {
         s(7, `"${ch}" is used by ${c1[ch] ? 'word1' : 'word2'} only. An exchange needs both letters to be present, so no move brings in a new letter or removes one. Return false.`, show(3, -1, x, true), [['i', ch.charCodeAt(0) - 97], ['letter', ch]], { end: true, ...ask });
         F.res = false; return F;

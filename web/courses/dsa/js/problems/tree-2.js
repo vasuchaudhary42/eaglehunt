@@ -45,7 +45,7 @@ DSA.problem({
   key: 'Go level by level and link each node to the one after it.',
   recap: ['Put the root in a list: this is the first level.', 'Link neighbours: each node points to the next one in the list. The last one points to nothing.', 'Collect all children: left before right. They are the next level.', 'Repeat: until a level is empty.'],
   cx: 'O(n) time: each node is put into a list once and read once. O(w) extra space, because a list holds at most the widest level, with w nodes.',
-  traps: ['Joining only the two children of one parent. The right child of one parent must also reach the first child of a later parent.', 'Using one long queue without knowing where a level ends. The last node of a level then points at the first node of the level below.', 'Assuming every node has two children, as in problem 116. Here any child can be missing.'],
+  traps: ['Joining only the two children of one parent. The right child of one parent must also reach the first child of a later parent.', 'Using one long queue without knowing where a level ends. The last node of a level then points at the first node of the level below.', 'Testing only the left child and then pushing both, as you can in problem 116. Here the right child can be missing, and the next round crashes on null.'],
   follow: 'They often ask for O(1) extra space. Walk a finished level through its next pointers and build the level below with a dummy head and a tail. On LeetCode the function returns the root; this page prints each level through its next pointers, with # after each level.',
   fn: 'connect',
   code: [
@@ -130,7 +130,7 @@ DSA.problem({
   key: 'Go level by level and keep the last node of each level.',
   recap: ['Put the root in a list: this is the first level.', 'Save the last value of the level: this is the one you see from the right.', 'Collect all children: left before right. They are the next level.', 'Repeat: until a level is empty.'],
   cx: 'O(n) time: each node is put into a list once and read once. O(w) extra space, because a list holds at most the widest level, with w nodes.',
-  traps: ['Walking only down the right children. When the right side ends early, a deeper node from the left part is visible.', 'Pushing the right child before the left child and still taking the last node. That gives the left side view.', 'Calling shift on one long queue. Each shift moves the whole array, so the loop becomes slow.'],
+  traps: ['Walking only down the right children. When the right side ends early, a deeper node from the left part is visible.', 'Pushing the right child before the left child and still taking the last node. That gives the left side view.', 'Collecting only the children of the visible node. A hidden node can have a child that is visible one level further down.'],
   follow: 'It also works depth-first: visit the right child before the left child and keep the first value met at each depth. The left side view is the first node of each level.',
   fn: 'rightSideView',
   code: [
@@ -163,13 +163,14 @@ DSA.problem({
     while (q.length) {
       const lastId = q[q.length - 1], lastV = N[lastId].v;
       const right = `The last one in q: ${lastV}`;
-      const ask = { ask: { q: `Level ${depth} is [${v(q).join(', ')}], left to right. Which node is seen from the right side?`, right, wrong: q.length > 1 ? others(right, [`The first one in q: ${N[q[0]].v}`, 'Every node of the level']) : ['None: this level is hidden', 'The parent of this node'] } };
+      const way = i => { const up = N.findIndex(n => n.l === i || n.r === i); return up < 0 ? false : N[up].l === i || way(up); };   // is there a left step on the way down to node i?
+      const ask = way(lastId) ? { ask: { q: `Level ${depth} is [${v(q).join(', ')}]. The way from the root to its last node, ${lastV}, has a left step in it. Can you see ${lastV} from the right side?`, right: 'Yes, nothing on its level is further right', wrong: ['No, the right part of the tree hides it', 'No, only right children can be seen'] } } : q.length < 2 ? {} : { ask: { q: `Level ${depth} is [${v(q).join(', ')}], left to right. Which node is seen from the right side?`, right, wrong: others(right, [`The first one in q: ${N[q[0]].v}`, 'Every node of the level']) } };
       out.push(lastV); vis.add(lastId);
       s(5, q.length > 1 ? `Level ${depth} is [${v(q).join(', ')}]. The last node, ${lastV}, hides the ${q.length === 2 ? 'node' : (q.length - 1) + ' nodes'} to its left. Add ${lastV} to out.` : `Level ${depth} has one node, ${lastV}. Nothing hides it, so add ${lastV} to out.`, show(), [['level', depth], ['out', `[${out}]`]], ask);
       for (const node of q) { if (N[node].l >= 0) next.push(N[node].l); if (N[node].r >= 0) next.push(N[node].r); }
       s(9, next.length ? `Go through q and collect the children, left child before right child: next = [${v(next).join(', ')}].` : 'Go through q and collect the children. No node on this level has a child, so next stays empty.', show(), [['level', depth], ['next', `[${v(next)}]`]]);
       q.forEach(i => old.add(i)); q = next; next = []; depth++;
-      s(11, q.length ? `q = next: level ${depth} is [${v(q).join(', ')}]. Its last node is the one furthest to the right.` : 'q = next, and next is empty. No level is left, so the loop stops.', show(), [['q', `[${v(q)}]`]]);
+      s(11, q.length ? `q = next: level ${depth} is [${v(q).join(', ')}], again from left to right.` : 'q = next, and next is empty. No level is left, so the loop stops.', show(), [['q', `[${v(q)}]`]]);
     }
     s(13, out.length ? `Return [${out.join(', ')}]: one value for each of the ${plural(out.length, 'level')}, from top to bottom.` : 'Return an empty list: an empty tree shows nothing.', show(), [['out', `[${out}]`]], { end: true });
     F.res = out; return F;
@@ -203,7 +204,7 @@ DSA.problem({
   recap: ['Put the root in a list: this is the first level.', 'Add up the values: and collect the children at the same time.', 'Divide by the number of nodes: save the average.', 'Children are the next level: repeat until a level is empty.'],
   cx: 'O(n) time: each node is put into a list once and read once. O(w) extra space, because a list holds at most the widest level, with w nodes.',
   traps: ['Dividing after q is replaced. Then the length is the size of the level below, not of this level.', 'Whole-number division in Java or C++ cuts off the decimals. Divide as a double there.', 'In languages with 32-bit numbers the sum of a level can overflow. Use a long or a double for the sum.'],
-  follow: 'It also works depth-first: keep a sum and a count for each depth and divide at the end. Level order needs no extra tables, so it is the usual answer.',
+  follow: 'It also works depth-first: keep a sum and a count for each depth and divide at the end. But a chain of 10,000 nodes can overflow the call stack of that recursion in plain Node. The loop here has no such limit.',
   fn: 'averageOfLevels',
   code: [
     'function averageOfLevels(root) {',
@@ -232,6 +233,7 @@ DSA.problem({
   same: (a, b) => Array.isArray(a) && Array.isArray(b) && a.length === b.length && a.every((x, i) => typeof x === 'number' && Math.abs(x - b[i]) < 1e-6),
   run(d) {
     const tr = buildTree(d.lv), N = tr.nodes, F = [], s = rec(F), out = [], old = new Set(), v = list => list.map(i => N[i].v);
+    const exact = x => Number(num(x)) === x;
     let q = tr.root >= 0 ? [tr.root] : [], next = [], depth = 0, sum = 0, added = new Set();
     const show = cur => [TR('tree', tr, i => (i === cur ? 'on' : added.has(i) ? 'hit' : q.includes(i) ? 'sel' : next.includes(i) ? 'r2' : old.has(i) ? 'pre' : '')), L('q: this level', v(q), 'queue'), L('next: the level below', v(next), 'queue'), L('out: average of each level', out.map(num))];
     s(3, q.length ? `q holds only the root ${N[0].v}. q will always hold one whole level, so q.length is the number of nodes on it.` : 'The tree is empty, so q is empty and the loop never runs.', show(-1), [['q', `[${v(q)}]`]]);
@@ -244,13 +246,13 @@ DSA.problem({
         s(10, `Node ${N[node].v}: sum = ${before} + ${N[node].v} = ${sum}. ${kidsNote(tr, node)}`, show(node), [['level', depth], ['node', N[node].v], ['sum', sum]]);
       }
       const avg = sum / q.length, right = num(avg);
-      const ask = { ask: { q: `Level ${depth}: the sum is ${sum}, q has ${plural(q.length, 'node')} and next has ${next.length}. What is added to out?`, right, wrong: others(right, [num(sum / (next.length || q.length + 1)), num(sum), num(sum / (q.length + 1)), num(avg + 1)]) } };
+      const ask = { ask: { q: `Level ${depth}: the sum is ${sum}, q has ${plural(q.length, 'node')} and next has ${next.length}. What is added to out${exact(avg) ? '' : ', shown with two decimals'}?`, right, wrong: others(right, [num(sum / (next.length || q.length + 1)), num(sum), num(sum / (q.length + 1)), num(avg + 1)]) } };
       out.push(avg);
-      s(12, `q still holds level ${depth}, so its length ${q.length} is the count. ${sum} / ${q.length} = ${num(avg)} goes into out.`, show(-1), [['sum', sum], ['q.length', q.length], ['average', num(avg)]], ask);
+      s(12, `q still holds level ${depth}, so its length ${q.length} is the count. ${sum} / ${q.length}${exact(avg) ? ` = ${num(avg)}` : `, about ${num(avg)},`} goes into out.`, show(-1), [['sum', sum], ['q.length', q.length], ['average', num(avg)]], ask);
       q.forEach(i => old.add(i)); q = next; next = []; added = new Set(); depth++;
       s(13, q.length ? `q = next: level ${depth} is [${v(q).join(', ')}].` : 'q = next, and next is empty. No level is left, so the loop stops.', show(-1), [['q', `[${v(q)}]`]]);
     }
-    s(15, out.length ? `Return [${out.map(num).join(', ')}]: one average for each of the ${plural(out.length, 'level')}.` : 'Return an empty list: an empty tree has no levels.', show(-1), [], { end: true });
+    s(15, out.length ? `Return [${out.map(num).join(', ')}]: one average for each of the ${plural(out.length, 'level')}.${out.every(exact) ? '' : ' Only the picture rounds to two decimals, the code does not.'}` : 'Return an empty list: an empty tree has no levels.', show(-1), [], { end: true });
     F.res = out; return F;
   },
 });
@@ -276,13 +278,13 @@ DSA.problem({
   ask: 'The width of a level is the distance from its leftmost node to its rightmost node, counting both ends and the empty places between them. Return the largest width of any level in a binary tree.',
   signals: ['Empty places between two nodes of a level count, so the number of nodes is not enough.', 'Each node needs a position that says where it would sit in a full tree.'],
   hints: ['Counting the nodes of a level gives the wrong width when there are gaps. What would tell you how far apart two nodes are?', 'Give every node a position number, as if the tree were full. The width is the last position minus the first position, plus one.', 'A node at position p has its left child at 2p and its right child at 2p + 1. Keep pairs of node and position, level by level.'],
-  idea: 'In a full tree, the children of the node at position p sit at 2p and 2p + 1 on the level below. The place of a missing node also has a number, but nobody uses it. So the gaps stay visible in the numbers, and last minus first plus one counts every place between the two end nodes.',
+  idea: 'In a full tree, p places lie before the node at position p, and each has two places below it. So its children sit at 2p and 2p + 1. Missing nodes keep their numbers, so last minus first plus one counts every place between the two end nodes. Subtracting the first position moves the whole level by the same amount, so no width changes.',
   steps: ['Put the pair of root and position 0 in an array q.', 'The width of the level is the last position minus the first position, plus 1. Keep the largest.', 'For each pair, subtract the first position of the level from its position to get p.', 'Push the left child with 2p and the right child with 2p + 1.', 'Replace q with the new pairs and repeat until q is empty.'],
   key: 'Give every place in a level a number, and count empty places too.',
   recap: ['Number the nodes: the children of place p get 2p and 2p + 1.', 'Width of a level: last number minus first number, plus 1.', 'Subtract the first number of the level: otherwise the numbers become too large.', 'Keep the largest width: over all levels.'],
   cx: 'O(n) time: each node is put into a list once and read once. O(w) extra space, where w is the largest number of real nodes on one level.',
-  traps: ['Counting the nodes of each level. That ignores the empty places between them.', 'Letting the positions double on every level without a reset. In a deep thin tree they pass 2 to the power 53 and lose exactness.', 'Filling the gaps with real null entries in the queue. A deep tree then needs far too much memory.'],
-  follow: 'Why is it right to subtract the first position? All positions of a level shift by the same amount, so the distances stay the same. The depth-first version stores the first position seen at each depth.',
+  traps: ['Counting the nodes of each level. That ignores the empty places between them.', 'Letting the positions double on every level without a reset. Above 2⁵³ they are no longer exact. After 60 steps to the right, both children of the last node get the same number: width 1, not 2.', 'Filling every empty place with null, also below other empty places. Two arms of 30 steps are only 61 nodes, but their last level has 2³⁰ places.'],
+  follow: 'It also works depth-first. Go left before right and store the first position seen at each depth. The width at a node is its position minus that one, plus 1. Number its children from the same difference.',
   fn: 'widthOfBinaryTree',
   code: [
     'function widthOfBinaryTree(root) {',
@@ -364,8 +366,8 @@ DSA.problem({
   key: 'Write down column, row and value of each node, then sort.',
   recap: ['Start at the root: column 0, row 0.', 'Go down: the left child is one column less, the right child one column more. The row grows by 1.', 'Sort all nodes: by column, then by row, then by value.', 'Cut into groups: one list for each column.'],
   cx: 'O(n log n) time: the walk is O(n), but the sort of n records costs O(n log n). O(n) extra space, one record for each node.',
-  traps: ['Sorting each column by value only. A node in a higher row must come first, even when its value is larger.', 'Trusting the visiting order for ties. Two nodes in the same row and column must come out smaller value first.', 'Using the column as an array index. Columns left of the root are negative.'],
-  follow: 'Problem 314 is the easier version: ties keep their left to right order. A level by level walk with a map from column to list then needs no sort. Here the tree is never empty on LeetCode; this code returns an empty list for an empty tree.',
+  traps: ['Sorting each column by value only. A node in a higher row must come first, even when its value is larger.', 'Trusting the visiting order for ties. Two nodes in the same row and column must come out smaller value first.', 'Using the column as an array index. Columns left of the root are negative. In JavaScript, out[-1] is no item of the array, so these values are lost.'],
+  follow: 'Problem 314 is the easier version: ties keep their left to right order. A level by level walk with a map from column to list then needs no sort. Remember the smallest and the largest column, and read the lists in that order. Here the tree is never empty on LeetCode; this code returns an empty list for an empty tree.',
   fn: 'verticalTraversal',
   code: [
     'function verticalTraversal(root) {',

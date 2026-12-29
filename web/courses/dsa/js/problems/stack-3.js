@@ -30,12 +30,12 @@ DSA.problem({
   ask: 'Work out the value of a string such as "1 - (2 + 3)". It holds whole numbers, plus, minus, round brackets and spaces. A minus can also stand in front of a number or a bracket. Do not use eval.',
   signals: ['An expression must be worked out by hand, and it has brackets inside brackets.', 'Only plus and minus appear, so each number is added or subtracted once.'],
   hints: ['Without brackets you need only a running result and the sign in front of the next number. What do brackets add?', 'A bracket is a smaller expression of the same kind. Before you start it, you must remember the result so far and the sign in front of the bracket.', 'At an opening bracket, push result and sign on a stack and start again from 0. At a closing bracket, pop them: multiply by the sign, then add the old result.'],
-  idea: 'Inside one bracket level, a result and a sign are enough. An opening bracket stops the outer level, so its result and sign are saved on a stack. The closing bracket gives them back. The last bracket opened is the first one closed, which is what a stack does.',
-  steps: ['Keep result = 0, num = 0 and sign = +1.', 'Digit: num = num × 10 + digit.', 'Plus or minus: add sign × num to result, set num to 0, and set sign from the symbol.', 'Opening bracket: push result and sign. Reset result to 0 and sign to +1.', 'Closing bracket: add sign × num to result. Multiply by the popped sign, then add the popped result.', 'At the end, add the last sign × num.'],
+  idea: 'Each number is added with its sign as soon as it is complete. So inside one bracket, a result and a sign say everything about the part already read. A finished bracket with the value v counts like one number: old result + sign × v. So "(" saves result and sign, and ")" uses them. The last bracket opened closes first, which is why a stack fits.',
+  steps: ['Keep result = 0, num = 0 and sign = +1.', 'Digit: num = num × 10 + digit.', 'Plus or minus: add sign × num to result, set num to 0, and set sign from the symbol.', 'Opening bracket: push result and sign. Reset result to 0 and sign to +1.', 'Closing bracket: add sign × num to result and set num to 0. Multiply by the popped sign, then add the popped result.', 'At the end, add the last sign × num.'],
   key: 'Keep a running result and a sign. A bracket saves both on a stack for later.',
   recap: ['Digit: build the number, because it can have several digits.', 'Plus or minus: add the finished number with its sign, then remember the new sign.', 'Opening bracket: push the result and the sign, then start again from 0.', 'Closing bracket: finish the inside, multiply by the saved sign, add the saved result.', 'End of the text: add the last number.'],
-  cx: 'O(n) time: each character is read once and does a fixed amount of work. O(n) space for the stack when brackets are deep, because each open bracket keeps two numbers there.',
-  traps: ['Forgetting the last number: no symbol comes after it, so add it after the loop.', 'Popping in the wrong order. The sign was pushed last, so it comes out first.', 'Not resetting sign to plus after an opening bracket. The old minus would then hit the first number inside.', 'Reading a number one digit at a time and forgetting that "12" is one number.'],
+  cx: 'O(n) time: each character is read once and does a fixed amount of work. O(n) space: each open bracket keeps two numbers on the stack, and up to n / 2 brackets can be open.',
+  traps: ['Forgetting the last number: no symbol comes after it, so add it after the loop.', 'Popping in the wrong order. The sign was pushed last, so it comes out first.', 'Not resetting sign to plus after an opening bracket. The old minus would then hit the first number inside.', 'Reading a number one digit at a time and forgetting that "12" is one number.', 'Not setting num back to 0 at a closing bracket. The last number inside is then added again, so "(7)" gives 14.'],
   follow: 'Basic Calculator II adds × and ÷ without brackets: keep a stack of terms and apply × and ÷ to the top at once. Another known way here keeps only a stack of signs and flips the sign at each minus bracket.',
   fn: 'calculate',
   code: [
@@ -104,7 +104,7 @@ DSA.problem({
         s(6, `Digit ${ch}: num = ${was} × 10 + ${ch} = ${num}.${more}`, show(i), vars());
       } else if (ch === '+' || ch === '-') {
         const was = result, add = sign * num; result += add;
-        const ask = asked < 2 && digits ? { ask: { q: `"${ch === '+' ? '+' : '−'}" ends the number ${num}. result is ${P(was)} and sign is ${SG(sign)}. What is result now?`, right: P(result), wrong: others(result, [was - add, num]) } } : !digits && str.slice(0, i).trimEnd().endsWith(')') && !late++ ? { ask: { q: `"${ch === '+' ? '+' : '−'}" comes right after a closing bracket, and num is 0. What does adding sign × num do?`, right: `Nothing: result stays ${P(result)}`, wrong: ['It adds the bracket a second time', 'It sets result back to 0'] } } : {};
+        const ask = asked < 2 && digits ? { ask: { q: `"${ch === '+' ? '+' : '−'}" ends the number ${num}. result is ${P(was)} and sign is ${SG(sign)}. What is result now?`, right: P(result), wrong: others(result, [was - add, num]) } } : !digits && str.slice(0, i).trimEnd().endsWith(')') && !late++ ? { ask: { q: `"${ch === '+' ? '+' : '−'}" comes right after a closing bracket. The code still adds sign × num. What does that do?`, right: `Nothing: result stays ${P(result)}`, wrong: ['It adds the bracket a second time', 'It sets result back to 0'] } } : {};
         if (ask.ask && digits) asked++;
         s(8, digits ? `"${ch === '+' ? '+' : '−'}" means the number before it is complete. Add sign × num: ${P(was)} ${SG(sign)} ${num} = ${P(result)}.` : `"${ch === '+' ? '+' : '−'}": no number is waiting, because num is 0. Adding sign × num changes nothing: result stays ${P(result)}.`, show(i), vars(), ask);
         num = 0; digits = 0; sign = ch === '+' ? 1 : -1;
@@ -156,8 +156,8 @@ DSA.problem({
   steps: ['Keep one array of pairs: value and minimum up to here.', 'push: the new minimum is the smaller of the value and the minimum of the top pair. An empty stack uses the value itself.', 'pop: remove the top pair.', 'top: return the value of the top pair.', 'getMin: return the minimum of the top pair.'],
   key: 'Store the minimum next to every value, so a pop needs no repair.',
   recap: ['Push: store the value together with the smaller of it and the minimum below.', 'Pop: remove the top pair. The pair below still knows its own minimum.', 'Top and getMin: read the two parts of the top pair.'],
-  cx: 'O(1) time for every operation, because each one touches only the top pair. O(n) space: two numbers for each value.',
-  traps: ['Keeping one global minimum. After that value is popped you would have to scan the whole stack to find the next one.', 'With a second stack of minimums, pushing only when the value is strictly smaller. A repeated minimum is then lost after one pop. Use "smaller or equal".', 'Calling getMin inside push when the stack is empty. There is no top pair to read.'],
+  cx: 'O(1) time for every operation, because each one touches only the top pair. O(n) space for n values in the stack: each one is stored together with a minimum.',
+  traps: ['Keeping one global minimum. After that value is popped you would have to scan the whole stack to find the next one.', 'With a second stack of minimums that pops when the minimum leaves: pushing there only strictly smaller values. After push 2, push 2, pop, it is empty, but a 2 is still there. Push when "smaller or equal".', 'Calling getMin inside push when the stack is empty. There is no top pair to read.'],
   follow: 'They may ask for O(1) extra space. Store value − min in place of the value. A negative entry means this push changed the minimum, and the old one can be worked out from it. Watch for overflow in other languages.',
   fn: 'MinStack',
   code: [
@@ -222,7 +222,7 @@ DSA.problem({
         last = 7;
       } else if (m === 'pop') {
         const [v, low] = st.pop(), ask = st.length && v === low && v < st[st.length - 1][1] ? { ask: { q: `pop() removes ${P(v)}, the smallest value. How do we know the next minimum?`, right: 'The pair below already holds it', wrong: ['We compare the values that are left', 'We know it only after the next push'] } } : {}; res.push(null);
-        s(10, `pop(): remove the pair [${P(v)}, ${P(low)}]. ${st.length ? `The pair below becomes the top. Its stored minimum, ${P(st[st.length - 1][1])}, was right all along.` : 'The stack is empty again.'}`, show('', 'hit'), [['size', st.length]], ask);
+        s(10, `pop(): remove the pair [${P(v)}, ${P(low)}]. ${!st.length ? 'The stack is empty again.' : st[st.length - 1][1] === low ? `The pair below becomes the top. It holds the same minimum, ${P(low)}.` : `The pair below becomes the top. Its stored minimum, ${P(st[st.length - 1][1])}, was right all along.`}`, show('', 'hit'), [['size', st.length]], ask);
         last = 10;
       } else if (m === 'top') {
         const v = st[st.length - 1][0]; res.push(v); log.push(`top → ${P(v)}`);
@@ -262,13 +262,13 @@ DSA.problem({
   ask: 'A string of R (Radiant) and D (Dire) gives the order in which senators act, round after round. On each turn, a senator removes one senator of the other party for good. Both play as well as they can. Which party remains?',
   signals: ['People act in a fixed order, round after round, and some drop out on the way.', 'After their turn, a person waits for the next round: the front of a line moves to the back.'],
   hints: ['A senator must remove one opponent. Which opponent is the most dangerous for their party right now?', 'It is the next opponent who would get a turn. Removing that senator stops one ban against your own party as early as possible.', 'Keep one queue of positions per party. Compare the two fronts. The smaller position acts first, removes the other, and goes to the back with n added.'],
-  idea: 'Banning the next opponent in line is always best, because that opponent would act before any later one. So each step is a fight between the two fronts. The earlier position wins and gets a turn in the next round. Adding n to the position keeps the queues sorted by turn order.',
+  idea: 'Every choice leaves the same number of opponents. But without the next one, each remaining turn of theirs comes at the same place or later. A later turn never helps them, so removing the next opponent is always best. So each step is a fight between the two fronts, and the smaller position wins. Adding n for the next round keeps both queues sorted by turn order.',
   steps: ['Put the position of each R in one queue and of each D in another.', 'While both queues have someone: take the front of each.', 'The smaller position acts first. Put it at the back of its own queue as position + n.', 'The larger position is removed and never comes back.', 'The party whose queue still has someone wins.'],
   key: 'Every senator bans the next opponent in line, because that one would act first.',
   recap: ['Make two queues: the places of the R senators and of the D senators.', 'Compare the two fronts: the smaller place acts first and bans the other one.', 'The winner goes to the back: with its place plus n, for the next round.', 'One queue is empty: the other party wins.'],
-  cx: 'O(n) time: each fight removes one senator, so there are fewer than n fights. O(n) space for the positions in the two queues.',
-  traps: ['Banning any opponent, such as the last one. The next opponent in line still acts and bans one of yours.', 'Putting the winner back with the same position. That senator would then seem to act before senators who still wait in this round.', 'Counting the letters and returning the larger party. Order matters: in "DDRRR" the two D senators act first and Dire wins.', 'Using shift on the arrays. It costs O(n) each time, so keep a head index per queue.'],
-  follow: 'They may ask for one pass without queues of positions. Walk the string in rounds and keep a count of bans that wait for each party. A senator with a waiting ban against him is skipped.',
+  cx: 'O(n) time: each fight removes one senator, so there are fewer than n fights. O(n) space: the queues start with n positions, and each fight adds only one more.',
+  traps: ['Removing any opponent, such as the last one. The next one still acts early. In "RDRDD" Radiant wins, but not when each R removes the last D.', 'Putting the winner back with the same position. That senator would then seem to act before senators who still wait in this round.', 'Counting the letters and returning the larger party. Order matters: in "DDRRR" the two D senators act first and Dire wins.'],
+  follow: 'They may ask for a version without positions. Walk the list in rounds and count the bans that wait for each party. If a ban waits for a senator\'s party, it is used up and this senator is out. Every other senator adds one ban against the other party and stays for the next round. This is O(n) too.',
   fn: 'predictPartyVictory',
   code: [
     'function predictPartyVictory(senate) {',
@@ -320,7 +320,7 @@ DSA.problem({
     s(4, 'r and d are the head indexes of the two queues. Taking from the front is then one step, with no shift.', show(-1, -1), vars());
     while (r < rad.length && h < dire.length) {
       const a = rad[r++], b = dire[h++];
-      s(6, `Take the front of each queue: Radiant ${who(a)} and Dire ${who(b)}. The smaller number gets its turn first.`, show(a, b), vars().concat([['a', a], ['b', b]]));
+      s(6, `Take the front of each queue: Radiant ${who(a)} and Dire ${who(b)}. ${asked ? 'Only one of them will go back into a queue.' : 'The smaller number gets its turn first.'}`, show(a, b), vars().concat([['a', a], ['b', b]]));
       const ask = asked && asked < 4 ? { ask: { q: `Radiant has turn position ${a}. Dire has turn position ${b}. Who removes whom?`, right: a < b ? 'Radiant removes Dire' : 'Dire removes Radiant', wrong: [a < b ? 'Dire removes Radiant' : 'Radiant removes Dire', 'Both go to the back'] } } : {};
       asked++;
       if (a < b) {
@@ -346,7 +346,7 @@ DSA.problem({
       'The times always grow: each t is bigger than the t of the call before.',
     ],
     methods: [['RecentCounter()', 'starts with no recorded calls'], ['ping(t)', 'records a call at time t and returns how many calls lie from t − 3000 to t']],
-    limits: ['1 ≤ t ≤ 10⁹', 'Each t is bigger than the one before.', 'At most 10⁴ calls of ping are made.'],
+    limits: ['1 ≤ t ≤ 10⁹, and t is a whole number.', 'Each t is bigger than the one before.', 'At most 10⁴ calls of ping are made.'],
     fits: d => d.ops.length <= 10000 && d.ops.every(([m, t], i) => m === 'ping' && Number.isInteger(t) && t >= 1 && t <= 1e9 && (i === 0 || t > d.ops[i - 1][1])),
     notes: [
       'At 3001 the range starts at 1, so the call at 1 still counts: 3. At 3002 it starts at 2, so 100, 3001 and 3002 count: 3. At 7000 every older call is out of the range.',
@@ -361,9 +361,9 @@ DSA.problem({
   steps: ['Keep an array of times and a head index for the front of the queue.', 'ping: push t at the back.', 'While the time at head is smaller than t − 3000, move head forward by one. The loop always stops, because t itself is in the queue.', 'Return the number of entries from head to the end.'],
   key: 'Calls leave in the order they came, so a queue holds the last 3000 milliseconds.',
   recap: ['New call: put its time at the back.', 'Remove old calls from the front: all that are more than 3000 before now.', 'Return the size of the queue: these are the recent calls.'],
-  cx: 'O(1) per ping on average: each time is added once and removed once. O(n) space with a head index, or O(window) with a real queue.',
-  traps: ['Removing with "smaller or equal". A call exactly 3000 ms ago still counts.', 'Counting with a loop over all calls on every ping. That is O(n) per ping.', 'Using shift on a JavaScript array. It moves every value, so a long burst of pings turns slow.', 'Moving head back to 0 on every ping and scanning again. head never moves back; that is what makes a ping O(1) on average.'],
-  follow: 'If the times never left memory you could also binary search for t − 3000, in O(log n) per ping. With a hard memory limit, use a linked queue or a ring buffer so removed times are freed.',
+  cx: 'O(1) time per ping on average: each call is added once, and head passes it at most once. O(n) space: after n pings all n times are still in the array, because head only steps over the old ones.',
+  traps: ['Removing with "smaller or equal". A call exactly 3000 ms ago still counts.', 'Using if in place of while. Then at most one old call leaves per ping. In example 1 the ping at 7000 returns 3, not 1.', 'Returning the length of the whole array. The calls before head are too old, but they are still in it.', 'Counting with a loop over all calls on every ping. For 10,000 pings that is about 50 million checks.'],
+  follow: 'They may ask for less memory. Take old times out for real, with shift or a ring buffer. At most 3001 calls fit in one window, because all times are different whole numbers. Another way: the times are sorted, so a binary search for t − 3000 finds the start in O(log n) per ping.',
   fn: 'RecentCounter',
   code: [
     'class RecentCounter {',

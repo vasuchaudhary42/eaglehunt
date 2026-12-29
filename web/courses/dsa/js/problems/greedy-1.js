@@ -29,12 +29,12 @@ DSA.problem({
   ask: 'Each value of an array is the longest jump you may take from that index. You start at index 0. Say whether you can get to the last index.',
   signals: ['Each position gives a maximum step, and you may take any shorter step too.', 'They ask only "can you get there", not how.'],
   hints: ['If you can stand on index 5, can you also stand on every index before it?', 'Yes, because shorter jumps are allowed. So one number is enough: the furthest index you can get to so far.', 'Walk left to right. If i is beyond reach, return false. Otherwise raise reach to i + a[i] when that is larger.'],
-  idea: 'The indexes you can stand on always form one block from 0 to reach, because any shorter jump is allowed. So reach alone describes everything. An index beyond reach can never be entered, and nothing after it either.',
+  idea: 'Any shorter jump is allowed, so the indexes you can enter form one block from 0 to reach. When the loop comes to i, reach already covers the jumps from all earlier indexes. If i is still beyond reach, no jump lands on i or after it, so the end cannot be entered.',
   steps: ['Set reach = 0.', 'For each index i: if i > reach, return false.', 'Otherwise set reach to the larger of reach and i + a[i].', 'If the loop ends, return true.'],
   key: 'Remember the farthest index you can reach.',
   recap: ['Start with reach 0: walk from left to right.', 'Index is beyond reach: you cannot get here, so return false.', 'Update reach: the larger of reach and index plus jump length.', 'End of the array: return true.'],
   cx: 'O(n) time, because each index is looked at once. O(1) space: one number stands for all indexes you can enter.',
-  traps: ['Following only the longest jump from each index. A shorter jump may land on a better index.', 'Updating reach before checking i > reach. Then a stuck index still pushes reach forward.', 'A zero is not always a wall. It stops you only when reach ends exactly on it and it is not the last index.'],
+  traps: ['Following only the longest jump from each index. A shorter jump may land on a better index: in [2, 2, 0, 0] the way is 0 → 1 → 3.', 'Updating reach before checking i > reach. Then a stuck index still pushes reach forward.', 'Returning false at the first 0. A zero stops you only when reach ends exactly on it and it is not the last index. [2, 0, 1] is true.'],
   follow: 'They may ask for the DP version first: mark each index as good if it can get to a good index. That is O(n²); say why one number replaces the table.',
 });
 DSA.problem({
@@ -58,13 +58,13 @@ DSA.problem({
   ask: 'Gas stations stand on a circle. Station i gives gas[i] and the drive to the next station costs cost[i]. Find a station where you can start with an empty tank and drive the full circle. There is at most one. Return its number, or −1.',
   signals: ['A circular route with a gain and a cost at every stop.', 'Trying every start is O(n²), and they want one pass.'],
   hints: ['Look at one number per station: what you gain there minus what the next drive costs. What must the sum of all of them be?', 'Suppose you start at s and the tank first goes below zero at station i. Could a start between s and i do better?', 'Keep tank and total. When tank goes below zero at i, set start = i + 1 and tank = 0. Return start if total is not negative, otherwise −1.'],
-  idea: 'Starting at s, you arrive at every station before the failure with a tank of zero or more. A later start has exactly zero there, so it cannot get further than s did. All those starts are ruled out together. Each ruled out part loses gas. So if the total gain is not negative, the part from the last start on gains enough to pay for all of them.',
+  idea: 'Say a car starts at s and first fails at station i. It came to every station on the way with zero or more in the tank. A car that starts there has exactly zero, so it gets no further. All starts from s to i are ruled out together. Each ruled out part loses gas and is lowest at its end. So if the total is not negative, the last start gains enough to pay for all of them.',
   steps: ['Set total = 0, tank = 0 and start = 0.', 'At each station add gas[i] − cost[i] to both total and tank.', 'If tank is below zero, set start = i + 1 and tank = 0.', 'Return −1 if total is below zero, otherwise start.'],
   key: 'If the car fails between A and B, no station from A to B can be the start.',
   recap: ['Add gas minus cost: once for the whole circle, once for the current try.', 'Current tank is below 0: this start fails. Try the next station with an empty tank.', 'Whole sum is below 0: there is too little gas, so return −1.', 'Otherwise: return the last start.'],
   cx: 'O(n) time, because a failed start rules out a whole block and no station is driven twice. O(1) space: three numbers.',
   traps: ['Forgetting the total. Without it you return a start even when no start works.', 'Restarting at i instead of i + 1. Station i is where the tank failed, so it is ruled out too.', 'Resetting total together with tank. total must cover the whole circle.'],
-  follow: 'Why is one pass enough without driving the wrap-around part? The part before start has a gain of total minus the gain after start, and the tank after start covers it when total ≥ 0.',
+  follow: 'Why is one pass enough without driving the wrap-around part? The part before start is made of ruled out stretches, and each is lowest at its end. So the lowest point of all is just before start. There the tank holds exactly total, which is 0 or more.',
 });
 DSA.problem({
   num: 455, anim: 'cookies',
@@ -87,12 +87,12 @@ DSA.problem({
   ask: 'Each child has a greed number and each cookie has a size. A child is happy with one cookie whose size is at least the greed number. Return the largest number of happy children.',
   signals: ['Two lists must be matched one to one, and a match needs "big enough".', 'Only the count of matches matters, not which pairs.'],
   hints: ['Which child is the easiest to make happy? Which cookie should that child get?', 'Give the least greedy child the smallest cookie that is big enough. A bigger cookie would be wasted there.', 'Sort both lists. Walk the cookies from small to large. Each time a cookie is big enough for the current child, move to the next child.'],
-  idea: 'This is the swap-in proof. Take any best answer and swap in our choice: the least greedy child with the smallest cookie that fits. If that cookie was used, its child can take the old, bigger one. If another child has to step back, one happy child replaces another. So the count never gets smaller.',
+  idea: 'This is the swap-in proof. Our choice: the least greedy child gets the smallest cookie that fits. Take any best answer without this pair. If another child holds that cookie, the two children swap: the cookie our child had is at least as big. If our child had none, one happy child replaces another. So the count never gets smaller, and the same holds for the children left.',
   steps: ['Sort the greed numbers and the cookie sizes.', 'Keep i, the next child to make happy.', 'For each cookie from small to large: if it is big enough for child i, add 1 to i.', 'Return i.'],
   key: 'Give the smallest cookie that is big enough to the child who wants the least.',
   recap: ['Sort the children and the cookies: from small to large.', 'Cookie is big enough for the current child: give it, and go to the next child.', 'Cookie is too small: throw it away. It is too small for all others too.', 'Return the number of happy children: one for each cookie given.'],
-  cx: 'O(n log n + m log m) time for the two sorts, then one walk over the cookies. O(1) extra space: only the index of the next child.',
-  traps: ['Sorting numbers with sort() and no compare function. JavaScript then sorts them as text, so 10 comes before 9.', 'Leaving out the check i < g.length. JavaScript forgives it, because comparing with undefined gives false. In Java or Python the program stops with an error.', 'Moving to the next child when the cookie is too small. The child stays; only the cookie is dropped.'],
+  cx: 'O(n log n + m log m) time for n children and m cookies: two sorts, then one walk over the cookies. O(1) extra space besides the sorts: only the index of the next child.',
+  traps: ['Sorting numbers with sort() and no compare function. JavaScript then sorts them as text, so 10 comes before 9.', 'Sorting only the children. With greed [1, 2] and cookies [3, 1], the 3 goes to the first child, and the 1 is too small for the second. That makes 1 happy child, not 2.', 'Moving to the next child when the cookie is too small. The child stays; only the cookie is dropped.'],
   follow: 'The same answer comes from the other end: give the largest cookie to the greediest child it fits. Be ready to prove either one with a swap.',
 });
 DSA.problem({
@@ -122,8 +122,8 @@ DSA.problem({
   key: 'Obey the left rule in one pass and the right rule in another. Each child keeps the larger need.',
   recap: ['Give every child 1 candy: this is the least allowed.', 'Walk left to right: better than the left neighbour gets one more than that neighbour.', 'Walk right to left: better than the right neighbour needs one more than that one. Keep the larger number.', 'Add everything up: that is the answer.'],
   cx: 'O(n) time: two passes and one sum. O(n) space, because the second pass needs the counts of the first one.',
-  traps: ['Writing c[i] = c[i + 1] + 1 in the second pass without the max. That can lower a count and break the left rule.', 'Giving equal ratings equal candies. Equal neighbours have no rule between them, so the second child can drop back to 1.', 'Trying to fix both sides in one pass. A long falling run raises children that the pass has already left behind.'],
-  follow: 'An O(1) space version counts the lengths of rising and falling runs and adds them up. Name it, but the two-pass version is the expected answer.',
+  traps: ['Writing c[i] = c[i + 1] + 1 in the second pass without the max. That can lower a count and break the left rule.', 'Giving equal ratings equal candies. Equal neighbours have no rule between them, so the second child can drop back to 1.', 'Testing both neighbours in one loop from the left. The right neighbour does not have its final count yet, so [3, 2, 1] gives 5, not 6.'],
+  follow: 'There is also a version with one pass and O(1) space. It stores no counts: it adds up the lengths of rising and falling runs, and the top child belongs to the longer run. The two-pass version is the expected answer.',
 });
 
 // ---- Problems with their own code and animation.
@@ -148,7 +148,7 @@ DSA.problem({
   ask: 'Each value of an array is the longest jump you may take from that index. You start at index 0, and the last index can always be reached. Return the fewest jumps needed to get there.',
   signals: ['Same setting as Jump Game, but the question is "fewest jumps".', 'Fewest steps usually means BFS. Here the levels are ranges of indexes, so no queue is needed.'],
   hints: ['With one jump from index 0 you can land on a whole range of indexes. Where can two jumps take you?', 'Two jumps cover everything up to the furthest landing of any index in the first range. So each jump count owns one range.', 'Walk the array and keep far, the furthest landing seen. When i gets to the end of the current range, count one jump and set end = far.'],
-  idea: 'All indexes you can get to with j jumps form one range. The next range ends at the furthest landing from any index in this one. Moving to that end at each count is BFS level by level, so the count is the smallest possible.',
+  idea: 'Shorter jumps are allowed, so the indexes you can enter with at most j jumps form one block from 0 to end. No jump from this block goes past far. So an index after end needs at least one more jump, and up to far one more is enough. A jump is counted only when it cannot be avoided.',
   steps: ['Set jumps = 0, end = 0 and far = 0.', 'For each index i before the last: set far to the larger of far and i + a[i].', 'If i equals end, the current range is used up: add 1 to jumps and set end = far.', 'Return jumps.'],
   key: 'One jump covers a range of indexes. The next jump covers everything reachable from that range.',
   recap: ['Walk through the current range: remember the farthest index you can reach.', 'End of the range: you must jump now, so count 1.', 'New range ends at the farthest index: go on. Do not count at the last index.'],
@@ -219,7 +219,7 @@ DSA.problem({
   steps: ['Sort the people by cost A − cost B, smallest first.', 'Let n be half the number of people.', 'Add cost A for the first n people.', 'Add cost B for the others.'],
   key: 'Send those to A who save the most by going to A.',
   recap: ['Compute the difference: cost A minus cost B for each person.', 'Sort by it: the people who are cheapest for A come first.', 'First half goes to A, second half to B: add up the costs.'],
-  cx: 'O(n log n) time for the sort, then one pass to add the costs. O(1) extra space besides the sort.',
+  cx: 'O(n log n) time: the 2n people are sorted, then one pass adds the costs. O(1) extra space besides the sort.',
   traps: ['Giving each person the cheaper city. That can send more than half to one city.', 'Sorting by cost A alone. A person cheap for A may be even cheaper for B.', 'Mixing up the sign of the difference, which sends the wrong half to A.'],
   follow: 'A DP also works: best[i][j] is the lowest cost for the first i people with j sent to A. It is O(n²); the greedy rule is faster and is the expected answer.',
   fn: 'twoCitySchedCost',
@@ -282,8 +282,8 @@ DSA.problem({
   steps: ['If the number of cards cannot be divided by k, return false.', 'Count the copies of every value and sort the distinct values.', 'Take the values from small to large. need = the copies left of this value.', 'If need is 0, skip. Otherwise subtract need from this value and each of the next k − 1 values.', 'If any of them has fewer than need copies, return false. If all values pass, return true.'],
   key: 'The smallest card left must start a group. There is no other place for it.',
   recap: ['Cards cannot be shared into groups of k: return false.', 'Count each card: go through the values from small to large.', 'Smallest value with copies left: take that many from it and from the next k − 1 values.', 'One of them does not have enough: return false. All used up: return true.'],
-  cx: 'O(n log n) time for the sort. Every subtraction uses up at least one card, so the loops add only O(n). O(n) space.',
-  traps: ['Taking one card of each value when the smallest value has several copies. Every copy starts its own group, so take all of them before you go on.', 'Subtracting one group at a time from a sorted array with splice. It works but costs O(n²).', 'Forgetting that a needed value may be absent from the map. Read it with "or 0".'],
+  cx: 'O(n log n) time for n cards, because of the sort. Every subtraction uses up at least one card, so the loops add only O(n). O(n) space.',
+  traps: ['Taking one card of each value when the smallest value has several copies. Every copy starts its own group. Otherwise [1, 1, 2, 2] with k = 2 returns false.', 'Subtracting one group at a time from a sorted array with splice. It works but costs O(n²).', 'Forgetting that a needed value may be absent from the map. Without "or 0" the test compares undefined with need, which is false. Then [1, 4] with k = 2 returns true.'],
   follow: 'The same problem appears as 1296, Divide Array in Sets of K Consecutive Numbers. A min-heap of values in place of the sorted keys gives the same O(n log n).',
   fn: 'isNStraightHand',
   code: [
@@ -321,12 +321,12 @@ DSA.problem({
     for (const c of hand) count.set(c, (count.get(c) || 0) + 1);
     s(4, 'Count the copies of every value. From now on only the counts matter, not the order of the cards.', [A('hand', hand), L('count', [...count].map(([v, q]) => `${v}: ${q}`))], [['k', k]]);
     keys = [...count.keys()].sort((a, b) => a - b);
-    s(5, `Sort the distinct values: ${keys.join(', ')}. The smallest value that still has copies must start a group.`, cells(), [['k', k]]);
+    s(5, `Sort the distinct values: ${keys.join(', ')}. The code goes through them from small to large.`, cells(), [['k', k]]);
     let asked = 0, inner = 0, res = true;
     outer: for (let x = 0; x < keys.length; x++) {
       const start = keys[x], need = count.get(start); sAt = x; cAt = x;
       if (need === 0) { s(8, `All copies of ${start} are used already, so no group starts here. Skip it.`, cells(), [['start', start], ['need', need]]); continue; }
-      s(7, `${start} is the smallest value left and has ${copies(need)}. No smaller card exists, so each copy starts a group: need = ${need}.`, cells(), [['start', start], ['need', need]], asked++ < 2 ? { ask: { q: `${start} is the smallest value left. Which place can it take in a group?`, right: 'Only the first place', wrong: ['Any place', 'Only the last place'] } } : {});
+      s(7, `${start} is the smallest value left and has ${copies(need)}. No smaller card exists, so each copy starts a group: need = ${need}.`, cells(), [['start', start], ['need', need]], asked++ < 2 ? { ask: { q: `${start} is the smallest value left and has ${copies(need)}. How many groups must start with ${start}?`, right: need === 1 ? 'One' : `${need}: one for each copy`, wrong: need === 1 ? ['None: the card can wait for a later group', 'None or one: that depends on the larger cards'] : ['1: one group takes all copies', 'None: the cards can wait for later groups'] } } : {});
       for (let c = start; c < start + k; c++) {
         const have = count.get(c) || 0; cAt = keys.indexOf(c);
         const ask = c !== start && (inner++ < 3 || have < need) ? { ask: { q: `${plural(need, 'group')} from ${start} ${need === 1 ? 'needs' : 'each need'} one card of value ${c}. Copies of ${c} left: ${have}. What happens?`, right: have < need ? 'Return false' : `Use ${need}, leave ${have - need}`, wrong: [have < need ? `Use ${have} and go on` : 'Return false'] } } : {};
@@ -370,8 +370,8 @@ DSA.problem({
   key: 'Take every rise from one day to the next.',
   recap: ['Compare each day with the day before: from left to right.', 'Price went up: add the difference to the profit.', 'Price went down: do nothing. The sum of all rises is the best profit.'],
   cx: 'O(n) time, because each day is compared once with the day before. O(1) space: only the profit is kept.',
-  traps: ['Searching for the lowest and highest points of each climb. It works, but the loops are easy to get wrong.', 'Thinking the daily steps are real trades. They only count the same money as one longer trade.', 'Adding negative differences. A falling day is a day you do not hold.'],
-  follow: 'With a fee per trade (714) or a rest day after selling (309), the daily steps stop working. Then keep two numbers per day: best profit while holding and while not holding.',
+  traps: ['Looking for one best trade only: the lowest price and the best sale after it. For [3, 5, 1, 8] that gives 7, but two trades earn 9.', 'Adding today’s price minus the lowest price so far on every rise. Parts of a climb are then counted twice: [1, 2, 3] gives 3, not 2.', 'Adding the falls too. Then only the last price minus the first is left: [5, 1, 4] gives −1, not 3.'],
+  follow: 'With a fee per trade (714) or a rest day after selling (309), the daily steps stop working. Then keep two numbers per day: best profit while holding and while not holding. With a rest day, a purchase builds on the not-holding number from two days before.',
   fn: 'maxProfit',
   code: [
     'function maxProfit(prices) {',

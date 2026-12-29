@@ -2,7 +2,7 @@
 (() => {
 DSA.think(56, [
   { at: 0, q: 'Without a sort, each interval must be compared with all others. What does sorting by start give us?', right: 'A new interval can only overlap the last merged one', wrong: ['A new interval always overlaps the one before it', 'The end times are now in rising order too'], why: 'The older merged intervals ended before the last one began. The new interval starts even later, so it cannot reach them.' },
-  { at: 6, q: 'This interval overlaps the last merged one. Why does the code change only the end and never the start?', right: 'The merged one started first or at the same time', wrong: ['The start is corrected after the loop', 'Overlapping intervals always have the same start'], why: 'The sort has settled the start. The end is still open, because the new interval may end later or lie completely inside.' },
+  { at: 6, q: 'When an interval overlaps the last merged one, why does the code change only the end and never the start?', right: 'The merged one started first or at the same time', wrong: ['The start is corrected after the loop', 'Overlapping intervals always have the same start'], why: 'The sort has settled the start. The end is still open, because the new interval may end later or lie completely inside.' },
   { at: 'end', q: 'Math.max is dropped and the end is set to b. What does [[1, 9], [2, 3]] return?', right: '[[1, 3]]', wrong: ['[[1, 9]]', '[[1, 9], [2, 3]]'], why: 'The long interval shrinks from 9 to 3. A later interval such as [5, 6] would then look separate, so one mistake makes a second one.', proof: { swap: ['Math.max(last[1], b)', 'b'], run: f => f([[1, 9], [2, 3]]), gives: [[1, 3]] } },
 ]);
 DSA.think(228, [

@@ -28,14 +28,14 @@ DSA.problem({
   },
   ask: 'Each number is the height of a wall. Pick two walls. They hold water up to the shorter wall, across the distance between them. Return the largest amount of water any two walls can hold.',
   signals: ['The answer is a pair of positions, and its value depends on the distance between them.', 'Checking every pair is O(n²), and the array is too long for that.'],
-  hints: ['Start with the two outer walls. They are the widest pair. What must improve for a narrower pair to hold more water?', 'The water level is set by the shorter wall. If you keep the shorter wall and move the other one, the area can only shrink.', 'Put l on the first wall and r on the last. Record the area. Then move the pointer on the shorter wall one step inward. Stop when they meet.'],
+  hints: ['Start with the two outer walls. They are the widest pair. What must improve for a narrower pair to hold more water?', 'The water level is set by the shorter wall. If you keep the shorter wall and move the other one, the area cannot grow.', 'Put l on the first wall and r on the last. Record the area. Then move the pointer on the shorter wall one step inward. Stop when they meet.'],
   idea: 'Take the shorter of the two walls. Any other partner between the pointers gives a narrower pair, and the water cannot rise above this wall. So no such pair beats the current one. That wall is finished and its pointer can move. No pair that could win is ever skipped.',
   steps: ['Set l = 0, r = n − 1 and best = 0.', 'The area is the shorter of the two walls times r − l.', 'Keep the larger of best and this area.', 'Move l right if the left wall is shorter. Otherwise move r left.', 'Repeat while l < r, then return best.'],
   key: 'The shorter wall limits the water, so only moving the shorter wall can help.',
   recap: ['Start with the widest pair: one pointer at each end.', 'Measure the water: the shorter wall times the distance. Keep the best.', 'Move the shorter wall inward: keeping it can only give less water.', 'Repeat: stop when the pointers meet.'],
   cx: 'O(n) time: every step drops one wall for good. O(1) space: two pointers and the best area.',
   traps: ['Moving the taller wall. The shorter wall still limits the water and the width got smaller, so nothing can improve.', 'Using the taller wall or the sum of both walls as the water level. The level is the shorter wall.', 'Using r − l + 1 as the width. The width is the distance between the walls, r − l.'],
-  follow: 'They ask why it is safe to drop the shorter wall. Answer: its partner now is the farthest wall still in play, and that wall is at least as tall. So this is the best pair the shorter wall can ever make. Problem 42 looks similar but sums water over every bar.',
+  follow: 'They ask why it is safe to drop the shorter wall. Answer: its partner now is the farthest wall still in play, and that wall is at least as tall. So no pair it can still make holds more. The walls outside the pointers were ruled out in the same way. Problem 42 looks similar but sums water over every bar.',
   fn: 'maxArea',
   code: [
     'function maxArea(height) {',
@@ -138,7 +138,7 @@ DSA.problem({
     let i = -1, l = -1, r = -1, asked = 0;
     const show = () => [A('nums (sorted)', a, { cls: x => (x === i ? 'on' : l >= 0 && (x === l || x === r) ? 'sel' : x < i ? 'pre' : l >= 0 && (x < l || x > r) ? 'out' : ''), ptrs: (i >= 0 && i < n ? [{ n: 'i', i, c: 'p3' }] : []).concat(l >= 0 ? lr(l, r, n) : []) }), L('res', res.map(t => `[${t.join(', ')}]`))];
     const vars = extra => [['i', i]].concat(l >= 0 ? [['l', l], ['r', r]] : [], extra || []);
-    s(2, `Sort first: [${a.join(', ')}]. In sorted order, moving a pointer right makes a sum bigger and moving left makes it smaller.`, show(), []);
+    s(2, `Sort first: [${a.join(', ')}]. The answer holds values, not positions, so we may change the order.`, show(), []);
     s(3, 'res will hold the triplets that are found. It starts empty.', show(), []);
     let stopped = false;
     for (i = 0; i < n - 2; i++) {
@@ -197,10 +197,10 @@ DSA.problem({
   hints: ['Look at one bar only. How high can water stand above it? Think about the tallest bar on each side.', 'Water above a bar reaches the lower of the two side maximums. So you only need to know which side is the lower one.', 'Keep l and r at the ends with leftMax and rightMax. Work on the side with the lower bar: update its maximum, add maximum minus height, and move inward.'],
   idea: 'Water above a bar reaches the lower of its two side maximums. The pointer on the taller bar never moves, so the taller of the two bars is the tallest bar seen so far. When the left bar is the lower one, the right bar is at least as high as leftMax. So leftMax is the lower maximum, whatever stands in the middle. The same holds for the other side.',
   steps: ['Set l = 0, r = n − 1, and leftMax, rightMax and water to 0.', 'If the bar at l is lower than the bar at r, work on the left side.', 'Raise leftMax to that bar if it is taller. Add leftMax minus the bar to water. Move l right.', 'Otherwise do the same on the right side with rightMax, and move r left.', 'Repeat while l < r, then return water.'],
-  key: 'Water on a bar is the lower of its two highest sides, minus the bar.',
+  key: 'Water stands up to the lower of the two highest sides. So work on the lower side: its own highest bar is enough.',
   recap: ['Put one pointer at each end: also remember the highest bar seen from each side.', 'Work on the lower side: its own highest bar decides the water there.', 'Update the highest bar first: then add highest minus this bar to the water.', 'Move that pointer inward: repeat until they meet.'],
   cx: 'O(n) time: each round settles one bar. O(1) space: two pointers and two maximums replace the two arrays.',
-  traps: ['Adding the water before updating the maximum. A bar taller than the old maximum then adds a negative amount.', 'Working on the taller side. Its water level is not known yet, because the other side might be lower.', 'Taking one area between two walls, as in problem 11. Here every bar takes space, so the water is summed bar by bar.'],
+  traps: ['Adding the water before updating the maximum. A bar taller than the old maximum then adds a negative amount.', 'Working on the taller side. The other side may hold water only up to a lower level, so the next bars there can be filled too high.', 'Taking one area between two walls, as in problem 11. Here every bar takes space, so the water is summed bar by bar.'],
   follow: 'Two other answers are well known. Two arrays with the maximum to the left and to the right of each bar use O(n) space. A monotonic stack, which keeps bars in falling order, adds the water layer by layer.',
   fn: 'trap',
   code: [
@@ -236,7 +236,7 @@ DSA.problem({
     while (l < r) {
       round++;
       const left = h[l] < h[r];
-      const ask = round <= 5 && h[l] !== h[r] ? { ask: { q: `The height at l is ${h[l]} and the height at r is ${h[r]}. On which side can the water be settled now?`, right: left ? 'The left side, at l' : 'The right side, at r', wrong: [left ? 'The right side, at r' : 'The left side, at l', 'Neither side yet'] } } : {};
+      const ask = round <= 5 && h[l] !== h[r] ? { ask: { q: `The height at l is ${h[l]} and the height at r is ${h[r]}. Which bar stays in place as the wall for the other side?`, right: left ? 'The bar at r' : 'The bar at l', wrong: [left ? 'The bar at l' : 'The bar at r', 'Neither, both pointers move'] } } : {};
       s(5, left ? `Height ${h[l]} at l is lower than height ${h[r]} at r. No bar passed so far is taller than ${h[r]}, so the right side is high enough. leftMax alone sets the water at l.` : `Height ${h[l]} at l is not lower than height ${h[r]} at r. No bar passed so far is taller than ${h[l]}, so the left side is high enough. rightMax alone sets the water at r.`, show(), vars(), ask);
       if (left) {
         const was = leftMax; leftMax = Math.max(leftMax, h[l]);
@@ -287,7 +287,7 @@ DSA.problem({
   key: 'Read from both ends at once. Each pair of letters must match.',
   recap: ['Put one pointer at each end: left and right.', 'Skip what does not count: spaces and signs are stepped over.', 'Compare in lower case: a different pair means false.', 'Move both inward: when they meet, the text is a palindrome.'],
   cx: 'O(n) time: every step moves a pointer inward, so each character is passed once. O(1) space: no cleaned copy is made.',
-  traps: ['Forgetting digits. "0P" is not a palindrome, but it passes if only letters are counted.', 'Skipping with an inner loop that does not check l < r. A string of only punctuation then runs out of the string.', 'Comparing without lower case, so "A" and "a" look different.'],
+  traps: ['Forgetting digits. "0P" is not a palindrome, but it passes if only letters are counted.', 'Skipping with an inner loop that does not check l < r. In a text such as ".," l then runs past the end, and the compare throws.', 'Comparing without lower case, so "A" and "a" look different.'],
   follow: 'Valid Palindrome II (680) allows one deletion. At the first wrong pair, try skipping the left character or the right one and check the rest. A cleaned and reversed copy also solves this problem, with O(n) space.',
   fn: 'isPalindrome',
   code: [
@@ -313,7 +313,7 @@ DSA.problem({
     const show = () => [A('s', chars(str), { cls: x => st[x] || (x === l || x === r ? 'on' : ''), ptrs: lr(l, r, n) })];
     const vars = () => [['l', l], ['r', r]];
     const opts = ['Step over the left character', 'Step over the right character', 'They match, so both move inward', 'They differ, so return false'];
-    s(3, n ? `l starts on the first character and r on the last, at index ${r}. They will meet in the middle.` : 'The string is empty. r starts at −1, so there is nothing to compare.', show(), vars());
+    s(3, n ? `l starts on the first character and r on the last, at index ${r}. They move towards each other.` : 'The string is empty. r starts at −1, so there is nothing to compare.', show(), vars());
     while (l < r) {
       round++;
       const a = str[l], b = str[r], kind = !ok(a) ? 0 : !ok(b) ? 1 : a.toLowerCase() === b.toLowerCase() ? 2 : 3;
@@ -354,7 +354,7 @@ DSA.problem({
   key: 'The array is sorted: a small sum needs a bigger left value, a big sum needs a smaller right value.',
   recap: ['Put one pointer at each end: the smallest and the largest value.', 'Sum too small: move the left pointer right.', 'Sum too big: move the right pointer left.', 'Sum is right: return both places, counted from 1.'],
   cx: 'O(n) time: every sum that misses removes one value. O(1) space: only two pointers, because the order replaces a hash map.',
-  traps: ['Returning l and r without adding 1. This problem counts positions from 1.', 'Moving the wrong pointer. A sum that is too small needs a bigger value, and bigger values are to the right of l.', 'Using the hash map from Two Sum. It works but ignores the sorted order and uses O(n) space.'],
+  traps: ['Returning l and r without adding 1. This problem counts positions from 1.', 'Moving the wrong pointer. A sum that is too small needs a bigger value, and bigger values are to the right of l.', 'Using the hash map from Two Sum. It finds the pair, but it needs O(n) space, and only O(1) is allowed here.'],
   follow: 'A binary search for the partner of each value is O(n log n) and O(1) space, so it is slower than two pointers. If the array is not sorted (problem 1), use a hash map, because sorting would lose the positions.',
   fn: 'twoSum',
   code: [

@@ -28,13 +28,13 @@ DSA.problem({
   ask: 'A string holds only the brackets ( ) [ ] { }. Say whether it is valid: every opening bracket is closed by the same kind of bracket, and in the right order.',
   signals: ['Pairs that nest inside each other: brackets, tags, quotes.', 'The thing opened last must be closed first.'],
   hints: ['When you meet a closing bracket, which opening bracket must it belong to?', 'It must match the most recent opening bracket that is still open. Which data structure gives you the most recent item first?', 'Push every opening bracket on a stack. For a closing bracket, pop and compare. At the end the stack must be empty.'],
-  idea: 'Brackets close in the opposite order to the one they opened in. A stack returns items in exactly that order. So the top of the stack is always the only bracket that may close next.',
+  idea: 'Brackets close in the opposite order to the one they opened in. A stack returns items in exactly that order. So the top of the stack is always the only bracket that may close next. If a closing bracket finds another kind there, or nothing, later brackets cannot repair it. An empty stack at the end means that every opening bracket was closed.',
   steps: ['Make an empty stack and a table from each closing bracket to its opening bracket.', 'For an opening bracket: push it.', 'For a closing bracket: pop the top. If it is not the matching opening bracket, return false.', 'After the last character, return true only if the stack is empty.'],
   key: 'The bracket opened last must be closed first. That is a stack.',
   recap: ['Opening bracket: put it on the stack.', 'Closing bracket: take the top off. It must be the matching opening bracket, otherwise return false.', 'At the end: the stack must be empty.'],
   cx: 'O(n) time: each bracket is pushed once and popped at most once. O(n) space for the stack, when every bracket opens.',
-  traps: ['Returning true without checking that the stack is empty. "((" has no wrong pair but is not valid.', 'A closing bracket when the stack is empty, as in ")(". In many languages that pop crashes, so check for empty first. Here pop gives undefined, which matches nothing.', 'Counting each kind of bracket. "([)]" has equal counts but the order is wrong.'],
-  follow: 'With only one kind of bracket, a counter is enough: add 1 to open, subtract 1 to close, never go below 0. That uses O(1) space.',
+  traps: ['Returning true without checking that the stack is empty. "((" has no wrong pair but is not valid.', 'Skipping a closing bracket when the stack is empty. Then ")" ends with an empty stack and returns true. In this code pop gives undefined, which matches nothing. In many other languages popping an empty stack crashes.', 'Counting each kind of bracket. "([)]" has equal counts but the order is wrong.'],
+  follow: 'With only one kind of bracket, a counter is enough: add 1 to open, subtract 1 to close. It may never go below 0, and it must be 0 at the end. That uses O(1) space.',
 });
 
 // ---- Problems with their own code and animation.
@@ -65,8 +65,8 @@ DSA.problem({
   key: 'Folder names go on a stack. Two dots take the last one off.',
   recap: ['Split the path at the slashes: look at each piece.', 'Empty piece or one dot: ignore it.', 'Two dots: go up, so take the top folder off, if there is one.', 'Any other piece: it is a folder, so push it. Join them all with slashes at the end.'],
   cx: 'O(n) time for a path of length n: cutting reads each character once, and each piece is pushed or popped at most once. O(n) space for the pieces and the stack.',
-  traps: ['Treating "..." as a command. Only "." and ".." are special. Three dots are a normal name.', 'Going above the root. "/../" must stay "/". In JavaScript, pop on an empty array is safe; in other languages check first.', 'Forgetting the first slash when the stack is empty. The answer for the root is "/", not an empty string.'],
-  follow: 'They may ask for a relative path, which does not start at the root. Then ".." on an empty stack cannot be dropped: you must keep it in the answer.',
+  traps: ['Treating "..." as a command. Only "." and ".." are special. Three dots are a normal name.', 'Pushing ".." when the stack is empty. "/../a" then stays "/../a", but it must become "/a". At the root, going up changes nothing.', 'Building the answer by writing a slash before each name. At the root there is no name, so the result is an empty string and not "/".'],
+  follow: 'They may ask for a relative path, which does not start at the root. Then ".." must be pushed when the stack is empty or has ".." on top. An empty result is written as ".".',
   fn: 'simplifyPath',
   code: [
     'function simplifyPath(path) {',
@@ -146,7 +146,7 @@ DSA.problem({
   key: 'An opening bracket pauses the text you are building. The closing bracket brings it back.',
   recap: ['Digit: build the repeat number.', 'Opening bracket: push the text so far and the number, then start with an empty text.', 'Closing bracket: repeat the inner text, and put it behind the saved text.', 'Letter: add it to the current text.'],
   cx: 'About O(n + m) time for an input of length n and an answer of length m. Most of the work is writing the repeated text, and m can be much bigger than n. O(n + m) space for the text and the paused groups.',
-  traps: ['Reading a number as one digit. "12[a]" needs num = num × 10 + digit.', 'Forgetting to reset num after the push. The next group would start with the old number.', 'Saving only the count. The text before the bracket is lost when cur is reset.'],
+  traps: ['Reading a number as one digit. "12[a]" needs num = num × 10 + digit.', 'Forgetting to reset num after the push. In 2[a]3[b], the second count would then be read as 23.', 'Saving only the count. The text before the bracket is lost when cur is reset.'],
   follow: 'The same answer can be written with recursion: a function decodes one group and calls itself at each opening bracket. The call stack then does the work of this stack.',
   fn: 'decodeString',
   code: [
@@ -224,11 +224,11 @@ DSA.problem({
   ask: 'Asteroids sit in a row. The size is the absolute value. A positive one moves right and a negative one moves left, all at the same speed. When two meet, the smaller explodes; equal sizes both explode. Return what is left.',
   signals: ['A new item can destroy the most recent items before it, one after another.', 'Only neighbours interact, and the survivors keep their order.'],
   hints: ['Which pairs of asteroids can ever meet? Think about the two directions.', 'Only a right mover with a left mover somewhere after it. So a new left mover fights the nearest survivor before it, then the next nearest.', 'Keep the survivors on a stack. While the new one moves left and the top moves right, compare sizes: pop the top, or drop the new one, or both. Push the new one if it lives.'],
-  idea: 'The stack holds the asteroids that are still alive, in row order. A new left mover can only hit the nearest right mover, which is the top. If it wins, the next top is its new neighbour. So all fights happen at the top of the stack.',
+  idea: 'The stack holds the asteroids that are still alive, in row order. A new left mover can only hit the nearest right mover, which is the top. If it wins, the next top is its new neighbour. So all fights happen at the top of the stack. In space the crashes may come in another order, but the result is the same. Two pairs that face each other never share an asteroid, so one crash does not change the other.',
   steps: ['For each asteroid a, mark it alive.', 'While a is alive, a moves left, and the top of the stack moves right: they meet.', 'Top smaller than a: pop the top and look at the next one.', 'Same size: pop the top, and a is gone.', 'Top bigger: a is gone.', 'If a is still alive, push it.'],
   key: 'Only a right mover on the stack and a new left mover can crash.',
   recap: ['Keep the living asteroids on a stack: in row order.', 'A left mover meets a right mover on top: the smaller one explodes.', 'Top is smaller: take it off and fight the next one. Same size: both are gone.', 'The new one is still alive: put it on the stack.'],
-  cx: 'O(n) time, O(n) space. Each asteroid is pushed once and popped at most once.',
+  cx: 'O(n) time for n asteroids: each one is pushed at most once and popped at most once. O(n) space: when nobody meets, all of them stay on the stack.',
   traps: ['Fighting when the top moves left and the new one moves right. They move apart and never meet.', 'Using "if" where "while" is needed. One big left mover can destroy many asteroids.', 'On equal sizes, popping the top but still pushing the new one. Both must go.'],
   follow: 'They ask why it is O(n) with a loop inside a loop. Every pop removes an asteroid that was pushed once, so there are at most n pops in total.',
   fn: 'asteroidCollision',
@@ -281,7 +281,7 @@ DSA.problem({
       }
       if (alive) {
         const t = st.length ? as[st[st.length - 1]] : null;
-        const why = a > 0 ? (t === null ? `${a} moves right and the stack is empty.` : `${a} moves right. Everything on the stack is behind it, so it meets nothing.`) : t === null ? (fought ? `Nothing is left in front of ${a}.` : `${a} moves left and nothing is before it.`) : `The top ${t} also moves left, so ${a} never meets it.`;
+        const why = a > 0 ? (t === null ? `${a} moves right and the stack is empty.` : `${a} moves right. Everything on the stack is behind it, so it meets none of them.`) : t === null ? (fought ? `Nothing is left in front of ${a}.` : `${a} moves left and nothing is before it.`) : `The top ${t} also moves left, so ${a} never meets it.`;
         st.push(i);
         s(13, `${why} Push ${a}.`, show(i), [['a', a], ['alive', true]], t !== null && !fought && calm++ < 2 ? ask(3, a, t) : {});
       }
@@ -319,7 +319,7 @@ DSA.problem({
   key: 'A star deletes the letter just before it. That is the top of a stack.',
   recap: ['Letter: put it on the stack.', 'Star: take the top letter off.', 'At the end: join the stack from bottom to top.'],
   cx: 'O(n) time: each letter is pushed once and popped at most once. O(n) space for the stack.',
-  traps: ['Deleting from the string itself at each star. Each delete copies the string, so the total is O(n²).', 'Scanning left from each star to find a letter. With many stars that is also O(n²).'],
+  traps: ['Deleting every pair of a letter and a star in one pass, for example with one replace. In "ab**" that removes only "b*" and leaves "a*".', 'Deleting from the string itself at each star. Each delete copies the string, so the total is O(n²).', 'Scanning left from each star to find a letter. With many stars that is also O(n²).'],
   follow: 'Backspace String Compare (844) uses the same idea on two strings. For O(1) space there, read both from the right and count the backspaces to skip.',
   fn: 'removeStars',
   code: [
@@ -381,13 +381,13 @@ DSA.problem({
   ask: 'A number is given as a string of digits. Remove exactly k digits so that the number left is as small as possible. Return it as a string without leading zeros, or "0" if nothing is left.',
   signals: ['Remove items to make a sequence smallest or largest while keeping the order.', 'A digit should go when a smaller digit comes right after it.'],
   hints: ['Two numbers have the same length. Which digit decides which one is smaller?', 'The leftmost digit where they differ. So look for the first digit that is bigger than the digit after it. Removing it puts a smaller digit in an earlier place.', 'Keep the chosen digits on a stack. Before pushing a digit, pop every top that is bigger while k is above 0. If k is left at the end, cut from the end.'],
-  idea: 'An earlier place counts more than a later one. So removing a digit that has a smaller digit right after it always makes the number smaller. While k is above 0, the pops keep the stack monotonic: its digits never fall from bottom to top. If k is still above 0 at the end, no such pair is left, and the biggest digits are at the end. Cut them there.',
+  idea: 'An earlier place counts more than a later one. Take the first digit that is bigger than the digit after it. Removing it puts a smaller digit in its place. Removing a later digit leaves the bigger one there. The digits before it never fall, so removing one of them gives no smaller number. So this is the best removal, and the next one follows the same rule. If k is still above 0 at the end, no such digit is left, and the biggest digits are at the end. Cut them there.',
   steps: ['For each digit c: while k > 0 and the top of the stack is bigger than c, pop and lower k.', 'Push c.', 'After the loop, if k is still above 0, pop k digits from the end.', 'Join the stack, drop leading zeros, and return "0" if nothing is left.'],
   key: 'A digit that is bigger than the next one should go. Earlier places matter most.',
   recap: ['Put the digits on a stack: one after the other.', 'Top is bigger than the new digit: take it off, as long as removals are left.', 'Removals left at the end: cut digits from the end, because they are the biggest.', 'Clean up: drop zeroes in front. Return "0" if nothing is left.'],
-  cx: 'O(n) time, O(n) space. Each digit is pushed once and popped at most once.',
-  traps: ['Forgetting the leftover k. For "12345" nothing is popped in the loop, so the last k digits must be cut.', 'Leaving leading zeros: "10200" with k = 1 gives "0200", which must become "200".', 'Returning an empty string when every digit is removed. The answer is "0".', 'Popping equal digits. Use "bigger than", not "bigger than or equal": removing an equal digit gains nothing and wastes k.'],
-  follow: 'The same stack with the test turned around keeps the largest number. Next Greater Element (496, 739) is its relative: there each pop means "the new value is my next bigger value".',
+  cx: 'O(n) time for n digits: each digit is pushed once and popped at most once. O(n) space: when the digits never fall, all of them are on the stack.',
+  traps: ['Forgetting the leftover k. For "12345" nothing is popped in the loop, so the last k digits must be cut.', 'Leaving leading zeros: "10200" with k = 1 gives "0200", which must become "200".', 'Returning an empty string when every digit is removed. The answer is "0".', 'Popping equal digits. Use "bigger than", not "bigger than or equal": "112" with k = 1 would lose a 1 and give "12", but "11" is smaller.'],
+  follow: 'The same stack with the test turned around keeps the largest number. Next Greater Element (496) and Daily Temperatures (739) are its relatives. There each pop means "the new value is my first bigger value".',
   fn: 'removeKdigits',
   code: [
     'function removeKdigits(num, k) {',

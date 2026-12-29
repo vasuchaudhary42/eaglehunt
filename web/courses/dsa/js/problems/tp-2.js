@@ -36,7 +36,7 @@ DSA.problem({
   key: 'Two pointers look for vowels from both ends and swap them.',
   recap: ['Turn the text into an array: strings cannot be changed.', 'Move the left pointer to a vowel: then move the right pointer to a vowel.', 'Swap them: then move both inward.', 'Pointers meet: join the array back into a text. Remember capital vowels.'],
   cx: 'O(n) time: every step moves a pointer inward. O(n) space for the character array, because a string cannot be changed in place.',
-  traps: ['Forgetting capital vowels. "A" and "a" are both vowels, and each keeps its own case when it moves.', 'Swapping and then not moving both pointers. The same two vowels are swapped back and the loop never ends.', 'Writing to s[i] on the string itself. A JavaScript string cannot be changed, so the answer comes out the same as the input.'],
+  traps: ['Forgetting capital vowels. "A" and "a" are both vowels, and each keeps its own case when it moves.', 'Swapping without moving the pointers after it. The next round swaps the same two vowels back, and the loop never ends.', 'Writing to s[i] on the string itself. A JavaScript string cannot be changed. The write is ignored, or it throws in strict mode.'],
   follow: 'A second way: collect all vowels in a list, then walk the string again and take vowels from the end of the list. It is also O(n) but needs two passes.',
   fn: 'reverseVowels',
   code: [
@@ -110,12 +110,12 @@ DSA.problem({
   ask: 'You get a list of side lengths. Count how many groups of three of them can form a triangle. Three sides form a triangle when the two shorter ones together are longer than the longest one.',
   signals: ['You count groups of three that pass a "sum is greater than" test.', 'The order of the values does not matter, so you may sort first.'],
   hints: ['A triangle needs three checks. After sorting, which of them can fail at all?', 'With sorted sides a ≤ b ≤ c, only a + b > c matters. Fix the longest side c and look for pairs to its left.', 'For each longest side at index k, set l = 0 and r = k − 1. If the two values beat nums[k], add r − l and move r left. Otherwise move l right.'],
-  idea: 'After sorting, fix the longest side nums[k]. If nums[l] + nums[r] is big enough, then every value between them is at least as big as nums[l], so it also works with nums[r]. That gives r − l triangles in one step. If the sum is too small, nums[l] is too small for every r that is left, so l moves on.',
+  idea: 'After sorting, fix the longest side nums[k]. If nums[l] + nums[r] is big enough, then every value between them is at least as big as nums[l], so it also works with nums[r]. That gives r − l triangles in one step. Now every pair with nums[r] is settled, so r moves on. If the sum is too small, nums[l] is too small for every r that is left, so l moves on.',
   steps: ['Sort the sides from small to large.', 'Take each index k from the end down to 2 as the longest side.', 'Set l = 0 and r = k − 1.', 'If nums[l] + nums[r] > nums[k], add r − l to the count and move r left.', 'Otherwise move l right.', 'Stop the inner loop when l meets r. Return the count.'],
   key: 'Fix the longest side. If the left and right side together beat it, every side between them also works with the right one.',
   recap: ['Sort the sides: take the longest side from the end.', 'Put two pointers on the rest: the smallest and the largest shorter side.', 'Sum is bigger than the longest side: every left side up to the right one works. Count them all, move right down.', 'Sum is too small: move left up.'],
   cx: 'O(n²) time: the sort is O(n log n) and each k costs one O(n) pass. O(1) extra space besides the sort.',
-  traps: ['Fixing the shortest side instead of the longest. Then moving l up and moving r down both help the test, so no value can be ruled out.', 'Adding 1 instead of r − l. One comparison proves a whole block of pairs.', 'Using ≥ in the test. Sides 1, 2, 3 make a flat line, not a triangle. A side of 0 can never be used.'],
+  traps: ['Fixing the shortest side instead of the longest. Then moving l up and moving r down both help the test, so no value can be ruled out.', 'Adding 1 instead of r − l. One comparison proves a whole block of pairs.', 'Using ≥ in the test. Then 1, 2, 3 counts, although it makes a flat line, and 0, 1, 1 counts too.'],
   follow: 'The other well-known way fixes two sides and binary searches for the last third side that fits. That is O(n² log n), so the two-pointer way is better.',
   fn: 'triangleNumber',
   code: [
@@ -193,13 +193,13 @@ DSA.problem({
   ask: 'Each person has a weight. A boat carries at most two people, and their total weight must not pass the limit. Nobody is heavier than the limit. Return the smallest number of boats that carries everyone.',
   signals: ['Items are packed in groups of at most two under a weight limit.', 'The order of the input does not matter, so sorting is allowed.'],
   hints: ['Think about the heaviest person. They must go on some boat. Who is the best partner to try for them?', 'If the heaviest person cannot share with the lightest person, they cannot share with anyone. If they can, pairing these two costs nothing.', 'Sort the weights. Put l on the lightest and r on the heaviest. Each boat takes the person at r. It also takes the person at l when the two weights fit. Count the boats until the pointers cross.'],
-  idea: 'The heaviest person needs a boat anyway. If even the lightest does not fit next to them, nobody does, so the heaviest goes alone. If the lightest fits, take them. A plan that gives the heaviest another partner can swap that partner with the lightest. That partner fits next to the heaviest, so they fit next to anyone. The number of boats stays the same.',
+  idea: 'The heaviest person needs a boat anyway. If even the lightest does not fit next to them, nobody does, so the heaviest goes alone. If the lightest fits, take them, because any plan can be changed to do this. If the heaviest went alone, the lightest moves over to that boat. If the heaviest had another partner, this partner and the lightest change places. A partner who fits next to the heaviest fits next to anyone. So the plan never needs more boats.',
   steps: ['Sort the weights.', 'Set l = 0, r = the last index and boats = 0.', 'While l ≤ r: if people[l] + people[r] ≤ limit, the lightest person shares the boat, so move l right.', 'The heaviest person leaves in every round: move r left and add one boat.', 'Return boats.'],
   key: 'The heaviest person always takes a boat. Let the lightest one join if they fit.',
   recap: ['Sort by weight: put one pointer on the lightest and one on the heaviest.', 'Both fit: they leave together, so move both pointers.', 'They do not fit: the heaviest leaves alone.', 'Count one boat each time: until nobody is left.'],
   cx: 'O(n log n) time for the sort, then one O(n) pass. O(1) extra space besides the sort.',
   traps: ['Writing while l < r. The last person in the middle is then left without a boat.', 'Pairing neighbours after sorting, such as the two lightest. That wastes the light people who could have helped the heavy ones.', 'Trying to fit three people when there is room. A boat holds at most two.'],
-  follow: 'If weights are small whole numbers, count how many people have each weight and skip the sort. That is O(n + limit) time.',
+  follow: 'If weights are small whole numbers, count how many people have each weight and skip the sort. That is O(n + limit) time, but the counts need O(limit) space.',
   fn: 'numRescueBoats',
   code: [
     'function numRescueBoats(people, limit) {',
@@ -264,13 +264,13 @@ DSA.problem({
   },
   ask: 'An array of whole numbers is sorted from small to large and may hold negative values. Return a new array with the square of every value, also sorted from small to large.',
   signals: ['The input is sorted, but the thing you need is sorted by distance from zero.', 'The largest result always sits at one of the two ends of the input.'],
-  hints: ['Squaring a negative value makes it positive. Where in the sorted input can the largest square be?', 'It is at the far left or the far right, never in the middle. Compare the two ends and you know the largest square.', 'Keep l at the start and r at the end. Fill the answer from its last place backwards. Each time write the square of the end with the larger absolute value, and move that pointer inward.'],
-  idea: 'In a sorted array the values far from zero are at the two ends: big negatives on the left, big positives on the right. So the largest square that is left is always at l or at r. Taking it and moving inward gives the squares from largest to smallest, which fills the answer from back to front.',
+  hints: ['Squaring a negative value makes it positive. Where in the sorted input can the largest square be?', 'A value in the middle never has a larger square than both ends. So compare the two ends and you know the largest square.', 'Keep l at the start and r at the end. Fill the answer from its last place backwards. Each time write the square of the end with the larger absolute value, and move that pointer inward.'],
+  idea: 'Every value between l and r is at least nums[l] and at most nums[r]. So it cannot be further from zero than both ends, and the largest square that is left is at l or at r. Taking it and moving inward gives the squares from largest to smallest, which fills the answer from back to front.',
   steps: ['Make an output array of the same length.', 'Set l = 0 and r = the last index.', 'For k from the last index down to 0: compare the absolute values at l and r.', 'Write the square of the larger one at out[k] and move that pointer inward.', 'Return out.'],
   key: 'The largest square is always at one of the two ends, so fill the answer from the back.',
   recap: ['Put one pointer at each end: big negative values are left, big positive ones right.', 'Compare without the sign: the larger one has the larger square.', 'Write that square at the last free place: move its pointer inward.', 'Repeat: until every place is filled.'],
   cx: 'O(n) time: each step writes one square and moves one pointer. O(n) space, but only for the answer itself.',
-  traps: ['Squaring and then sorting. It works, but it is O(n log n) and ignores that the input is sorted.', 'Filling the answer from the front. The smallest square is somewhere in the middle, so the ends cannot give it.', 'Stopping the loop at l < r. The last value, where l equals r, must be written too.'],
+  traps: ['Filling the answer from the front. The smallest square can be anywhere, so the ends cannot give it.', 'Writing the loop as while l < r. The last value, where l equals r, must be written too.', 'Squaring and then sorting. The result is right, but it takes O(n log n) time and the task asks for O(n).'],
   follow: 'They may ask you to start from the middle: find the first non-negative value and merge outward like two sorted lists. It is also O(n), but has more edge cases.',
   fn: 'sortedSquares',
   code: [
@@ -302,7 +302,7 @@ DSA.problem({
       A('out', out, { cls: i => (i === wrote ? 'hit' : out[i] !== '·' ? 'pre' : ''), ptrs: k >= 0 && k < n ? [{ n: 'k', i: k, c: 'p3' }] : [] }),
     ];
     const vars = () => [['l', l], ['r', r], ['k', k]];
-    s(3, 'out is empty. l and r sit on the two ends, where the values furthest from zero are.', show(), vars());
+    s(3, n ? 'out is empty. l starts on the first value and r on the last. k is the place that is filled next, and it starts at the end.' : 'nums is empty, so there is nothing to fill.', show(), vars());
     for (k = n - 1; k >= 0; k--) {
       const x = nums[l], y = nums[r], left = Math.abs(x) > Math.abs(y);
       const e = l === r ? {} : q({ q: `Left end is ${x}, right end is ${y}. Which square goes into out[${k}]?`, right: String(left ? x * x : y * y), wrong: others(left ? x * x : y * y, [left ? y * y : x * x, Math.abs(left ? x : y), x * y, 0, 1]) });
@@ -347,7 +347,7 @@ DSA.problem({
   key: 'Sort, then add both ends: a sum that misses k shows which end has no partner.',
   recap: ['Sort the numbers: put one pointer at each end.', 'Sum is k: count one pair and move both inward.', 'Sum is too small: move left up. Sum is too big: move right down.', 'Pointers meet: return the count.'],
   cx: 'O(n log n) time for the sort, then one O(n) pass. O(1) extra space besides the sort.',
-  traps: ['Moving only one pointer after a match. The other value is then used in two pairs.', 'Writing while l ≤ r. A single value would be paired with itself.', 'Skipping equal values after a match, as in 3Sum. Here duplicates are real numbers to remove, so every pair counts.'],
+  traps: ['Moving only one pointer after a match. The other value can then count in two pairs.', 'Writing while l ≤ r. The last single value is then added to itself: [4] with k = 8 gives 1.', 'Skipping equal values after a match, as in 3Sum. Here duplicates are real numbers to remove, so every pair counts.'],
   follow: 'The other standard answer is a hash map of counts in one pass. For each x, if k − x is waiting in the map, use it and count one. Otherwise store x. That is O(n) time and O(n) space.',
   fn: 'maxOperations',
   code: [
@@ -417,13 +417,13 @@ DSA.problem({
   },
   ask: 'Count the pairs of positions i < j in an array whose two values add up to less than a target. Return that count.',
   signals: ['You count pairs that pass a "sum is less than" test; you do not list them.', 'A pair is two positions, but the count does not change if the array is sorted first.'],
-  hints: ['Checking every pair works but is slow. Would the count change if you sorted the array first?', 'In a sorted array, if the smallest value plus the largest value is below the target, the smallest value works with everything between them too.', 'Sort. Put l at the start and r at the end. If the two values add up to less than target, add r − l to the count and move l right. Otherwise move r left.'],
+  hints: ['Checking every pair is O(n²). That is fine for 50 values, but not for a long list. Would the count change if you sorted the array first?', 'In a sorted array, if the smallest value plus the largest value is below the target, the smallest value works with everything between them too.', 'Sort. Put l at the start and r at the end. If the two values add up to less than target, add r − l to the count and move l right. Otherwise move r left.'],
   idea: 'Sorting keeps the set of pairs the same, only their order changes. Say nums[l] + nums[r] is below target. Every index between l and r holds a value no larger than nums[r], so all r − l pairs with l pass. If the sum is not below target, nums[r] fails with the smallest value left, so it fails with all of them.',
   steps: ['Sort the array.', 'Set l = 0, r = the last index and count = 0.', 'While l < r: if nums[l] + nums[r] < target, add r − l to count and move l right.', 'Otherwise move r left.', 'Return count.'],
   key: 'If the smallest and the largest fit, then the smallest fits with everyone between them.',
   recap: ['Sort the numbers: put one pointer at each end.', 'Sum is below the target: count all pairs of the left value at once, right minus left. Move left up.', 'Sum is not below the target: the right value is too big, so move right down.'],
   cx: 'O(n log n) time for the sort, then one O(n) pass. O(1) extra space besides the sort.',
-  traps: ['Adding 1 for each passing test instead of r − l. One test proves a whole block of pairs.', 'Thinking that sorting breaks the rule i < j. Each pair of positions is still counted exactly once.', 'Using ≤ in the test. The sum must be strictly less than target.'],
+  traps: ['Adding 1 for each passing test instead of r − l. One test proves a whole block of pairs.', 'Moving both pointers after a test that passes. The value at r may also pass with the next l, and those pairs are lost.', 'Using ≤ in the test. The sum must be strictly less than target.'],
   follow: 'The same counting step solves 3Sum Smaller: fix one value, then count pairs to its right this way. Counting pairs with a sum inside a range uses two such counts and a subtraction.',
   fn: 'countPairs',
   code: [
@@ -457,17 +457,17 @@ DSA.problem({
       const x = nums[l], y = nums[r], sum = x + y;
       if (sum < target) {
         const add = r - l;
-        s(5, `${x} + ${y} = ${sum} is less than ${target}. Every value from index ${l + 1} to ${r} is at most ${y}, so each one works with ${x}.`, show(true), vars(),
+        s(5, `${x} + ${y} = ${sum} is less than ${target}. ${add === 1 ? `Index ${r} is the only partner left for index ${l}.` : `Every value from index ${l + 1} to ${r} is at most ${y}, so each one works with ${x}.`}`, show(true), vars(),
           q({ q: `${x} + ${y} is less than ${target}, with l = ${l} and r = ${r}. How many pairs does this prove?`, right: String(add), wrong: others(add, [1, add + 1, add - 1, 0, 2]) }));
         count += add; l++;
         s(7, `Added r − l = ${add}, so count = ${count}. All pairs with index ${l - 1} are counted, and l moves right to ${l}.`, show(false), vars());
       } else {
-        s(5, `${x} + ${y} = ${sum} is not less than ${target}. The ${x} at l is the smallest value left, so the ${y} at index ${r} fails with every partner.`, show(false), vars());
+        s(5, `${x} + ${y} = ${sum} is not less than ${target}. The ${x} at l is the smallest value left, so the ${y} at index ${r} fails with every partner that is left.`, show(false), vars());
         r--;
         s(9, `The value at index ${r + 1} can be in no more pairs. r moves left to ${r}.`, show(false), vars());
       }
     }
-    s(12, `l is no longer left of r, so no pair is left to test. ${count} pair${count === 1 ? '' : 's'} add up to less than ${target}.`, [A('nums (sorted)', nums, { cls: () => 'pre' })], [['count', count]], { end: true });
+    s(12, `l is no longer left of r, so no pair is left to test. ${count} pair${count === 1 ? ' adds' : 's add'} up to less than ${target}.`, [A('nums (sorted)', nums, { cls: () => 'pre' })], [['count', count]], { end: true });
     F.res = count; return F;
   },
 });

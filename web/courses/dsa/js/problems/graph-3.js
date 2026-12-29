@@ -58,13 +58,13 @@ DSA.problem({
   ask: 'There are n courses, numbered from 0. Each pair [a, b] says that course b must be taken before course a. Return one order in which all courses can be taken, or an empty list if no such order exists.',
   signals: ['Some items must come before other items, and you must output a full order.', 'The words "prerequisite", "depends on" or "build order".', 'An order may not exist: that means the rules form a cycle.'],
   hints: ['Which courses can you take right now, before anything else? What do they have in common?', 'A course with no missing prerequisites is safe to take. Taking it removes one missing prerequisite from each course that needs it.', 'Count the incoming edges of every course. Put the courses with a count of 0 in a queue. Take one, lower the counts of its followers, and add any that reach 0.'],
-  idea: 'A course with in-degree 0 waits for nothing, so placing it next can never break a rule. Removing its outgoing edges gives a smaller problem of the same kind. If a cycle exists, its courses wait for each other and never reach 0.',
+  idea: 'A course with in-degree 0 waits for nothing, so placing it next can never break a rule. Without its outgoing edges, a smaller problem of the same kind is left. If no course is free, each one left waits for another one left. Going back along these needs must meet a course again: a cycle, and then no order exists.',
   steps: ['For each pair [a, b], add the edge b → a and add 1 to the in-degree of a.', 'Put every course with in-degree 0 into a queue.', 'Take a course u from the queue and append it to the order.', 'For each course v after u, subtract 1 from its in-degree. If it reaches 0, add v to the queue.', 'When the queue is empty, return the order if it holds all n courses. Otherwise return an empty list.'],
   key: 'Place any course that waits for nothing, then free the courses that waited for it.',
   recap: ['Count for each course how many others it needs: this is its in-degree.', 'Start with the courses that need nothing: put them in a queue.', 'Take a course and add it to the order: lower the count of every course that waited for it.', 'Order has all courses: return it. Otherwise there is a cycle, so return an empty list.'],
   cx: 'O(V + E) time: each course is taken once and each pair is followed once. O(V + E) space for the lists and the counts. V is the number of courses and E the number of pairs.',
-  traps: ['Turning the edge around. The pair [a, b] means b comes first, so the edge goes from b to a.', 'Returning the order without checking its length. With a cycle the order is too short, and the answer must be an empty list.', 'Using only one start course. Every course with in-degree 0 must go into the queue at the start.'],
-  follow: 'Several orders can be right, and the judge accepts any of them. A second way is a DFS that appends a course after all its followers and reverses the list at the end.',
+  traps: ['Turning the edge around. The pair [a, b] means b comes first, so the edge goes from b to a.', 'Returning the order without checking its length. With a cycle the order is too short, and the answer must be an empty list.', 'Using only one start course. Another free course then never gets in, so the code returns an empty list although an order exists.'],
+  follow: 'Several orders can be right, and the judge accepts any of them. A second way is a DFS that adds a course after all its followers and reverses the list at the end. It must also notice a course that is still on the current path: that is a cycle.',
 });
 DSA.problem({
   num: 743,
@@ -92,8 +92,8 @@ DSA.problem({
   key: 'Find the shortest time to every node. The answer is the slowest of them.',
   recap: ['Start node has time 0: all others have no time yet.', 'Take the node with the smallest time out of a min-heap: its time is final.', 'Try its links: if a neighbour gets a better time, store it and put it in the heap.', 'At the end: return the largest time, or −1 if a node was never reached.'],
   cx: 'O((V + E) log V) time: each link pushes at most one entry, and a push or a pop costs O(log V). O(V + E) space for the links and the heap.',
-  traps: ['Treating the links as two-way. In this problem a link from u to v cannot be used from v to u.', 'Forgetting that nodes are numbered from 1 here. Use arrays of size n + 1, or subtract 1 from every label.', 'Returning the sum of the distances. The signal travels on all links at once, so the answer is the largest distance.', 'Leaving out the check for old heap entries. The answer stays right, but the same node is expanded many times.'],
-  follow: 'What if a weight may be negative? Then a finished node could still get better, so Dijkstra fails. Use Bellman-Ford, which goes over all links n − 1 times.',
+  traps: ['Treating the links as two-way. A link from u to v cannot be used from v to u. Example 3 would then return 5, not −1.', 'Forgetting that nodes are numbered from 1 here. With only n lists, node n has no list, and the code crashes when it needs it. Use size n + 1, or subtract 1 from every label.', 'Returning the sum of the distances. The signal travels on all links at once, so the answer is the largest distance.', 'Leaving out the check for old heap entries. The answer stays right, but a node goes through its links again for every old entry.'],
+  follow: 'What if a weight may be negative? Then a time taken from the heap may still get better. This code would push the node again and repair it, but the work can double with every few nodes. Use Bellman-Ford: go over all links n − 1 times. If a cycle has a negative sum, no smallest time exists.',
   fn: 'networkDelayTime',
   uses: ['Heap'],
   code: [
@@ -133,25 +133,25 @@ DSA.problem({
   run(d) {
     const n = d.n, pos = circ(n), F = [], s = rec(F), dist = new Array(n + 1).fill(Infinity), done = new Set();
     const adj = Array.from({ length: n + 1 }, () => []); d.times.forEach(([u, v, w]) => adj[u].push([v, w]));
-    const fmt = x => (x === Infinity ? '∞' : x), heap = [];
-    const show = (u, e, hit) => [GR('network (label = earliest known time)', pos.map((p, i) => ({ id: i + 1, v: i + 1, x: p.x, y: p.y, c: i + 1 === hit ? 'hit' : i + 1 === u ? 'on' : done.has(i + 1) ? 'pre' : dist[i + 1] < Infinity ? 'sel' : '', lab: `t=${fmt(dist[i + 1])}` })), d.times.map(([a, b, w]) => ({ a, b, w, dir: true, c: e && e[0] === a && e[1] === b ? 'on' : '' }))), L('min-heap (time, node), earliest first', heap.map(([t, u2]) => `(${t}, ${u2})`))];
+    const fmt = x => (x === Infinity ? '∞' : x), heap = miniHeap((a, b) => a[0] - b[0]);
+    const show = (u, e, hit) => [GR('network (label = earliest known time)', pos.map((p, i) => ({ id: i + 1, v: i + 1, x: p.x, y: p.y, c: i + 1 === hit ? 'hit' : i + 1 === u ? 'on' : done.has(i + 1) ? 'pre' : dist[i + 1] < Infinity ? 'sel' : '', lab: `t=${fmt(dist[i + 1])}` })), d.times.map(([a, b, w]) => ({ a, b, w, dir: true, c: e && e[0] === a && e[1] === b ? 'on' : '' }))), L('min-heap (time, node), earliest first', heap.a.slice().sort((a, b) => a[0] - b[0]).map(([t, u2]) => `(${t}, ${u2})`))];
     dist[d.k] = 0; heap.push([0, d.k]);
     s(6, `The signal starts at node ${d.k} at time 0. Every other node has no time yet: ∞.`, show(d.k), [['k', d.k]]);
-    while (heap.length) {
-      const [t, u] = heap.shift();
+    while (heap.a.length) {
+      const [t, u] = heap.pop();
       if (t > dist[u]) { s(9, `The entry (${t}, ${u}) is old: node ${u} already has the better time ${dist[u]}. Skip it.`, show(u), [['t', t], ['u', u]]); continue; }
       done.add(u);
       s(8, `Pop the earliest entry: node ${u} at time ${t}. No other way can be faster, so this time is final.`, show(u), [['t', t], ['u', u]]);
       for (const [v, w] of adj[u]) {
         const old = dist[v], sum = t + w, better = sum < old;
-        if (better) { dist[v] = sum; heap.push([sum, v]); heap.sort((a, b) => a[0] - b[0]); }
+        if (better) { dist[v] = sum; heap.push([sum, v]); }
         s(11, better ? `Link ${u} → ${v}: ${t} + ${w} = ${sum} is earlier than ${fmt(old)}. Record it and push it.` : `Link ${u} → ${v}: ${t} + ${w} = ${sum} is not earlier than ${fmt(old)}. Change nothing.`, show(u, [u, v]), [['u', u], ['v', v], ['time', sum]], { ask: { q: `Node ${u} has time ${t}, and the link to node ${v} takes ${w}. Node ${v} has ${fmt(old)}. What happens?`, right: better ? `Record ${sum} for node ${v}` : `Keep ${fmt(old)} for node ${v}`, wrong: [better ? `Keep ${fmt(old)} for node ${v}` : `Record ${sum} for node ${v}`] } });
       }
     }
     const times = dist.slice(1), last = Math.max(...times);
     if (last === Infinity) { const miss = times.indexOf(Infinity) + 1; s(14, `Node ${miss} still has ∞: the signal never gets there. Return −1.`, show(miss), [['answer', -1]], { end: true, ask: { q: 'The heap is empty, but one node still has ∞. What is returned?', right: '−1', wrong: ['The largest finite time', '0'] } }); F.res = -1; return F; }
-    const who = times.indexOf(last) + 1;
-    s(14, `Node ${who} hears the signal last, at time ${last}. That is the answer.`, show(0, null, who), [['answer', last]], { end: true, ask: { q: `The times are ${times.join(', ')}. What is the answer?`, right: `The largest: ${last}`, wrong: ['The sum of all times', 'The time of the last node number'] } });
+    const who = times.indexOf(last) + 1, sum = times.reduce((a, b) => a + b, 0), first = times.slice().sort((a, b) => a - b)[1];
+    s(14, `Node ${who} hears the signal last, at time ${last}. That is the answer.`, show(0, null, who), [['answer', last]], { end: true, ...(sum !== last ? { ask: { q: `The times are ${times.join(', ')}. What is the answer?`, right: `The largest: ${last}`, wrong: [`The sum: ${sum}`].concat(first !== last ? [`The first arrival after the start: ${first}`] : []) } } : {}) });
     F.res = last; return F;
   },
 });
@@ -179,12 +179,12 @@ DSA.problem({
   ask: 'There are n courses, numbered from 0. Each pair [a, b] says that course b must be taken before course a. Return true if it is possible to finish all courses.',
   signals: ['Items depend on other items, and the question is whether everything can be finished.', 'Only yes or no is asked, so the real question is: does the graph have a cycle?'],
   hints: ['When is it impossible to finish? Think of two courses that each need the other one first.', 'Finishing is possible exactly when no group of courses waits in a circle. Start with the courses that need nothing and see how far you get.', 'Count the incoming edges of every course. Take courses with a count of 0 from a queue, lower the counts of their followers, and count how many courses you took. Compare that with n.'],
-  idea: 'A course with in-degree 0 can always be taken next. Taking it frees the courses that waited only for it. Courses on a cycle wait for each other for ever, so they are never taken. All n courses get taken exactly when there is no cycle.',
+  idea: 'A course with in-degree 0 can always be taken next. Say the queue is empty and courses are left. Each of them still needs another one that is left. Going back from need to need must then meet a course again: a cycle. And courses on a cycle are never taken, because each waits for another. So all n courses are taken exactly when there is no cycle.',
   steps: ['For each pair [a, b], add the edge b → a and add 1 to the in-degree of a.', 'Put every course with in-degree 0 into a queue.', 'Take a course from the queue and add 1 to taken.', 'Subtract 1 from the in-degree of each follower. A follower that reaches 0 joins the queue.', 'When the queue is empty, return whether taken equals n.'],
   key: 'Take a course as soon as it needs nothing more. In a cycle, no course ever gets free.',
   recap: ['Count for each course how many others it needs: this is its in-degree.', 'Start with the courses that need nothing: put them in a queue.', 'Take a course: lower the count of every course that waited for it. A count of 0 joins the queue.', 'All courses taken: return true. Otherwise there is a cycle, so return false.'],
   cx: 'O(V + E) time: each course is taken once and each pair is followed once. O(V + E) space for the lists and the counts. V is the number of courses and E the number of pairs.',
-  traps: ['Turning the edge around. The pair [a, b] means b comes first, so the edge goes from b to a.', 'Returning true as soon as the queue is empty. An empty queue also happens when the rest of the courses sit on a cycle.', 'Adding a follower to the queue each time its count drops. It may join only when the count reaches 0.'],
+  traps: ['Returning true as soon as the queue is empty. An empty queue also happens when the rest of the courses sit on a cycle.', 'Storing the edge one way and counting it the other way: adj[a].push(b) together with indeg[a]++. With only the pair [1, 0] this returns false.', 'Adding a follower to the queue each time its count drops. A course with two prerequisites is then taken twice, and taken is too large.', 'Using a DFS that calls every course it has seen before a cycle. In example 1, course 3 is reached through 1 and through 2, and there is no cycle.'],
   follow: 'A second way is a DFS with three states per course: not visited, on the current path, finished. Reaching a course that is on the current path means a cycle. Course Schedule II (210) returns the order itself.',
   fn: 'canFinish',
   code: [
@@ -287,9 +287,9 @@ DSA.problem({
   steps: ['Give every letter that appears an empty edge set and in-degree 0.', 'For each pair of neighbour words, find the first index where they differ.', 'If the second word ends there but the first one goes on, return an empty string.', 'If both words have a letter there, add an edge from the first letter to the second. Skip an edge you already have.', 'Run Kahn: queue the letters with in-degree 0, take one, add it to the order, and lower the counts of its followers.', 'Return the order if it holds every letter. Otherwise there is a cycle: return an empty string.'],
   key: 'Neighbour words show which letter comes first. Then sort the letters by these rules.',
   recap: ['Collect all letters: each may have rules.', 'Compare neighbour words: the first different letters give one rule, "this before that".', 'Longer word before its own beginning, like "abc" before "ab": the list is wrong, so return an empty text.', 'Take letters that wait for nothing: write them and free the ones after them.', 'Not all letters written: there is a cycle, so return an empty text.'],
-  cx: 'O(C) time, where C is the total number of letters in all words. O(1) extra space, because there are at most 26 letters and 26 × 26 edges.',
-  traps: ['Counting the same edge twice. The in-degree then never reaches 0, and a valid list looks like a cycle.', 'Missing the prefix case. "abc" before "ab" can never be sorted, whatever the alphabet is.', 'Leaving out letters that have no edge. Every letter that appears must be in the answer.', 'Comparing letters inside one word. The order of letters inside a word tells you nothing.'],
-  follow: 'Several orders can be right, and the judge accepts any of them. Some versions ask for the smallest one in normal a to z order: use a min-heap in place of the queue. A DFS that adds a letter after its followers also works.',
+  cx: 'O(C) time: each of the C letters in all words is read a fixed number of times. O(1) extra space: there are at most 26 letters and 26 × 26 edges.',
+  traps: ['Adding 1 to the in-degree for an edge that the Set already holds. The Set gives the edge back only once, so the in-degree never reaches 0. A valid list then looks like a cycle.', 'Skipping every pair in which no letter differs. "abc" before "ab" is such a pair, and no alphabet sorts it that way. The answer must be an empty string.', 'Leaving out letters that have no edge. Every letter that appears must be in the answer.', 'Comparing letters inside one word. The order of letters inside a word tells you nothing.'],
+  follow: 'Several orders can be right, and the judge accepts any of them. Some versions ask for the smallest one in normal a to z order: use a min-heap in place of the queue. A DFS that adds a letter after its followers and reverses the result also works, if it notices cycles.',
   fn: 'alienOrder',
   code: [
     'function alienOrder(words) {',
@@ -404,13 +404,13 @@ DSA.problem({
   ask: 'A square grid gives the height of each cell. At time t you may swim between side neighbours whose heights are both at most t. Return the earliest time at which you can get from the top left to the bottom right.',
   signals: ['The cost of a path is its largest value, not the sum of its values.', 'You want the path whose largest value is as small as possible.', 'Grid, four directions, non-negative costs: Dijkstra with a changed cost rule.'],
   hints: ['Forget the time. Look at one fixed path from start to end: at what time does the whole path become usable?', 'A path is usable once the water reaches its highest cell. So you want the path whose highest cell is as low as possible.', 'Run Dijkstra where the cost to reach a cell is the highest cell on the way. Pop the lowest cost from a min-heap. A neighbour costs the larger of the current cost and its own height.'],
-  idea: 'The cost of a path is its highest cell, and that cost never gets smaller when the path grows. This is all Dijkstra needs. The cell with the lowest cost in the heap cannot be reached more cheaply later, so it is final when it is popped.',
+  idea: 'The cost of a path is its highest cell, and that cost never gets smaller when the path grows. So the cell with the lowest cost in the heap cannot be reached more cheaply later: it is final. A cell adds the same height from every side. So the first neighbour that offers it a cost makes the best offer, and we may mark it at once.',
   steps: ['Push the start cell with a level equal to its own height, and mark it as seen.', 'Pop the cell with the lowest level.', 'If it is the bottom right cell, return its level.', 'For each side neighbour inside the grid that is not seen, mark it as seen.', 'Push it with the larger of the current level and its own height.'],
   key: 'The cost of a path is its highest cell. Always go on from the lowest cost.',
   recap: ['Put the start cell in a min-heap: with its own height.', 'Take the cell with the lowest level out: if it is the goal, return the level.', 'Add its new neighbours: their level is the larger of the current level and their own height.', 'Mark them at once: so no cell enters the heap twice.'],
-  cx: 'O(n² log n) time, O(n²) space. Each of the n² cells enters the heap once.',
-  traps: ['Adding the heights as in normal Dijkstra. The cost of a step is the larger of the two values, not their sum.', 'Starting at level 0. The start cell has a height too, so the first level is that height.', 'Using plain BFS. BFS finds the path with the fewest cells, but the answer needs the path whose highest cell is as low as possible.'],
-  follow: 'Two other answers are common. Binary search on the time, with a BFS that checks whether the end is reachable. Or sort the cells by height and join them with Union-Find until start and end are connected. Here a cell may be marked when it enters the heap, because the cost of entering it is the same from every side.',
+  cx: 'O(n² log n) time: each of the n² cells enters the heap at most once, and a push or a pop costs O(log n). O(n²) space: the table of seen cells and the heap. n is the number of rows.',
+  traps: ['Adding the heights as in normal Dijkstra. The cost of a step is the larger of the two values. With sums, example 1 gives 13, not 5.', 'Starting at level 0. The start cell has a height too. If it is the highest cell of the best path, the result is too low.', 'Using plain BFS. BFS finds the path with the fewest cells, but the answer needs the path whose highest cell is as low as possible.'],
+  follow: 'Two other answers are common. Binary search on the time, with a BFS that checks whether the end is reachable. Or sort the cells by height and join them with Union-Find until start and end are connected.',
   fn: 'swimInWater',
   uses: ['Heap'],
   code: [
@@ -459,7 +459,7 @@ DSA.problem({
       L('min-heap: level needed, then (row, col)', heap.a.slice().sort((a, b) => a[0] - b[0]).map(([lv, r, c]) => `${lv} (${r}, ${c})`)),
     ];
     heap.push([g[0][0], 0, 0]); seen[0][0] = true;
-    s(6, `Start at (0, 0). Its height is ${g[0][0]}, so the water must be at least ${g[0][0]} deep to stand there. The heap holds this one cell.`, show(), [['n', n]]);
+    s(6, `Start at (0, 0). Its height is ${g[0][0]}, so every path needs level ${g[0][0]} or more. The heap holds this one cell.`, show(), [['n', n]]);
     while (heap.a.length) {
       const [level, r, c] = heap.pop(); cr = r; cc = c; nr0 = nc0 = -1; popped[r][c] = true;
       s(8, `Pop the lowest level: cell (${r}, ${c}) at level ${level}. Every other way into this cell goes through a heap entry that is not lower, so ${level} is final.`, show(), [['level', level], ['r', r], ['c', c]]);
@@ -509,8 +509,8 @@ DSA.problem({
   steps: ['Set every cost to infinity, except src, which costs 0.', 'Repeat k + 1 times: copy the cost list into next.', 'For each flight whose start city has a finite cost in the old list, add the price to that cost.', 'If the sum is cheaper than next for the end city, write it into next.', 'Replace the cost list by next.', 'Return the cost of dst, or −1 if it is still infinity.'],
   key: 'With k stops you may use k + 1 flights. Allow one more flight in each round.',
   recap: ['Start city costs 0: all others are infinite.', 'Repeat k + 1 times: copy the prices first.', 'Go over all flights: read the old prices and write better ones into the copy.', 'Why the copy: without it, one round could use two flights.', 'At the end: return the price of the target, or −1.'],
-  cx: 'O(k × (V + E)) time, O(V) space. E is the number of flights and V the number of cities. Each round copies the list and tries every flight.',
-  traps: ['Updating the same list you read from. One round can then chain several flights and break the limit.', 'Running k rounds. k stops means k + 1 flights, so the loop runs k + 1 times.', 'Using plain Dijkstra with one best cost per city. The cheapest route to a city may use too many flights to go on from there.'],
+  cx: 'O(k × (V + E)) time: there are k + 1 rounds, and each one copies V prices and tries E flights. O(V) space: two price lists. V is the number of cities and E the number of flights.',
+  traps: ['Updating the same list you read from. One round can then chain several flights. Example 1 gives 3, a route with two stops.', 'Running k rounds. k stops means k + 1 flights. In example 2, k is 0, so not even the direct flight is tried and the result is −1.', 'Using plain Dijkstra with one best cost per city. In example 1 it keeps only price 2 for city 2, and that route has no flight left. It returns 7, not 6.'],
   follow: 'This is the Bellman-Ford idea, cut off after k + 1 rounds. Dijkstra also works if a heap entry carries its flight count, and a city may be visited again when it is reached with fewer flights.',
   fn: 'findCheapestPrice',
   code: [

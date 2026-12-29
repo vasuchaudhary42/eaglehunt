@@ -48,13 +48,13 @@ DSA.problem({
   ask: 'Return the length of the longest path between any two nodes of a binary tree. The length is the number of edges. The path does not have to pass through the root.',
   signals: ['The best path may bend at any node and use both of its sides.', 'A parent can continue a path from a child on one side only.'],
   hints: ['Pick one node as the highest point of a path. How long can the path be on each side of it?', 'On each side the path can go down as far as the height of that side. So the longest path that bends here is left height plus right height.', 'Write a function that returns the height of a node. Before it returns, compare left height + right height with a shared best value.'],
-  idea: 'Every path has one highest node, where it bends. The longest path that bends at a node has left height + right height edges. The height function visits every node, so checking this sum at each node covers every possible path.',
+  idea: 'A path cannot go up again after it went down, so it has one highest node, where it bends. A side with h levels gives h edges, one for each node on its deepest way down. So the longest path that bends at a node has left height + right height edges. The height function visits every node, so no path is missed.',
   steps: ['Keep a shared value best = 0.', 'height of a missing node is 0.', 'At a node, get L and R, the heights of the left and right sides.', 'Update best with L + R.', 'Return 1 + max(L, R) to the parent.', 'After the walk, return best.'],
   key: 'The longest path through a node is its left height plus its right height.',
   recap: ['Write a function for the height: an empty place has height 0.', 'At every node: get the height of both sides.', 'Update the best path: left height plus right height.', 'Return 1 plus the larger height: the parent can use only one side.'],
   cx: 'O(n) time: each node is visited once and gets a fixed amount of work. O(h) space for the call stack, where h is the height of the tree.',
-  traps: ['Returning L + R to the parent. The parent can use only one side, so it needs 1 + max(L, R).', 'Taking only the path through the root. The longest path can sit fully inside one subtree.', 'Counting nodes when the question counts edges. The answer is then too big by 1.'],
-  follow: 'Maximum Path Sum (124) has the same shape with sums in place of heights. A side with a negative sum is dropped there. A tree that is one chain of 10,000 nodes can overflow the call stack in plain Node; a stack of your own avoids that.',
+  traps: ['Returning 1 + L + R to the parent. The parent can use only one side. For a root whose only child has two leaves, the answer becomes 3, not 2.', 'Taking only the path through the root. The longest path can sit fully inside one subtree.', 'Adding 1 to L + R in the update. That counts nodes, but the question counts edges, so the answer is too big by 1.'],
+  follow: 'Maximum Path Sum (124) has the same shape with sums in place of heights. A side with a negative sum is dropped there. A chain of 10,000 nodes can overflow the call stack in plain Node. Then list the nodes with a stack of your own, parents first, and work out the heights from the end of that list.',
 });
 DSA.problem({
   num: 98, anim: 'isbst',
@@ -78,13 +78,13 @@ DSA.problem({
   ask: 'Decide whether a binary tree is a valid binary search tree. Every value in the left subtree of a node must be smaller than the node, and every value in the right subtree must be larger.',
   signals: ['A rule about a node depends on all nodes above it, not only on its parent.', 'Each step down makes the allowed range of values smaller.'],
   hints: ['Is it enough to compare each node with its two children? Try a small tree where a grandchild breaks the rule.', 'Each node has a range of allowed values. Going left lowers the upper limit. Going right raises the lower limit.', 'Pass lo and hi down with each call. A value that is not strictly between lo and hi makes the tree invalid. The left child gets hi = the node value, the right child gets lo = the node value.'],
-  idea: 'A node deep in the tree must respect every node above it. The pair lo and hi holds all those rules in two numbers. So one comparison per node checks the node against all of its ancestors.',
+  idea: 'A node deep in the tree must respect every node above it. Each right turn on the way asks for a larger value, each left turn for a smaller one. A later node already lies inside the range of the earlier ones, so its limit is the strictest of its kind. So lo and hi, the last limit of each kind, stand for all the rules above.',
   steps: ['Start at the root with the range from −∞ to ∞.', 'A missing node is valid.', 'If the value is not strictly between lo and hi, return false.', 'Check the left child with the range lo to the node value.', 'Check the right child with the range from the node value to hi.'],
   key: 'Every node must fit between a low and a high border that come from the nodes above.',
   recap: ['Start with no borders: everything is allowed.', 'Node is not strictly between the borders: return false.', 'Go left: the node becomes the high border.', 'Go right: the node becomes the low border.'],
   cx: 'O(n) time: each node is visited at most once and gets a fixed amount of work. O(h) space for the call stack, where h is the height of the tree.',
-  traps: ['Comparing a node only with its direct children. A value deep in the left subtree can still be larger than the root.', 'Allowing equal values. The usual rule is strict, so use ≤ and ≥ for the failing test.', 'Starting with the smallest and largest 32-bit numbers as limits. A node may hold exactly that value. Use −∞ and ∞, or null.'],
-  follow: 'A second way: an inorder walk of a valid BST gives strictly rising values. Keep the previous value and compare. A tree that is one chain of 10,000 nodes can overflow the call stack in plain Node; a stack of your own avoids that.',
+  traps: ['Comparing a node only with its direct children. A value deep in the left subtree can still be larger than the root.', 'Allowing equal values. The rule is strict, so the failing test needs ≤ and ≥. With < and > the tree [5, 5] passes.', 'Starting with the smallest and largest 32-bit numbers as limits. A node may hold exactly that value. Use −∞ and ∞, or null.'],
+  follow: 'A second way: an inorder walk of a valid BST gives strictly rising values. Keep the previous value and compare. A chain of 10,000 nodes can overflow the call stack in plain Node. A stack of your own that holds node, lo and hi avoids that.',
 });
 DSA.problem({
   num: 102, anim: 'level',
@@ -107,13 +107,13 @@ DSA.problem({
   ask: 'Return the values of a binary tree level by level, from top to bottom. Each level is one list, read from left to right.',
   signals: ['The answer is grouped by depth.', 'Nodes closer to the root must be handled before deeper ones: breadth-first search.'],
   hints: ['A depth-first walk dives down one branch. Which data structure lets you finish one whole level first?', 'Keep the nodes of the current level together. Their children, taken in order, are exactly the next level.', 'Start with a list holding the root. Record the values of the list, build a new list from all the children, and repeat until the list is empty.'],
-  idea: 'Suppose the list holds one whole level in left to right order. Then the children of its nodes, taken in the same order, form the next whole level. This is true for the root alone, and it stays true at every step.',
+  idea: 'Suppose the list holds one whole level in left to right order. Every node of the next level has its parent in this list, so its children are the whole next level. Children of a left parent stand before those of a right parent, so the order stays right. The root alone is a whole level, so this is true at every step.',
   steps: ['If the root is missing, return an empty list.', 'Set q to a list with the root.', 'Add the values of q to the answer as one level.', 'Build next from the left and right children of every node in q.', 'Set q = next and repeat while q is not empty.'],
   key: 'Work on one whole level at a time.',
   recap: ['Put the root in a list: this is the first level.', 'Save the values of the level: from left to right.', 'Collect all children: left before right. They are the next level.', 'Repeat: until a level is empty.'],
   cx: 'O(n) time: each node is put into a list once and read once. O(w) extra space, because a list holds at most the widest level, with w nodes.',
-  traps: ['Using one queue without knowing where a level ends. Then all levels run together into one list.', 'Calling shift on a big array for every node. It can cost O(n) each time. Use one array per level or a head index.', 'Forgetting the empty tree. The answer is an empty list, not a list with an empty level.'],
-  follow: 'With one queue, read its length at the start of each level and take exactly that many nodes. A depth-first walk that passes the depth along also works.',
+  traps: ['Pushing the children into the list you are still looping over. If the same loop writes the values, all levels run together into one list.', 'Leaving out the test for an empty tree. The list then holds null, and reading its value crashes.', 'Returning [[]] for an empty tree. It has no level at all, so the answer is [].'],
+  follow: 'With one queue, read its length at the start of each level and take exactly that many nodes. Move a head index forward, because shift can cost O(n) on a long array. A depth-first walk that passes the depth along also works.',
 });
 
 // ---- Problems with their own code and animation.
@@ -143,8 +143,8 @@ DSA.problem({
   key: 'While you measure the heights, check that both sides differ by at most 1.',
   recap: ['Write a function for the height: an empty place has height 0.', 'At every node: get the height of both sides.', 'Difference is more than 1: remember that the tree is not balanced.', 'Return 1 plus the larger height: the parent needs it.'],
   cx: 'O(n) time: each node is visited once and gets a fixed amount of work. O(h) space for the call stack, where h is the height of the tree.',
-  traps: ['Testing only the root. A tree can have equal side heights at the root and still lean badly deeper down.', 'Calling a separate height function from every node. That works but costs O(n²) on a tree shaped like a chain.', 'Returning the flag from the recursive function. The parent needs the height; the flag is a second, shared value.'],
-  follow: 'A common version has no flag: height returns −1 for an unbalanced subtree and passes −1 upward at once. It stops early, and it is still O(n).',
+  traps: ['Testing only the root. A tree can have equal side heights at the root and still lean badly deeper down.', 'Calling a separate height function from every node. The answer is right, but a chain of n nodes takes about n² / 2 steps when the walk visits every node.', 'Returning the flag from the recursive function. The parent subtracts what it gets, and true counts as 1. So no difference is ever above 1, and the answer is always true.'],
+  follow: 'A common version has no flag: height returns −1 for an unbalanced subtree, and every parent passes −1 upward. If it tests the left result before it calls the right side, it also stops early. It is still O(n).',
   fn: 'isBalanced',
   code: [
     'function isBalanced(root) {',
@@ -209,13 +209,13 @@ DSA.problem({
   ask: 'A path in a binary tree follows edges and uses each node at most once. It may start and end at any node. Return the largest sum of node values that a path can have. The path needs at least one node.',
   signals: ['The best path may bend at any node and use both of its sides.', 'Values can be negative, so a longer path is not always better.'],
   hints: ['Every path has one highest node. If you fix that node, what is the best the path can do on each side?', 'On each side the path goes only downward. Take the best downward sum of that side, or nothing at all if that sum is negative.', 'Write gain so that it returns the best downward sum from a node. Before it returns, update a shared best with node value + left gain + right gain.'],
-  idea: 'Each path bends at exactly one node, its highest. The best path bending at a node is its value plus the best downward path on each side, where a negative side is left out. The recursion visits every node, so every possible highest node is tried once.',
+  idea: 'A path cannot go up again after it went down, so it bends at exactly one node, its highest. The best path bending at a node is its value plus the best downward path on each side, where a negative side is left out. The recursion visits every node, so every possible highest node is tried once.',
   steps: ['Keep a shared value best = −∞.', 'The gain of a missing node is 0.', 'At a node, L and R are the gains of the two sides, but never below 0.', 'Update best with value + L + R: the path that bends here.', 'Return value + max(L, R): a parent can continue one side only.', 'After the walk, return best.'],
   key: 'At each node, join the best way down on both sides. To the parent, give only one side.',
   recap: ['Write a function for the best way down: an empty place gives 0.', 'Ask both sides: a negative answer counts as 0, because you can leave it out.', 'Update the best path: node plus left plus right.', 'Return the node plus the better side: a path cannot go down both sides and also up.'],
   cx: 'O(n) time: each node is visited once and gets a fixed amount of work. O(h) space for the call stack, where h is the height of the tree.',
   traps: ['Returning value + L + R to the parent. That path already bends, so the parent cannot extend it.', 'Starting best at 0. A tree with only negative values then gives 0, but the path needs at least one node.', 'Forgetting to replace a negative gain by 0. A bad side must be dropped, not added.'],
-  follow: 'To return the path itself, remember the node where best was set. Then walk down from it on each side, always toward the child with the larger gain. A tree that is one chain of 10,000 nodes can overflow the call stack in plain Node; a stack of your own avoids that.',
+  follow: 'To return the path itself, remember the node where best was set. Then walk down from it on each side, always to the child with the larger gain, and stop when no gain is above 0. A chain of 10,000 nodes can overflow the call stack in plain Node. Then list the nodes with a stack of your own, parents first, and work out the gains from the end of that list.',
   fn: 'maxPathSum',
   code: [
     'function maxPathSum(root) {',
@@ -303,7 +303,7 @@ DSA.problem({
   recap: ['Start at the root: with no largest value yet.', 'Node is at least as large as that value: it is good, so count it.', 'Update the largest value: pass it to both children.', 'Add up: this node plus the counts from both sides.'],
   cx: 'O(n) time: each node is visited once and gets a fixed amount of work. O(h) space for the call stack, where h is the height of the tree.',
   traps: ['Comparing a node only with its parent. A bigger value higher up on the path is then missed.', 'Using > in place of ≥. A node equal to the biggest value above it is still good.', 'Keeping the limit in one shared variable and not restoring it. The limit from the left subtree then leaks into the right subtree.', 'Starting the limit at 0. Values can be negative, so start at −∞ or at the root value.'],
-  follow: 'Without recursion, keep a stack of pairs: a node and the limit it received. It is the same idea, and the same O(n). A tree that is one chain of 10,000 nodes can overflow the call stack in plain Node; a stack of your own avoids that.',
+  follow: 'A tree here can be one chain of 100,000 nodes. Recursion overflows the call stack in plain Node on that, and already 10,000 can be too many. Keep a stack of pairs in its place: a node and the limit it received. It is the same idea, and the same O(n).',
   fn: 'goodNodes',
   code: [
     'function goodNodes(root) {',
@@ -332,7 +332,7 @@ DSA.problem({
       M[i] = mx;
       const ask = { q: `${cap(nm(i))} has the value ${v}. The biggest value above it is ${inf(mx)}. Is it a good node?`, right: good ? 'Yes, it is good' : 'No, it is not good', wrong: [good ? 'No, it is not good' : 'Yes, it is good'] };
       found += good;
-      s(4, i === tr.root ? `Nothing is above ${nm(i)}, so its limit is −∞. The root is always good.` : good ? `${cap(nm(i))}: ${v} is not smaller than ${mx}, the biggest value above it. It is a good node.` : `${cap(nm(i))}: ${v} is smaller than ${mx}, which sits higher on its path. It is not a good node.`, show(i), [['maxSoFar', inf(mx)], ['good', good], ['good nodes found', found]], { ask });
+      s(4, i === tr.root ? `Nothing is above ${nm(i)}, so its limit is −∞. The root is always good.` : good ? `${cap(nm(i))}: ${v} is not smaller than ${mx}, the biggest value above it. It is a good node.` : `${cap(nm(i))}: ${v} is smaller than ${mx}, which sits higher on its path. It is not a good node.`, show(i), [['maxSoFar', inf(mx)], ['good', good], ['good nodes found', found]], i === tr.root ? {} : { ask });
       st[i] = good;
       const m = Math.max(mx, v);
       s(5, v > mx ? `${v} is now the biggest value on this path. Both children will get the limit m = ${m}.` : `The biggest value on this path is still ${m}. Both children will get the limit m = ${m}.`, show(i), [['maxSoFar', inf(mx)], ['m', m], ['good nodes found', found]]);
@@ -373,7 +373,7 @@ DSA.problem({
   key: 'Normal level order, but write every second level backwards.',
   recap: ['Put the root in a list: this is the first level, read from left to right.', 'Copy the values of the level: reverse the copy on every second level.', 'Collect the children: always left before right. Only the copy is reversed.', 'Change the direction: and repeat until a level is empty.'],
   cx: 'O(n) time: each node is put into a list once and read once. O(w) extra space, because a list holds at most the widest level, with w nodes.',
-  traps: ['Reversing the queue itself, or collecting the children from right to left. The next level then comes out in the wrong order.', 'Forgetting to flip the flag, or flipping it once per node and not once per level.', 'Testing the direction with the wrong depth. The root level, depth 0, goes left to right.'],
+  traps: ['Reversing the queue itself. This level comes out right, but its children are then collected in the wrong order.', 'Collecting the right child before the left one. Every level below the root then comes out the wrong way round.', 'Flipping the flag inside the loop over the nodes. A level with two nodes flips it twice, so the next level keeps the old direction.'],
   follow: 'To avoid the reverse, fill an array of the level size from the front or from the back by index. A deque gives the same result.',
   fn: 'zigzagLevelOrder',
   code: [
@@ -411,7 +411,7 @@ DSA.problem({
     while (q.length) {
       const vals = q.map(val);
       s(6, `Level ${depth}, read from q: vals = ${fmt(vals)}. This copy is always in left to right order.`, show(), vars().concat([['vals', fmt(vals)]]));
-      const ask = { q: `Level ${depth} is ${fmt(vals)} and leftToRight is ${ltr}. How is it written to out?`, right: ltr ? 'As it is, left to right' : 'Reversed, right to left', wrong: [ltr ? 'Reversed, right to left' : 'As it is, left to right'] };
+      const ask = { q: `Level ${depth} is ${fmt(vals)}, read from q. How is it written to out?`, right: ltr ? 'As it is, left to right' : 'Reversed, right to left', wrong: [ltr ? 'Reversed, right to left' : 'As it is, left to right'] };
       const written = ltr ? vals : vals.slice().reverse();
       out.push(written); q.forEach(i => done.add(i));
       s(7, ltr ? `leftToRight is true, so ${fmt(written)} goes into out as it is.` : `leftToRight is false, so the copy is reversed: ${fmt(written)} goes into out.${vals.length === 1 ? ' With one value it looks the same.' : ' q itself is not reversed.'}`, show(), vars(), vals.length > 1 ? { ask } : {});
@@ -419,7 +419,7 @@ DSA.problem({
       for (const i of q) { if (tr.nodes[i].l >= 0) next.push(tr.nodes[i].l); if (tr.nodes[i].r >= 0) next.push(tr.nodes[i].r); }
       s(11, next.length ? `Children of this level, left child first: next = ${fmt(next.map(val))}. They are collected left to right, whatever the direction is.` : 'No node of this level has a child, so next is empty.', show(next), vars());
       q = next; ltr = !ltr; depth++;
-      s(14, q.length ? `q = next and the flag flips: leftToRight = ${ltr}. Level ${depth} will be written ${ltr ? 'from left to right' : 'from right to left'}.` : `q = next, which is empty. The flag flips to ${ltr}, but no level is left to use it.`, show(), vars());
+      s(14, q.length ? `q = next holds level ${depth}. The level is done, so the flag flips once: leftToRight = ${ltr}.` : `q = next, which is empty. The flag flips to ${ltr}, but no level is left to use it.`, show(), vars());
     }
     s(16, `q is empty, so the loop stops. out has ${out.length} level${out.length === 1 ? '' : 's'}: ${out.map(fmt).join(', ')}.`, show(), [], { end: true });
     F.res = out; return F;

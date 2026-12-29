@@ -97,12 +97,12 @@ DSA.problem({
   ask: 'Two numbers are given as strings of digits. Return their product as a string. The numbers can be far too long for a normal number type, and no big-number library is allowed.',
   signals: ['Numbers arrive as strings and can have hundreds of digits.', 'You must do the arithmetic yourself, the way it is done on paper.'],
   hints: ['On paper you multiply one digit by one digit, many times. Where in the answer does each small product land?', 'Take the digit at index i of the first number and the digit at index j of the second. Their product lands at places i + j and i + j + 1 of the result.', 'Make an array of m + n zeros. For each pair of digits from the right, add the product to place i + j + 1. Keep the last digit there and carry the rest to place i + j.'],
-  idea: 'The digit at index i of a has m − 1 − i digits to its right. The digit at index j of b has n − 1 − j. Their product has both amounts added together as places to its right. In an array of m + n places, that is index i + j + 1. Adding every small product to its place, with a carry to the left, is the paper method.',
+  idea: 'Call the two strings a and b, with m and n digits. The digit at index i of a has m − 1 − i digits to its right. The digit at index j of b has n − 1 − j. Each digit brings its own zeroes, so their product has both amounts together as places to its right. In an array of m + n places, that is index i + j + 1. Adding every small product to its place, with a carry to the left, is the paper method.',
   steps: ['If either number is "0", return "0".', 'Make res, an array of m + n zeros.', 'For i from the last digit of a down to the first, and j from the last digit of b down to the first:', 'sum = digit × digit + res[i + j + 1].', 'Write sum % 10 at res[i + j + 1] and add floor of sum / 10 to res[i + j].', 'Drop a zero at the front if there is one, then join the digits.'],
   key: 'Multiply like on paper: every digit with every digit, each at its own place.',
   recap: ['One number is 0: return "0".', 'Make places for all digits: as many as both numbers have together.', 'Multiply each pair of digits from the right: add the product to its place.', 'Keep the last digit there: the rest is carried one place left.', 'Drop a zero in front: then join the digits.'],
   cx: 'O(m × n) time: every digit of one number meets every digit of the other. O(m + n) space for the digits of the answer. m and n are the two lengths.',
-  traps: ['Turning the strings into numbers first. Long inputs lose digits, because a number holds only about 15 of them exactly.', 'Using = for the carry instead of +=. Place i + j may already hold a digit from an earlier row.', 'Forgetting the "0" case. Without it the answer for 0 × 52 is "00", or an empty string if you strip every leading zero.', 'Mixing up i + j and i + j + 1. The lower place is the one further right, i + j + 1.'],
+  traps: ['Turning the strings into numbers first. Long inputs lose digits, because a number holds only about 15 of them exactly.', 'Using = for the carry instead of +=. Place i + j may already hold a digit from an earlier row: 123 × 45 then gives 5435.', 'Forgetting the "0" case. Without it the answer for 0 × 52 is "00", or an empty string if you strip every leading zero.', 'Mixing up i + j and i + j + 1. The lower place is the one further right, i + j + 1.'],
   follow: 'Add Strings (415) is the same idea with one loop and one carry. For very long numbers they may ask for the name of a faster method: Karatsuba, about O(n^1.58).',
   fn: 'multiply',
   code: [
@@ -180,9 +180,9 @@ DSA.problem({
   steps: ['Start at the last digit.', 'If it is below 9, add one to it and return the array.', 'Otherwise set it to 0 and move one place left.', 'If every digit was 9, add a 1 at the front and return.'],
   key: 'Only a 9 passes a carry on. The first digit that is not 9 ends the work.',
   recap: ['Start at the last digit: go from right to left.', 'Digit is below 9: add 1 and return.', 'Digit is 9: it becomes 0. Go one place left.', 'All digits were 9: put a 1 in front.'],
-  cx: 'O(n) time: a row of 9s can reach the front. O(1) extra space, except when a new digit is added at the front.',
-  traps: ['Joining the digits into one number, adding one and splitting again. Long arrays do not fit into a number.', 'Forgetting the all-9 case: [9, 9] must become [1, 0, 0].', 'Walking on after a digit below 9. The carry is used up there, so you must return.'],
-  follow: 'Plus One Linked List (369) stores the digits in a list. Find the last node that is not 9, add one to it and set every node after it to 0.',
+  cx: 'O(n) time: a row of 9s can reach the front. O(1) extra space: the digits change in place, and at most one new digit is added.',
+  traps: ['Joining the digits into one number, adding one and splitting again. Long arrays do not fit into a number.', 'Forgetting the all-9 case. The loop turns [9, 9] into [0, 0], and the 1 in front is missing.', 'Going on after a digit below 9. With continue in place of return, every digit of [1, 2, 3] grows, and a 1 comes in front: [1, 2, 3, 4].'],
+  follow: 'Plus One Linked List (369) stores the digits in a list. Find the last node that is not 9, add one to it and set every node after it to 0. If all nodes are 9, put a new node with a 1 in front and set the rest to 0.',
   fn: 'plusOne',
   code: [
     'function plusOne(digits) {',
@@ -207,7 +207,7 @@ DSA.problem({
     const show = (i, c) => [A('digits', g, { cls: x => (c ? c(x) : x === i ? 'on' : x > i ? 'pre' : ''), ptrs: i >= 0 && i < g.length ? [{ n: 'i', i, c: 'p1' }] : [] })];
     s(2, `Add one to ${from}. The one arrives at the last digit, index ${g.length - 1}.`, show(g.length - 1), [['i', g.length - 1]]);
     for (let i = g.length - 1; i >= 0; i--) {
-      const ask = { ask: { q: `The digit at index ${i} is ${g[i]}, and a one must be added to it. What happens?`, right: g[i] < 9 ? `It becomes ${g[i] + 1} and the work is done` : 'It becomes 0 and the one moves left', wrong: [g[i] < 9 ? 'It becomes 0 and the one moves left' : 'It becomes 10 and the work is done'] } };
+      const ask = { ask: { q: `The digit at index ${i} is ${g[i]}, and a one must be added to it. What happens?`, right: g[i] < 9 ? `It becomes ${g[i] + 1} and the work is done` : 'It becomes 0 and the one moves left', wrong: g[i] < 9 ? ['It becomes 0 and the one moves left', `It becomes ${g[i] + 1} and the one moves left`] : ['It becomes 10 and the work is done', 'It becomes 0 and the work is done'] } };
       if (g[i] < 9) {
         g[i]++;
         s(4, `The digit at index ${i} was ${g[i] - 1}, which is below 9. It becomes ${g[i]} and no carry is left.`, show(i), [['i', i]], ask);
@@ -245,12 +245,12 @@ DSA.problem({
   ask: 'Two binary numbers are given as strings of 0 and 1. Return their sum, also as a binary string.',
   signals: ['Numbers arrive as strings and may be longer than any number type.', 'The two strings can have different lengths, and the sum can be one place longer.'],
   hints: ['How do you add two long decimal numbers on paper? Binary works the same way, with 2 in place of 10.', 'Start at the last characters of both strings. In one place you add at most three bits: one from each string and the carry.', 'Keep two indexes and a carry. While a bit or a carry is left, add them up. Write sum % 2 and carry sum divided by 2, rounded down. Reverse what you wrote.'],
-  idea: 'In each place the sum of two bits and a carry is 0, 1, 2 or 3. Its last binary digit stays in that place and the rest moves one place left, exactly as on paper. Keeping the loop alive while a carry remains also writes the extra leading 1.',
+  idea: 'In each place the sum of two bits and a carry is 0, 1, 2 or 3. Two in one place are worth one in the next place on the left. So sum % 2 stays, and a sum of 2 or 3 sends a carry of 1. Keeping the loop alive while a carry remains also writes the extra leading 1.',
   steps: ['Set i and j to the last index of each string, and carry to 0.', 'While i or j is still inside its string, or carry is not 0:', 'sum = carry plus the bit at i, if any, plus the bit at j, if any. Move i and j left.', 'Write sum % 2 and set carry to sum shifted right by one.', 'Reverse the written bits and join them.'],
   key: 'Add like on paper, from right to left, with a carry.',
   recap: ['Start at the last bit of both texts: the carry is 0.', 'Add both bits and the carry: a missing bit counts as 0.', 'Write 1 if the sum is odd, else 0: the carry is 1 if the sum is 2 or 3.', 'Go on while there are bits or a carry: then reverse the written bits.'],
   cx: 'O(max(m, n)) time: one step for each place. O(max(m, n)) space for the bits of the answer. m and n are the two lengths.',
-  traps: ['Stopping when the shorter string ends. The rest of the longer string and the carry still need work.', 'Leaving out the carry from the loop condition. Then "1" + "1" gives "0", not "10".', 'Using parseInt with base 2 on the whole string. Long inputs lose bits.', 'Adding to the front of a string in every step. That can cost O(n²); push and reverse once.'],
+  traps: ['Stopping when the shorter string ends. The rest of the longer string and the carry still need work.', 'Leaving out the carry from the loop condition. Then "1" + "1" gives "0", not "10".', 'Using parseInt with base 2 on the whole string. Long inputs lose bits.', 'Forgetting to reverse at the end. The lowest bit was written first, so "11" + "1" gives "001".'],
   follow: 'Add Strings (415) is the same loop with 10 in place of 2. Without + at all (371): XOR gives the sum without carries, AND shifted left gives the carries.',
   fn: 'addBinary',
   code: [
@@ -320,7 +320,7 @@ DSA.problem({
   recap: ['Look at one bit place at a time: there are 32 places.', 'Count the numbers with a 1 there: divide by 3 and look at the remainder.', 'Remainder is 1: the single number has a 1 at this place.', 'Put all places together: this is the single number.'],
   cx: 'O(32 × n) time, which is O(n): one pass over the array for each bit. O(1) space: only the answer and one count.',
   traps: ['Stopping below bit 31. Negative numbers have their high bits set, so all 32 positions must be counted.', 'Using a plain number sum such as ans += 2 ** b. Bit 31 then gives a large positive value where a negative one is expected; |= with 1 << b keeps 32-bit signs right.', 'Reaching for XOR of everything. It returns the XOR of all different values, not the single one.'],
-  follow: 'A faster version keeps two masks, ones and twos, and updates both per number so that each bit counts 0, 1, 2 and back to 0. It is one pass, but few people can derive it live.',
+  follow: 'A faster version keeps two masks, ones and twos, and updates both per number so that each bit counts 0, 1, 2 and back to 0. For each x: ones = (ones ^ x) & ~twos, then twos = (twos ^ x) & ~ones. At the end ones is the answer.',
   fn: 'singleNumber',
   code: [
     'function singleNumber(nums) {',
@@ -379,7 +379,7 @@ DSA.problem({
   ask: 'Take a 32-bit unsigned number and return the number whose bits are in the opposite order. The lowest bit becomes the highest, the second lowest becomes the second highest, and so on.',
   signals: ['The answer is built from single bits of the input.', 'The width is fixed at 32 bits, so zeros at the front count too.'],
   hints: ['To reverse a string you can read it from one end and write it from the other. How do you read one bit of a number?', 'The lowest bit is the easiest one to read. If you push each bit you read into the low end of the result, earlier bits move up.', 'Repeat 32 times: shift the result left by one, add the lowest bit of n, then shift n right by one. Read the result as unsigned.'],
-  idea: 'Each round takes the lowest bit of n and puts it at the bottom of the result, after the result has moved up by one. The first bit taken is pushed up 31 times, so it ends at the top. The last bit taken is not pushed at all. That is the reversed order.',
+  idea: 'Each round takes the lowest bit of n and puts it at the bottom of the result, after the result has moved up by one. The bit taken in round i, counted from 0, came from place i of n. The 31 − i rounds after it push it up one place each, so it ends at place 31 − i. That is the reversed order.',
   steps: ['Start res at 0.', 'Repeat 32 times:', 'Shift res left by one and put the lowest bit of n into the free place.', 'Shift n right by one, unsigned.', 'Return res as an unsigned number.'],
   key: 'Take bits from the right end of the number and push them into the result.',
   recap: ['Start with 0: repeat exactly 32 times.', 'Shift the result left: this makes a free place at the end.', 'Copy the last bit of the number there: then shift the number right.', 'At the end: read the result as a number without a sign.'],
@@ -413,7 +413,7 @@ DSA.problem({
     for (let i = 0; i < 32; i++) {
       const bit = n & 1, before = low4(res);
       res = (res << 1) | bit;
-      const after = low4(res), ask = i === 0 ? { ask: { q: `The lowest bit of n is ${bit}. Where does it go?`, right: 'Into the lowest place of res', wrong: ['Into the highest place of res', 'Into the highest place of n'] } } : i < 4 ? { ask: { q: `res ends in ${before}. The lowest bit of n is ${bit}. What does res end in after this step?`, right: after, wrong: others(after, [bit + before.slice(0, 3), before, before.slice(1) + (1 - bit), '1111', '0000']) } } : {};
+      const after = low4(res), ask = i > 0 && i < 4 ? { ask: { q: `res ends in ${before}. The lowest bit of n is ${bit}. What does res end in after this step?`, right: after, wrong: others(after, [bit + before.slice(0, 3), before, before.slice(1) + (1 - bit), '1111', '0000']) } } : {};
       if (i < 3) s(4, `i = ${i}: res moves one place left, and the lowest bit of n, a ${bit}, drops into the free place. res now ends in ${after}.`, show(i + 1, true, true), [['i', i], ['n', n], ['res', res]], ask);
       n >>>= 1;
       if (n === 0 && zeroAt < 0) zeroAt = i;
