@@ -16,14 +16,14 @@ DSA.lesson(48, {
     {
       name: 'Move each value', cx: ['O(n²)', 'O(1)'],
       say: 'Row i becomes column n − 1 − i. So visit each cell and write its value straight into its new place.',
-      code: ['function rotateImage(m) {', '  const n = m.length;', '  for (let i = 0; i < n; i++)', '    for (let j = 0; j < n; j++)', '      m[j][n - 1 - i] = m[i][j];', '  return m;', '}'],
+      code: ['function rotate(m) {', '  const n = m.length;', '  for (let i = 0; i < n; i++)', '    for (let j = 0; j < n; j++)', '      m[j][n - 1 - i] = m[i][j];', '  return m;', '}'],
       fails: { d: { m: [[1, 2, 3], [4, 5, 6], [7, 8, 9]] }, why: 'The first write puts the 1 into the top right corner. The 3 stood there and had not moved yet, so it is lost. Later the loop reads that corner and copies the 1 again.' },
       learn: 'The place is right, but a write can destroy a value that still has to move.',
     },
     {
       name: 'A second grid', cx: ['O(n²)', 'O(n²)'],
       say: 'Copy the grid first. Read from the copy and write into the real grid. Now no write can destroy a value we need.',
-      code: ['function rotateImage(m) {', '  const n = m.length, old = m.map(row => row.slice());', '  for (let i = 0; i < n; i++)', '    for (let j = 0; j < n; j++)', '      m[j][n - 1 - i] = old[i][j];', '  return m;', '}'],
+      code: ['function rotate(m) {', '  const n = m.length, old = m.map(row => row.slice());', '  for (let i = 0; i < n; i++)', '    for (let j = 0; j < n; j++)', '      m[j][n - 1 - i] = old[i][j];', '  return m;', '}'],
       extra: 'It is right, and no answer can be faster, because every cell must be read. But the copy is a second grid of n × n values, and the task forbids that.',
       learn: '(i, j) goes to (j, n − 1 − i): row and column change place, then the column counts from the other end.',
     },
@@ -83,14 +83,14 @@ DSA.lesson(54, {
     {
       name: 'Mark visited cells', cx: ['O(r × c)', 'O(r × c)'],
       say: 'Walk like a person: go straight on, and turn right at a wall or at a cell you have already read. A second grid remembers the read cells.',
-      code: ['function spiral(m) {', '  const R = m.length, C = m[0].length, out = [];', '  const seen = m.map(row => row.map(() => false));', '  const dr = [0, 1, 0, -1], dc = [1, 0, -1, 0];   // right, down, left, up', '  let i = 0, j = 0, d = 0;', '  while (out.length < R * C) {', '    out.push(m[i][j]); seen[i][j] = true;', '    const x = i + dr[d], y = j + dc[d];', '    if (x < 0 || x >= R || y < 0 || y >= C || seen[x][y]) d = (d + 1) % 4;', '    i += dr[d]; j += dc[d];', '  }', '  return out;', '}'],
+      code: ['function spiralOrder(m) {', '  const R = m.length, C = m[0].length, out = [];', '  const seen = m.map(row => row.map(() => false));', '  const dr = [0, 1, 0, -1], dc = [1, 0, -1, 0];   // right, down, left, up', '  let i = 0, j = 0, d = 0;', '  while (out.length < R * C) {', '    out.push(m[i][j]); seen[i][j] = true;', '    const x = i + dr[d], y = j + dc[d];', '    if (x < 0 || x >= R || y < 0 || y >= C || seen[x][y]) d = (d + 1) % 4;', '    i += dr[d]; j += dc[d];', '  }', '  return out;', '}'],
       extra: 'It is right, and it reads each cell once. But it stores one yes or no for every cell of the grid.',
       learn: 'After each full side, the cells not yet read form a rectangle. Four numbers can describe a rectangle.',
     },
     {
       name: 'Four borders', cx: ['O(r × c)', 'O(1)'],
       say: 'Keep the first and last row and the first and last column of the unread rectangle. Walk its four sides, and move a border inward after each side.',
-      code: ['function spiral(m) {', '  let top = 0, bot = m.length - 1, lft = 0, rgt = m[0].length - 1;', '  const out = [];', '  while (top <= bot && lft <= rgt) {', '    for (let j = lft; j <= rgt; j++) out.push(m[top][j]); top++;', '    for (let i = top; i <= bot; i++) out.push(m[i][rgt]); rgt--;', '    for (let j = rgt; j >= lft; j--) out.push(m[bot][j]); bot--;', '    for (let i = bot; i >= top; i--) out.push(m[i][lft]); lft++;', '  }', '  return out;', '}'],
+      code: ['function spiralOrder(m) {', '  let top = 0, bot = m.length - 1, lft = 0, rgt = m[0].length - 1;', '  const out = [];', '  while (top <= bot && lft <= rgt) {', '    for (let j = lft; j <= rgt; j++) out.push(m[top][j]); top++;', '    for (let i = top; i <= bot; i++) out.push(m[i][rgt]); rgt--;', '    for (let j = rgt; j >= lft; j--) out.push(m[bot][j]); bot--;', '    for (let i = bot; i >= top; i--) out.push(m[i][lft]); lft++;', '  }', '  return out;', '}'],
       fails: { d: { r: 3, c: 4 }, why: 'The outer ring is right. Then only the row 6, 7 is left. The top walk reads it from left to right, and the bottom walk reads the 6 again on the way back.' },
       learn: 'The borders are enough. But one walk can use up the whole rectangle in the middle of a round.',
     },

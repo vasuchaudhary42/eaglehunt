@@ -7,7 +7,7 @@ DSA.think(34, [
 ]);
 DSA.think(35, [
   { at: 0, q: 'hi starts one place past the last index. Why is that needed?', right: 'The answer can be the place after the last value', wrong: ['The loop reads a[hi] once, as a stop sign', 'The middle is then exact, with no rounding'], why: 'The search looks for a position, not for a value. With n values there are n + 1 places to insert.' },
-  { at: 6, q: 'a[mid] is too small, so lo becomes mid + 1. Why may lo skip mid, although hi = mid keeps it?', right: 'A value that is too small cannot be the answer', wrong: ['mid was tested, and a tested index is never needed again', 'lo may pass the answer, because hi still points to it'], why: 'A "no" rules out mid itself. A "yes" does not, because mid may be the first yes. That is why the two moves differ by one.' },
+  { at: 6, q: 'The loop asks "is a[mid] at least x?". After a yes, hi = mid keeps mid in the range. After a no, lo = mid + 1 drops it. Why this difference?', right: 'Only after a yes can mid be the answer', wrong: ['mid was tested, and a tested index is never needed again', 'lo may pass the answer, because hi still points to it'], why: 'A value smaller than x stands before the place we look for, so lo goes past it. A value of at least x may mark that place itself, so hi stays on it.' },
   { at: 'end', q: 'Someone writes lo = mid without the + 1. What happens for a = [1] and x = 5?', right: 'The loop never ends', wrong: ['It returns 0', 'It returns 1, after one more round'], why: 'With lo = 0 and hi = 1, mid is rounded down to 0, so lo stays the same. Every round must make the range smaller.', proof: { swap: ['lo = mid + 1', 'lo = mid'], run: f => f([1], 5), gives: 'loops' } },
 ]);
 DSA.think(69, [

@@ -54,7 +54,7 @@ DSA.lesson(14, {
     'I compare the strings one position at a time, from the left.',
     'At the first position where a string differs or has ended, the prefix is over. I return the letters before it.',
     'If nothing differs, the whole first string is the prefix.',
-    'Each letter is read at most once, so the time is O(total letters). The extra space is O(1).',
+    'Each letter of the other strings is read at most once, so the time is O(total letters). The extra space is O(1).',
   ],
 });
 
@@ -205,7 +205,7 @@ DSA.lesson(1431, {
       name: 'Kid against all kids', cx: ['O(n²)', 'O(1)'],
       say: 'Take one kid and add the extra candies. Compare the new pile with the pile of every kid. If one is bigger, the answer is false.',
       code: ['function kidsWithCandies(candies, extraCandies) {', '  const out = [];', '  for (let i = 0; i < candies.length; i++) {', '    let top = true;', '    for (let j = 0; j < candies.length; j++)', '      if (candies[j] > candies[i] + extraCandies) top = false;', '    out.push(top);', '  }', '  return out;', '}'],
-      slow: { steps: n => n * n, why: 'For each kid we walk over all the piles again. But the piles have not changed since the last kid.' },
+      slow: { steps: n => n * n, why: 'For each kid we walk over all the piles again, although they have not changed. With 100 kids nobody notices, but the work grows with n².' },
       learn: 'Every kid meets the same piles. So look for one fact about them that we can find once and use again.',
     },
   ],

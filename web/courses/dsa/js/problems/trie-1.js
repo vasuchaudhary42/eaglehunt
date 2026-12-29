@@ -42,9 +42,9 @@ DSA.problem({
   steps: ['The root is an empty object.', 'insert: start at the root. For each letter, go to that child and create it first if it is missing.', 'After the last letter, set end = true on the node.', 'walk: follow the letters from the root and return null as soon as a child is missing.', 'search: the walk must succeed and the last node must have the end mark.', 'startsWith: the walk must succeed. The end mark does not matter.'],
   key: 'A tree of letters: words with the same beginning share the same path.',
   recap: ['Insert: walk letter by letter and make missing nodes. Mark the last node as a word end.', 'Search: walk letter by letter. The last node must have the mark.', 'startsWith: walk letter by letter. Reaching the last letter is enough.'],
-  cx: 'O(L) time for each call: one step per letter of a word of length L, however many words are stored. O(total letters inserted) space, because each letter makes at most one new node.',
-  traps: ['No end mark: after inserting only "apple", search for "app" wrongly returns true.', 'Returning the node itself from search. Turn it into true or false.', 'Writing the walk three times. One shared walk helper serves both search and startsWith.'],
-  follow: 'They may ask how to delete a word: clear the end mark, then remove nodes that have no children and no mark, from the bottom up. They may also ask for an array of 26 children in place of an object.',
+  cx: 'O(L) time: each call takes one step per letter of a word of length L, however many words are stored. O(total letters inserted) space: each letter makes at most one new node.',
+  traps: ['No end mark: after inserting only "apple", search for "app" wrongly returns true.', 'Returning n && n.end from search, without the !! in front. For a missing word the result is then null or undefined, not false.', 'Creating missing children in walk too. A question then changes the trie, and startsWith returns true for every prefix.'],
+  follow: 'They may ask how to delete a word: clear the end mark, then remove nodes that have no children and no mark, from the bottom up. They may also ask for an array of 26 children in place of an object. It works the same way, but every node then holds 26 places, and most stay empty.',
 });
 DSA.problem({
   num: 212,
@@ -69,13 +69,13 @@ DSA.problem({
   ask: 'You get a grid of letters and a list of words. A word is made by moving up, down, left or right, and no cell is used twice in one word. Return every word of the list that can be made.',
   signals: ['Many words must be searched in the same grid.', 'The words share prefixes, so one walk over the grid can test all of them together.'],
   hints: ['Searching the grid once per word works, but it repeats the same walks. What do words with the same start have in common?', 'Put all words in a trie. Then walk the grid and the trie together. If the trie has no child for the next letter, no word can continue that way.', 'Start a DFS from every cell with the trie root. Step to the child for the letter of the cell, or stop. Report a word stored on that node once. Mark the cell, visit four neighbours, restore it.'],
-  idea: 'A trie node stands for one prefix of the word list. The DFS keeps a grid path and the node for the letters on that path. If that node is missing, no word starts this way, so the whole branch is cut. All words are tested by the same walk.',
+  idea: 'A trie node stands for one prefix of the word list. The DFS tries every path from every cell and keeps the node for the letters on that path. It cuts a path only when that node is missing, and then no word starts this way. So no word is missed, and one walk tests all words.',
   steps: ['Build a trie of the words. Store the full word on the node where it ends.', 'dfs gets a cell and a trie node. Read the letter of the cell and take that child. If the cell is outside or the child is missing, return.', 'If the child holds a word, add it to the answer and clear it.', 'Mark the cell as used, call dfs for the four neighbours with the child node, then put the letter back.', 'Call dfs from every cell with the root.'],
   key: 'Put all words in one trie and walk the grid and the trie together.',
   recap: ['Build a trie from the words: store the word at its last node.', 'Start at every cell: go on only if the trie has a child for this letter.', 'Node holds a word: save it, and remove it from the node so it is not found twice.', 'Mark the cell, visit the four neighbours, then put the letter back: as in Word Search.'],
-  cx: 'O(rows × columns × 4 × 3^(L − 1)) time in the worst case, where L is the longest word. A path has 4 ways from its start cell and then at most 3, because it cannot step back. O(total letters) space for the trie.',
-  traps: ['Not putting the letter back after the four calls. Later paths then see a blocked cell.', 'Not clearing a found word. The same word is reported again from another path.', 'Looking for a stored word only at the start of the next call, after the test for leaving the grid. A word that ends on a cell with no free neighbour is then never reported.'],
-  follow: 'A common follow-up is more pruning: after a word is found, delete trie nodes that have no children left. The search gets faster as words are found.',
+  cx: 'O(total letters + rows × columns × 4 × 3^(L − 1)) time: build the trie, then walk from every cell. L is the length of the longest word. A path has 4 ways from its start cell and then at most 3, because it cannot step back. O(total letters) space: the trie has at most one node per letter of the words.',
+  traps: ['Not putting the letter back after the four calls. Later paths then see a blocked cell.', 'Not clearing a found word. The same word is reported again from another path.', 'Looking for a stored word only at the start of the next call, after the tests for the grid and for a used cell. A word that ends on a cell with no free neighbour is then never reported.'],
+  follow: 'A common follow-up is more pruning: after a word is found, delete trie nodes that have no word and no children left. The search gets faster as words are found.',
 });
 DSA.problem({
   num: 1268, anim: 'suggest',
@@ -100,13 +100,13 @@ DSA.problem({
   ask: 'You get a list of product names and a search word. After each typed letter of the search word, suggest at most three products that start with the text typed so far. Choose the three smallest in dictionary order.',
   signals: ['Words must be listed by a prefix that grows one letter at a time.', 'Only the first few matches in sorted order are wanted.'],
   hints: ['After one more typed letter, the matches are a part of the earlier matches. Which structure moves one step per letter?', 'In a trie, the node for the typed text has every matching product below it. Typing a letter moves one level down.', 'Build a trie of the products. For each typed letter, step to that child. From there run a DFS that visits children in letter order and stops after three words. If the child is missing, all later lists are empty.'],
-  idea: 'All products with a given prefix sit below one trie node. A DFS that takes children in letter order meets those words in dictionary order. So the first three words it meets are exactly the three smallest matches.',
+  idea: 'All products with a given prefix end at one trie node or below it. The DFS first saves the word of a node, because a shorter name comes before the longer ones that start with it. Then it takes the children in letter order. So it meets the words in dictionary order, and the first three are the three smallest matches.',
   steps: ['Insert every product into a trie.', 'Start with node = root.', 'For each letter of the search word, move node to the child for that letter. A missing child makes node empty for good.', 'If node exists, collect up to three words below it with a DFS in letter order. Otherwise add an empty list.', 'Return the list of lists.'],
   key: 'All products with the same beginning are under one trie node.',
   recap: ['Put all products in a trie: letter by letter.', 'Type one letter: go down to that child.', 'Collect the first three words below: visit the children in letter order.', 'Child is missing: this letter and all later ones get an empty list.'],
-  cx: 'O(total letters) time and space to build the trie, one node per letter at most. Each typed letter costs one step down plus a short DFS that stops at three words.',
-  traps: ['Visiting children in insertion order. The suggestions are then not in dictionary order.', 'Not stopping the DFS at three words. It then walks the whole subtree for every letter.', 'Continuing from the root after a missing child. Once the walk breaks, every later list must be empty.'],
-  follow: 'Say the simpler way too: sort the products and keep two pointers, or binary search for the prefix. The three suggestions are the next three sorted names that match. It costs O(n log n) and needs no trie.',
+  cx: 'O(total letters) time: building the trie takes one step per letter of the products. After that, each typed letter costs one step down and a DFS that visits at most the letters of three products. O(total letters) space: at most one node per letter.',
+  traps: ['Visiting children in insertion order. The suggestions are then not in dictionary order.', 'Not stopping the DFS at three words. The lists get too long, and the DFS walks the whole subtree for every letter.', 'Continuing from the root after a missing child. Once the walk breaks, every later list must be empty.'],
+  follow: 'Say the simpler way too: sort the products. After each letter, two pointers or a binary search find the first name that still fits. Suggest it and the next two names, as long as they fit. Sorting n names takes O(n log n) comparisons, and no trie is needed.',
 });
 
 // ---- Problems with their own code and animation.
@@ -134,7 +134,7 @@ DSA.problem({
   steps: ['addWord is the usual trie insert: create missing children and set the end mark on the last node.', 'search calls dfs with index 0 and the root.', 'If the index is at the end of the word, return whether the node has the end mark.', 'If the character is a letter, return false when that child is missing. Otherwise continue in that child with the next index.', 'If the character is a dot, call dfs for every child. Return true as soon as one call returns true.', 'If no child worked, return false.'],
   key: 'A normal trie, but a dot tries every child.',
   recap: ['Add a word: walk letter by letter, make missing nodes, mark the end.', 'Search a letter: go to that child. If it is missing, return false.', 'Search a dot: try all children. One success is enough.', 'End of the word: true only if the node has the end mark.'],
-  cx: 'O(L) time for addWord and for a search without dots, with L letters. With d dots a search can take 26^d times as long, because each dot may try 26 children. O(total letters added) space: at most one node per letter.',
+  cx: 'O(L) time: addWord and a search without dots take one step for each of the L letters. Each dot may try 26 children, so a search with many dots can visit the whole trie. O(total letters added) space: at most one node per letter.',
   traps: ['Returning true when the index reaches the end without checking the end mark. Then ".a" wrongly returns true when only "bad" is stored, because "ba" is a prefix of it.', 'Stopping at the first child that fails at a dot. You must try the other children before returning false.', 'Going on without checking that the child exists. A search for "pad" then reads a letter of a missing node, and the code throws an error.'],
   follow: 'They may ask for a design without a trie. Keep one set of words for each length. A search without dots is one set lookup. A search with dots compares the pattern with every word of that length, which is slow when many words share a length.',
   fn: 'WordDictionary',
@@ -258,9 +258,9 @@ DSA.problem({
   steps: ['Insert every root into a trie and set an end mark on its last node.', 'Split the sentence into words.', 'For each word, start at the root and step to the child for each letter.', 'If the child is missing, the word stays as it is.', 'If the node has an end mark, replace the word with the letters read so far.', 'Join the words with single spaces.'],
   key: 'Walk each word through a trie of roots and stop at the first end mark.',
   recap: ['Put all roots in a trie: mark where each one ends.', 'Walk each word of the sentence: letter by letter.', 'End mark reached: replace the word with these letters. It is the shortest root.', 'Letter is missing in the trie: keep the word as it is.'],
-  cx: 'O(R + S) time for R letters in all roots and S letters in the sentence: each letter is read a fixed number of times. O(R) space for the trie.',
-  traps: ['Walking to the end of the word and taking the last end mark. That gives the longest root, not the shortest.', 'Checking the end mark before stepping to the child, but still cutting the word at i + 1. The check is then one node behind, and the result has one letter too many.', 'Forgetting the case where the word ends inside the trie. The word is then shorter than every root on its path and stays unchanged.'],
-  follow: 'Without a trie: put the roots in a set and test each prefix of a word, shortest first. It is shorter to write but builds a new string for every prefix, so it costs O(L²) per word.',
+  cx: 'O(R + S) time: each of the R letters in the roots and the S letters in the sentence is read a fixed number of times. O(R) space: the trie has at most one node per letter of the roots.',
+  traps: ['Walking to the end of the word and taking the last end mark. That gives the longest root, not the shortest.', 'Checking the end mark before stepping to the child, but still cutting the word at i + 1. The check is then one node behind, and the result has one letter too many.', 'No return after the loop. A word that ends inside the trie then gives undefined, and it disappears from the sentence.'],
+  follow: 'Without a trie: put the roots in a set and test each prefix of a word, shortest first. It is shorter to write, but every lookup reads its prefix from the first letter again. So a word of L letters can cost O(L²).',
   fn: 'replaceWords',
   code: [
     'function replaceWords(dictionary, sentence) {',
@@ -307,10 +307,10 @@ DSA.problem({
         const c = word[i], pre = word.slice(0, i + 1), nx = nodes[node].kids[c], vars = [['word', word], ['i', i], ['read so far', pre]];
         if (nx === undefined) { out.push(word); done = true; s(12, `"${word}": no node for "${pre}", so no root starts like this. The word stays "${word}".`, show(path, true, wi), vars); break; }
         node = nx; path.push(nx);
-        const isEnd = nodes[nx].end, ask = asks < 4 ? { ask: { q: `"${word}": the walk reached the node for "${pre}". What happens now?`, right: isEnd ? `A root ends here: return "${pre}"` : 'No root ends here: go on with the word', wrong: [isEnd ? 'No root ends here: go on with the word' : `A root ends here: return "${pre}"`, 'The node is missing: keep the whole word'] } } : {};
+        const isEnd = nodes[nx].end, ask = asks < 4 && (isEnd || i < word.length - 1) ? { ask: { q: `"${word}": the walk reached the node for "${pre}". What does it do now?`, right: isEnd ? `A root ends here: return "${pre}"` : 'No root ends here: go on with the word', wrong: [isEnd ? 'No root ends here: go on with the word' : `A root ends here: return "${pre}"`, 'Give up here: keep the whole word'] } } : {};
         asks++;
         if (isEnd) { res = pre; out.push(res); done = true; s(13, `"${word}": the node for "${pre}" has an end mark. It is the first mark on the way, so "${pre}" is the shortest root.${pre === word ? ' The word is the root itself.' : ` Replace "${word}" with "${pre}".`}`, show(path.slice(), false, wi), vars, ask); }
-        else s(11, `"${word}": step to the node for "${pre}". It exists and has no end mark, so ${i === word.length - 1 ? 'the walk goes on, but no letter is left' : 'read the next letter'}.`, show(path.slice(), false, wi), vars, ask);
+        else s(11, `"${word}": step to the node for "${pre}". It exists and has no end mark, ${i === word.length - 1 ? 'and no letter is left' : 'so read the next letter'}.`, show(path.slice(), false, wi), vars, ask);
       }
       if (!done) { out.push(word); s(15, word === '' ? 'This word is empty, so it stays empty.' : `"${word}": all letters are read and no end mark was met. Every root on this path is longer, so the word stays.`, show(path.slice(), true, wi), [['word', word]]); }
     });
@@ -341,17 +341,17 @@ DSA.problem({
   ask: 'Given an array of non-negative whole numbers, return the largest value of a XOR b, where a and b are any two numbers of the array. They may be the same one, which gives 0.',
   signals: ['The words "maximum" and "XOR" together, for a pair of numbers.', 'Trying all pairs is too slow, but every number has only about 31 bits.'],
   hints: ['A high bit is worth more than all lower bits together. So which bit of the answer should be decided first?', 'The best partner for x differs from x in the highest bit, if any number allows that. Then in the next bit, and so on. Which structure tells you whether a number with given top bits exists?', 'Store each number as a path of bits in a trie, highest bit first. For each x, walk from the root. Take the opposite bit when that child exists, and set that bit in the result.'],
-  idea: 'A 1 in a higher place beats any pattern in the lower places. So the greedy choice is safe: take the opposite bit whenever some stored number allows it. The trie node holds exactly the numbers that agree with the choices made so far. Each walk gives the best partner for x.',
+  idea: 'A 1 in a higher place beats any pattern in the lower places. So the greedy choice is safe: take the opposite bit whenever some stored number allows it. The trie node holds exactly the numbers that agree with the choices made so far. So each walk gives the best partner for x among the numbers inserted so far. In every pair, the later number meets the earlier one, so no pair is missed.',
   steps: ['Count how many bits the largest number has.', 'For each number x, insert it into the trie from the highest bit to the lowest.', 'Then walk from the root with x again. At each bit, look for the child with the opposite bit.', 'If it exists, go there and set this bit in cur. Otherwise go to the child with the same bit.', 'After the last bit, cur is the best XOR of x with a number seen so far. Keep the largest cur.'],
   key: 'From the highest bit down, always try to take the opposite bit.',
   recap: ['Store each number in a trie: bit by bit, from the highest to the lowest.', 'For each number: walk the trie again and look for the opposite bit.', 'Opposite bit exists: go there. This bit of the answer is 1.', 'It does not exist: take the same bit. Keep the largest result over all numbers.'],
-  cx: 'O(n × B) time and space, where B is the number of bits, at most 31.',
-  traps: ['Starting from the lowest bit. High bits are worth more, so they must be decided first.', 'Storing numbers with different lengths. Every number must use the same count of bits, with zeros in front.', 'Querying before the trie holds any number. Inserting x before its own walk keeps every path complete.'],
-  follow: 'There is a version without a trie: build the answer bit by bit with a set of prefixes. For each bit, test whether two prefixes can XOR to the candidate. It has the same O(n × B) cost.',
+  cx: 'O(n × B) time: each of the n numbers is inserted and then walked, one step for each of its B bits, at most 31. O(n × B) space: each insert makes at most B new nodes.',
+  traps: ['Starting from the lowest bit. High bits are worth more, so they must be decided first. For [3, 5, 8] the result is then 11, not 13.', 'Storing numbers with different lengths. 3 is then 11 and 5 is 101, so bits of different value are compared. Every number needs the same count of bits, with zeros in front.', 'Walking with x before any number is inserted. The first walk then finds no child, and with two or more bits the code throws an error.', 'Writing Math.max(...nums) for the largest number. With 200,000 numbers, the call gets too many arguments, and Node throws an error.'],
+  follow: 'There is a version without a trie: build the answer bit by bit with a set of prefixes. For each bit, try a 1 there and test whether two prefixes XOR to this value. It also takes O(n × B) time, but only O(n) space, because it keeps one set at a time.',
   fn: 'findMaximumXOR',
   code: [
     'function findMaximumXOR(nums) {',
-    '  const bits = Math.max(...nums).toString(2).length;   // bits of the largest number',
+    '  const bits = nums.reduce((a, b) => Math.max(a, b)).toString(2).length;   // bits needed',
     '  const root = {};',
     '  let best = 0;',
     '  for (const x of nums) {',

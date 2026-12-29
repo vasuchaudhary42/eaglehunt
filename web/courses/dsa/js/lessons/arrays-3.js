@@ -218,7 +218,7 @@ DSA.lesson(1071, {
       name: 'Try every start', cx: ['O(n²)', 'O(n)'],
       say: 'The answer is a start of both strings. Try the longest start first. Repeat it, and check if it gives both strings.',
       code: ['function gcdOfStrings(str1, str2) {', '  for (let len = Math.min(str1.length, str2.length); len > 0; len--) {', '    const t = str1.slice(0, len);', '    const one = t.repeat(Math.floor(str1.length / len));', '    const two = t.repeat(Math.floor(str2.length / len));', '    if (one === str1 && two === str2) return t;', '  }', "  return '';", '}'],
-      slow: { steps: n => 2 * n * n, why: 'For each length, two texts of up to n letters are built. Most of these lengths cannot work at all, because letters are left over.' },
+      slow: { steps: n => 2 * n * n, why: 'For each length, two texts of up to n letters are built. Most of these lengths cannot work at all, because letters are left over. With 1000 letters it is still fast, but the work grows with n².' },
       learn: 'Only a length that divides both lengths can work.',
     },
     {

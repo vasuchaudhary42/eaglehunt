@@ -33,11 +33,11 @@ DSA.problem({
   signals: ['Buy and sell many times, with a rule about what you may do the day after an action.', 'What you may do today depends only on a small "state" you are in, not on the full history.'],
   hints: ['At the end of a day, what do you need to know about the past to decide tomorrow? It is very little.', 'There are three situations: you hold a share, you sold today, or you hold nothing and are free to buy. Keep the best profit for each.', 'Each day compute hold = max(hold, rest − price), sold = hold + price and rest = max(rest, sold), all from yesterday’s values. Return max(sold, rest).'],
   idea: 'Two histories that end in the same state have the same future choices. So only the best profit for each state matters. The cooldown is built into the states: a buy can only come from "rest", and "sold" must pass through "rest" first.',
-  steps: ['Start with hold = −∞, sold = 0 and rest = 0.', 'For each price, compute the new hold: keep holding, or buy from rest.', 'Compute the new sold: yesterday’s hold plus the price.', 'Compute the new rest: yesterday’s rest or yesterday’s sold.', 'Replace all three values at once.', 'Return the larger of sold and rest.'],
+  steps: ['Start with hold = −∞, sold = 0 and rest = 0.', 'For each price, compute the new hold: the better of keep holding, or buy from rest.', 'Compute the new sold: yesterday’s hold plus the price.', 'Compute the new rest: the larger of yesterday’s rest and yesterday’s sold.', 'Replace all three values at once.', 'Return the larger of sold and rest.'],
   key: 'Each day you are in one of three states: holding a share, just sold, or resting.',
   recap: ['Holding: you held before, or you buy today after a rest.', 'Just sold: you held yesterday and sell at today’s price.', 'Resting: you rested before, or you sold yesterday.', 'Update all three from the old values: at the end, return the larger of sold and resting.'],
   cx: 'O(n) time: three small updates for each day. O(1) space: only the three values of yesterday are kept.',
-  traps: ['Letting rest read the new value of sold. The money is then free one day too early, and the waiting day is lost: 1, 2, 3, 0, 2 gives 4, not 3.', 'Buying from "sold" instead of "rest". That skips the cooldown day.', 'Starting hold at 0. You cannot hold a share before the first day, so it must be −∞.', 'Returning hold. The best answer never ends with an unsold share.'],
+  traps: ['Letting rest read the new value of sold. The money is then free one day too early, and the waiting day is lost: 1, 2, 3, 0, 2 gives 4, not 3.', 'Buying with the larger of sold and rest. That spends yesterday’s sale on the waiting day, and 1, 2, 3, 0, 2 gives 4 again.', 'Starting hold at 0. You cannot hold a share before the first day, so it must be −∞.', 'Returning only sold. When the best sale was on an earlier day, its money is in rest: 1, 3, 2 gives 1, not 2.'],
   follow: 'With a fee and no cooldown (714) two states are enough: cash and hold. With at most k trades (188) each state also counts the trades.',
 });
 
@@ -64,12 +64,12 @@ DSA.problem({
   signals: ['A stock problem with a limit on the number of trades.', 'The state is small: how many trades you have used, and whether you hold a share now.'],
   hints: ['With one trade you track the cheapest buy so far. What extra thing must you know when a second trade is allowed?', 'For each trade number j keep two values: the best cash while holding share j, and the best cash after selling it. Share j is bought with the cash left after sale j − 1.', 'For each price p and each j from 1 to k: buy[j] = max(buy[j], sell[j − 1] − p), then sell[j] = max(sell[j], buy[j] + p). Return sell[k].'],
   idea: 'Only two facts about the past matter: how many trades are used, and whether a share is held. For each such state we keep the best cash so far. A new price can only keep a state as it is, or move one step along the chain: sale j − 1, buy j, sale j.',
-  steps: ['Make buy[0..k] filled with −∞ and sell[0..k] filled with 0.', 'For each price p, go through j = 1 to k.', 'buy[j] is the better of: keep it, or buy now with the cash after sale j − 1.', 'sell[j] is the better of: keep it, or sell share j now.', 'Return sell[k].'],
-  key: 'Same as with two trades, but with k pairs of buy and sell.',
+  steps: ['Make buy[0..k] filled with −∞ and sell[0..k] filled with 0.', 'For each price p, go through j = 1 to k.', 'buy[j] is the better of: keep it, or buy now with the cash after sale j − 1.', 'sell[j] is the better of: keep it, or sell share j now.', 'Return sell[k]. It covers fewer trades too, because a trade within one day adds 0.'],
+  key: 'Keep two numbers for each trade: the money after its buy and after its sale. Each buy is paid from the sale before it.',
   recap: ['Keep two lists: the most money after each buy and after each sell.', 'For each price: go through the trades from 1 to k.', 'Buy number j: money after sale j − 1, minus the price.', 'Sell number j: money after buy j, plus the price. Return the last sale.'],
-  cx: 'O(n · k) time: each price updates every trade number. O(k) space: one buy value and one sell value for each trade.',
-  traps: ['Starting buy at 0. Holding a share before any day is impossible, so it must be −∞.', 'Reading buy[j − 1] instead of sell[j − 1] when buying. Share j is paid for with the cash after sale j − 1.', 'Returning the largest value of buy. A share you still hold has cost money and earned nothing.', 'Thinking sell[k] means exactly k trades. Buying and selling on the same day adds 0, so it means at most k.'],
-  follow: 'When k is at least n / 2 the limit never matters. Then add up every rise from one day to the next in O(n). With k = 2 this is problem 123.',
+  cx: 'O(n · k) time: each of the n prices updates all k trade numbers. O(k) space: one buy value and one sell value for each trade.',
+  traps: ['Starting buy at 0. Holding a share before any day is impossible, so it must be −∞.', 'Reading buy[j − 1] instead of sell[j − 1] when buying. buy[0] is −∞, so no share is ever bought, and the answer is always 0.', 'Adding up the k largest daily rises. A trade can last many days: for k = 1 and prices 1, 2, 3 this gives 1, not 2.'],
+  follow: 'With n days, a limit k of n / 2 or more never matters, because a useful trade needs two days of its own. Then add up every rise from one day to the next in O(n). With k = 2 this is problem 123.',
   fn: 'maxProfit',
   code: [
     'function maxProfit(k, prices) {',
@@ -99,7 +99,7 @@ DSA.problem({
     ];
     s(3, `sell[j] is the best cash after j sales. It is 0 before any day. buy[j] is the best cash while holding share j. That is not possible yet, so it is −∞.`, show(-1, -1, -1), [['k', k]]);
     P.forEach((p, i) => {
-      s(4, `Day ${i}: the price is ${p}. Update every trade number from 1 to ${k}.`, show(i, -1, -1), [['p', p]]);
+      s(4, `Day ${i}: the price is ${p}. ${k === 1 ? 'Update trade number 1, the only one.' : `Update every trade number from 1 to ${k}.`}`, show(i, -1, -1), [['p', p]]);
       for (let j = 1; j <= k; j++) {
         const oldB = buy[j], cand = sell[j - 1] - p;
         buy[j] = Math.max(oldB, cand);
@@ -142,8 +142,8 @@ DSA.problem({
   steps: ['Build a = [1, …nums, 1]. The two 1s are borders that never burst.', 'dp[l][r] = best coins from bursting all balloons strictly between l and r. Neighbours give 0.', 'Fill by growing distance r − l, starting at 2.', 'For each range try every k between l and r as the last balloon.', 'Keep the best of dp[l][k] + a[l] · a[k] · a[r] + dp[k][r].', 'Return dp[0][last], where last is the final index of a. That range lies between the two added 1s.'],
   key: 'Ask which balloon bursts last. It splits the range into two separate parts.',
   recap: ['Add a 1 at both ends: these borders never burst.', 'Solve short ranges first: a range without balloons gives 0.', 'Try each balloon as the last one: it earns itself times the two borders.', 'Add the best of the left part and of the right part: keep the largest.'],
-  cx: 'O(n³) time: about n² ranges, and up to n choices of the last balloon in each. O(n²) space: one cell for each range.',
-  traps: ['Choosing the first balloon to burst in a range. The two sides then touch each other and are not separate.', 'Multiplying by a[k − 1] and a[k + 1]. When k bursts last, its neighbours are the borders a[l] and a[r].', 'Filling the table row by row. dp[l][k] and dp[k][r] are shorter ranges, so short ranges must be filled first.', 'Forgetting the two extra 1s, which makes the ends need special code.'],
+  cx: 'O(n³) time: n balloons give about n² / 2 ranges, with up to n choices of the last balloon in each. O(n²) space: one cell for each range.',
+  traps: ['Choosing the first balloon to burst in a range. The two sides then touch each other and are not separate.', 'Multiplying by a[k − 1] and a[k + 1]. When k bursts last, its neighbours are the borders a[l] and a[r].', 'Filling the table row by row from the top. dp[k][r] stands in a lower row and is still 0 then. For 3, 1, 5 the code returns 20, not 35.', 'Forgetting the two extra 1s. The first and the last balloon then act as borders and never burst: 3, 1, 5 gives 15, not 35.'],
   follow: 'A table over ranges also solves two relatives. In matrix chain multiplication you choose the last product. In Minimum Cost to Cut a Stick (1547) you choose the first cut. A top-down version with a memo table is also accepted.',
   fn: 'maxCoins',
   code: [
@@ -227,7 +227,7 @@ DSA.problem({
   key: 'Each day you either hold a share or you do not. Keep the best money for both.',
   recap: ['Start: 0 without a share. Holding is not possible yet, so it is minus infinity.', 'Without a share: stay, or sell today and pay the fee.', 'With a share: stay, or buy today.', 'At the end: return the money without a share.'],
   cx: 'O(n) time: two updates for each price. O(1) space: only cash and hold are kept.',
-  traps: ['Charging the fee on both the buy and the sale. One trade pays it once.', 'Taking every small rise, as in the problem without a fee. A rise smaller than the fee loses money.', 'Starting hold at 0 instead of −∞. That allows a sale without a share.', 'Returning hold. An unsold share has cost money, so cash is never worse.'],
+  traps: ['Charging the fee on both the buy and the sale. One trade pays it once.', 'Taking every small rise, as in the problem without a fee. A rise smaller than the fee loses money.', 'Starting hold at 0 instead of −∞. That allows a sale without a share.', 'Comparing the fee with each daily rise on its own. With prices 1, 2, 3, 4 and fee 2, no single rise pays. But holding from 1 to 4 earns 1.'],
   follow: 'Is it safe that hold uses the new cash from the same day? Yes. Selling and buying back on one day only loses the fee, so it never wins. A greedy version exists too, but the two states are easier to explain.',
   fn: 'maxProfit',
   code: [
@@ -290,12 +290,12 @@ DSA.problem({
   ask: 'A part of an array is one or more values that stand next to each other. Find the part with the largest sum and return that sum.',
   signals: ['The best sum of a contiguous part, with negative numbers present.', 'An O(n) answer is expected, so trying every start and end is too slow.'],
   hints: ['Look at the best part that ends exactly at index i. How is it related to the best part that ends at i − 1?', 'A part ending at i is either the value alone, or the best part ending at i − 1 with this value added. A negative running sum only hurts, so drop it.', 'Keep cur, the best sum ending here: cur = max(nums[i], cur + nums[i]). Keep best, the largest cur seen. Return best.'],
-  idea: 'Every part ends at some index. The best part ending at i has only two forms: nums[i] alone, or the best part ending at i − 1 plus nums[i]. So one number, cur, is enough to carry forward. The answer is the largest cur over all end indexes.',
+  idea: 'Every part ends at some index. A part ending at i is nums[i] alone, or a part ending at i − 1 plus nums[i]. Adding the same value keeps the order of sums, so only the best earlier part matters. One number, cur, is enough to carry forward. The answer is the largest cur over all end indexes.',
   steps: ['Set cur and best to the first value.', 'For each next value, set cur to the larger of the value alone and cur plus the value.', 'Set best to the larger of best and cur.', 'Return best.'],
   key: 'Go on with the old sum only if it helps. Otherwise start new here.',
   recap: ['Start with the first value: it is the current sum and the best sum.', 'Each next value: take the larger of "value alone" and "current sum plus value".', 'Keep the best current sum: that is the answer.'],
   cx: 'O(n) time: each value is added once. O(1) space: only cur and best are kept.',
-  traps: ['Starting best at 0. When every value is negative the answer is the largest single value, not 0.', 'Resetting cur to 0 when it turns negative and then forgetting to record best first.', 'Returning cur. cur is only the best sum that ends at the last index.'],
+  traps: ['Starting best at 0. When every value is negative the answer is the largest single value, not 0.', 'Setting a negative cur to 0 before comparing it with best. For −3, −1 the code then returns 0, the sum of an empty part.', 'Returning cur. cur is only the best sum that ends at the last index.'],
   follow: 'To return the part itself, remember the index where cur last restarted, and copy it when best improves. A divide and conquer answer in O(n log n) is sometimes asked for as well.',
   fn: 'maxSubArray',
   code: [
@@ -365,7 +365,7 @@ DSA.problem({
   key: 'A negative number turns the smallest product into the largest, so keep both.',
   recap: ['Keep the largest and the smallest product that end here: start with the first value.', 'New value is negative: swap the two.', 'Update both: the value alone, or the value times the old product.', 'Keep the best largest product: that is the answer.'],
   cx: 'O(n) time: two products for each value. O(1) space: only hi, lo and best are kept.',
-  traps: ['Keeping only the largest product. A negative value later can make the smallest product the winner.', 'Computing the new hi and then using it for lo without a swap or a saved copy.', 'Starting best at 0 or 1. For a single negative value the answer is that value.', 'Cutting the array at every zero and then forgetting the zero itself. For −2, 0, −1 the best product is 0.'],
+  traps: ['Keeping only the largest product. A negative value later can make the smallest product the winner.', 'Without the swap: setting hi = max(x, hi · x, lo · x) and then using this new hi for lo. For −3, −2, −3 that gives 36, not 6. Save the old hi first.', 'Starting best at 0 or 1. For a single negative value the answer is that value.', 'Cutting the array at every zero and then forgetting the zero itself. For −2, 0, −1 the best product is 0.'],
   follow: 'A second way: take running products from the left and from the right, resetting to 1 after a zero. The answer is the largest value seen in either pass.',
   fn: 'maxProduct',
   code: [
@@ -410,7 +410,7 @@ DSA.problem({
       s(6, `${eh >= x ? `Extend: ${oh} × ${sg(x)} = ${eh} is at least ${x} alone.` : `Start again: ${x} alone beats ${oh} × ${sg(x)} = ${eh}.`} hi = ${hi}.`, show(i, 0), [['i', i], ['x', x], ['hi', hi], ['lo', lo], ['best', best]], q);
       const ol = lo, el = z(ol * x);
       lo = Math.min(x, el); Ll.push(lo);
-      s(7, `The smallest product ending here: ${el <= x ? `${ol} × ${sg(x)} = ${el}` : `${x} alone, not ${ol} × ${sg(x)} = ${el}`}. lo = ${lo}. A later negative value may need it.`, show(i, 1), [['i', i], ['x', x], ['hi', hi], ['lo', lo], ['best', best]]);
+      s(7, `The smallest product ending here: ${el <= x ? `${ol} × ${sg(x)} = ${el}` : `${x} alone, not ${ol} × ${sg(x)} = ${el}`}. lo = ${lo}.${i < a.length - 1 ? ' A later negative value may need it.' : ''}`, show(i, 1), [['i', i], ['x', x], ['hi', hi], ['lo', lo], ['best', best]]);
       const up = hi > best;
       best = Math.max(best, hi); Bt.push(best);
       s(8, up ? `hi = ${hi} is a new best.` : `hi = ${hi} does not beat best = ${best}. best stays.`, show(i, 2), [['i', i], ['hi', hi], ['lo', lo], ['best', best]]);

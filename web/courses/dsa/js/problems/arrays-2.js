@@ -30,8 +30,8 @@ DSA.problem({
   key: 'Send every value home: value 1 to place 0, value 2 to place 1, and so on.',
   recap: ['Ignore useless values: only 1 to n can matter in an array of n places.', 'Swap each value into its home: repeat until this place holds a value that cannot move.', 'Walk again: the first place with the wrong value gives the missing number.', 'Everything is home: the answer is n + 1.'],
   cx: 'O(n) time: each swap puts one value in its final home, so there are at most n swaps. O(1) extra space: the input array does the bookkeeping.',
-  traps: ['Using "if" in place of "while". The value that arrives by the swap also needs to go home.', 'Testing nums[i] !== i + 1 as the loop condition. With a repeat such as [1, 1], the swap changes nothing and the loop never ends.', 'Swapping without saving the home index first. Once nums[i] is overwritten, nums[i] − 1 points to another place.'],
-  follow: 'A second accepted way marks with signs. First replace every value outside 1 to n by n + 1. Then make nums[v − 1] negative for each v. The first index that still holds a positive number gives the answer.',
+  traps: ['Using "if" in place of "while". The value that arrives by the swap also needs to go home. [3, 4, −1, 1] then gives 1, not 2.', 'Testing nums[i] !== i + 1 as the loop condition. With a repeat such as [1, 1], the swap changes nothing and the loop never ends.', 'Writing nums[i] first in the swap and reading nums[i] − 1 again for the second place. It now points somewhere else, and [2, 1] loops forever. Save the home index first.'],
+  follow: 'A second accepted way marks with signs. First replace every value outside 1 to n by n + 1. Then read each value without its sign. If this v is at most n, make nums[v − 1] negative, if it is not negative yet. The first index i with a positive number gives i + 1. If there is none, the answer is n + 1.',
   fn: 'firstMissingPositive',
   code: [
     'function firstMissingPositive(nums) {',
@@ -102,13 +102,13 @@ DSA.problem({
   },
   ask: 'A grid holds live cells (1) and dead cells (0). Compute the next step inside the same grid, all cells at once. A live cell survives with 2 or 3 live neighbours out of eight. A dead cell is born with exactly 3.',
   signals: ['Every cell changes at the same moment, but you can only write one cell at a time.', 'The new value of a cell depends on the old values around it, and no second grid is allowed.'],
-  hints: ['If you write the new value at once, the next cell counts a wrong neighbour. What must a changed cell still remember?', 'A cell can hold more than 0 and 1. Pick two new numbers that mean "was alive, now dead" and "was dead, now alive".', 'Write 2 for a live cell that dies and 3 for a dead cell that is born. Count 1 and 2 as live neighbours. In a second pass, turn 2 into 0 and 3 into 1.'],
-  idea: 'Each cell stores its old state and its new state in one number. Counting reads only the old state, so the order of the writes does not matter. A second pass keeps only the new state.',
+  hints: ['If you write the new value at once, the next cell can count a wrong neighbour. What must a changed cell still remember?', 'A cell can hold more than 0 and 1. Pick two new numbers that mean "was alive, now dead" and "was dead, now alive".', 'Write 2 for a live cell that dies and 3 for a dead cell that is born. Count 1 and 2 as live neighbours. In a second pass, turn 2 into 0 and 3 into 1.'],
+  idea: 'The values 1 and 2 mean "alive before", and 1 and 3 mean "alive after". So one number keeps both states. Counting looks only for 1 and 2, so a cell that was already changed still counts correctly. After the last count nobody needs the old state, and a second pass keeps only the new one.',
   steps: ['For each cell, count the neighbours whose old state is alive: values 1 and 2.', 'A live cell with fewer than 2 or more than 3 live neighbours gets the mark 2.', 'A dead cell with exactly 3 live neighbours gets the mark 3.', 'Second pass: replace every value by its remainder after dividing by 2. So 2 becomes 0 and 3 becomes 1.'],
   key: 'Store the old and the new state in one number, so you can change the board while reading it.',
   recap: ['Count live neighbours: use the old state only. The values 1 and 2 were alive before.', 'A live cell that dies becomes 2: it has fewer than 2 or more than 3 live neighbours.', 'A dead cell that wakes up becomes 3: it has exactly 3 live neighbours.', 'Clean up in a second pass: 2 becomes 0 and 3 becomes 1.'],
   cx: 'O(rows × columns) time: each cell looks at 8 neighbours. O(1) extra space: the old and the new state share one number in the grid.',
-  traps: ['Writing 0 or 1 directly in the first pass. Later cells then count the new state of a neighbour.', 'Counting only the value 1 as alive. A cell marked 2 was alive in the old grid and must be counted.', 'Counting the cell itself, or reading a neighbour outside the grid.'],
+  traps: ['Writing 0 or 1 directly in the first pass. Later cells then count the new state of a neighbour.', 'Counting only the value 1 as alive. A cell marked 2 was alive in the old grid and must be counted.', 'Counting the cell itself. In [[1, 1]] each cell then counts 2 in place of 1, and both wrongly stay alive.', 'Reading a row above or below the grid. That row is undefined, so reading a cell of it crashes.'],
   follow: 'The real task returns nothing and only changes the grid; we return it here to check it. For an endless board, keep a set of live cells and look only at them and their neighbours.',
   fn: 'gameOfLife',
   code: [
@@ -190,13 +190,13 @@ DSA.problem({
   ask: 'Each kid has some candies, and you have a few extra ones. For each kid, say whether getting all the extra candies would give that kid the most candies. A tie for first place counts.',
   signals: ['Every item is compared with the largest value of the whole array.', 'The largest value does not change between questions, so find it once.'],
   hints: ['To decide for one kid, do you need to look at every other kid again?', 'A kid only has to reach the kid with the most candies. Everyone else is passed at the same time.', 'Find the largest pile in one pass. Then, for each kid, test whether their pile plus the extra candies reaches that largest pile.'],
-  idea: 'A kid is at the top exactly when their new total reaches the current largest pile. One running "largest so far" finds that pile in a single pass. After that, each kid is one comparison.',
+  idea: 'A kid who reaches the largest pile reaches every other pile too, because no pile is larger. A kid who stays below it is not at the top, because the owner of that pile has more. So one comparison decides for each kid. The largest pile is the same for all kids, so it is found once.',
   steps: ['Set most to the first pile.', 'Walk the other piles. A pile bigger than most becomes the new most.', 'For each kid, push true if pile + extra ≥ most, otherwise false.'],
   key: 'A kid can be the top one only if their pile plus the extra reaches today’s biggest pile.',
   recap: ['Find the biggest pile: one walk over the array.', 'Add the extra candies to each kid: compare the sum with the biggest pile.', 'Write true or false: equal to the biggest also counts as true.'],
   cx: 'O(n) time: one walk finds the largest pile, a second one answers for each kid. O(1) extra space besides the answer: one number.',
-  traps: ['Using > in the final test. A tie with the largest pile also counts.', 'Finding the largest pile again for every kid. That makes it O(n²).', 'Adding the extra candies to the largest pile too. The other kids keep what they have.'],
-  follow: 'The same habit solves "best so far" tasks in one pass, such as the cheapest day to buy before each day in 121.',
+  traps: ['Using > in the final test. A tie with the largest pile also counts.', 'Raising the largest pile when a kid passes it. With piles 5 and 4 and 3 extra, kid 0 raises it to 8. Kid 1 reaches 7 and wrongly gets false.', 'Adding the extra candies to the largest pile too. With piles 2 and 3 and 1 extra, kid 0 would need 4 and wrongly gets false. The other kids keep what they have.'],
+  follow: 'Can one loop find the largest pile and answer at the same time? No, because the largest pile may come last. With piles 1 and 9 and 2 extra, kid 0 looks like the top until the 9 is read. In 121 each day needs only the earlier days, so there one loop is enough.',
   fn: 'kidsWithCandies',
   code: [
     'function kidsWithCandies(candies, extraCandies) {',
@@ -259,13 +259,13 @@ DSA.problem({
   ask: 'Write a string in a zigzag over a given number of rows: straight down, then up along a diagonal, then down again. Return the rows read one after another from top to bottom.',
   signals: ['Letters are spread over rows in a pattern that moves down and up.', 'The answer reads row by row, so only the row of each letter matters, not its column.'],
   hints: ['Do you need the real picture with its gaps? Ask what the answer keeps from it.', 'Only the row of each letter matters. Inside one row, letters keep the order in which they were read.', 'Keep one string per row, a current row and a direction. Add each letter to the current row. Flip the direction at the top row and at the bottom row.'],
-  idea: 'Reading a row from left to right meets its letters in the order they were written. So each row is a list that only grows at its end. The row index moves like a ball between the top and the bottom.',
+  idea: 'The writing never moves to the left. So a later letter of a row always stands to the right of the earlier ones, and each row only grows at its end. The gaps are not part of the answer, so columns are not needed. The row index moves like a ball between the top and the bottom.',
   steps: ['If there is one row, or at least as many rows as letters, return the string unchanged.', 'Make one empty string per row. Start at row 0, moving down.', 'Add each letter to the current row.', 'At the top row set the step to +1, at the bottom row to −1. Then move the row by the step.', 'Join the rows from top to bottom.'],
   key: 'Send the letters down and up the rows like a bouncing ball, then read row by row.',
   recap: ['Make one empty string per row: with only one row, return the text unchanged.', 'Add each letter to the current row: then move one row in the current direction.', 'Turn around at the edges: go down from the top row and up from the bottom row.', 'Join the rows: from top to bottom.'],
   cx: 'O(n) time: each letter is added to one row. O(n) space: together the rows hold every letter once.',
-  traps: ['With one row, the top is also the bottom. The step then pushes the row index outside, so return early.', 'Writing step = −step at both ends while the step starts at +1. The flip at row 0 sends the first move to row −1. Set the step as shown, or start it at −1.', 'Building a full grid with spaces. It works but wastes time and memory.'],
-  follow: 'Without the row strings: the pattern repeats every 2 × rows − 2 letters. For each row, jump through the string with that period and read its letters directly.',
+  traps: ['Leaving out the test for one row. Row 0 is then the top and the bottom at once. The step goes to row 1, and "AB" gives "AundefinedB".', 'Writing step = −step at both ends while the step starts at +1. The flip at row 0 sends the first move to row −1, and "ABC" in 2 rows gives only "A". Set the step as shown, or start it at −1.', 'Testing r === numRows for the bottom row. The last row is numRows − 1, so the turn comes one row too late. "ABC" in 2 rows gives "ABundefinedC".'],
+  follow: 'Without the row strings: the pattern repeats every 2 × rows − 2 letters, called one period. The top and the bottom row have one letter in each period. A middle row has two: one on the way down and one on the way up. Jump from period to period and read them directly.',
   fn: 'convert',
   code: [
     'function convert(s, numRows) {',
@@ -316,8 +316,8 @@ DSA.problem({
       s(6, `Add "${ch}" to row ${r}. That row is now "${rows[r]}".`, show(i, i + 1), [['ch', ch], ['r', r], ['step', step]]);
       if (r === 0) step = 1; else if (r === nr - 1) step = -1;
       r += step;
-      // Ask at the two ends only: that is where the direction is decided.
-      const ask = asks++ < 4 ? { ask: { q: `"${ch}" went to row ${was}, the ${was === 0 ? 'top' : 'bottom'} row. Which row comes next?`, right: 'Row ' + r, wrong: [...new Set([was, was === 0 ? nr - 1 : 0])].filter(x => x !== r).map(x => 'Row ' + x) } } : {};
+      // Ask at the two ends only: that is where the direction is decided. The first frame already told the way from the first letter.
+      const ask = i > 0 && asks++ < 4 ? { ask: { q: `"${ch}" went to row ${was}, the ${was === 0 ? 'top' : 'bottom'} row. Which row comes next?`, right: 'Row ' + r, wrong: [...new Set([was, was === 0 ? nr - 1 : 0])].filter(x => x !== r).map(x => 'Row ' + x) } } : {};
       s(9, was === 0 ? `"${ch}" stands in the top row, so step = 1${oldStep === 1 ? '' : ': the direction flips'}. Move down to row ${r}.` : `"${ch}" stands in row ${was}, the bottom, so step = −1: the direction flips. Move up to row ${r}.`, show(i, i + 1), [['r', r], ['step', step]], ask);
     }
     const res = rows.join('');
@@ -352,9 +352,9 @@ DSA.problem({
   steps: ['Use the first string as the reference.', 'For each position i of it, look at position i of every other string.', 'If one differs or is already finished, return the first i letters of the reference.', 'If no position fails, the whole first string is the prefix.'],
   key: 'Compare all strings one position at a time and stop at the first difference.',
   recap: ['Take the first string as the guide: the prefix can never be longer than it.', 'Check one position in all strings: they must all have the same letter there.', 'First difference, or one string ends: return the letters before this position.', 'No difference at all: the whole first string is the answer.'],
-  cx: 'O(total letters) time in the worst case: each letter of the other strings is read at most once. O(1) extra space: two counters.',
-  traps: ['Reading past the end of a shorter string. In JavaScript that gives undefined, which counts as different; in other languages check the length first.', 'Returning one letter too many. When column i fails, only the first i letters are shared, so the cut ends before index i.', 'Forgetting that a list with one string returns that string.'],
-  follow: 'Another way: sort the strings and compare only the first and the last one. It is shorter to write, but sorting costs more time.',
+  cx: 'O(total letters) time in the worst case: each letter of the other strings is read at most once. O(1) extra space: two counters, besides the answer.',
+  traps: ['Leaving with break in place of return. break ends only the inner loop, so the walk goes on, and "ab" and "ac" give "ab".', 'Returning one letter too many. When column i fails, only the first i letters are shared, so the cut ends before index i.', 'Shortening a prefix until every string includes it. "cab" includes "ab" but does not start with it. The shared text must stand at the start.'],
+  follow: 'Another way: sort the strings and compare only the first and the last one. In sorted order, every string between them also starts with what these two share. It is shorter to write, but sorting costs more time.',
   fn: 'longestCommonPrefix',
   code: [
     'function longestCommonPrefix(strs) {',

@@ -167,7 +167,7 @@ DSA.lesson(1768, {
       note: 'While word1 has letters, word2 never gets its turn. So both words must be asked in every round, with two separate ifs.', panels: [zip('with else: one letter in each round', 'ab', ['', '', 'x', 'y'], 3), answer('abxy')] },
   ],
   parts: [
-    { name: 'Set up', lines: [2, 3], what: 'An empty list for the letters, and one pointer for each word.', why: 'The words can have different lengths, so each one needs its own pointer.' },
+    { name: 'Set up', lines: [2, 3], what: 'An empty list for the letters, and one pointer for each word.', why: 'The words can have different lengths. With its own pointer, each word stops at its own end.' },
     { name: 'How long', lines: [4, 4], what: 'Go on while one of the words has a letter left.', why: 'With "or", the loop also covers the rest of the longer word.' },
     { name: 'word1 gives', lines: [5, 5], what: 'If word1 has a letter left, add it and move i.', why: 'It stands first because the result starts with word1.' },
     { name: 'word2 gives', lines: [6, 7], what: 'Ask word2 in the same way, in the same round.', why: 'word1 may have given a letter already. That does not change the turn of word2.' },

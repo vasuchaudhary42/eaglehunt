@@ -27,13 +27,13 @@ DSA.problem({
   ask: 'Each number is how many times one paper was cited. Find the largest h such that at least h papers have h or more citations each.',
   signals: ['The answer depends on how many values are at least some size, not on their positions.', 'The order of the input does not matter, so you are free to sort it.'],
   hints: ['The order of the papers does not matter. Which order would make "how many papers have at least this many citations" easy to read?', 'Sort from most cited to least cited. Then the paper at place k, counting from 1, tells you something about the first k papers.', 'After that sort, walk from the left. While the paper at place h + 1 has at least h + 1 citations, add 1 to h. Stop at the first paper that fails.'],
-  idea: 'After sorting from most cited to least, the first k papers are the k best ones. If the paper at place k has at least k citations, all k of them do. The values never rise while k grows, so once the test fails it never passes again.',
+  idea: 'After sorting from most cited to least, the first k papers are the k best ones. If the paper at place k has at least k citations, all k of them do. If it has fewer, less than k papers reach k citations, so h = k is not possible. The values never rise while k grows, so once the test fails it never passes again.',
   steps: ['Sort the citations from largest to smallest.', 'Start with h = 0.', 'While index h is inside the array and its value is at least h + 1, add 1 to h.', 'Return h.'],
   key: 'Sort from most to least cited. Count while the paper still has as many citations as its place.',
   recap: ['Sort: the most cited paper comes first.', 'Walk with a place number: paper 1, paper 2, paper 3.', 'Citations are at least the place number: h grows by 1.', 'First paper that fails: stop. The later ones have even fewer citations.'],
-  cx: 'O(n log n) time for the sort; the scan after it is only O(n). O(1) extra space besides the sort: h is a single number.',
-  traps: ['Comparing with h instead of h + 1. Index h is paper number h + 1, so it needs h + 1 citations.', 'Calling sort with no comparator. JavaScript then sorts numbers as text, and 10 comes before 9.', 'Returning a citation count. The answer is a number of papers.'],
-  follow: 'They ask for O(n): count papers per citation number, with every count above n placed in bucket n. Then walk from n down and add the counts. If the input is already sorted (275), use binary search.',
+  cx: 'O(n log n) time: the sort costs most, and the scan after it is only O(n). O(1) space besides the sort: h is a single number.',
+  traps: ['Comparing with h instead of h + 1. Index h is paper number h + 1, so it needs h + 1 citations. With h, the input [0] gives 1.', 'Writing sort().reverse() with no comparator. JavaScript compares numbers as text, so 3 stands before 10. Then [3, 10, 10, 10] gives 4, not 3.', 'Returning the citations of the last paper that passed. For [10, 8, 9] that is 8, but the answer is the number of papers, 3.'],
+  follow: 'They ask for O(n): count papers per citation number, with every count above n placed in bucket n. Then walk from n down and add the counts. Stop at the first h where the sum is at least h. If the input is already sorted (275), use binary search.',
 });
 DSA.problem({
   num: 179, anim: 'largestnum',
@@ -55,13 +55,13 @@ DSA.problem({
   ask: 'Arrange a list of non-negative whole numbers so that, written one after another, they form the largest possible number. Return it as a string.',
   signals: ['You must put items in the best order, and the usual "bigger first" rule gives a wrong answer.', 'The result is built by joining the items, so only the order between two neighbours matters.'],
   hints: ['Sorting from largest to smallest fails for 3 and 30. Which of the two should come first, and how can you tell?', 'For two numbers there are only two ways to join them. Write both and see which text is larger.', 'Turn the numbers into strings. Sort so that a comes before b when a + b is larger than b + a. Join the result. If it starts with 0, return "0".'],
-  idea: 'For two neighbours, the better order is the one whose joined text is larger. This rule is consistent: if a goes before b and b goes before c, then a goes before c. So sorting with it gives an order in which no swap of neighbours can help. Every other order still has two neighbours whose swap makes the text larger or keeps it equal.',
+  idea: 'For two neighbours, the better order is the one whose joined text is larger. The rule never goes in a circle. It gives the same order as repeating each number until all are equally long, and comparing those: 34, 33, 30 for 34, 3, 30. So sorting with it gives an order in which no swap of neighbours can help. Every other order still has two neighbours whose swap makes the text larger or keeps it equal.',
   steps: ['Turn every number into a string.', 'Sort with a comparator: a goes first when a + b is larger than b + a.', 'Join the strings.', 'If the first character is 0, all numbers were 0, so return "0".'],
   key: 'Join two numbers both ways and put the one first that makes the larger text.',
   recap: ['Turn the numbers into text: joining is then easy.', 'Sort with this rule: a comes before b if "ab" is larger than "ba".', 'Join everything: from first to last.', 'Starts with 0: all numbers were 0, so return "0".'],
-  cx: 'O(n log n) time for the sort: each comparison joins two short strings. O(n) space, because every number is kept as text.',
-  traps: ['Sorting by numeric value or by plain text order, largest first. Both put 30 before 3, but 330 is larger than 303.', 'Returning "00" when the input is all zeroes. The answer must be "0".', 'A comparator that returns only true or false. sort needs a negative number, zero or a positive number.'],
-  follow: 'They ask why the comparator is safe. The short answer: it is transitive, so the sort cannot be confused. Both joined strings have the same length, so comparing them as text is the same as comparing them as numbers.',
+  cx: 'O(n log n) time: the sort makes that many comparisons, and each one joins two short strings. O(n) space: every number is kept as text.',
+  traps: ['Sorting by numeric value or by plain text order, largest first. Both put 30 before 3, but 330 is larger than 303.', 'Returning "00" when the input is all zeroes. The answer must be "0".', 'A comparator that returns only true or false. sort needs a negative number, zero or a positive number. In Node, true and false leave the order as it was.'],
+  follow: 'They ask why the comparator is safe. It is transitive: if a goes before b and b before c, then a goes before c. The repeated numbers show why. Both joined strings have the same length, so comparing them as text is the same as comparing them as numbers.',
 });
 DSA.problem({
   num: 912, anim: 'msort',
@@ -87,9 +87,9 @@ DSA.problem({
   steps: ['Set the run width w to 1.', 'For each pair of neighbouring runs of width w, merge them.', 'To merge: copy both runs, then write back the smaller front value each time.', 'When one copy is used up, write back the rest of the other.', 'Double w and repeat while w is smaller than n.'],
   key: 'Merge small sorted runs into bigger sorted runs until one run is left.',
   recap: ['Start with runs of 1 value: one value is always sorted.', 'Merge neighbours: take the smaller front value of the two runs each time.', 'Double the run size: repeat until one run covers the whole array.'],
-  cx: 'O(n log n) time in every case: about log n passes, each over n values. O(n) extra space, because each merge copies its two runs.',
-  traps: ['Taking from the right run when the two fronts are equal. The sort still works but is no longer stable.', 'Forgetting to copy the rest of a run after the other one is used up.', 'Letting the last run go past the end of the array. slice in JavaScript forgives this, but a copy by index reads outside the array. Cut the end at n.'],
-  follow: 'They ask why not quicksort: a bad pivot makes it O(n²), and the tests include such inputs. The top-down version with recursion is equally good. Heap sort gives O(n log n) with O(1) extra space.',
+  cx: 'O(n log n) time: about log n passes over n values, whatever their order. O(n) space: each merge copies its two runs.',
+  traps: ['Forgetting to copy the rest of the left run. Its values were written over, so they are lost: [2, 1] becomes [1, 1].', 'Starting k at 0 and not at lo. Every merged pair is then written to the front of the array.', 'Stopping when w reaches half of the array. The last merge is then missing: [2, 1, 3, 0] ends as [1, 2, 0, 3].'],
+  follow: 'They ask why not quicksort: a bad pivot makes it O(n²), for example the first value as pivot in a sorted array. The top-down version with recursion is equally good. Heap sort gives O(n log n) with O(1) extra space.',
 });
 
 // ---- Problems with their own code and animation.
@@ -100,7 +100,7 @@ DSA.problem({
       'You get an array of whole numbers called nums, in any order. Imagine that its values are sorted from small to large. Look at each two values that stand next to each other in that sorted order.',
       'Return the largest difference between two such neighbours.',
       ['Neighbours are meant in the sorted order, not in the array you get.', 'Equal values are neighbours too. Their difference is 0.', 'If there are fewer than two values, return 0.'],
-      'Your method must take O(n) time and O(n) extra space. A normal sort with O(n log n) time is too slow here.',
+      'Your method must take O(n) time and O(n) extra space. A normal sort takes O(n log n) time, so it does not keep this rule.',
     ],
     input: [['nums', 'number[]', 'the values, in any order; a value may repeat']],
     output: ['number', 'the largest difference between two neighbours in sorted order'],
@@ -116,12 +116,12 @@ DSA.problem({
   signals: ['A question about sorted order, but sorting is not allowed because the time must be O(n).', 'Only the largest gap is wanted, not the sorted array itself.'],
   hints: ['There are n values between the smallest and the largest. Can all the gaps between neighbours be small at the same time?', 'The n − 1 gaps add up to largest minus smallest, so the biggest gap is at least the average gap. Two values closer than that can never be the answer.', 'Make buckets no wider than the average gap. Keep only the smallest and largest value of each bucket. The answer is a gap from the largest of one bucket to the smallest of the next bucket that has values.'],
   idea: 'The largest gap is at least the average gap, (hi − lo) / (n − 1). Buckets are no wider than that, and two values in one bucket differ by less than the width. So they are too close to be the answer. A width raised to 1 is safe too, because such a bucket holds only equal values. The answer must lie between two buckets, and for that only each bucket’s smallest and largest value matter.',
-  steps: ['Find the smallest value lo and the largest value hi. If they are equal, return 0.', 'Set the bucket width to (hi − lo) / (n − 1), rounded down, and at least 1.', 'Put each value x into bucket (x − lo) / width, rounded down. Keep only the smallest and largest value of each bucket.', 'Walk the buckets in order and skip the empty ones.', 'For each bucket with values, compare its smallest value minus the largest value of the bucket before. Keep the biggest result.'],
+  steps: ['With fewer than two values, return 0. Find the smallest value lo and the largest value hi. If they are equal, return 0.', 'Set the bucket width to (hi − lo) / (n − 1), rounded down, and at least 1.', 'Put each value x into bucket (x − lo) / width, rounded down. Keep only the smallest and largest value of each bucket.', 'Walk the buckets in order and skip the empty ones.', 'For each bucket with values, compare its smallest value minus the largest value of the bucket before. Keep the biggest result.'],
   key: 'With buckets no wider than the average gap, the biggest gap must lie between two buckets.',
   recap: ['Find the smallest and the largest value: equal means the answer is 0.', 'Make the buckets: the width is the average gap, rounded down, and at least 1.', 'Keep two values per bucket: only its smallest and its largest.', 'Compare neighbours: smallest of this bucket minus largest of the one before. Skip empty buckets.'],
   cx: 'O(n) time: each value goes straight into its bucket, then one walk reads the buckets. O(n) extra space, for at most about 2n buckets.',
-  traps: ['Looking for the gap inside one bucket. The answer is between buckets, so only min and max of each bucket are needed.', 'Not skipping empty buckets. The largest gap often jumps over one or more of them.', 'A bucket width of 0 when the values are close together. That divides by zero, so use at least 1.', 'Forgetting the cases with one value, or with all values equal.'],
-  follow: 'The other accepted answer is radix sort: sort by each digit with counting sort, then scan neighbours. That is O(n × digits). Say why buckets win here: the full sorted order is never needed.',
+  traps: ['Measuring max minus min of each bucket. The answer lies between buckets: for [3, 6, 9, 1] this gives 0, not 3.', 'Not skipping empty buckets. The largest gap often jumps over one or more of them.', 'A bucket width of 0 when the values are close together. For [1, 1, 2] the code then divides by zero and crashes, so use at least 1.'],
+  follow: 'The other accepted answer is radix sort: sort by each digit with counting sort, then scan neighbours. That is O(n × digits). Say why buckets fit: the full sorted order is never needed. In Node, Math.min(...nums) fails somewhat above 10⁵ values; use a loop there.',
   fn: 'maximumGap',
   code: [
     'function maximumGap(nums) {',
@@ -226,8 +226,8 @@ DSA.problem({
   key: 'The count of a character is its place in an array of buckets.',
   recap: ['Count every character: use a map.', 'Put each character in the bucket of its count: bucket 3 holds those that appear 3 times.', 'Read from the highest bucket down: write each character as many times as its count.'],
   cx: 'O(n) time: count n characters, visit n buckets, write n characters. O(n) extra space for the map, the buckets and the answer.',
-  traps: ['Treating "A" and "a" as the same character. They are different and are counted apart.', 'Writing each character once. It must be written as many times as it appears.', 'Sorting the characters of the string by count only. Different characters with the same count can then stay mixed, as in "abab".', 'Making only n buckets. A string of one repeated character needs bucket n.'],
-  follow: 'Sorting the map entries by count is also accepted: O(n + k log k) for k different characters. For "top k frequent" (347) the same buckets stop early after k items.',
+  traps: ['Treating "A" and "a" as the same character. They are different and are counted apart.', 'Writing each character once. It must be written as many times as it appears.', 'Sorting the characters of the string by count only. Different characters with the same count can then stay mixed, as in "abab".', 'Making only n buckets. The last index is then n − 1, but the walk starts at bucket n, so the code crashes.'],
+  follow: 'Sorting the map entries by count is also accepted: O(n + k log k) for k different characters. For the most frequent items (347) use the same buckets, and stop when you have as many as asked.',
   fn: 'frequencySort',
   code: [
     'function frequencySort(s) {',
@@ -268,7 +268,7 @@ DSA.problem({
       count.set(ch, (count.get(ch) || 0) + 1);
       if (n <= 12 || i === n - 1) s(3, count.get(ch) === 1 ? `"${shown(ch)}" at index ${i} is new: its count is 1.` : `"${shown(ch)}" at index ${i} was seen before: its count is now ${count.get(ch)}.`, [text(i, i), counts(ch)], [['ch', shown(ch)], ['count', count.get(ch)]]);
     });
-    s(5, `A count is at least 1 and at most ${n}, the length of s. So make buckets 0 to ${n}, one for each possible count. Bucket 0 is never used.`, [text(-1, n), counts(null), bk(-1, n)], [['n', n]]);
+    s(5, `A count is at least 1 and at most ${n}, the length of s. So make buckets 0 to ${n}: the bucket number is the count. Bucket 0 stays empty.`, [text(-1, n), counts(null), bk(-1, n)], [['n', n]]);
     [...count].forEach(([ch, f], i) => {
       const ask = i < 2 ? { ask: { q: `"${shown(ch)}" appears ${plural(f, 'time')}. Which bucket gets it?`, right: `Bucket ${f}`, wrong: [`Bucket ${f + 1}`, i > 0 ? `Bucket ${i}` === `Bucket ${f}` ? 'Bucket 0' : `Bucket ${i}` : 'Bucket 0'] } } : {};
       buckets[f].push(ch); placed = i + 1;

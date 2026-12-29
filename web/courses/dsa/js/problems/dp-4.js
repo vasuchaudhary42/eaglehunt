@@ -29,13 +29,13 @@ DSA.problem({
   ask: 'Each cell of a grid has a cost that is zero or more. Walk from the top-left cell to the bottom-right cell, moving only right or down. Return the smallest possible sum of the costs on the way.',
   signals: ['A grid where you may only move right or down.', 'They ask for the best total over all paths, and there are far too many paths to list.'],
   hints: ['Stand on any cell. From which cells could your last move have come?', 'Only from the cell above or the cell on the left. So the cheapest way to this cell uses the cheaper of those two.', 'Fill a table row by row. Each cell is its own cost plus the smaller of the table values above and on the left.'],
-  idea: 'Every path into a cell passes through the cell above or the cell on the left as its last step. If the best costs of those two are known, the best cost of this cell is known too. Filling row by row makes both ready in time.',
+  idea: 'Every path into a cell passes through the cell above or the cell on the left as its last step. Both ways then pay the same cost for this cell, so the cheaper of the two stays the cheaper one. Filling row by row makes both sums ready in time.',
   steps: ['Make a table dp of the same size as the grid.', 'The start cell costs its own value.', 'For every other cell, take the smaller of the value above and the value on the left. A missing neighbour counts as infinity.', 'Add the cell’s own cost and store the sum.', 'Return the bottom-right value.'],
   key: 'You enter a cell from above or from the left. Take the cheaper one.',
   recap: ['Start cell: its own cost.', 'Every other cell: its cost plus the smaller of above and left. Outside the grid does not count.', 'Return the bottom right cell: that is the answer.'],
-  cx: 'O(rows × columns) time and space: each cell compares two values once. One row of the table is enough, which gives O(columns) space.',
+  cx: 'O(rows × columns) time: each cell compares two values once. O(rows × columns) space: the table keeps one sum for each cell.',
   traps: ['Being greedy: always stepping to the cheaper next cell can miss a cheap region further away.', 'Treating a missing neighbour as 0 in the first row or first column. It must be infinity, or the edge cells get the wrong value.', 'Forgetting to add the cost of the start cell.'],
-  follow: 'They may ask for O(1) extra space: write the sums into the grid itself. They may also ask for the path: walk back from the end, each time to the cheaper of above and left.',
+  follow: 'One row of sums is enough, because each cell looks only one row up: O(columns) space. For O(1) extra space, write the sums into the grid itself. They may also ask for the path. Keep the whole table and walk back from the end, each time to the cheaper of above and left.',
 });
 
 // ---- Problems with their own code and animation.
@@ -62,10 +62,10 @@ DSA.problem({
   hints: ['How many paths end at a cell, if you know the number for the cell above and the cell on the left?', 'The two numbers add up, because every path arrives from exactly one of those two cells. What is the number for a rock?', 'Fill a table row by row. A rock gets 0. The start gets 1. Every other cell gets the value above plus the value on the left.'],
   idea: 'Each path into a cell makes its last step from above or from the left, never both. So the two counts add without counting a path twice. A rock holds 0, and that 0 flows into its neighbours and removes the blocked paths.',
   steps: ['Make a table dp of zeros with the size of the grid.', 'Visit the cells row by row, left to right.', 'A rock keeps 0.', 'The start cell gets 1, if it is not a rock.', 'Any other free cell gets the value above plus the value on the left. Outside the grid counts as 0.', 'Return the bottom-right value.'],
-  key: 'Same as Unique Paths, but a rock has 0 ways.',
+  key: 'Add the ways from above and from the left. A rock has 0 ways.',
   recap: ['Start cell: 1 way, if there is no rock.', 'Cell with a rock: 0 ways.', 'Every other cell: ways of the cell above plus ways of the cell on the left.', 'Return the bottom right cell: that is the answer.'],
-  cx: 'O(rows × columns) time and space: one addition for each cell. One row of the table is enough, which gives O(columns) space.',
-  traps: ['Filling the whole first row and first column with 1. After a rock on an edge, every later edge cell must be 0.', 'Forgetting that the start or the end itself can be a rock. The answer is 0 then.', 'Checking for the start cell before checking for a rock. Then a rock on the start cell gets 1, and the answer is not 0.'],
+  cx: 'O(rows × columns) time: one addition for each cell. O(rows × columns) space: the table keeps one count for each cell.',
+  traps: ['Filling the whole first row and first column with 1. After a rock on an edge, every later edge cell must be 0.', 'Giving the start cell its 1 before checking for a rock. The answer must be 0 when the start holds a rock, but the code then counts paths from it.', 'Using one row and only skipping a rock. dp[j] then still holds the count from the row above. It must be set to 0.'],
   follow: 'For O(columns) space, keep one row: dp[j] already holds the value from above, so add dp[j − 1] to it and set it to 0 on a rock.',
   fn: 'uniquePathsWithObstacles',
   code: [
@@ -126,7 +126,7 @@ DSA.problem({
     limits: ['1 ≤ triangle.length ≤ 200', 'Row i has exactly i + 1 numbers, for i from 0.', '−10 000 ≤ triangle[i][j] ≤ 10 000'],
     fits: d => d.triangle.length >= 1 && d.triangle.length <= 200 && d.triangle.every((r, i) => r.length === i + 1 && r.every(v => Number.isInteger(v) && Math.abs(v) <= 10000)),
     notes: [
-      'The best path takes 2, 3, 5 and 1, which gives 11.',
+      'The best path takes 2, 3, 5 and 1, which gives 11. Every other path gives 12 or more.',
       'The best path takes 1, 9 and 1, which gives 11. Going over the 2 leads to a 9 in the last row, for a sum of 12.',
       'The best path takes −1, 3 and −3, which gives −1. The best path over the 2 ends at −1 and gives 0.',
     ],
@@ -139,7 +139,7 @@ DSA.problem({
   key: 'Start at the bottom. Each cell adds the smaller of its two children.',
   recap: ['Copy the last row: these are the first sums.', 'Go up row by row: each cell is its own value plus the smaller child below.', 'One number is left at the top: that is the answer.'],
   cx: 'O(n²) time: a triangle with n rows has about n² / 2 cells, and each is used once. O(n) extra space for one row.',
-  traps: ['Being greedy from the top: taking the smaller child each time can miss a small number deeper down.', 'Going top-down with one row and looping j left to right. That overwrites a value the next cell still needs.', 'Forgetting that values can be negative, so you cannot stop early.'],
+  traps: ['Being greedy from the top: taking the smaller child each time can miss a small number deeper down.', 'Going top-down with one row and looping j left to right. That overwrites a value the next cell still needs. In that direction, go from right to left.', 'Stopping a path because its sum is already larger than the best one found. A negative number further down can still make it the smallest.'],
   follow: 'Why is going left to right safe here? dp[j] is written after reading dp[j] and dp[j + 1], and later cells only read larger indexes. For the path itself, remember which child each cell chose.',
   fn: 'minimumTotal',
   code: [
@@ -172,7 +172,7 @@ DSA.problem({
       const ask = asked < 3 && a !== b ? { ask: { q: `Cell ${fmt(t[i][j])} in row ${i} can step down to a path that costs ${fmt(a)} or one that costs ${fmt(b)}. What is its dp value?`, right: fmt(t[i][j] + m), wrong: others(fmt(t[i][j] + m), [fmt(t[i][j] + Math.max(a, b)), fmt(m), fmt(t[i][j] + a + b)]) } } : {};
       if (ask.ask) asked++;
       pickOf[i][j] = a <= b ? j : j + 1; dp[j] = t[i][j] + m;
-      s(6, `Row ${i}, j = ${j}: the children cost ${fmt(a)} and ${fmt(b)}. Take the smaller one: dp[${j}] = ${fmt(t[i][j])} + ${fmt(m)} = ${fmt(dp[j])}.${j === i && i > 0 ? ' Row ' + i + ' is done. dp[' + (i + 1) + '] is old and not used again.' : ''}`, show(i, j), [['i', i], ['j', j], ['dp[j]', fmt(dp[j])]], ask);
+      s(6, `Row ${i}, j = ${j}: the children cost ${fmt(a)} and ${fmt(b)}. ${a === b ? 'Both cost the same' : 'Take the smaller one'}: dp[${j}] = ${fmt(t[i][j])} + ${m < 0 ? `(${fmt(m)})` : m} = ${fmt(dp[j])}.${j === i && i > 0 ? ' Row ' + i + ' is done. dp[' + (i + 1) + '] is old and not used again.' : ''}`, show(i, j), [['i', i], ['j', j], ['dp[j]', fmt(dp[j])]], ask);
     }
     const path = [0]; for (let i = 0; i < n - 1; i++) path.push(pickOf[i][path[i]]);
     s(9, `dp[0] = ${fmt(dp[0])} is the smallest sum from the top. One such path: ${path.map((j, i) => fmt(t[i][j])).join(' → ')}.`, show(-1, -1, path), [['answer', fmt(dp[0])]], { end: true });
@@ -201,11 +201,11 @@ DSA.problem({
   ask: 'A grid holds the characters "0" and "1". Find the largest square that contains only "1" cells, and return its area.',
   signals: ['The largest square of equal cells in a grid.', 'The answer for a cell depends on its three neighbours above, on the left and on the diagonal.'],
   hints: ['Think of a square by its bottom-right corner. What is the largest square that ends at one given cell?', 'A square of side k ending here needs squares of side k − 1 ending above, on the left and on the diagonal.', 'For each "1" cell, store 1 plus the smallest of those three neighbour values. Cells in the first row or column store 1. Track the largest side.'],
-  idea: 'dp[i][j] is the side of the largest all-ones square whose bottom-right corner is (i, j). The three neighbour squares together cover everything except this corner. The smallest of them limits how far the new square can grow.',
+  idea: 'dp[i][j] is the side of the largest all-ones square whose bottom-right corner is (i, j). A square with side k + 1 contains squares with side k that end above, on the left and on the diagonal. If all three exist, they cover everything except this corner, and a 1 here completes the square. So the smallest neighbour decides.',
   steps: ['Make a table dp of zeros with the size of the grid.', 'Visit the cells row by row. A "0" cell keeps 0.', 'A "1" in the first row or first column gets 1.', 'Any other "1" gets 1 + the smallest of the values above, on the left and on the upper-left diagonal.', 'Keep the largest value seen as side. Return side × side.'],
   key: 'A square can grow only as far as the smallest of its three neighbour squares.',
   recap: ['For each cell: store the side of the largest square that ends here, at its bottom right corner.', 'Cell is 0: the side is 0.', 'Cell is 1: 1 plus the smallest of above, left and diagonal.', 'Return the largest side times itself: the question asks for the area.'],
-  cx: 'O(rows × columns) time: each cell looks at three neighbours. O(rows × columns) space for the table.',
+  cx: 'O(rows × columns) time: each cell looks at three neighbours. O(rows × columns) space: the table keeps one side for each cell.',
   traps: ['Returning the side and not the area.', 'Comparing with the number 1 when the cells are the characters "0" and "1".', 'Using only the cells above and on the left. Without the diagonal, an L shape of ones is counted as a square.'],
   follow: 'Two rows of dp are enough, or one row plus one saved diagonal value. A harder relative is 85 Maximal Rectangle, which uses a histogram and a stack per row.',
   fn: 'maximalSquare',
@@ -242,7 +242,7 @@ DSA.problem({
     for (let i = 0; i < rows; i++) for (let j = 0; j < cols; j++) {
       seen[i][j] = true;
       if (m[i][j] === '0') { s(7, `Cell (${i}, ${j}) is 0. No square of ones can end here, so dp stays 0.`, show(i, j), [['i', i], ['j', j], ['side', side]]); continue; }
-      if (i === 0 || j === 0) { dp[i][j] = 1; s(8, `Cell (${i}, ${j}) is 1 and lies on the ${i === 0 ? 'first row' : 'first column'}. Only the cell itself fits, so dp[${i}][${j}] = 1.`, show(i, j), [['i', i], ['j', j], ['side', side]]); }
+      if (i === 0 || j === 0) { dp[i][j] = 1; s(8, `Cell (${i}, ${j}) is 1 and lies in the ${i === 0 ? 'first row' : 'first column'}. Only the cell itself fits, so dp[${i}][${j}] = 1.`, show(i, j), [['i', i], ['j', j], ['side', side]]); }
       else {
         const up = dp[i - 1][j], left = dp[i][j - 1], diag = dp[i - 1][j - 1], mn = Math.min(up, left, diag);
         const ask = asked < 3 && (mn > 0 || (asked < 1 && (up || left || diag))) ? { ask: { q: `Cell (${i}, ${j}) is 1. The squares ending above, on the left and on the diagonal have sides ${up}, ${left} and ${diag}. What is dp[${i}][${j}]?`, right: String(1 + mn), wrong: others(1 + mn, [1 + Math.max(up, left, diag), mn, up + left + diag, 2 + mn]) } } : {};
@@ -282,9 +282,9 @@ DSA.problem({
   steps: ['Make a memo table of zeros. 0 means "not solved yet".', 'dfs for a cell: if the memo has a value, return it.', 'Otherwise start with best = 1, the cell alone.', 'For each of the four neighbours that is inside the grid and strictly larger, best = max of best and 1 + dfs of that neighbour.', 'Store best in the memo and return it.', 'Call dfs from every cell. The largest result is the answer.'],
   key: 'From a cell you can only go up, so solve each cell once and remember it.',
   recap: ['Start at any cell: the path has at least length 1.', 'Look at the larger neighbours: 1 plus the longest path from there.', 'Store the result of the cell: next time just read it.', 'Try every cell as the start: keep the longest.'],
-  cx: 'O(rows × columns) time and space. Each cell is solved once and looks at 4 neighbours.',
-  traps: ['DFS without a memo. The same cell is solved again and again, and the time becomes exponential.', 'Marking cells as visited, as in a normal grid DFS. Another path that needs a marked cell then skips it, and the answer gets too small. The strictly larger rule already stops a path from going back.', 'Allowing equal values. Then two equal neighbours call each other without end.'],
-  follow: 'Without recursion: sort the cells by value from large to small and fill the table in that order. Or peel the grid like a topological sort, starting from cells that have no larger neighbour.',
+  cx: 'O(rows × columns) time: each cell is solved once and looks at 4 neighbours. O(rows × columns) space: one memo number for each cell, and at most one open call for each cell.',
+  traps: ['DFS without a memo. The same cell is solved again and again. When the numbers grow to the right and down, the time is exponential in rows + columns.', 'Marking cells as visited and skipping marked ones, as in a normal grid DFS. A second path that needs such a cell is cut off, and the answer gets too small. The strictly larger rule already stops a path from going back.', 'Allowing equal values. Then two equal neighbours call each other without end.'],
+  follow: 'Is the recursion safe? In plain Node, a path of about 5,000 cells overflows the call stack, and a 200 × 200 grid can hold longer ones. Without recursion: sort the cells by value from large to small and fill the table in that order. Or peel the grid like a topological sort, starting from cells that have no larger neighbour.',
   fn: 'longestIncreasingPath',
   code: [
     'function longestIncreasingPath(matrix) {',
@@ -424,7 +424,7 @@ DSA.problem({
       sell2 = Math.max(sell2, s2);
       s(8, `Sell the second stock at ${p}: ${fmt(buy2)} + ${p} = ${fmt(s2)}. sell2 = max(${fmt(old)}, ${fmt(s2)}) = ${fmt(sell2)}.`, show(day, 3, sell2 > old), vars(), ask2);
     });
-    s(10, sell2 ? `sell2 = ${sell2} is the most money after at most two trades. It also covers one trade, because the second trade may buy and sell on one day.` : 'Prices never rise after a cheaper day, so no trade helps. The answer is 0.', show(pr.length, 3, true), vars(), { end: true });
+    s(10, sell2 ? `sell2 = ${sell2} is the most money after at most two trades. It also covers one trade, because the second trade may buy and sell on one day.` : 'No later price is higher than an earlier one, so no trade helps. The answer is 0.', show(pr.length, 3, true), vars(), { end: true });
     F.res = sell2; return F;
   },
 });

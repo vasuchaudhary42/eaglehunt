@@ -51,7 +51,7 @@ DSA.problem({
   ask: 'Count the nodes of a complete binary tree. Every level is full except maybe the last, and the last level is filled from the left. Do it faster than visiting every node.',
   signals: ['The tree is complete, so its shape is almost fully known.', 'They ask for less than O(n) time, so some subtrees must be counted without visiting them.'],
   hints: ['A perfect tree with h levels has a known number of nodes. When is a subtree of a complete tree perfect?', 'Walk down only the left edge of a subtree, then only its right edge. If both walks have the same length, the subtree is perfect.', 'If both edges have h nodes, return 2^h − 1. Otherwise return 1 plus the counts of the left child and the right child, found the same way.'],
-  idea: 'In a complete tree, a subtree whose left edge and right edge are equally long has every level full. Its size is then 2^h − 1, and the nodes inside need no calls. At a node that is not perfect, one of its two children is always perfect, so only one path goes deep.',
+  idea: 'The last level is filled from the left, and the right edge ends at its last place. So if both edges have h nodes, every level is full and the size is 2^h − 1. If they differ, the last level ends under one of the two children. The other child is then a perfect tree, so only one path of calls goes deep.',
   steps: ['An empty tree has 0 nodes.', 'Count the nodes on the left edge: lh.', 'Count the nodes on the right edge: rh.', 'If lh equals rh, the tree is perfect: return 2^lh − 1.', 'Otherwise return 1 + the count of the left child + the count of the right child.'],
   key: 'If the left edge and the right edge are equally long, the tree is full and you can compute its size.',
   recap: ['Measure the left edge: go left until the end and count.', 'Measure the right edge: go right until the end and count.', 'Equally long, h nodes: the size is 2 to the power h, minus 1.', 'Not equal: 1 plus the count of the left side plus the count of the right side.'],
@@ -197,7 +197,7 @@ DSA.problem({
       'Each quarter follows the same rules. A block with equal cells must never be cut, so there is exactly one correct tree. The val of a node that is not a leaf does not matter.',
     ],
     input: [['grid', 'number[][]', 'the square grid, one inner array per row; every cell is 0 or 1']],
-    output: ['Node', 'the root of the quad tree, with val, isLeaf, topLeft, topRight, bottomLeft and bottomRight. The examples write a leaf as its value and any other node as a list of its four children, in this order'],
+    output: ['Node', 'the root of the quad tree, with val, isLeaf, topLeft, topRight, bottomLeft and bottomRight. In a leaf, val is true for 1 and false for 0. The examples write a leaf as its value and any other node as a list of its four children, in this order'],
     limits: ['The grid has n rows and n columns.', 'n is a power of 2, and 1 ≤ n ≤ 64.', 'Every cell is 0 or 1.'],
     fits: d => [1, 2, 4, 8, 16, 32, 64].includes(d.grid.length) && d.grid.every(r => r.length === d.grid.length && r.every(v => v === 0 || v === 1)),
     notes: [
@@ -213,9 +213,9 @@ DSA.problem({
   steps: ['A block of size 1 is a leaf with the value of its cell.', 'Split a bigger block into four quarters and build each one.', 'If all four are leaves with the same value, return one leaf with that value.', 'Otherwise return a node that is not a leaf, with the four quarters as its children.'],
   key: 'Build the four quarters first. If they are equal leaves, merge them into one leaf.',
   recap: ['One single cell: it is a leaf with that value.', 'Split the block into four quarters: build each of them the same way.', 'All four are leaves with the same value: return one leaf in their place.', 'Otherwise: return a node with the four quarters as children.'],
-  cx: 'O(n²) time for an n × n grid: each cell is read once, and the bigger blocks are fewer than the cells. O(log n) space for the call stack.',
-  traps: ['Merging when the four values are equal but one quarter is not a leaf. The value of a node that is not a leaf means nothing.', 'Mixing up the order of the quarters: top-left, top-right, bottom-left, bottom-right.', 'Scanning the whole block at every level to see if its cells are equal. That works but costs O(n² log n).'],
-  follow: 'On LeetCode you return new Node(val, isLeaf, topLeft, topRight, bottomLeft, bottomRight), and a leaf has null children. This page shows the result as nested lists: a number for a leaf, a list of four for a node.',
+  cx: 'O(n²) time for an n × n grid: each cell is read once, and the bigger blocks are fewer than the cells. O(log n) space for the call stack, not counting the tree that is returned: the side halves at each call.',
+  traps: ['Merging when the four values are equal but one quarter is not a leaf. The value of a node that is not a leaf means nothing.', 'Mixing up the order of the quarters: top-left, top-right, bottom-left, bottom-right.', 'Testing only that all four are leaves, and not that their values are equal. The cells 0, 1, 1, 0 then become one leaf.'],
+  follow: 'Can you go from the top down? Scan the block first and cut it only if it is mixed. A chessboard then costs O(n² log n), because each cell is read once per block size. LeetCode gives you a class for the nodes; this page uses plain objects with the same fields.',
   fn: 'construct',
   code: [
     'function construct(grid) {',
@@ -249,7 +249,7 @@ DSA.problem({
   },
   run(d) {
     const g = d.grid, n = g.length, F = [], s = rec(F), mark = g.map(row => row.map(() => '')); let asks = 0;
-    const isLeaf = q => typeof q === 'number', txt = q => (isLeaf(q) ? 'leaf ' + q : 'node');
+    const isLeaf = q => typeof q === 'number', txt = q => (isLeaf(q) ? 'leaf ' + q : 'mixed node');
     const names = ['top-left', 'top-right', 'bottom-left', 'bottom-right'];
     const show = (r, c, size, four) => [G('grid', g.map((row, i) => row.map((v, j) => ({ v, c: i >= r && i < r + size && j >= c && j < c + size ? 'on' : mark[i][j] }))), { rh: g.map((_, i) => 'r' + i), ch: g.map((_, j) => 'c' + j) }), L('answers of the four quarters', (four || []).map((q, k) => `${names[k]}: ${txt(q)}`))];
     const paint = (r, c, size, cl) => { for (let i = 0; i < size; i++) for (let j = 0; j < size; j++) mark[r + i][c + j] = cl; };
@@ -264,7 +264,7 @@ DSA.problem({
       const one = v => `One leaf with the value ${v}`, node = 'A node with these four as children';
       const ask = asks++ < 3 ? { ask: { q: `The four quarters returned: ${four.map(txt).join(', ')}. What does this block return?`, right: merge ? one(tl) : node, wrong: merge ? [node] : [one(leaves ? tl : 1), 'The top-left quarter only'] } } : {};
       if (merge) { paint(r, c, size, 'hit'); s(8, `All four are leaves with the value ${tl}. They merge: this whole block is one leaf ${tl}, and the four small leaves are dropped.`, show(r, c, size, four), vars, ask); return tl; }
-      s(10, `${leaves ? 'The four leaves do not all hold the same value' : 'At least one quarter is a node, not a leaf'}. So this block cannot be one leaf. It becomes a node with the four quarters as children.`, show(r, c, size, four), vars, ask);
+      s(10, `${leaves ? 'The four leaves do not all hold the same value' : 'At least one quarter is a mixed node, not a leaf'}. So this block cannot be one leaf. It becomes a node with the four quarters as children.`, show(r, c, size, four), vars, ask);
       return four;
     };
     const res = build(0, 0, n);
@@ -298,7 +298,7 @@ DSA.problem({
   steps: ['sameTree: if either tree is empty, they are equal only when both are empty.', 'sameTree: otherwise the values must be equal, the left pair must be the same and the right pair must be the same.', 'isSubtree: an empty big tree has no match.', 'If the tree at this node is the same as the small tree, return true.', 'Otherwise return true if the left child or the right child contains a match.'],
   key: 'At every node of the big tree, ask: does the small tree start here?',
   recap: ['Write a helper: it checks if two trees are exactly the same.', 'Use it at the current node: if they are the same, return true.', 'Otherwise ask the left and the right child: one true answer is enough.', 'Big tree is empty: return false.'],
-  cx: 'O(m × n) time in the worst case: each of the m nodes of the big tree may start a comparison of up to n nodes. O(h) space for the call stack.',
+  cx: 'O(m × n) time in the worst case: each of the m nodes of the big tree may start a comparison of up to n nodes. O(h) space for the call stack, where h is the height of the big tree.',
   traps: ['Stopping at the first node with the right value. If that start fails, a deeper node may still match.', 'Accepting a match when the big tree has extra nodes below it. A subtree includes everything down to the leaves.', 'Returning true in sameTree when only one side is empty.'],
   follow: 'For O(m + n), write both trees as strings with a mark for every empty child. Put a separator before every value, so that 2 is not found inside 12. Then search one string in the other with KMP. Hashing every subtree also works.',
   fn: 'isSubtree',
@@ -398,7 +398,7 @@ DSA.problem({
   key: 'Read the leaves of both trees from left to right and compare the two lists.',
   recap: ['Empty place: empty list.', 'Node without children: it is a leaf, so return a list with its value.', 'Any other node: leaves of the left side, then leaves of the right side.', 'Compare both lists: same length and same values.'],
   cx: 'O(n × h) time in the worst case, for n nodes and height h: joining lists copies values again on every level. O(n) space for the lists.',
-  traps: ['Treating a node with one child as a leaf. A leaf has no children at all.', 'Comparing only the number of leaves, or comparing them as sets. The order matters.', 'Visiting the right child before the left child, which reverses the list.'],
+  traps: ['Treating a node with one child as a leaf. A leaf has no children at all.', 'Sorting the lists or comparing them as sets. The order matters: 2, 3 and 3, 2 are different.', 'Writing a === b for the two lists. That asks if they are the same array, so it is false even for equal lists.', 'Joining the values into one text without a separator. The leaves 1, 12 and the leaves 11, 2 both give 112.'],
   follow: 'To avoid the copying, pass one shared array down and push each leaf into it. That is O(n). A harder follow-up compares leaf by leaf with two stacks and stops at the first difference.',
   fn: 'leafSimilar',
   code: [
@@ -451,7 +451,7 @@ DSA.problem({
     if (trees[1].root < 0) s(3, 'Tree 2 is empty, so its list is [].', show(), [['b', '[]']]);
     s(7, `a = ${fmt(a)} and b = ${fmt(b)}. The shapes of the trees no longer matter. Only these two lists are compared.`, show(), [['a', fmt(a)], ['b', fmt(b)]]);
     const diff = a.findIndex((v, i) => v !== b[i]), ok = a.length === b.length && diff < 0;
-    s(8, ok ? 'Both lists have the same length and the same value at every index. The trees are leaf-similar: true.' : a.length !== b.length ? `a has ${a.length} value${a.length === 1 ? '' : 's'} and b has ${b.length}. The lengths differ, so the answer is false.` : `At index ${diff}, a has ${a[diff]} but b has ${b[diff]}. The answer is false.`, show(), [['a', fmt(a)], ['b', fmt(b)]], { end: true, ask: { q: `a = ${fmt(a)} and b = ${fmt(b)}. Are the two trees leaf-similar?`, right: ok ? 'Yes' : 'No', wrong: [ok ? 'No' : 'Yes'] } });
+    s(8, ok ? 'Both lists have the same length and the same value at every index. The trees are leaf-similar: true.' : a.length !== b.length ? `a has ${a.length} value${a.length === 1 ? '' : 's'} and b has ${b.length}. The lengths differ, so the answer is false.` : `At index ${diff}, a has ${a[diff]} but b has ${b[diff]}. The answer is false.`, show(), [['a', fmt(a)], ['b', fmt(b)]], Object.assign({ end: true }, ok ? {} : { ask: { q: `a = ${fmt(a)} and b = ${fmt(b)}. Are the two trees leaf-similar?`, right: 'No', wrong: ['Yes'] } }));
     F.res = ok; return F;
   },
 });
@@ -470,7 +470,7 @@ DSA.problem({
     fits: d => isTree(d.lv, 0, 1e4, 0, 1e4),
     notes: [
       'Robbing the 4 and the 5 gives 9. The 4 is a child of 2 and the 5 is a child of the root, so they are not linked. Taking 3, 4 and 1 gives only 8.',
-      'Robbing 4 and 5, the two children of the root, gives 9. Taking the root 3 with the three houses on the last level gives 3 + 1 + 3 + 1 = 8.',
+      'Robbing 4 and 5, the two children of the root, gives 9. Robbing 1, 3 and 5 gives 9 too. Taking the root 3 with the three houses on the last level gives 3 + 1 + 3 + 1 = 8.',
       'The houses form a chain 4, 1, 2, 3. Robbing the first and the last gives 7. Two houses in a row are skipped in between.',
     ],
   },
@@ -482,7 +482,7 @@ DSA.problem({
   key: 'Each node reports two results: the best with it, and the best without it.',
   recap: ['Empty place: 0 and 0.', 'With this node: its money plus the "without" result of both children.', 'Without this node: the better result of the left child plus the better one of the right child.', 'At the root: return the larger of the two.'],
   cx: 'O(n) time: the pair of each node is worked out once. O(h) space for the call stack, where h is the height of the tree.',
-  traps: ['Writing skip = take of the left child + take of the right child. A skipped node does not force its children to be robbed.', 'Calling one function for "rob" and another for "skip" on every child. The same subtrees are solved again and again, which becomes exponential.', 'Robbing by levels, odd levels against even levels. The best plan can skip two levels in a row.'],
+  traps: ['Writing skip = take of the left child + take of the right child. A skipped node does not force its children to be robbed.', 'Calling one function for "rob" and another for "skip" on every child. The same subtrees are solved again and again: a chain of 30 houses already needs 18 million calls.', 'Robbing by levels, odd levels against even levels. The best plan can skip two levels in a row.'],
   follow: 'Another way keeps a one-value recursion and stores the answer for each node in a Map. It is also O(n) but needs extra memory. The pair version is what they hope to see. A tree that is one chain of 10,000 nodes can overflow the call stack in plain Node; a stack of your own avoids that.',
   fn: 'rob',
   code: [

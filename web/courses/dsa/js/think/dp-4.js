@@ -2,7 +2,7 @@
 (() => {
 DSA.think(63, [
   { at: 0, q: 'On the edge of the grid, a missing neighbour is given the value 0. What does this 0 say?', right: 'No path arrives from there', wrong: ['A step from there is free', 'The value is not known yet'], why: 'In a count, 0 means "no way in" and changes nothing in a sum. So the edges need no loop of their own, even with rocks on them.' },
-  { at: 6, q: 'This cell is a rock. Which code removes the paths that would go through it?', right: 'None: later cells read its 0 and add nothing', wrong: ['The cells to the right and below: they test for rocks', 'The return line, which subtracts the blocked paths'], why: 'Each cell asks only its two neighbours. One rule at the rock is enough, and its effect spreads through the sums.' },
+  { at: 6, q: 'The next cell is a rock. Which code removes the paths that would go through it?', right: 'None: later cells read its 0 and add nothing', wrong: ['The cells to the right and below: they test for rocks', 'The return line, which subtracts the blocked paths'], why: 'Each cell asks only its two neighbours. One rule at the rock is enough, and its effect spreads through the sums.' },
   { at: 'end', q: 'The line for the start cell is deleted. What does a 2 × 2 grid without rocks return?', right: '0', wrong: ['1', '2'], why: 'The sums only pass counts on, they never create one. Without a first 1, every cell is 0 + 0.', proof: { swap: ['if (i === 0 && j === 0) { dp[i][j] = 1; continue; }', ''], run: f => f([[0, 0], [0, 0]]), gives: 0 } },
 ]);
 DSA.think(64, [
@@ -22,7 +22,7 @@ DSA.think(123, [
 ]);
 DSA.think(221, [
   { at: 0, q: 'Why does dp store the largest side for each corner, and not only "a square ends here"?', right: 'The next cells must know how far each square reaches', wrong: ['Each corner can end only one square', 'The largest side always ends at the last corner'], why: 'A cell with side 3 also ends squares with sides 2 and 1. One number describes all of them, and that is what the neighbours need.' },
-  { at: 9, visit: 7, q: 'Say dp holds 1 above and on the diagonal, and 2 on the left. Why does the smallest one decide, and not the largest?', right: 'A bigger square would include a 0 or leave the grid', wrong: ['The largest neighbour square already contains this cell', 'The smallest neighbour is always the diagonal one'], why: 'A square with side k + 1 contains squares with side k that end above, on the left and on the diagonal. All three must exist.' },
+  { at: 9, visit: 7, q: 'Say dp holds 1 above and on the diagonal, and 2 on the left. Why does the smallest one decide, and not the largest?', right: 'A bigger square would include a 0 or leave the grid', wrong: ['The largest neighbour square already contains this cell', 'The smallest neighbour is always the diagonal one'], why: 'Side 3 here needs side 2 above. The 1 above says that a 0 or the edge is closer than that, and the new square would reach it.' },
   { at: 'end', q: 'The diagonal cell is left out of the minimum. What does the grid with rows "01" and "11" return?', right: '4', wrong: ['1', '3'], why: 'The 0 in the top left lies inside the new square. The cells above and on the left cannot see it, only the diagonal cell can.', proof: { swap: [', dp[i - 1][j - 1])', ')'], run: f => f([['0', '1'], ['1', '1']]), gives: 4 } },
 ]);
 DSA.think(329, [

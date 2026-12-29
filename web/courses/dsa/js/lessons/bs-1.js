@@ -80,14 +80,14 @@ DSA.lesson(35, {
     {
       name: 'Walk to the place', cx: ['O(n)', 'O(1)'],
       say: 'Walk from left to right. Stop at the first value that is at least the target. If there is none, the place is after the last value.',
-      code: ['function lowerBound(a, x) {', '  for (let i = 0; i < a.length; i++)', '    if (a[i] >= x) return i;', '  return a.length;', '}'],
+      code: ['function searchInsert(a, x) {', '  for (let i = 0; i < a.length; i++)', '    if (a[i] >= x) return i;', '  return a.length;', '}'],
       slow: { steps: n => n, why: 'The rule is right. But for a large target the loop reads every value before it, and the task asks for O(log n).' },
       learn: 'One rule covers both cases: find the first value that is at least the target.',
     },
     {
       name: 'Drop mid every time', cx: ['O(log n)', 'O(1)'],
       say: 'Halve the range with the same rule. We have looked at mid already, so leave it out, whichever side we keep.',
-      code: ['function lowerBound(a, x) {', '  let lo = 0, hi = a.length;', '  while (lo < hi) {', '    const mid = (lo + hi) >> 1;', '    if (a[mid] >= x) hi = mid - 1;', '    else lo = mid + 1;', '  }', '  return lo;', '}'],
+      code: ['function searchInsert(a, x) {', '  let lo = 0, hi = a.length;', '  while (lo < hi) {', '    const mid = (lo + hi) >> 1;', '    if (a[mid] >= x) hi = mid - 1;', '    else lo = mid + 1;', '  }', '  return lo;', '}'],
       fails: { d: { a: [1, 3, 5, 6], x: 5 }, why: 'The first middle is index 2, where the 5 stands. This is the answer. But hi = mid − 1 moves hi to index 1, and the search can never come back to index 2.' },
       learn: 'We may drop a place only when it cannot be the answer. "Already looked at" is not a reason.',
     },

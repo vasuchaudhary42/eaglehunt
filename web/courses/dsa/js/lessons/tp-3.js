@@ -89,7 +89,7 @@ DSA.lesson(27, {
       name: 'Delete in the loop', cx: ['O(n²)', 'O(1)'],
       say: 'Walk over the array. When you see val, cut it out with splice. At the end the length is the answer.',
       code: ['function removeElement(nums, val) {', '  for (let i = 0; i < nums.length; i++) {', '    if (nums[i] === val) nums.splice(i, 1);', '  }', '  return nums.length;', '}'],
-      fails: { d: { nums: [0, 1, 2, 2, 3, 0, 4, 2], val: 2 }, why: 'The cut at index 2 moves the second 2 from index 3 to index 2. Then i goes on to 3, so nobody looks at that 2. Each cut also shifts the whole rest, which is slow.' },
+      fails: { d: { nums: [0, 1, 2, 2, 3, 0, 4, 2], val: 2 }, why: 'The cut at index 2 moves the second 2 from index 3 to index 2. Then i goes on to 3, so nobody looks at that 2. Each cut also shifts the whole rest, so the work grows as n² on long arrays.' },
       learn: 'Cutting moves values that we have not read yet. Do not take the bad values out. Collect the good ones.',
     },
     {

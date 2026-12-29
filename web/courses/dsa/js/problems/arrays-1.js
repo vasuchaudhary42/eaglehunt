@@ -488,9 +488,9 @@ DSA.problem({
   cx: 'O(n²) time: every cell is moved at most twice. O(1) extra space: only one pair is swapped at a time.',
   traps: ['Looping j from 0 instead of i + 1 swaps every pair twice, so the flip undoes itself. Then only the rows are mirrored, and the grid is not turned.', 'Reversing columns instead of rows turns it the other way.'],
   follow: 'For a turn the other way, flip over the diagonal and then reverse each column. They may also ask for the version that moves four cells at a time, ring by ring.',
-  fn: 'rotateImage',
+  fn: 'rotate',
   code: [
-    'function rotateImage(m) {',
+    'function rotate(m) {',
     '  const n = m.length;',
     '  for (let i = 0; i < n; i++)',
     '    for (let j = i + 1; j < n; j++)',

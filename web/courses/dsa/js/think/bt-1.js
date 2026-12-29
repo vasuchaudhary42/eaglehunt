@@ -37,7 +37,7 @@ DSA.think(90, [
 ]);
 DSA.think(216, [
   { at: 0, q: 'Why is a plain search through the groups fast enough here, for every k and n?', right: 'Only 9 numbers exist, so there are at most 512 groups', wrong: ['The sum rule leaves only one group for each k', 'Each number is used once, so the work is O(k)'], why: '2⁹ = 512. Look at the limits first: a tiny fixed range means that exponential work is allowed.' },
-  { at: 6, q: 'Suppose k = 2 and n = 5. The path is [1, 2], and its sum is 2 too small. What does the search change first?', right: 'The last number: 3 is tried in place of 2', wrong: ['The first number: 2 is tried in place of 1', 'The size: a third number is added'], why: 'The numbers rise, so the last place is the cheapest one to change. Earlier numbers change only after the last place has no option left.' },
+  { at: 6, q: 'Suppose k = 2 and n = 5. The path is [1, 2], and its sum is 2 too small. What does the search change first?', right: 'The last number: 3 is tried in place of 2', wrong: ['The first number: 2 is tried in place of 1', 'The size: a third number is added'], why: 'The search takes back its newest choice first and keeps the numbers before it. Earlier numbers change only after the last place has no option left.' },
   { at: 'end', q: 'The code returns when rem === 0, and no longer when the path has k numbers. What do k = 2, n = 3 give?', right: '[[1, 2], [3]]', wrong: ['[[1, 2]]', '[[1, 2], [2, 1], [3]]'], why: 'There are two conditions: the size and the sum. The sum alone accepts groups of any size.', proof: { swap: ['path.length === k', 'rem === 0'], run: f => f(2, 3), gives: [[1, 2], [3]] } },
 ]);
 })();

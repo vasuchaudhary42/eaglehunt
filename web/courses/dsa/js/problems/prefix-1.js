@@ -14,7 +14,7 @@ DSA.problem({
       'Write a class called NumArray. It gets an array of whole numbers once, when it is created. After that it must answer many questions about sums.',
       'Each question names two indexes, left and right. The answer is the sum of all values from index left to index right.',
       ['Both ends are included. If left and right are equal, the answer is that single value.', 'Indexes start at 0.', 'The array never changes after the object is created.'],
-      'There can be thousands of questions about the same long array, so a single answer must be fast.',
+      'There can be thousands of questions about the same long array. So do not add up the values again for each question.',
     ],
     methods: [
       ['NumArray(nums)', 'creates the object for the array nums'],
@@ -29,14 +29,14 @@ DSA.problem({
     ],
   },
   ask: 'Build a class around a fixed array of numbers. It must answer many questions of the form: what is the sum of the values from index left to index right, both included?',
-  signals: ['The array never changes, but the sum of a range is asked many times.', 'Adding up each range again costs O(n) per question. That is too slow for many questions.'],
+  signals: ['The array never changes, but the sum of a range is asked many times.', 'Adding up each range again costs O(n) per question, and the same values are added many times.'],
   hints: ['The array is fixed and the questions are many. What could you compute once, before the first question, so that later work is small?', 'Store the sum of the first i values for every i. A range is then one long prefix with a shorter prefix cut off its front.', 'Build pre with pre[0] = 0 and pre[i + 1] = pre[i] + nums[i]. The answer is pre[right + 1] − pre[left].'],
   idea: 'The sum of the first right + 1 values holds the wanted range plus everything in front of it. The part in front is the sum of the first left values. Subtracting one stored number from the other leaves only the range.',
   steps: ['In the constructor, start pre as [0]: the sum of zero values.', 'For each value, append the last entry of pre plus that value. pre ends with n + 1 entries.', 'For a question, return pre[right + 1] − pre[left].'],
   key: 'Store the running totals once. Every question is then one subtraction.',
   recap: ['Build the totals: entry i is the sum of the first i values, and entry 0 is 0.', 'Answer a question: total up to the right end, minus total before the left end.', 'Extra 0 in front: it saves a special case when the range starts at index 0.'],
-  cx: 'O(n) time once to build the totals, then O(1) time per question, because it is one subtraction. O(n) extra space for the n + 1 totals.',
-  traps: ['Making pre the same length as nums. Then a range that starts at index 0 needs a special case. The extra 0 at the front removes it.', 'Subtracting pre[left + 1] and losing nums[left]. Both ends of the range are included.', 'Adding the range with a loop inside sumRange. It passes small tests and is too slow for many calls.'],
+  cx: 'O(n) time: the totals of the n values are built once, and then each question is one subtraction, O(1). O(n) space: n + 1 totals are stored.',
+  traps: ['Using pre[right] in place of pre[right + 1]. It stops before index right, so nums[right] is missing.', 'Subtracting pre[left + 1] and losing nums[left]. Both ends of the range are included.', 'Leaving out the 0 at the front, so that entry i is the sum up to index i. A range from index 0 then reads entry −1, and the answer is NaN.'],
   follow: 'If values can also change (307), every later prefix changes too. Then a Fenwick tree or a segment tree gives O(log n) for both an update and a sum. For a matrix (304), keep a 2D prefix table.',
   fn: 'NumArray',
   code: [
@@ -73,7 +73,7 @@ DSA.problem({
     s(3, 'pre starts as [0]. pre[0] is the sum of the first 0 values, which is 0.', show(1, 0, false), [['pre', '[0]']]);
     nums.forEach((x, k) => {
       const last = pre[pre.length - 1]; pre.push(last + x);
-      s(4, `Take nums[${k}] = ${x}. The last entry was ${last}, so append ${last} + ${P(x)} = ${last + x}. pre[${k + 1}] is the sum of the first ${k + 1} value${k ? 's' : ''}.`, show(0, k, false), [['x', x], ['pre.length', pre.length]]);
+      s(4, `Take nums[${k}] = ${x}. The last entry was ${last}, so append ${last} + ${P(x)} = ${last + x}. pre[${k + 1}] is the sum of ${k ? `the first ${k + 1} values` : 'the first value'}.`, show(0, k, false), [['x', x], ['pre.length', pre.length]]);
     });
     d.ops.forEach(([, l, r], q) => {
       const ans = pre[r + 1] - pre[l];
@@ -108,12 +108,12 @@ DSA.problem({
   ask: 'Find the leftmost index where the sum of all values to its left equals the sum of all values to its right. The value at the index itself counts for neither side. Return −1 if no such index exists.',
   signals: ['Each index needs the sum on its left and the sum on its right.', 'Both sums change by one value when the index moves one step, so nothing must be added up again.'],
   hints: ['For one index, you could add up both sides with two loops. Which of these sums could you carry along as you move right?', 'You know the left sum from the step before. If you also know the total of the whole array, the right sum needs no loop.', 'Compute total first. Walk left to right with a running left sum. The right sum is total − left − nums[i]. Return i when both are equal, then add nums[i] to left.'],
-  idea: 'The array splits into three parts: the left side, the value at i and the right side. Together they make the total. So the right sum is known as soon as the left sum is known, and the left sum grows by one value per step.',
+  idea: 'The array splits into three parts: the left side, the value at i and the right side. Together they make the total. So the right sum is known as soon as the left sum is known, and the left sum grows by one value per step. The walk goes from left to right, so the first match is the leftmost one.',
   steps: ['Add all values to get total.', 'Set left = 0: nothing is to the left of index 0.', 'For each index i, the right sum is total − left − nums[i].', 'If left equals the right sum, return i.', 'Otherwise add nums[i] to left and go on.', 'If the loop ends, return −1.'],
   key: 'If you know the total and the left sum, you also know the right sum.',
   recap: ['Add up everything: this is the total.', 'Walk from left to right: the right sum is total minus left sum minus this value.', 'Both sums are equal: return this index. The first one found is the leftmost.', 'Not equal: add this value to the left sum and go on. No match at all gives −1.'],
   cx: 'O(n) time: one pass for the total and one pass for the check. O(1) space: only the total and the left sum are kept.',
-  traps: ['Adding nums[i] to left before the check. Then the value at i is counted on the left side.', 'Forgetting to subtract nums[i] from the right side.', 'Stopping early because left is already bigger than the right sum. Values can be negative, so the sums can come back together.'],
+  traps: ['Adding nums[i] to left before the check. Then the value at i is counted on the left side.', 'Forgetting to subtract nums[i] from the right side.', 'Stopping early because left is already bigger than the right sum. Values can be negative, so the sums can become equal later: in [5, 1, −3, 1, 3] the pivot is index 3.'],
   follow: 'Some people check left × 2 + nums[i] = total. It is the same test, moved around. With a full prefix array the answer is the same but uses O(n) space, so say why one running number is enough.',
   fn: 'pivotIndex',
   code: [
@@ -182,7 +182,7 @@ DSA.problem({
   key: 'Add up the changes and remember the highest point.',
   recap: ['Start at height 0: the start counts as a point too.', 'Add each change: the sum is the current height.', 'Keep the highest: that is the answer.'],
   cx: 'O(n) time: each change is added once. O(1) space: only the current and the highest altitude are kept.',
-  traps: ['Returning the largest single change. The question asks for the largest sum of changes from the start.', 'Starting best at −Infinity or at the first altitude. If every change is negative, the start at 0 is the highest point.', 'Building a full prefix array and then taking its maximum. It works but uses O(n) space for no reason.'],
+  traps: ['Returning the largest single change. The question asks for the largest sum of changes from the start.', 'Starting best at −Infinity or at the first altitude. If every change is negative, the start at 0 is the highest point.', 'Updating best before you add the change. Then the last point is never compared: [2, 3] gives 2, not 5.'],
   follow: 'They may ask where the highest point is: store the index together with best. If they ask for the highest climb between two points, that is the best-profit idea from 121 on the running altitudes.',
   fn: 'largestAltitude',
   code: [

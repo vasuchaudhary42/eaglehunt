@@ -283,13 +283,13 @@ DSA.problem({
   num: 528,
   full: {
     text: [
-      'Write a class WeightedPick. It gets an array w of whole numbers, the weights. Each call of pickIndex returns one index of w by chance. Index i must come up with the chance w[i] / total, where total is the sum of all weights. With w = [1, 3], index 1 comes up in 3 of 4 calls on average.',
+      'Write a class Solution (the name that LeetCode uses). It gets an array w of whole numbers, the weights. Each call of pickIndex returns one index of w by chance. Index i must come up with the chance w[i] / total, where total is the sum of all weights. With w = [1, 3], index 1 comes up in 3 of 4 calls on average.',
       'In an interview that is the whole task. pickIndex has no input there, and you call Math.random() yourself. To practise that, stop here and look for your own way first.',
       'A test needs a fixed result. So on this page pickIndex gets the random number r as its input, with 0 ≤ r < 1, and a rule says which index belongs to r:',
       ['Cut the range from 0 to 1 into one part for each index, in the order of the array. The part of index i is w[i] / total long.', 'Return the index whose part holds r.', 'If r is exactly on the border between two parts, the right one owns it. So a part holds its left border but not its right one.'],
       'There can be many weights and many calls, so one call should be faster than a walk over all weights.',
     ],
-    methods: [['WeightedPick(w)', 'creates the object for the weights w'], ['pickIndex(r)', 'returns the index that owns the random number r; in an interview it has no input, and its first line is const r = Math.random()']],
+    methods: [['Solution(w)', 'creates the object for the weights w'], ['pickIndex(r)', 'returns the index that owns the random number r; in an interview it has no input, and its first line is const r = Math.random()']],
     limits: ['1 ≤ w.length ≤ 10⁴', '1 ≤ w[i] ≤ 10⁵', '0 ≤ r < 1', 'At most 10⁴ calls of pickIndex are made.'],
     fits: d => { const w = d.init[0]; return d.init.length === 1 && w.length >= 1 && w.length <= 1e4 && w.every(x => Number.isInteger(x) && x >= 1 && x <= 1e5) && d.ops.length <= 1e4 && d.ops.every(([m, r]) => m === 'pickIndex' && r >= 0 && r < 1); },
     notes: [
@@ -308,9 +308,9 @@ DSA.problem({
   cx: 'O(n) time once to build the sums, then O(log n) time per pick, because each look halves the pieces that are left. O(n) space for one sum per weight.',
   traps: ['Testing with >= where > is needed. A spot on a border then goes to the piece that ends there. With whole-number spots, index 0 gets one spot too many. With random decimals you hardly ever see this bug.', 'Taking r times the number of weights. Then every index has the same chance, and the weights do nothing.', 'Rounding the spot to a whole number. Math.round can push it over a border into the next piece.', 'Setting hi = mid − 1 when the end is larger. That throws away mid, which may be the answer.'],
   follow: 'You may cut off the decimals of the spot: all ends are whole numbers, so the owner stays the same. Many people draw a whole number from 1 to total. Then the test is >=, because a piece now owns its end but not its start. If weights change between picks, a Fenwick tree gives O(log n) for both. The alias method picks in O(1) after O(n) preparation.',
-  fn: 'WeightedPick',
+  fn: 'Solution',
   code: [
-    'class WeightedPick {',
+    'class Solution {',
     '  constructor(w) {',
     '    this.ends = [];                    // ends[i] = where the piece of index i ends',
     '    let sum = 0;',

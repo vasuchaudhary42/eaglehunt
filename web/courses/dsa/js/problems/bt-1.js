@@ -33,11 +33,11 @@ DSA.problem({
   ask: 'Given an array of different numbers, return every possible subset. The empty subset and the full array both count. The order of the subsets does not matter.',
   signals: ['The words "all subsets" or "every combination of any size".', 'The array is small, about 10 to 20 values, so 2ⁿ answers are expected.'],
   hints: ['Look at one number only. How many things can a subset do with it?', 'A number is either in the subset or not in it. Making that choice for every number, one after another, builds one subset.', 'Recurse on the index i. First add a[i] to the path and go to i + 1. Then remove it and go to i + 1 again. When i reaches the end, save a copy of the path.'],
-  idea: 'Every subset is one list of yes or no answers, one answer per number. The recursion tries both answers for each index, so it reaches every such list exactly once. No subset is missed and none is made twice.',
+  idea: 'Every subset is one list of yes or no answers, one answer per number. The numbers are all different, so two different lists of answers give two different subsets. The recursion tries both answers for each index, so it reaches every such list exactly once. No subset is missed and none is made twice.',
   steps: ['Keep one shared path and a list of results.', 'At index i, if i equals the length, save a copy of the path and return.', 'Add a[i] to the path and recurse on i + 1. This is the "take it" branch.', 'Remove a[i] from the path and recurse on i + 1. This is the "leave it" branch.', 'Start at index 0.'],
   key: 'For every number there are two choices: take it or leave it.',
   recap: ['Go through the numbers one by one: with one shared list for the current subset.', 'Take it: add the number and go to the next one.', 'Leave it: remove the number and go to the next one.', 'No numbers left: save a copy of the list.'],
-  cx: 'O(n × 2ⁿ) time: 2ⁿ subsets, and each copy costs up to n. O(n) extra space for the path and the call stack.',
+  cx: 'O(n × 2ⁿ) time: there are 2ⁿ subsets of n numbers, and each copy costs up to n. O(n) extra space for the path and the call stack.',
   traps: ['Saving the path itself and not a copy. All results then point at one array, which is empty at the end.', 'Forgetting to remove the number after the first branch. The "leave it" branch then still contains it.', 'Stopping at the last index instead of one past it. The last number is then never decided.'],
   follow: 'A second well-known way uses a start index: save the path at every call, then loop over the later numbers. They may also ask for bit masks: count from 0 to 2ⁿ − 1 and read each bit as take or leave.',
 });
@@ -67,8 +67,8 @@ DSA.problem({
   steps: ['Keep a path, a used flag for each index, and a list of results.', 'If the path is as long as the array, save a copy and return.', 'Loop over every index. Skip an index whose flag is set.', 'Set the flag and add the number to the path.', 'Recurse, then remove the number and clear the flag.'],
   key: 'Fill the places one by one, each time with any number that is still free.',
   recap: ['Keep a list and a mark for each number: the mark means "already used".', 'Try every free number for this place: mark it and add it.', 'Go to the next place: when all places are full, save a copy.', 'Undo: remove the number and its mark, then try the next one.'],
-  cx: 'O(n × n!) time: n! orderings, each copied in O(n). O(n) extra space for the path, the flags and the call stack.',
-  traps: ['Looping from a start index, as for subsets. Permutations must look at all indexes at every level.', 'Clearing the flag but forgetting to pop the path, or the other way round. Both must be undone.', 'Saving the path without copying it.'],
+  cx: 'O(n × n!) time: there are n! orderings of n numbers, each copied in O(n). There are fewer than 2 × n! calls with a shorter path, and each loops over n indexes. O(n) extra space for the path, the flags and the call stack.',
+  traps: ['Looping from a start index, as for subsets. A number on the left can then never come next, so only the input order is found.', 'Popping the path but forgetting to clear the flag. Every number stays used, so only the first ordering is found.', 'Clearing the flag but forgetting to pop the path. The path grows past n numbers, so only the first ordering is saved.', 'Saving the path without copying it. Every result is then the same list, and it is empty at the end.'],
   follow: 'They may ask for a version without the used array: swap the chosen number into position k, recurse on k + 1, then swap back. The next question is 47, where the input has repeated values.',
 });
 DSA.problem({
@@ -94,11 +94,11 @@ DSA.problem({
   ask: 'You get different positive numbers and a target. Return every group of these numbers that adds up to the target. A number may be used many times. Two groups with the same numbers in another order count as one.',
   signals: ['All groups that reach a sum, not only the count of them.', 'The same number may be reused without limit.', 'Order inside a group does not matter, so each group must appear once.'],
   hints: ['How can you make sure that 2, 2, 3 and 3, 2, 2 are not both produced?', 'Build each group in rising order only. After you choose a number, never go back to a smaller one. And if the numbers are sorted, when can a loop stop early?', 'Sort. Recurse with a start index and the amount still needed. Loop from start, stop when a number is bigger than the amount, and recurse with the same index to allow reuse.'],
-  idea: 'A start index forces every group to be built in sorted order, so each group has only one way to appear. Sorting makes the early stop safe: when one candidate is too big, every later one is too big as well.',
+  idea: 'Every group has exactly one sorted form. After a number, the start index allows the same number or a later one. So the search can build every sorted form, and each one in a single way. Sorting also makes the early stop safe: when one candidate is too big, every later one is too big as well.',
   steps: ['Sort the candidates.', 'Recurse with a start index and the remaining amount.', 'If the remaining amount is 0, save a copy of the path and return.', 'Loop i from start. Stop the loop when the candidate at i is bigger than the remaining amount.', 'Add the candidate, recurse with the same i and a smaller amount, then remove it.'],
   key: 'Pick numbers in sorted order, and allow the same number again.',
   recap: ['Sort the numbers: this makes it possible to stop early.', 'Pick a number: subtract it from the amount and go deeper. The same number may be picked again.', 'Never pick an earlier number: this keeps out the same group in another order.', 'Amount is 0: save a copy. Number is bigger than the amount: stop this loop.'],
-  cx: 'Exponential time, at most about O(n^(t/m)): a path has at most t/m numbers, and each place has up to n choices. Here t is the target and m the smallest candidate. O(t/m) extra space for the path and the stack.',
+  cx: 'O(n^(t/m)) time: a path has at most t/m numbers, and each place has up to n choices. Here n is the number of candidates, t the target and m the smallest candidate. O(t/m) extra space for the path and the stack.',
   traps: ['Recursing with i + 1. That forbids reuse and solves a different problem.', 'Starting each loop from 0. The same group then appears in every order.', 'Stopping early without sorting first. A smaller candidate may still come later.'],
   follow: 'If only the number of groups is asked, it becomes a dynamic programming problem like Coin Change II. If each number may be used once and the input has repeats, it is 40.',
 });
@@ -124,12 +124,12 @@ DSA.problem({
   },
   ask: 'Given an array that may contain equal numbers, return every different subset. Two subsets with the same values count as one, so [1, 2] must appear only once.',
   signals: ['The input has repeated values but the answer must not have repeated results.', 'It looks like Subsets with one extra rule about duplicates.'],
-  hints: ['With the input 1, 2, 2, why does the plain subsets code produce the subset 1, 2 twice?', 'One loop takes the first 2 in one turn and the second 2 in the next turn. Both branches then build the same results. If equal values sit side by side, the repeat is easy to see.', 'Sort. Save the path at every call. In the loop from start, skip index i when i > start and a[i] equals a[i − 1].'],
-  idea: 'Inside one loop, every index is a different choice for the same position of the subset. Two equal values at that position lead to the same subsets, so only the first copy is tried. A deeper call may still take the second copy, which gives subsets with two equal values.',
+  hints: ['With the input 1, 2, 2, why does the plain subsets code produce the subset 1, 2 twice?', 'One loop takes the first 2 in one turn and the second 2 in the next. The first branch already builds everything that the second one can build. With equal values side by side, the repeat is easy to see.', 'Sort. Save the path at every call. In the loop from start, skip index i when i > start and a[i] equals a[i − 1].'],
+  idea: 'Inside one loop, every index is a different choice for the same position of the subset. The first of two equal values still has every later number open. So it builds all subsets that the second copy could build there, and only the first copy is tried. A deeper call may still take the second copy, which gives subsets with two equal values.',
   steps: ['Sort the array so equal values are neighbours.', 'On every call, save a copy of the path. Each call is one subset.', 'Loop i from start to the end.', 'If i is past start and a[i] equals a[i − 1], skip it.', 'Otherwise add a[i], recurse with start = i + 1, and remove it.'],
   key: 'Sort, and never start two branches at the same place with the same value.',
   recap: ['Sort the numbers: equal values stand together.', 'Save the list at every call: each call is one subset.', 'Try each number that comes after: add it, go deeper, remove it.', 'Same value as the one just tried in this loop: skip it.'],
-  cx: 'O(n × 2ⁿ) time in the worst case, plus O(n log n) for the sort. O(n) extra space for the path and the stack.',
+  cx: 'O(n × 2ⁿ) time: when all n numbers differ, there are 2ⁿ subsets, and each copy costs up to n. The sort costs less than that. O(n) extra space for the path and the stack.',
   traps: ['Writing i > 0 where i > start is needed. That also blocks the second copy in deeper calls, so [2, 2] is lost.', 'Forgetting to sort. Equal values are then not neighbours and the skip misses them.', 'Removing repeats with a set of strings but without sorting. From [1, 2, 1] the set keeps both "1,2" and "2,1", although they are the same subset.'],
   follow: 'The same skip rule solves 40 Combination Sum II. They may ask you to explain the difference between i > start and i > 0 with a small example such as 1, 2, 2.',
 });
@@ -157,13 +157,13 @@ DSA.problem({
   },
   ask: 'Given an array that may contain equal numbers, return every different ordering of it. Each ordering uses every array position once, and the same ordering must not appear twice.',
   signals: ['All orderings, but the input has repeated values.', 'The result must contain no duplicates, and a set of strings is seen as a weak answer.'],
-  hints: ['With the input 1, 1, 2, how many times does the plain permutations code produce 1, 1, 2? Why?', 'It puts the first 1 in front in one branch and the second 1 in front in another. So at one place of the ordering, each value should be tried only once.', 'Sort, then keep a used flag per index. Skip an index if it is used. Also skip it if it equals the index before it and that index is not used.'],
+  hints: ['With the input 1, 1, 2, how many times does the plain permutations code produce 1, 1, 2? Why?', 'It puts the first 1 in front in one branch and the second 1 in front in another. So at one place of the ordering, each value should be tried only once.', 'Sort, then keep a used flag per index. Skip an index if it is used. Also skip it if its value equals the value before it and that earlier index is not used.'],
   idea: 'Equal values are forced into the path in their index order: a copy may go in only after the copy before it. So each ordering of values can be built in one way only. A free earlier copy means this value was already tried at this place in an earlier turn of the loop.',
   steps: ['Sort the array so equal values are neighbours.', 'Keep a path and a used flag for each index.', 'If the path is full, save a copy and return.', 'Loop over all indexes. Skip a used index.', 'Skip index i if nums[i] equals nums[i − 1] and index i − 1 is not used.', 'Otherwise choose it, recurse, and undo the choice.'],
   key: 'Sort, and use equal numbers only in their order from left to right.',
   recap: ['Sort the numbers: equal values stand together.', 'Fill each place with a free number: mark it as used.', 'Equal to the number before it, and that one is not used: skip it, or the order repeats.', 'All places are full: save a copy. Then undo the last choice.'],
-  cx: 'O(n × n!) time in the worst case, when all values differ. O(n) extra space for the path, the flags and the call stack.',
-  traps: ['Forgetting to sort. The check looks only at the neighbour, so equal values must be side by side.', 'Comparing values without looking at the used flag. Then the second copy is always skipped, the path never gets full, and the result is empty.', 'Reading nums[i − 1] when i is 0. Check i > 0 first.'],
+  cx: 'O(n × n!) time: when all n values differ, there are n! orderings, and each is copied in O(n). Repeated values only make it fewer. O(n) extra space for the path, the flags and the call stack.',
+  traps: ['Forgetting to sort. The check looks only at the neighbour, so equal values must be side by side.', 'Comparing values without looking at the used flag. Then the second copy is always skipped, the path never gets full, and the result is empty.', 'Writing break in place of continue at an equal value. The loop then never reaches the values behind it, so [1, 1, 2] loses [2, 1, 1].'],
   follow: 'A second way counts each value in a map and loops over the different values, lowering the count on a choice. They may also ask how many results there are: n! divided by the factorial of each count.',
   fn: 'permuteUnique',
   code: [
@@ -241,9 +241,9 @@ DSA.problem({
   steps: ['Keep a path and a list of results.', 'If the path has k numbers, save a copy and return.', 'Compute need = k − path length.', 'Loop i from start to n − need + 1.', 'Add i, recurse with start = i + 1, then remove i.', 'Begin with start = 1.'],
   key: 'Pick numbers in rising order until you have k of them.',
   recap: ['Pick a number: then pick only from the larger ones.', 'You have k numbers: save a copy.', 'Not enough numbers left to reach k: stop early.', 'Undo: remove the number and try the next one.'],
-  cx: 'O(k × C(n, k)) time: every result is copied once, and the early stop means no branch is wasted. O(k) extra space for the path and the stack.',
-  traps: ['Recursing with start + 1 where i + 1 is needed. Used and smaller numbers come back, so wrong groups like [2, 2] and [3, 2] appear.', 'Looping all the way to n. It is still correct but explores many branches that cannot be completed.', 'Getting the limit wrong by one. With need numbers missing, the last useful value is n − need + 1.'],
-  follow: 'They may ask what the early stop saves. Without it, the recursion visits paths that are too short to finish. 216 adds a sum rule on top of the same start-value pattern.',
+  cx: 'O(k × C(n, k)) time: C(n, k) is the number of picks, and each one is copied in O(k). With the early stop every call leads to a pick, so no branch is wasted. O(k) extra space for the path and the stack.',
+  traps: ['Recursing with start + 1 where i + 1 is needed. Used and smaller numbers come back, so for n = 4 and k = 2 wrong groups like [2, 2] and [3, 2] appear.', 'Saving the path itself and not a copy. Every saved pick is then the same list, and it is empty at the end.', 'Stopping the loop one too early, at n − need. Every pick that holds the number n is then lost.', 'Stopping the loop one too late, at n − need + 2. The number n + 1 then gets into the picks.'],
+  follow: 'They may ask what the early stop saves. Looping up to n gives the same picks, but it also visits paths that can never be filled. For n = 20 and k = 18 that is 1,048,555 calls in place of 1,330. 216 adds a sum rule on top of the same start-value pattern.',
   fn: 'combine',
   code: [
     'function combine(n, k) {',
@@ -319,8 +319,8 @@ DSA.problem({
   steps: ['Recurse with a start value and the remaining amount.', 'If the path has k numbers: save a copy when the remaining amount is 0, then return in both cases.', 'Loop i from start. Stop when i is past 9 or i is bigger than the remaining amount.', 'Add i, recurse with i + 1 and the amount minus i, then remove i.', 'Begin with start = 1 and the amount n.'],
   key: 'Pick k different digits from 1 to 9 in rising order that add up to n.',
   recap: ['Pick a digit: then pick only from the larger ones.', 'Subtract it from the amount: stop the loop when a digit is bigger than what is left.', 'You have k digits: save a copy only if the amount is exactly 0.', 'Undo: remove the digit and try the next one.'],
-  cx: 'O(k × 2⁹) time at most: each of the 9 digits is in or out, so there are at most 512 paths, and saving one costs k steps. O(k) extra space for the path and the stack.',
-  traps: ['Saving the path when the amount is 0 but the path is shorter than k. Check the size first.', 'Recursing with i, which allows the same number twice. Use i + 1.', 'Forgetting to return when the path is full. The answer stays right, but the search wastes time on paths that are too long to be saved.'],
+  cx: 'O(k × 2⁹) time: each of the 9 digits is in or out, so there are at most 512 paths, and saving one costs k steps. O(k) extra space for the path and the stack.',
+  traps: ['Saving the path when the amount is 0 but the path is shorter than k. For k = 2 and n = 3 the group [3] gets in. Check the size first.', 'Recursing with i, which allows the same number twice. Use i + 1.', 'Stopping the loop when the number is equal to the amount. The last number of a group is always equal to it, so no group is ever found.'],
   follow: 'They may ask for more pruning: stop when even the k largest numbers cannot reach n. With only nine numbers, a loop over all 512 bit masks is also a fair answer.',
   fn: 'combinationSum3',
   code: [
@@ -367,7 +367,7 @@ DSA.problem({
         path.pop();
         s(11, `Back from the call. Remove ${i}. The path is ${fmt(path)} and rem is ${rem} again.`, show(i, start, rem), vars(i));
       }
-      const ask = rem === 0 ? (shortAsks++ < 1 ? { ask: { q: `The path ${fmt(path)} already has the sum ${n}, but only ${path.length} of ${k} numbers. What happens?`, right: 'Nothing is saved, the size is wrong', wrong: ['The path is saved, the sum is right', 'The loop goes on until the size is right'] } } : {}) : i <= 9 && stopAsks++ < 3 ? { ask: { q: `The path is ${fmt(path)} and rem is ${rem}. The next number is ${i}. What happens?`, right: 'Stop this loop', wrong: [`Choose ${i}`, `Skip ${i} and try ${i + 1}`] } } : {};
+      const ask = rem === 0 ? (shortAsks++ < 1 ? { ask: { q: `The path is ${fmt(path)}, k is ${k} and rem is 0. What happens?`, right: 'Nothing is saved, the path is too short', wrong: ['The path is saved, the sum is right', 'The loop goes on until the size is right'] } } : {}) : i <= 9 && stopAsks++ < 3 ? { ask: { q: `The path is ${fmt(path)} and rem is ${rem}. The next number is ${i}. What happens?`, right: 'Stop this loop', wrong: [`Choose ${i}`, `Skip ${i} and try ${i + 1}`] } } : {};
       s(8, i > 9 ? 'There is no number after 9. This loop is finished.' : rem === 0 ? `rem is 0, but the path has only ${path.length} of ${k} numbers. ${i} is bigger than 0, so stop this loop. This path is a dead end.` : `${i} is bigger than rem = ${rem}. Every later number is bigger too, so stop this loop.`, show(i, start, rem), vars(i <= 9 ? i : 0), ask);
     };
     go(1, n);
@@ -398,14 +398,14 @@ DSA.problem({
   },
   ask: 'You get a list of positive numbers, with repeats allowed, and a target. Return every different group that adds up to the target. Each list position may be used once per group.',
   signals: ['All groups with a given sum, where each item is used at most once.', 'The input has equal values, but the output must have no equal groups.'],
-  hints: ['With candidates 1, 1, 6 and target 7, the group 1, 6 can be built from either 1. How do you build it only once?', 'Sort so equal values are neighbours. Inside one loop, two equal values start the same set of groups. Only the first of them needs to be tried.', 'Recurse with start and the amount left. In the loop, skip index i when i > start and its value equals the one before. Recurse with i + 1. Stop when a value is bigger than the amount.'],
-  idea: 'One loop chooses the value for one position of the group. Equal values there give the same groups, so only the first copy is tried. The second copy can still be taken one level deeper, where i equals start, so groups with two equal values are kept.',
+  hints: ['With candidates 1, 1, 6 and target 7, the group 1, 6 can be built from either 1. How do you build it only once?', 'Sort so equal values are neighbours. Inside one loop, the first of two equal values builds every group that the second one could build. So only the first one needs to be tried.', 'Recurse with start and the amount left. In the loop, skip index i when i > start and its value equals the one before. Recurse with i + 1. Stop when a value is bigger than the amount.'],
+  idea: 'One loop chooses the value for one position of the group. The first of two equal values still has every later candidate open. So it builds all groups that the second copy could build there, and only the first copy is tried. The second copy can still be taken one level deeper, where i equals start, so groups with two equal values are kept.',
   steps: ['Sort the candidates.', 'Recurse with a start index and the remaining amount.', 'If the remaining amount is 0, save a copy of the path and return.', 'Loop i from start. Stop when the candidate is bigger than the remaining amount.', 'Skip index i if i is past start and its value equals the value before it.', 'Add the candidate, recurse with i + 1, then remove it.'],
   key: 'Like Combination Sum, but each number is used once and equal values are tried once per place.',
   recap: ['Sort the numbers: equal values stand together.', 'Pick a number and go deeper: continue with the numbers after it.', 'Same value as the one just tried in this loop: skip it, or groups will repeat.', 'Amount is 0: save a copy. Number is bigger than the amount: stop this loop.'],
-  cx: 'O(n × 2ⁿ) time in the worst case: each position is in or out of a group, and saving a group costs up to n. The early stop cuts most of it in practice. O(n) extra space for the path and the stack.',
+  cx: 'O(n × 2ⁿ) time: each of the n positions is in or out of a group, and saving a group costs up to n. The early stop cuts most of it in practice. O(n) extra space for the path and the stack.',
   traps: ['Writing i > 0 where i > start is needed. Then a group such as 1, 1, 6 is never built.', 'Recursing with i, as in 39. That uses one list position many times.', 'Removing equal groups afterwards with a set. With many equal candidates this is far too slow.', 'Skipping the sort. Both the duplicate check and the early stop depend on it.'],
-  follow: 'They may ask you to compare 39, 40 and 216: the only changes are i or i + 1 in the call, and the skip of equal neighbours. Explaining i > start with a small example is a common request.',
+  follow: 'They may ask you to compare 39, 40 and 216. 39 calls with i, because a number may be used again. 40 and 216 call with i + 1. 40 also skips equal neighbours, and 216 also fixes the size of a group. Explaining i > start with a small example is a common request.',
   fn: 'combinationSum2',
   code: [
     'function combinationSum2(c, target) {',

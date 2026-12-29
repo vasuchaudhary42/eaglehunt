@@ -12,7 +12,7 @@ DSA.think(27, [
 ]);
 DSA.think(75, [
   { at: 0, q: 'You could count the 0s, 1s and 2s and then write them back. Why does the code use three pointers?', right: 'Counting needs a second pass over the array', wrong: ['Counting needs O(n) extra space for the three totals', 'Counting fails when one color is missing'], why: 'Counting is also O(n) time and O(1) space. Name it first in the interview, then use the pointers to meet the one-pass rule.' },
-  { at: 6, visit: 2, q: 'After a swap with low, mid may move on. After a swap with high, it must stay. What is the difference?', right: 'Cells before mid are checked; the one at high is not', wrong: ['The value that comes from low is always a 0, never a 1', 'low and mid always stand on the same cell'], why: 'After any swap, ask: has the value that came in been seen before? Only an unseen value needs another look.' },
+  { at: 6, visit: 2, q: 'Could a 2 ever be left in one of the cells before mid?', right: 'No: mid moves on only from a 0 or a 1', wrong: ['Yes, until a later 0 pushes it to the back', 'Yes, when a swap with high brings in a second 2'], why: 'A second 2 can come from high, but mid stays there until that 2 is sent back too. So everything before mid is sorted at every moment.' },
   { at: 'end', q: 'mid also moves after a swap with high. What does [1, 2, 0] become?', right: '[1, 0, 2]: the 0 is never checked', wrong: ['[0, 1, 2]: the loop only ends earlier', '[1, 2, 0]: nothing changes'], why: 'The 0 comes from the unknown zone and lands in the zone for 1s. This bug is easy to miss, because [2, 1, 0] is still sorted correctly.', proof: { swap: ['high--;', 'high--; mid++;'], run: f => { const a = [1, 2, 0]; f(a); return a; }, gives: [1, 0, 2] } },
 ]);
 DSA.think(80, [

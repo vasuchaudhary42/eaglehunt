@@ -7,7 +7,7 @@ DSA.think(53, [
 ]);
 DSA.think(152, [
   { at: 0, q: 'For sums, one number per index is enough. What is different for products?', right: 'One value can turn the worst product into the best', wrong: ['A product cannot be extended by one value', 'A longer part always has a larger product'], why: 'Adding the same value keeps the order of two sums. Multiplying by a negative value turns the order around, so both ends matter.' },
-  { at: 8, q: 'best is compared with hi only, never with lo. Is that safe?', right: 'Yes, lo is never larger than hi', wrong: ['No, lo can win when every value is negative', 'Yes, because lo is always negative'], why: 'Both describe parts that end here: hi the largest product, lo the smallest. lo is kept only for a negative value that may come later.' },
+  { at: 8, q: 'best is compared with hi only, never with lo. Is that safe?', right: 'Yes, once both are updated, hi is at least lo', wrong: ['No, lo can win when every value in the array is negative', 'Yes, because lo is always negative'], why: 'hi is the largest product that ends here, lo the smallest. Only between the swap and the two updates can lo be the larger one, and best is not compared there.' },
   { at: 'end', q: 'The line that swaps hi and lo is removed. What does [2, −3, −4] return?', right: '12', wrong: ['24', '2'], why: 'At −4 the code multiplies hi, which is −3. The product 24 needs the −6 that waits in lo.', proof: { swap: ['if (x < 0) [hi, lo] = [lo, hi];', ''], run: f => f([2, -3, -4]), gives: 12 } },
 ]);
 DSA.think(188, [

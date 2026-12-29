@@ -242,7 +242,7 @@ DSA.lesson(1094, {
     { note: 'Now, with all trips written, walk along the road once. The load goes up to 3 but never above 3, so the answer is true. Checking earlier makes no sense: a later trip may still add people.', panels: [road('one walk, one check at each point', ['change', ['+1', '+2', 0, '−1', 0, '+1', 0, '−3']], ['load', [1, 3, 3, 2, 2, 3, 3, 0], { 1: 'hit', 2: 'hit', 5: 'hit', 6: 'hit' }])] },
   ],
   parts: [
-    { name: 'The road', lines: [2, 4], what: 'Find the last point where people get out. Make one cell for each point, all 0.', why: 'The last point needs a cell too, so the length is last + 1.' },
+    { name: 'The road', lines: [2, 4], what: 'Find the last point where people get out. Make one cell for each point, all 0.', why: 'Points are counted from 0, so a cell for the last point means last + 1 cells. In many languages a write past the end crashes.' },
     { name: 'Write the changes', lines: [5, 8], what: 'For each trip, add its people at the start and take them away at the end.', why: 'Two writes are enough, however long the ride is.' },
     { name: 'Drive along the road', lines: [9, 11], what: 'Add up the changes, point by point.', why: 'The running sum is the number of people in the car at this point.' },
     { name: 'Check', lines: [12, 12], what: 'Stop with false when there are more people than seats.', why: 'One point with too many people is enough to say no.' },

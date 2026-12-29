@@ -17,7 +17,7 @@ DSA.think(724, [
 ]);
 DSA.think(1732, [
   { at: 0, q: 'The array gives changes. Of which numbers do we need the maximum?', right: 'The sums of the first changes: none, one, two and so on', wrong: ['The changes themselves', 'The sums of all parts of the array, wherever they start'], why: 'Every point is measured from the start, so each sum begins at the first change. A part from the middle is not an altitude.' },
-  { at: 5, visit: 3, q: 'We now know the altitude of one more point. Why do we not keep a list of all altitudes?', right: 'Only the highest one so far can still be the answer', wrong: ['The last altitude is always the answer', 'Each new altitude is higher than the one before'], why: 'Two numbers are enough: alt to build the next point, and best for the answer. Before you store a list, ask who will read it.' },
+  { at: 5, visit: 3, q: 'We now know the altitude of one more point. Why do we not keep a list of all altitudes?', right: 'Of the points so far, only the highest can be the answer', wrong: ['The last altitude is always the answer', 'Each new altitude is higher than the one before'], why: 'Two numbers are enough: alt to build the next point, and best for the answer. Before you store a list, ask who will read it.' },
   { at: 'end', q: 'best starts at −Infinity, as in many maximum loops. What does [-3] return?', right: '−3', wrong: ['0', '−Infinity'], why: 'There is one more point than there are changes. The loop sees only the points after a change, so best must already hold the start.', proof: { swap: ['best = 0', 'best = -Infinity'], run: f => f([-3]), gives: -3 } },
 ]);
 })();

@@ -26,13 +26,13 @@ DSA.problem({
   ask: 'You get an array of positive numbers and a target. Find the shortest run of neighbours whose sum is at least the target. Return its length, or 0 if no run reaches the target.',
   signals: ['The words "shortest subarray" with a rule like "sum at least target".', 'All numbers are positive, so a longer window always has a bigger sum.'],
   hints: ['All numbers are positive. What happens to the sum when the window gets one value longer, or one value shorter?', 'Once a window reaches the target, a longer window with the same left end is never better. Try to make it shorter instead.', 'Move right one step at a time and add the value. While the sum is at least the target, record the length, remove the left value and move left.'],
-  idea: 'With positive numbers, growing a window raises its sum and shrinking lowers it. Take one start. The first end that reaches the target gives its shortest window, because every later end only makes it longer. So after recording it, this start is finished and left moves on for good.',
+  idea: 'With positive numbers, growing a window raises its sum and shrinking lowers it. Take one start. The first end that reaches the target gives its shortest window, because every later end only makes it longer. So after recording it, this start is finished and left moves on for good. right need not go back: an earlier end was too small even with the dropped value.',
   steps: ['Start with left = 0, sum = 0 and best = Infinity.', 'Move right over the array and add nums[right] to sum.', 'While sum ≥ target: record right − left + 1, subtract nums[left], move left.', 'Return best, or 0 if best was never set.'],
   key: 'Grow until the sum is big enough, then shrink to find the shortest.',
   recap: ['Add the next value: the window grows to the right.', 'Sum reaches the target: save the length, then drop the left value.', 'Keep dropping: while the sum is still big enough.', 'Never reached the target: return 0.'],
   cx: 'O(n) time: each value is added once and removed at most once. O(1) space: only the sum, left and best are kept.',
   traps: ['Using "if" in place of "while" for the shrinking. One new value can allow several steps from the left.', 'Recording the length after shrinking has stopped. That window is already below the target.', 'Returning Infinity when no window works. The answer must be 0 then.'],
-  follow: 'They may ask for O(n log n): build prefix sums and binary search the end for each start. With negative numbers the window fails, and 862 needs a deque.',
+  follow: 'They may ask for O(n log n): build prefix sums and binary search the end for each start. With negative numbers the window fails. Shortest Subarray with Sum at Least K (862) allows them and needs a deque.',
   fn: 'minSubArrayLen',
   code: [
     'function minSubArrayLen(target, nums) {',
@@ -97,11 +97,11 @@ DSA.problem({
   ask: 'All words in a list have the same length. Find every index of s where a substring starts that is made of all the words, each used once, in any order, with nothing between them.',
   signals: ['Every word has the same length, so s can be cut into equal pieces.', 'The substring you look for always has the same total length: a window of fixed size, counted in words.'],
   hints: ['Every match has the same length. If s is cut into pieces of one word length, what does a match look like?', 'A match is a run of pieces that holds each word as often as the list does. A cut can begin at index 0, 1 and so on, up to the word length minus 1.', 'For each cut, slide a window one piece at a time with a count map. A piece outside the list empties the window. Too many copies of a word: drop pieces from the left.'],
-  idea: 'Any match lines up with exactly one of the cuts, so trying every cut finds all matches. Inside one cut, the window never holds more copies of a word than the list has. When it holds as many pieces as the list has words, it must hold exactly the list.',
+  idea: 'Any match lines up with exactly one of the cuts, so trying every cut finds all matches. A dropped start is never lost: its window would hold a foreign piece or too many copies of a word. So the window never holds more copies than the list has. When it holds as many pieces as the list has words, it must hold exactly the list.',
   steps: ['Count how often each word is in the list.', 'For each start from 0 to word length − 1, begin with an empty window at that start.', 'Read the next piece. If it is not in the list, empty the window and restart after the piece.', 'Otherwise add it. While the window has too many copies of it, drop the leftmost piece.', 'If the window now holds as many pieces as there are words, record its left index.'],
   key: 'All words have one length, so read the text in word-sized pieces.',
   recap: ['Count the words of the list: this is what the window must hold.', 'Try every shift: from 0 up to the word length minus 1. Each shift cuts the text differently.', 'Add the next piece: an unknown piece empties the window.', 'Too many copies of a word: drop pieces from the left until it fits.', 'Window has as many pieces as the list: save its start.'],
-  cx: 'O(n × L) time for a text of length n and words of length L. All L cuts together read about n pieces, and each piece has L letters. O(m × L) space for m words.',
+  cx: 'O(n × L) time: n is the length of s and L the length of a word. All L cuts together read about n pieces of L letters. Counting the m words of the list adds m × L, which is not more while m ≤ n. O(m × L) space: the maps hold at most m different words of L letters.',
   traps: ['Trying only the cut that starts at index 0. A match can start at any index, so every cut is needed.', 'Using a set of words. The list can hold the same word twice, so counts are needed.', 'Emptying the whole window when a word appears too often. Only the pieces up to its first copy must go.'],
   follow: 'The plain version checks every start index with a fresh map: O(n × m × L). Say it first, then explain that sliding by one word reuses the counts.',
   fn: 'findSubstring',
@@ -204,8 +204,8 @@ DSA.problem({
   steps: ['Fill need with the letter counts of p, and set missing to the length of p.', 'For each index i: if the window still lacks s[i], lower missing. Then lower need for s[i].', 'If the window is now too long, raise need for the letter at i − p.length. If that need is above 0, raise missing.', 'If missing is 0, record the start i − p.length + 1.'],
   key: 'Slide a window as long as the pattern and track how many letters are still missing.',
   recap: ['Count the letters of the pattern: missing starts at its length.', 'A letter comes in: if it was needed, missing goes down.', 'A letter goes out: if it is needed again, missing goes up.', 'Nothing is missing: save the start of this window.'],
-  cx: 'O(n) time for a string of length n. O(1) space, because there are at most 26 letters.',
-  traps: ['Sorting every window. With k as the length of p, that costs O(n × k log k) and misses the point of the window.', 'Lowering missing for every letter that enters. An extra copy does not help, so check that need is above 0 first.', 'Recording the index i. The answer is the start of the window, i − p.length + 1.'],
+  cx: 'O(n + m) time: the m letters of p are counted once. Each of the n letters of s enters once and leaves at most once. O(1) space: need holds at most 26 letters.',
+  traps: ['Sorting every window. With k as the length of p, that costs O(n × k log k), which is far too slow when p is long.', 'Lowering missing for every letter that enters. An extra copy does not help, so check that need is above 0 first.', 'Recording the index i. The answer is the start of the window, i − p.length + 1.'],
   follow: 'Another well-known version keeps two arrays of 26 counts and compares them after every step. It is O(26 × n) and easier to write. Permutation in String (567) is the same task with a yes or no answer.',
   fn: 'findAnagrams',
   code: [
@@ -241,7 +241,7 @@ DSA.problem({
       L(`need for p = "${p}" (letter: how many the window lacks)`, [...need].map(([c, v]) => `${c}: ${v}`)),
       L('out', out),
     ];
-    const vars = i => [['i', i], ['missing', missing], ['window', i < 0 ? '""' : `"${str.slice(lo, i + 1)}"`]];
+    const vars = i => [['i', i < 0 ? '–' : i], ['missing', missing], ['window', i < 0 ? '""' : `"${str.slice(lo, i + 1)}"`]];
     s(4, `p has ${k} letter${k === 1 ? '' : 's'}. need says how many of each letter the window still lacks. The window is empty, so missing = ${k}.`, show(-1), vars(-1));
     for (let i = 0; i < n; i++) {
       const enter = str[i], before = need.get(enter) || 0;
@@ -287,12 +287,12 @@ DSA.problem({
   ask: 'Given two strings of lowercase letters, s1 and s2, say whether some substring of s2 is a rearrangement of s1. Return true or false.',
   signals: ['"Permutation of s1 inside s2": the letters must be next to each other, in any order.', 'The window always has the length of s1, so it has a fixed size.'],
   hints: ['A rearrangement of s1 has the same length and the same letter counts as s1. Which windows of s2 can match?', 'Slide a window of that length over s2. One letter enters and one leaves, so only two counts change per step.', 'Keep 26 counts for s1 and 26 for the window, plus how many of the 26 letters have equal counts. Update that number for the two changed letters. At 26, return true.'],
-  idea: 'A window is a rearrangement of s1 exactly when all 26 letter counts are equal. matches is the number of letters with equal counts. A step changes two counts only, so matches can be corrected in O(1) and is always right.',
+  idea: 'A window is a rearrangement of s1 exactly when all 26 letter counts are equal. matches is the number of letters with equal counts. A step changes at most two counts, and the other letters stay as they were. So checking only those two before and after the change keeps matches right.',
   steps: ['If s1 is longer than s2, return false.', 'Count the letters of s1 into want and the first window of s2 into have.', 'Set matches to the number of letters where want and have are equal.', 'For each next index: add the new letter and fix matches, then remove the old letter and fix matches.', 'Return true as soon as matches is 26. Check once more after the loop.'],
   key: 'Slide a window as long as the first string and compare letter counts.',
   recap: ['Count the letters: of the first string, and of the first window in the second.', 'Count how many of the 26 letters already agree: call it matches.', 'Slide by one: one letter comes in, one goes out. Correct matches for these two only.', 'All 26 agree: return true.'],
-  cx: 'O(n) time for s2 of length n, after 26 steps of setup. O(1) space: two arrays of 26.',
-  traps: ['Checking only inside the loop. The last window is finished after the loop, so it needs its own check.', 'Raising matches when a count becomes equal but not lowering it when an equal count breaks.', 'Forgetting the case where s1 is longer than s2. Reading past the end gives NaN indexes.'],
+  cx: 'O(n) time: n is the length of s2. Each letter enters once and leaves at most once, after one comparison of 26 counts. O(1) space: two arrays of 26 counts.',
+  traps: ['Checking only inside the loop. The last window is finished after the loop, so it needs its own check.', 'Raising matches when a count becomes equal but not lowering it when an equal count breaks.', 'Lowering matches each time a count is not equal after a step. If it was not equal before the step either, there is no match to lose.'],
   follow: 'The shorter version compares the two arrays of 26 after every step. It is O(26 × n) and fine to say first. Find All Anagrams (438) asks for every start index instead of true or false.',
   fn: 'checkInclusion',
   code: [
