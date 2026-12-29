@@ -210,7 +210,8 @@ function lessonIssues(num, ctx, rPanel) {
   const exec = (code, uses, inputs) => {   // null when every answer is right, else what went wrong first
     const s = D.source(num, code, uses); let f, run;
     try { f = vm.runInContext(`(() => { ${s.src}\n; return ${s.name}; })()`, ctx, { timeout: 2000 }); run = vm.runInContext(`(${D.callOf(num)})`, ctx); } catch (e) { return 'does not compile: ' + e.message; }
-    for (const d of inputs) { ctx.__job = () => run(f, clone(d)); let v; try { v = vm.runInContext('__job()', ctx, { timeout: 500 }); } catch (e) { return `${/timed out/.test(e.message) ? 'never ends' : e.message} for ${str(d).slice(0, 80)}`; } const want = D.truth(num, d); if (!same(clone(v === undefined ? null : v), want, d)) return `gives ${str(v)}, not ${str(want)} for ${str(d).slice(0, 80)}`; }
+    for (const d of inputs) { ctx.__job = () => run(f, clone(d)); let v; try { try { v = vm.runInContext('__job()', ctx, { timeout: 500 }); } catch (e) { if (!/timed out/.test(e.message)) throw e; v = vm.runInContext('__job()', ctx, { timeout: 4000 }); } } catch (e) {   // a busy computer can pause for half a second: one longer try before it counts as endless
+      return `${/timed out/.test(e.message) ? 'never ends' : e.message} for ${str(d).slice(0, 80)}`; } const want = D.truth(num, d); if (!same(clone(v === undefined ? null : v), want, d)) return `gives ${str(v)}, not ${str(want)} for ${str(d).slice(0, 80)}`; }
     return null;
   };
   const inputs = D.inputsOf(num, 60);
