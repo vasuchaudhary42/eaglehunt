@@ -36,7 +36,7 @@ DSA.problem({
   steps: ['Keep a deque of indexes. Their values decrease from front to back.', 'For each i: pop from the back while the value there is ≤ a[i].', 'Push i at the back.', 'If the front index is ≤ i − k, it left the window. Move the head forward.', 'From i = k − 1 on, the value at the front is the answer for this window.'],
   key: 'A value that is older and not larger than the new one can never be the maximum again.',
   recap: ['Keep a queue of indexes: their values go down from front to back.', 'New value comes: remove smaller or equal values from the back, then add it.', 'Front is too old: remove it when it has left the window.', 'Read the front: it is the maximum of this window.'],
-  cx: 'O(n) time: each index is pushed once and popped at most once. O(k) space with a real deque: it holds at most k indexes at a time. With a head index, the array behind it can grow to n.',
+  cx: 'O(n) time: each index is pushed once and popped at most once. O(k) space with a real deque: it holds at most k + 1 indexes, because i is pushed before the old front is dropped. With a head index, the array behind it can grow to n.',
   traps: ['Storing values instead of indexes while popping equal values. For [5, 5, 2] with k = 2 the first 5 is popped. When its place leaves the window, comparing values removes the second 5 by mistake.', 'Popping with "if" instead of "while". One new value can beat several values at the back, and all of them must go.', 'Writing the first answer at i = k instead of i = k − 1.'],
   follow: 'A max heap of pairs also works in O(n log n): pop the top while its index is outside the window. They may also ask why the code moves head and does not call shift: shift can move every item behind the front.',
 });

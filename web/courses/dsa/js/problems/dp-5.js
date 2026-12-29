@@ -68,13 +68,13 @@ DSA.problem({
   key: 'Keep two numbers for each trade: the money after its buy and after its sale. Each buy is paid from the sale before it.',
   recap: ['Keep two lists: the most money after each buy and after each sell.', 'For each price: go through the trades from 1 to k.', 'Buy number j: money after sale j − 1, minus the price.', 'Sell number j: money after buy j, plus the price. Return the last sale.'],
   cx: 'O(n · k) time: each of the n prices updates all k trade numbers. O(k) space: one buy value and one sell value for each trade.',
-  traps: ['Starting buy at 0. Holding a share before any day is impossible, so it must be −∞.', 'Reading buy[j − 1] instead of sell[j − 1] when buying. buy[0] is −∞, so no share is ever bought, and the answer is always 0.', 'Adding up the k largest daily rises. A trade can last many days: for k = 1 and prices 1, 2, 3 this gives 1, not 2.'],
+  traps: ['Starting buy at 0. Holding a share before any day is impossible, so it must be −∞. With 0, k = 1 and the single price 5 give 5, not 0.', 'Reading buy[j − 1] instead of sell[j − 1] when buying. buy[0] is −∞, so no share is ever bought, and the answer is always 0.', 'Adding up the k largest daily rises. A trade can last many days: for k = 1 and prices 1, 2, 3 this gives 1, not 2.'],
   follow: 'With n days, a limit k of n / 2 or more never matters, because a useful trade needs two days of its own. Then add up every rise from one day to the next in O(n). With k = 2 this is problem 123.',
   fn: 'maxProfit',
   code: [
     'function maxProfit(k, prices) {',
     '  const buy = new Array(k + 1).fill(-Infinity);   // best cash while holding share j',
-    '  const sell = new Array(k + 1).fill(0);          // best cash after j sales',
+    '  const sell = new Array(k + 1).fill(0);          // best cash with at most j sales',
     '  for (const p of prices) {',
     '    for (let j = 1; j <= k; j++) {',
     '      buy[j] = Math.max(buy[j], sell[j - 1] - p);   // keep, or buy share j today',
@@ -97,7 +97,7 @@ DSA.problem({
       B('prices', P, { cls: x => (x === i ? 'on' : x < i ? 'pre' : ''), ptrs: i >= 0 ? [{ n: 'p', i, c: 'p1' }] : [] }),
       G('best cash for each trade number j', [buy, sell].map((arr, r) => arr.map((v, c) => ({ v: fm(v), c: r === row && c === j ? 'on' : (row === 0 && r === 1 && c === j - 1) || (row === 1 && r === 0 && c === j) ? 'r2' : '' }))), { rh: ['buy', 'sell'], ch: buy.map((_, c) => 'j=' + c) }),
     ];
-    s(3, `sell[j] is the best cash after j sales. It is 0 before any day. buy[j] is the best cash while holding share j. That is not possible yet, so it is −∞.`, show(-1, -1, -1), [['k', k]]);
+    s(3, `sell[j] is the best cash with at most j sales, so it is 0 before any day. buy[j] is the best cash while holding share j. That is not possible yet, so it is −∞.`, show(-1, -1, -1), [['k', k]]);
     P.forEach((p, i) => {
       s(4, `Day ${i}: the price is ${p}. ${k === 1 ? 'Update trade number 1, the only one.' : `Update every trade number from 1 to ${k}.`}`, show(i, -1, -1), [['p', p]]);
       for (let j = 1; j <= k; j++) {

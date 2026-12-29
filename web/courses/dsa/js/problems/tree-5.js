@@ -377,7 +377,7 @@ DSA.problem({
   full: {
     text: [
       'You get the roots of two binary trees. A leaf is a node without children. The leaf sequence of a tree is the list of the values of all its leaves, read from left to right. Leaves can be on different levels; only left and right decide their order.',
-      'Decide whether the two trees have the same leaf sequence: equally many leaves, with equal values in the same order.',
+      'Decide whether the two trees have the same leaf sequence: equally many leaves, with equal values in the same order. Such trees are called leaf-similar.',
       'Nothing else matters. The trees can have different shapes, different depths, and different values in the nodes that are not leaves. The leaf sequence of an empty tree is empty.',
     ],
     input: [['root1', 'TreeNode or null', ROOT + ' An empty tree is null, written as [].'], ['root2', 'TreeNode or null', 'the root node of the second tree, written in the same way']],

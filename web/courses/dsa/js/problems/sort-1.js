@@ -97,7 +97,7 @@ DSA.problem({
   num: 164,
   full: {
     text: [
-      'You get an array of whole numbers called nums, in any order. Imagine that its values are sorted from small to large. Look at each two values that stand next to each other in that sorted order.',
+      'You get an array of whole numbers called nums, in any order. Imagine that its values are sorted from small to large. Look at every two values that stand next to each other in that sorted order.',
       'Return the largest difference between two such neighbours.',
       ['Neighbours are meant in the sorted order, not in the array you get.', 'Equal values are neighbours too. Their difference is 0.', 'If there are fewer than two values, return 0.'],
       'Your method must take O(n) time and O(n) extra space. A normal sort takes O(n log n) time, so it does not keep this rule.',

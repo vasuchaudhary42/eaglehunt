@@ -24,7 +24,7 @@ DSA.problem({
   },
   ask: 'Find the smallest positive whole number that is not in an unsorted array. The array can hold negatives, zeroes and repeats. Use O(n) time and no extra array.',
   signals: ['They ask for a missing number and forbid both sorting and extra space.', 'With n values, the answer is always between 1 and n + 1.'],
-  hints: ['The array has n places. How large can the answer be at most? Think about the best case, 1 to n all present.', 'Only values from 1 to n matter. Each of them can have a home inside the array: value v lives at index v − 1.', 'Swap the value at index i into its home. Repeat while the new value there still has a free home. Then the first index i not holding i + 1 gives the answer.'],
+  hints: ['The array has n places. How large can the answer be at most? Think about the best case, 1 to n all present.', 'Only values from 1 to n matter. Each of them can have a home inside the array: value v lives at index v − 1.', 'Swap the value at index i into its home. Repeat until its home already holds that value, or it has no home. Then the first index i not holding i + 1 gives the answer.'],
   idea: 'At best, the n places hold exactly 1 to n, and then the answer is n + 1. So the answer is never larger, and only values 1 to n matter. After every such value sits at its home index, the array is its own record of what exists. The first index with the wrong value names the missing number.',
   steps: ['For each index i, look at the value v = nums[i].', 'While v is between 1 and n and index v − 1 does not hold v yet, swap v into index v − 1.', 'Walk the array again. The first index i where nums[i] is not i + 1 gives the answer i + 1.', 'If every index is right, the answer is n + 1.'],
   key: 'Send every value home: value 1 to place 0, value 2 to place 1, and so on.',
@@ -265,7 +265,7 @@ DSA.problem({
   recap: ['Make one empty string per row: with only one row, return the text unchanged.', 'Add each letter to the current row: then move one row in the current direction.', 'Turn around at the edges: go down from the top row and up from the bottom row.', 'Join the rows: from top to bottom.'],
   cx: 'O(n) time: each letter is added to one row. O(n) space: together the rows hold every letter once.',
   traps: ['Leaving out the test for one row. Row 0 is then the top and the bottom at once. The step goes to row 1, and "AB" gives "AundefinedB".', 'Writing step = −step at both ends while the step starts at +1. The flip at row 0 sends the first move to row −1, and "ABC" in 2 rows gives only "A". Set the step as shown, or start it at −1.', 'Testing r === numRows for the bottom row. The last row is numRows − 1, so the turn comes one row too late. "ABC" in 2 rows gives "ABundefinedC".'],
-  follow: 'Without the row strings: the pattern repeats every 2 × rows − 2 letters, called one period. The top and the bottom row have one letter in each period. A middle row has two: one on the way down and one on the way up. Jump from period to period and read them directly.',
+  follow: 'Without the row strings: with two rows or more, the pattern repeats every 2 × rows − 2 letters, called one period. The top and the bottom row have one letter in each period. A middle row has two: one on the way down and one on the way up. Jump from period to period and read them directly.',
   fn: 'convert',
   code: [
     'function convert(s, numRows) {',

@@ -305,7 +305,7 @@ DSA.problem({
   recap: ['Mark the write place: it starts at the first index.', 'Read every value: skip the zeroes.', 'Found a non-zero value: swap it with the write place, then move that place right.'],
   cx: 'O(n) time: every value is read once, with at most one swap for it. O(1) extra space: the swaps stay inside the array.',
   traps: ['Swapping each zero with the last value. The zeroes reach the end, but the order of the other values is lost.', 'Copying instead of swapping and forgetting the second loop that fills the tail with zeroes.', 'Cutting out each zero with splice and pushing it at the end, inside this loop. The next value slides to index r and is jumped over: [0, 0, 1] becomes [0, 1, 0].'],
-  follow: 'They may ask for fewer writes. Swap only when w and r differ, so a value that stands right is not written again. Copying forward and filling the tail with zeroes is not always better: [0, 0, 0, 1] needs 4 writes, and the swap needs 2.',
+  follow: 'They may ask for fewer writes. Swap only when w and r differ, so a value that is already in its place is not written again. Copying forward and filling the tail with zeroes is not always better: [0, 0, 0, 1] needs 4 writes, and the swap needs 2.',
   fn: 'moveZeroes',
   code: [
     'function moveZeroes(nums) {',
