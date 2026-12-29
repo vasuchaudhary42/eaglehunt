@@ -258,7 +258,7 @@ What it cannot check, so a reviewer must: that the explanation is correct and cl
 
 - **A problem**: add it to `BANK` and `STRAT`, write `DSA.problem` in the right file (at most 8 problems per file) and its three developer questions in the `js/think` file of the same name, then run the check for that file.
 - **A problem file**: wrap in an IIFE, add a `<script src>` after `js/examples.js` in the course's `index.html` and the file to the DSA entry in `web/courses/registry.js` (the root check fails if you forget). Do the same for its `js/think` file.
-- **A strategy card**: append to `TOPICS[..].strat` in `js/data.js` (`n, when, idea, ex, cx, trap, steps`, optional `tpl` and `anim`). Append only: `STRAT` stores indexes.
+- **A strategy card**: append to `TOPICS[..].strat` in `js/data.js` (`n, when, idea, ex, cx, trap, steps`, optional `tpl` and `anim`). Append only: `STRAT` stores indexes. To edit card texts, use `node tools/dsa-cards.js` (`out`, `check`, `in`); the fields and the marks are in `plan/card-brief.md`. A moved problem changes in `STRAT` and in `FAM`.
 - **A panel type**: add the helper in `js/algos.js` and the drawing branch in `rPanel`; document it in the table above.
 
 ## 7. Release checklist

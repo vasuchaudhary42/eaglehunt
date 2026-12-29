@@ -390,7 +390,7 @@ DSA.problem({
   recap: ['Visit left, node, right: this gives the values in sorted order.', 'Remember the value before: at first there is none.', 'Compare: this value minus the one before. Keep the smallest difference.'],
   cx: 'O(n) time: each node is visited once and gets a fixed amount of work. O(h) space for the call stack, where h is the height of the tree.',
   traps: ['Comparing each node only with its two children. The closest value can be far away in the tree, such as the root and the leftmost node of its right subtree.', 'Testing "if (prev)" when a value can be 0. Zero is falsy, so compare prev with null.', 'Keeping prev as a parameter of the recursive call. It must be shared by all calls, so keep it outside.'],
-  follow: 'What if the tree is not a search tree? Then in-order is not sorted. Collect all values, sort them and compare neighbours: O(n log n). Problem 783 is this same problem under another name.',
+  follow: 'What if the tree is not a search tree? Then in-order is not sorted. Collect all values, sort them and compare neighbours: O(n log n). Problem 783 is this same problem under another name. A tree that is one chain of 10,000 nodes can overflow the call stack in plain Node; a stack of your own avoids that.',
   fn: 'getMinimumDifference',
   code: [
     'function getMinimumDifference(root) {',

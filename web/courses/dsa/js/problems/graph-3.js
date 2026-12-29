@@ -410,7 +410,7 @@ DSA.problem({
   recap: ['Put the start cell in a min-heap: with its own height.', 'Take the cell with the lowest level out: if it is the goal, return the level.', 'Add its new neighbours: their level is the larger of the current level and their own height.', 'Mark them at once: so no cell enters the heap twice.'],
   cx: 'O(n² log n) time, O(n²) space. Each of the n² cells enters the heap once.',
   traps: ['Adding the heights as in normal Dijkstra. The cost of a step is the larger of the two values, not their sum.', 'Starting at level 0. The start cell has a height too, so the first level is that height.', 'Using plain BFS. BFS finds the path with the fewest cells, but the answer needs the path whose highest cell is as low as possible.'],
-  follow: 'Two other answers are common. Binary search on the time, with a BFS that checks whether the end is reachable. Or sort the cells by height and join them with Union-Find until start and end are connected.',
+  follow: 'Two other answers are common. Binary search on the time, with a BFS that checks whether the end is reachable. Or sort the cells by height and join them with Union-Find until start and end are connected. Here a cell may be marked when it enters the heap, because the cost of entering it is the same from every side.',
   fn: 'swimInWater',
   uses: ['Heap'],
   code: [

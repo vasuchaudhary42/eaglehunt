@@ -115,7 +115,7 @@ DSA.problem({
   key: 'A text can be cut if a shorter beginning can be cut and the rest is a word.',
   recap: ['Put the words in a set: the empty beginning is always fine.', 'For each length: try every cut point before it.', 'Beginning is fine and the last part is a word: this length is fine too.', 'Return the result for the whole text: true or false.'],
   cx: 'O(n³) time in the worst case: n² pairs of i and j, and each slice copies up to n letters. O(n) space for dp, besides the word set.',
-  traps: ['Greedy: always taking the longest word that fits. "aaaaaaa" with the words aaaa and aaa fails that way.', 'Plain recursion without remembering answers. It tries the same rest of the string again and again and becomes exponential.', 'Making dp only n long. There are n + 1 prefix lengths, from 0 to n.'],
+  traps: ['Greedy: always taking the longest word that fits. "aaaaaa" with the words aaaa and aaa fails that way.', 'Plain recursion without remembering answers. It tries the same rest of the string again and again and becomes exponential.', 'Making dp only n long. There are n + 1 prefix lengths, from 0 to n.'],
   follow: 'To make it faster, let j go back only as far as the longest word. Word Break II (140) asks for every sentence: use the same table, then build the sentences with backtracking.',
   fn: 'wordBreak',
   code: [

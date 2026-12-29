@@ -22,7 +22,7 @@ DSA.lesson(73, {
       name: 'Erase at once', cx: ['O(r × c × (r + c))', 'O(1)'],
       say: 'Walk over the grid. When you see a 0, clear its row and its column right away.',
       code: ['function setZeroes(m) {', '  const R = m.length, C = m[0].length;', '  for (let i = 0; i < R; i++)', '    for (let j = 0; j < C; j++)', '      if (m[i][j] === 0) {', '        for (let x = 0; x < C; x++) m[i][x] = 0;', '        for (let y = 0; y < R; y++) m[y][j] = 0;', '      }', '}'],
-      fails: { d: { m: [[1, 2, 0, 4], [5, 6, 7, 8], [9, 0, 3, 1]] }, why: 'The first 0 clears row 0 and column 2. Then the walk reaches row 1 and finds a 0 that we wrote. The code cannot tell it from a real one, so it clears row 1 too.' },
+      fails: { d: { m: [[1, 2, 0, 4], [5, 6, 7, 8], [9, 0, 3, 1]] }, why: 'The first 0 clears row 0 and column 2. The next cell of the walk now holds a 0 that we wrote. The code cannot tell it from a real one, so it clears column 3 too. In row 1 the same happens again.' },
       learn: 'Finish reading the input before you change it.',
     },
     {
@@ -39,11 +39,11 @@ DSA.lesson(73, {
     return [
       { note: 'Here are the two lists, already filled. The row list stands on the left and the column list on top. Each list has the same size as the line of the grid beside it. Could that line hold the list?', panels: [lists('the grid with its two lists', a, [T, N, T], [N, T, T, N])] },
       { ask: { q: 'Row 2 must be cleared. Its first cell holds 9. May we write the mark over the 9?', right: 'Yes, that 9 must become 0 anyway', wrong: ['No, the 9 is still needed later on', 'Only if we first keep a copy of the whole row'] },
-        note: 'The row 2 mark moves into the first cell of row 2. All of row 2 must end as 0, so this 0 is only written early. Nothing is lost.', panels: [lists('the row list moves into column 0', b, [T, X, X], [N, T, T, N], at([2, 0, 'hit'], [1, 0, 'pre']))] },
+        note: 'The row 2 mark moves into the first cell of row 2. All of row 2 must end as 0, so this 0 is only written early. Row 1 keeps its 5, and any number but 0 means no.', panels: [lists('the row list moves into column 0', b, [T, X, X], [N, T, T, N], at([2, 0, 'hit'], [1, 0, 'pre']))] },
       { note: 'The marks for columns 1 and 2 move into row 0 in the same way. Column 2 already had a 0 there, so its mark was free.', panels: [lists('the column list moves into row 0', c, [T, X, X], [N, X, X, X], at([0, 1, 'hit'], [0, 2, 'hit'], [2, 0, 'sel'], [1, 0, 'pre'], [0, 3, 'pre']))] },
       { ask: { q: 'Two list places are left: row 0 and column 0. Which cell would each of them use?', right: 'Both would need the same corner cell', wrong: ['Two different cells', 'Any cell that is free'] },
         note: 'Row 0 says yes and column 0 says no. One corner cell cannot say both. So these two answers stay outside the grid, in two variables: firstRow and firstCol.', panels: [lists('two answers do not fit', c, [T, X, X], [N, X, X, X], at([0, 0, 'bad'], [2, 0, 'sel'], [0, 1, 'sel'], [0, 2, 'sel']))] },
-      { ask: { q: 'Look only at row 0 now: 1, 0, 0, 4. Which 0 was in the input?', right: 'You cannot tell', wrong: ['The first one, in column 1', 'The second one, in column 2'] },
+      { ask: { q: 'Later the code looks only at row 0: 1, 0, 0, 4. How does it see which 0 was in the input?', right: 'It cannot see that', wrong: ['The first 0 from the left is the real one', 'A mark has another value than a real 0'] },
         note: 'A mark and a real 0 look the same. So the order matters: first save firstRow and firstCol, and only then write marks.', panels: [lists('a mark looks like a real 0', c, [T, X, X], [N, X, X, X], at([0, 1, 'on'], [0, 2, 'on'], [2, 0, 'sel']))] },
     ];
   },

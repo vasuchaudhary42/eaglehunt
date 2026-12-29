@@ -483,7 +483,7 @@ DSA.problem({
   recap: ['Empty place: 0 and 0.', 'With this node: its money plus the "without" result of both children.', 'Without this node: the better result of the left child plus the better one of the right child.', 'At the root: return the larger of the two.'],
   cx: 'O(n) time: the pair of each node is worked out once. O(h) space for the call stack, where h is the height of the tree.',
   traps: ['Writing skip = take of the left child + take of the right child. A skipped node does not force its children to be robbed.', 'Calling one function for "rob" and another for "skip" on every child. The same subtrees are solved again and again, which becomes exponential.', 'Robbing by levels, odd levels against even levels. The best plan can skip two levels in a row.'],
-  follow: 'Another way keeps a one-value recursion and stores the answer for each node in a Map. It is also O(n) but needs extra memory. The pair version is what they hope to see.',
+  follow: 'Another way keeps a one-value recursion and stores the answer for each node in a Map. It is also O(n) but needs extra memory. The pair version is what they hope to see. A tree that is one chain of 10,000 nodes can overflow the call stack in plain Node; a stack of your own avoids that.',
   fn: 'rob',
   code: [
     'function rob(root) {',

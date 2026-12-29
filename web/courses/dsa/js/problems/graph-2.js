@@ -264,7 +264,7 @@ DSA.problem({
   recap: ['Find the first land cell: it belongs to island one.', 'Mark the whole island: put all its cells in a queue with distance 0.', 'Grow over the water: one ring at a time.', 'Touch land that is not marked: it is the other island. Return the water cells crossed.'],
   cx: 'O(rows × columns) time and space. Each cell is painted once.',
   traps: ['Returning d + 1 when land is touched. The land cell is not flipped; only the water cells before it count.', 'Pushing only the first land cell found. The shortest bridge may start at another cell of the island, so all of them must be sources.', 'Not painting the first island. Then BFS cannot tell its own land from the other island.'],
-  follow: 'On a very large grid the recursive DFS can overflow the stack. Paint the first island with a stack or a queue of your own instead.',
+  follow: 'In plain Node, an island of nearly 100 × 100 cells already overflows the call stack. Paint the first island with a stack or a queue of your own instead.',
   fn: 'shortestBridge',
   code: [
     'function shortestBridge(grid) {',

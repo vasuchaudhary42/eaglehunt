@@ -54,7 +54,7 @@ DSA.problem({
   recap: ['Write a function for the height: an empty place has height 0.', 'At every node: get the height of both sides.', 'Update the best path: left height plus right height.', 'Return 1 plus the larger height: the parent can use only one side.'],
   cx: 'O(n) time: each node is visited once and gets a fixed amount of work. O(h) space for the call stack, where h is the height of the tree.',
   traps: ['Returning L + R to the parent. The parent can use only one side, so it needs 1 + max(L, R).', 'Taking only the path through the root. The longest path can sit fully inside one subtree.', 'Counting nodes when the question counts edges. The answer is then too big by 1.'],
-  follow: 'Maximum Path Sum (124) has the same shape with sums in place of heights. A side with a negative sum is dropped there.',
+  follow: 'Maximum Path Sum (124) has the same shape with sums in place of heights. A side with a negative sum is dropped there. A tree that is one chain of 10,000 nodes can overflow the call stack in plain Node; a stack of your own avoids that.',
 });
 DSA.problem({
   num: 98, anim: 'isbst',
@@ -84,7 +84,7 @@ DSA.problem({
   recap: ['Start with no borders: everything is allowed.', 'Node is not strictly between the borders: return false.', 'Go left: the node becomes the high border.', 'Go right: the node becomes the low border.'],
   cx: 'O(n) time: each node is visited at most once and gets a fixed amount of work. O(h) space for the call stack, where h is the height of the tree.',
   traps: ['Comparing a node only with its direct children. A value deep in the left subtree can still be larger than the root.', 'Allowing equal values. The usual rule is strict, so use ≤ and ≥ for the failing test.', 'Starting with the smallest and largest 32-bit numbers as limits. A node may hold exactly that value. Use −∞ and ∞, or null.'],
-  follow: 'A second way: an inorder walk of a valid BST gives strictly rising values. Keep the previous value and compare.',
+  follow: 'A second way: an inorder walk of a valid BST gives strictly rising values. Keep the previous value and compare. A tree that is one chain of 10,000 nodes can overflow the call stack in plain Node; a stack of your own avoids that.',
 });
 DSA.problem({
   num: 102, anim: 'level',
@@ -215,7 +215,7 @@ DSA.problem({
   recap: ['Write a function for the best way down: an empty place gives 0.', 'Ask both sides: a negative answer counts as 0, because you can leave it out.', 'Update the best path: node plus left plus right.', 'Return the node plus the better side: a path cannot go down both sides and also up.'],
   cx: 'O(n) time: each node is visited once and gets a fixed amount of work. O(h) space for the call stack, where h is the height of the tree.',
   traps: ['Returning value + L + R to the parent. That path already bends, so the parent cannot extend it.', 'Starting best at 0. A tree with only negative values then gives 0, but the path needs at least one node.', 'Forgetting to replace a negative gain by 0. A bad side must be dropped, not added.'],
-  follow: 'To return the path itself, remember the node where best was set. Then walk down from it on each side, always toward the child with the larger gain.',
+  follow: 'To return the path itself, remember the node where best was set. Then walk down from it on each side, always toward the child with the larger gain. A tree that is one chain of 10,000 nodes can overflow the call stack in plain Node; a stack of your own avoids that.',
   fn: 'maxPathSum',
   code: [
     'function maxPathSum(root) {',
@@ -303,7 +303,7 @@ DSA.problem({
   recap: ['Start at the root: with no largest value yet.', 'Node is at least as large as that value: it is good, so count it.', 'Update the largest value: pass it to both children.', 'Add up: this node plus the counts from both sides.'],
   cx: 'O(n) time: each node is visited once and gets a fixed amount of work. O(h) space for the call stack, where h is the height of the tree.',
   traps: ['Comparing a node only with its parent. A bigger value higher up on the path is then missed.', 'Using > in place of ≥. A node equal to the biggest value above it is still good.', 'Keeping the limit in one shared variable and not restoring it. The limit from the left subtree then leaks into the right subtree.', 'Starting the limit at 0. Values can be negative, so start at −∞ or at the root value.'],
-  follow: 'Without recursion, keep a stack of pairs: a node and the limit it received. It is the same idea, and the same O(n).',
+  follow: 'Without recursion, keep a stack of pairs: a node and the limit it received. It is the same idea, and the same O(n). A tree that is one chain of 10,000 nodes can overflow the call stack in plain Node; a stack of your own avoids that.',
   fn: 'goodNodes',
   code: [
     'function goodNodes(root) {',

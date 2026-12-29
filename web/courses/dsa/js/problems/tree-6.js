@@ -65,7 +65,7 @@ DSA.problem({
   recap: ['Empty place: return −1 twice, so that a step to it counts as 0.', 'First step left: 1 plus the "right" length of the left child.', 'First step right: 1 plus the "left" length of the right child.', 'Keep the longest: and return both lengths to the parent.'],
   cx: 'O(n) time: each node is visited once and gets a fixed amount of work. O(h) space for the call stack, where h is the height of the tree.',
   traps: ['Returning one number, the best of both directions. The parent then joins two steps that go the same way.', 'Returning [0, 0] for a missing node. A step to a child that does not exist then counts as 1.', 'Counting nodes instead of steps. A single node has length 0.', 'Calling the function twice per child, once for each direction. That repeats work.'],
-  follow: 'The other common version goes top down. It passes two running lengths to each child: the length if the last step was left, and if it was right. Both are O(n).',
+  follow: 'The other common version goes top down. It passes two running lengths to each child: the length if the last step was left, and if it was right. Both are O(n). A tree that is one chain of 10,000 nodes can overflow the call stack in plain Node; a stack of your own avoids that.',
   fn: 'longestZigZag',
   code: [
     'function longestZigZag(root) {',
@@ -445,7 +445,7 @@ DSA.problem({
   recap: ['Find the node: go left or right, as in a search.', 'One child or none: put that child in its place.', 'Two children: find the smallest value on the right side. It is the next larger one.', 'Copy it into the node: then delete it from the right side.'],
   cx: 'O(h) time: the walk only goes down, first to the key and then to the next larger value. O(h) space for the recursion, where h is the height of the tree.',
   traps: ['Calling the function without storing its result in left or right. The parent still points at the deleted node.', 'For two children, picking the right child itself as the new value. The next larger value is the leftmost node of the right part.', 'Copying the value but not deleting the old copy. The tree then holds that value twice.'],
-  follow: 'More than one tree is a correct answer; the judge accepts any valid one. You can also use the largest value of the left part. If they ask for no recursion, keep a parent pointer and relink by hand.',
+  follow: 'More than one tree is a correct answer; the judge accepts any valid one. You can also use the largest value of the left part. If they ask for no recursion, keep a parent pointer and relink by hand. A tree that is one chain of 10,000 nodes can overflow the call stack in plain Node; a stack of your own avoids that.',
   fn: 'deleteNode',
   code: [
     'function deleteNode(root, key) {',

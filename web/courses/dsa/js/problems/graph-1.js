@@ -66,7 +66,7 @@ DSA.problem({
   recap: ['Start at every O on the border: it is safe.', 'Follow its O neighbours: mark all of them as safe.', 'Walk the whole board: every O without a mark becomes X.', 'Safe cells become O again: the board is done.'],
   cx: 'O(rows × columns) time. O(rows × columns) space for the recursion in the worst case.',
   traps: ['Turning O into X during a search from an inner O. Only at the end does that search know whether its group touches the border.', 'Forgetting to turn the S marks back to O in the last pass.', 'Starting only from the corners. Every border cell must start a search.'],
-  follow: 'On LeetCode the board is a grid of characters and the function returns nothing; it changes the board. For a very large board, use BFS with a queue so the recursion cannot overflow.',
+  follow: 'On LeetCode the board is a grid of characters and the function returns nothing; it changes the board. In plain Node, a board of 100 × 100 cells full of O already overflows the call stack. BFS with a queue avoids that.',
   fn: 'solve',
   code: [
     'function solve(board) {',
@@ -166,7 +166,7 @@ DSA.problem({
   recap: ['Start from the Pacific borders: the top row and the left column.', 'Walk only to cells that are equal or higher: mark them.', 'Do the same from the Atlantic borders: the bottom row and the right column.', 'Collect the cells with both marks: water from there reaches both oceans.'],
   cx: 'O(rows × columns) time and space. Each cell is marked at most once per ocean.',
   traps: ['Walking downhill in the backwards search. From the ocean you must go to the same height or higher.', 'Using one table of marks for both oceans. A cell reached from the Pacific would block the Atlantic search.', 'Using > instead of ≥ in the height test. Water also flows between cells of equal height.'],
-  follow: 'The brute force searches downhill from every cell and costs O((rows × columns)²). BFS from the edges works as well as DFS and cannot overflow the call stack.',
+  follow: 'The brute force searches downhill from every cell and costs O((rows × columns)²). In plain Node, a flat grid of 100 × 100 cells already overflows the call stack here. BFS from the edges finds the same cells and avoids that.',
   fn: 'pacificAtlantic',
   code: [
     'function pacificAtlantic(h) {',
