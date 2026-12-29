@@ -328,7 +328,7 @@ function renderBankTable() {
   const due = new Set(dueList().map(p => p.slug)), q = F.q.trim().toLowerCase();
   const ps = BANK.filter(p => inPlan(p, F.list) && (F.topic === 'all' || p.topic === F.topic) && (F.tier === 'all' || (F.tier === 'core' ? (p.tier === 'top' || p.tier === 'must') : p.tier === F.tier)) && (F.diff === 'all' || p.diff === F.diff)
     && (F.status === 'all' || (F.status === 'done' ? solved(p) : F.status === 'todo' ? !solved(p) : due.has(p.slug))) && (!q || p.title.toLowerCase().includes(q) || String(p.num) === q || String(SNO[p.slug]) === q.replace(/^#/, '')))
-    .sort((a, b) => ORDER.indexOf(a.topic) - ORDER.indexOf(b.topic) || TIERS.indexOf(a.tier) - TIERS.indexOf(b.tier) || DIFF[a.diff] - DIFF[b.diff] || a.num - b.num);
+    .sort((a, b) => SNO[a.slug] - SNO[b.slug]);
   const plan = PLANS.find(x => x[0] === F.list), all = plan ? BANK.filter(p => inPlan(p, plan[0])) : [], done = all.filter(solved).length;
   $('bankCount').innerHTML = (plan ? `<div class="planbar"><b>${plan[1]}: ${done} of ${all.length} solved</b><span class="pfill" aria-hidden="true"><i style="width:${done / all.length * 100}%"></i></span>${plan[2] > all.length ? `<span>${all.length} of its ${plan[2]} problems are here. The other ${plan[2] - all.length} mostly practise ideas this course already has.</span>` : ''}</div>` : '')
     + `${ps.length} problem${ps.length === 1 ? '' : 's'} · ${ps.filter(solved).length} solved`;

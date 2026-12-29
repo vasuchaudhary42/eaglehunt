@@ -275,7 +275,7 @@ What it cannot check, so a reviewer must: that the explanation is correct and cl
 - `#selftest` was last run on 2026-12-28: 337 pages, 1013 examples, 0 errors. Run it after any large change.
 - The `key` and `recap` texts were written from each page's own idea and steps and re-read once by the same author. The check proves their form, not their meaning.
 - A few problems sit under a strategy that fits loosely (reviewers named 217 and 383). `STRAT` in `js/data.js` is the place to change that.
-- **S. No.** (the owner, 2026-12-28: "in more than 300 problems it is hard to identify or refer to any problem"): `SNO` in `index.html` is the fixed place of a problem in the full bank, the same with any filter, in topic lists and on the problem page. The first 331 follow topic, priority, level and number; a new problem goes to the end of `BANK` and gets the next number, so no number ever moves.
+- **S. No.** (the owner, 2026-12-28: "in more than 300 problems it is hard to identify or refer to any problem"): `SNO` in `index.html` is the fixed place of a problem in the full bank, the same with any filter, in topic lists and on the problem page. The first 331 follow topic, priority, level and number; a new problem goes to the end of `BANK` and gets the next number, so no number ever moves. The bank is sorted by it, so its last row shows the total.
 - **List filter** (2026-12-28): `PLANS` and `inPlan` in `index.html`; NeetCode 250 is label N plus `NC250` in `data.js`. It does not change the priority labels, which count the four lists of `BANK`.
 - Interview mode judges the topic only, and its timer drifts when the tab is in the background.
 - Re-solve is a single box; there is no 3 / 10 / 30 day review schedule.
