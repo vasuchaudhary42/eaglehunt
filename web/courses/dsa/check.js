@@ -207,16 +207,16 @@ function thinkIssues(p, ctx) {
 function lessonIssues(num, ctx, rPanel) {
   const D = ctx.__DSA, L = D.lessons[num], p = D.problems[num], out = [], a = D.playable(num);
   const T = (label, t, max) => out.push(...textIssues('lesson ' + label, t, max)), str = JSON.stringify, same = D.sameOf(Number(num));
-  const exec = (code, uses, inputs) => {   // null when every answer is right, else what went wrong first
+  const exec = (code, uses, inputs, sure) => {   // null when every answer is right, else what went wrong first
     const s = D.source(num, code, uses); let f, run;
     try { f = vm.runInContext(`(() => { ${s.src}\n; return ${s.name}; })()`, ctx, { timeout: 2000 }); run = vm.runInContext(`(${D.callOf(num)})`, ctx); } catch (e) { return 'does not compile: ' + e.message; }
-    for (const d of inputs) { ctx.__job = () => run(f, clone(d)); let v; try { try { v = vm.runInContext('__job()', ctx, { timeout: 500 }); } catch (e) { if (!/timed out/.test(e.message)) throw e; v = vm.runInContext('__job()', ctx, { timeout: 4000 }); } } catch (e) {   // a busy computer can pause for half a second: one longer try before it counts as endless
+    for (const d of inputs) { ctx.__job = () => run(f, clone(d)); let v; try { try { v = vm.runInContext('__job()', ctx, { timeout: 500 }); } catch (e) { if (!sure || !/timed out/.test(e.message)) throw e; v = vm.runInContext('__job()', ctx, { timeout: 4000 }); } } catch (e) {   // a busy computer can pause for half a second: code that must be right gets one longer try
       return `${/timed out/.test(e.message) ? 'never ends' : e.message} for ${str(d).slice(0, 80)}`; } const want = D.truth(num, d); if (!same(clone(v === undefined ? null : v), want, d)) return `gives ${str(v)}, not ${str(want)} for ${str(d).slice(0, 80)}`; }
     return null;
   };
   const inputs = D.inputsOf(num, 60);
   if (!p.call && !L.call) return ['lesson.call is missing: how to run the shown code'];
-  const bad0 = exec(a.code, undefined, inputs); if (bad0) return ['lesson: the page code ' + bad0];
+  const bad0 = exec(a.code, undefined, inputs, true); if (bad0) return ['lesson: the page code ' + bad0];
   const h = L.hand || {}; T('hand.ask', h.ask, 30); T('hand.why', h.why, 50);
   const yesNo = typeof D.truth(num, a.presets[h.preset || 0]) === 'boolean';   // a yes/no answer has only one wrong value
   const results = new Set(a.presets.map(d => JSON.stringify(D.truth(num, d))).concat((a.tests || []).map(t => JSON.stringify(t[1])))), two = results.size === 2 && [...results].every(x => x[0] === '"');   // only two texts are possible, as in 649
@@ -229,8 +229,8 @@ function lessonIssues(num, ctx, rPanel) {
     if (x.code.some(c => c.length > 100) || x.code.length > 30) out.push(`lesson ${l}: code is over 30 lines or 100 characters`);
     if ([x.fails, x.slow, x.extra].filter(Boolean).length !== 1) { out.push(`lesson ${l} needs exactly one of fails, slow, extra`); return; }
     if (x.but !== undefined && !(x.extra && typeof x.but === 'string' && x.but && x.but.length <= 40)) out.push(`lesson ${l}: but is a short text (40 characters) and goes with extra only`);
-    if (x.fails) { T(l + '.fails.why', x.fails.why, 60); const r = exec(x.code, x.uses, [x.fails.d]); if (!r) out.push(`lesson ${l} is called wrong, but it is right on its input`); else if (!r.startsWith('gives')) out.push(`lesson ${l} ${r}; it must return a wrong answer, not crash`); }
-    else { const r = exec(x.code, x.uses, inputs); if (r) out.push(`lesson ${l} ${r}`); T(l + ' why', x.slow ? x.slow.why : x.extra, 45); }
+    if (x.fails) { T(l + '.fails.why', x.fails.why, 60); const r = exec(x.code, x.uses, [x.fails.d], true); if (!r) out.push(`lesson ${l} is called wrong, but it is right on its input`); else if (!r.startsWith('gives')) out.push(`lesson ${l} ${r}; it must return a wrong answer, not crash`); }
+    else { const r = exec(x.code, x.uses, inputs, true); if (r) out.push(`lesson ${l} ${r}`); T(l + ' why', x.slow ? x.slow.why : x.extra, 45); }
     if (x.slow) { const n = L.sizes && L.sizes.n; if (!Array.isArray(n) || !L.sizes.of || typeof L.best.steps !== 'function') out.push('lesson: a slow idea needs sizes { of, n: [...] } and best.steps'); else { const m = n[n.length - 1], s = x.slow.steps(m), b = L.best.steps(m); if (!(Number.isFinite(s) && s > 5 * b && b > 0)) out.push(`lesson ${l}: ${s} steps is not clearly slower than ${b}`); } }
   });
   const see = L.see(); if (see.length < 3 || see.length > 8) out.push('lesson see needs 3 to 8 pictures');
@@ -250,7 +250,7 @@ function lessonIssues(num, ctx, rPanel) {
   if (b.gaps) { if (b.gaps.length < 2 || b.gaps.length > 4) out.push('lesson build needs 2 to 4 gaps'); const zero = b.gaps.map(() => 0);
     b.gaps.forEach((g, i) => { T(`gap ${i + 1} question`, g.q, 25); if (!Array.isArray(g.why) || g.why.length !== g.wrong.length) { out.push(`lesson gap ${i + 1}: every wrong line needs a why`); return; } g.wrong.forEach((w, k) => { T(`gap ${i + 1} why`, g.why[k], 35); const pick = zero.slice(); pick[i] = k + 1; if (!exec(D.built(a.code, b, pick), undefined, inputs)) out.push(`lesson gap ${i + 1}: "${w}" is never wrong`); }); }); }
   else if (b.blocks) { const n = b.blocks.length; if (n < 3 || n > 5) out.push('lesson build needs 3 to 5 blocks'); else {
-    const perms = xs => xs.length < 2 ? [xs] : xs.flatMap((x, i) => perms(xs.filter((_, j) => j !== i)).map(r => [x, ...r])), all = perms(b.blocks.map((_, i) => i)), first = exec(D.built(a.code, b, all[0]), undefined, inputs);
+    const perms = xs => xs.length < 2 ? [xs] : xs.flatMap((x, i) => perms(xs.filter((_, j) => j !== i)).map(r => [x, ...r])), all = perms(b.blocks.map((_, i) => i)), first = exec(D.built(a.code, b, all[0]), undefined, inputs, true);
     if (first) out.push('lesson build: the right order ' + first);
     const wrong = all.slice(1).filter(o => exec(D.built(a.code, b, o), undefined, inputs)); if (wrong.length < (all.length - 1) / 2) out.push(`lesson build: only ${wrong.length} of ${all.length - 1} other orders fail; use gaps`);
     (b.tips || []).forEach((t, i) => T(`tips[${i}]`, t[2], 35)); wrong.forEach(o => { if (!(b.tips || []).some(([x, y]) => o.indexOf(x) < o.indexOf(y))) out.push(`lesson build: no tip explains the order ${o.join(' ')}`); }); } }
