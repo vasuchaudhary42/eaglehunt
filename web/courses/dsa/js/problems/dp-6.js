@@ -306,7 +306,9 @@ DSA.problem({
         const got = r - l - 1, pal = str.slice(l + 1, r);
         const where = even ? `Centre in the gap between index ${i} and ${i + 1}` : `Centre on "${str[i]}" at index ${i}`;
         const why = l < 0 ? 'l left the string' : r >= n ? 'r left the string' : `"${str[l]}" at index ${l} is not "${str[r]}" at index ${r}`;
-        const ask = asks++ < 8 ? { ask: { q: `${where}. How long is the palindrome that grows from it?`, right: String(got), wrong: [String(got + 2), String(got >= 2 ? got - 2 : got + 4)] } } : {};
+        // Index 0 has nothing on its left, so ask at a centre that can grow; at the last one if there was none.
+        const ask = (i > 0 && (n < 4 || got > len)) || (!asks && i === n - 1 && !even) ? { ask: { q: `${where}. How long is the palindrome that grows from it?`, right: String(got), wrong: [String(got + 2), String(got >= 2 ? got - 2 : got + 4)] } } : {};
+        if (ask.ask) asks++;
         s(4, `${where}. ${got ? `Grew to "${pal}", length ${got}. Stopped: ${why}.` : `Stopped at once: ${why}.`}${got > len ? '' : ` Not longer than len = ${len}.`}`, show(l + 1, r - 1, l, r), [['l', l], ['r', r], ['r − l − 1', got], ['len', len]], ask);
         if (got > len) { const old = len; start = l + 1; len = got; s(5, `${got} is more than ${old}, so "${pal}" is the new best: start = ${start}, len = ${len}.`, show(1, 0, l, r), [['start', start], ['len', len]]); }
       }
@@ -369,14 +371,16 @@ DSA.problem({
     const show = (lo, hi, l, r, c) => [A('s', str.split(''), { cls: x => (x >= lo && x <= hi ? c : ''), ptrs: (l === r ? [{ n: 'l, r', i: l, c: 'p1' }] : [{ n: 'l', i: l, c: 'p1' }, { n: 'r', i: r, c: 'p2' }]).filter(p => p.i >= 0 && p.i < n) })];
     s(2, `count = 0. There are 2 × ${n} − 1 = ${2 * n - 1} centre${n === 1 ? '' : 's'}: each letter, and each gap between two letters.`, show(1, 0, -1, -1, ''), [['count', count]]);
     for (let c = 0; c < 2 * n - 1; c++) {
-      let l = Math.floor(c / 2), r = l + (c % 2);
-      s(4, c % 2 ? `Centre ${c} is odd: the gap between index ${l} and ${r}. l = ${l}, r = ${r}.` : `Centre ${c} is even: the letter "${str[l]}" at index ${l}. l = r = ${l}.`, show(l, r, l, r, 'on'), [['c', c], ['l', l], ['r', r], ['count', count]]);
+      let l = Math.floor(c / 2), r = l + (c % 2), adds = 0;
+      while (l - adds >= 0 && r + adds < n && str[l - adds] === str[r + adds]) adds++;
+      const ask = c % 2 && (adds || (!asks && c === 2 * n - 3)) ? { ask: { q: `Centre ${c} is the gap between index ${l} and ${r}. How many palindromes does it add to count?`, right: String(adds), wrong: [String(adds + 1), String(adds ? adds - 1 : 2)] } } : {};
+      if (ask.ask) asks++;
+      s(4, c % 2 ? `Centre ${c} is odd: the gap between index ${l} and ${r}. l = ${l}, r = ${r}.` : `Centre ${c} is even: the letter "${str[l]}" at index ${l}. l = r = ${l}.`, show(l, r, l, r, 'on'), [['c', c], ['l', l], ['r', r], ['count', count]], ask);
       while (true) {
         const inside = l >= 0 && r < n, ok = inside && str[l] === str[r];
-        const ask = inside && l !== r && asks++ < 6 ? { ask: { q: `l is on "${str[l]}" at index ${l} and r is on "${str[r]}" at index ${r}. What happens?`, right: ok ? 'Equal: count one more palindrome' : 'Not equal: this centre is finished', wrong: [ok ? 'Not equal: this centre is finished' : 'Equal: count one more palindrome'] } } : {};
-        if (!ok) { s(5, `${l < 0 ? 'l left the string' : r >= n ? 'r left the string' : `"${str[l]}" at index ${l} is not "${str[r]}" at index ${r}`}, so centre ${c} is finished.`, show(l + 1, r - 1, l, r, 'pre'), [['c', c], ['l', l], ['r', r], ['count', count]], ask); break; }
+        if (!ok) { s(5, `${l < 0 ? 'l left the string' : r >= n ? 'r left the string' : `"${str[l]}" at index ${l} is not "${str[r]}" at index ${r}`}, so centre ${c} is finished.`, show(l + 1, r - 1, l, r, 'pre'), [['c', c], ['l', l], ['r', r], ['count', count]]); break; }
         count++; const lo = l, hi = r; l--; r++;
-        s(7, `${lo === hi ? `One letter, "${str[lo]}",` : `"${str[lo]}" at index ${lo} equals "${str[hi]}" at index ${hi}, so "${str.slice(lo, hi + 1)}"`} is a palindrome: count = ${count}. Then l and r move outwards to ${l} and ${r}.`, show(lo, hi, l, r, 'hit'), [['c', c], ['l', l], ['r', r], ['count', count]], ask);
+        s(7, `${lo === hi ? `One letter, "${str[lo]}",` : `"${str[lo]}" at index ${lo} equals "${str[hi]}" at index ${hi}, so "${str.slice(lo, hi + 1)}"`} is a palindrome: count = ${count}. Then l and r move outwards to ${l} and ${r}.`, show(lo, hi, l, r, 'hit'), [['c', c], ['l', l], ['r', r], ['count', count]]);
       }
     }
     s(10, `${n === 1 ? 'The only centre is' : `All ${2 * n - 1} centres are`} done. ${plural(count, 'piece')} of the string ${count === 1 ? 'is a palindrome' : 'are palindromes'}, so return ${count}.`, show(1, 0, -1, -1, ''), [['count', count]], Object.assign({ end: true }, asks ? {} : { ask: { q: 'No two neighbouring letters were ever compared. What is returned?', right: String(count), wrong: [String(count + 1), String(count - 1)] } }));

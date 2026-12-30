@@ -107,7 +107,7 @@ DSA.problem({
   key: 'Walk to the node before the part, reverse the part, then repair the two outer links.',
   recap: ['Put a dummy node in front: the part may start at the head.', 'Walk to the node just before the part: and stay there.', 'Reverse the nodes of the part: the normal way, one arrow at a time.', 'Repair two links: the node before points to the new first, and the old first points to the rest.'],
   cx: 'O(n) time: one pass, and each node of the part turns one link. O(1) extra space: only four pointers and the dummy.',
-  traps: ['No dummy head: when left is 1 there is no node in front of the part, and the code needs a special case.', 'Fixing the outer links in the wrong order. Setting before.next first loses the old first node.', 'Running the loop only right − left times. The last node of the part is then not turned: positions 2 to 4 of 1, 2, 3, 4, 5 give 1, 3, 2, 4, 5.'],
+  traps: ['No dummy head: when left is 1 there is no node in front of the part, and the code needs a special case.', 'Fixing the outer links in the wrong order. If before.next is set first, before.next.next belongs to the new first node, and the old first node is lost.', 'Running the loop only right − left times. The last node of the part is then not turned: positions 2 to 4 of 1, 2, 3, 4, 5 give 1, 3, 2, 4, 5.'],
   follow: 'A second way moves one node at a time to the front of the part and needs no fixing step. Both are one pass. The next question is often 25, which reverses every group of k.',
   fn: 'reverseBetween',
   code: [

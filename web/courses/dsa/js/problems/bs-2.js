@@ -42,7 +42,7 @@ DSA.problem({
   key: 'Search the speed, not the piles. Slow speeds fail, fast speeds work.',
   recap: ['Set the range of speeds: from 1 to the largest pile.', 'Try the middle speed: add up the hours, rounding up for each pile.', 'Fast enough: keep this speed and try slower ones.', 'Too slow: try only faster ones. The last speed left is the answer.'],
   cx: 'O(n log m) time for n piles and a largest pile of m: each check walks all piles, and there are about log m checks. O(1) space: no list is built.',
-  traps: ['Rounding down the hours for a pile. The last few bananas of a pile still take a full hour, so round up.', 'Writing hi = mid − 1 when mid works. That throws away a speed that may be the answer.', 'Adding up all bananas and rounding only once. She cannot share an hour between two piles, so each pile rounds up on its own. Example 1 would return 6, not 8.'],
+  traps: ['Rounding down the hours for a pile. The last few bananas of a pile still take a full hour, so round up.', 'Writing hi = mid − 1 when mid works. That throws away a speed that may be the answer: one pile of 3 with h = 2 gives 1, not 2.', 'Adding up all bananas and rounding only once. She cannot share an hour between two piles, so each pile rounds up on its own. Example 1 would return 6, not 8.'],
   follow: 'How do you round up with whole numbers only? Use (pile + speed − 1) / speed, rounded down. The same search solves 1011 and 410. There the check changes, lo starts at the largest item, and hi is the total.',
 });
 DSA.problem({
