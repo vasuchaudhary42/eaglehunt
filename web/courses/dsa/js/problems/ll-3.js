@@ -73,7 +73,7 @@ DSA.problem({
   ask: 'Change the order of a linked list to: first node, last node, second node, second to last node, and so on. Change the links, not the values, and use no extra list.',
   signals: ['Nodes are taken from the front and from the back in turn.', 'A singly linked list cannot be walked backwards, so the back half must be turned around first.'],
   hints: ['The answer takes nodes from both ends in turn. Which end of a singly linked list is hard to walk from?', 'If the second half ran backwards, you could walk it from the old last node. Then the job is to weave two lists together.', 'Find the middle with slow and fast pointers. Cut the list there and reverse the second half. Then take one node from each half in turn.'],
-  idea: 'The answer is the first half and the reversed second half, woven together one node at a time. Reversing the second half makes the last node its head, so both halves can be walked forward. The first half has the same number of nodes or one more. So the reversed half runs out first, and the loop can stop there.',
+  idea: 'The answer is the first half and the reversed second half, woven together one node at a time. Reversing the second half makes the last node its head, so both halves can be walked forward. The first half has the same number of nodes or one more. So the loop can stop when the reversed half is used up: at most the middle node is left, and it already stands at the end.',
   steps: ['Move slow one step and fast two steps until fast cannot move two more. slow is the last node of the first half.', 'Cut the list after slow.', 'Reverse the second half with prev, cur and next.', 'Set a to the head and b to the head of the reversed half.', 'While b exists: save both next nodes, link a to b and b to the saved next of a, then move both.'],
   key: 'Cut in the middle, reverse the second half, then weave the two halves together.',
   recap: ['Find the middle: slow moves one step while fast moves two.', 'Cut the list after the middle: now there are two lists.', 'Reverse the second half: the last node becomes its first.', 'Weave: take one node from the first half, one from the second, and repeat.'],
@@ -119,7 +119,7 @@ DSA.problem({
     let slow = 0, fast = 0, prev = -1, cur = -1, a = -1, b = -1, fRest = -1, sRest = -1, phase = 1, round = 0, todo = -1, done = -1;
     const show = () => {
       if (phase === 1) return [drawList('list', vals, nx, walk(nx, 0), { ptrs: [{ n: 'slow', i: slow, c: 'p1' }, { n: 'fast', i: fast, c: 'p2' }] })];
-      if (phase === 2) return [drawList('first half (from head)', vals, nx, walk(nx, 0), { ptrs: [{ n: 'slow', i: slow, c: 'p1' }] }),
+      if (phase === 2) return [drawList(nx[slow] === -1 ? 'first half (from head)' : 'from head (not cut yet)', vals, nx, walk(nx, 0), { ptrs: [{ n: 'slow', i: slow, c: 'p1' }] }),
         drawList('second half, still to reverse', vals, nx, walk(nx, todo), { cls: () => 'r2', ptrs: [{ n: 'cur', i: cur, c: 'p2' }] }),
         drawList('reversed so far', vals, nx, walk(nx, done), { cls: () => 'pre', ptrs: [{ n: 'cur', i: cur, c: 'p2' }, { n: 'prev', i: prev, c: 'p3' }] })];
       const main = walk(nx, 0), ptrs = [{ n: 'a', i: a, c: 'p1' }, { n: 'b', i: b, c: 'p2' }], cls = id => (woven.has(id) ? 'hit' : id > slow ? 'pre' : '');
@@ -155,7 +155,7 @@ DSA.problem({
       fRest = an; sRest = bn;
       s(17, `Save both next nodes before any link changes: an = ${V(an)}, bn = ${V(bn)}.`, show(), [['a', V(a)], ['b', V(b)], ['an', V(an)], ['bn', V(bn)]]);
       const right = `Node ${vals[b]}, from the reversed half`;
-      const ask = round <= 2 ? { ask: { q: `a is node ${vals[a]} and b is node ${vals[b]}. Which node must come right after node ${vals[a]}?`, right, wrong: others(right, [an === -1 ? 'No node: a is the last one' : `Node ${vals[an]}, its old next node`, bn === -1 ? 'It points back at the head' : `Node ${vals[bn]}, the node after b`]) } } : {};
+      const ask = round <= 2 ? { ask: { q: `a is node ${vals[a]} and b is node ${vals[b]}. Which node must come right after node ${vals[a]}?`, right, wrong: others(right, [an === -1 ? 'No node: a is the last one' : `Node ${vals[an]}, its old next node`, bn === -1 ? `Node ${vals[0]}, the head` : `Node ${vals[bn]}, the node after b`]) } } : {};
       nx[a] = b;
       s(18, `a.next = b: node ${vals[a]} now points at node ${vals[b]}. ${an === -1 ? 'a had no next node.' : `Its old next node ${vals[an]} is still kept in an.`}`, show(), [['a', V(a)], ['b', V(b)], ['an', V(an)], ['bn', V(bn)]], ask);
       nx[b] = an; woven.add(a); woven.add(b);
@@ -322,7 +322,7 @@ DSA.problem({
       best = nb; left = nx[left]; right = nx[right]; on = [];
       s(18, `Both move one step: left = ${V(left)}, right = ${V(right)}.${right === -1 ? ' right is null, so the loop stops.' : ''}`, show(), vars());
     }
-    s(20, `Every pair was added once, so return best = ${best}. The filled nodes are the twins with the largest sum.`, show(), [['best', best]], { end: true, ask: { q: `right is null, but left stands on ${V(left)}. Is a pair of twins missing?`, right: `No: right has added this ${V(left)} already`, wrong: [`Yes: this ${V(left)} still needs its twin`, 'Yes: the pair in the middle was skipped'] } });
+    s(20, `Every pair was added once, so return best = ${best}. The filled nodes are the first twins with this sum.`, show(), [['best', best]], { end: true, ask: { q: `right is null, but left stands on ${V(left)}. Is a pair of twins missing?`, right: `No: right has added this ${V(left)} already`, wrong: [`Yes: this ${V(left)} still needs its twin`, 'Yes: the pair in the middle was skipped'] } });
     F.res = best; return F;
   },
 });
@@ -411,8 +411,8 @@ DSA.problem({
       const nxt = cur + 1 < n ? cur + 1 : null, r = rnd[cur];
       cNext[cur] = nxt;
       s(8, `copy is copy #${cur}. The next of node #${cur} is ${O(nxt)}. The map turns that into ${C(nxt)}, so copy.next = ${C(nxt)}.`, show(), [['cur', '#' + cur], ['copy', 'copy #' + cur], ['cur.next', O(nxt)]]);
-      const right = r === null ? 'At null' : `At copy #${r}`;
-      const ask = cur < 3 ? { ask: { q: `The random pointer of node #${cur} leads to ${O(r)}. Where must the random pointer of copy #${cur} lead?`, right, wrong: others(right, [r === null ? `At copy #${cur} itself` : `At node #${r}, the original`, r === null ? 'At node #0, the original' : 'At null']) } } : {};
+      const right = r === null ? 'To null' : `To copy #${r}`;
+      const ask = cur < 3 ? { ask: { q: `The random pointer of node #${cur} leads to ${O(r)}. Where must the random pointer of copy #${cur} lead?`, right, wrong: others(right, [r === null ? `To copy #${cur} itself` : `To node #${r}, the original`, r === null ? 'To node #0, the original' : 'To null']) } } : {};
       cRnd[cur] = r;
       s(9, `The random of node #${cur} is ${O(r)}. The map turns that into ${C(r)}, so copy.random = ${C(r)}.${r !== null && r > cur ? ' That copy sits later in the list, but pass 1 already made it.' : ''}`, show(), [['cur', '#' + cur], ['copy', 'copy #' + cur], ['cur.random', O(r)]], ask);
     }
@@ -453,7 +453,7 @@ DSA.problem({
   recap: ['Use a Map: JavaScript keeps its keys in the order they were added.', 'Get: read the value, delete the key and add it again. Now it is the newest.', 'Put: delete the key if it exists, then add it with the new value.', 'Too many keys: delete the first key of the Map. It is the least recently used.'],
   cx: 'O(1) time on average for get and put: each does only a few Map operations. O(capacity) space: one entry for each key kept.',
   traps: ['Not moving the key in get. A read counts as a use; without the move, a key that was just read gets removed.', 'Updating a key with set alone. set on a key that already exists keeps its old place in the order.', 'Removing the newest key when full. The key to remove is the first one in the Map, not the last.'],
-  follow: 'Many interviewers ask for it without the ordered Map: a hash map from key to node, plus a doubly linked list with a dummy head and tail. A used node is unlinked and added at the tail; the node after the head is removed.',
+  follow: 'Many interviewers ask for it without the ordered Map: a hash map from key to node, plus a doubly linked list with a dummy head and tail. A used node is unlinked and added before the dummy tail. When there is one key too many, the node after the head goes, and its key leaves the map too. So each node must also store its key.',
   fn: 'LRUCache',
   code: [
     'class LRUCache {',
@@ -561,8 +561,8 @@ DSA.problem({
   key: 'Cut in half, sort both halves, merge them.',
   recap: ['No node or one node: it is already sorted.', 'Find the middle: slow and fast pointer. Cut the list there.', 'Sort both halves: with the same function.', 'Merge them: always attach the smaller front node.'],
   cx: 'O(n log n) time: about log n levels of halving, with n nodes merged on each. O(log n) space for the recursion stack.',
-  traps: ['Starting fast on the head. For two nodes, slow then ends on the last node, the first half is the whole list, and the recursion never ends.', 'Forgetting slow.next = null. The first half still runs into the second, so the halves never get smaller.', 'Forgetting tail.next = a || b. When one half is empty, the nodes left in the other half are lost.'],
-  follow: 'O(1) space needs the bottom-up version: merge runs of length 1, then 2, then 4, with loops and no recursion. Is the sort stable? Yes: <= takes the left node on a tie, so equal values keep their order. Sorting k lists at once is 23, Merge k Sorted Lists.',
+  traps: ['Starting fast on the head. For two nodes, slow then ends on the last node, the first half is the whole list, and the recursion never ends.', 'Forgetting slow.next = null. The first half then still runs to the end of the list, so the first call inside gets the same list again, without end.', 'Forgetting tail.next = a || b. When one half is empty, the nodes left in the other half are lost.'],
+  follow: 'O(1) space needs the bottom-up version: merge runs of length 1, then 2, then 4, with loops and no recursion. Is the sort stable? Yes: <= takes the left node on a tie, so equal values keep their order. Merging k sorted lists into one is 23, Merge k Sorted Lists.',
   fn: 'sortList',
   code: [
     'function sortList(head) {',

@@ -28,13 +28,13 @@ DSA.problem({
   },
   ask: 'Every value in an array appears exactly twice, except one value that appears once. Find that one value. Use O(n) time and O(1) extra space.',
   signals: ['Everything comes in pairs except one item.', 'A set or a map would solve it, but they ask for constant extra space.'],
-  hints: ['A set works: add a value the first time and remove it the second time. Which single number could do the same job?', 'You need an operation where using the same value twice undoes itself. The order of the values must not matter.', 'XOR does that. Start with 0 and XOR every value into it. Pairs cancel, and the single value is what remains.'],
+  hints: ['A set works: add a value the first time and remove it the second time. Could one number do the job of the whole set?', 'You need an operation where using the same value twice undoes itself. The order of the values must not matter.', 'XOR does that. Start with 0 and XOR every value into it. Pairs cancel, and the single value is what remains.'],
   idea: 'XOR of a value with itself is 0, and XOR with 0 changes nothing. The order does not matter either. So the two copies of every pair cancel, wherever they stand, and only the single value is left.',
   steps: ['Set acc = 0.', 'For each value x, set acc = acc ^ x.', 'Return acc.'],
   key: 'A number XOR itself is 0, so all pairs disappear.',
   recap: ['Start with 0: XOR changes nothing when one side is 0.', 'XOR every value: the order does not matter.', 'What stays: the value that has no partner.'],
   cx: 'O(n) time: each value is used once. O(1) space: one number replaces the set.',
-  traps: ['Starting acc at the first value and still looping from index 0. The first value is then used one time too many: [4, 1, 2, 1, 2] gives 0, not 4.', 'Using the sum trick with a set, 2 × sum of set − sum of array, needs O(n) space.', 'XOR only works when every other value appears an even number of times.'],
+  traps: ['Starting acc at the first value and still looping from index 0. The first value is then used one time too many: [4, 1, 2, 1, 2] gives 0, not 4.', 'Using the sum trick with a set, 2 × sum of set − sum of array, needs O(n) space.', 'Using XOR when the other values appear three times. One copy of each is then left over: [2, 2, 3, 2] gives 1, not 3.'],
   follow: 'Single Number II: every other value appears three times. Count each bit position modulo 3. The bits with a remainder of 1 form the answer.',
 });
 DSA.problem({
@@ -62,7 +62,7 @@ DSA.problem({
   key: 'A number AND the number minus 1 removes its lowest 1 bit.',
   recap: ['Start the count at 0: repeat while the number is not 0.', 'Remove the lowest 1 bit: with this trick.', 'Count 1 each time: the number of rounds is the answer.'],
   cx: 'O(number of 1 bits) time, because each round removes one: at most 31 rounds, because n is below 2³¹. O(1) space, only the number and a counter.',
-  traps: ['Testing x % 2 === 1 and then using x / 2 without Math.floor. 22 becomes 11, then 5.5, and no later 1 is counted. The result is 1, not 3.', 'Shifting with >> when the input may use all 32 bits. JavaScript reads a value from 2³¹ to 2³² − 1 as negative, and >> never brings a negative number to 0. The loop never ends, so shift with >>>. Our loop has no such problem.'],
+  traps: ['Testing x % 2 === 1 and then using x / 2 without Math.floor. 22 becomes 11, then 5.5, and no later 1 is counted. The result is 1, not 3.', 'Shifting with >> when the input may use all 32 bits. >> turns a value from 2³¹ to 2³² − 1 into a negative number, and never into 0. A loop with while (x) then never ends, and while (x > 0) stops too early. Shift with >>>. Our loop has no such problem.'],
   follow: 'Power of Two uses the same trick: x is a power of two exactly when x > 0 and x & (x − 1) is 0. A power of two has a single 1 bit.',
 });
 DSA.problem({
@@ -91,7 +91,7 @@ DSA.problem({
   key: 'A number has the same 1 bits as its half, plus its own last bit.',
   recap: ['Start: 0 has no 1 bits.', 'For each number: read the answer of its half, rounded down.', 'Number is odd: add 1. Even: add nothing.'],
   cx: 'O(n) time: one lookup and one addition for each number. O(n) space for the answer itself.',
-  traps: ['Writing r[i >> 1] + i & 1 without brackets. Plus is done before &, so only the last bit of the sum stays. For i = 3 we get 0, not 2.', 'Starting the loop at 0 when r already holds r[0]. The 0 is pushed twice, and every later entry stands one place too far: n = 2 gives [0, 0, 1, 0].', 'Starting with an empty list and the loop at 0. The half of 0 is 0 itself, so its entry is read before it exists, and every entry becomes NaN.'],
+  traps: ['Writing r[i >> 1] + i & 1 without brackets. Plus is done before &, so only the last bit of the sum stays. For i = 3 we get 0, not 2.', 'Starting the loop at 0 when r already holds r[0]. The 0 is in the list twice, so every later entry stands one place too far. The lookups then read wrong entries too: n = 2 gives [0, 0, 1, 0].', 'Starting with an empty list and the loop at 0. The half of 0 is 0 itself, so its entry is read before it exists, and every entry becomes NaN.'],
   follow: 'A second formula removes the lowest 1 bit: r[i] = r[i & (i − 1)] + 1. It is the same idea as problem 191, used as a table.',
 });
 DSA.problem({
@@ -153,8 +153,8 @@ DSA.problem({
   key: 'XOR all indexes and all values. Each present number meets its partner and disappears.',
   recap: ['Start with n: the indexes only go up to n − 1.', 'XOR each index and each value: into one number.', 'What stays: the missing number.'],
   cx: 'O(n) time: each index and each value is used once. O(1) space: one number holds everything.',
-  traps: ['Starting acc at 0. Then the number n from the range is never put in, and the answer is always wrong: for [3, 0, 1] we get 1, not 2.', 'Letting the loop run to i = n. Then n is put in twice and cancels: [3, 0, 1] gives 1, not 2.', 'Returning the first index i where nums[i] is not i. This works only on a sorted array: [3, 0, 1] gives 0. Sorting first costs O(n log n).'],
-  follow: 'The sum version: n × (n + 1) / 2 minus the sum of the array. It is also O(n) and O(1). With 32-bit integers the sum overflows from n = 65,536 on, far above our limit. XOR never overflows.',
+  traps: ['Starting acc at 0. Then the number n from the range is never put in, and the answer is always wrong: for [3, 0, 1] we get 1, not 2.', 'Letting the loop run to i = n. Then n is put in twice and cancels: [3, 0, 1] gives 1, not 2.', 'Returning the first index i where nums[i] is not i. This needs a sorted array: [3, 0, 1] gives 0. Sorting first costs O(n log n), and when every index fits, the answer is n.'],
+  follow: 'The sum version: n × (n + 1) / 2 minus the sum of the array. It is also O(n) and O(1). With 32-bit integers the product n × (n + 1) overflows from n = 46,341 on, far above our limit. XOR never overflows.',
   fn: 'missingNumber',
   code: [
     'function missingNumber(nums) {',
@@ -209,12 +209,12 @@ DSA.problem({
   ask: 'Return the bitwise AND of every whole number from left to right, both ends included. The range can hold billions of numbers, so you cannot AND them one at a time.',
   signals: ['An AND over a whole range of numbers that follow each other.', 'A bit survives only if no number in the range has a 0 there.'],
   hints: ['A bit of the answer is 1 only if it is 1 in every number of the range. Which bits change most often as you count up?', 'The low bits change all the time. If right is above left, the range holds right and right − 1. What does their AND look like?', 'Their AND is right without its lowest 1 bit. Keep removing the lowest 1 bit of right while it is above left. Then return right.'],
-  idea: 'When right is above left, right − 1 is in the range too. The AND of those two is right without its lowest 1 bit. Counting up from this smaller value to right changes only the places behind its last 1 bit. So every number in between has all its 1 bits, and the jump loses nothing. When right is no longer above left, the whole range lies between the last value and the first. So all its 1 bits are in every number.',
+  idea: 'When right is above left, right − 1 is in the range too. The AND of those two is right without its lowest 1 bit. Counting up from this smaller value to right changes only the places behind its last 1 bit. So every number in between has all its 1 bits, and the jump loses nothing. At the end right is not above left. So the whole range lies between the final right and the first right, and every number in it has all 1 bits of the final right.',
   steps: ['While right is greater than left, set right = right & (right − 1).', 'Return right.'],
   key: 'Remove the lowest 1 bit of the right end until it is not above the left end.',
   recap: ['Compare left and right: is right larger?', 'Yes: remove the lowest 1 bit of right, and compare again.', 'No: return right. Only the bits shared by the whole range are left.'],
   cx: 'O(number of 1 bits in right) time, because each round removes one: at most 31 rounds. O(1) space, only two numbers.',
-  traps: ['A loop over every number in the range. It can be two billion steps.', 'Stopping only when right equals left. Right can jump below left, so the test must be right > left.', 'Thinking the answer is left & right. For 5 and 7 that gives 5, but 6 is in the range and the answer is 4.'],
+  traps: ['A loop over every number in the range. It can be two billion steps.', 'Stopping only when right equals left. Right can jump below left, go on to 0 and stay there, so the loop never ends. The test must be right > left.', 'Thinking the answer is left & right. For 5 and 7 that gives 5, but 6 is in the range and the answer is 4.'],
   follow: 'The other well-known version shifts both numbers right until they are equal, counting the shifts, then shifts back. Both find the common binary prefix of left and right.',
   fn: 'rangeBitwiseAnd',
   code: [
@@ -265,19 +265,19 @@ DSA.problem({
     fits: d => d.points.length >= 1 && d.points.length <= 300 && d.points.every(p => p.length === 2 && p.every(v => Number.isInteger(v) && Math.abs(v) <= 1e4)) && new Set(d.points.map(p => p.join())).size === d.points.length,
     notes: [
       'The points (0, 0), (2, 1) and (4, 2) lie on one line. So do (0, 0), (1, 2) and (2, 4). No line holds four of the points.',
-      'The points (3, 2), (4, 1), (2, 3) and (1, 4) lie on one line: x + y is 5 for each of them.',
-      'The points (1, 0), (3, 0) and (2, 0) lie on a flat line. The points (1, 3), (1, 0) and (1, 1) lie on a vertical line. Both hold three points.',
+      'The points (3, 2), (4, 1), (2, 3) and (1, 4) lie on one line: x + y is 5 for each of them. No line holds five of the points.',
+      'The points (1, 0), (3, 0) and (2, 0) lie on a flat line. The points (1, 3), (1, 0) and (1, 1) lie on a vertical line. Both hold three points, and no line holds four.',
     ],
   },
   ask: 'You get a list of different points with whole-number coordinates. Return the largest number of points that lie on one straight line.',
   signals: ['Points must be grouped by the line they share.', 'Slopes must be compared exactly, so decimals are risky.', 'There are at most a few hundred points, so O(n²) pairs are allowed.'],
-  hints: ['Fix one point. Two other points are on one line with it exactly when they lie in the same direction from it.', 'A direction is a slope: the step in y over the step in x. How do you store 2 over 4 and 1 over 2 as the same thing without decimals?', 'For each point, reduce the steps to every later point by their gcd and fix the sign. Count equal pairs in a map. The best count plus one is the answer for that point.'],
+  hints: ['Fix one point. Two other points are on one line with it exactly when they lie in the same direction from it.', 'A direction is a slope: the step in y over the step in x. How do you store 2 over 4 and 1 over 2 as the same thing without decimals?', 'For each point, reduce the steps to every later point by their gcd and fix the sign. Count equal pairs in a map. The best count plus one is the result of that round. Keep the largest.'],
   idea: 'Every line through the fixed point is known by its direction alone. Dividing the two steps by their gcd and fixing the sign gives one exact key for each line. So the map counts the points of a line without rounding errors. Later points are enough: in the round of its first point, the best line has all its other points still ahead.',
-  steps: ['For each point i, start an empty map.', 'For each later point j, compute dx and dy from i to j.', 'Divide both by their gcd. If dx is negative, or dx is 0 and dy is negative, flip both signs.', 'Count the key made of dx and dy in the map and remember the largest count.', 'The best line through i has that count plus 1 points. Keep the largest over all i.'],
+  steps: ['For each point i, start an empty map.', 'For each later point j, compute dx and dy from i to j.', 'Divide both by their gcd. If dx is negative, or dx is 0 and dy is negative, flip both signs.', 'Count the key made of dx and dy in the map and remember the largest count.', 'Add 1 to the largest count, for point i itself. This is the result of the round. Keep the largest result over all i.'],
   key: 'Points on one line through a fixed point all have the same direction.',
   recap: ['Fix one point: look at all points after it.', 'Compute the direction: steps in x and y, divided by their greatest common divisor.', 'Make the sign the same for both directions: then count each direction in a map.', 'Best line: highest count plus 1 for the fixed point. Keep the largest.'],
   cx: 'O(n² log m) time: every pair of points is handled once, and its gcd takes O(log m) steps for coordinates up to m. O(n) space for the map.',
-  traps: ['Using dy / dx as a decimal key. A vertical line divides by zero and gives Infinity or −Infinity, so one line gets two keys. With very large coordinates two slopes can also round to the same number.', 'Not fixing the sign. The steps 1, 2 and −1, −2 are the same line but give different keys. It fails when the fixed point stands between two others.', 'Forgetting to add 1 for the fixed point itself. Two points then give 1, not 2.', 'Keeping one map for all points. Parallel lines then share a key: (0, 0), (1, 1), (0, 1), (1, 2) give 3, not 2.'],
+  traps: ['Using dy / dx as a decimal key. A vertical line divides by zero and gives Infinity or −Infinity, so one line can get two keys. With very large coordinates two slopes can also round to the same number.', 'Not fixing the sign. The steps 1, 2 and −1, −2 are the same line but give different keys. It fails when the fixed point stands between two others.', 'Forgetting to add 1 for the fixed point itself. Two points then give 1, not 2.', 'Keeping one map for all points. Parallel lines then share a key: (0, 0), (1, 1), (0, 1), (1, 2) give 3, not 2.'],
   follow: 'What if equal points are allowed? Both steps are then 0, so there is no direction and the gcd is 0. Count the copies of the fixed point apart, and add them to the best line through it.',
   fn: 'maxPoints',
   code: [
@@ -330,12 +330,12 @@ DSA.problem({
         const key = dx + ',' + dy;
         const ask = (g > 1 || flipped || (i === 0 && j === 1)) && asks++ < 5 ? { ask: { q: `dx = ${rx}, dy = ${ry} and their gcd is ${g}. Which key is stored for this direction?`, right: key, wrong: others(key, [`${rx},${ry}`, `${rx / g},${ry / g}`, `${dy},${dx}`, `${-dx + 0},${-dy + 0}`], `${dx + 1},${dy}`) } } : {};
         s(13, `From ${P(i)} to ${P(j)}: dx = ${rx}, dy = ${ry}. ${g > 1 ? `Their gcd is ${g}, so divide both: ${rx / g} and ${ry / g}.` : 'Their gcd is 1, so there is nothing to divide.'}${flipped ? ' Flip both signs, so that opposite steps look the same.' : ''} The key is "${key}".`, show(i, j), [['i', i], ['j', j], ['dx', dx], ['dy', dy], ['key', key]], ask);
-        count.set(key, (count.get(key) || 0) + 1); most = Math.max(most, count.get(key)); keys[j] = key;
-        const c = count.get(key);
-        s(15, `count["${key}"] = ${c}. ${c > 1 ? `Point ${j} is on one line with point ${i} and ${c - 1} earlier point${c > 2 ? 's' : ''}.` : `Point ${j} is the first one in this direction from point ${i}.`} most = ${most}.`, show(i, j, key), [['key', key], ['most', most], ['best', best]]);
+        count.set(key, (count.get(key) || 0) + 1); most = Math.max(most, count.get(key)); 
+        const c = count.get(key), mates = Object.keys(keys).filter(k => keys[k] === key); keys[j] = key;
+        s(15, `count["${key}"] = ${c}. ${c > 1 ? `Point ${j} is on one line with point ${i} and point${c > 2 ? 's' : ''} ${mates.join(', ')}.` : `Point ${j} is the first point of this round in this direction.`} most = ${most}.`, show(i, j, key), [['key', key], ['most', most], ['best', best]]);
       }
       const was = best; best = Math.max(best, most + 1);
-      s(17, `The fullest line through point ${i} has ${most} + 1 = ${most + 1} point${most + 1 === 1 ? '' : 's'}, counting point ${i} itself. best ${best > was ? 'rises to' : 'stays'} ${best}.`, show(i, -1), [['i', i], ['most', most], ['best', best]]);
+      s(17, `${i === n - 1 ? `No point comes after point ${i}, so this round counts only point ${i} itself: 0 + 1 = 1.` : `Counting only point ${i} and the points after it, the fullest line through it has ${most} + 1 = ${most + 1} points.`} best ${best > was ? 'rises to' : 'stays'} ${best}.`, show(i, -1), [['i', i], ['most', most], ['best', best]]);
     }
     count = new Map(); keys = {};
     s(19, `Every point had its turn. At most ${best} point${best === 1 ? ' lies' : 's lie'} on one line.`, show(n, -1), [['best', best]], { end: true });

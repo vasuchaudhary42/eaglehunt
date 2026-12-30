@@ -187,7 +187,7 @@ DSA.problem({
   key: 'For each job: skip it, or take it and add the best that is over when it starts.',
   recap: ['Sort the jobs: by end time.', 'Skip the job: the best stays the same as before.', 'Take the job: binary search how many jobs are over when it starts. Add their best profit.', 'Keep the larger one: the last result is the answer.'],
   cx: 'O(n log n) time: one sort, then one binary search of O(log n) per job. O(n) space: the sorted jobs and dp.',
-  traps: ['Searching for jobs that end strictly before the start. A job that ends at 3 fits in front of a job that starts at 3.', 'Sorting the three input arrays one by one. Build triples first, or each job loses its own profit.', 'Looking back with a plain loop to find the last job that fits. That is O(n²) and too slow for 50,000 jobs.'],
+  traps: ['Searching for jobs that end strictly before the start. A job that ends at 3 fits in front of a job that starts at 3.', 'Sorting the three input arrays one by one. Build triples first, or each job loses its own profit.', 'Looking back with a plain loop to find the last job that fits. When 50,000 jobs all overlap, that takes over a billion steps. Binary search needs under a million.'],
   follow: 'A second well-known version sorts by start time and keeps a heap of plans, ordered by the end of their last job. If every profit is 1, you only need as many jobs as possible. Then greedy by end time is enough, as in 435.',
   fn: 'jobScheduling',
   code: [
@@ -231,8 +231,8 @@ DSA.problem({
       s(8, `Job #${i - 1} runs ${start}–${end} and pays ${gain}. ${i === 1 ? 'No job comes before it, so lo = hi = 0 and there is nothing to search.' : `${i === 2 ? 'Only job #0 comes before it. Does it end' : `Search jobs #0 to #${i - 2}: how many end`} at or before ${start}? lo = 0, hi = ${hi}.`}`, show(i, lo, hi, -1), [['i', i], ['start', start], ['gain', gain], ['lo', lo], ['hi', hi]]);
       while (lo < hi) {
         const mid = (lo + hi) >> 1, e = jobs[mid][1];
-        if (e <= start) { lo = mid + 1; s(11, `mid = ${mid}. Job #${mid} ends at ${e}, not after ${start}, so it fits in front of job #${i - 1}, and so does every job before it. lo = ${lo}.`, show(i, lo, hi, mid), [['i', i], ['start', start], ['mid', mid], ['lo', lo], ['hi', hi]]); }
-        else { hi = mid; s(12, `mid = ${mid}. Job #${mid} ends at ${e}, after ${start}, so it overlaps with job #${i - 1}. The jobs after #${mid} do not end earlier, so they do not fit in front either. hi = ${hi}.`, show(i, lo, hi, mid), [['i', i], ['start', start], ['mid', mid], ['lo', lo], ['hi', hi]]); }
+        if (e <= start) { lo = mid + 1; s(11, `mid = ${mid}. Job #${mid} ends at ${e}, not after ${start}, so it fits in front of job #${i - 1}${mid ? ', and so does every job before it' : ''}. lo = ${lo}.`, show(i, lo, hi, mid), [['i', i], ['start', start], ['mid', mid], ['lo', lo], ['hi', hi]]); }
+        else { hi = mid; s(12, `mid = ${mid}. Job #${mid} ends at ${e}, after ${start}, so it overlaps with job #${i - 1}.${mid < i - 2 ? ` The jobs after #${mid} do not end earlier, so they do not fit in front either.` : ''} hi = ${hi}.`, show(i, lo, hi, mid), [['i', i], ['start', start], ['mid', mid], ['lo', lo], ['hi', hi]]); }
       }
       const skip = dp[i - 1], take = dp[lo] + gain; dp[i] = Math.max(skip, take); filled = i;
       const ask = i > 1 && asks++ < 5 ? { ask: { q: `Job #${i - 1} pays ${gain}. The search is over: ${lo === 1 ? '1 earlier job ends' : lo + ' earlier jobs end'} in time. dp so far is ${dp.slice(0, i).join(', ')}. What is dp[${i}]?`, right: String(dp[i]), wrong: others(dp[i], [skip + gain, Math.min(skip, take), skip + take], String(dp[i] + 1)) } } : {};

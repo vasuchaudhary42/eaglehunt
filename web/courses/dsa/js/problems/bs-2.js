@@ -43,7 +43,7 @@ DSA.problem({
   recap: ['Set the range of speeds: from 1 to the largest pile.', 'Try the middle speed: add up the hours, rounding up for each pile.', 'Fast enough: keep this speed and try slower ones.', 'Too slow: try only faster ones. The last speed left is the answer.'],
   cx: 'O(n log m) time for n piles and a largest pile of m: each check walks all piles, and there are about log m checks. O(1) space: no list is built.',
   traps: ['Rounding down the hours for a pile. The last few bananas of a pile still take a full hour, so round up.', 'Writing hi = mid − 1 when mid works. That throws away a speed that may be the answer.', 'Adding up all bananas and rounding only once. She cannot share an hour between two piles, so each pile rounds up on its own. Example 1 would return 6, not 8.'],
-  follow: 'How do you round up with whole numbers only? Use (pile + speed − 1) / speed, rounded down. The same search solves 1011 and 410; only the check changes.',
+  follow: 'How do you round up with whole numbers only? Use (pile + speed − 1) / speed, rounded down. The same search solves 1011 and 410. There the check changes, lo starts at the largest item, and hi is the total.',
 });
 DSA.problem({
   num: 33, anim: 'rotated',
@@ -126,9 +126,9 @@ DSA.problem({
   },
   ask: 'Given two sorted arrays, return the median of all their values together. The time must be O(log (m + n)), so merging the arrays is too slow.',
   signals: ['Two sorted arrays and a required time with a logarithm in it.', 'The median only needs a correct left half. The order inside each half does not matter.'],
-  hints: ['The median splits all values into a left half and a right half. How many values does the left half hold?', 'If the left half takes i values from A, the count from B is fixed. So there is only one number to search for.', 'Binary search i in the shorter array, with j = half − i. The cut is right when A[i − 1] ≤ B[j] and B[j − 1] ≤ A[i]. If A[i − 1] is too big, take fewer from A.'],
-  idea: 'A cut is correct when every value on the left is at most every value on the right. Both arrays are sorted, so only the four values next to the cut need checking. Suppose the last left value of A is above the first right value of B. Taking even more from A can only make the first one larger and the second one smaller. So all larger i fail too, and we go lower. The other case is the mirror image.',
-  steps: ['Swap the arrays so that A is the shorter one.', 'Set half = (m + n + 1) >> 1, the size of the left half.', 'Binary search i from 0 to m, with j = half − i.', 'Read the values next to the cut: Al and Bl are the last on the left, Ar and Br the first on the right. Use −∞ or ∞ where a side is empty.', 'If Al ≤ Br and Bl ≤ Ar, the cut is right. The median is the largest left value, or the mean of that and the smallest right value.', 'If Al > Br, take fewer from A: hi = i − 1. Otherwise take more: lo = i + 1.'],
+  hints: ['The median splits all values into a left half and a right half. How many values does the left half hold?', 'Call the arrays A and B. If the left half takes i values from A, the count from B is fixed. So there is only one number to search for.', 'Binary search i in A, the shorter array. B gives j values. The cut is right when A[i − 1] ≤ B[j] and B[j − 1] ≤ A[i]. If A[i − 1] is too big, take fewer from A.'],
+  idea: 'The left part always holds half of all values. When none of them is above a value on the right, the median stands right at the cut. Both arrays are sorted, so only the four values next to the cut need checking. Suppose the last left value of A is above the first right value of B. Taking even more from A can only make the first one larger and the second one smaller. So all larger i fail too, and we go lower. The other case is the mirror image.',
+  steps: ['Swap the arrays so that A is the shorter one.', 'Set half = (m + n + 1) >> 1, the size of the left half.', 'Binary search i from 0 to m, with j = half − i.', 'Read the values next to the cut: Al and Bl are the last on the left, Ar and Br the first on the right. Use −∞ or ∞ where a side is empty.', 'If Al ≤ Br and Bl ≤ Ar, the cut is right. Odd total: the median is the largest left value. Even total: it is the mean of that value and the smallest right value.', 'If Al > Br, take fewer from A: hi = i − 1. Otherwise take more: lo = i + 1.'],
   key: 'Cut both arrays so that the left parts together hold half of all values.',
   recap: ['Search the cut in the shorter array: the cut in the other one follows from it.', 'Look at the four values next to the cuts: two on the left, two on the right.', 'Cut is right: each left value is not above the right value of the other array.', 'Cut is wrong: move left if the short array gives too much, otherwise move right.', 'Read the median: largest left value, or the average of it and the smallest right value.'],
   cx: 'O(log min(m, n)) time, because the search halves the possible cuts of the shorter array. O(1) space: nothing is merged.',
@@ -202,7 +202,7 @@ DSA.problem({
       while (lo < hi) {
         const mid = (lo + hi) >> 1, prod = spell * po[mid], ok = prod >= need;
         s(7, `mid = ${mid}. The potion there is ${po[mid]}, and ${spell} × ${po[mid]} = ${prod}.`, show(k, lo, hi, mid), [['spell', spell], ['lo', lo], ['hi', hi], ['mid', mid]]);
-        const ask = { q: `${spell} × ${po[mid]} = ${prod} and success is ${need}. What moves?`, right: ok ? 'hi = mid: this potion works' : 'lo = mid + 1: this potion is too weak', wrong: [ok ? 'lo = mid + 1: this potion is too weak' : 'hi = mid: this potion works', 'Stop: the boundary is found'] };
+        const ask = { q: `${spell} × ${po[mid]} = ${prod} and success is ${need}. What moves?`, right: ok ? 'hi = mid: this potion works' : 'lo = mid + 1: this potion is too weak', wrong: [ok ? 'lo = mid + 1: this potion is too weak' : 'hi = mid: this potion works', ok ? 'hi = mid − 1: this potion works' : 'lo = mid: this potion is too weak'] };
         if (ok) { hi = mid; s(8, `${prod} ≥ ${need}: this potion works, and so does every potion to its right. The boundary is at index ${mid} or left of it. hi = ${hi}.`, show(k, lo, hi, mid), [['spell', spell], ['lo', lo], ['hi', hi]], { ask }); }
         else { lo = mid + 1; s(9, `${prod} < ${need}: this potion is too weak, and so is every potion to its left. lo = ${lo}.`, show(k, lo, hi, mid), [['spell', spell], ['lo', lo], ['hi', hi]], { ask }); }
       }
@@ -331,7 +331,7 @@ DSA.problem({
   recap: ['Set the range: from the heaviest package to the total weight.', 'Try the middle size: load in order, and start a new day when the next package does not fit.', 'Enough days: keep this size and try smaller ones.', 'Too many days: try only bigger ones. The last size left is the answer.'],
   cx: 'O(n log S) time, where S is the total weight: each check is one pass, and there are at most about log S checks. O(1) space: only counters.',
   traps: ['Starting lo at 1. A capacity below the heaviest package can never ship it, but the count does not notice. For [6, 7] and 2 days, the code would return 6, not 7.', 'Sorting the packages. They must go in the given order. For [1, 8, 3] and 2 days, sorting gives 8, but the answer is 9.', 'Starting the day count at 0. The first ship is already day 1.'],
-  follow: 'This is the same problem as 410 Split Array Largest Sum: days are parts and the capacity is the largest part sum. 875 Koko uses the same search with a different check.',
+  follow: 'This is the same problem as 410 Split Array Largest Sum: days are parts and the capacity is the largest part sum. 875 Koko uses the same search with another check, and its speeds start at 1.',
   fn: 'shipWithinDays',
   code: [
     'function shipWithinDays(weights, days) {',
@@ -375,7 +375,7 @@ DSA.problem({
         const was = load, full = load + x > cap;
         if (full) { need++; load = 0; }
         load += x; dayOf[i] = need;
-        if (first) s(8, full ? `${was} + ${x} = ${was + x} is over ${cap}. Package ${x} waits for day ${need}, so load = ${x}.` : `${was} + ${x} = ${load} fits in ${cap}. Package ${x} goes on day ${need}.`, show(cap, dayOf, i), [['cap', cap], ['need', need], ['load', load]]);
+        if (first) s(8, full ? `${was} + ${x} = ${was + x} is over ${cap}. The package of weight ${x} waits for day ${need}, so load = ${x}.` : `${was} + ${x} = ${load} fits in ${cap}. The package of weight ${x} goes on day ${need}.`, show(cap, dayOf, i), [['cap', cap], ['need', need], ['load', load]]);
       });
       if (!first) s(8, `The same loading loop with capacity ${cap} ends on day ${need}.`, show(cap, dayOf), [['cap', cap], ['need', need]]);
       first = false;
@@ -409,7 +409,7 @@ DSA.problem({
   },
   ask: 'A sorted array of different values may have been rotated: a block from the front was moved to the back. Return the smallest value in O(log n) time.',
   signals: ['Sorted, then rotated, and O(log n) is required.', 'You are not looking for a given value. You are looking for the place where the values drop.'],
-  hints: ['Going from left to right, how often can the values drop? Where does the smallest value stand then?', 'There is at most one drop, and the smallest value stands right after it. Compare the middle value with the last value of the range. If the middle is larger, the drop must be to its right.', 'If nums[mid] > nums[hi], set lo = mid + 1. Otherwise mid to hi is sorted, so set hi = mid. When lo meets hi, it is on the smallest value.'],
+  hints: ['Going from left to right, how often can the values drop? Where does the smallest value stand then?', 'There is at most one drop. The smallest value stands right after it, or first without a drop. Compare the middle with the last value of the range. If the middle is larger, the drop is to its right.', 'If nums[mid] > nums[hi], set lo = mid + 1. Otherwise mid to hi is sorted, so set hi = mid. When lo meets hi, it is on the smallest value.'],
   idea: 'Every value before the drop is larger than every value after it. So if the middle value is larger than the last one, the drop lies between them, and the minimum is right of mid. If not, there is no drop between them. Then mid to hi is sorted, and nothing right of mid can be the minimum. The range always keeps the minimum inside, so the last place left holds it.',
   steps: ['Set lo = 0 and hi = the last index.', 'Take mid and compare nums[mid] with nums[hi].', 'If nums[mid] is larger, the minimum is right of mid: lo = mid + 1.', 'Otherwise the minimum is at mid or left of it: hi = mid.', 'When lo equals hi, return nums[lo].'],
   key: 'Compare the middle with the last value to see on which side the drop is.',

@@ -49,7 +49,7 @@ DSA.problem({
     limits: ['1 ≤ nums.length ≤ 2500', '−10 000 ≤ nums[i] ≤ 10 000'],
     fits: d => d.a.length >= 1 && d.a.length <= 2500 && d.a.every(v => Number.isInteger(v) && Math.abs(v) <= 10000),
     notes: [
-      'Keep 4, 5, 7, 8. No increasing subsequence has 5 values.',
+      'Keep 4, 5, 7, 8. The 9 and the 12 stand before the smaller 5, 7 and 8, so using one of them gives at most 4, 9, 12. The 2 comes last and is the smallest, so it can only stand alone.',
       'Keep 0, 1, 2, 3. The array has only four different values, so nothing longer is possible.',
       'All values are equal, and equal values may not follow each other. So the best is one value alone.',
     ],
@@ -62,8 +62,8 @@ DSA.problem({
   key: 'For each length, remember the smallest value that can end such a sequence.',
   recap: ['Keep a sorted list of ends: place 0 is for length 1, place 1 for length 2.', 'For each value: binary search the first end that is not smaller.', 'Replace that end: a smaller end is better for later values.', 'No such end: add the value, so the longest length grows. Return the size of the list.'],
   cx: 'O(n log n) time: one binary search for each value. O(n) space: tails can grow to n values.',
-  traps: ['Thinking tails is the answer subsequence. Only its length is right; the values may come from different subsequences.', 'Searching for the first tail larger than x. Equal values then extend the list, which is wrong for strictly increasing.', 'Comparing x with the last tail only, and dropping x when it is not larger. In 1, 5, 2, 3 the 2 must replace the 5, or the 3 cannot extend the list.'],
-  follow: 'The O(n²) version keeps len[i], the best length ending at index i. Know it too: 673 counts the longest ones and needs that table.',
+  traps: ['Thinking tails is the answer subsequence. Only its length is right; the values may come from different subsequences.', 'Searching for the first tail larger than x. Equal values can then extend the list, which is wrong for strictly increasing.', 'Comparing x with the last tail only, and dropping x when it is not larger. In 1, 5, 2, 3 the 2 must replace the 5, or the 3 cannot extend the list.'],
+  follow: 'The O(n²) version keeps len[i], the best length ending at index i. Know it too: 673 counts the longest ones and builds on that table.',
 });
 
 // ---- Problems with their own code and animation.
@@ -83,7 +83,7 @@ DSA.problem({
     notes: [
       'Stair 1 alone is enough. It costs 15, and the top is 2 stairs above it. The way over stairs 0 and 2 costs 30.',
       'Step on stairs 0, 2, 4, 6, 7 and 9. Each costs 1, so the total is 6, and every stair that costs 100 is skipped.',
-      'Start on stair 1 and pay 3. The top is one stair further.',
+      'Start on stair 1 and pay 3. The top is one stair further. A start on stair 0 already costs 7.',
     ],
   },
   ask: 'Each stair has a cost that you pay when you step on it. From a stair you climb one or two stairs. You may start on stair 0 or stair 1. Return the smallest total cost to get past the last stair.',
