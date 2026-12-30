@@ -35,7 +35,7 @@ The originals' `README.md` and `00-start-here.md` are not included: they describ
 - `python.log`: read and review events, which go to `attempts`.
 - `python.notes`: the notes box under each chapter, which goes to `notes`.
 - `python.last`: the last chapter opened. It is used for "Continue reading" and is not synced.
-- The daily reminder counts these reviews too, and opens `#today`.
+- No Today page since 2026-12-30: due reviews stand on top of Learn (`reviewsDue()`), only when there are some; `#today` opens Learn.
 
 ## check.js
 

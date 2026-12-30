@@ -279,13 +279,12 @@ What it cannot check, so a reviewer must: that the explanation is correct and cl
 - **List filter** (2026-12-28): `PLANS` and `inPlan` in `index.html`; NeetCode 250 is label N plus `NC250` in `data.js`. It does not change the priority labels, which count the four lists of `BANK`.
 - Interview mode judges the topic only, and its timer drifts when the tab is in the background.
 - Re-solve is a single box; there is no 3 / 10 / 30 day review schedule.
-- "Today" for progress is in UTC.
 
 ## The page frame (2026-12-30)
 
 - `css/shell.css` holds the top bar, the phone tabs, the overview, the search box and the phone form of the problem table. The content classes stay in `core/style.css`.
-- Five places, the same on a computer (top bar) and a phone (tabs at the bottom): Learn `#home`, Today, Problems `#bank`, Interview, More `#more`. A new page goes under More and into `PLACES` (search), `known` in `route()` and the `more` pattern in `renderSide()`.
-- `#home` = `heroHome()` (next problem and three numbers) and `viewHome()` (the topics as a path). It has no side list, because the page is the list.
+- Five places, the same on a computer (top bar) and a phone (tabs at the bottom): Learn `#home`, Problems `#bank`, Interview, Progress `#progress`, More `#more`. A new page goes under More and into `PLACES` (search), `known` in `route()` and the `more` pattern in `renderSide()`.
+- `#home` = `heroHome()` (the name and two numbers) and `viewHome()` (the topics as a path). It has no side list, because the page is the list.
 - Search (`/` or the top bar): `findAll(q)` over problems, topics, strategies and pages.
 - Put the thing to do first on a page; explanations go into a `<details class="fold small">`.
 
@@ -295,3 +294,5 @@ What it cannot check, so a reviewer must: that the explanation is correct and cl
 - Always change progress through `setSolved`, `setMastered` and `review`; they also write the log (`dsa.log`, synced as `attempts`). Writing `PROG` directly skips the log and the review schedule.
 - `dsa.notes[slug].b` is the mistake log (synced as `notes`). Settings (`dsa.goal`, filters, theme) stay per device.
 - Every write goes through `store.set`, which tells `EH.sync`. A new synced key needs an entry in the registry's `sync` block and a reload line in `reloadSaved`.
+- **No Today page** (2026-12-30, the owner: "Remove Today part. I need clean product"). Due reviews stand on top of Learn (`reviewsDue()`), only when there are some; `#today` still opens Learn, because the daily reminder links to it. No daily goal. The three labs are opened from their topic pages only.
+- **Progress** (2026-12-30, the owner: "use like in leetcode", "Home page must be clean, It must be at progress page"): solved by level, the activity calendar (`core/heat.js`, `EH.heat`), core problems held, topics. No calendar, streak or next-problem card on Home or Learn. The daily reminder was removed from the page; `api/` still has it, unused.

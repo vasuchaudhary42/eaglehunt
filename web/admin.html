@@ -11,29 +11,29 @@
 <link rel="stylesheet" href="core/style.css">
 <link rel="stylesheet" href="core/pages.css">
 <style>
-.sum{max-width:1200px;margin:0 auto;padding:18px 24px 28px;display:flex;flex-wrap:wrap;align-items:flex-end;gap:16px 40px}
-.sum h1{margin:0;font-size:38px;line-height:1.1;flex:1 1 200px}
+.sum{max-width:1200px;margin:0 auto;padding:14px 24px 16px;display:flex;flex-wrap:wrap;align-items:flex-end;gap:16px 40px}
+.sum h1{margin:0;font-size:26px;line-height:1.1;flex:1 1 200px}
 .figs{flex:2 1 520px;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px 20px}
-.figs b{display:block;font-family:var(--serif);font-weight:600;font-size:36px;line-height:1.1}.figs span{color:var(--ondeck);font-size:15.5px;line-height:1.3;display:block}
+.figs b{display:block;font-family:var(--serif);font-weight:600;font-size:26px;line-height:1.1}.figs span{color:var(--ondeck);font-size:14px;line-height:1.3;display:block}
 .adm{max-width:1200px;margin:0 auto;padding:24px;display:grid;grid-template-columns:minmax(0,1fr) 340px;gap:24px;align-items:start}
 .adm .card{margin:0}
 .tools{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:14px}.tools .in{flex:1 1 220px;width:auto;height:44px;background:var(--surface)}
-table{width:100%;border-collapse:separate;border-spacing:0;background:var(--surface);border:1px solid var(--line);border-radius:8px;overflow:clip;margin:0;font-size:15px}
-.adm th,.adm td{padding:12px 14px;border:0;border-bottom:1px solid var(--line);text-align:left;vertical-align:middle;font-weight:400;background:none;overflow-wrap:anywhere}
-.adm thead th{background:var(--paper);color:var(--muted);font-size:14px;font-weight:700}.adm tbody tr:last-child>*{border-bottom:0}
-.adm .num{text-align:right}.adm td small,.adm th small{display:block;color:var(--muted);font-size:14px}
+table{width:100%;border-collapse:separate;border-spacing:0;background:var(--surface);border:1px solid var(--line);border-radius:8px;overflow:clip;margin:0;font-size:14px}
+.adm th,.adm td{padding:8px 12px;border:0;border-bottom:1px solid var(--line);text-align:left;vertical-align:middle;font-weight:400;background:none;overflow-wrap:anywhere}
+.adm thead th{background:var(--paper);color:var(--muted);font-size:13px;font-weight:700}.adm tbody tr:last-child>*{border-bottom:0}
+.adm .num{text-align:right}.adm td small,.adm th small{display:block;color:var(--muted);font-size:13px}
 tr[aria-selected="true"]>*{background:color-mix(in srgb,var(--p1) 9%,transparent)}
 .open{all:unset;cursor:pointer;display:flex;align-items:center;gap:11px;width:100%}.open:focus-visible{outline:3px solid var(--p1);outline-offset:3px;border-radius:8px}
 .open .av{background:var(--lead)}.off .av{background:var(--muted)}
-.side{display:grid;gap:14px;position:static;padding:0;max-height:none;overflow:visible}.side.card{padding:18px}.side h2{margin:0;font-size:21px;overflow-wrap:anywhere}.side form{display:grid;gap:13px}
-.newpin{background:#145C3D;color:#fff;border-radius:8px;padding:20px;display:grid;gap:8px}.newpin h2{font-size:18px}.newpin b{font:600 44px/1.2 "JetBrains Mono",monospace;letter-spacing:.22em}.newpin p{margin:0;color:#D5EDE1}.newpin .btn{background:#fff;color:#145C3D;border-color:#fff}.newpin .btn.quiet{background:none;color:#fff}
+.side{display:grid;gap:14px;position:static;padding:0;max-height:none;overflow:visible}.side.card{padding:18px}.side h2{margin:0;font-size:18px;overflow-wrap:anywhere}.side form{display:grid;gap:13px}
+.newpin{background:#145C3D;color:#fff;border-radius:8px;padding:20px;display:grid;gap:8px}.newpin h2{font-size:16px}.newpin b{font:600 32px/1.2 "JetBrains Mono",monospace;letter-spacing:.22em}.newpin p{margin:0;color:#D5EDE1}.newpin .btn{background:#fff;color:#145C3D;border-color:#fff}.newpin .btn.quiet{background:none;color:#fff}
 .uhead{display:flex;align-items:center;gap:12px}.uhead>div{flex:1;min-width:0}
 .prog{display:grid;gap:12px}.prog .bar2{margin:4px 0}
 .two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.two .btn{padding:6px 10px}
 .pager{display:flex;align-items:center;gap:12px;margin-top:14px}
 #addOpen{display:none}
 @media(max-width:900px){
-  .adm{grid-template-columns:minmax(0,1fr);padding:18px 16px}.sum{padding:14px 20px 22px}.figs{gap:12px}.figs b{font-size:28px}.figs span{font-size:14px}
+  .adm{grid-template-columns:minmax(0,1fr);padding:18px 16px}.sum{padding:14px 20px 22px}.figs{gap:12px}.figs b{font-size:22px}.figs span{font-size:13px}
   #addOpen{display:inline-flex}.adm:not(.panel) .side form#add{display:none}.adm.panel .main{display:none}
 }
 @media(max-width:700px){
@@ -115,11 +115,11 @@ async function openUser(id, note = '') {
   const u = r.user;
   $('one').innerHTML = `<div class="uhead"><span class="av" aria-hidden="true">${esc(initials(u.name))}</span><div><h2>${esc(u.name)}</h2><span class="muted">Last seen: ${esc(when(u.last_seen_at).toLowerCase())}</span></div>${tag(u)}</div>
     <div>${esc(phone(u.phone) || 'no phone')}<br>${esc(u.email || 'no email')}<br><span class="muted">${how(u)}, ${esc(day(u.created_at))}</span></div>
-    <div class="prog">${COURSES.filter(c => c.progress).map(c => { const n = c.progress.done(Object.fromEntries((r.done[c.id] || []).map(x => [x, { s: true }]))); return `<div><b>${esc(c.title)}</b><div class="bar2"><i style="width:${Math.min(100, n / c.progress.total * 100)}%"></i></div><span class="muted" style="font-size:15px">${n} of ${c.progress.total} ${esc(c.progress.label)}</span></div>`; }).join('')}</div>
+    <div class="prog">${COURSES.filter(c => c.progress).map(c => { const n = c.progress.done(Object.fromEntries((r.done[c.id] || []).map(x => [x, { s: true }]))); return `<div><b>${esc(c.title)}</b><div class="bar2"><i style="width:${Math.min(100, n / c.progress.total * 100)}%"></i></div><span class="muted" style="font-size:14px">${n} of ${c.progress.total} ${esc(c.progress.label)}</span></div>`; }).join('')}</div>
     <form id="edit" hidden novalidate><label class="field">Name<input class="in" name="name" maxlength="60" value="${esc(u.name)}"></label><label class="field">Phone<input class="in" name="phone" type="tel" maxlength="30" value="${esc(u.phone)}"></label><label class="field">Email<input class="in" name="email" type="email" maxlength="200" value="${esc(u.email)}"></label><button class="btn main">Save</button></form>
     <div class="two"><button class="btn" type="button" data-do="edit">Edit details</button>${u.is_owner ? '' : `<button class="btn main" type="button" data-do="mpin">Make a new MPIN</button>`}</div>
     ${u.is_owner ? '' : `<button class="btn ${u.is_active ? 'stop' : ''}" type="button" data-do="${u.is_active ? 'block' : 'unblock'}">${u.is_active ? 'Block this user' : 'Unblock this user'}</button>`}
-    <p class="say good" id="oneMsg" role="status">${esc(note)}</p><p class="muted" style="margin:0;font-size:15px">You see how much is done. Notes and recordings stay private.</p><button class="btn" type="button" data-do="close">Close</button>`;
+    <p class="say good" id="oneMsg" role="status">${esc(note)}</p><p class="muted" style="margin:0;font-size:14px">You see how much is done. Notes and recordings stay private.</p><button class="btn" type="button" data-do="close">Close</button>`;
   $('edit').addEventListener('submit', async e => {
     e.preventDefault(); const f = e.target.elements, body = {};
     for (const k of ['name', 'phone', 'email']) if (f[k].value.trim() !== (u[k] || '')) body[k] = f[k].value;

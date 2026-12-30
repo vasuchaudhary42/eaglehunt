@@ -19,9 +19,9 @@
 /* Python course only: the note reader. */
 .md{max-width:78ch}
 .md h1{max-width:none}
-.md h2{font-size:25px;margin:40px 0 8px;padding-top:6px;border-top:1px solid var(--line)}
-.md h3{font-size:19px;margin:26px 0 6px}
-.md h4{font-size:16.5px;margin:20px 0 4px}
+.md h2{font-size:18px;margin:26px 0 6px;padding-top:6px;border-top:1px solid var(--line)}
+.md h3{font-size:16px;margin:26px 0 6px}
+.md h4{font-size:15px;margin:20px 0 4px}
 .md p,.md li{max-width:72ch}
 .md code{font-family:"JetBrains Mono",ui-monospace,Menlo,monospace;font-size:.86em;background:var(--soft);border-radius:5px;padding:1px 5px}
 .md pre code{background:none;padding:0;font-size:inherit}
@@ -30,7 +30,7 @@
 .md blockquote p{margin:4px 0}
 .md hr{border:0;border-top:1px solid var(--line);margin:26px 0}
 .md details.sol{margin:10px 0}
-.md .tbl{font-size:15px}
+.md .tbl{font-size:14px}
 .md .tbl td code{white-space:nowrap}
 .md li{margin:3px 0}
 .md input[type=checkbox]{vertical-align:-2px}
@@ -38,15 +38,14 @@
 :root[data-theme="dark"] .st{color:#4CC38A}
 .path li{display:flex;align-items:center}.path a{flex:1;min-width:0}.path .late{color:var(--p2);font-weight:700}
 .path label{flex:none;display:grid;place-items:center;width:58px;align-self:stretch;cursor:pointer}.path input,.pmeta input{width:22px;height:22px;accent-color:var(--good);cursor:pointer;flex:none}
-.pmeta label{display:flex;gap:10px;align-items:center;min-height:44px;cursor:pointer}
-.tabs5{grid-template-columns:repeat(3,minmax(0,1fr))}
-aside .toc a{font-size:13.5px;padding:3px 10px 3px 22px;color:var(--muted)}
+.pmeta label{display:flex;gap:10px;align-items:center;min-height:var(--tap);cursor:pointer}
+aside .toc a{font-size:13px;padding:3px 10px 3px 22px;color:var(--muted)}
 aside .toc a.l3{padding-left:34px}
 aside a .ok{color:var(--good);font-weight:700}
 .mtoc{display:none;margin:12px 0}
 @media (max-width:900px){.mtoc{display:block}}
 .mtoc summary{cursor:pointer;font-weight:700;color:var(--p1)}
-.mtoc a{display:block;padding:3px 0;font-size:14.5px}
+.mtoc a{display:block;padding:3px 0;font-size:14px}
 .mtoc a.l3{padding-left:14px}
 .prevnext{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-top:28px}
 .loading{color:var(--muted);padding:30px 0}
@@ -56,7 +55,7 @@ aside a .ok{color:var(--good);font-weight:700}
 <a class="skip" href="#view" id="skip">Skip to the content</a>
 <header class="top"><div class="top-in">
   <a class="mark" href="../../index.html" title="All courses" aria-label="Interview Hunt, all courses"></a><a class="cname" href="#home">Python</a>
-  <nav class="tnav" aria-label="Course"><a href="#home" data-n="home">Learn</a><a href="#today" data-n="today">Today<span class="due" data-due-n hidden></span></a><a href="#notes" data-n="notes">My notes</a></nav>
+  <nav class="tnav" aria-label="Course"><a href="#home" data-n="home">Learn<span class="due" data-due-n hidden></span></a><a href="#notes" data-n="notes">My notes</a></nav>
   <button class="ttheme" id="theme" type="button"></button>
 </div></header>
 <div id="hero"></div>
@@ -64,10 +63,8 @@ aside a .ok{color:var(--good);font-weight:700}
   <aside id="side" aria-label="Chapters"></aside>
   <main id="view" tabindex="-1"></main>
 </div>
-<footer>Course notes for JavaScript developers learning Python. Progress is saved on this device first, then in your account.</footer>
 <nav class="tabs5" aria-label="Course">
-  <a href="#home" data-n="home"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h10"/></svg>Learn</a>
-  <a href="#today" data-n="today"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5h14v15H5zM5 10h14M9 3v4M15 3v4"/></svg>Today<span class="due" data-due-n hidden></span></a>
+  <a href="#home" data-n="home"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h10"/></svg>Learn<span class="due" data-due-n hidden></span></a>
   <a href="#notes" data-n="notes"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h14v16H5zM9 9h6M9 13h6"/></svg>My notes</a>
 </nav>
 <script src="../../courses/registry.js"></script>
@@ -111,10 +108,6 @@ function review(id, ok) {
 }
 const dueList = () => CHAPTERS.filter(c => isDue(PROG[c.id])).sort((a, b) => dueOn(PROG[a.id]).localeCompare(dueOn(PROG[b.id])));
 const nextChapter = () => { const last = store.get('python.last', null); const l = last && BYID[last]; if (l && !isRead(l)) return l; return CHAPTERS.find(c => !isRead(c)) || null; };
-function streak() {
-  const s = new Set(); LOG.hist.forEach(e => e.d && s.add(e.d)); Object.values(PROG).forEach(st => st && st.d && s.add(st.d));
-  let d = today(), n = 0; if (!s.has(d)) d = addDays(d, -1); while (s.has(d)) { n++; d = addDays(d, -1); } return n;
-}
 const reviewButtons = id => `<button class="chip primary" type="button" data-review="${id}" data-ok="1">Still clear</button><button class="chip" type="button" data-review="${id}" data-ok="0">Needed to reread</button>`;
 function revBox(c) {
   const st = PROG[c.id];
@@ -138,39 +131,34 @@ let CUR = null;   // { id, toc } of the chapter on screen
 
 /* ---------------- views ---------------- */
 function heroHome() {
-  const done = CHAPTERS.filter(isRead).length, due = dueList().length, nx = nextChapter(), sk = streak();
-  return `<section class="hero"><div class="hero-in"><div class="hmain"><h1>Python</h1>
-    <div class="hnext">${nx ? `<div><span class="muted">${store.get('python.last', null) === nx.id ? 'Continue reading' : done ? 'Next chapter' : 'Your first chapter'}, in ${esc(TRACK[nx.track].n)}</span><strong>${nx.no}. ${esc(nx.n)}</strong></div><div class="hact"><a class="hbtn" href="#c/${nx.id}">Open the chapter</a><span class="muted">about ${nx.hrs} hours</span></div>` : '<div><strong>Every chapter is read.</strong></div><div class="hact"><a class="hbtn" href="#today">Go to your reviews</a></div>'}</div></div>
-    <div class="hnums"><a href="#home"><b>${done}</b><span>of ${CHAPTERS.length} chapters read</span></a><a href="#today"><b>${due}</b><span>review${due === 1 ? '' : 's'} due</span></a><a href="#today"><b>${sk}</b><span>day${sk === 1 ? '' : 's'} in a row</span></a></div></div></section>`;
+  const done = CHAPTERS.filter(isRead).length, due = dueList().length;
+  return `<section class="hero"><div class="hero-in"><h1>Python</h1>
+    <div class="hnums"><div><b>${done}</b><span>of ${CHAPTERS.length} chapters read</span></div><div><b>${due}</b><span>review${due === 1 ? '' : 's'} due</span></div></div></div></section>`;
 }
 function chapRow(c, nx) {
   const st = PROG[c.id] || {}, now = nx && nx.id === c.id;
-  const when = st.s ? (st.r ? 'Mastered' : isDue(st) ? '<span class="late">Review due</span>' : `Read · next review ${fmtDay(st.n)}`) : `About ${c.hrs} hours${now ? ' · you are here' : ''}`;
+  const when = st.s ? (st.r ? 'Mastered' : isDue(st) ? '<span class="late">Review due</span>' : `Read · next review ${fmtDay(st.n)}`) : `About ${c.hrs} hours`;
   return `<li><a href="#c/${c.id}" class="${now ? 'now' : ''}"><span class="pn ${st.s ? 'all' : ''}" aria-hidden="true">${st.s ? '✓' : c.no}</span><span class="pt"><strong>${esc(c.n)}</strong><span>${esc(c.d)}</span><span style="display:block">${when}</span></span></a><label title="I have read this chapter"><input type="checkbox" data-read="${c.id}" ${st.s ? 'checked' : ''} aria-label="Read: ${esc(c.n)}"></label></li>`;
 }
 function viewHome() {
   const nx = nextChapter();
-  return TRACKS.map(t => `<div class="hrow"><h2>${esc(t.n)}</h2><span class="muted">${t.chapters.filter(isRead).length} of ${t.chapters.length} read</span></div><p class="lede">${esc(t.d)}</p><ol class="path">${t.chapters.map(c => chapRow(c, nx)).join('')}</ol>`).join('')
-    + '<p class="muted" style="margin-top:18px">Read the setup chapter first, then follow either track in order. Type the examples yourself, and do the exercises before you mark a chapter as read.</p>';
+  return reviewsDue() + TRACKS.map(t => `<div class="hrow"><h2>${esc(t.n)}</h2><span class="muted">${t.chapters.filter(isRead).length} of ${t.chapters.length} read</span></div><p class="lede">${esc(t.d)}</p><ol class="path">${t.chapters.map(c => chapRow(c, nx)).join('')}</ol>`).join('');
 }
-function viewToday() {
-  const due = dueList(), nx = nextChapter();
-  return `<h1>Today</h1>
-  <p class="lede">Reviews first, then the next chapter.</p>
-  <h2>Reviews due (${due.length})</h2>
-  ${due.length ? `<p class="lede">Write down the main ideas without reading. Redo one exercise. Then check yourself against the chapter.</p><div class="tw"><table class="tbl revs"><thead><tr><th>Chapter</th><th>Due</th><th>How did it go?</th></tr></thead><tbody>${due.map(c => `<tr><td><a href="#c/${c.id}">${esc(c.n)}</a><div class="muted" style="font-size:13px">${esc(TRACK[c.track].n)}</div></td><td class="muted" style="white-space:nowrap">${fmtDay(dueOn(PROG[c.id]))} · review ${(PROG[c.id].v || 0) + 1} of ${INTERVALS.length}</td><td class="revbox" style="white-space:nowrap">${reviewButtons(c.id)}</td></tr>`).join('')}</tbody></table></div>` : '<div class="empty">No reviews due. A chapter you read comes back here the next day.</div>'}
-  <h2>Read next</h2>
-  ${nx ? `<div class="next"><div class="t"><a href="#c/${nx.id}">${nx.no}. ${esc(nx.n)}</a></div><div class="muted">${esc(TRACK[nx.track].n)} · about ${nx.hrs} hours · ${esc(nx.d)}</div></div>` : '<div class="empty">Every chapter is read.</div>'}`;
+// The reviews that are due: on top of Learn, and only when there are some. #today (old links) opens Learn too.
+function reviewsDue() {
+  const due = dueList(); if (!due.length) return '';
+  return `<h2>Reviews due (${due.length})</h2><p class="lede">Write down the main ideas without reading, then check yourself against the chapter.</p>
+  <div class="tw"><table class="tbl revs"><thead><tr><th>Chapter</th><th>Due</th><th>How did it go?</th></tr></thead><tbody>${due.map(c => `<tr><td><a href="#c/${c.id}">${esc(c.n)}</a><div class="muted" style="font-size:13px">${esc(TRACK[c.track].n)}</div></td><td class="muted" style="white-space:nowrap">${fmtDay(dueOn(PROG[c.id]))} · review ${(PROG[c.id].v || 0) + 1} of ${INTERVALS.length}</td><td class="revbox" style="white-space:nowrap">${reviewButtons(c.id)}</td></tr>`).join('')}</tbody></table></div>`;
 }
 function viewNotes() {
   const list = CHAPTERS.filter(c => NOTES[c.id] && NOTES[c.id].b);
-  return `<h1>My notes</h1><p class="lede">What you wrote under each chapter: things to remember, mistakes you made, questions to look up. Read these before a review.</p>
+  return `<h1>My notes</h1><p class="lede">Read these before a review.</p>
   ${list.length ? list.map(c => `<div class="card" style="margin-top:10px"><h3><a href="#c/${c.id}">${esc(c.n)}</a></h3><div style="white-space:pre-wrap">${esc(NOTES[c.id].b)}</div></div>`).join('') : '<div class="empty">No notes yet. Each chapter has a notes box at the end.</div>'}`;
 }
 function chapterShell(c) {
   const t = TRACK[c.track], i = CHAPTERS.indexOf(c), prev = CHAPTERS[i - 1], next = CHAPTERS[i + 1];
   const st = PROG[c.id] || {};
-  return `<div class="muted" style="margin-top:18px;font-size:14.5px"><a href="#home">${esc(t.n)}</a> · chapter ${c.no} of ${t.chapters.length} · about ${c.hrs} hours</div>
+  return `<div class="muted" style="margin-top:18px;font-size:14px"><a href="#home">${esc(t.n)}</a> · chapter ${c.no} of ${t.chapters.length} · about ${c.hrs} hours</div>
   <div class="pmeta"><label><input type="checkbox" data-read="${c.id}" ${st.s ? 'checked' : ''}> I have read this chapter and done its exercises</label></div>
   <div id="rev">${revBox(c)}</div>
   <details class="mtoc" id="mtoc"><summary>On this page</summary><div></div></details>
@@ -186,7 +174,7 @@ function side() {
   const h = (location.hash || '#home').slice(1);
   const cur = h.startsWith('c/') ? h.split('/')[1] : null;
   const link = (href, text, on) => `<a href="#${href}"${on ? ' aria-current="page"' : ''}>${text}</a>`;
-  const n = dueList().length, tab = ['today', 'notes'].includes(h) ? h : 'home';
+  const n = dueList().length, tab = h === 'notes' ? h : 'home';
   document.querySelectorAll('[data-n]').forEach(a => { if (a.dataset.n === tab) a.setAttribute('aria-current', a.hash === '#' + h ? 'page' : 'true'); else a.removeAttribute('aria-current'); });
   document.querySelectorAll('[data-due-n]').forEach(x => { x.hidden = !n; x.textContent = n; x.setAttribute('aria-label', `${n} due`); });
   let html = '';
@@ -227,9 +215,9 @@ function route() {
     return;
   }
   CUR = null;
-  const home = h !== 'today' && h !== 'notes';
+  const home = h !== 'notes';
   $('wrap').classList.toggle('full', home); $('hero').innerHTML = home ? heroHome() : '';
-  $('view').innerHTML = home ? viewHome() : h === 'today' ? viewToday() : viewNotes();
+  $('view').innerHTML = home ? viewHome() : viewNotes();
   side(); setTitle(); window.scrollTo(0, 0);
 }
 function setTitle() {

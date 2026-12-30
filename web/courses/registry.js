@@ -13,7 +13,7 @@ const COURSES = [
     colour: '#2f5fd0',
     icon: 'M8 4C5 4 6 10 3 12c3 2 2 8 5 8M16 4c3 0 2 6 5 8-3 2-2 8-5 8',
     logs: ['dsa.log', 'dsa.iv'], review: '#today',
-    links: [['Today', '#today'], ['Problems', '#bank'], ['Interview mode', '#interview']],
+    links: [['Problems', '#bank'], ['Interview mode', '#interview']],
     progress: { key: 'dsa.p', total: 337, done: v => Object.values(v || {}).filter(x => x && x.s).length, label: 'problems solved' },
     // What core/sync.js keeps in step across devices. Filters, theme and other settings stay per device.
     sync: {
@@ -268,7 +268,7 @@ const COURSES = [
     colour: '#2f7d6d',
     icon: 'M4 17l6-5-6-5M12 19h8',
     logs: ['python.log'], review: '#today',
-    links: [['Today', '#today'], ['My notes', '#notes']],
+    links: [['My notes', '#notes']],
     progress: { key: 'python.p', total: 21, done: v => Object.values(v || {}).filter(x => x && x.s).length, label: 'chapters read' },
     // Same record shape as DSA (s, d, r, v, n, l per chapter), so the same adapters fit.
     sync: {

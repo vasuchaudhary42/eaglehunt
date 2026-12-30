@@ -7,7 +7,7 @@
 const fs = require('fs'), path = require('path'), vm = require('vm'), crypto = require('crypto');
 const ROOT = path.resolve(__dirname, '..', 'web'), SW = path.join(ROOT, 'sw.js');
 // The shared files. The files of the courses come from courses/registry.js.
-const CORE = ['index.html', 'login.html', 'admin.html', 'account.html', 'manifest.webmanifest', 'courses/registry.js', 'core/style.css', 'core/pages.css', 'core/course.css', 'core/shell.js', 'core/account.js', 'core/sync.js', 'core/push.js', 'core/review.js', 'core/fonts/fonts.css',
+const CORE = ['index.html', 'login.html', 'admin.html', 'account.html', 'manifest.webmanifest', 'courses/registry.js', 'core/style.css', 'core/pages.css', 'core/course.css', 'core/shell.js', 'core/account.js', 'core/sync.js', 'core/push.js', 'core/heat.js', 'core/review.js', 'core/fonts/fonts.css',
   'core/fonts/jetbrains-mono-latin-400-normal.woff2', 'core/fonts/jetbrains-mono-latin-600-normal.woff2',
   'core/icons/mark.svg', 'core/icons/apple-touch-icon.png', 'core/icons/favicon-32.png', 'core/icons/icon-192.png', 'core/icons/icon-512.png'];
 const BLOCK = /\/\/ <files>[\s\S]*?\/\/ <\/files>/;

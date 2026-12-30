@@ -1417,7 +1417,7 @@
         <span class="strike small">${esc(fx[0])}</span><span class="small">${esc(fx[1])}</span>
         ${days.length ? `<div class="glinks">${days.map(d => `<a href="#grammar/d/${d.n}">${LESSONS ? `Lesson ${d.n}: ` : ''}${esc(d.pattern.name)}</a>`).join('')}</div>` : ''}</div>`;
     };
-    paint(`<div data-c="grammar"><p class="kick">${worked || gap ? `${doneN} of ${all.length} topics practised or known${strongN ? ` · ${strongN} strong` : ''}` : `${all.length} topics, each a full lesson, open in any order`}</p><h1>Grammar</h1></div>
+    paint(`<div data-c="grammar"><p class="kick">${worked || gap ? `${doneN} of ${all.length} topics practised or known${strongN ? ` · ${strongN} strong` : ''}` : `${all.length} topics`}</p><h1>Grammar</h1></div>
       ${hero}
       ${levels.length ? `<div class="lvs" data-c="grammar">${levels.map(x => { const d = x.ts.filter(isDone).length; return `<div class="lvm"><span class="lv ${x.l}">${LEVEL[x.l][0]}</span><b>${d}<small> of ${x.ts.length}</small></b>${bar(d, x.ts.length)}<span class="small kick">${LEVEL[x.l][1]}</span></div>`; }).join('')}</div>` : ''}
       <div class="stepz">
@@ -1648,7 +1648,6 @@
     const nextP = order.find(o => !pdone(o.x)), readN = order.filter(o => pdone(o.x)).length;
     const lastOf = e => (e && e.wpm ? ` · last time ${e.u === null || e.u === undefined ? '' : e.u + '% understood, '}${e.wpm} words a minute` : '');
     paint(`<div data-c="read"><p class="kick">${readN} of ${order.length} passages read</p><h1>Read aloud</h1></div>
-      <p class="small kick">Longer passages to train your voice. Read them in any order.</p>
       ${nextP ? `<div class="stepz">${stepRow('read', UI.read, `Next passage: ${nextP.x.title}`, `${nextP.c.name} · ${nextP.x.text.join(' ').split(/\s+/).length} words`, `#read/p/${nextP.x.id}`)}</div>` : ''}
       ${cols.map(c => { const k = c.passages.filter(pdone).length; return `<details class="grp" data-c="read"><summary><span class="grow">${esc(c.name)}</span>${k === c.passages.length ? `<span class="okt">${UI.check}</span>` : `<span class="kick">${k ? `${k} of ${c.passages.length}` : c.passages.length}</span>`}</summary><p class="small kick" style="margin:0 0 4px">${esc(c.about)}</p><div class="lst">${c.passages.map(x => { const e = last['p.' + x.id]; return `<a href="#read/p/${x.id}"><div class="grow"><b>${esc(x.title)}</b><div class="small kick">${x.text.join(' ').split(/\s+/).length} words${lastOf(e)}</div></div>${e ? `<span class="okt">${UI.check}</span>` : `<span class="chev">${UI.chev}</span>`}</a>`; }).join('')}</div></details>`; }).join('')}
       ${LESSONS && list.length ? `<details class="grp" data-c="lesson"><summary><span class="grow">Lesson paragraphs</span><span class="kick">${list.length}</span></summary><div class="lst">${list.map(d => { const e = last[EN.dayKey(d.n)]; return `<a href="#read/${d.n}"><div class="grow"><b>${esc(d.story.title)}</b><div class="small kick">Lesson ${d.n} · ${EN.parseStory(d.story).words.length} words${lastOf(e)}</div></div><span class="chev">${UI.chev}</span></a>`; }).join('')}</div></details>` : ''}
@@ -1924,7 +1923,7 @@
     const firstOf = {}; reads.forEach(e => { if (e.slug !== 'own' && e.u !== null && e.u !== undefined && !firstOf[e.slug]) firstOf[e.slug] = e; });
     const bars = Object.values(firstOf).slice(-12), lastRead = reads[reads.length - 1];
     const talks = PLAN.TALKS.filter(t => talkDone(t.id)).map(t => ({ t, r: reportOf(t.id) }));
-    paint(`<div><p class="kick">Measured from your own answers and recordings</p><h1>Progress</h1></div>
+    paint(`<h1>Progress</h1>
       ${progressHead()}
       ${confProgress()}
       ${bars.length ? `<section class="card"><h2>Reading aloud</h2><p class="small kick" style="margin:0">The share of words a machine understood, first take of each paragraph, oldest on the left.</p><div class="bars" role="img" aria-label="Understood: ${bars.map(e => e.u + ' per cent').join(', ')}">${bars.map(e => `<div style="height:${Math.max(18, Math.round((e.u - 40) * 1.7))}px">${e.u}</div>`).join('')}</div>${lastRead && lastRead.wpm > 60 && lastRead.wpm < 240 ? `<p class="small kick">Latest pace: ${lastRead.wpm} words a minute. Aim for 120 to 150.</p>` : ''}</section>` : ''}
@@ -1933,6 +1932,7 @@
       <details class="more"><summary>Copy my results</summary><div><p class="small kick">At the end of each stage, copy this and paste it into the chat where the course is written. The next lessons are shaped by it.</p><button type="button" class="btn ghost" data-a="copy">Copy my results</button><textarea class="prompt" readonly aria-label="Your results">${esc(myResults())}</textarea></div></details>`, {
       copy: t => copy(myResults(), t, 'Copied'),
     });
+    if ($('yearheat')) EH.heat($('yearheat'), LOG.hist, ['activity', 'activities']);
   }
 
   function viewTalk(id) {
@@ -2367,7 +2367,7 @@ ${!s.simple ? `      <section class="card"><h2>Word check</h2>
     if (!Y.connected()) return bar1('<b>Not saved online.</b> Your progress is only in this browser.', 'Save it online');
     if (st.state === 'error') return bar1(`<b>Not saved online.</b> ${esc(st.error || '')}`, 'Open');
     if (st.state === 'offline') return '<p class="small kick" style="margin:0">Offline. Your progress is kept here and sent later.</p>';
-    return `<p class="small kick" style="margin:0">${st.last ? 'Saved online.' : 'Saving online...'}</p>`;
+    return '';   // saved: nothing to say
   };
   if (self.EH && EH.sync) EH.sync.on(() => { const b = $('saved'); if (b) b.innerHTML = savedHtml(); });
   // There is no Home page (removed 2026-12-26, the owner's request): Library is the first page, with the one next step on top.
@@ -2384,7 +2384,7 @@ ${!s.simple ? `      <section class="card"><h2>Word check</h2>
   function viewLists() {
     paint(`<div data-c="lists"><p class="kick">${LISTS().length} lists · ${n0(listsDone())} of ${n0(listsAll())} rows learnt</p><h1>Lists</h1></div>
       ${why1('Some English cannot be worked out: it has to be known. Which form, which small word, which spelling. Ten rows at a time, said aloud, put it in your mouth for good.', 'lists')}
-      <section class="card" style="gap:0" data-c="lists"><div class="lst">${LISTS().map(l => { const k = EN.listRows(l).length, st = P['q.' + l.id], d = st && st.k ? st.k[0] : 0; return `<a href="#grammar/l/${l.id}"><div class="grow"><b>${esc(l.name)}</b><div class="small kick">${k} rows${l.quiz ? ' · with a quiz' : ''}${d && d < k ? ` · ${d} learnt` : ''}</div></div>${d >= k ? `<span class="okt">${UI.check}</span>` : `<span class="chev">${UI.chev}</span>`}</a>`; }).join('')}</div></section>`, {});
+      <section class="card" style="gap:0" data-c="lists"><div class="lst">${LISTS().map(l => { const k = EN.listRows(l).length, st = P['q.' + l.id], d = st && st.k ? st.k[0] : 0; return `<a href="#grammar/l/${l.id}"><div class="grow"><b>${esc(l.name)}</b><div class="small kick">${k} rows${d && d < k ? ` · ${d} learnt` : ''}</div></div>${d >= k ? `<span class="okt">${UI.check}</span>` : `<span class="chev">${UI.chev}</span>`}</a>`; }).join('')}</div></section>`, {});
   }
   function viewPractice() {
     const due = dueCount(), c = EN.counts(P, today());
@@ -2392,18 +2392,18 @@ ${!s.simple ? `      <section class="card"><h2>Word check</h2>
     const seen = new Map();
     Object.entries(P).filter(([u, st]) => u.startsWith('x.') && st && st.s && !st.r && !st.f).forEach(([u, st]) => { const it = getItem(u.slice(2)); const k = it ? EN.answerText(it) : u.slice(2), key = k.toLowerCase(); const o = seen.get(key); if (o) { o.m += st.m || 1; o.v = Math.min(o.v, st.v || 0); } else seen.set(key, { t: k, m: st.m || 1, v: st.v || 0 }); });
     const open = [...seen.values()].sort((a, b) => b.m - a.m);
-    paint(`<div><p class="kick">What you learnt comes back here until it stays</p><h1>Practice</h1></div>
-      <section class="revcard" data-c="practice"><div class="grow"><p class="kick">Review</p><b class="big">${n0(due)}</b><span>${due ? `due now · words and mistakes, ${REV_RUN} at a time` : 'Nothing due. Each word and mistake comes back after 1, 3, 7, 14 and 30 days.'}</span></div>${due ? `<button type="button" class="btn" data-a="review">Start</button>` : ''}</section>
+    paint(`<h1>Practice</h1>
+      <section class="revcard" data-c="practice"><div class="grow"><p class="kick">Review</p>${due ? `<b class="big">${n0(due)}</b>` : ''}<span>${due ? `due now · words and mistakes, ${REV_RUN} at a time` : 'Nothing due.'}</span></div>${due ? `<button type="button" class="btn" data-a="review">Start</button>` : ''}</section>
       ${open.length ? `<details class="grp" data-c="speaking"><summary><span class="grow">Mistakes still to clear</span><span class="kick">${open.length}</span></summary><p class="small kick" style="margin:0 0 4px">Each one leaves after three right answers in your reviews.</p><div class="lst">${open.slice(0, 60).map(o => `<div><div class="grow"><b>${esc(o.t)}</b><div class="small kick">missed ${o.m} ${o.m === 1 ? 'time' : 'times'} · right ${o.v} of 3</div></div></div>`).join('')}</div></details>` : ''}
       <div class="sec"><h2>Speaking</h2></div>
       <div class="stepz">
         ${againRow(sayAgain())}
-        ${CF() ? stepRow('interview', CI.interview, 'Mock interview', `A question spoken aloud, a timer, a surprise follow-up · ${IVG().questions.length} questions`, '#interview') : ''}
-        ${stepRow('talk', UI.talk, 'Talk partner', 'Ten minutes of real talk with ChatGPT or Claude, and its report', '#talk')}
-        ${CF() ? stepRow('diary', CI.diary, 'Voice diary', LESSONS ? 'The same one-minute talk at the start and after lessons 48, 96 and 144' : 'The same one-minute talk, now and again later', '#diary') : ''}
+        ${CF() ? stepRow('interview', CI.interview, 'Mock interview', `${IVG().questions.length} spoken questions, with a timer`, '#interview') : ''}
+        ${stepRow('talk', UI.talk, 'Talk partner', 'Ten minutes with ChatGPT or Claude', '#talk')}
+        ${CF() ? stepRow('diary', CI.diary, 'Voice diary', LESSONS ? 'The same one-minute talk at the start and after lessons 48, 96 and 144' : 'One minute, now and again later', '#diary') : ''}
       </div>
       <div class="sec"><h2>Play</h2></div>
-      <div class="stepz">${stepRow('play', UI.play, 'Games', 'Word sprint, pairs, sentence rush, verb forms: three minutes each', '#play')}</div>
+      <div class="stepz">${stepRow('play', UI.play, 'Games', 'Four games, three minutes each', '#play')}</div>
       <p class="small kick">${c.cleared ? `${n0(c.cleared)} mistakes cleared so far.` : ''}</p>`, {
       review: () => startReview(),
     });
@@ -2433,14 +2433,10 @@ ${!s.simple ? `      <section class="card"><h2>Word check</h2>
   function progressHead() {
     const c = EN.counts(P, today()), cats = CATS(), gc = cats.find(x => x.id === 'grammar'), sc = cats.find(x => x.id === 'speaking'), wt = wordTotals(), active = new Set(LOG.hist.map(e => e.d).filter(Boolean));
     const units = PLAN.WEEKS.filter(w => unitLessonsDone(w.n) && testDone(w.n)).length, revs = ANS.hist.filter(e => e.src === 'warm').length;
-    // Four calendar weeks, Monday first, ending with this week. A darker square is a longer day.
-    const mins = {}; LOG.hist.forEach(e => { if (e.d) mins[e.d] = (mins[e.d] || 0) + (Number.isFinite(e.mins) ? e.mins : 1); });
-    const dow = (new Date(`${today()}T12:00:00`).getDay() + 6) % 7, start = R.addDays(today(), -dow - 21), days = Array.from({ length: 28 }, (_, i) => R.addDays(start, i));
-    const last28 = days.filter(d => d <= today() && active.has(d)).length;
     const tile = (big, small) => `<div class="tl"><b>${esc(String(big))}</b><span>${esc(small)}</span></div>`;
     const B = [['lesson', 'First lesson', c.days >= 1], ['lesson', 'Unit 1', units >= 1], ['lesson', 'Stage 1', c.days >= 48], ['lesson', 'Stage 2', c.days >= 96], ['lesson', 'All 144', c.days >= 144], ['words', '100 words', c.words >= 100], ['words', '500 words', c.words >= 500], ['grammar', 'Full syllabus', gc.done >= gc.of && gc.of > 0], ['speaking', 'Ten book units', BOOKS().reduce((a, b) => a + bUnits(b).filter(uDone).length, 0) >= 10], ['star', 'Clean slate', c.cleared >= 20]].filter(b => b[2] && (LESSONS || b[0] !== 'lesson'));
     return `<div class="tiles c2">${LESSONS ? tile(`${c.days} of ${EN.TOTAL_DAYS}`, 'lessons done') + tile(`${units} of 24`, 'units done') : tile(`${sc.done} of ${sc.of}`, 'speaking units done') + tile(`${gc.done} of ${gc.of}`, 'grammar topics done')}${tile(n0(wt.started), 'words started')}${tile(n0(revs), 'review answers')}</div>
-      <section class="card"><div class="between"><h2>The last four weeks</h2><span class="kick">${last28} ${last28 === 1 ? 'day' : 'days'} studied</span></div><div class="heat">${['M', 'T', 'W', 'T', 'F', 'S', 'S'].map(x => `<span>${x}</span>`).join('')}${days.map(d => { const m = mins[d] || 0, fut = d > today(); return `<i class="${fut ? 'fut' : m >= 20 ? 'l3' : m >= 10 ? 'l2' : active.has(d) ? 'l1' : ''}${d === today() ? ' td' : ''}" title="${fmtDay(d)}${fut ? '' : `: ${m ? m + ' min' : 'no study'}`}"></i>`; }).join('')}</div><p class="small kick">A darker square is a longer study day. ${n0(active.size)} ${active.size === 1 ? 'day' : 'days'} studied in all.</p></section>
+      <section class="card" id="yearheat" aria-label="Activity"></section>
       <section class="card" style="gap:2px"><h2 style="padding-bottom:6px">The course</h2>${cats.map(x => `<a class="prow" data-c="${x.id}" href="${x.href}"><b>${esc(x.name)}</b>${bar(x.done, x.of)}<span>${n0(x.done)}/${n0(x.of)}</span></a>`).join('')}</section>
       ${grammarCard()}
       ${B.length ? `<section class="card"><h2>Earned</h2><div class="bdg">${B.map(b => `<div data-c="${b[0] === 'star' ? 'sounds' : b[0]}"><span class="ic">${UI[b[0]]}</span><b>${esc(b[1])}</b></div>`).join('')}</div></section>` : ''}`;

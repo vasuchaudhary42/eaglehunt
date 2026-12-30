@@ -4,7 +4,7 @@
 .fhead{display:flex;gap:8px;padding:12px;border-bottom:1px solid var(--line)}
 .fhead input{flex:1;min-width:0;height:46px;padding:0 14px;border-radius:6px;border:1.5px solid var(--line);background:var(--paper);color:var(--ink);font:inherit}
 .fres{overflow-y:auto;padding:6px}.fres p{margin:10px 12px 14px}
-.fres a{display:block;padding:9px 12px;border-radius:6px;text-decoration:none;color:var(--ink);line-height:1.35}.fres a:hover,.fres a:focus{background:var(--soft)}.fres span{display:block;color:var(--muted);font-size:14.5px}
+.fres a{display:block;padding:9px 12px;border-radius:6px;text-decoration:none;color:var(--ink);line-height:1.35}.fres a:hover,.fres a:focus{background:var(--soft)}.fres span{display:block;color:var(--muted);font-size:14px}
 #lab,#strats,#probs,#quiz,#tmap,#theory,#tstart{scroll-margin-top:52px}
 @media(max-width:900px){
   [id="problem"],[id="examples"],[id="hints"],[id="lesson"],[id="playground"],[id="solution"],[id="notes"]{scroll-margin-top:56px}
@@ -16,6 +16,6 @@
   .ptable td{padding:0;border:0}.ptable td.ck{grid-column:1;grid-row:1/3;width:40px;height:44px;display:grid;place-items:center}.ptable td.ck+td.ck,.ptable .lists{display:none}
   .ptable input[type=checkbox]{width:24px;height:24px}
   .ptable td.t{grid-column:2/-1;grid-row:1;min-width:0;line-height:1.4}.ptable td.no{grid-column:4;grid-row:2;text-align:right}.ptable td.no::before{content:"No. "}
-  .ptable td.t~td{grid-row:2}.ptable td.t~td:nth-child(7):not(.lists){grid-row:3;grid-column:2/-1;font-size:15px}
+  .ptable td.t~td{grid-row:2}.ptable td.t~td:nth-child(7):not(.lists){grid-row:3;grid-column:2/-1;font-size:14px}
   #fQ{order:-1;flex-basis:100%!important}
 }

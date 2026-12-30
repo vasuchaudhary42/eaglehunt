@@ -30,7 +30,10 @@ function lessonInit(p) {
   if (!p || !lnFile(p.num) || !$('lessonBox')) return;
   const start = () => { if (!$('lessonBox') || !DSA.lessons[p.num]) return; lnStart(p.num); };
   if (DSA.lessons[p.num]) return start();
-  const s = document.createElement('script'); s.src = `js/lessons/${lnFile(p.num)}.js`; s.onload = start;
+  // One file holds the lessons of several problems: ask for it once, however fast the learner moves between them.
+  const src = `js/lessons/${lnFile(p.num)}.js`, on = document.querySelector(`script[src="${src}"]`);
+  if (on) { on.addEventListener('load', start); return; }
+  const s = document.createElement('script'); s.src = src; s.addEventListener('load', start);
   s.onerror = () => { s.remove(); if ($('lessonBox')) $('lessonBox').innerHTML = '<p>The lesson did not load. Check the connection and open the page again.</p>'; };
   document.head.append(s);
 }

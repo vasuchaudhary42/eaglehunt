@@ -17,48 +17,34 @@
 </script>
 <style>
 .home{max-width:1200px;margin:0 auto;padding:0 24px 50px}
-.home h2{margin:26px 0 12px;font-size:23px}
-.hero{background:var(--surface);border-bottom:1px solid var(--line)}
-.hero-in{max-width:1200px;margin:0 auto;padding:36px 24px 38px;display:flex;flex-wrap:wrap;gap:28px 64px;align-items:flex-end}
-.hero h1{margin:0;font-size:clamp(28px,3.2vw,38px);max-width:none}.hero p{margin:4px 0 18px;color:var(--muted)}
-.hi{flex:1.4 1 420px;min-width:0}.wk{flex:1 1 340px;min-width:0}
-.next{border:0;display:flex;align-items:center;gap:14px;max-width:560px;background:var(--lead);color:#fff;border-radius:8px;padding:18px 20px;text-decoration:none}
-.next>span{flex:1;min-width:0}.next small{display:block;font-size:15px;color:var(--onlead)}.next b{font-size:20px;line-height:1.3}
-.next i{flex:none;width:44px;height:44px;border-radius:50%;background:#fff;display:grid;place-items:center}.next i svg{width:20px;fill:none;stroke:#16213A;stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round}
-.next:hover i{transform:translateX(3px)}@media(prefers-reduced-motion:no-preference){.next i{transition:transform .15s}}
-.wkh{display:flex;justify-content:space-between;align-items:baseline;gap:12px;margin-bottom:12px}.hero .wkh h2{margin:0;font-size:17px}.wkh span{color:var(--muted);font-size:15px}
-.days{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:8px;text-align:center;font-size:14px;color:var(--muted)}
-.days b{display:grid;place-items:center;height:40px;margin:0 0 5px;border-radius:8px;background:var(--soft);font-size:16px}
-.days .did b{background:color-mix(in srgb,var(--p1) 16%,var(--surface));color:var(--p1)}.days .now{color:var(--ink);font-weight:700}.days .now b{box-shadow:inset 0 0 0 2px var(--p1)}
+.home h2{margin:18px 0 10px;font-size:20px}
+.home h1{margin:26px 0 2px}.home #todo{margin:0 0 16px}
 .courses{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,310px),1fr));gap:16px}
-.course{display:flex;flex-direction:column;gap:12px;padding:20px}
+.course{display:flex;flex-direction:column;gap:10px;padding:14px 16px}
 .course{--t:var(--c)}:root[data-theme="dark"] .course{--t:color-mix(in srgb,var(--c) 50%,#fff)}
-.ci{flex:none;width:42px;height:42px;border-radius:6px;display:grid;place-items:center;background:color-mix(in srgb,var(--t) 13%,transparent);color:var(--t)}.ci svg{width:23px;fill:none;stroke:currentColor;stroke-width:2.1;stroke-linecap:round;stroke-linejoin:round}
-.course .hd{display:flex;gap:12px;align-items:center}.course h3{flex:1;margin:0;font-size:20px;line-height:1.25}.course h3 a{color:inherit;text-decoration:none}.course h3 a:hover{text-decoration:underline}
-.course .pc{font-size:22px;line-height:1.25}.course .bar2{margin:0}.course .bar2 i{background:var(--t)}
-.course .st{display:flex;flex-wrap:wrap;justify-content:space-between;gap:0 12px;font-size:15px;color:var(--muted)}.course .st a{color:var(--p2);font-weight:700}.course .st b{color:var(--good)}
+.ci{flex:none;width:34px;height:34px;border-radius:6px;display:grid;place-items:center;background:color-mix(in srgb,var(--t) 13%,transparent);color:var(--t)}.ci svg{width:19px;fill:none;stroke:currentColor;stroke-width:2.1;stroke-linecap:round;stroke-linejoin:round}
+.course .hd{display:flex;gap:12px;align-items:center}.course h3{flex:1;margin:0;font-size:18px;line-height:1.25}.course h3 a{color:inherit;text-decoration:none}.course h3 a:hover{text-decoration:underline}
+.course .pc{font-size:20px;line-height:1.25}.course .bar2{margin:0}.course .bar2 i{background:var(--t)}
+.course .st{display:flex;flex-wrap:wrap;justify-content:space-between;gap:0 12px;font-size:14px;color:var(--muted)}.course .st a{color:var(--p2);font-weight:700}.course .st b{color:var(--good)}
 @media(hover:none){.course .st a{padding:8px 0;margin:-8px 0}}
-.links{display:flex;flex-wrap:wrap;gap:8px;margin-top:auto}.links a{min-height:44px;padding:0 14px;border-radius:6px;border:1px solid var(--line);background:var(--surface);color:var(--ink);font-weight:600;font-size:15px;text-decoration:none;display:flex;align-items:center}.links a:hover{background:var(--line)}
-.blurb{margin:0;font-size:15.5px;line-height:1.45;color:var(--muted)}
+.links{display:flex;flex-wrap:wrap;gap:8px;margin-top:auto}.links a{min-height:var(--tap);padding:0 11px;border-radius:6px;border:1px solid var(--line);background:var(--surface);color:var(--ink);font-weight:600;font-size:14px;text-decoration:none;display:flex;align-items:center}.links a:hover{background:var(--line)}
 .set{margin-top:18px;padding:4px 20px;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,380px),1fr));gap:0 40px}.set:not(:has(section:not([hidden]))){display:none}
-.sync h2{margin:0;font-size:17px}.sync p{margin:0;font-size:15px}
+.sync h2{margin:0;font-size:15px}.sync p{margin:0;font-size:14px}
 .set .sync{padding:13px 0;display:flex;flex-wrap:wrap;align-items:center;gap:8px 16px}.set .tx{flex:1 1 190px;min-width:0}
 .sync form,.sync .acts{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
-.sync select{font:inherit;font-size:15px;min-height:44px;padding:0 10px;border-radius:6px;border:1.5px solid var(--line);background:var(--paper);color:var(--ink)}
-.sync .msg{flex-basis:100%;font-size:15px}.sync .msg:empty{display:none}.sync .msg.bad{color:var(--bad)}
+.sync select{font:inherit;font-size:14px;min-height:var(--tap);padding:0 10px;border-radius:6px;border:1.5px solid var(--line);background:var(--paper);color:var(--ink)}
+.sync .msg{flex-basis:100%;font-size:14px}.sync .msg:empty{display:none}.sync .msg.bad{color:var(--bad)}
 .card.sync{margin-top:18px;display:grid;gap:9px}
-.saved{display:flex;flex-wrap:wrap;align-items:center;gap:4px 10px;margin:16px 0 0;color:var(--muted);font-size:15px}.saved::before{content:"";width:10px;height:10px;border-radius:50%;background:var(--good)}.saved.bad::before{background:var(--bad)}
-@media(max-width:600px){.home{padding:0 20px 36px}.home h2{margin-top:20px}.hero-in{padding:20px 20px 24px;gap:22px}.hi,.wk{flex-basis:100%}}
+.saved{display:flex;flex-wrap:wrap;align-items:center;gap:4px 10px;margin:16px 0 0;color:var(--muted);font-size:14px}.saved::before{content:"";width:10px;height:10px;border-radius:50%;background:var(--good)}.saved.bad::before{background:var(--bad)}
+@media(max-width:600px){.home{padding:0 20px 36px}.home h2{margin-top:20px}}
 </style>
 </head>
 <body>
 <header class="deck" data-page="home"></header>
-<section class="hero">  <div class="hero-in"><div class="hi"><h1 id="hello">Interview Hunt</h1><p id="todo"></p><a class="next" id="next"></a></div>
-  <section class="wk" aria-label="Your last 7 days"><div class="wkh"><h2>Your last 7 days</h2><span id="streak"></span></div><ol class="days" id="days"></ol></section></div></section>
 <main class="home">
-  <h2>Your courses</h2>
+  <h1 id="hello">Interview Hunt</h1><p id="todo" class="muted"></p>
   <div class="courses" id="courses"></div>
-  <div class="card set"><section class="sync" id="remind" aria-live="polite"></section><section class="sync" id="install" hidden></section></div>
+  <div class="card set"><section class="sync" id="install" hidden></section></div>
   <section class="card sync" id="sync" aria-live="polite"></section>
 </main>
 <script src="courses/registry.js"></script>
@@ -79,24 +65,15 @@ const dueOf = c => {
 };
 function render() {
   const u = EH.account.user(), h = new Date().getHours(), all = COURSES.map(c => ({ c, log: logOf(c), due: dueOf(c), done: c.progress.done(read(c.progress.key)) }));
-  const due = all.reduce((n, x) => n + x.due, 0), hist = all.flatMap(x => x.log), per = {};
-  hist.forEach(e => { per[e.d] = (per[e.d] || 0) + 1; });
+  const due = all.reduce((n, x) => n + x.due, 0), hist = all.flatMap(x => x.log);
   $('hello').textContent = `${h >= 4 && h < 12 ? 'Good morning' : h >= 12 && h < 17 ? 'Good afternoon' : 'Good evening'}${u ? `, ${u.name.split(' ')[0]}` : ''}`;
-  $('todo').textContent = due ? `${due} review${due === 1 ? ' is' : 's are'} due today.` : hist.length ? 'No reviews are due today.' : 'Pick a course and start with one small part.';
-  // The course studied last on any device, from the study logs; for a new learner the first course.
-  const last = all.map(x => ({ c: x.c, t: Math.max(0, ...x.log.map(e => Number(e.t) || 0)) })).sort((a, b) => b.t - a.t)[0];
-  const when = last.t && (dayKey(new Date(last.t)) === dayKey(new Date()) ? 'today' : dayKey(new Date(last.t)) === dayKey(back(1)) ? 'yesterday' : EH.shell.day(last.t));
-  $('next').href = last.c.path + 'index.html';
-  $('next').innerHTML = `<span><small>${last.t ? `Continue, last studied ${esc(when)}` : 'Start here'}</small><b>${esc(last.c.title)}</b></span><i aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></i>`;
-  let n = per[dayKey(new Date())] ? 0 : 1, run = 0; while (per[dayKey(back(n))]) { run++; n++; }
-  $('streak').textContent = run ? `${run} day${run === 1 ? '' : 's'} in a row` : '';
-  $('days').innerHTML = [6, 5, 4, 3, 2, 1, 0].map(i => { const d = back(i), k = per[dayKey(d)] || 0; return `<li class="${k ? 'did' : ''}${i ? '' : ' now'}"><b aria-hidden="true">${k > 99 ? '99+' : k || '–'}</b><span aria-hidden="true">${d.toLocaleDateString(undefined, { weekday: 'short' })}</span><span class="vh">${d.toLocaleDateString(undefined, { weekday: 'long' })}: ${k} done</span></li>`; }).join('');
+  $('todo').textContent = due ? `${due} review${due === 1 ? ' is' : 's are'} due today.` : hist.length ? 'No reviews are due today.' : '';
   $('courses').innerHTML = all.map(({ c, due, done }) => {
     const p = c.progress, page = c.path + 'index.html', pc = p.total ? done / p.total * 100 : 0;
     return `<article class="card course" style="--c:${esc(c.colour)}"><div class="hd"><span class="ci" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="${esc(c.icon)}"/></svg></span><h3><a href="${esc(page)}">${esc(c.title)}</a></h3>${done ? `<strong class="pc">${pc < 1 ? '&lt;1' : Math.floor(pc)}%</strong>` : ''}</div>
-      ${done ? '' : `<p class="blurb">${esc(c.blurb)}</p>`}<div class="bar2" aria-hidden="true"><i style="width:${pc}%"></i></div>
-      <div class="st"><span>${done} of ${p.total} ${esc(p.label)}</span>${due ? `<a href="${esc(page + (c.review || ''))}">${due} to review</a>` : done ? '<b>No reviews due</b>' : ''}</div>
-      <div class="links">${done ? '' : `<a href="${esc(page)}">Start</a>`}${(c.links || []).map(([name, hash]) => `<a href="${esc(page + hash)}">${esc(name)}</a>`).join('')}</div></article>`;
+      <div class="bar2" aria-hidden="true"><i style="width:${pc}%"></i></div>
+      <div class="st"><span>${done} of ${p.total} ${esc(p.label)}</span>${due ? `<a href="${esc(page + (c.review || ''))}">${due} to review</a>` : ''}</div>
+      <div class="links">${(c.links || []).map(([name, hash]) => `<a href="${esc(page + hash)}">${esc(name)}</a>`).join('')}</div></article>`;
   }).join('');
 }
 render();
@@ -120,46 +97,14 @@ function renderSync() {
   }
   const bad = st.state === 'error' || st.state === 'offline';
   box.className = `saved ${bad ? 'bad' : ''}`;
-  box.innerHTML = `<span id="syncMsg">${esc(say(st))}</span><a href="account.html">Your account</a>`;
+  box.innerHTML = `<span id="syncMsg">${esc(say(st))}</span>`;
 }
-S.on(() => renderRemind());
 S.on(renderSync);
 renderSync();
 
-// ---------- daily reminder card ----------
-const R = EH.reminders, rbox = document.getElementById('remind');
-const hourName = h => new Date(2000, 0, 1, h).toLocaleTimeString([], { hour: 'numeric', minute: '2-digit' });
-const hourSel = sel => `<select id="remHour" aria-label="Reminder time">${Array.from({ length: 17 }, (_, i) => i + 6).map(h => `<option value="${h}" ${h === sel ? 'selected' : ''}>${hourName(h)}</option>`).join('')}</select>`;
-async function renderRemind() {
-  const head = '<h2>Daily reminder</h2>', tx = t => `<div class="tx">${head}<p class="muted">${t}</p></div>`;
-  if (!R.supported()) {
-    rbox.innerHTML = tx(R.isIOS && !R.installed()
-      ? 'On iPhone, reminders work in the installed app. Install Interview Hunt first, open it from the Home Screen, and turn the reminder on there.'
-      : 'This browser cannot show reminders. Chrome, Edge, Firefox and Safari can.');
-    return;
-  }
-  if (!S.connected()) { rbox.innerHTML = tx('Sign in first: the reminder is sent by the server.'); return; }
-  const sub = await R.current().catch(() => null), on = sub && R.saved();
-  const blocked = Notification.permission === 'denied';
-  rbox.innerHTML = (on
-    ? `${tx(`On at <b>${hourName(R.saved().hour)}</b>, on days with reviews due.`)}
-       <form id="remForm">${hourSel(R.saved().hour)}<button class="btn" type="submit">Change time</button><button class="btn" type="button" id="remTest">Send a test</button><button class="btn" type="button" id="remOff">Turn off</button></form>`
-    : `${tx(`Only on days with reviews due.${blocked ? ' Notifications are blocked for this site: allow them in the browser settings first.' : ''}`)}
-       <form id="remForm">${hourSel(8)}<button class="btn" type="submit">Turn on</button></form>`)
-    + '<div class="msg" id="remMsg"></div>';
-  const msg = (t, bad) => { const m = document.getElementById('remMsg'); m.className = `msg ${bad ? 'bad' : ''}`; m.textContent = t; };
-  document.getElementById('remForm').addEventListener('submit', async e => {
-    e.preventDefault(); const h = Number(document.getElementById('remHour').value);
-    msg('Setting it up…');
-    try { await R.enable(h); await renderRemind(); msg(`Done: you will get it at ${hourName(h)} when reviews are due.`); }
-    catch (err) { msg(err.message, true); }
-  });
-  const t = document.getElementById('remTest');
-  if (t) t.addEventListener('click', async () => { msg('Sending…'); try { const r = await R.test(); msg(r.sent ? `Sent to ${r.sent} of ${r.devices} device${r.devices === 1 ? '' : 's'}. It should arrive within a minute.` : 'The push service did not accept it. Turn the reminder off and on again.', !r.sent); } catch (err) { msg(err.message, true); } });
-  const off = document.getElementById('remOff');
-  if (off) off.addEventListener('click', async () => { await R.disable(); renderRemind(); });
-}
-renderRemind();
+// The daily reminder is gone (the owner, 2026-12-30). A device that had it on is signed off here, or it would go on ringing.
+const R = EH.reminders;
+if (R.supported() && R.saved()) R.disable().catch(() => {});
 
 // ---------- install card ----------
 const ibox = document.getElementById('install');
@@ -168,13 +113,13 @@ function renderInstall() {
   if (R.installed()) { ibox.hidden = true; return; }
   if (installEvent) {
     ibox.hidden = false;
-    ibox.innerHTML = '<div class="tx"><h2>Install as an app</h2><p class="muted">Full screen, works offline.</p></div><button class="btn" type="button" id="doInstall">Install</button>';
+    ibox.innerHTML = '<div class="tx"><h2>Install as an app</h2><p class="muted">Works offline.</p></div><button class="btn" type="button" id="doInstall">Install</button>';
     document.getElementById('doInstall').addEventListener('click', async () => { installEvent.prompt(); await installEvent.userChoice.catch(() => {}); installEvent = null; renderInstall(); });
     return;
   }
   if (R.isIOS) {
     ibox.hidden = false;
-    ibox.innerHTML = '<div class="tx"><h2>Install as an app</h2><p class="muted">In Safari, tap <b>Share</b>, then <b>Add to Home Screen</b>. Open Interview Hunt from the Home Screen: it runs full screen, works offline, and can show the daily reminder.</p></div>';
+    ibox.innerHTML = '<div class="tx"><h2>Install as an app</h2><p class="muted">In Safari, tap <b>Share</b>, then <b>Add to Home Screen</b>. Open Interview Hunt from the Home Screen: it runs full screen and works offline.</p></div>';
     return;
   }
   ibox.hidden = true;
