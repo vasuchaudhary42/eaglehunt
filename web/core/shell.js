@@ -38,3 +38,13 @@
   self.EH.shell = { esc, read, initials, day, phone, why, bar, pin };
   bar();
 })();
+
+// A new version has just replaced the offline copy: show this page again, so that it is not half old and half new.
+// Not while somebody is typing.
+if ('serviceWorker' in navigator && navigator.serviceWorker.controller) {
+  let done = false;
+  navigator.serviceWorker.addEventListener('controllerchange', () => {
+    const typed = [...document.querySelectorAll('input:not([type=hidden]):not([type=checkbox])')].some(i => i.value !== i.defaultValue);
+    if (!done && !typed) { done = true; location.reload(); }
+  });
+}

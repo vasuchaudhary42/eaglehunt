@@ -12,7 +12,7 @@ const FILES = {
   "core/style.css": '4a40c78739e55b25',
   "core/pages.css": 'e426b26b6ad0d3ad',
   "core/course.css": '246ad35af81b8d15',
-  "core/shell.js": 'a44778857f8b6f60',
+  "core/shell.js": 'b5e75ff44f264e42',
   "core/account.js": 'd78b0ae6d46c63f8',
   "core/sync.js": '0e330f47e732c9e2',
   "core/push.js": '845ea114e778fac7',
@@ -320,7 +320,9 @@ async function take(f) {
 }
 self.addEventListener('install', e => {
   e.waitUntil((async () => {
-    const got = await Promise.all(Object.keys(FILES).map(async f => [f, await take(f)]));   // first all files, then save
+    // First all files, then save. Six at a time, so that the page the learner is opening does not wait behind 300 downloads.
+    const names = Object.keys(FILES), got = []; let next = 0;
+    await Promise.all(Array.from({ length: 6 }, async () => { while (next < names.length) { const f = names[next++]; got.push([f, await take(f)]); } }));
     const c = await caches.open(VERSION);
     for (const [f, res] of got) {
       if (/(^|\/)index\.html$/.test(f)) await c.put(f.replace(/index\.html$/, '') || './', res.clone());
@@ -340,7 +342,10 @@ self.addEventListener('fetch', e => {
   // The API is never cached: sync must always see the server.
   if (req.method !== 'GET' || url.origin !== location.origin || url.pathname.startsWith(new URL('api/', self.registration.scope).pathname)) return;
   e.respondWith(caches.open(VERSION).then(async cache => {
-    const hit = await cache.match(req, { ignoreSearch: true });
+    let hit = await cache.match(req, { ignoreSearch: true });
+    // A page may be asked for by its short address (/login, /courses/dsa). It must come from the same version as its styles:
+    // a new page with the old styles of the cache looks broken.
+    if (!hit && req.mode === 'navigate') { const p = url.origin + url.pathname.replace(/\/$/, ''); hit = await cache.match(p + '.html') || await cache.match(p + '/index.html'); }
     return hit || plain(await fetch(req));
   }));
 });
