@@ -14,6 +14,7 @@
 <title>Python · EagleHunt</title>
 <link rel="stylesheet" href="../../core/fonts/fonts.css">
 <link rel="stylesheet" href="../../core/style.css">
+<link rel="stylesheet" href="../../core/course.css">
 <style>
 /* Python course only: the note reader. */
 .md{max-width:78ch}
@@ -36,13 +37,10 @@
 .st{color:#1E7F55}.cm{color:var(--muted);font-style:italic}.bi{color:var(--p1)}.dc{color:var(--p2)}
 :root[data-theme="dark"] .st{color:#4CC38A}
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .st{color:#4CC38A}}
-.chap{display:grid;grid-template-columns:34px minmax(0,1fr) auto;gap:4px 10px;align-items:start;padding:10px 0;border-bottom:1px solid var(--line)}
-.chap input{width:18px;height:18px;margin-top:4px;accent-color:var(--good);cursor:pointer}
-.chap .t{font-weight:700}
-.chap .d{color:var(--muted);font-size:14.5px}
-.chap .w{font-size:13.5px;color:var(--muted);white-space:nowrap;text-align:right}
-.chap.done .t a{color:var(--muted)}
-.chap .due{color:var(--p2);font-weight:700}
+.path li{display:flex;align-items:center}.path a{flex:1;min-width:0}.path .late{color:var(--p2);font-weight:700}
+.path label{flex:none;display:grid;place-items:center;width:58px;align-self:stretch;cursor:pointer}.path input,.pmeta input{width:22px;height:22px;accent-color:var(--good);cursor:pointer;flex:none}
+.pmeta label{display:flex;gap:10px;align-items:center;min-height:44px;cursor:pointer}
+.tabs5{grid-template-columns:repeat(3,minmax(0,1fr))}
 aside .toc a{font-size:13.5px;padding:3px 10px 3px 22px;color:var(--muted)}
 aside .toc a.l3{padding-left:34px}
 aside a .ok{color:var(--good);font-weight:700}
@@ -51,23 +49,28 @@ aside a .ok{color:var(--good);font-weight:700}
 .mtoc summary{cursor:pointer;font-weight:700;color:var(--p1)}
 .mtoc a{display:block;padding:3px 0;font-size:14.5px}
 .mtoc a.l3{padding-left:14px}
-.pn{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-top:28px}
+.prevnext{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-top:28px}
 .loading{color:var(--muted);padding:30px 0}
 </style>
 </head>
 <body>
-<header class="bar"><div class="bar-in">
-  <a class="brand" href="../../index.html" title="All courses">EagleHunt</a><a class="chip" href="#home">Python</a>
-  <span class="sp"></span>
-  <a class="chip primary" href="#today">Today</a>
-  <a class="chip" href="#notes">My notes</a>
-  <button class="chip" id="theme" type="button">Dark mode</button>
+<a class="skip" href="#view" id="skip">Skip to the content</a>
+<header class="top"><div class="top-in">
+  <a class="mark" href="../../index.html" title="All courses" aria-label="EagleHunt, all courses">EH</a><a class="cname" href="#home">Python</a>
+  <nav class="tnav" aria-label="Course"><a href="#home" data-n="home">Learn</a><a href="#today" data-n="today">Today<span class="due" data-due-n hidden></span></a><a href="#notes" data-n="notes">My notes</a></nav>
+  <button class="ttheme" id="theme" type="button"></button>
 </div></header>
-<div class="wrap">
+<div id="hero"></div>
+<div class="wrap" id="wrap">
   <aside id="side" aria-label="Chapters"></aside>
   <main id="view" tabindex="-1"></main>
 </div>
 <footer>Course notes for JavaScript developers learning Python. Progress is saved on this device first, then in your account.</footer>
+<nav class="tabs5" aria-label="Course">
+  <a href="#home" data-n="home"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h10"/></svg>Learn</a>
+  <a href="#today" data-n="today"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5h14v15H5zM5 10h14M9 3v4M15 3v4"/></svg>Today<span class="due" data-due-n hidden></span></a>
+  <a href="#notes" data-n="notes"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h14v16H5zM9 9h6M9 13h6"/></svg>My notes</a>
+</nav>
 <script src="../../courses/registry.js"></script>
 <script src="../../core/account.js"></script>
 <script src="../../core/sync.js"></script>
@@ -135,29 +138,29 @@ const linkFor = c => href => {
 let CUR = null;   // { id, toc } of the chapter on screen
 
 /* ---------------- views ---------------- */
-function chapRow(c) {
-  const st = PROG[c.id] || {};
-  const when = st.s ? (st.r ? 'Mastered' : isDue(st) ? '<span class="due">Review due</span>' : `Review ${fmtDay(st.n)}`) : `${c.hrs} h`;
-  return `<div class="chap ${st.s ? 'done' : ''}"><input type="checkbox" data-read="${c.id}" ${st.s ? 'checked' : ''} aria-label="Read: ${esc(c.n)}"><div><div class="t"><a href="#c/${c.id}">${c.no}. ${esc(c.n)}</a></div><div class="d">${esc(c.d)}</div></div><div class="w">${when}</div></div>`;
+const HILLS = '<svg class="hills" viewBox="0 0 390 150" preserveAspectRatio="none" aria-hidden="true"><path class="h1" d="M0 150V92l70-42 58 38 74-62 82 66 46-30 60 44v44z"/><path class="h2" d="M0 150v-26l92-34 76 32 88-44 134 60v12z"/></svg>';
+function heroHome() {
+  const done = CHAPTERS.filter(isRead).length, due = dueList().length, nx = nextChapter(), sk = streak();
+  return `<section class="hero">${HILLS}<div class="hero-in"><div class="hmain"><h1>Python for JavaScript developers</h1>
+    <div class="hnext">${nx ? `<div><span class="muted">${store.get('python.last', null) === nx.id ? 'Continue reading' : done ? 'Next chapter' : 'Your first chapter'}, in ${esc(TRACK[nx.track].n)}</span><strong>${nx.no}. ${esc(nx.n)}</strong></div><div class="hact"><a class="hbtn" href="#c/${nx.id}">Open the chapter</a><span class="muted">about ${nx.hrs} hours</span></div>` : '<div><strong>Every chapter is read.</strong></div><div class="hact"><a class="hbtn" href="#today">Go to your reviews</a></div>'}</div></div>
+    <div class="hnums"><a href="#home"><b>${done}</b><span>of ${CHAPTERS.length} chapters read</span></a><a href="#today"><b>${due}</b><span>review${due === 1 ? '' : 's'} due</span></a><a href="#today"><b>${sk}</b><span>day${sk === 1 ? '' : 's'} in a row</span></a></div></div></section>`;
+}
+function chapRow(c, nx) {
+  const st = PROG[c.id] || {}, now = nx && nx.id === c.id;
+  const when = st.s ? (st.r ? 'Mastered' : isDue(st) ? '<span class="late">Review due</span>' : `Read · next review ${fmtDay(st.n)}`) : `About ${c.hrs} hours${now ? ' · you are here' : ''}`;
+  return `<li><a href="#c/${c.id}" class="${now ? 'now' : ''}"><span class="pn ${st.s ? 'all' : ''}" aria-hidden="true">${st.s ? '✓' : c.no}</span><span class="pt"><strong>${esc(c.n)}</strong><span>${esc(c.d)}</span><span style="display:block">${when}</span></span></a><label title="I have read this chapter"><input type="checkbox" data-read="${c.id}" ${st.s ? 'checked' : ''} aria-label="Read: ${esc(c.n)}"></label></li>`;
 }
 function viewHome() {
-  const done = CHAPTERS.filter(isRead).length, due = dueList(), nx = nextChapter();
-  return `<h1>Python for JavaScript developers.</h1>
-  <p class="lede">Two tracks of notes. The first teaches the language and its tools by comparing them with JavaScript and Node.js. The second takes you through NumPy, pandas and PyTorch to a complete AI project. Read the setup chapter first, then follow either track in order. Type the examples yourself and do the exercises at the end of each chapter before you mark it read.</p>
-  <div class="grid2">
-    <div class="card stat"><b>${done} / ${CHAPTERS.length}</b><span>chapters read</span><div class="bar2"><i style="width:${Math.round(100 * done / CHAPTERS.length)}%"></i></div></div>
-    <div class="card stat"><b>${due.length}</b><span>review${due.length === 1 ? '' : 's'} due today</span></div>
-    <div class="card stat"><b>${streak()}</b><span>day streak</span></div>
-  </div>
-  ${nx ? `<div class="next" style="margin-top:14px"><div class="muted" style="font-size:14px">${store.get('python.last', null) === nx.id ? 'Continue reading' : 'Next chapter'}</div><div class="t"><a href="#c/${nx.id}">${esc(TRACK[nx.track].n)} · ${nx.no}. ${esc(nx.n)}</a></div><div class="muted">${esc(nx.d)}</div></div>` : '<div class="next" style="margin-top:14px"><div class="t">Every chapter read.</div><div class="muted">Keep up the reviews on the Today page.</div></div>'}
-  ${TRACKS.map(t => `<h2>${esc(t.n)}</h2><p class="lede">${esc(t.d)}</p><div>${t.chapters.map(chapRow).join('')}</div>`).join('')}`;
+  const nx = nextChapter();
+  return TRACKS.map(t => `<div class="hrow"><h2>${esc(t.n)}</h2><span class="muted">${t.chapters.filter(isRead).length} of ${t.chapters.length} read</span></div><p class="lede">${esc(t.d)}</p><ol class="path">${t.chapters.map(c => chapRow(c, nx)).join('')}</ol>`).join('')
+    + '<p class="muted" style="margin-top:18px">Read the setup chapter first, then follow either track in order. Type the examples yourself, and do the exercises before you mark a chapter as read.</p>';
 }
 function viewToday() {
   const due = dueList(), nx = nextChapter();
   return `<h1>Today</h1>
-  <p class="lede">Reviews first: they keep what you read from fading. For each one, write down the main ideas without reading, redo one exercise, then check yourself against the chapter.</p>
+  <p class="lede">Reviews first, then the next chapter.</p>
   <h2>Reviews due (${due.length})</h2>
-  ${due.length ? `<div class="tw"><table class="tbl"><thead><tr><th>Chapter</th><th>Due</th><th>How did it go?</th></tr></thead><tbody>${due.map(c => `<tr><td><a href="#c/${c.id}">${esc(c.n)}</a><div class="muted" style="font-size:13px">${esc(TRACK[c.track].n)}</div></td><td class="muted" style="white-space:nowrap">${fmtDay(dueOn(PROG[c.id]))} · review ${(PROG[c.id].v || 0) + 1} of ${INTERVALS.length}</td><td class="revbox" style="white-space:nowrap">${reviewButtons(c.id)}</td></tr>`).join('')}</tbody></table></div>` : '<div class="empty">Nothing due. Read on.</div>'}
+  ${due.length ? `<p class="lede">Write down the main ideas without reading. Redo one exercise. Then check yourself against the chapter.</p><div class="tw"><table class="tbl revs"><thead><tr><th>Chapter</th><th>Due</th><th>How did it go?</th></tr></thead><tbody>${due.map(c => `<tr><td><a href="#c/${c.id}">${esc(c.n)}</a><div class="muted" style="font-size:13px">${esc(TRACK[c.track].n)}</div></td><td class="muted" style="white-space:nowrap">${fmtDay(dueOn(PROG[c.id]))} · review ${(PROG[c.id].v || 0) + 1} of ${INTERVALS.length}</td><td class="revbox" style="white-space:nowrap">${reviewButtons(c.id)}</td></tr>`).join('')}</tbody></table></div>` : '<div class="empty">No reviews due. A chapter you read comes back here the next day.</div>'}
   <h2>Read next</h2>
   ${nx ? `<div class="next"><div class="t"><a href="#c/${nx.id}">${nx.no}. ${esc(nx.n)}</a></div><div class="muted">${esc(TRACK[nx.track].n)} · about ${nx.hrs} hours · ${esc(nx.d)}</div></div>` : '<div class="empty">Every chapter is read.</div>'}`;
 }
@@ -178,14 +181,17 @@ function chapterShell(c) {
   <p class="muted">What to remember, what you got wrong, what to look up. Saved as you type.</p>
   <textarea class="note" id="noteBox" data-unit="${c.id}" placeholder="Write here…">${esc((NOTES[c.id] && NOTES[c.id].b) || '')}</textarea>
   <div class="pmeta" style="margin-top:14px"><label><input type="checkbox" data-read="${c.id}" ${st.s ? 'checked' : ''}> I have read this chapter and done its exercises</label></div>
-  <div class="pn">${prev ? `<a class="chip" href="#c/${prev.id}">← ${esc(prev.n)}</a>` : '<span></span>'}${next ? `<a class="chip primary" href="#c/${next.id}">${esc(next.n)} →</a>` : ''}</div>`;
+  <div class="prevnext">${prev ? `<a class="chip" href="#c/${prev.id}">← ${esc(prev.n)}</a>` : '<span></span>'}${next ? `<a class="chip primary" href="#c/${next.id}">${esc(next.n)} →</a>` : ''}</div>`;
 }
 const tocLinks = (c, toc, cls) => toc.map(h => `<a class="l${h.level}" href="#c/${c.id}/${esc(h.id)}">${esc(h.text)}</a>`).join('');
 function side() {
   const h = (location.hash || '#home').slice(1);
   const cur = h.startsWith('c/') ? h.split('/')[1] : null;
   const link = (href, text, on) => `<a href="#${href}"${on ? ' aria-current="page"' : ''}>${text}</a>`;
-  let html = link('home', 'Overview', h === 'home') + link('today', `Today${dueList().length ? ` <span class="cnt">${dueList().length}</span>` : ''}`, h === 'today') + link('notes', 'My notes', h === 'notes');
+  const n = dueList().length, tab = ['today', 'notes'].includes(h) ? h : 'home';
+  document.querySelectorAll('[data-n]').forEach(a => { if (a.dataset.n === tab) a.setAttribute('aria-current', a.hash === '#' + h ? 'page' : 'true'); else a.removeAttribute('aria-current'); });
+  document.querySelectorAll('[data-due-n]').forEach(x => { x.hidden = !n; x.textContent = n; x.setAttribute('aria-label', `${n} due`); });
+  let html = '';
   for (const t of TRACKS) {
     const d = t.chapters.filter(isRead).length;
     html += `<div class="grp">${esc(t.n)} <span class="cnt">${d}/${t.chapters.length}</span></div>`;
@@ -196,7 +202,6 @@ function side() {
   }
   $('side').innerHTML = html;
 }
-const mobnav = () => `<div class="mobnav"><select class="sel" id="mobsel" aria-label="Go to"><option value="home">Overview</option><option value="today">Today</option><option value="notes">My notes</option>${TRACKS.map(t => `<optgroup label="${esc(t.n)}">${t.chapters.map(c => `<option value="c/${c.id}">${c.no}. ${esc(c.n)}</option>`).join('')}</optgroup>`).join('')}</select></div>`;
 
 function scrollToAnchor(anchor) {
   const el = anchor && document.getElementById('h-' + decodeURIComponent(anchor));
@@ -209,7 +214,7 @@ function route() {
     const c = BYID[parts[1]];
     if (CUR && CUR.id === c.id && $('note') && !$('note').querySelector('.loading')) { scrollToAnchor(parts[2]); side(); setTitle(); return; }   // same chapter: just move
     CUR = null;
-    $('view').innerHTML = mobnav() + chapterShell(c);
+    $('hero').innerHTML = ''; $('wrap').classList.remove('full'); $('view').innerHTML = chapterShell(c);
     store.set('python.last', c.id);
     side(); setTitle(); window.scrollTo(0, 0);
     loadNote(c).then(text => {
@@ -224,15 +229,15 @@ function route() {
     return;
   }
   CUR = null;
-  $('view').innerHTML = mobnav() + (h === 'today' ? viewToday() : h === 'notes' ? viewNotes() : viewHome());
-  const sel = $('mobsel'); if (sel) sel.value = ['today', 'notes'].includes(h) ? h : 'home';
+  const home = h !== 'today' && h !== 'notes';
+  $('wrap').classList.toggle('full', home); $('hero').innerHTML = home ? heroHome() : '';
+  $('view').innerHTML = home ? viewHome() : h === 'today' ? viewToday() : viewNotes();
   side(); setTitle(); window.scrollTo(0, 0);
 }
 function setTitle() {
   const h = (location.hash || '#home').slice(1), p = h.split('/');
   const t = p[0] === 'c' && BYID[p[1]] ? BYID[p[1]].n : ({ today: 'Today', notes: 'My notes' })[h];
   document.title = (t ? t + ' · ' : '') + 'Python · EagleHunt';
-  const sel = $('mobsel'); if (sel && p[0] === 'c') sel.value = `c/${p[1]}`;
 }
 // Redraw what shows progress without losing the reader's place in a chapter.
 function refresh() {
@@ -242,13 +247,12 @@ function refresh() {
     document.querySelectorAll(`input[data-read="${c.id}"]`).forEach(x => { x.checked = on; });
     $('rev').innerHTML = revBox(c);
     side();
-  } else route();
+  } else { const y = scrollY; route(); scrollTo(0, y); }      // stay where the learner ticked
 }
 
 /* ---------------- events ---------------- */
 document.addEventListener('change', e => {
   const r = e.target.closest('input[data-read]'); if (r) { setRead(r.dataset.read, r.checked); refresh(); return; }
-  if (e.target.id === 'mobsel') location.hash = '#' + e.target.value;
 });
 document.addEventListener('click', e => {
   const rv = e.target.closest('button[data-review]'); if (rv) { review(rv.dataset.review, rv.dataset.ok === '1'); refresh(); return; }
@@ -267,6 +271,7 @@ document.addEventListener('input', e => {
   noteTimer = setTimeout(() => { if (body.trim()) NOTES[id] = { b: body }; else delete NOTES[id]; store.set('python.notes', NOTES); }, 400);
 });
 window.addEventListener('hashchange', route);
+$('skip').addEventListener('click', e => { e.preventDefault(); $('view').focus(); });
 // Progress changed by sync (another device) or by another tab: reload it and redraw.
 const reloadSaved = keys => {
   if (!keys.some(k => ['python.p', 'python.notes', 'python.log'].includes(k))) return;
@@ -280,7 +285,7 @@ addEventListener('storage', e => { if (e.key) reloadSaved([e.key]); });
 {
   const saved = store.get('dsa.theme', null); if (saved) document.documentElement.setAttribute('data-theme', saved);   // one theme for the whole site; the key name is historical
   const isDark = () => (document.documentElement.getAttribute('data-theme') || (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light')) === 'dark';
-  const label = () => { $('theme').textContent = isDark() ? 'Light mode' : 'Dark mode'; };
+  const label = () => { $('theme').textContent = isDark() ? 'Light' : 'Dark'; };
   $('theme').addEventListener('click', () => { const n = isDark() ? 'light' : 'dark'; document.documentElement.setAttribute('data-theme', n); try { localStorage.setItem('dsa.theme', JSON.stringify(n)); } catch (err) {} label(); });
   try { matchMedia('(prefers-color-scheme: dark)').addEventListener('change', label); } catch (e) {} label();
 }

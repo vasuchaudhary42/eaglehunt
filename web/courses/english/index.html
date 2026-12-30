@@ -571,11 +571,17 @@ span.ex,div.fx-r{cursor:text}span.ex:hover{color:inherit}
   .sh h3{font-size:12px}.sh h3 span{font-size:11px;color:#333}.sh>p{font-size:11px}.sh .ftab,.sh .ftab .x{font-size:10.5px}.sh .ftab>span{padding:2px 5px 2px 0;border-top-color:#ccc}
   .en.in>*{animation:none!important;opacity:1!important;transform:none!important}
 }
+/* the same top bar as home and the other courses */
+:root{--deck:#172033}:root[data-theme="dark"]{--deck:#0C1017}@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--deck:#0C1017}}
+body:not([data-mode="session"])::before{background:var(--deck)}header.bar{background:var(--deck);border:0}header.bar .bar-in{min-height:58px;padding-top:7px;padding-bottom:7px}
+header.bar .mark{width:36px;height:36px;border-radius:9px;background:#2563C9;color:#fff;display:grid;place-items:center;font-weight:700;font-size:15px;text-decoration:none}
+header.bar .cname{color:#fff;font-weight:700;font-size:18px;text-decoration:none;min-height:44px;display:flex;align-items:center}
+header.bar .gear{width:44px;height:44px;color:#C9D3E6}header.bar .gear:hover{color:#fff;background:rgba(255,255,255,.1)}header.bar :focus-visible{outline-color:#fff}
 </style>
 </head>
 <body>
 <header class="bar"><div class="bar-in">
-  <a class="brand" href="../../index.html" title="All courses">EagleHunt</a><a class="chip" href="#library">English</a>
+  <a class="mark" href="../../index.html" title="All courses" aria-label="EagleHunt, all courses">EH</a><a class="cname" href="#library">English</a>
   <span class="sp"></span>
   <a class="gear" href="#settings" aria-label="Settings" title="Settings"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg></a>
 </div></header>
