@@ -10,6 +10,7 @@
 <link rel="icon" type="image/png" sizes="32x32" href="core/icons/favicon-32.png">
 <link rel="stylesheet" href="core/fonts/fonts.css">
 <link rel="stylesheet" href="core/style.css">
+<link rel="stylesheet" href="core/pages.css">
 <script>
 // Old links from before the move (index.html#p-two-sum, #t-arrays, #bank ...) belong to the DSA course.
 (() => { const h = location.hash; if (/^#(t-|p-|bank|maps|interview|glossary|cheat|selftest)/.test(h)) location.replace('courses/dsa/index.html' + h); })();
@@ -18,6 +19,9 @@
 .home{max-width:1080px;margin:0 auto;padding:28px 20px 60px}
 .home h1{margin:10px 0 4px}
 .courses{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:14px;margin-top:18px}
+.next{display:grid;gap:3px;background:#2563C9;color:#fff;border-radius:14px;padding:18px;margin-top:14px;max-width:520px;text-decoration:none}.next:hover{background:#1F55AE}.next b{font-size:21px;line-height:1.25}.next span{color:#DCE7FB;font-size:15px}
+.part{margin:26px 0 0;font-size:21px}.part+.courses{margin-top:10px}
+.saved{display:flex;flex-wrap:wrap;align-items:center;gap:4px 10px;margin:22px 0 0;color:var(--muted)}.saved::before{content:"";width:10px;height:10px;border-radius:50%;background:var(--good)}.saved.bad::before{background:var(--bad)}
 .course{display:block;text-decoration:none;color:inherit;border-left:6px solid var(--c)}
 .course h2{margin:2px 0 6px;font-size:21px}
 .course .bar2{margin-top:10px}
@@ -25,7 +29,6 @@
 .sync{margin-top:22px;max-width:720px}
 .sync h2{margin:0 0 6px;font-size:19px}
 .sync p{margin:0 0 10px}
-[hidden]{display:none!important}
 .sync form,.sync .acts{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
 .sync input{flex:1 1 260px;min-width:0;font:inherit;padding:8px 10px;border-radius:10px;border:1.5px solid var(--line);background:var(--paper);color:var(--ink)}
 .sync .msg{margin-top:8px;font-size:14.5px;min-height:1.2em}
@@ -36,10 +39,11 @@
 </style>
 </head>
 <body>
-<header class="bar"><div class="bar-in"><a class="brand" href="index.html">EagleHunt</a><span class="sp"></span><a class="chip" id="adminLink" href="admin.html" hidden>Admin</a><button class="chip" type="button" id="theme">Dark mode</button></div></header>
+<header class="deck" data-page="home"></header>
 <main class="home">
-  <h1>EagleHunt</h1>
-  <p class="lede">Your study space for interview preparation. Pick a course. Your progress is saved on this device first, then online.</p>
+  <h1 id="hello">EagleHunt</h1>
+  <a class="next" id="next" hidden></a>
+  <h2 class="part">Your courses</h2>
   <div class="courses" id="courses"></div>
   <section class="card sync" id="sync" aria-live="polite"></section>
   <div class="cards2"><section class="card sync" id="remind" aria-live="polite"></section><section class="card sync" id="install" hidden></section></div>
@@ -48,23 +52,32 @@
 <script src="core/account.js"></script>
 <script src="core/sync.js"></script>
 <script src="core/push.js"></script>
+<script src="core/shell.js"></script>
 <script>
-const esc = s => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
-const read = k => { try { return JSON.parse(localStorage.getItem(k)); } catch (e) { return null; } };
+const { esc, read } = EH.shell;
 const renderCourses = () => { document.getElementById('courses').innerHTML = COURSES.map(c => {
   const p = c.progress, done = p ? p.done(read(p.key)) : 0;
   return `<a class="card course" href="${esc(c.path)}index.html" style="--c:${esc(c.colour)}"><h2>${esc(c.title)}</h2><p style="margin:0">${esc(c.blurb)}</p>${p ? `<div class="muted" style="margin-top:8px;font-size:14px">${done} of ${p.total} ${esc(p.label)}</div><div class="bar2"><i style="width:${p.total ? done / p.total * 100 : 0}%"></i></div>` : ''}</a>`;
 }).join('') + '<div class="card course soon"><h2>More courses later</h2><p style="margin:0">Each new course is added in its own folder under courses/ and appears here.</p></div>'; };
-renderCourses();
+// The course studied last on any device, from the study logs.
+function renderNext() {
+  const u = EH.account.user(); document.getElementById('hello').textContent = u ? `Hello, ${u.name.split(' ')[0]}` : 'EagleHunt';
+  const last = COURSES.map(c => { const l = read(`${c.id}.log`), h = l && Array.isArray(l.hist) ? l.hist : []; return { c, t: Math.max(0, ...h.map(e => Number(e.t) || 0)) }; }).sort((a, b) => b.t - a.t)[0];
+  const el = document.getElementById('next'); el.hidden = !last.t; if (!last.t) return;
+  el.href = last.c.path + 'index.html'; el.innerHTML = `<span>Continue</span><b>${esc(last.c.title)}</b><span>Last studied ${esc(EH.shell.day(last.t))}</span>`;
+}
+renderCourses(); renderNext();
+addEventListener('eh:changed', renderNext); addEventListener('storage', renderNext);
 addEventListener('eh:changed', renderCourses);
 addEventListener('storage', renderCourses);
 
 // ---------- sync card ----------
 const S = EH.sync, A = EH.account, box = document.getElementById('sync');
 const ago = t => { const s = Math.round((Date.now() - t) / 1000); return s < 45 ? 'just now' : s < 3600 ? `${Math.round(s / 60)} min ago` : s < 86400 ? `${Math.round(s / 3600)} h ago` : new Date(t).toLocaleDateString(); };
-const say = st => ({ syncing: 'Syncing…', ok: `Synced ${st.last ? ago(st.last) : ''}.`, idle: st.last ? `Last synced ${ago(st.last)}.` : 'Ready to sync.', offline: st.error, error: `Sync failed: ${st.error}`})[st.state] || '';
+const say = st => ({ syncing: 'Saving…', ok: `Saved in your account ${st.last ? ago(st.last) : ''}.`, idle: st.last ? `Saved in your account ${ago(st.last)}.` : 'Ready to save.', offline: st.error, error: `Not saved online: ${st.error}`})[st.state] || '';
 function renderSync() {
   const st = S.status();
+  box.className = 'card sync';
   if (!S.connected()) {          // a local copy of the site, or a session that ended
     box.innerHTML = `<h2>Not saved online</h2>
       <p class="muted">${A.HERE ? 'This is a copy of the site on your computer. Its progress is only in this browser. Sign in once to save it with the rest.' : 'You are signed out. New progress stays in this browser until you sign in again.'}</p>
@@ -73,31 +86,11 @@ function renderSync() {
     return;
   }
   const bad = st.state === 'error' || st.state === 'offline';
-  box.innerHTML = `<h2>Your progress is saved online</h2>
-    <p class="muted"><span id="who"></span>It is the same on every device.</p>
-    <div class="acts"><button class="chip" type="button" id="syncNow">Sync now</button><button class="chip" type="button" id="syncExport">Export my data</button><button class="chip" type="button" id="pinOpen">Change MPIN</button><button class="chip" type="button" id="signOut">Sign out</button></div>
-    <form id="pinForm" hidden style="margin-top:10px"><input name="old" type="password" inputmode="numeric" maxlength="4" autocomplete="current-password" placeholder="Present MPIN" aria-label="Present MPIN"><input name="mpin" type="password" inputmode="numeric" maxlength="4" autocomplete="new-password" placeholder="New MPIN, 4 digits" aria-label="New MPIN, 4 digits"><button class="chip primary">Save</button></form>
-    <div class="msg ${bad ? 'bad' : ''}" id="syncMsg">${esc(say(st))}</div>`;
-  const who = u => { const w = document.getElementById('who'); if (w && u) w.textContent = `Signed in as ${u.name}. `; document.getElementById('adminLink').hidden = !u || u.role !== 'admin'; };
-  who(A.user());
-  document.getElementById('signOut').addEventListener('click', e => { e.target.disabled = true; e.target.textContent = 'Saving and signing out…'; S.signOut(); });
-  const pf = document.getElementById('pinForm');
-  document.getElementById('pinOpen').addEventListener('click', () => { pf.hidden = !pf.hidden; if (!pf.hidden) pf.old.focus(); });
-  pf.addEventListener('submit', async e => {
-    e.preventDefault(); const msg = document.getElementById('syncMsg');
-    try { await S.request('mpin', { method: 'POST', body: JSON.stringify({ old: pf.old.value, mpin: pf.mpin.value }) }); pf.reset(); pf.hidden = true; msg.className = 'msg'; msg.textContent = 'MPIN changed. Your other devices must sign in again.'; }
-    catch (err) { msg.className = 'msg bad'; msg.textContent = err.code ? err.message : 'No connection. Try again.'; }
-  });
-  document.getElementById('syncNow').addEventListener('click', () => S.now());
-  document.getElementById('syncExport').addEventListener('click', async e => {
-    const msg = document.getElementById('syncMsg'); e.target.disabled = true;
-    try { await S.exportData(); msg.className = 'msg'; msg.textContent = 'Exported: check your downloads.'; }
-    catch (err) { msg.className = 'msg bad'; msg.textContent = `Export failed: ${err.message}`; }
-    e.target.disabled = false;
-  });
+  box.className = `saved ${bad ? 'bad' : ''}`;
+  box.innerHTML = `<span id="syncMsg">${esc(say(st))}</span><a href="account.html">Your account</a>`;
 }
 S.on(() => renderRemind());
-S.on(st => { const msg = document.getElementById('syncMsg'); if (!msg || !S.connected() || document.getElementById('syncStart')) { renderSync(); return; } msg.className = `msg ${st.state === 'error' || st.state === 'offline' ? 'bad' : ''}`; msg.textContent = say(st); });
+S.on(renderSync);
 renderSync();
 
 // ---------- daily reminder card ----------
@@ -157,10 +150,6 @@ addEventListener('beforeinstallprompt', e => { e.preventDefault(); installEvent 
 addEventListener('appinstalled', () => { installEvent = null; renderInstall(); });
 renderInstall();
 setInterval(() => { const st = S.status(); if (S.connected() && st.state === 'ok') { const msg = document.getElementById('syncMsg'); if (msg) msg.textContent = say(st); } }, 30000);
-// Theme: the same setting as inside the courses.
-const applyTheme = t => { document.documentElement.dataset.theme = t; document.getElementById('theme').textContent = t === 'dark' ? 'Light mode' : 'Dark mode'; };
-applyTheme(read('dsa.theme') || (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light'));
-document.getElementById('theme').addEventListener('click', () => { const t = document.documentElement.dataset.theme === 'dark' ? 'light' : 'dark'; localStorage.setItem('dsa.theme', JSON.stringify(t)); applyTheme(t); });
 if ('serviceWorker' in navigator) addEventListener('load', () => navigator.serviceWorker.register('sw.js').catch(() => {}));
 </script>
 </body>

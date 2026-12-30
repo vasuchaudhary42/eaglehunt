@@ -10,80 +10,80 @@
 <link rel="icon" type="image/png" sizes="32x32" href="core/icons/favicon-32.png">
 <link rel="stylesheet" href="core/fonts/fonts.css">
 <link rel="stylesheet" href="core/style.css">
+<link rel="stylesheet" href="core/pages.css">
 <style>
-.door{max-width:440px;margin:0 auto;padding:24px 20px 60px}
-.door h1{font-size:32px;margin:8px 0 4px}
-.tabs{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:18px 0 12px}
-.tabs .chip{padding:10px;font-size:16px}
-form{display:grid;gap:14px}
-label{display:grid;gap:4px;font-weight:700;font-size:15px}
-label small{font-weight:400;color:var(--muted);font-size:14px}
-input{width:100%;font:inherit;font-weight:400;padding:11px 12px;border-radius:10px;border:1.5px solid var(--line);background:var(--paper);color:var(--ink)}
-.pin{display:flex;gap:8px}.pin input{letter-spacing:.5em;font-family:"JetBrains Mono",monospace;font-size:20px}
-.go{padding:12px;font-size:16.5px}
-.go:disabled{opacity:.6}
-.msg{margin:0;min-height:1.5em;color:var(--bad)}
-[hidden]{display:none!important}
+body{background:var(--surface)}
+.hill{position:relative;overflow:hidden;color:#fff;background:var(--deck);padding:26px 24px 108px;text-align:left}
+.hill>div{max-width:440px;margin:0 auto;position:relative}
+.hill .brand{display:flex;align-items:center;gap:10px;color:#fff;font-size:18px}
+.hill h1{margin:18px 0 4px;font-size:32px;line-height:1.1}.hill p{margin:0;color:var(--ondeck)}
+.hill .hills{position:absolute;left:0;bottom:0;width:100%;height:130px}.hill .bird{position:absolute;left:calc(50% + 80px);top:36px;width:84px;overflow:visible}
+.door{position:relative;margin:-22px auto 0;background:var(--surface);border-radius:22px 22px 0 0;padding:24px;max-width:488px;min-height:calc(100vh - 230px)}
+form{display:grid;gap:15px}.go2{min-height:50px}
+.foot{margin:14px 0 0;padding:12px 14px;border-radius:10px;background:var(--paper);font-size:15px}
+.swap{margin:22px 0 0;text-align:center;color:var(--muted)}.swap button{border:0;background:none;color:var(--p1);font:inherit;font-weight:700;text-decoration:underline;cursor:pointer;min-height:44px}
+.pinhead{display:flex;align-items:center;justify-content:space-between}.pinhead button{border:0;background:none;color:var(--p1);font:inherit;font-weight:700;cursor:pointer;min-height:44px}
+@media(min-width:700px){body{background:#2563C9}.hill{padding-bottom:150px}.hill .hills{height:180px}.hill .bird{left:calc(50% + 170px);top:92px}.door{margin-top:-70px!important}.door{border-radius:22px;margin-bottom:40px;min-height:0;box-shadow:0 18px 50px rgb(0 0 0/.28)}}
 </style>
 </head>
 <body>
+<header class="hill">
+  <svg class="hills" aria-hidden="true" viewBox="0 0 390 150" preserveAspectRatio="none"><path d="M0 150V92l70-42 58 38 74-62 82 66 46-30 60 44v44z" fill="var(--deck2)"/><path d="M0 150v-26l92-34 76 32 88-44 134 60v12z" fill="#2563C9"/></svg>
+  <svg class="bird" aria-hidden="true" viewBox="258 24 92 22"><path d="M262 40c16-13 31-13 42 0 11-13 26-13 42 0-15-5-28-2-42 11-14-13-27-16-42-11z" fill="#F0A45F"/></svg>
+  <div><span class="brand"><span class="mark" aria-hidden="true">EH</span>EagleHunt</span><h1 id="title"></h1><p id="lede"></p></div>
+</header>
 <main class="door">
-  <h1 id="title">EagleHunt</h1>
-  <p class="lede" id="lede" style="margin:0">Sign in to study. Your progress is saved in your account.</p>
-  <div class="tabs" id="tabs"><button type="button" class="chip" id="tabIn" aria-pressed="true">Sign in</button><button type="button" class="chip" id="tabNew" aria-pressed="false">Create account</button></div>
-  <section class="card">
-    <form id="form" novalidate>
-      <label data-in="new setup">Name<input name="name" autocomplete="name" maxlength="60"></label>
-      <label data-in="in">Phone or email<input name="login" autocomplete="username" maxlength="200" autocapitalize="none" spellcheck="false"></label>
-      <label data-in="new setup">Phone<input name="phone" type="tel" autocomplete="tel" maxlength="30" placeholder="98765 43210"></label>
-      <label data-in="new setup">Email<input name="email" type="email" autocomplete="email" maxlength="200" autocapitalize="none" spellcheck="false" placeholder="name@example.com"></label>
-      <label data-in="setup">Set-up code<input name="code" autocomplete="off" maxlength="60" autocapitalize="none" spellcheck="false"></label>
-      <label for="mpin"><span id="pinName">MPIN</span><small id="pinHint"></small><span class="pin"><input id="mpin" name="mpin" type="password" inputmode="numeric" pattern="[0-9]*" maxlength="4"><button type="button" class="chip" id="show" aria-pressed="false">Show</button></span></label>
-      <button class="chip primary go" id="go">Sign in</button>
-      <p class="msg" id="msg" role="alert"></p>
-    </form>
-    <p class="muted" id="foot" style="margin:0;font-size:14.5px"></p>
-  </section>
+  <form id="form" novalidate>
+    <label class="field" data-in="new setup">Name<input class="in" name="name" autocomplete="name" maxlength="60"></label>
+    <label class="field" data-in="in">Phone or email<input class="in" name="login" autocomplete="username" maxlength="200" autocapitalize="none" spellcheck="false"></label>
+    <label class="field" data-in="new setup">Phone<input class="in" name="phone" type="tel" autocomplete="tel" maxlength="30" placeholder="98765 43210"></label>
+    <label class="field" data-in="new setup">Email<input class="in" name="email" type="email" autocomplete="email" maxlength="200" autocapitalize="none" spellcheck="false" placeholder="name@example.com"></label>
+    <label class="field" data-in="setup">Set-up code<input class="in" name="code" autocomplete="off" maxlength="60" autocapitalize="none" spellcheck="false"></label>
+    <div class="field"><div class="pinhead"><label for="mpin" id="pinName"></label><button type="button" id="show" aria-pressed="false">Show</button></div><span class="pin" id="pin"><input id="mpin" name="mpin" type="password" inputmode="numeric" pattern="[0-9]*" maxlength="4"></span><small id="pinHint"></small></div>
+    <button class="btn main go2" id="go"></button>
+    <p class="say bad" id="msg" role="alert"></p>
+  </form>
+  <p class="foot" id="foot"></p>
+  <p class="swap" id="swap"><span id="swapText"></span> <button type="button" id="swapGo"></button></p>
 </main>
 <script src="courses/registry.js"></script>
 <script src="core/account.js"></script>
 <script src="core/sync.js"></script>
+<script src="core/shell.js"></script>
 <script>
 const $ = id => document.getElementById(id), A = EH.account, form = $('form');
-document.documentElement.dataset.theme = (() => { try { return JSON.parse(localStorage.getItem('dsa.theme')); } catch (e) { return null; } })() || (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
 // Where to go afterwards: only a page of this site.
 const next = (() => { try { const u = new URL(new URLSearchParams(location.search).get('next') || 'index.html', A.ROOT); return u.href.startsWith(A.ROOT) && !/\/login(\.html)?$/.test(u.pathname) ? u.href : A.ROOT + 'index.html'; } catch (e) { return A.ROOT + 'index.html'; } })();
 const VIEW = {
-  in: { go: 'Sign in', path: 'login', pin: 'MPIN', hint: '4 digits', auto: 'current-password', foot: 'Forgot your MPIN? Ask the admin for a new one.' },
-  new: { go: 'Create account', path: 'register', pin: 'Choose an MPIN', hint: '4 digits. You need it every time you sign in.', auto: 'new-password', foot: '' },
-  setup: { go: 'Set up the admin account', path: 'setup', pin: 'Choose an MPIN', hint: '4 digits. You need it every time you sign in.', auto: 'new-password', foot: 'The code comes from db/apply.sh.' },
+  in: { title: 'Welcome back', lede: 'Sign in to go on studying.', go: 'Sign in', path: 'login', pin: 'MPIN', hint: 'You are signed in after the fourth digit.', auto: 'current-password', foot: 'Forgot your MPIN? Ask the admin for a new one.', swap: ['New here?', 'Create an account', 'new'] },
+  new: { title: 'Create your account', lede: 'Your progress is saved in it.', go: 'Create account', path: 'register', pin: 'Choose a 4-digit MPIN', hint: 'You need it every time you sign in. Do not use 1111 or 1234.', auto: 'new-password', swap: ['Have an account?', 'Sign in', 'in'] },
+  setup: { title: 'Admin account', lede: 'One time only. Your saved progress stays in this account.', go: 'Set up the admin account', path: 'setup', pin: 'Choose a 4-digit MPIN', hint: 'You need it every time you sign in. Do not use 1111 or 1234.', auto: 'new-password', foot: 'The code comes from db/apply.sh.' },
 };
-let view = 'in';
+let view = 'in', busy = false;
+const pin = EH.shell.pin($('pin'), () => { if (view === 'in' && form.login.value.trim()) form.requestSubmit(); });
 function show(v) {
   view = v; const x = VIEW[v];
   form.querySelectorAll('[data-in]').forEach(l => { l.hidden = !l.dataset.in.split(' ').includes(v); });
-  $('tabs').hidden = v === 'setup'; $('tabIn').setAttribute('aria-pressed', v === 'in'); $('tabNew').setAttribute('aria-pressed', v === 'new');
-  $('go').textContent = x.go; $('pinName').textContent = x.pin; $('pinHint').textContent = x.hint; $('foot').textContent = x.foot; $('msg').textContent = '';
-  form.mpin.autocomplete = x.auto; form.mpin.value = '';
-  if (v === 'setup') { $('title').textContent = 'Admin account'; $('lede').textContent = 'One time only. Your saved progress stays in this account.'; }
+  $('title').textContent = x.title; $('lede').textContent = x.lede; $('go').textContent = x.go; $('pinName').textContent = x.pin; $('pinHint').textContent = x.hint; $('msg').textContent = '';
+  $('foot').hidden = !x.foot; $('foot').textContent = x.foot || '';
+  $('swap').hidden = !x.swap; if (x.swap) { $('swapText').textContent = x.swap[0]; $('swapGo').textContent = x.swap[1]; }
+  form.mpin.autocomplete = x.auto; pin.clear();
 }
-$('tabIn').addEventListener('click', () => show('in')); $('tabNew').addEventListener('click', () => show('new'));
-$('show').addEventListener('click', () => { const on = form.mpin.type === 'password'; form.mpin.type = on ? 'text' : 'password'; $('show').textContent = on ? 'Hide' : 'Show'; $('show').setAttribute('aria-pressed', on); });
-form.mpin.addEventListener('input', () => { form.mpin.value = form.mpin.value.replace(/\D/g, '').slice(0, 4); });
+$('swapGo').addEventListener('click', () => show(VIEW[view].swap[2]));
+$('show').addEventListener('click', () => { const on = !$('pin').dataset.shown; if (on) $('pin').dataset.shown = '1'; else delete $('pin').dataset.shown; $('show').textContent = on ? 'Hide' : 'Show'; $('show').setAttribute('aria-pressed', on); pin.draw(); });
 form.addEventListener('submit', async e => {
-  e.preventDefault();
+  e.preventDefault(); if (busy) return;
   const names = { in: ['login', 'mpin'], new: ['name', 'phone', 'email', 'mpin'], setup: ['code', 'name', 'phone', 'email', 'mpin'] }[view];
-  const body = Object.fromEntries(names.map(n => [n, form[n].value.trim()]));
-  const empty = names.find(n => !body[n]);
+  const body = Object.fromEntries(names.map(n => [n, form[n].value.trim()])), empty = names.find(n => !body[n]);
   if (empty) { $('msg').textContent = 'Fill in every field.'; form[empty].focus(); return; }
   if (body.mpin.length !== 4) { $('msg').textContent = 'The MPIN is 4 digits.'; form.mpin.focus(); return; }
-  $('msg').textContent = ''; $('go').disabled = true;
+  $('msg').textContent = ''; busy = $('go').disabled = true;
   try {
     const r = await (await EH.sync.request(VIEW[view].path, { method: 'POST', body: JSON.stringify(body) })).json();
     A.signedIn(r); location.replace(next);
   } catch (err) {
-    $('msg').textContent = err.code ? err.message : 'No connection. Check your internet and try again.';
-    $('go').disabled = false;
+    $('msg').textContent = EH.shell.why(err); busy = $('go').disabled = false;
+    if (view === 'in' && err.code === 401) { pin.clear(); form.mpin.focus(); }
   }
 });
 const code = (location.hash.match(/^#setup=?([\w-]*)/) || [])[1];

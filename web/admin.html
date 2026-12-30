@@ -9,126 +9,152 @@
 <link rel="icon" type="image/png" sizes="32x32" href="core/icons/favicon-32.png">
 <link rel="stylesheet" href="core/fonts/fonts.css">
 <link rel="stylesheet" href="core/style.css">
+<link rel="stylesheet" href="core/pages.css">
 <style>
-.adm{max-width:1080px;margin:0 auto;padding:20px 20px 60px}
-.adm h1{margin:8px 0 4px;font-size:34px}
-.adm h2{margin:0 0 10px;font-size:20px}
-.fields{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px;align-items:end}
-label{display:grid;gap:4px;font-weight:700;font-size:15px}
-input{width:100%;min-width:0;font:inherit;font-weight:400;padding:9px 11px;border-radius:10px;border:1.5px solid var(--line);background:var(--paper);color:var(--ink)}
-.fields .chip{padding:10px 14px;font-size:15.5px}
-.msg{margin:8px 0 0;min-height:1.5em;color:var(--bad)}.msg.good{color:var(--good)}
-.newpin{border-color:var(--good);margin-top:14px}
-.newpin b.pin{font-family:"JetBrains Mono",monospace;font-size:34px;letter-spacing:.2em;display:block;margin:4px 0}
-.top{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:26px 0 10px}
-.top h2{margin:0;flex:1 1 auto}.top input{flex:1 1 240px;max-width:360px}
-.user{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1.5fr) minmax(0,1.1fr) auto;gap:6px 18px;align-items:center;margin-top:10px}
-.user>div{min-width:0;overflow-wrap:anywhere}
-.user .small{font-size:14.5px;color:var(--muted)}
-.user .acts{display:flex;flex-wrap:wrap;gap:6px;justify-content:flex-end}
-.user form{grid-column:1/-1;margin-top:8px}
-.user.off{opacity:.75}
-.danger{color:var(--bad);border-color:var(--bad)}
-@media (max-width:800px){.user{grid-template-columns:minmax(0,1fr)}.user .acts{justify-content:flex-start}}
-[hidden]{display:none!important}
+.sum{max-width:1200px;margin:0 auto;padding:18px 24px 28px;display:flex;flex-wrap:wrap;align-items:flex-end;gap:16px 40px}
+.sum h1{margin:0;font-size:38px;line-height:1.1;flex:1 1 200px}
+.figs{flex:2 1 520px;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px 20px}
+.figs b{display:block;font-size:36px;line-height:1.1}.figs span{color:var(--ondeck);font-size:15.5px;line-height:1.3;display:block}
+.adm{max-width:1200px;margin:0 auto;padding:24px;display:grid;grid-template-columns:minmax(0,1fr) 340px;gap:24px;align-items:start}
+.adm .card{margin:0}
+.tools{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:14px}.tools .in{flex:1 1 220px;width:auto;height:44px;background:var(--surface)}
+table{width:100%;border-collapse:separate;border-spacing:0;background:var(--surface);border:1px solid var(--line);border-radius:14px;overflow:clip;margin:0;font-size:15px}
+.adm th,.adm td{padding:12px 14px;border:0;border-bottom:1px solid var(--line);text-align:left;vertical-align:middle;font-weight:400;background:none;overflow-wrap:anywhere}
+.adm thead th{background:var(--paper);color:var(--muted);font-size:14px;font-weight:700}.adm tbody tr:last-child>*{border-bottom:0}
+.adm .num{text-align:right}.adm td small,.adm th small{display:block;color:var(--muted);font-size:14px}
+tr[aria-selected="true"]>*{background:color-mix(in srgb,var(--p1) 9%,transparent)}
+.open{all:unset;cursor:pointer;display:flex;align-items:center;gap:11px;width:100%}.open:focus-visible{outline:3px solid var(--p1);outline-offset:3px;border-radius:8px}
+.open .av{background:var(--deck2)}.off .av{background:var(--muted)}
+.side{display:grid;gap:14px;position:static;padding:0;max-height:none;overflow:visible}.side.card{padding:18px}.side h2{margin:0;font-size:21px;overflow-wrap:anywhere}.side form{display:grid;gap:13px}
+.newpin{background:#145C3D;color:#fff;border-radius:14px;padding:20px;display:grid;gap:8px}.newpin h2{font-size:18px}.newpin b{font:600 44px/1.2 "JetBrains Mono",monospace;letter-spacing:.22em}.newpin p{margin:0;color:#D5EDE1}.newpin .btn{background:#fff;color:#145C3D;border-color:#fff}.newpin .btn.quiet{background:none;color:#fff}
+.uhead{display:flex;align-items:center;gap:12px}.uhead>div{flex:1;min-width:0}
+.prog{display:grid;gap:12px}.prog .bar2{margin:4px 0}
+.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.two .btn{padding:6px 10px}
+.pager{display:flex;align-items:center;gap:12px;margin-top:14px}
+#addOpen{display:none}
+@media(max-width:900px){
+  .adm{grid-template-columns:minmax(0,1fr);padding:18px 16px}.sum{padding:14px 20px 22px}.figs{gap:12px}.figs b{font-size:28px}.figs span{font-size:14px}
+  #addOpen{display:inline-flex}.adm:not(.panel) .side form#add{display:none}.adm.panel .main{display:none}
+}
+@media(max-width:700px){
+  .adm thead{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+  .adm tbody tr{display:grid;grid-template-columns:minmax(0,1fr) auto;border-bottom:1px solid var(--line)}.adm tbody tr:last-child{border-bottom:0}
+  .adm tbody th,.adm tbody td{border:0;padding:11px 12px}.adm tbody td:nth-child(2){grid-column:1/-1;grid-row:2;padding:0 12px 11px 63px}.adm tbody td:nth-child(3),.adm tbody td:nth-child(4){display:none}
+}
 </style>
 </head>
 <body>
-<header class="bar"><div class="bar-in"><a class="brand" href="index.html">EagleHunt</a><span class="sp"></span><a class="chip" href="index.html">Home</a></div></header>
-<main class="adm">
-  <h1>Users</h1>
-  <p class="lede" id="lede">Add a user here, or let people create their own account on the sign-in page.</p>
-  <div id="all" hidden>
-    <section class="card"><h2>Add a user</h2>
-      <form id="add" class="fields" novalidate>
-        <label>Name<input name="name" maxlength="60" autocomplete="off"></label>
-        <label>Phone<input name="phone" type="tel" maxlength="30" autocomplete="off" placeholder="98765 43210"></label>
-        <label>Email<input name="email" type="email" maxlength="200" autocomplete="off" autocapitalize="none" spellcheck="false"></label>
-        <button class="chip primary">Add and make an MPIN</button>
-      </form>
-      <p class="msg" id="addMsg" role="alert"></p>
-    </section>
-    <section class="card newpin" id="pinBox" hidden aria-live="polite"></section>
-    <div class="top"><h2 id="count">Users</h2><input id="find" type="search" placeholder="Search name, phone or email" aria-label="Search users"></div>
-    <p class="msg" id="listMsg" role="alert" style="margin:0"></p>
-    <div id="list"></div>
-    <div class="top" id="pager" hidden><button class="chip" type="button" id="prev">Newer</button><span class="muted" id="where"></span><button class="chip" type="button" id="nextP">Older</button></div>
-  </div>
+<header class="deck" data-page="users"></header>
+<section class="deck"><div class="sum"><h1>Users</h1><div class="figs" id="figs"></div></div></section>
+<p id="stop" class="adm" role="alert" hidden></p>
+<main class="adm" id="all" hidden>
+  <section class="main" aria-label="All users">
+    <div class="tools" id="tools"><button class="btn main" type="button" id="addOpen">Add a user</button><button class="btn" type="button" data-show="" aria-pressed="true">All</button><button class="btn" type="button" data-show="admin" aria-pressed="false">Added by you</button><button class="btn" type="button" data-show="blocked" aria-pressed="false">Blocked</button><input class="in" id="find" type="search" placeholder="Name, phone or email" aria-label="Search users"></div>
+    <p class="say bad" id="listMsg" role="alert" hidden></p>
+    <table><thead><tr><th scope="col" style="width:31%">User</th><th scope="col" style="width:28%">Phone and email</th><th scope="col">Last seen</th><th scope="col" class="num">Units done</th><th scope="col">Status</th></tr></thead><tbody id="list"></tbody></table>
+    <p class="muted" id="none" hidden>No user found.</p>
+    <div class="pager" id="pager" hidden><button class="btn" type="button" id="prev">Newer</button><span class="muted" id="where"></span><button class="btn" type="button" id="nextP">Older</button></div>
+  </section>
+  <aside class="side" aria-label="Add or change a user">
+    <section class="newpin" id="pinBox" hidden aria-live="polite"></section>
+    <section class="card side" id="one" hidden></section>
+    <form class="card" id="add" novalidate><h2>Add a user</h2>
+      <label class="field">Name<input class="in" name="name" maxlength="60" autocomplete="off" placeholder="Full name"></label>
+      <label class="field">Phone<input class="in" name="phone" type="tel" maxlength="30" autocomplete="off" placeholder="98765 43210"></label>
+      <label class="field">Email<input class="in" name="email" type="email" maxlength="200" autocomplete="off" autocapitalize="none" spellcheck="false" placeholder="name@example.com"></label>
+      <button class="btn main">Add and make an MPIN</button><p class="say bad" id="addMsg" role="alert"></p>
+    </form>
+    <button class="btn" type="button" id="back" hidden>Back to the list</button>
+  </aside>
 </main>
 <script src="courses/registry.js"></script>
 <script src="core/account.js"></script>
 <script src="core/sync.js"></script>
+<script src="core/shell.js"></script>
 <script>
-const $ = id => document.getElementById(id), A = EH.account;
-// Names and emails are typed by strangers: they go into the page only through esc().
-const esc = s => String(s ?? '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;').replace(/'/g, '&#39;');
-document.documentElement.dataset.theme = (() => { try { return JSON.parse(localStorage.getItem('dsa.theme')); } catch (e) { return null; } })() || (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+const $ = id => document.getElementById(id), A = EH.account, { esc, day, phone, initials } = EH.shell;
 const ask = async (path, method = 'GET', body) => (await EH.sync.request('admin/' + path, { method, body: body && JSON.stringify(body) })).json();
-const why = e => { if (e.code === 401) { A.toSignIn(); return ''; } return e.code ? e.message : 'No connection. Check your internet and try again.'; };
-const date = t => (t ? new Date(t).toLocaleDateString(undefined, { day: 'numeric', month: 'short', year: 'numeric' }) : 'never');
-const phone = p => (p || '').replace(/^\+91(\d{5})(\d{5})$/, '+91 $1 $2');
-let page = 0, q = '', users = [], editing = null, asked = 0;
+const why = e => { if (e.code === 401) { A.toSignIn(); return ''; } return EH.shell.why(e); };
+const when = t => { if (!t) return 'Never'; const d = Math.round((new Date().setHours(0, 0, 0, 0) - new Date(t).setHours(0, 0, 0, 0)) / 864e5); return d <= 0 ? 'Today' : d === 1 ? 'Yesterday' : day(t); };
+const how = u => (u.is_owner ? 'Owner' : u.created_by === 'admin' ? 'Added by you' : 'Registered');
+const tag = u => `<span class="tag ${u.is_active ? '' : 'no'}">${u.is_active ? 'Active' : 'Blocked'}</span>`;
+let page = 0, q = '', show = '', users = [], open = null, asked = 0;
 
+// On a small screen the list and the side panel take turns.
+const panel = on => { $('all').classList.toggle('panel', on); $('back').hidden = !on; };
 function showPin(user, mpin, made) {
   const say = `EagleHunt\n${A.ROOT.replace(/\/$/, '')}\nPhone: ${user.phone}\nMPIN: ${mpin}\nChange the MPIN after you sign in.`;
   $('pinBox').hidden = false;
-  $('pinBox').innerHTML = `<h2>${made ? 'User added' : 'New MPIN'}: ${esc(user.name)}</h2><b class="pin">${esc(mpin)}</b>
-    <p class="muted" style="margin:0 0 10px">Give this MPIN to the user now. It is shown only once: the database does not keep it as text.</p>
-    <button class="chip primary" type="button" id="copy">Copy message for the user</button> <button class="chip" type="button" id="hidePin">Hide</button>`;
-  $('copy').addEventListener('click', async e => { try { await navigator.clipboard.writeText(say); e.target.textContent = 'Copied'; } catch (err) { e.target.textContent = 'Could not copy. Write the MPIN down.'; } });
-  $('hidePin').addEventListener('click', () => { $('pinBox').hidden = true; $('pinBox').innerHTML = ''; });
-  $('pinBox').scrollIntoView({ block: 'nearest' });
+  $('pinBox').innerHTML = `<h2>${made ? `${esc(user.name)} is added` : `New MPIN for ${esc(user.name)}`}</h2><b class="pin4">${esc(mpin)}</b><p>Give this MPIN to the user now. You see it only once.</p><button class="btn" type="button" id="copy">Copy the message</button><button class="btn quiet" type="button" id="hidePin">Hide</button>`;
+  $('copy').addEventListener('click', async e => { try { await navigator.clipboard.writeText(say); e.target.textContent = 'Copied'; } catch (err) { e.target.textContent = 'Could not copy. Write it down.'; } });
+  $('hidePin').addEventListener('click', hidePin); panel(true); $('pinBox').scrollIntoView({ block: 'nearest' });
 }
-const row = u => `<article class="card user ${u.is_active ? '' : 'off'}" data-id="${esc(u.id)}">
-  <div><b>${esc(u.name)}</b> ${u.role === 'admin' ? '<span class="badge common">Admin</span>' : ''} ${u.is_active ? '' : '<span class="badge" style="color:var(--bad)">Blocked</span>'}</div>
-  <div class="small">${esc(phone(u.phone) || 'no phone')}<br>${esc(u.email || 'no email')}</div>
-  <div class="small">${u.created_by === 'admin' ? 'Added by the admin' : u.is_owner ? 'Owner' : 'Registered'} ${date(u.created_at)}<br>Last seen ${date(u.last_seen_at)} · ${u.units_done} done</div>
-  <div class="acts"><button class="chip" type="button" data-do="edit">Edit</button>${u.is_owner ? '' : `<button class="chip" type="button" data-do="mpin">New MPIN</button><button class="chip ${u.is_active ? 'danger' : ''}" type="button" data-do="${u.is_active ? 'block' : 'unblock'}">${u.is_active ? 'Block' : 'Unblock'}</button>`}</div>
-  ${editing === u.id ? `<form class="fields" novalidate><label>Name<input name="name" maxlength="60" value="${esc(u.name)}"></label><label>Phone<input name="phone" type="tel" maxlength="30" value="${esc(u.phone)}"></label><label>Email<input name="email" type="email" maxlength="200" value="${esc(u.email)}"></label><div><button class="chip primary">Save</button> <button class="chip" type="button" data-do="cancel">Cancel</button></div></form>` : ''}
-</article>`;
-const draw = () => { $('list').innerHTML = users.map(row).join('') || '<p class="muted">No user found.</p>'; };
+const hidePin = () => { $('pinBox').hidden = true; $('pinBox').innerHTML = ''; };
+const draw = () => {
+  $('none').hidden = users.length > 0;
+  $('list').innerHTML = users.map(u => `<tr class="${u.is_active ? '' : 'off'}" aria-selected="${open === u.id}"><th scope="row"><button class="open" type="button" data-id="${esc(u.id)}"><span class="av" aria-hidden="true">${esc(initials(u.name))}</span><span><b>${esc(u.name)}</b><small>${how(u)}, ${esc(day(u.created_at))}</small></span></button></th><td>${esc(phone(u.phone) || 'no phone')}<small>${esc(u.email || 'no email')}</small></td><td>${esc(when(u.last_seen_at))}</td><td class="num"><b>${Number(u.units_done)}</b></td><td>${tag(u)}</td></tr>`).join('');
+};
 async function load() {
   const mine = ++asked;
   try {
-    const r = await ask(`users?page=${page}&q=${encodeURIComponent(q)}`);
+    const r = await ask(`users?page=${page}&show=${show}&q=${encodeURIComponent(q)}`);
     if (mine !== asked) return;                       // an older search answered late
-    users = r.users; $('all').hidden = false; $('listMsg').textContent = '';
-    $('count').textContent = `${r.total} ${q ? 'found' : `user${r.total === 1 ? '' : 's'}`}`;
+    users = r.users; $('all').hidden = false; $('listMsg').hidden = true;
+    const f = r.figures; $('figs').innerHTML = [[f.all, f.all === 1 ? 'user' : 'users'], [f.new_week, 'new this week'], [f.seen_week, 'seen this week'], [f.blocked, 'blocked']].map(([n, t]) => `<div><b>${Number(n)}</b><span>${t}</span></div>`).join('');
     const pages = Math.max(1, Math.ceil(r.total / r.per_page));
     $('pager').hidden = pages === 1; $('where').textContent = `Page ${page + 1} of ${pages}`; $('prev').disabled = page === 0; $('nextP').disabled = page + 1 >= pages;
     draw();
-  } catch (e) { if (mine !== asked) return; const t = why(e); if ($('all').hidden) $('lede').textContent = t; else $('listMsg').textContent = t; }
+  } catch (e) { if (mine !== asked) return; const box = $('all').hidden ? $('stop') : $('listMsg'); box.hidden = false; box.textContent = why(e); }
 }
+
+// ---------- one user ----------
+async function openUser(id, note = '') {
+  open = id; draw(); panel(true); $('add').hidden = true; $('one').hidden = false; $('one').innerHTML = '<p class="muted">Loading…</p>';
+  let r; try { r = await ask(`users/${id}`); } catch (e) { $('one').innerHTML = `<p class="say bad">${esc(why(e))}</p>`; return; }
+  if (open !== id) return;
+  const u = r.user;
+  $('one').innerHTML = `<div class="uhead"><span class="av" aria-hidden="true">${esc(initials(u.name))}</span><div><h2>${esc(u.name)}</h2><span class="muted">Last seen: ${esc(when(u.last_seen_at).toLowerCase())}</span></div>${tag(u)}</div>
+    <div>${esc(phone(u.phone) || 'no phone')}<br>${esc(u.email || 'no email')}<br><span class="muted">${how(u)}, ${esc(day(u.created_at))}</span></div>
+    <div class="prog">${COURSES.filter(c => c.progress).map(c => { const n = c.progress.done(Object.fromEntries((r.done[c.id] || []).map(x => [x, { s: true }]))); return `<div><b>${esc(c.title)}</b><div class="bar2"><i style="width:${Math.min(100, n / c.progress.total * 100)}%"></i></div><span class="muted" style="font-size:15px">${n} of ${c.progress.total} ${esc(c.progress.label)}</span></div>`; }).join('')}</div>
+    <form id="edit" hidden novalidate><label class="field">Name<input class="in" name="name" maxlength="60" value="${esc(u.name)}"></label><label class="field">Phone<input class="in" name="phone" type="tel" maxlength="30" value="${esc(u.phone)}"></label><label class="field">Email<input class="in" name="email" type="email" maxlength="200" value="${esc(u.email)}"></label><button class="btn main">Save</button></form>
+    <div class="two"><button class="btn" type="button" data-do="edit">Edit details</button>${u.is_owner ? '' : `<button class="btn main" type="button" data-do="mpin">Make a new MPIN</button>`}</div>
+    ${u.is_owner ? '' : `<button class="btn ${u.is_active ? 'stop' : ''}" type="button" data-do="${u.is_active ? 'block' : 'unblock'}">${u.is_active ? 'Block this user' : 'Unblock this user'}</button>`}
+    <p class="say good" id="oneMsg" role="status">${esc(note)}</p><p class="muted" style="margin:0;font-size:15px">You see how much is done. Notes and recordings stay private.</p><button class="btn" type="button" data-do="close">Close</button>`;
+  $('edit').addEventListener('submit', async e => {
+    e.preventDefault(); const f = e.target.elements, body = {};
+    for (const k of ['name', 'phone', 'email']) if (f[k].value.trim() !== (u[k] || '')) body[k] = f[k].value;
+    try { if (Object.keys(body).length) await ask(`users/${id}`, 'PATCH', body); if (body.name && id === (A.user() || {}).id) { A.rename(body.name.trim()); EH.shell.bar(); } await load(); openUser(id, 'Saved.'); } catch (err) { bad(err); }
+  });
+}
+const bad = err => { $('oneMsg').className = 'say bad'; $('oneMsg').textContent = why(err); };
+const close = () => { open = null; $('one').hidden = true; $('one').innerHTML = ''; $('add').hidden = false; hidePin(); panel(false); draw(); };
+let sure = null;                                      // a new MPIN and a block need a second press
+$('one').addEventListener('click', async e => {
+  const b = e.target.closest('[data-do]'); if (!b) return; const what = b.dataset.do, id = open;
+  if (what === 'close') { close(); return; }
+  if (what === 'edit') { $('edit').hidden = !$('edit').hidden; return; }
+  if (what !== 'unblock' && sure !== b) { sure = b; const t = b.textContent; b.textContent = what === 'mpin' ? 'Old one stops. Sure?' : 'Sure? Press again'; setTimeout(() => { if (sure === b) { sure = null; b.textContent = t; } }, 5000); return; }
+  sure = null; b.disabled = true;
+  try {
+    if (what === 'mpin') { const r = await ask(`users/${id}/mpin`, 'POST'); showPin(r.user, r.mpin, false); openUser(id); }
+    else { await ask(`users/${id}`, 'PATCH', { is_active: what === 'unblock' }); await load(); openUser(id, what === 'unblock' ? 'Unblocked.' : 'Blocked and signed out.'); }
+  } catch (err) { b.disabled = false; bad(err); }
+});
+$('list').addEventListener('click', e => { const b = e.target.closest('[data-id]'); if (b) { hidePin(); openUser(b.dataset.id); } });
+$('addOpen').addEventListener('click', () => { panel(true); $('add').elements.name.focus(); }); $('back').addEventListener('click', close);
 $('add').addEventListener('submit', async e => {
-  e.preventDefault(); const f = e.target, b = f.querySelector('button'), m = $('addMsg');
+  e.preventDefault(); const f = e.target, b = f.querySelector('button'), v = f.elements, m = $('addMsg');
   m.textContent = ''; b.disabled = true;
-  try { const r = await ask('users', 'POST', { name: f.name.value, phone: f.phone.value, email: f.email.value }); f.reset(); showPin(r.user, r.mpin, true); page = 0; q = $('find').value = ''; await load(); }
+  try { const r = await ask('users', 'POST', { name: v.name.value, phone: v.phone.value, email: v.email.value }); f.reset(); showPin(r.user, r.mpin, true); page = 0; q = $('find').value = ''; pick(''); await load(); }
   catch (err) { m.textContent = why(err); }
   b.disabled = false;
 });
-let sure = null;                                      // New MPIN and Block need a second press
-$('list').addEventListener('click', async e => {
-  const b = e.target.closest('[data-do]'); if (!b) return;
-  const id = b.closest('[data-id]').dataset.id, what = b.dataset.do;
-  if (what === 'edit' || what === 'cancel') { editing = what === 'edit' && editing !== id ? id : null; draw(); return; }
-  if (what !== 'unblock' && sure !== b) { sure = b; const t = b.textContent; b.textContent = what === 'mpin' ? 'Sure? The old MPIN stops working' : 'Sure? Press again'; setTimeout(() => { if (sure === b) { sure = null; b.textContent = t; } }, 5000); return; }
-  sure = null; b.disabled = true; $('listMsg').textContent = '';
-  try {
-    if (what === 'mpin') { const r = await ask(`users/${id}/mpin`, 'POST'); showPin(r.user, r.mpin, false); }
-    else await ask(`users/${id}`, 'PATCH', { is_active: what === 'unblock' });
-    await load();
-  } catch (err) { b.disabled = false; draw(); $('listMsg').textContent = why(err); }
-});
-$('list').addEventListener('submit', async e => {
-  e.preventDefault(); const f = e.target, id = f.closest('[data-id]').dataset.id; $('listMsg').textContent = '';
-  const u = users.find(x => x.id === id), body = {};
-  for (const k of ['name', 'phone', 'email']) if (f[k].value.trim() !== (u[k] || '')) body[k] = f[k].value;
-  try { if (Object.keys(body).length) await ask(`users/${id}`, 'PATCH', body); editing = null; if (body.name && id === (A.user() || {}).id) A.rename(body.name.trim()); await load(); }
-  catch (err) { $('listMsg').textContent = why(err); }
-});
+const pick = s => { show = s; document.querySelectorAll('[data-show]').forEach(b => b.setAttribute('aria-pressed', b.dataset.show === s)); };
+$('tools').addEventListener('click', e => { const b = e.target.closest('[data-show]'); if (b) { pick(b.dataset.show); page = 0; load(); } });
 let typing; $('find').addEventListener('input', () => { clearTimeout(typing); typing = setTimeout(() => { q = $('find').value.trim(); page = 0; load(); }, 300); });
 $('prev').addEventListener('click', () => { page--; load(); }); $('nextP').addEventListener('click', () => { page++; load(); });
 load();
+if ('serviceWorker' in navigator) addEventListener('load', () => navigator.serviceWorker.register('sw.js').catch(() => {}));
 </script>
 </body>
 </html>

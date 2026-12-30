@@ -174,6 +174,28 @@ await test('change the own MPIN: the old one is needed, other devices are signed
   assert.equal((await call('POST', '/api/logout', { key: ASHA })).status, 200); assert.equal((await call('GET', '/api/me', { key: ASHA })).status, 401);
 });
 
+await test('devices: listed for the own account only, and one can be signed out', async () => {
+  const enter = async (login, mpin) => (await call('POST', '/api/login', { body: { login, mpin }, key: null })).body.token;
+  const a = await enter('9123456780', '5820'), b = await enter('9123456780', '5820'), l = (await call('GET', '/api/sessions', { key: a })).body.sessions;
+  assert.equal(l.filter(s => s.current).length, 1); assert.equal(l[0].current, true); assert.ok(l.every(s => /^[0-9a-f]{16}$/.test(s.id)));
+  const other = (await sha256(b)).slice(0, 16); assert.ok(l.some(s => s.id === other));
+  assert.equal((await call('POST', `/api/sessions/${other}/end`)).status, 404);              // the admin's session is another learner's
+  assert.equal((await call('GET', '/api/me', { key: b })).status, 200);
+  assert.equal((await call('POST', `/api/sessions/${other}/end`, { key: a })).status, 200);
+  assert.equal((await call('GET', '/api/me', { key: b })).status, 401); assert.equal((await call('GET', '/api/me', { key: a })).status, 200);
+});
+
+await test('admin: figures, filters, and one user with finished units but no notes', async () => {
+  const all = (await call('GET', '/api/admin/users')).body, f = all.figures;
+  assert.deepEqual([f.all, f.by_admin, f.blocked], [3, 1, 0]); assert.equal(all.total, 3); assert.equal(f.new_week >= 2, true);
+  assert.equal((await call('GET', '/api/admin/users?show=admin')).body.total, 1);
+  assert.equal((await call('GET', '/api/admin/users?show=blocked')).body.total, 0);
+  const one = await call('GET', `/api/admin/users/${ASHA_ID}`);
+  assert.deepEqual(one.body.done, { dsa: ['two-sum'] }); assert.ok(!JSON.stringify(one.body).includes('Asha note') && !JSON.stringify(one.body).includes('hash'));
+  const t = (await call('POST', '/api/login', { body: { login: '9123456780', mpin: '5820' }, key: null })).body.token;
+  assert.equal((await call('GET', `/api/admin/users/${OWNER}`, { key: t })).status, 403);
+});
+
 await test('an old session ends; the clean-up removes it', async () => {
   const t = (await call('POST', '/api/login', { body: { login: '9123456780', mpin: '5820' }, key: null })).body.token;
   await sql`UPDATE sessions SET last_used = now() - interval '2 hours', expires_at = now() + interval '1 minute' WHERE token_hash = ${await sha256(t)}`;

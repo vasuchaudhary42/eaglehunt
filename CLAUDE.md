@@ -13,7 +13,8 @@ The web app is static (no build step, works offline) and lives in `web/`. Everyt
 | `web/courses/registry.js` | The list of courses and every file each one serves. Home, `sw.js` and the checks read it |
 | `web/courses/<id>/` | One course: its own `index.html`, its content, its `check.js`. DSA's rules: `dsa-course` skill; Python's: `course-python` skill; English's: `course-english` skill |
 | `web/core/` | Shared by every course: `style.css`, `fonts/`, `icons/`, `push.js` (daily reminder sign-up), `sync.js` (progress across devices; a course opts in with a `sync` entry in the registry and calls `EH.sync.touched(key)` after saving) |
-| `web/login.html`, `web/admin.html` | Sign in and create an account; the admin's page to add, edit and block users |
+| `web/login.html`, `web/account.html`, `web/admin.html` | Sign in and create an account; the learner's own page (name, MPIN, devices, export, sign out); the admin's page to add, edit and block users |
+| `web/core/pages.css`, `web/core/shell.js` | The look, top bar and MPIN boxes of home and those three pages |
 | `web/core/account.js` | Who is signed in, and whose data is in this browser. Loaded before `sync.js` on every page |
 | `web/sw.js` | Offline cache: the core files plus every file in the registry, each with a fingerprint, so a browser takes a new version only as a whole |
 | `api/app.mjs` | The API: plain Request -> Response, takes `db.query(text, params)`, so it runs on any host |

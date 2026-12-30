@@ -104,7 +104,8 @@ Migrations are numbered up/down pairs (`00001_init`), run with `psql` from your 
 | `POST /api/register`, `POST /api/login`, `POST /api/logout` | a new account; sign in with phone or email and MPIN; end this session |
 | `POST /api/setup` | the admin account, with the one-time code from `db/apply.sh` |
 | `POST /api/mpin` | change the own MPIN (the old one is needed) |
-| `GET, POST /api/admin/users`, `PATCH /api/admin/users/<id>`, `POST /api/admin/users/<id>/mpin` | admin only: list and search, add, edit or block, make a new MPIN |
+| `GET /api/sessions`, `POST /api/sessions/<id>/end` | the own signed-in devices; sign one out |
+| `GET, POST /api/admin/users`, `GET, PATCH /api/admin/users/<id>`, `POST /api/admin/users/<id>/mpin` | admin only: figures, list, filter and search; add; one user with the ids of finished units (never notes or answers); edit or block; make a new MPIN |
 | `GET /api/me`, `PATCH /api/me` | the profile, its goal and target date |
 | `GET /api/sync?since=…` | everything changed since the last sync |
 | `POST /api/sync` | the device's changes |
@@ -115,7 +116,7 @@ Migrations are numbered up/down pairs (`00001_init`), run with `psql` from your 
 
 Every route except health, register, login, setup and vocab needs a session, sent as `Authorization: Bearer <token>`. A pull re-reads 2 minutes before `since`, so a row saved during the last pull is not missed; merging is safe to repeat.
 
-**In the app** (`web/core/sync.js`): each course's registry entry names the saved keys to sync (`sync.state`: one record per unit; `sync.events`: a list that only grows) and how to turn them into rows. Pages call `EH.sync.touched(key)` after saving. The home page shows who is signed in and the sync state, and has Export, Change MPIN and Sign out. `web/core/account.js` keeps the token and knows whose data is in the browser: signing out sends what is left and clears it, and data that could not be sent is set aside until that learner signs in again. A device's very first sync sends its units with time 0, so where both sides have a unit the online copy wins. Event ids are made from the event's content, so resending never duplicates. Settings (theme, filters) stay per device.
+**In the app** (`web/core/sync.js`): each course's registry entry names the saved keys to sync (`sync.state`: one record per unit; `sync.events`: a list that only grows) and how to turn them into rows. Pages call `EH.sync.touched(key)` after saving. The home page shows the sync state; `/account.html` has the name, MPIN, devices, Export and Sign out. `web/core/account.js` keeps the token and knows whose data is in the browser: signing out sends what is left and clears it, and data that could not be sent is set aside until that learner signs in again. A device's very first sync sends its units with time 0, so where both sides have a unit the online copy wins. Event ids are made from the event's content, so resending never duplicates. Settings (theme, filters) stay per device.
 
 **Study features (DSA, phase 4)** are computed on the device from synced data, so they work offline: spaced reviews (a solved problem returns after 1, 3, 7, 14, 30 days; five clean reviews = mastered; needing help restarts at 1 day), Today (reviews due, then new problems up to a daily goal; streak), Readiness (share of core problems held; weak spots = reviews needing help or overdue, or wrong technique in interview mode), and the mistake log (a note per problem). The solve and review log syncs as `attempts`, notes as `notes`.
 

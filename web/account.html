@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Your account · EagleHunt</title>
+<meta name="theme-color" content="#172033">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="core/icons/apple-touch-icon.png">
+<link rel="icon" type="image/png" sizes="32x32" href="core/icons/favicon-32.png">
+<link rel="stylesheet" href="core/fonts/fonts.css">
+<link rel="stylesheet" href="core/style.css">
+<link rel="stylesheet" href="core/pages.css">
+<style>
+.acc{max-width:620px;margin:0 auto;padding:24px 20px 60px;display:grid;gap:14px}
+.who{display:flex;align-items:center;gap:14px}.who h1{margin:0;font-size:27px;line-height:1.15;overflow-wrap:anywhere}
+.acc .card{margin:0}.rows h2{margin:12px 0 0;font-size:18px}
+.row form{display:grid;gap:12px;width:100%;padding:6px 0}
+.acts{display:flex;flex-wrap:wrap;gap:8px}.row form{flex:1 1 100%}
+</style>
+</head>
+<body>
+<header class="deck" data-page="account"></header>
+<main class="acc">
+  <div class="who"><span class="av big" id="face" aria-hidden="true"></span><div><h1 id="name"></h1><span class="muted" id="since"></span></div></div>
+  <section class="card rows" aria-label="Your details">
+    <div class="row"><div><span>Name</span><b id="nameRow"></b></div><button class="btn" type="button" id="nameOpen">Change</button></div>
+    <div class="row" id="nameBox" hidden><form id="nameForm"><label class="field">Name<input class="in" name="name" maxlength="60" autocomplete="name"></label><div class="acts"><button class="btn main">Save</button></div></form></div>
+    <div class="row"><div><span>Phone</span><b id="phone"></b></div></div>
+    <div class="row"><div><span>Email</span><b id="email"></b></div></div>
+    <div class="row"><div><span>MPIN</span><b>4 digits, protected</b></div><button class="btn" type="button" id="pinOpen">Change</button></div>
+    <div class="row" id="pinBox" hidden><form id="pinForm" novalidate>
+      <div class="field"><label for="old">Present MPIN</label><span class="pin" id="pinOld"><input id="old" type="password" inputmode="numeric" maxlength="4" autocomplete="current-password"></span></div>
+      <div class="field"><label for="new">New MPIN</label><span class="pin" id="pinNew"><input id="new" type="password" inputmode="numeric" maxlength="4" autocomplete="new-password"></span><small>Do not use 1111 or 1234. Your other devices are signed out.</small></div>
+      <div class="acts"><button class="btn main">Save the new MPIN</button></div></form></div>
+  </section>
+  <p class="say" id="msg" role="status"></p>
+  <section class="card rows"><h2>Signed-in devices</h2><div id="devices"><p class="muted">Loading…</p></div></section>
+  <section class="card rows" aria-label="Your study data"><div class="row"><div><span>Your study data</span><b id="saved"></b></div><button class="btn" type="button" id="syncNow">Save now</button><button class="btn" type="button" id="export">Export</button></div></section>
+  <button class="btn stop" type="button" id="signOut">Sign out</button>
+  <p class="muted" style="margin:0;font-size:15px">To change your phone or email, ask the admin.</p>
+</main>
+<script src="courses/registry.js"></script>
+<script src="core/account.js"></script>
+<script src="core/sync.js"></script>
+<script src="core/push.js"></script>
+<script src="core/shell.js"></script>
+<script>
+const $ = id => document.getElementById(id), S = EH.sync, A = EH.account, { esc, day, phone, initials, why, pin } = EH.shell;
+const ask = async (path, method = 'GET', body) => (await S.request(path, { method, body: body && JSON.stringify(body) })).json();
+const say = (t, good) => { $('msg').className = `say ${good ? 'good' : 'bad'}`; $('msg').textContent = t; };
+const fail = e => { if (e && e.code === 401) A.toSignIn(); else say(why(e)); };
+const old = pin($('pinOld'), () => $('new').focus()), fresh = pin($('pinNew'));
+const face = n => { $('name').textContent = $('nameRow').textContent = n; $('face').textContent = initials(n); };
+if (A.user()) face(A.user().name);
+const saved = st => { $('saved').textContent = { ok: 'Saved in your account', syncing: 'Saving…', idle: 'Ready to save' }[st.state] || `Not saved online: ${st.error || 'signed out'}`; };
+async function devices() {
+  const { sessions } = await ask('sessions');
+  $('devices').innerHTML = sessions.map(s => `<div class="row"><div><span>${s.current ? 'In use now' : `Last used ${esc(day(s.last_used))}`}</span><b>${s.current ? 'This device' : `Signed in ${esc(day(s.created_at))}`}</b></div>${s.current ? '' : `<button class="btn" type="button" data-end="${esc(s.id)}">Sign out</button>`}</div>`).join('');
+}
+$('devices').addEventListener('click', async e => { const b = e.target.closest('[data-end]'); if (!b) return; b.disabled = true; try { await ask(`sessions/${b.dataset.end}/end`, 'POST'); say('That device is signed out.', true); } catch (err) { fail(err); } devices().catch(fail); });
+$('nameOpen').addEventListener('click', () => { $('nameBox').hidden = !$('nameBox').hidden; const f = $('nameForm').elements.name; f.value = $('nameRow').textContent; if (!$('nameBox').hidden) f.focus(); });
+$('nameForm').addEventListener('submit', async e => { e.preventDefault(); try { const u = await ask('me', 'PATCH', { name: e.target.elements.name.value }); face(u.name); A.rename(u.name); EH.shell.bar(); $('nameBox').hidden = true; say('Name changed.', true); } catch (err) { fail(err); } });
+$('pinOpen').addEventListener('click', () => { $('pinBox').hidden = !$('pinBox').hidden; if (!$('pinBox').hidden) $('old').focus(); });
+$('pinForm').addEventListener('submit', async e => {
+  e.preventDefault(); if ($('old').value.length !== 4 || $('new').value.length !== 4) { say('Enter both MPINs, 4 digits each.'); return; }
+  try { await ask('mpin', 'POST', { old: $('old').value, mpin: $('new').value }); $('pinBox').hidden = true; say('MPIN changed. Your other devices must sign in again.', true); devices().catch(fail); } catch (err) { fail(err); }
+  old.clear(); fresh.clear();
+});
+$('syncNow').addEventListener('click', () => S.now());
+$('export').addEventListener('click', async e => { e.target.disabled = true; try { await S.exportData(); say('Exported: check your downloads.', true); } catch (err) { fail(err); } e.target.disabled = false; });
+$('signOut').addEventListener('click', e => { e.target.disabled = true; e.target.textContent = 'Saving and signing out…'; S.signOut(); });
+S.on(saved);
+S.ready.then(async () => {
+  if (!S.connected()) { A.toSignIn(); return; }
+  saved(S.status());
+  try { const u = await ask('me'); face(u.name); $('phone').textContent = phone(u.phone) || 'none'; $('email').textContent = u.email || 'none'; $('since').textContent = `Learner since ${day(u.created_at)}`; await devices(); } catch (err) { fail(err); }
+});
+if ('serviceWorker' in navigator) addEventListener('load', () => navigator.serviceWorker.register('sw.js').catch(() => {}));
+</script>
+</body>
+</html>

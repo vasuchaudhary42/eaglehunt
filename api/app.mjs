@@ -383,6 +383,9 @@ async function answer(request, { db, accessKey, push = null, ai = null }) {
     const { user, hash } = await accounts.whoIs(db, auth.startsWith('Bearer ') ? auth.slice(7) : ''), pid = user.id;
     if (path === '/api/logout' && m === 'POST') { await accounts.logout(db, hash); return json(200, { ok: true }); }
     if (path === '/api/mpin' && m === 'POST') return json(200, await accounts.changeMpin(db, accessKey, user, hash, await readBody(request)));
+    if (path === '/api/sessions' && m === 'GET') return json(200, { sessions: await accounts.listSessions(db, user, hash) });
+    const [, ses] = path.match(/^\/api\/sessions\/([0-9a-f]{16})\/end$/) || [];
+    if (ses && m === 'POST') return json(200, await accounts.endSession(db, user, ses));
     if (path === '/api/me' && m === 'GET') return json(200, user);
     if (path === '/api/me' && m === 'PATCH') return json(200, await patchMe(db, pid, await readBody(request)));
 
@@ -392,6 +395,7 @@ async function answer(request, { db, accessKey, push = null, ai = null }) {
       if (path === '/api/admin/users' && m === 'POST') return json(201, await accounts.addUser(db, accessKey, await readBody(request)));
       const [, id, mpin] = path.match(/^\/api\/admin\/users\/([0-9a-f-]{36})(\/mpin)?$/i) || [];
       if (id && UUID.test(id)) {
+        if (!mpin && m === 'GET') return json(200, await accounts.getUser(db, id.toLowerCase()));
         if (!mpin && m === 'PATCH') return json(200, await accounts.editUser(db, user, id.toLowerCase(), await readBody(request)));
         if (mpin && m === 'POST') return json(200, await accounts.resetMpin(db, accessKey, user, id.toLowerCase()));
       }

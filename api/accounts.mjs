@@ -81,7 +81,7 @@ async function perHour(db, secret, what, ip, max) {
 }
 
 // ---------- sessions ----------
-const USER_COLS = 'id, name, email, phone, role, target_date::text AS target_date, daily_goal, updated_at';
+const USER_COLS = 'id, name, email, phone, role, target_date::text AS target_date, daily_goal, created_at, updated_at';
 const COLS_P = USER_COLS.replace(/(^|, )(\w)/g, '$1p.$2');
 async function newSession(db, id) {
   const token = btoa(String.fromCharCode(...crypto.getRandomValues(new Uint8Array(32)))).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
@@ -170,20 +170,37 @@ export async function changeMpin(db, secret, me, hash, body) {
   return { ok: true };
 }
 
+// The devices that are signed in. The start of the token's fingerprint names one; the token itself cannot be made from it.
+export const listSessions = (db, me, hash) => db.query('SELECT left(token_hash, 16) AS id, created_at, last_used, token_hash = $2 AS current FROM sessions WHERE profile_id = $1 AND expires_at > now() ORDER BY token_hash = $2 DESC, last_used DESC LIMIT 50', [me.id, hash]);
+export async function endSession(db, me, id) {
+  const gone = await db.query('DELETE FROM sessions WHERE profile_id = $1 AND left(token_hash, 16) = $2 RETURNING 1 AS ok', [me.id, id]);
+  if (!gone.length) throw new HttpError(404, 'This device is already signed out.');
+  return { ok: true };
+}
+
 // ---------- for the admin ----------
 const LIST_COLS = 'p.id, p.name, p.phone, p.email, p.role, p.is_active, p.created_by, p.created_at, p.last_seen_at, p.is_owner, p.mpin_hash IS NOT NULL AS has_mpin';
 export async function listUsers(db, params) {
   const q = (params.get('q') || '').trim().slice(0, 100), page = Math.min(10_000, Math.max(0, Number.parseInt(params.get('page'), 10) || 0));
   const like = `%${q.replace(/[\\%_]/g, '\\$&')}%`, digits = q.replace(/\D/g, '');
-  const where = `($1 = '' OR p.name ILIKE $2 OR p.email ILIKE $2 OR ($3 <> '' AND p.phone LIKE '%' || $3 || '%'))`;
-  const [users, [{ total }]] = await Promise.all([
+  const show = { admin: "p.created_by = 'admin'", blocked: 'NOT p.is_active' }[params.get('show')] || 'true';
+  const where = `${show} AND ($1 = '' OR p.name ILIKE $2 OR p.email ILIKE $2 OR ($3 <> '' AND p.phone LIKE '%' || $3 || '%'))`;
+  const [users, [{ total }], [figures]] = await Promise.all([
     db.query(`SELECT ${LIST_COLS}, coalesce(u.n, 0)::int AS units_done FROM (SELECT * FROM profiles p WHERE ${where} ORDER BY p.created_at DESC, p.id LIMIT ${PAGE} OFFSET $4::int) p
       LEFT JOIN LATERAL (SELECT count(*) AS n FROM unit_progress WHERE profile_id = p.id AND status = 'solved') u ON true ORDER BY p.created_at DESC, p.id`, [q, like, digits, page * PAGE]),
     db.query(`SELECT count(*)::int AS total FROM profiles p WHERE ${where}`, [q, like, digits]),
+    db.query(`SELECT count(*)::int AS all, count(*) FILTER (WHERE created_at > now() - interval '7 days')::int AS new_week, count(*) FILTER (WHERE last_seen_at > now() - interval '7 days')::int AS seen_week,
+      count(*) FILTER (WHERE created_by = 'admin')::int AS by_admin, count(*) FILTER (WHERE NOT is_active)::int AS blocked FROM profiles`),
   ]);
-  return { users, total, page, per_page: PAGE };
+  return { users, total, page, per_page: PAGE, figures };
 }
 const one = async (db, id) => { const [u] = await db.query(`SELECT ${LIST_COLS} FROM profiles p WHERE p.id = $1`, [id]); if (!u) throw new HttpError(404, 'No such user.'); return u; };
+// One user with the ids of the finished units. Notes, answers and texts stay private: they are never read here.
+export async function getUser(db, id) {
+  const user = await one(db, id), done = {};
+  for (const r of await db.query("SELECT course, unit FROM unit_progress WHERE profile_id = $1 AND status = 'solved' ORDER BY course, unit LIMIT 5000", [id])) (done[r.course] = done[r.course] || []).push(r.unit);
+  return { user, done };
+}
 export async function addUser(db, secret, body) {
   const mpin = randomMpin();
   return { user: await one(db, await insertUser(db, secret, body, mpin, 'admin')), mpin };     // the only time the MPIN is shown
@@ -205,7 +222,7 @@ export async function editUser(db, me, id, body) {
   return { user: await one(db, id) };
 }
 export async function resetMpin(db, secret, me, id) {
-  if (id === me.id) throw bad('Change your own MPIN on the home page.');
+  if (id === me.id) throw bad('Change your own MPIN on your account page.');
   const user = await one(db, id), mpin = randomMpin();
   await db.query('UPDATE profiles SET mpin_hash = $2, mpin_set_at = now(), updated_at = now() WHERE id = $1', [id, await mpinHash(secret, id, mpin)]);
   await db.query('DELETE FROM sessions WHERE profile_id = $1', [id]);
