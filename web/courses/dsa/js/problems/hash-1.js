@@ -89,11 +89,11 @@ DSA.problem({
   ask: 'In an unsorted array, find the length of the longest run of numbers that follow each other, such as 1, 2, 3, 4. The numbers can be anywhere in the array. It must run in O(n) time.',
   signals: ['Consecutive values, but O(n) is demanded, so sorting is not allowed.', 'You only need to ask "is this number present?" many times.'],
   hints: ['A set answers "is x present?" in one step. Which questions would you ask it to follow a run?', 'Counting a run from every number repeats work. From which single number of a run is it enough to count?', 'Put all numbers in a set. For each x whose x − 1 is not in the set, count upward while the next number is in the set. Keep the longest count.'],
-  idea: 'Each run has exactly one start: the number whose smaller neighbour is missing. Counting only from starts walks every run once. All other numbers are dropped after one lookup, so the total work is O(n).',
+  idea: 'The longest run cannot grow, so the number just below its first value is missing. That makes its first value a start, and counting only from starts must find it. Each value belongs to the walk of only one start. A value that is not a start is dropped after one lookup, so the total work is O(n).',
   steps: ['Put every number into a set.', 'For each x in the set, skip it if x − 1 is also in the set.', 'Otherwise walk y upward from x while y + 1 is in the set.', 'The run length is y − x + 1. Keep the largest.'],
   key: 'Count only from the start of a run: a number whose smaller neighbour is missing.',
   recap: ['Put all numbers in a set: now "is it there?" is one step.', 'Find the starts: skip a number if the number just below it is in the set.', 'Count up from each start: keep going while the next number is in the set.', 'Keep the longest run: each run is walked only once, so the time is O(n).'],
-  cx: 'O(n) time: the loop tests each number once, and a run is walked only from its start. O(n) space for the set.',
+  cx: 'O(n) time: the loop tests each number once, and a run is walked only from its start. O(n) space: the set may hold every value.',
   traps: ['Leaving out the check for x − 1. Every number then walks its run again, which is O(n²) on one long run.', 'Looping over the array instead of the set. Many copies of one start then walk the same run many times.', 'Sorting first. It works but it is O(n log n), which the question forbids.'],
   follow: 'They may ask why two nested loops are still O(n). The inner loop runs only from starts, so each number is stepped on at most once in total.',
 });
@@ -123,9 +123,9 @@ DSA.problem({
   steps: ['Count each value with a map.', 'Make n + 1 empty buckets. Index c holds the values that appear c times.', 'Put every distinct value into its bucket.', 'Walk the buckets from index n down and collect values until there are k.'],
   key: 'A value cannot appear more than n times, so use the count as a place in an array.',
   recap: ['Count every value: use a map.', 'Make buckets by count: bucket 3 holds the values that appear 3 times.', 'Read from the highest bucket down: collect values until you have k.'],
-  cx: 'O(n) time: one pass to count and one walk over n buckets, no sorting. O(n) space for the map and the buckets.',
+  cx: 'O(n) time: one pass to count and one walk over n buckets, no sorting. O(n) space: there are n + 1 buckets, and the map holds at most n values.',
   traps: ['Making only n buckets. A value that fills the whole array needs index n.', 'Indexing buckets by value instead of by count. A value can be negative, and it says nothing about how often it appears.', 'Keeping one value per bucket. Two values can have the same count, so each bucket must be a list.'],
-  follow: 'The other standard answer also counts first, then keeps a min-heap with the k best counts: O(n log k). It needs no n + 1 buckets.',
+  follow: 'The other standard answer also counts first, then keeps a min-heap with the k best counts: O(n log k). It needs no n + 1 buckets. But when k is close to n, this is O(n log n) again, and the task asks for less.',
 });
 DSA.problem({
   num: 380, anim: 'rset',
@@ -252,8 +252,8 @@ DSA.problem({
   steps: ['If the lengths differ, return false.', 'Make an array of 26 zeroes.', 'Add 1 for each letter of s.', 'For each letter of t: if its count is 0, return false. Otherwise subtract 1.', 'Return true.'],
   key: 'Two words are anagrams when they use the same letters the same number of times.',
   recap: ['Compare the lengths: different lengths mean false at once.', 'Count the letters of the first word: 26 counters, one for each letter.', 'Spend them with the second word: take 1 away for each letter.', 'A counter is already 0: the letter is missing, so return false. Otherwise return true.'],
-  cx: 'O(n) time: one pass over each string. O(1) space: the array always has 26 places.',
-  traps: ['Leaving out the length check. Then "ab" and "a" pass, because no letter of the second string runs out.', 'Comparing sets of letters. "aab" and "abb" have the same letters but different counts.', 'Using the letter itself as an array index. The array has no place "a", so the counts become NaN and no test ever fails.'],
+  cx: 'O(n) time: one pass over each string of n letters. O(1) space: the array always has 26 places.',
+  traps: ['Leaving out the length check. Then "ab" and "a" pass, because no letter of the second string runs out.', 'Comparing sets of letters. "aab" and "abb" have the same letters but different counts.', 'Using the letter itself as the array index in both loops. The array has no place "a", so the counts become NaN. NaN is never equal to 0, so any two words of equal length give true.'],
   follow: 'For any Unicode text, use a Map from character to count in place of the array of 26. A letter that is not in the Map must count as 0. Sorting both strings and comparing also works in O(n log n).',
   fn: 'isAnagram',
   code: [
@@ -325,8 +325,8 @@ DSA.problem({
   key: 'Turn every row into a text key and count it. Then look up every column.',
   recap: ['Make a key for each row: join its values with commas.', 'Count the keys in a map: equal rows share one key.', 'Make a key for each column: read it from top to bottom, joined the same way.', 'Add the count of that key: it says how many rows are equal to this column.'],
   cx: 'O(n²) time: each cell is read twice, once in its row and once in its column. O(n²) space: the row keys together hold every cell.',
-  traps: ['Joining without a separator. The values 1, 11 and 11, 1 both become "111".', 'Storing true instead of a count. Two equal rows match one column twice.', 'Building column c from grid[c][r]. That reads row c again. The column is grid[r][c] with r going from top to bottom.'],
-  follow: 'Without string keys, they may ask for a trie of the rows: insert each row, then walk each column down the trie. Same O(n²) time.',
+  traps: ['Joining without a separator. The values 1, 11 and 11, 1 both become "111".', 'Storing true instead of a count. A column that equals two rows then adds 1, not 2.', 'Building column c from grid[c][r]. That reads row c again. The column is grid[r][c] with r going from top to bottom.'],
+  follow: 'Without string keys, they may ask for a trie of the rows. Insert each row, and count at its last node how many rows end there. Then walk each column down the trie and add that count, or 0 if the path breaks off. The time is still O(n²).',
   fn: 'equalPairs',
   code: [
     'function equalPairs(grid) {',
@@ -461,7 +461,7 @@ DSA.problem({
   key: 'Count the letters you have, then spend them on the note.',
   recap: ['Count the magazine letters: 26 counters.', 'Spend one for each letter of the note: take 1 away.', 'The counter is already 0: that letter ran out, so return false.', 'The whole note is written: return true.'],
   cx: 'O(m + n) time: one pass over the m letters of the magazine and one over the n letters of the note. O(1) space: the array always has 26 places.',
-  traps: ['Swapping the roles: counting the note and spending with the magazine. Any extra magazine letter then finds an empty bucket and wrongly returns false.', 'Checking only that each letter of the note exists in the magazine. "aa" needs two copies of a.', 'Adding a length check like in Valid Anagram. Here the magazine may be longer.'],
+  traps: ['Swapping the roles: counting the note and spending with the magazine. The note "a" and the magazine "ab" then give false, because the extra b finds an empty bucket.', 'Checking only that each letter of the note exists in the magazine. "aa" needs two copies of a.', 'Adding a length check like in Valid Anagram. Here the magazine may be longer.'],
   follow: 'It is Valid Anagram (242) with one change: the stock may have letters left at the end. With words in place of letters, use a Map from word to count, and treat a missing word as 0.',
   fn: 'canConstruct',
   code: [

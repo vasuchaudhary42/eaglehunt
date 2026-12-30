@@ -32,7 +32,7 @@ DSA.problem({
   recap: ['Make k small: use the remainder of k divided by n, because n steps change nothing.', 'Reverse the whole array: the last k values are now in front, but backwards.', 'Reverse the first k values: their order is right again.', 'Reverse the rest: its order is right again too.'],
   cx: 'O(n) time: every value is moved at most twice. O(1) extra space: each swap works inside the same array.',
   traps: ['Forgetting k % n: k can be larger than the array, and then the reversal runs past its end.', 'Reversing the whole array last instead of first. That rotates to the left: [1, 2, 3, 4, 5] with k = 2 becomes [3, 4, 5, 1, 2].'],
-  follow: 'They may ask for a second way: copy into a new array at index (i + k) % n. It is easier but uses O(n) space.',
+  follow: 'They may ask for a second way: write each value into a new array at index (i + k) % n, then copy that array back into nums. It is easier but uses O(n) space.',
 });
 DSA.problem({
   num: 54, anim: 'spiral',
@@ -118,7 +118,7 @@ DSA.problem({
   key: 'Let different values cancel each other. The majority has too many copies to be cancelled.',
   recap: ['Keep one candidate and a count: start with a count of 0.', 'Count is 0: the current value becomes the new candidate.', 'Same value adds 1, a different value takes 1 away: this is the cancelling.', 'Return the candidate: it is the one that survives.'],
   cx: 'O(n) time: one pass over the array. O(1) space: only one candidate and one count.',
-  traps: ['If a majority is not guaranteed, you must count the candidate in a second pass.', 'Changing the candidate only when the count is below 0. At 0, no copy of the old candidate is left, so the next value must take over. With this bug, [2] returns null.'],
+  traps: ['Leaving out the second pass when a majority is not promised. For [1, 2] the code returns 1, but 1 does not fill more than half.', 'Changing the candidate only when the count is below 0. At 0, no copy of the old candidate is left, so the next value must take over. With this bug, [2] returns null.'],
   follow: 'Majority Element II (more than n/3 times) keeps two candidates and two counts, then checks both.',
 });
 DSA.problem({
@@ -369,7 +369,7 @@ DSA.problem({
   steps: ['For each start i where needle still fits:', 'Count how many letters match from i, stopping at the first difference.', 'If the count equals the length of needle, return i.', 'If no start works, return −1.'],
   key: 'Try every start from left to right. The first full match wins.',
   recap: ['Pick a start: only places where the whole needle still fits.', 'Compare letter by letter: stop at the first wrong letter and try the next start.', 'All letters match: return this start.', 'No start works: return −1.'],
-  cx: 'O(n × m) time in the worst case: about n starts, and each one may compare m letters. O(1) space: two counters. n and m are the two lengths.',
+  cx: 'O(n × m) time in the worst case: about n starts, and each one may compare m letters. Here n is the length of haystack and m the length of needle. O(1) space: two counters.',
   traps: ['Reading on after a mismatch without going back to the next start: a match that begins inside the letters just read is missed. For "aab" in "aaab" that gives −1 instead of 1.', 'Leaving out j < needle.length in the inner loop. When both strings end together, both sides are undefined and so they are equal. JavaScript then loops forever.', 'Returning the first index where only the first letter matches. For "issip" in "mississippi" that gives 1 instead of 4.'],
   follow: 'For O(n + m), they expect the name KMP: a table tells how far to shift needle after a mismatch, so the code never goes back in haystack.',
   fn: 'strStr',
@@ -429,7 +429,7 @@ DSA.problem({
   key: 'Start from the end: the last word is the first word you meet.',
   recap: ['Skip the spaces at the end: move left until you find a letter.', 'Count letters: keep moving left until a space or the start of the text.'],
   cx: 'O(n) time in the worst case: i only moves left. O(1) space: one position and one count.',
-  traps: ['Starting the count at the last character when the string ends with spaces gives 0.', 'Leaving out i >= 0 in the second loop. With a one-word text, s[−1] is never a space, so JavaScript loops forever.'],
+  traps: ['Starting the count at the last character when the string ends with spaces gives 0.', 'Leaving out i >= 0 in the second loop. In a text like "a", no space stands before the word. s[−1] is undefined, which is not a space, so JavaScript loops forever.'],
   follow: 'Using trim, then split, and taking the last piece also works. Without trim, spaces at the end make the last piece empty. Say why the scan from the right is cheaper: split builds an array of all words.',
   fn: 'lengthOfLastWord',
   code: [

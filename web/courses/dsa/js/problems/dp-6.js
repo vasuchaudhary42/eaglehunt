@@ -187,7 +187,7 @@ DSA.problem({
   key: 'For each job: skip it, or take it and add the best that is over when it starts.',
   recap: ['Sort the jobs: by end time.', 'Skip the job: the best stays the same as before.', 'Take the job: binary search how many jobs are over when it starts. Add their best profit.', 'Keep the larger one: the last result is the answer.'],
   cx: 'O(n log n) time: one sort, then one binary search of O(log n) per job. O(n) space: the sorted jobs and dp.',
-  traps: ['Searching for jobs that end strictly before the start. A job that ends at 3 fits in front of a job that starts at 3.', 'Sorting the three input arrays one by one. Build triples first, or each job loses its own profit.', 'Looking back with a plain loop to find the last job that fits. That is O(n²) and too slow for 50,000 jobs.'],
+  traps: ['Searching for jobs that end strictly before the start. A job that ends at 3 fits in front of a job that starts at 3.', 'Sorting the three input arrays one by one. Build triples first, or each job loses its own profit.', 'Looking back with a plain loop to find the last job that fits. When 50,000 jobs all overlap, that takes over a billion steps. Binary search needs under a million.'],
   follow: 'A second well-known version sorts by start time and keeps a heap of plans, ordered by the end of their last job. If every profit is 1, you only need as many jobs as possible. Then greedy by end time is enough, as in 435.',
   fn: 'jobScheduling',
   code: [
@@ -231,8 +231,8 @@ DSA.problem({
       s(8, `Job #${i - 1} runs ${start}–${end} and pays ${gain}. ${i === 1 ? 'No job comes before it, so lo = hi = 0 and there is nothing to search.' : `${i === 2 ? 'Only job #0 comes before it. Does it end' : `Search jobs #0 to #${i - 2}: how many end`} at or before ${start}? lo = 0, hi = ${hi}.`}`, show(i, lo, hi, -1), [['i', i], ['start', start], ['gain', gain], ['lo', lo], ['hi', hi]]);
       while (lo < hi) {
         const mid = (lo + hi) >> 1, e = jobs[mid][1];
-        if (e <= start) { lo = mid + 1; s(11, `mid = ${mid}. Job #${mid} ends at ${e}, not after ${start}, so it fits in front of job #${i - 1}, and so does every job before it. lo = ${lo}.`, show(i, lo, hi, mid), [['i', i], ['start', start], ['mid', mid], ['lo', lo], ['hi', hi]]); }
-        else { hi = mid; s(12, `mid = ${mid}. Job #${mid} ends at ${e}, after ${start}, so it overlaps with job #${i - 1}. The jobs after #${mid} do not end earlier, so they do not fit in front either. hi = ${hi}.`, show(i, lo, hi, mid), [['i', i], ['start', start], ['mid', mid], ['lo', lo], ['hi', hi]]); }
+        if (e <= start) { lo = mid + 1; s(11, `mid = ${mid}. Job #${mid} ends at ${e}, not after ${start}, so it fits in front of job #${i - 1}${mid ? ', and so does every job before it' : ''}. lo = ${lo}.`, show(i, lo, hi, mid), [['i', i], ['start', start], ['mid', mid], ['lo', lo], ['hi', hi]]); }
+        else { hi = mid; s(12, `mid = ${mid}. Job #${mid} ends at ${e}, after ${start}, so it overlaps with job #${i - 1}.${mid < i - 2 ? ` The jobs after #${mid} do not end earlier, so they do not fit in front either.` : ''} hi = ${hi}.`, show(i, lo, hi, mid), [['i', i], ['start', start], ['mid', mid], ['lo', lo], ['hi', hi]]); }
       }
       const skip = dp[i - 1], take = dp[lo] + gain; dp[i] = Math.max(skip, take); filled = i;
       const ask = i > 1 && asks++ < 5 ? { ask: { q: `Job #${i - 1} pays ${gain}. The search is over: ${lo === 1 ? '1 earlier job ends' : lo + ' earlier jobs end'} in time. dp so far is ${dp.slice(0, i).join(', ')}. What is dp[${i}]?`, right: String(dp[i]), wrong: others(dp[i], [skip + gain, Math.min(skip, take), skip + take], String(dp[i] + 1)) } } : {};
@@ -306,7 +306,9 @@ DSA.problem({
         const got = r - l - 1, pal = str.slice(l + 1, r);
         const where = even ? `Centre in the gap between index ${i} and ${i + 1}` : `Centre on "${str[i]}" at index ${i}`;
         const why = l < 0 ? 'l left the string' : r >= n ? 'r left the string' : `"${str[l]}" at index ${l} is not "${str[r]}" at index ${r}`;
-        const ask = asks++ < 8 ? { ask: { q: `${where}. How long is the palindrome that grows from it?`, right: String(got), wrong: [String(got + 2), String(got >= 2 ? got - 2 : got + 4)] } } : {};
+        // Index 0 has nothing on its left, so ask at a centre that can grow; at the last one if there was none.
+        const ask = (i > 0 && (n < 4 || got > len)) || (!asks && i === n - 1 && !even) ? { ask: { q: `${where}. How long is the palindrome that grows from it?`, right: String(got), wrong: [String(got + 2), String(got >= 2 ? got - 2 : got + 4)] } } : {};
+        if (ask.ask) asks++;
         s(4, `${where}. ${got ? `Grew to "${pal}", length ${got}. Stopped: ${why}.` : `Stopped at once: ${why}.`}${got > len ? '' : ` Not longer than len = ${len}.`}`, show(l + 1, r - 1, l, r), [['l', l], ['r', r], ['r − l − 1', got], ['len', len]], ask);
         if (got > len) { const old = len; start = l + 1; len = got; s(5, `${got} is more than ${old}, so "${pal}" is the new best: start = ${start}, len = ${len}.`, show(1, 0, l, r), [['start', start], ['len', len]]); }
       }
@@ -369,14 +371,16 @@ DSA.problem({
     const show = (lo, hi, l, r, c) => [A('s', str.split(''), { cls: x => (x >= lo && x <= hi ? c : ''), ptrs: (l === r ? [{ n: 'l, r', i: l, c: 'p1' }] : [{ n: 'l', i: l, c: 'p1' }, { n: 'r', i: r, c: 'p2' }]).filter(p => p.i >= 0 && p.i < n) })];
     s(2, `count = 0. There are 2 × ${n} − 1 = ${2 * n - 1} centre${n === 1 ? '' : 's'}: each letter, and each gap between two letters.`, show(1, 0, -1, -1, ''), [['count', count]]);
     for (let c = 0; c < 2 * n - 1; c++) {
-      let l = Math.floor(c / 2), r = l + (c % 2);
-      s(4, c % 2 ? `Centre ${c} is odd: the gap between index ${l} and ${r}. l = ${l}, r = ${r}.` : `Centre ${c} is even: the letter "${str[l]}" at index ${l}. l = r = ${l}.`, show(l, r, l, r, 'on'), [['c', c], ['l', l], ['r', r], ['count', count]]);
+      let l = Math.floor(c / 2), r = l + (c % 2), adds = 0;
+      while (l - adds >= 0 && r + adds < n && str[l - adds] === str[r + adds]) adds++;
+      const ask = c % 2 && (adds || (!asks && c === 2 * n - 3)) ? { ask: { q: `Centre ${c} is the gap between index ${l} and ${r}. How many palindromes does it add to count?`, right: String(adds), wrong: [String(adds + 1), String(adds ? adds - 1 : 2)] } } : {};
+      if (ask.ask) asks++;
+      s(4, c % 2 ? `Centre ${c} is odd: the gap between index ${l} and ${r}. l = ${l}, r = ${r}.` : `Centre ${c} is even: the letter "${str[l]}" at index ${l}. l = r = ${l}.`, show(l, r, l, r, 'on'), [['c', c], ['l', l], ['r', r], ['count', count]], ask);
       while (true) {
         const inside = l >= 0 && r < n, ok = inside && str[l] === str[r];
-        const ask = inside && l !== r && asks++ < 6 ? { ask: { q: `l is on "${str[l]}" at index ${l} and r is on "${str[r]}" at index ${r}. What happens?`, right: ok ? 'Equal: count one more palindrome' : 'Not equal: this centre is finished', wrong: [ok ? 'Not equal: this centre is finished' : 'Equal: count one more palindrome'] } } : {};
-        if (!ok) { s(5, `${l < 0 ? 'l left the string' : r >= n ? 'r left the string' : `"${str[l]}" at index ${l} is not "${str[r]}" at index ${r}`}, so centre ${c} is finished.`, show(l + 1, r - 1, l, r, 'pre'), [['c', c], ['l', l], ['r', r], ['count', count]], ask); break; }
+        if (!ok) { s(5, `${l < 0 ? 'l left the string' : r >= n ? 'r left the string' : `"${str[l]}" at index ${l} is not "${str[r]}" at index ${r}`}, so centre ${c} is finished.`, show(l + 1, r - 1, l, r, 'pre'), [['c', c], ['l', l], ['r', r], ['count', count]]); break; }
         count++; const lo = l, hi = r; l--; r++;
-        s(7, `${lo === hi ? `One letter, "${str[lo]}",` : `"${str[lo]}" at index ${lo} equals "${str[hi]}" at index ${hi}, so "${str.slice(lo, hi + 1)}"`} is a palindrome: count = ${count}. Then l and r move outwards to ${l} and ${r}.`, show(lo, hi, l, r, 'hit'), [['c', c], ['l', l], ['r', r], ['count', count]], ask);
+        s(7, `${lo === hi ? `One letter, "${str[lo]}",` : `"${str[lo]}" at index ${lo} equals "${str[hi]}" at index ${hi}, so "${str.slice(lo, hi + 1)}"`} is a palindrome: count = ${count}. Then l and r move outwards to ${l} and ${r}.`, show(lo, hi, l, r, 'hit'), [['c', c], ['l', l], ['r', r], ['count', count]]);
       }
     }
     s(10, `${n === 1 ? 'The only centre is' : `All ${2 * n - 1} centres are`} done. ${plural(count, 'piece')} of the string ${count === 1 ? 'is a palindrome' : 'are palindromes'}, so return ${count}.`, show(1, 0, -1, -1, ''), [['count', count]], Object.assign({ end: true }, asks ? {} : { ask: { q: 'No two neighbouring letters were ever compared. What is returned?', right: String(count), wrong: [String(count + 1), String(count - 1)] } }));

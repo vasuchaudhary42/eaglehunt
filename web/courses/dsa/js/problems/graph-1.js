@@ -34,7 +34,7 @@ DSA.problem({
   key: 'Each time you find new land, visit its whole island. Count how often you start.',
   recap: ['Look at every cell: skip water and land you already visited.', 'New land: count one island.', 'Visit the whole island: go to all land neighbours and mark them.', 'Continue the scan: the marked island is never counted again.'],
   cx: 'O(rows × columns) time: each cell is scanned once and pushed at most once. O(rows × columns) space for the marks and the stack.',
-  traps: ['Marking a cell when it is popped, not when it is pushed. The count stays right, but several neighbours push the same cell. With a queue it gets much worse: a 10 × 10 block of land makes over 180,000 pushes, not 100.', 'Counting diagonal neighbours. Only up, down, left and right join two land cells.', 'Reading the cell before checking the bounds. Above the first row there is no row to read from, so the code stops with an error.'],
+  traps: ['Marking a cell when it is popped, not when it is pushed. The count stays right, but several neighbours push the same cell. A queue without a second check at the pop is much worse. A 10 × 10 block of land then makes over 180,000 pushes, not 100.', 'Counting diagonal neighbours. Only up, down, left and right join two land cells.', 'Reading the cell before checking the bounds. Above the first row there is no row to read from, so the code stops with an error.'],
   follow: 'A recursive DFS is shorter, but a large island can overflow the call stack. BFS with a queue works the same way. If land is added over time, use union-find (305).',
 });
 
@@ -263,7 +263,7 @@ DSA.problem({
     text: [
       'You get a grid in which 1 is land and 0 is water.',
       ['Two land cells are joined when they touch side by side: left, right, up or down. Touching at a corner does not join them.', 'An island is a group of joined land cells, as large as possible. Everything outside the grid is water.', 'The area of an island is the number of its cells.'],
-      'Return the area of the largest island. If the grid has no land, return 0.',
+      'Return the area of the largest island. If the grid has no land, return 0. You may change the given grid.',
     ],
     input: [['grid', 'number[][]', 'the map, one inner array per row; 1 is land and 0 is water']],
     output: ['number', 'the number of cells of the largest island'],
@@ -278,7 +278,7 @@ DSA.problem({
   ask: 'A grid holds 1 for land and 0 for water. Land cells that touch side by side form one island. Return the number of cells in the largest island, or 0 if there is no land.',
   signals: ['Groups of joined cells in a grid, and you need a number per group.', 'The search itself can return the size of the group it visits.'],
   hints: ['You know how to count islands. What else must the search report for each island?', 'Let the search return a number: 1 for the cell it stands on, plus what the searches from its four neighbours return.', 'Scan the grid. On a land cell, run a DFS that sets the cell to 0 and returns 1 plus the areas of its four neighbours. Keep the largest result.'],
-  idea: 'The DFS visits every cell of one island exactly once, because it sinks each cell before moving on. Each call adds 1 for its own cell, so the sum is the area. Every island is measured once, and the largest sum is the answer.',
+  idea: 'The DFS goes on to every land neighbour, so it reaches the whole island. It sinks each cell before moving on, so it counts no cell twice. Each call adds 1 for its own cell, so the sum is the area. Every island is measured once, and the largest sum is the answer.',
   steps: ['Write area(r, c): outside the grid or on water it returns 0.', 'Otherwise set the cell to 0, so it is never counted again.', 'Return 1 plus the areas from the four neighbours.', 'Scan the grid. On every land cell, call area and keep the largest result in best.', 'Return best.'],
   key: 'Visit each island once and count its cells.',
   recap: ['Look at every cell: start only on land.', 'Count the cell and turn it into water: then it is never counted twice.', 'Add the four neighbours: each returns the size of its part.', 'Keep the largest island: that is the answer.'],
@@ -374,12 +374,12 @@ DSA.problem({
   ask: 'Change beginWord into endWord. Each move changes one letter, and every new word must be in the word list. Return the number of words in the shortest chain, counting both ends, or 0 if no chain exists.',
   signals: ['The fewest moves from a start state to a goal state.', 'Every move costs the same, so the states form a graph without weights.'],
   hints: ['Think of every word as a point. Two words are joined when they differ in one letter. What does the question ask for in that picture?', 'It asks for the shortest path, and all moves cost the same. A search that goes level by level finds the nearest words first.', 'Run BFS from beginWord. For each word, try every letter at every position and keep the results that are still in the set. Remove a word from the set when you first reach it.'],
-  idea: 'BFS reaches words in order of distance: first all words one move away, then two moves, and so on. So the first time it meets endWord, no shorter chain exists. Removing a word when it is first reached is safe, because a later visit could only be longer.',
+  idea: 'BFS reaches words in order of distance: first all words one move away, then two moves, and so on. So the first time it meets endWord, no shorter chain exists. Removing a word when it is first reached is safe, because a later visit can never be shorter.',
   steps: ['Put the word list into a set. If endWord is not in it, return 0.', 'Start a queue with beginWord and set steps = 1.', 'For each word in the queue: if it is endWord, return steps.', 'Build every word that differs in one letter. If it is in the set, remove it and add it to the next level.', 'When the level is done, the next level becomes the queue and steps grows by 1.', 'If the queue runs empty, return 0.'],
   key: 'Each word is a node, and changing one letter is a step. Go level by level.',
   recap: ['Put all words in a set: the end word must be in it, otherwise return 0.', 'Start with the first word: step 1.', 'Change each letter to all 26 letters: a word in the set joins the next level. Remove it from the set.', 'End word is reached: return the number of steps. No level left: return 0.'],
   cx: 'O(n × L² × 26) time: each of the n words of length L has L × 26 candidates, and building one costs O(L). O(n × L) space: the set and the queues hold at most n words, each with L letters.',
-  traps: ['Returning the number of moves. The answer counts words, so it starts at 1.', 'Marking a word as used when it leaves the queue, not when it enters. The answer stays right, but the same word enters the queue many times. One test with 5000 words made over 55,000 entries.', 'Comparing every pair of words to build the graph. With 5000 words that is about 12.5 million comparisons. Trying 26 letters per position needs only 650,000 tries for words of 5 letters.', 'Forgetting that endWord must be in the list, while beginWord need not be.'],
+  traps: ['Returning the number of moves. The answer counts words, so it starts at 1.', 'Marking a word as used when it leaves the queue, not when it enters. The answer stays right, but the same word enters the queue many times. Take all 4096 words of 4 letters from a to h. The way from aaaa to hhhh then makes over 55,000 entries.', 'Never removing a reached word from the set. The same words then come back on every level. From hit to cog with the list hot, cog there is no chain. The queue then grows until the memory is full.', 'Forgetting that endWord must be in the list, while beginWord need not be.'],
   follow: 'Bidirectional BFS searches from both ends and always grows the smaller side. It usually visits far fewer words. Word Ladder II (126) asks for all shortest chains: keep the parents of each word per level.',
   fn: 'ladderLength',
   code: [
@@ -498,7 +498,7 @@ DSA.problem({
   key: 'Start from all gates at once. The first distance a room gets is its shortest.',
   recap: ['Put every gate in the queue: with distance 0.', 'Look at the four neighbours: only rooms that have no distance yet.', 'Write the distance: one more than the current cell. Then add the room to the queue.', 'Queue is empty: every reachable room is filled.'],
   cx: 'O(rows × columns) time: every cell enters the queue at most once and looks at four neighbours. O(rows × columns) space: the queue can hold a large part of the grid.',
-  traps: ['One BFS per gate, or one per room. That costs O((rows × columns)²). With one gate in a corner of a 250 × 250 grid, a BFS per room takes almost 3 billion steps.', 'Adding a room to the queue without writing its distance at once. Several neighbours then add the same room, and the copies multiply on every level. One gate in a corner of an open 10 × 10 grid gives over 180,000 entries, not 100.', 'Putting the empty rooms into the queue at the start too. They hold no distance yet, so 2147483647 + 1 is written into their neighbours.'],
+  traps: ['One BFS per gate, or one per room. That costs O((rows × columns)²). With one gate in a corner of a 250 × 250 grid, a BFS per room takes almost 3 billion steps.', 'Adding a room to the queue without writing its distance at once. Several neighbours then add the same room. Without a second check when a room leaves the queue, the copies multiply on every level. One gate in a corner of an open 10 × 10 grid then gives over 180,000 entries, not 100.', 'Putting the empty rooms into the queue at the start too. They hold no distance yet, so 2147483647 + 1 is written into their neighbours.'],
   follow: 'The real function gets the grid, returns nothing and changes the grid. This page returns the grid so it can be checked. The same many-source BFS solves 994 Rotting Oranges and 542 01 Matrix.',
   fn: 'wallsAndGates',
   code: [

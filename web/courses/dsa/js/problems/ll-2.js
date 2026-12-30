@@ -29,7 +29,7 @@ DSA.problem({
   },
   ask: 'Remove the n-th node counted from the end of a linked list and return the head. Try to do it in one pass, without counting the length first.',
   signals: ['A position is given from the end, but a singly linked list can only be walked from the front.', 'They ask for one pass, so you cannot measure the length first.'],
-  hints: ['You cannot walk backwards. Could a second pointer, started earlier, tell you how far the end is?', 'Keep two pointers a fixed distance apart. When the front one leaves the list, the back one is that distance from the end.', 'Start both on a dummy node. Move fast n + 1 nodes ahead. Move both until fast is null. Now slow is just before the target, so skip over it.'],
+  hints: ['You cannot walk backwards, and you do not know the length. While you walk forward, how could you notice that a node is the n-th from the end?', 'Keep two pointers a fixed distance apart. When the front one leaves the list, the back one is that distance from the end.', 'Start both on a dummy node. Move fast n + 1 nodes ahead. Move both until fast is null. Now slow is just before the target, so skip over it.'],
   idea: 'The gap between the two pointers never changes while both move. When fast has left the list, slow is exactly n + 1 nodes from the end. That is the node in front of the target, and it owns the link that must change.',
   steps: ['Put a dummy node in front of the head. Start fast and slow on it.', 'Move fast forward n + 1 times.', 'Move fast and slow together until fast is null.', 'Set slow.next = slow.next.next to skip the target.', 'Return dummy.next.'],
   key: 'Keep two pointers n + 1 nodes apart. When the front one falls off, the back one stands before the target.',
@@ -291,7 +291,7 @@ DSA.problem({
       s(6, `slow moves one node to index ${slow}. fast moves two nodes: ${fast === -1 ? 'it runs off the end and is null' : `to index ${fast}`}.`, show(), vars());
     }
     const mid = nx[slow];
-    const ask = { q: `fast cannot take two more steps, so the loop stops with slow on index ${slow}. Which node will the next line remove?`, right: `Index ${mid}: node ${vals[mid]}`, wrong: others(`Index ${mid}: node ${vals[mid]}`, [`Index ${slow}: node ${vals[slow]}`, mid + 1 < n ? `Index ${mid + 1}: node ${vals[mid + 1]}` : 'No node: slow is the last one', `Index 0: node ${vals[0]}`]) };
+    const ask = { q: `fast cannot take two more steps, so the loop stops with slow on index ${slow}. Which node does the code remove now?`, right: `Index ${mid}: node ${vals[mid]}`, wrong: others(`Index ${mid}: node ${vals[mid]}`, [`Index ${slow}: node ${vals[slow]}`, mid + 1 < n ? `Index ${mid + 1}: node ${vals[mid + 1]}` : 'No node: slow is the last one', `Index 0: node ${vals[0]}`]) };
     s(4, fast === -1 ? `fast is null, so the loop stops. slow is on index ${slow}, one node before the middle at index ${mid}.` : `fast is on the last node, so fast.next is null and the loop stops. slow is on index ${slow}, one node before the middle at index ${mid}.`, show(), vars(), { ask });
     nx[slow] = nx[mid]; gone = mid;
     // The chain panel draws a first node that points at null as a reversed list, so two nodes get their own drawing.
@@ -324,7 +324,7 @@ DSA.problem({
   ask: 'Decide whether a linked list has a cycle. A cycle exists when following next pointers brings you back to a node you have already visited. Return true or false.',
   signals: ['Following next pointers may never end.', 'They want O(1) extra space, so you cannot store the visited nodes.'],
   hints: ['A set of visited nodes solves it in O(n) space. What could show a loop without remembering anything?', 'Think of two runners on a round track. The faster one passes the slower one again and again. On a straight road it never happens.', 'Move slow one node and fast two nodes per step. If they ever stand on the same node, a cycle exists. If fast reaches null, it does not.'],
-  idea: 'Without a cycle, fast reaches the end and the loop stops. In a cycle, count the steps that fast needs to reach slow. In every move, slow adds one and fast takes away two, so this distance falls by exactly one. It cannot skip zero, so they must meet and fast never jumps over slow.',
+  idea: 'Without a cycle, fast stays ahead of slow and reaches the end, so the loop stops. With a cycle, both end up inside it. From then on, count the steps that fast needs to reach slow. In every move, slow adds one and fast takes away two, so this distance falls by exactly one. It cannot skip zero, so they must meet and fast never jumps over slow.',
   steps: ['Start slow and fast on the head.', 'While fast and fast.next exist: move slow one node and fast two nodes.', 'If slow and fast are the same node, return true.', 'If the loop ends, fast found the end of the list: return false.'],
   key: 'In a loop, the fast runner always catches the slow one.',
   recap: ['Start both at the head: slow takes one step, fast takes two.', 'They stand on the same node: there is a cycle, so return true.', 'Fast reaches the end: there is no cycle, so return false.'],

@@ -27,7 +27,7 @@ DSA.think(79, [
 ]);
 DSA.think(131, [
   { at: 0, q: 'Forget palindromes for a moment. In how many ways can a string of n letters be cut into pieces?', right: '2ⁿ⁻¹, because each gap is cut or not', wrong: ['n, because the first piece has n possible lengths', 'n², because a piece has a start and an end'], why: 'For "aaaa" all 8 ways are correct answers. So the output alone can be exponential, and no method avoids that.' },
-  { at: 10, q: 'Suppose s = "aba". After the piece "a", the code tests "ab", and the test fails. What may be thrown away?', right: 'Only this end index', wrong: ['This end and all longer pieces', 'This end and the piece "a" before it'], why: '"ab" fails, but "aba" passes. In combination sum a failed candidate stops the loop, because sorted numbers only get bigger. Here nothing like that is true.' },
+  { at: 10, q: 'Suppose s = "aba". All cuts that begin with the piece "a" are done. Now the code tests "ab" as the first piece, and the test fails. What may be thrown away?', right: 'Only this end index', wrong: ['This end and all longer pieces', 'This end and the answers that begin with "a"'], why: '"ab" fails, but "aba" passes. In combination sum a failed candidate stops the loop, because sorted numbers only get bigger. Here nothing like that is true.' },
   { at: 'end', q: 'The loop begins at end = start + 1. What does "aab" return?', right: '[]', wrong: ['[["aa", "b"]]', '[["aa"]]'], why: 'Pieces of one letter are now never tried, and the b can only stand alone. One letter is always a palindrome, so the right code always finds an answer.', proof: { swap: ['let end = start;', 'let end = start + 1;'], run: f => f('aab'), gives: [] } },
 ]);
 })();

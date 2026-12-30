@@ -58,7 +58,7 @@ DSA.lesson(875, {
     { name: 'Take the middle', lines: [3, 4], what: 'While more than one speed is left, take the one in the middle.', why: 'Whatever the test says, about half of the speeds will go.' },
     { name: 'Move one border', lines: [5, 6], what: 'If mid works, it becomes the new hi. If it is too slow, lo goes to the speed after it.', why: 'A speed that works may be the answer, so we keep it. A speed that failed is never the answer.' },
     { name: 'Answer', lines: [8, 8], what: 'Return the only speed that is left.', why: 'All slower speeds have failed, and this one is known to work.' },
-    { name: 'Test one speed', lines: [10, 12], what: 'Add up the hours of all piles, each one rounded up.', why: 'This is the only part that knows about bananas. Other problems of this kind change only this test.' },
+    { name: 'Test one speed', lines: [10, 12], what: 'Add up the hours of all piles, each one rounded up.', why: 'This is the only part that knows about bananas. Other problems of this kind change this test and the range of the search.' },
   ],
   build: {
     gaps: [

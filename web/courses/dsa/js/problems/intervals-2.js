@@ -185,7 +185,7 @@ DSA.problem({
   steps: ['Set i = 0 and j = 0.', 'Compute lo, the larger of the two starts, and hi, the smaller of the two ends.', 'If lo ≤ hi, add [lo, hi] to the answer.', 'Move i if the first interval ends earlier. Otherwise move j.', 'Stop when one list is used up.'],
   key: 'The shared part goes from the later start to the earlier end.',
   recap: ['Put one pointer on each list: at the first interval.', 'Compute the shared part: larger start to smaller end. Save it if it is not empty.', 'Move the pointer of the interval that ends first: it cannot meet anything else.', 'One list ends: stop.'],
-  cx: 'O(n + m) time for lists of length n and m, because every step drops one interval. O(1) extra space besides the answer.',
+  cx: 'O(n + m) time for lists of length n and m, because every step drops one interval. O(1) extra space besides the answer: only two pointers and one shared part are kept.',
   traps: ['Moving the pointer of the interval that starts first. The one that ends later may still overlap the next interval of the other list.', 'Using lo < hi. The intervals are closed, so a single shared point such as [5, 5] is a valid answer.', 'Moving both pointers after an overlap. One long interval can overlap several short ones.'],
   follow: 'For the union of the two lists, merge them by start as in merge sort, then join overlapping neighbours as in Merge Intervals (56).',
   fn: 'intervalIntersection',
