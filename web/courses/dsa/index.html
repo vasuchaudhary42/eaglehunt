@@ -15,25 +15,32 @@
 <title>DSA · EagleHunt</title>
 <link rel="stylesheet" href="../../core/fonts/fonts.css">
 <link rel="stylesheet" href="../../core/style.css">
+<link rel="stylesheet" href="css/shell.css">
 </head>
 <body>
-<header class="bar many"><div class="bar-in">
-  <a class="brand" href="../../index.html" title="All courses">EagleHunt</a><a class="chip" href="#home">DSA</a>
-  <span class="sp"></span>
-  <a class="chip primary" href="#today">Today</a>
-  <a class="chip" href="#revise">Revision sheet</a>
-  <a class="chip" href="#interview">Interview mode</a>
-  <a class="chip" href="#maps">Strategy maps</a>
-  <a class="chip" href="#bank">Problem bank</a>
-  <a class="chip" href="#cheat">Cheat sheet</a>
-  <a class="chip" href="#glossary">Glossary</a>
-  <button class="chip" id="theme" type="button">Dark mode</button>
+<a class="skip" href="#view" id="skip">Skip to the content</a>
+<header class="top"><div class="top-in">
+  <a class="mark" href="../../index.html" title="All courses" aria-label="EagleHunt, all courses">EH</a><a class="cname" href="#home">DSA</a>
+  <nav class="tnav" aria-label="Course">
+    <a href="#home" data-n="home">Learn</a><a href="#today" data-n="today">Today<span class="due" data-due-n hidden></span></a><a href="#bank" data-n="bank">Problems</a><a href="#interview" data-n="interview">Interview</a><a href="#more" data-n="more">More</a>
+  </nav>
+  <button class="tfind" id="find" type="button" aria-label="Find a problem, a topic or a strategy"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg><span>Find a problem</span><kbd>/</kbd></button>
+  <button class="ttheme" id="theme" type="button"></button>
 </div></header>
-<div class="wrap">
+<div id="hero"></div>
+<div class="wrap" id="wrap">
   <aside id="side" aria-label="Topics"></aside>
   <main id="view" tabindex="-1"></main>
 </div>
-<footer>Problem lists verified from public sources: NeetCode’s problem data for Blind 75 and NeetCode 150, and published copies of LeetCode Top Interview 150 and LeetCode 75. Every template was tested against brute-force solutions on random inputs. Progress is saved in this browser only.</footer>
+<footer>Problem lists checked against public sources: NeetCode for Blind 75 and NeetCode 150, and published copies of LeetCode Top Interview 150 and LeetCode 75. Every template is tested against brute-force solutions on random inputs.</footer>
+<nav class="tabs5" aria-label="Course">
+  <a href="#home" data-n="home"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h10"/></svg>Learn</a>
+  <a href="#today" data-n="today"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5h14v15H5zM5 10h14M9 3v4M15 3v4"/></svg>Today<span class="due" data-due-n hidden></span></a>
+  <a href="#bank" data-n="bank"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6h11M9 12h11M9 18h11M4 6h.01M4 12h.01M4 18h.01"/></svg>Problems</a>
+  <a href="#interview" data-n="interview"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 7v5l3 2M12 3a9 9 0 100 18 9 9 0 000-18"/></svg>Interview</a>
+  <a href="#more" data-n="more"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h.01M12 12h.01M19 12h.01" stroke-width="3.6"/></svg>More</a>
+</nav>
+<dialog class="fbox" id="fbox" aria-label="Find a problem"><div class="fhead"><input id="fbq" type="search" autocomplete="off" spellcheck="false" placeholder="Name, number, topic or strategy" aria-label="Search"><button class="chip" type="button" id="fbx">Close</button></div><div id="fbr" class="fres" aria-live="polite"></div></dialog>
 <script src="../../courses/registry.js"></script>
 <script src="../../core/account.js"></script>
 <script src="../../core/sync.js"></script>
@@ -243,36 +250,37 @@ function activeDays() { const s = new Set(); LOG.hist.forEach(e => e.d && s.add(
 function streak() { const s = activeDays(); let d = today(), n = 0; if (!s.has(d)) d = addDays(d, -1); while (s.has(d)) { n++; d = addDays(d, -1); } return n; }
 
 /* ---------------- views ---------------- */
+const HILLS = '<svg class="hills" viewBox="0 0 390 150" preserveAspectRatio="none" aria-hidden="true"><path class="h1" d="M0 150V92l70-42 58 38 74-62 82 66 46-30 60 44v44z"/><path class="h2" d="M0 150v-26l92-34 76 32 88-44 134 60v12z"/></svg>';
+function heroHome() {
+  const done = BANK.filter(solved).length, nx = nextUp(), due = dueList().length, sk = streak();
+  return `<section class="hero">${HILLS}<div class="hero-in"><div class="hmain"><h1>Data structures and algorithms</h1>
+    <div class="hnext">${nx ? `<div><span class="muted">${done ? 'Next problem' : 'Your first problem'}, in ${esc(TOPIC[nx.topic].n)}</span><strong>${nx.num}. ${esc(nx.title)}</strong></div><div class="hact"><a class="hbtn" href="#p-${nx.slug}">Open the problem</a><span class="diff ${nx.diff}">${nx.diff}</span><span class="muted">${TIER_NAME[nx.tier]}</span></div>` : '<div><strong>Every problem is solved.</strong></div><div class="hact"><a class="hbtn" href="#today">Go to your reviews</a></div>'}</div></div>
+    <div class="hnums"><a href="#bank"><b>${done}</b><span>of ${BANK.length} solved</span></a><a href="#today"><b>${due}</b><span>review${due === 1 ? '' : 's'} due</span></a><a href="#today"><b>${sk}</b><span>day${sk === 1 ? '' : 's'} in a row</span></a></div></div></section>`;
+}
 function viewHome() {
-  const total = BANK.length, done = BANK.filter(solved).length;
-  const cnt = t => BANK.filter(p => p.tier === t).length, cntDone = t => BANK.filter(p => p.tier === t && solved(p)).length;
-  const nx = nextUp(), due = dueList();
-  return `<h1>Everything you need for DSA interviews, in the order to learn it.</h1>
-  <p class="lede">19 topics in the order to learn them. Each topic has its strategies with a worked example, tested JavaScript code, an interactive lab, and LeetCode problems ranked by how often interviews ask them. Go through the topics in order. Inside a topic, solve the top-priority problems first.</p>
-  <div class="grid2">
-    <div class="card next"><div class="muted" style="font-size:14px">Next problem to solve</div>${nx ? `<div class="t"><a href="https://leetcode.com/problems/${nx.slug}/" target="_blank" rel="noopener">${nx.num}. ${esc(nx.title)}</a></div><div style="margin-top:4px">${badge(nx)} <span class="diff ${nx.diff}">${nx.diff}</span> · <a href="#t-${nx.topic}">${esc(TOPIC[nx.topic].n)}</a></div><p class="muted" style="margin:8px 0 0;font-size:14.5px">Read the topic’s strategies first, then give it 20 minutes before any hint.</p>` : '<div class="t">Everything is solved.</div>'}</div>
-    <div class="card"><div class="muted" style="font-size:14px">Your progress</div><div class="stat"><b>${done} of ${total}</b><span>problems solved · top priority ${cntDone('top')} of ${cnt('top')} · must know ${cntDone('must')} of ${cnt('must')}</span></div><div class="bar2"><i style="width:${total ? done / total * 100 : 0}%"></i></div></div>
-    <div class="card"><div class="muted" style="font-size:14px">Reviews due</div>${due.length ? `<div class="stat"><b>${due.length}</b><span>solved problems waiting for a review · streak ${streak()} day${streak() === 1 ? '' : 's'}</span></div><a class="chip primary" style="margin-top:8px" href="#today">Review them</a>` : `<p style="margin:6px 0 0">Nothing due. A problem you solve comes back the next day, then after 3, 7, 14 and 30 days. <a href="#today">Today’s plan</a></p>`}</div>
-  </div>
-  <div class="card" style="margin-top:12px"><div class="muted" style="font-size:14px">Back up or move your progress</div><p style="margin:6px 0 10px">Progress is saved on this device and in your account, so you see it on every device where you sign in. You can also export it as a file, and import it on another device.</p><div class="filters" style="margin:0"><button class="chip" type="button" id="bkExport">Export progress</button><label class="chip" style="cursor:pointer">Import progress<input type="file" id="bkImport" accept="application/json,.json" style="display:none"></label><span class="muted" id="bkMsg"></span></div></div>
-  <h2>Practise without the topic label</h2>
-  <div class="card next" style="max-width:760px"><div class="t">Interview mode</div><p style="margin:6px 0 10px">A random problem with its topic hidden and a timer. Pick the technique first, then solve. It tracks which topics you misidentify, so you know what to revise.</p><a class="chip primary" href="#interview">Start a round</a></div>
-  <h2>Extra practice labs</h2>
-  <p class="lede">Three stand-alone labs with more animations and drills. Every other topic has its animations, strategy chooser and quiz inside its own page.</p>
-  <div class="grid2">${TOPICS.filter(t => t.lab).map(t => `<a class="card tcard" href="${t.lab}"><div class="m">${esc(t.m)}</div><h3>${esc(t.n)} lab</h3><div class="m">${esc(t.labName ? t.labName.replace(/^Open the .*? lab: /, '') : '13 strategies, 14 animated algorithms')}</div></a>`).join('')}</div>
-  <h2>How the problems were chosen</h2>
-  <div class="prose"><p>The problems come from the four lists that interview candidates use most, with duplicates removed: <b>Blind 75</b>, <b>NeetCode 150</b>, <b>LeetCode Top Interview 150</b> and <b>LeetCode 75</b>. That gives 272 problems. A problem that several lists agree on is asked more often, so the number of lists it appears in sets its priority:</p></div>
-  ${LEGEND}
+  const cnt = t => BANK.filter(p => p.tier === t).length, nx = nextUp(), at = nx ? nx.topic : null;
+  return `<div class="hrow"><h2>Topics in order</h2><span class="muted">${TOPICS.length} topics, each builds on the ones before it</span></div>
+  <ol class="path">${TOPICS.map((t, i) => { const s = topicStats(t.id), all = s.n && s.d === s.n; return `<li><a href="#t-${t.id}" class="${t.id === at ? 'now' : ''}"><span class="pn ${all ? 'all' : s.d ? 'some' : ''}" aria-hidden="true">${all ? '✓' : i + 1}</span><span class="pt"><strong>${esc(t.n)}</strong><span>${s.n ? `${s.d} of ${s.n} solved` : 'Read first'}<span class="wide"> · ${t.strat.length} strategies</span>${t.id === at ? ' · you are here' : ''}</span></span>${s.n ? `<span class="bar2" aria-hidden="true"><i style="width:${s.d / s.n * 100}%"></i></span>` : ''}</a></li>`; }).join('')}</ol>
+  <h2>Check yourself</h2>
+  <div class="grid2"><a class="card tcard" href="#interview"><h3>Interview mode</h3><p>A random problem with its topic hidden and a timer. Name the technique first, then solve.</p></a><a class="card tcard" href="#revise"><h3>Revision sheet</h3><p>Every method in a few plain steps, to read before an interview.</p></a><a class="card tcard" href="#progress"><h3>Readiness</h3><p>Which topics you hold, and which ones you forget or confuse.</p></a></div>
+  <details class="fold"><summary>How the problems were chosen</summary>
+  <p>They come from the four lists that interview candidates use most, with duplicates removed: <b>Blind 75</b>, <b>NeetCode 150</b>, <b>LeetCode Top Interview 150</b> and <b>LeetCode 75</b>. A problem that several lists agree on is asked more often, so the number of lists sets its priority.</p>
   <div class="tw"><table class="tbl"><thead><tr><th>Priority</th><th>Rule</th><th>Problems</th><th>When to do them</th></tr></thead><tbody>
-    <tr><td><span class="badge top">Top priority</span></td><td>In 3 or 4 lists</td><td>${cnt('top')}</td><td>First, in every topic. These are the classics interviewers expect you to know.</td></tr>
-    <tr><td><span class="badge must">Must know</span></td><td>In exactly 2 lists</td><td>${cnt('must')}</td><td>Second. Together with top priority, this is the core set for an interview loop.</td></tr>
-    <tr><td><span class="badge common">Common</span></td><td>In 1 list</td><td>${cnt('common')}</td><td>Third, for breadth, once the core of a topic is solid.</td></tr>
-    <tr><td><span class="badge builder">Pattern builder</span></td><td>Not in the lists; picked for the course</td><td>${cnt('builder')}</td><td>Only where a strategy has no list problem, for example counting with r − l, the at-most-k trick or difference arrays.</td></tr>
+    <tr><td><span class="badge top">Top priority</span></td><td>In 3 or 4 lists</td><td>${cnt('top')}</td><td>First, in every topic.</td></tr>
+    <tr><td><span class="badge must">Must know</span></td><td>In exactly 2 lists</td><td>${cnt('must')}</td><td>Second. With top priority, this is the core set for interviews.</td></tr>
+    <tr><td><span class="badge common">Common</span></td><td>In 1 list</td><td>${cnt('common')}</td><td>Third, when the core of a topic is solid.</td></tr>
+    <tr><td><span class="badge builder">Pattern builder</span></td><td>Picked for the course</td><td>${cnt('builder')}</td><td>Only where a strategy has no list problem.</td></tr>
   </tbody></table></div>
-  <p class="muted" style="max-width:72ch;font-size:15px">These lists show what is asked often across many companies. Each company also has its own favourites, so before an interview, check LeetCode’s company tag for that company too.</p>
-  <h2>Topics in learning order</h2>
-  <p class="lede">Each topic builds on the ones before it. Hash maps come before two pointers so you can compare the two. Stacks come before recursion, heaps before shortest paths, and greedy before dynamic programming.</p>
-  <div class="grid2">${TOPICS.map((t, i) => { const s = topicStats(t.id); return `<a class="card tcard" href="#t-${t.id}"><div class="m">${i + 1} · ${esc(t.m)}</div><h3>${esc(t.n)}</h3><div class="m">${t.strat.length} strategies · ${topicAlgos(t.id).length} animations · ${s.n} problems · core ${s.coreDone} of ${s.core.length} solved</div><div class="bar2"><i style="width:${s.n ? s.d / s.n * 100 : 0}%"></i></div></a>`; }).join('')}</div>`;
+  <p class="muted">Each company also has its own favourites. Before an interview, check LeetCode’s company tag for that company too.</p></details>`;
+}
+function viewMore() {
+  const c = (h, n, d) => `<a class="card tcard" href="${h}"><h3>${n}</h3><p>${d}</p></a>`;
+  return `<h1>More</h1>
+  <h2>Revise</h2><div class="grid2">${c('#revise', 'Revision sheet', 'Every method in a few plain steps.')}${c('#progress', 'Readiness', 'Your strong and weak topics.')}${c('#notes', 'Mistake log', 'Your own notes from the problem pages.')}</div>
+  <h2>Look up</h2><div class="grid2">${c('#maps', 'Strategy maps', 'Which strategies a topic has, and the problems that train them.')}${c('#cheat', 'Cheat sheet', 'Signals, techniques and costs on one page.')}${c('#glossary', 'Glossary', 'Every technical word in plain English.')}</div>
+  <h2>Extra practice labs</h2><div class="grid2">${TOPICS.filter(t => t.lab).map(t => c(t.lab, esc(t.n) + ' lab', esc(t.labName ? t.labName.replace(/^Open the .*? lab: /, '') : '13 strategies, 14 animated algorithms'))).join('')}</div>
+  <h2>Your progress as a file</h2><div class="card"><p style="margin:0 0 10px">Progress is saved in your account by itself. You can also keep a copy as a file, or bring one in.</p><div class="filters" style="margin:0"><button class="chip" type="button" id="bkExport">Export progress</button><label class="chip" style="cursor:pointer">Import progress<input type="file" id="bkImport" accept="application/json,.json" class="vh"></label><span class="muted" id="bkMsg"></span></div></div>
+  <p style="margin-top:22px"><a href="../../index.html">All courses</a> · <a href="../../account.html">Your account</a></p>`;
 }
 
 function viewTopic(id) {
@@ -283,18 +291,19 @@ function viewTopic(id) {
   return `<div class="muted" style="margin-top:22px">Topic ${i + 1} of ${TOPICS.length} · course module ${esc(t.m)}</div>
   <h1 style="margin-top:6px">${esc(t.n)}</h1>
   <p class="lede">${tip(esc(t.sum))}</p>
+  <nav class="jump" aria-label="Parts of this page">${[['tstart', 'Start'], THEORY[id] && ['theory', 'How it works'], FAM[id] && ['tmap', 'Map'], topicAlgos(id).length && ['lab', 'Playground'], ['strats', 'Strategies'], LABX[id] && ['quiz', 'Quiz'], ps.length && ['probs', 'Problems']].filter(Boolean).map(([k, n]) => `<button type="button" data-jump="${k}">${n}</button>`).join('')}</nav>
   ${ps.length ? `<p><a class="chip" href="#rev-${id}">Revise this topic: ${ps.length} problems, each in a few plain steps</a></p>` : ''}
   ${t.lab ? `<p><a class="chip primary" href="${t.lab}">${t.labName || 'Open the two pointers lab: 13 strategies, 14 animated algorithms'}</a></p>` : ''}
-  <div class="grid2">
+  <div class="grid2" id="tstart">
     <div class="card"><h3>Recognise it</h3><ul class="sig">${t.sig.map(x => `<li>${tip(esc(x))}</li>`).join('')}</ul></div>
     <div class="card"><h3>Your progress</h3><div class="stat"><b>${s.d} of ${s.n}</b><span>solved · core (top priority and must know) ${s.coreDone} of ${s.core.length}</span></div><div class="bar2"><i style="width:${s.n ? s.d / s.n * 100 : 0}%"></i></div>
-      ${start.length ? `<div style="margin-top:10px;font-size:15px"><b>Start here:</b> ${start.map(p => `<a href="https://leetcode.com/problems/${p.slug}/" target="_blank" rel="noopener">${p.num}. ${esc(p.title)}</a>`).join(' · ')}</div>` : ''}</div>
+      ${start.length ? `<div style="margin-top:10px;font-size:15px"><b>Start here:</b> ${start.map(plink).join(' · ')}</div>` : ''}</div>
   </div>
-  ${THEORY[id] ? `<h2>How ${esc(t.n.toLowerCase())} works</h2><div class="theory">${THEORY[id]}</div>` : ''}
-  ${FAM[id] ? `<h2>Strategy map</h2><p class="lede">The strategies of this topic, grouped into families. Click a strategy to jump to its card. The colour of a problem shows its interview priority.</p>${mapHTML(id)}` : ''}
+  ${THEORY[id] ? `<h2 id="theory">How ${esc(t.n.toLowerCase())} works</h2><div class="theory">${THEORY[id]}</div>` : ''}
+  ${FAM[id] ? `<h2 id="tmap">Strategy map</h2><p class="lede">The strategies of this topic, grouped into families. Click a strategy to jump to its card. The colour of a problem shows its interview priority.</p>${mapHTML(id)}` : ''}
   ${LABX[id] ? `<h2 id="chooser">Which strategy fits?</h2><p class="lede">Answer from what the problem says. You land on the strategy to try first.</p><div class="card" id="chBox"></div>` : ''}
   ${labHTML(topicAlgos(id))}
-  <h2>Strategies</h2>
+  <h2 id="strats">Strategies</h2>
   <p class="lede">Each card is written like documentation: what it solves, a sample input and output, the steps, why it works, the tested code, the complexity, and the bugs to avoid. Tap any underlined word for its meaning. “Watch it run” plays the strategy in the player above.</p>
   ${t.strat.map((st, k) => `<div class="strat" id="s-${k}"><h3>${k + 1}. ${esc(st.n)}</h3><dl class="kv">
     <dt>Solves</dt><dd>${tip(esc(st.when))}</dd>
@@ -309,13 +318,13 @@ function viewTopic(id) {
   <h2>Traps and JavaScript notes</h2>
   <div class="card"><ul class="sig">${t.traps.map(x => `<li>${tip(esc(x))}</li>`).join('')}</ul></div>
   ${LABX[id] ? `<h2 id="quiz">Quick quiz</h2><p class="lede">${LABX[id].quiz.length} questions on the ideas of this topic. The order of the answers changes every time.</p><div class="card" id="qzBox"></div>` : ''}
-  ${ps.length ? `<h2>Problems (${ps.length})</h2><p class="lede">Sorted by priority, then by level. Tick “Solved” when you can solve it without help. Tick “Mastered” after you solve it again from scratch, a week later.</p>${LEGEND}${table(ps, false)}` : ''}
+  ${ps.length ? `<h2 id="probs">Problems (${ps.length})</h2><p class="lede">Sorted by priority, then by level. Tick “Solved” when you can solve it without help. Tick “Mastered” after you solve it again from scratch, a week later.</p>${LEGEND}${table(ps, false)}` : ''}
   <div class="filters" style="margin-top:24px">${prev ? `<a class="chip" href="#t-${prev}">Previous: ${esc(TOPIC[prev].n)}</a>` : ''}${next ? `<a class="chip primary" href="#t-${next}">Next: ${esc(TOPIC[next].n)}</a>` : ''}</div>`;
 }
 
 const F = Object.assign({ list: 'all', topic: 'all', tier: 'all', diff: 'all', status: 'all', q: '' }, store.get('dsa.filters', {}));
 function viewBank() {
-  return `<h1>Problem bank</h1><p class="lede">All ${BANK.length} problems. Each has a fixed serial number (S. No.), the same on every page. Filter by list, topic, priority, level or status. The core set for interviews is “top priority” plus “must know”.</p>${LEGEND}
+  return `<h1>Problem bank</h1><p class="lede">All ${BANK.length} problems. The core set for interviews is “top priority” plus “must know”.</p>
   <div class="filters">
     <select class="sel" id="fList" aria-label="List"><option value="all">All lists</option>${PLANS.map(([k, n]) => `<option value="${k}">${n}</option>`).join('')}</select>
     <select class="sel" id="fTopic" aria-label="Topic"><option value="all">All topics</option>${TOPICS.map(t => `<option value="${t.id}">${esc(t.n)}</option>`).join('')}</select>
@@ -323,7 +332,7 @@ function viewBank() {
     <select class="sel" id="fDiff" aria-label="Level"><option value="all">Any level</option><option>Easy</option><option>Medium</option><option>Hard</option></select>
     <select class="sel" id="fStatus" aria-label="Status"><option value="all">Any status</option><option value="todo">Not solved</option><option value="done">Solved</option><option value="due">Due for re-solve</option></select>
     <input class="txt" id="fQ" placeholder="Search by name, S. No. or LeetCode number" aria-label="Search" style="flex:1 1 200px">
-  </div><div class="muted" id="bankCount"></div><div id="bankTable"></div>`;
+  </div><details class="fold small"><summary>What the priorities mean</summary>${LEGEND}<p class="muted">Each problem has a fixed serial number (S. No.), the same on every page.</p></details><div class="muted" id="bankCount"></div><div id="bankTable"></div>`;
 }
 function renderBankTable() {
   const due = new Set(dueList().map(p => p.slug)), q = F.q.trim().toLowerCase();
@@ -368,7 +377,12 @@ function viewCheat() {
 /* ---------------- shell ---------------- */
 function renderSide(cur) {
   const link = (h, label, extra = '') => `<a href="#${h}" ${cur === h ? 'aria-current="page"' : ''}>${label}${extra}</a>`;
-  $('side').innerHTML = link('home', 'Overview') + link('today', 'Today', (n => n ? `<span class="cnt">${n} due</span>` : '')(dueList().length)) + link('revise', 'Revision sheet') + link('progress', 'Readiness') + link('notes', 'Mistake log') + `<div class="grp">Topics in order</div>` + TOPICS.map((t, i) => { const s = topicStats(t.id); return link('t-' + t.id, `${i + 1}. ${esc(t.n)}`, s.n ? `<span class="cnt">${s.d}/${s.n}</span><span class="mini"><i style="width:${s.d / s.n * 100}%"></i></span>` : ''); }).join('') + `<div class="grp">Reference</div>` + link('interview', 'Interview mode') + link('maps', 'Strategy maps') + link('bank', 'Problem bank') + link('cheat', 'Cheat sheet') + link('glossary', 'Glossary');
+  $('side').innerHTML = `<div class="grp">Topics in order</div>` + TOPICS.map((t, i) => { const s = topicStats(t.id); return link('t-' + t.id, `${i + 1}. ${esc(t.n)}`, s.n ? `<span class="cnt">${s.d}/${s.n}</span><span class="mini"><i style="width:${s.d / s.n * 100}%"></i></span>` : ''); }).join('') + `<div class="grp">Look up</div>` + link('revise', 'Revision sheet') + link('progress', 'Readiness') + link('notes', 'Mistake log') + link('maps', 'Strategy maps') + link('cheat', 'Cheat sheet') + link('glossary', 'Glossary');
+  // On a problem page its topic is the open one in the list.
+  const p = cur.startsWith('p-') && BYSLUG[cur.slice(2)], on = p && $('side').querySelector(`a[href="#t-${p.topic}"]`); if (on) on.setAttribute('aria-current', 'true');
+  const tab = ['today', 'bank', 'interview'].includes(cur) ? cur : /^(more|revise|progress|notes|maps|cheat|glossary|rev-.*)$/.test(cur) ? 'more' : 'home', n = dueList().length;
+  document.querySelectorAll('[data-n]').forEach(a => { if (a.dataset.n === tab) a.setAttribute('aria-current', a.hash === '#' + cur ? 'page' : 'true'); else a.removeAttribute('aria-current'); });
+  document.querySelectorAll('[data-due-n]').forEach(x => { x.hidden = !n; x.textContent = n > 99 ? '99+' : n; x.setAttribute('aria-label', `${n} due`); });
 }
 /* ---------------- chooser and quiz (moved in from the old lab pages) ---------------- */
 function chooserInit(id) {
@@ -511,12 +525,12 @@ document.addEventListener('click', e => { const a = e.target.closest('a[data-got
 
 function route() {
   const h = (location.hash || '#home').slice(1) || 'home';
+  if (h === 'view') return;                                      // the skip link
   let html;
-  if (h.startsWith('t-')) html = viewTopic(h.slice(2)); else if (h === 'revise' || h.startsWith('rev-')) html = viewRevise(h.slice(4)); else if (h.startsWith('p-')) html = viewProblem(h.slice(2)); else if (h === 'selftest') html = viewSelftest(); else if (h === 'bank') html = viewBank(); else if (h === 'cheat') html = viewCheat(); else if (h === 'maps') html = viewMaps(); else if (h === 'interview') html = viewInterview(); else if (h === 'glossary') html = viewGlossary(); else if (h === 'today') html = viewToday(); else if (h === 'progress') html = viewProgress(); else if (h === 'notes') html = viewNotes(); else html = viewHome();
-  const mob = `<div class="mobnav"><select class="sel" id="mobsel" aria-label="Go to"><option value="home">Overview</option><option value="today">Today</option><option value="revise">Revision sheet</option><option value="progress">Readiness</option><option value="notes">Mistake log</option>${TOPICS.map((t, i) => `<option value="t-${t.id}">${i + 1}. ${esc(t.n)}</option>`).join('')}<option value="interview">Interview mode</option><option value="maps">Strategy maps</option><option value="bank">Problem bank</option><option value="cheat">Cheat sheet</option><option value="glossary">Glossary</option></select></div>`;
-  $('view').innerHTML = mob + html;
-  $('mobsel').value = h.startsWith('rev-') ? 'revise' : h === 'today' || h === 'revise' || h === 'progress' || h === 'notes' || h.startsWith('t-') || h === 'bank' || h === 'cheat' || h === 'maps' || h === 'interview' || h === 'glossary' ? h : 'home';
-  $('mobsel').addEventListener('change', e => { location.hash = e.target.value; });
+  if (h.startsWith('t-')) html = viewTopic(h.slice(2)); else if (h === 'revise' || h.startsWith('rev-')) html = viewRevise(h.slice(4)); else if (h.startsWith('p-')) html = viewProblem(h.slice(2)); else if (h === 'selftest') html = viewSelftest(); else if (h === 'bank') html = viewBank(); else if (h === 'cheat') html = viewCheat(); else if (h === 'maps') html = viewMaps(); else if (h === 'interview') html = viewInterview(); else if (h === 'glossary') html = viewGlossary(); else if (h === 'today') html = viewToday(); else if (h === 'progress') html = viewProgress(); else if (h === 'notes') html = viewNotes(); else if (h === 'more') html = viewMore(); else html = viewHome();
+  const known = /^(t-|p-|rev-)/.test(h) ? Boolean(TOPIC[h.replace(/^(t|rev)-/, '')] || BYSLUG[h.slice(2)]) : ['today', 'revise', 'progress', 'notes', 'bank', 'cheat', 'maps', 'interview', 'glossary', 'selftest', 'more'].includes(h);
+  $('wrap').classList.toggle('full', !known); $('hero').innerHTML = known ? '' : heroHome();
+  $('view').innerHTML = html;
   renderSide(h);
   if (h.startsWith('t-')) { labInit(topicAlgos(h.slice(2))); chooserInit(h.slice(2)); quizInit(h.slice(2)); }
   if (h.startsWith('p-')) { const p = BYSLUG[h.slice(2)]; labInit(p ? problemAlgos(p) : []); lessonInit(p); }
@@ -556,7 +570,7 @@ document.addEventListener('click', e => {
 function initTheme() {
   const saved = store.get('dsa.theme', null); if (saved) document.documentElement.setAttribute('data-theme', saved);
   const isDark = () => (document.documentElement.getAttribute('data-theme') || (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light')) === 'dark';
-  const label = () => { $('theme').textContent = isDark() ? 'Light mode' : 'Dark mode'; };
+  const label = () => { $('theme').textContent = isDark() ? 'Light' : 'Dark'; $('theme').setAttribute('aria-label', `Switch to ${isDark() ? 'light' : 'dark'} mode`); };
   $('theme').addEventListener('click', () => { const n = isDark() ? 'light' : 'dark'; document.documentElement.setAttribute('data-theme', n); store.set('dsa.theme', n); label(); });
   try { matchMedia('(prefers-color-scheme: dark)').addEventListener('change', label); } catch (e) {} label();
 }
@@ -570,7 +584,7 @@ const reloadSaved = keys => {
 };
 addEventListener('eh:changed', e => reloadSaved(e.detail.keys));
 addEventListener('storage', e => { if (e.key) reloadSaved([e.key]); });
-function setTitle() { const h = (location.hash || '#home').slice(1); const t = h.startsWith('t-') && TOPIC[h.slice(2)] ? TOPIC[h.slice(2)].n : h.startsWith('rev-') && TOPIC[h.slice(4)] ? 'Revision: ' + TOPIC[h.slice(4)].n : h.startsWith('p-') && BYSLUG[h.slice(2)] ? BYSLUG[h.slice(2)].num + '. ' + BYSLUG[h.slice(2)].title : ({ bank: 'Problem bank', maps: 'Strategy maps', interview: 'Interview mode', glossary: 'Glossary', cheat: 'Cheat sheet', today: 'Today', revise: 'Revision sheet', progress: 'Readiness', notes: 'Mistake log' })[h]; document.title = (t ? t + ' · ' : '') + 'DSA · EagleHunt'; }
+function setTitle() { const h = (location.hash || '#home').slice(1); const t = h.startsWith('t-') && TOPIC[h.slice(2)] ? TOPIC[h.slice(2)].n : h.startsWith('rev-') && TOPIC[h.slice(4)] ? 'Revision: ' + TOPIC[h.slice(4)].n : h.startsWith('p-') && BYSLUG[h.slice(2)] ? BYSLUG[h.slice(2)].num + '. ' + BYSLUG[h.slice(2)].title : ({ bank: 'Problem bank', maps: 'Strategy maps', interview: 'Interview mode', glossary: 'Glossary', cheat: 'Cheat sheet', today: 'Today', revise: 'Revision sheet', progress: 'Readiness', notes: 'Mistake log', more: 'More' })[h]; document.title = (t ? t + ' · ' : '') + 'DSA · EagleHunt'; }
 window.addEventListener('hashchange', setTitle);
 const LCSLUG = Object.fromEntries(BANK.map(p => [p.num, p.slug]));
 // Everything the Playground of a topic can play: one entry per problem that has an animation,
@@ -691,13 +705,13 @@ function viewToday() {
   const when = st => { const n = daysSince(dueOn(st)); return n <= 0 ? 'due today' : `${n} day${n > 1 ? 's' : ''} overdue`; };
   const rrow = p => { const st = PROG[p.slug]; return `<tr><td class="t">${plink(p)} <a class="lcx" href="https://leetcode.com/problems/${p.slug}/" target="_blank" rel="noopener" title="Open on LeetCode">LC ↗</a></td><td><a href="#t-${p.topic}">${esc(TOPIC[p.topic].n)}</a></td><td class="muted">${when(st)} · review ${(st.v || 0) + 1} of ${INTERVALS.length}</td><td style="white-space:nowrap"><button class="chip primary" type="button" data-review="${p.slug}" data-ok="1">Solved it alone</button> <button class="chip" type="button" data-review="${p.slug}" data-ok="0">Needed help</button></td></tr>`; };
   return `<h1>Today</h1>
-  <p class="lede">Reviews first, then new problems. For a review, solve the problem again on LeetCode without opening the solution, then record how it went. A problem comes back after 1, 3, 7, 14 and 30 days; after five clean reviews it is mastered.</p>
-  <div class="grid2">
+  <p class="lede">Reviews first, then new problems.</p>
+  <div class="grid2 two">
     <div class="card"><div class="muted" style="font-size:14px">Streak</div><div class="stat"><b>${sk} day${sk === 1 ? '' : 's'}</b><span>in a row with a solve, a review or an interview round</span></div></div>
     <div class="card"><div class="muted" style="font-size:14px">Done today</div><div class="stat"><b>${newToday} new · ${reviewedToday} reviewed</b><span>goal: <select class="sel" id="goalSel" aria-label="New problems a day">${[1, 2, 3, 4, 5, 6, 8, 10].map(n => `<option value="${n}" ${n === goal ? 'selected' : ''}>${n}</option>`).join('')}</select> new problem${goal === 1 ? '' : 's'} a day</span></div></div>
   </div>
   <h2>Reviews due${due.length ? ` (${due.length})` : ''}</h2>
-  ${due.length ? `<div class="tw"><table class="tbl"><thead><tr><th>Problem</th><th>Topic</th><th>When</th><th>How did it go?</th></tr></thead><tbody>${due.map(rrow).join('')}</tbody></table></div>` : '<p>No reviews due. A problem you solve comes back here the next day.</p>'}
+  ${due.length ? `<p class="lede">Solve the problem again on LeetCode without opening the solution, then record how it went. A problem comes back after 1, 3, 7, 14 and 30 days. After five clean reviews it is mastered.</p><div class="tw"><table class="tbl revs"><thead><tr><th>Problem</th><th>Topic</th><th>When</th><th>How did it go?</th></tr></thead><tbody>${due.map(rrow).join('')}</tbody></table></div>` : '<p>No reviews due. A problem you solve comes back here the next day.</p>'}
   <h2>${left ? `New problems (${left} to reach your goal)` : 'Goal reached: more if you like'}</h2>
   <p class="lede">Next in course order, top priority and must-know first. Tick Solved when you solve one.</p>
   ${table(fresh, true)}`;
@@ -726,11 +740,12 @@ function viewProgress() {
   const weak = rows.filter(r => (r.done || r.iv) && reasons(r).length).sort((a, b) => share(a) - share(b)).slice(0, 4);
   const status = r => !r.done && !r.iv ? '<span class="muted">Not started</span>' : reasons(r).length ? '<b style="color:var(--bad)">Weak</b>' : share(r) >= 0.8 ? '<b style="color:var(--good)">Strong</b>' : 'Building';
   return `<h1>Readiness</h1>
-  <p class="lede">How ready you are, topic by topic. Core problems are the top-priority and must-know ones. You <b>hold</b> a core problem once you have solved it and are on track with its reviews: not yet due, or a review passed. A review that needed help un-holds it until you pass the next one. Readiness is the share of core problems you hold. A topic is a weak spot when you forget it (reviews needing help or left overdue) or confuse it (wrong technique in interview mode), not just because you have not reached it yet.</p>
+  <p class="lede">How many core problems you still hold, topic by topic.</p>
   <div class="grid2">
     <div class="card"><div class="muted" style="font-size:14px">Readiness</div><div class="stat"><b>${pct}%</b><span>${held} of ${core} core problems held</span></div><div class="bar2"><i style="width:${pct}%"></i></div></div>
     <div class="card"><div class="muted" style="font-size:14px">Weak spots</div>${weak.length ? `<ul class="sig">${weak.map(r => `<li><a href="#t-${r.t.id}">${esc(r.t.n)}</a>: ${esc(reasons(r).join('; '))}.</li>`).join('')}</ul>` : '<p style="margin:6px 0 0">None found. A topic shows up here when its reviews need help, go overdue, or you pick the wrong technique for it in interview mode.</p>'}</div>
   </div>
+  <details class="fold small"><summary>How this is worked out</summary><p>Core problems are the top-priority and must-know ones. You <b>hold</b> a core problem when you have solved it and are on track with its reviews: not yet due, or a review passed. A review that needed help takes it away until you pass the next one. Readiness is the share of core problems you hold.</p><p>A topic is a weak spot when you forget it (reviews that needed help or are overdue) or confuse it (wrong technique in interview mode). A topic you have not reached yet is not a weak spot.</p></details>
   <h2>By topic</h2>
   <div class="tw"><table class="tbl"><thead><tr><th>Topic</th><th>Core solved</th><th>Held</th><th>Reviews passed</th><th>Right technique in interview mode</th><th>Status</th></tr></thead><tbody>${rows.map(r => `<tr><td><a href="#t-${r.t.id}">${esc(r.t.n)}</a></td><td>${r.done} / ${r.core}</td><td>${r.held}</td><td>${r.rev ? `${r.pass} / ${r.rev}` : '–'}</td><td>${r.iv ? `${r.ivOk} / ${r.iv}` : '–'}</td><td>${status(r)}</td></tr>`).join('')}</tbody></table></div>`;
 }
@@ -758,10 +773,10 @@ function ivStats() { const h = IV.hist, n = h.length, right = h.filter(x => x.ok
   return { n, right, solvedN, miss: Object.entries(miss).sort((a, b) => b[1] - a[1]) }; }
 function viewInterview() {
   const st = ivStats(), pool = ivPool();
-  return `<h1>Interview mode</h1><p class="lede">You get a random problem. Its topic is hidden and a timer runs. First decide which technique fits, then solve it on LeetCode and come back to record the result. This is the one skill that topic-by-topic practice never trains. A solved problem is ticked in your progress for you.</p>
+  return `<h1>Interview mode</h1><p class="lede">A random problem, its topic hidden, with a timer. Name the technique first. Then solve it on LeetCode and come back to record the result.</p>
+  <div class="card" id="ivBox" style="margin:0 0 14px"></div>
   <div class="grid2"><div class="card"><div class="muted" style="font-size:14px">Technique chosen correctly</div><div class="stat"><b>${st.n ? Math.round(st.right / st.n * 100) : 0}%</b><span>${st.right} of ${st.n} attempts · ${st.solvedN} solved within time</span></div></div>
   <div class="card"><div class="muted" style="font-size:14px">Topics you misidentify most</div>${st.miss.length ? `<ul class="sig">${st.miss.slice(0, 4).map(([t, c]) => `<li><a href="#t-${t}">${esc(TOPIC[t].n)}</a>: ${c} miss${c > 1 ? 'es' : ''}</li>`).join('')}</ul>` : '<p style="margin:6px 0 0">No misses yet.</p>'}</div></div>
-  <div class="card" id="ivBox" style="margin-top:14px"></div>
   ${IV.hist.length ? `<h2>Recent attempts</h2><div class="tw"><table class="tbl"><thead><tr><th>Problem</th><th>Your technique</th><th>Topic</th><th>Result</th><th>Time</th></tr></thead><tbody>${IV.hist.slice(-10).reverse().filter(x => BYSLUG[x.slug] && TOPIC[x.topic]).map(x => `<tr><td><a href="#p-${BYSLUG[x.slug].slug}">${BYSLUG[x.slug].num}. ${esc(BYSLUG[x.slug].title)}</a></td><td>${esc(x.chosen === 'unsure' ? 'Not sure' : TOPIC[x.chosen] ? TOPIC[x.chosen].n : x.chosen)}</td><td>${esc(TOPIC[x.topic].n)}</td><td>${x.ok ? '✓ technique' : '✗ technique'} · ${x.solved ? 'solved' : 'not solved'}</td><td>${Math.round(Number(x.secs) / 60) || 0} min</td></tr>`).join('')}</tbody></table></div><button class="chip" type="button" id="ivReset" style="margin-top:8px">Clear history</button>` : ''}
   <p class="muted" style="font-size:14px;margin-top:14px">Pool: ${pool.length} problem${pool.length === 1 ? '' : 's'} match your settings. The bank assigns each problem one primary topic; if your approach is different but valid, mark it as correct.</p>`;
 }
@@ -816,6 +831,30 @@ document.addEventListener('change', e => { if (e.target.id !== 'bkImport' || !e.
       if (self.EH && EH.sync) ['dsa.p', 'dsa.iv'].forEach(k => EH.sync.touched(k));   // the imported file counts as a new change
       location.reload(); } catch (err) { $('bkMsg').textContent = 'Import failed: ' + err.message; } }; r.readAsText(e.target.files[0]); e.target.value = ''; });
 
+/* ---------------- find: problems, topics, strategies ---------------- */
+const FB = $('fbox');
+const PLACES = [['Today', 'today'], ['Problem bank', 'bank'], ['Interview mode', 'interview'], ['Revision sheet', 'revise'], ['Readiness', 'progress'], ['Mistake log', 'notes'], ['Strategy maps', 'maps'], ['Cheat sheet', 'cheat'], ['Glossary', 'glossary']];
+function findAll(q) {
+  q = q.trim().toLowerCase().replace(/^#/, ''); if (!q) return [];
+  const words = q.split(/\s+/), has = s => words.every(w => s.toLowerCase().includes(w)), whole = s => { const l = s.toLowerCase().split(/[^a-z0-9]+/); return words.every(w => l.includes(w)); }, at = p => (String(p.num) === q ? 0 : p.title.toLowerCase() === q ? 1 : whole(p.title) ? 2 + TIERS.indexOf(p.tier) / 10 : p.title.toLowerCase().startsWith(q) ? 3 : 4);
+  const ps = BANK.filter(p => String(p.num) === q || has(p.title)).sort((a, b) => at(a) - at(b) || SNO[a.slug] - SNO[b.slug]).slice(0, 12);
+  return [...ps.map(p => ({ h: `p-${p.slug}`, t: `${p.num}. ${p.title}`, s: `${p.diff} · ${TOPIC[p.topic].n}${solved(p) ? ' · solved' : ''}` })),
+    ...TOPICS.filter(t => has(t.n)).map(t => ({ h: `t-${t.id}`, t: t.n, s: 'Topic' })),
+    ...TOPICS.flatMap(t => t.strat.map((st, k) => ({ t, st, k }))).filter(x => has(x.st.n)).slice(0, 6).map(x => ({ h: `t-${x.t.id}`, go: `${x.t.id}:${x.k}`, t: x.st.n, s: `Strategy · ${x.t.n}` })),
+    ...PLACES.filter(x => has(x[0])).map(x => ({ h: x[1], t: x[0], s: 'Page' }))];
+}
+const drawFind = () => { const q = $('fbq').value, l = findAll(q); $('fbr').innerHTML = l.length ? l.map(x => `<a href="#${x.h}"${x.go ? ` data-goto="${x.go}"` : ''}><strong>${esc(x.t)}</strong><span>${esc(x.s)}</span></a>`).join('') : `<p class="muted">${q.trim() ? 'Nothing found. Try fewer letters, or a LeetCode number.' : 'Try “two sum”, “76” or “sliding window”.'}</p>`; };
+const openFind = () => { if (FB.open) return; $('fbq').value = ''; drawFind(); FB.showModal(); $('fbq').focus(); };
+$('find').addEventListener('click', openFind); $('fbx').addEventListener('click', () => FB.close()); $('fbq').addEventListener('input', drawFind);
+FB.addEventListener('click', e => { if (e.target === FB || e.target.closest('a')) FB.close(); });
+FB.addEventListener('keydown', e => {
+  const l = [...$('fbr').querySelectorAll('a')], i = l.indexOf(document.activeElement);
+  if (e.key === 'Enter' && e.target.id === 'fbq') { e.preventDefault(); if (l[0]) l[0].click(); }
+  else if (e.key === 'ArrowDown' && l.length) { e.preventDefault(); l[Math.min(i + 1, l.length - 1)].focus(); }
+  else if (e.key === 'ArrowUp' && i >= 0) { e.preventDefault(); (i ? l[i - 1] : $('fbq')).focus(); }
+});
+document.addEventListener('keydown', e => { if (e.key !== '/' || e.metaKey || e.ctrlKey || e.altKey || FB.open || /^(INPUT|TEXTAREA|SELECT)$/.test(e.target.tagName) || e.target.isContentEditable) return; e.preventDefault(); openFind(); });
+$('skip').addEventListener('click', e => { e.preventDefault(); $('view').focus(); });
 initTheme(); route(); setTitle();
 </script><script>if ("serviceWorker" in navigator) addEventListener("load", () => navigator.serviceWorker.register("../../sw.js").catch(() => {}));
 // When a new version takes over, reload once so the page and its data files match.

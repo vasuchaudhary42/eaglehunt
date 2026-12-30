@@ -1,16 +1,16 @@
 // Offline support for every EagleHunt page. Bump VERSION whenever you deploy changed files.
 // Then run `node tools/stamp.js`: it writes the list of files with their fingerprints.
-const VERSION = 'eaglehunt-v60';
+const VERSION = 'eaglehunt-v61';
 // <files> written by tools/stamp.js, do not edit
 const FILES = {
-  "index.html": 'f8b3ddcb3ed90761',
+  "index.html": '04b6df7d67d379a7',
   "login.html": '622267b2b3d631e6',
   "admin.html": 'd96f2536e5ca2cd3',
   "account.html": 'f8d945ee61e6893b',
   "manifest.webmanifest": '77d819688b25da6c',
-  "courses/registry.js": '4e3defc881a07ff8',
+  "courses/registry.js": '887431915b9bdb80',
   "core/style.css": 'd09f9965391591d7',
-  "core/pages.css": '0f194f1f83aba4a3',
+  "core/pages.css": '393b48c2301e5f92',
   "core/shell.js": '9bdd4cd2bff0c160',
   "core/account.js": '287cca421cf9b4c2',
   "core/sync.js": '7d5570e9c1a7a20c',
@@ -25,7 +25,8 @@ const FILES = {
   "core/icons/favicon-32.png": '451649d85db4a339',
   "core/icons/icon-192.png": 'b3db82fd869dc833',
   "core/icons/icon-512.png": 'be6145a7326e812f',
-  "courses/dsa/index.html": '9f2f7eba7871426c',
+  "courses/dsa/index.html": '55d57d67a0b06409',
+  "courses/dsa/css/shell.css": '5e929823b25c27c7',
   "courses/dsa/js/data.js": 'cfdf23af1ac22bb2',
   "courses/dsa/js/engine.js": 'be7da7160fa41c18',
   "courses/dsa/js/algos.js": 'b0b16d6f3e6ecf41',

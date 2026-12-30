@@ -16,37 +16,52 @@
 (() => { const h = location.hash; if (/^#(t-|p-|bank|maps|interview|glossary|cheat|selftest)/.test(h)) location.replace('courses/dsa/index.html' + h); })();
 </script>
 <style>
-.home{max-width:1080px;margin:0 auto;padding:28px 20px 60px}
-.home h1{margin:10px 0 4px}
-.courses{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:14px;margin-top:18px}
-.next{display:grid;gap:3px;background:#2563C9;color:#fff;border-radius:14px;padding:18px;margin-top:14px;max-width:520px;text-decoration:none}.next:hover{background:#1F55AE}.next b{font-size:21px;line-height:1.25}.next span{color:#DCE7FB;font-size:15px}
-.part{margin:26px 0 0;font-size:21px}.part+.courses{margin-top:10px}
-.saved{display:flex;flex-wrap:wrap;align-items:center;gap:4px 10px;margin:22px 0 0;color:var(--muted)}.saved::before{content:"";width:10px;height:10px;border-radius:50%;background:var(--good)}.saved.bad::before{background:var(--bad)}
-.course{display:block;text-decoration:none;color:inherit;border-left:6px solid var(--c)}
-.course h2{margin:2px 0 6px;font-size:21px}
-.course .bar2{margin-top:10px}
-.soon{opacity:.6;border-left-color:var(--line)}
-.sync{margin-top:22px;max-width:720px}
-.sync h2{margin:0 0 6px;font-size:19px}
-.sync p{margin:0 0 10px}
+.home{max-width:1200px;margin:0 auto;padding:0 24px 50px}
+.home h2{margin:26px 0 12px;font-size:23px}
+.hero{position:relative;overflow:hidden;background:var(--deck);color:#fff}
+.hero svg.hills{position:absolute;left:0;bottom:0;width:100%;height:100px}.hills .h1{fill:var(--deck2)}.hills .h2{fill:#1D4E9E}:root[data-theme="dark"] .hills .h2{fill:#183F80}
+.hero-in{position:relative;max-width:1200px;margin:0 auto;padding:24px 24px 62px;display:flex;flex-wrap:wrap;gap:26px 64px;align-items:flex-end}
+.hero :focus-visible{outline-color:#fff}
+.hero h1{margin:0;font-size:clamp(30px,3.6vw,42px);max-width:none}.hero p{margin:5px 0 16px;color:var(--ondeck)}
+.hi{flex:1.4 1 420px;min-width:0}.wk{flex:1 1 340px;min-width:0}
+.next{border:0;display:flex;align-items:center;gap:14px;max-width:520px;background:var(--surface);color:var(--ink);border-radius:14px;padding:15px 18px;text-decoration:none}
+.next>span{flex:1;min-width:0}.next small{display:block;font-size:15px;color:var(--muted)}.next b{font-size:20px;line-height:1.25}
+.next i{flex:none;width:46px;height:46px;border-radius:50%;background:var(--p1);display:grid;place-items:center}.next i svg{width:21px;fill:none;stroke:var(--onp1);stroke-width:2.8;stroke-linecap:round;stroke-linejoin:round}
+.next:hover i{transform:translateX(3px)}@media(prefers-reduced-motion:no-preference){.next i{transition:transform .15s}}
+.wkh{display:flex;justify-content:space-between;align-items:baseline;gap:12px;margin-bottom:11px}.hero .wkh h2{margin:0;font-size:18px}.wkh span{color:var(--ondeck);font-size:15px}
+.days{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:8px;text-align:center;font-size:14px;color:var(--ondeck)}
+.days b{display:grid;place-items:center;height:38px;max-width:44px;margin:0 auto 5px;border-radius:10px;background:rgba(255,255,255,.1);font-size:16px}
+.days .did b{background:#F0A45F;color:#172033}.days .now{color:#fff}.days .now b{box-shadow:0 0 0 2.5px #fff}
+.courses{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,310px),1fr));gap:16px}
+.course{--t:var(--c);display:flex;flex-direction:column;gap:11px;padding:18px 20px 20px;border-top:8px solid var(--c)}
+:root[data-theme="dark"] .course{--t:color-mix(in srgb,var(--c) 50%,#fff)}
+.course .hd{display:flex;gap:14px;align-items:flex-start}.course h3{flex:1;margin:0;font-size:20px;line-height:1.25}.course h3 a{color:inherit;text-decoration:none}.course h3 a:hover{text-decoration:underline}
+.course .pc{font-size:25px;line-height:1.1;color:var(--t)}.course .bar2{margin:0}.course .bar2 i{background:var(--t)}
+.course .st{display:flex;flex-wrap:wrap;justify-content:space-between;gap:0 12px;font-size:15px;color:var(--muted)}.course .st a{color:var(--p2);font-weight:700}.course .st b{color:var(--good)}
+@media(hover:none){.course .st a{padding:8px 0;margin:-8px 0}}
+.links{display:flex;flex-wrap:wrap;gap:8px;margin-top:auto}.links a{min-height:44px;padding:0 14px;border-radius:10px;background:var(--soft);color:var(--ink);font-weight:700;font-size:15px;text-decoration:none;display:flex;align-items:center}.links a:hover{background:var(--line)}
+.blurb{margin:0;font-size:15.5px;line-height:1.45;color:var(--muted)}
+.set{margin-top:18px;padding:4px 20px;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,380px),1fr));gap:0 40px}.set:not(:has(section:not([hidden]))){display:none}
+.sync h2{margin:0;font-size:17px}.sync p{margin:0;font-size:15px}
+.set .sync{padding:13px 0;display:flex;flex-wrap:wrap;align-items:center;gap:8px 16px}.set .tx{flex:1 1 190px;min-width:0}
 .sync form,.sync .acts{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
-.sync input{flex:1 1 260px;min-width:0;font:inherit;padding:8px 10px;border-radius:10px;border:1.5px solid var(--line);background:var(--paper);color:var(--ink)}
-.sync .msg{margin-top:8px;font-size:14.5px;min-height:1.2em}
-.sync .msg.bad{color:var(--bad,#c0392b)}
-.cards2{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:14px;margin-top:14px;max-width:1080px}
-.cards2 .sync{margin-top:0;max-width:none}
-.sync select{font:inherit;padding:6px 8px;border-radius:10px;border:1.5px solid var(--line);background:var(--paper);color:var(--ink)}
+.sync select{font:inherit;font-size:15px;min-height:44px;padding:0 10px;border-radius:10px;border:1.5px solid var(--line);background:var(--paper);color:var(--ink)}
+.sync .msg{flex-basis:100%;font-size:15px}.sync .msg:empty{display:none}.sync .msg.bad{color:var(--bad)}
+.card.sync{margin-top:18px;display:grid;gap:9px}
+.saved{display:flex;flex-wrap:wrap;align-items:center;gap:4px 10px;margin:16px 0 0;color:var(--muted);font-size:15px}.saved::before{content:"";width:10px;height:10px;border-radius:50%;background:var(--good)}.saved.bad::before{background:var(--bad)}
+@media(max-width:600px){.home{padding:0 20px 36px}.home h2{margin-top:20px}.hero-in{padding:12px 20px 46px;gap:20px}.hi,.wk{flex-basis:100%}.hero svg.hills{height:74px}}
 </style>
 </head>
 <body>
 <header class="deck" data-page="home"></header>
+<section class="hero"><svg class="hills" viewBox="0 0 390 150" preserveAspectRatio="none" aria-hidden="true"><path class="h1" d="M0 150V92l70-42 58 38 74-62 82 66 46-30 60 44v44z"/><path class="h2" d="M0 150v-26l92-34 76 32 88-44 134 60v12z"/></svg>
+  <div class="hero-in"><div class="hi"><h1 id="hello">EagleHunt</h1><p id="todo"></p><a class="next" id="next"></a></div>
+  <section class="wk" aria-label="Your last 7 days"><div class="wkh"><h2>Your last 7 days</h2><span id="streak"></span></div><ol class="days" id="days"></ol></section></div></section>
 <main class="home">
-  <h1 id="hello">EagleHunt</h1>
-  <a class="next" id="next" hidden></a>
-  <h2 class="part">Your courses</h2>
+  <h2>Your courses</h2>
   <div class="courses" id="courses"></div>
+  <div class="card set"><section class="sync" id="remind" aria-live="polite"></section><section class="sync" id="install" hidden></section></div>
   <section class="card sync" id="sync" aria-live="polite"></section>
-  <div class="cards2"><section class="card sync" id="remind" aria-live="polite"></section><section class="card sync" id="install" hidden></section></div>
 </main>
 <script src="courses/registry.js"></script>
 <script src="core/account.js"></script>
@@ -55,21 +70,41 @@
 <script src="core/shell.js"></script>
 <script>
 const { esc, read } = EH.shell;
-const renderCourses = () => { document.getElementById('courses').innerHTML = COURSES.map(c => {
-  const p = c.progress, done = p ? p.done(read(p.key)) : 0;
-  return `<a class="card course" href="${esc(c.path)}index.html" style="--c:${esc(c.colour)}"><h2>${esc(c.title)}</h2><p style="margin:0">${esc(c.blurb)}</p>${p ? `<div class="muted" style="margin-top:8px;font-size:14px">${done} of ${p.total} ${esc(p.label)}</div><div class="bar2"><i style="width:${p.total ? done / p.total * 100 : 0}%"></i></div>` : ''}</a>`;
-}).join('') + '<div class="card course soon"><h2>More courses later</h2><p style="margin:0">Each new course is added in its own folder under courses/ and appears here.</p></div>'; };
-// The course studied last on any device, from the study logs.
-function renderNext() {
-  const u = EH.account.user(); document.getElementById('hello').textContent = u ? `Hello, ${u.name.split(' ')[0]}` : 'EagleHunt';
-  const last = COURSES.map(c => { const l = read(`${c.id}.log`), h = l && Array.isArray(l.hist) ? l.hist : []; return { c, t: Math.max(0, ...h.map(e => Number(e.t) || 0)) }; }).sort((a, b) => b.t - a.t)[0];
-  const el = document.getElementById('next'); el.hidden = !last.t; if (!last.t) return;
-  el.href = last.c.path + 'index.html'; el.innerHTML = `<span>Continue</span><b>${esc(last.c.title)}</b><span>Last studied ${esc(EH.shell.day(last.t))}</span>`;
+const $ = id => document.getElementById(id);
+const dayKey = d => `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;   // the learner's own date, not UTC
+const back = n => { const d = new Date(); d.setHours(12, 0, 0, 0); d.setDate(d.getDate() - n); return d; };
+const logOf = c => (c.logs || []).flatMap(k => { const l = read(k); return l && Array.isArray(l.hist) ? l.hist.filter(e => e && e.d) : []; });
+// The same rule as in the courses: a record with no "n" is an old one, due 7 days after it was done.
+const dueOf = c => {
+  const now = dayKey(new Date()), old = dayKey(back(7));
+  return Object.entries(read(c.progress.key) || {}).filter(([unit, st]) => st && st.s && !st.f && (!c.due || c.due(unit)) && ('n' in st ? st.n && st.n <= now : !st.r && st.d && st.d <= old)).length;
+};
+function render() {
+  const u = EH.account.user(), h = new Date().getHours(), all = COURSES.map(c => ({ c, log: logOf(c), due: dueOf(c), done: c.progress.done(read(c.progress.key)) }));
+  const due = all.reduce((n, x) => n + x.due, 0), hist = all.flatMap(x => x.log), per = {};
+  hist.forEach(e => { per[e.d] = (per[e.d] || 0) + 1; });
+  $('hello').textContent = `${h >= 4 && h < 12 ? 'Good morning' : h >= 12 && h < 17 ? 'Good afternoon' : 'Good evening'}${u ? `, ${u.name.split(' ')[0]}` : ''}`;
+  $('todo').textContent = due ? `${due} review${due === 1 ? ' is' : 's are'} due today.` : hist.length ? 'No reviews are due today.' : 'Pick a course and start with one small part.';
+  // The course studied last on any device, from the study logs; for a new learner the first course.
+  const last = all.map(x => ({ c: x.c, t: Math.max(0, ...x.log.map(e => Number(e.t) || 0)) })).sort((a, b) => b.t - a.t)[0];
+  const when = last.t && (dayKey(new Date(last.t)) === dayKey(new Date()) ? 'today' : dayKey(new Date(last.t)) === dayKey(back(1)) ? 'yesterday' : EH.shell.day(last.t));
+  $('next').href = last.c.path + 'index.html';
+  $('next').innerHTML = `<span><small>${last.t ? `Continue, last studied ${esc(when)}` : 'Start here'}</small><b>${esc(last.c.title)}</b></span><i aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></i>`;
+  let n = per[dayKey(new Date())] ? 0 : 1, run = 0; while (per[dayKey(back(n))]) { run++; n++; }
+  $('streak').textContent = run ? `${run} day${run === 1 ? '' : 's'} in a row` : '';
+  $('days').innerHTML = [6, 5, 4, 3, 2, 1, 0].map(i => { const d = back(i), k = per[dayKey(d)] || 0; return `<li class="${k ? 'did' : ''}${i ? '' : ' now'}"><b aria-hidden="true">${k > 99 ? '99+' : k || '–'}</b><span aria-hidden="true">${d.toLocaleDateString(undefined, { weekday: 'short' })}</span><span class="vh">${d.toLocaleDateString(undefined, { weekday: 'long' })}: ${k} done</span></li>`; }).join('');
+  $('courses').innerHTML = all.map(({ c, due, done }) => {
+    const p = c.progress, page = c.path + 'index.html', pc = p.total ? done / p.total * 100 : 0;
+    return `<article class="card course" style="--c:${esc(c.colour)}"><div class="hd"><h3><a href="${esc(page)}">${esc(c.title)}</a></h3>${done ? `<strong class="pc">${pc < 1 ? '&lt;1' : Math.floor(pc)}%</strong>` : ''}</div>
+      ${done ? '' : `<p class="blurb">${esc(c.blurb)}</p>`}<div class="bar2" aria-hidden="true"><i style="width:${pc}%"></i></div>
+      <div class="st"><span>${done} of ${p.total} ${esc(p.label)}</span>${due ? `<a href="${esc(page + (c.review || ''))}">${due} to review</a>` : done ? '<b>No reviews due</b>' : ''}</div>
+      <div class="links">${done ? '' : `<a href="${esc(page)}">Start</a>`}${(c.links || []).map(([name, hash]) => `<a href="${esc(page + hash)}">${esc(name)}</a>`).join('')}</div></article>`;
+  }).join('');
 }
-renderCourses(); renderNext();
-addEventListener('eh:changed', renderNext); addEventListener('storage', renderNext);
-addEventListener('eh:changed', renderCourses);
-addEventListener('storage', renderCourses);
+render();
+addEventListener('eh:changed', render); addEventListener('storage', render);
+document.addEventListener('visibilitychange', () => { if (!document.hidden) render(); });      // the day may have changed
+addEventListener('pageshow', e => { if (e.persisted) render(); });
 
 // ---------- sync card ----------
 const S = EH.sync, A = EH.account, box = document.getElementById('sync');
@@ -81,7 +116,7 @@ function renderSync() {
   if (!S.connected()) {          // a local copy of the site, or a session that ended
     box.innerHTML = `<h2>Not saved online</h2>
       <p class="muted">${A.HERE ? 'This is a copy of the site on your computer. Its progress is only in this browser. Sign in once to save it with the rest.' : 'You are signed out. New progress stays in this browser until you sign in again.'}</p>
-      <div class="acts"><button class="chip primary" type="button" id="syncStart">${A.HERE ? 'Save this browser online' : 'Sign in'}</button></div><div class="msg" id="syncMsg"></div>`;
+      <div class="acts"><button class="btn main" type="button" id="syncStart">${A.HERE ? 'Save this browser online' : 'Sign in'}</button></div><div class="msg" id="syncMsg"></div>`;
     document.getElementById('syncStart').addEventListener('click', e => { e.target.disabled = true; S.saveOnline().then(renderSync); });
     return;
   }
@@ -98,21 +133,21 @@ const R = EH.reminders, rbox = document.getElementById('remind');
 const hourName = h => new Date(2000, 0, 1, h).toLocaleTimeString([], { hour: 'numeric', minute: '2-digit' });
 const hourSel = sel => `<select id="remHour" aria-label="Reminder time">${Array.from({ length: 17 }, (_, i) => i + 6).map(h => `<option value="${h}" ${h === sel ? 'selected' : ''}>${hourName(h)}</option>`).join('')}</select>`;
 async function renderRemind() {
-  const head = '<h2>Daily reminder</h2>';
+  const head = '<h2>Daily reminder</h2>', tx = t => `<div class="tx">${head}<p class="muted">${t}</p></div>`;
   if (!R.supported()) {
-    rbox.innerHTML = head + (R.isIOS && !R.installed()
-      ? '<p class="muted">On iPhone, reminders work in the installed app. Install EagleHunt (see the next card), open it from the Home Screen, and turn the reminder on there.</p>'
-      : '<p class="muted">This browser cannot show reminders. Chrome, Edge, Firefox and Safari can.</p>');
+    rbox.innerHTML = tx(R.isIOS && !R.installed()
+      ? 'On iPhone, reminders work in the installed app. Install EagleHunt first, open it from the Home Screen, and turn the reminder on there.'
+      : 'This browser cannot show reminders. Chrome, Edge, Firefox and Safari can.');
     return;
   }
-  if (!S.connected()) { rbox.innerHTML = head + '<p class="muted">Save this browser online first: the reminder is sent by the server, on days when reviews are due.</p>'; return; }
+  if (!S.connected()) { rbox.innerHTML = tx('Sign in first: the reminder is sent by the server.'); return; }
   const sub = await R.current().catch(() => null), on = sub && R.saved();
   const blocked = Notification.permission === 'denied';
-  rbox.innerHTML = head + (on
-    ? `<p class="muted">On: one notification at <b>${hourName(R.saved().hour)}</b> on days with reviews due. Tap it to open Today.</p>
-       <form id="remForm">${hourSel(R.saved().hour)}<button class="chip" type="submit">Change time</button><button class="chip" type="button" id="remTest">Send a test</button><button class="chip" type="button" id="remOff">Turn off</button></form>`
-    : `<p class="muted">One notification a day, only when reviews are due, at the time you pick.${blocked ? ' Notifications are blocked for this site: allow them in the browser settings first.' : ''}</p>
-       <form id="remForm">${hourSel(8)}<button class="chip primary" type="submit">Turn on reminder</button></form>`)
+  rbox.innerHTML = (on
+    ? `${tx(`On at <b>${hourName(R.saved().hour)}</b>, on days with reviews due.`)}
+       <form id="remForm">${hourSel(R.saved().hour)}<button class="btn" type="submit">Change time</button><button class="btn" type="button" id="remTest">Send a test</button><button class="btn" type="button" id="remOff">Turn off</button></form>`
+    : `${tx(`Only on days with reviews due.${blocked ? ' Notifications are blocked for this site: allow them in the browser settings first.' : ''}`)}
+       <form id="remForm">${hourSel(8)}<button class="btn" type="submit">Turn on</button></form>`)
     + '<div class="msg" id="remMsg"></div>';
   const msg = (t, bad) => { const m = document.getElementById('remMsg'); m.className = `msg ${bad ? 'bad' : ''}`; m.textContent = t; };
   document.getElementById('remForm').addEventListener('submit', async e => {
@@ -135,13 +170,13 @@ function renderInstall() {
   if (R.installed()) { ibox.hidden = true; return; }
   if (installEvent) {
     ibox.hidden = false;
-    ibox.innerHTML = '<h2>Install as an app</h2><p class="muted">Opens full screen from your Home Screen or dock, works offline.</p><div class="acts"><button class="chip primary" type="button" id="doInstall">Install EagleHunt</button></div>';
+    ibox.innerHTML = '<div class="tx"><h2>Install as an app</h2><p class="muted">Full screen, works offline.</p></div><button class="btn" type="button" id="doInstall">Install</button>';
     document.getElementById('doInstall').addEventListener('click', async () => { installEvent.prompt(); await installEvent.userChoice.catch(() => {}); installEvent = null; renderInstall(); });
     return;
   }
   if (R.isIOS) {
     ibox.hidden = false;
-    ibox.innerHTML = '<h2>Install as an app</h2><p class="muted">In Safari, tap <b>Share</b>, then <b>Add to Home Screen</b>. Open EagleHunt from the Home Screen: it runs full screen, works offline, and can show the daily reminder.</p>';
+    ibox.innerHTML = '<div class="tx"><h2>Install as an app</h2><p class="muted">In Safari, tap <b>Share</b>, then <b>Add to Home Screen</b>. Open EagleHunt from the Home Screen: it runs full screen, works offline, and can show the daily reminder.</p></div>';
     return;
   }
   ibox.hidden = true;

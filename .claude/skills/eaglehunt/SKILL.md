@@ -17,6 +17,9 @@ description: How the EagleHunt repo is organised and how to add a new course to 
     path: 'courses/sql/',                        // relative to web/
     colour: '#2f7d6d',                           // the stripe on the home card
     progress: { key: 'sql.p', total: 120, done: v => …, label: 'problems solved' },   // optional
+    logs: ['sql.log'], review: '#today',         // saved { hist: [{ d, t }] } lists for "Your last 7 days"; the page with the due reviews
+    due: unit => true,                           // optional: which records of progress.key count as reviews
+    links: [['Today', '#today']],                // short links on the home card
     files: ['index.html', 'js/data.js', …],      // every file the course serves, relative to path
   }
   ```

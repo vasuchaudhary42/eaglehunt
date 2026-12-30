@@ -281,6 +281,14 @@ What it cannot check, so a reviewer must: that the explanation is correct and cl
 - Re-solve is a single box; there is no 3 / 10 / 30 day review schedule.
 - "Today" for progress is in UTC.
 
+## The page frame (2026-12-30)
+
+- `css/shell.css` holds the top bar, the phone tabs, the overview, the search box and the phone form of the problem table. The content classes stay in `core/style.css`.
+- Five places, the same on a computer (top bar) and a phone (tabs at the bottom): Learn `#home`, Today, Problems `#bank`, Interview, More `#more`. A new page goes under More and into `PLACES` (search), `known` in `route()` and the `more` pattern in `renderSide()`.
+- `#home` = `heroHome()` (next problem and three numbers) and `viewHome()` (the topics as a path). It has no side list, because the page is the list.
+- Search (`/` or the top bar): `findAll(q)` over problems, topics, strategies and pages.
+- Put the thing to do first on a page; explanations go into a `<details class="fold small">`.
+
 ## Progress, reviews and sync (page logic in `index.html`)
 
 - `dsa.p[slug]`: `s` solved, `d` date solved, `v` reviews passed, `n` next review date (`null` = mastered), `l` last review, `r` mastered. Records without `n` are older ones: due 7 days after `d`.
