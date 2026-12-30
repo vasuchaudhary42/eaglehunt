@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Users · EagleHunt admin</title>
-<meta name="theme-color" content="#172033">
+<title>Users · Interview Hunt admin</title>
+<meta name="theme-color" content="#16213A">
 <link rel="apple-touch-icon" href="core/icons/apple-touch-icon.png">
 <link rel="icon" type="image/png" sizes="32x32" href="core/icons/favicon-32.png">
 <link rel="stylesheet" href="core/fonts/fonts.css">
@@ -24,7 +24,7 @@ table{width:100%;border-collapse:separate;border-spacing:0;background:var(--surf
 .adm .num{text-align:right}.adm td small,.adm th small{display:block;color:var(--muted);font-size:14px}
 tr[aria-selected="true"]>*{background:color-mix(in srgb,var(--p1) 9%,transparent)}
 .open{all:unset;cursor:pointer;display:flex;align-items:center;gap:11px;width:100%}.open:focus-visible{outline:3px solid var(--p1);outline-offset:3px;border-radius:8px}
-.open .av{background:var(--deck2)}.off .av{background:var(--muted)}
+.open .av{background:#3D5C94}.off .av{background:var(--muted)}
 .side{display:grid;gap:14px;position:static;padding:0;max-height:none;overflow:visible}.side.card{padding:18px}.side h2{margin:0;font-size:21px;overflow-wrap:anywhere}.side form{display:grid;gap:13px}
 .newpin{background:#145C3D;color:#fff;border-radius:14px;padding:20px;display:grid;gap:8px}.newpin h2{font-size:18px}.newpin b{font:600 44px/1.2 "JetBrains Mono",monospace;letter-spacing:.22em}.newpin p{margin:0;color:#D5EDE1}.newpin .btn{background:#fff;color:#145C3D;border-color:#fff}.newpin .btn.quiet{background:none;color:#fff}
 .uhead{display:flex;align-items:center;gap:12px}.uhead>div{flex:1;min-width:0}
@@ -83,7 +83,7 @@ let page = 0, q = '', show = '', users = [], open = null, asked = 0;
 // On a small screen the list and the side panel take turns.
 const panel = on => { $('all').classList.toggle('panel', on); $('back').hidden = !on; };
 function showPin(user, mpin, made) {
-  const say = `EagleHunt\n${A.ROOT.replace(/\/$/, '')}\nPhone: ${user.phone}\nMPIN: ${mpin}\nChange the MPIN after you sign in.`;
+  const say = `Interview Hunt\n${A.ROOT.replace(/\/$/, '')}\nPhone: ${user.phone}\nMPIN: ${mpin}\nChange the MPIN after you sign in.`;
   $('pinBox').hidden = false;
   $('pinBox').innerHTML = `<h2>${made ? `${esc(user.name)} is added` : `New MPIN for ${esc(user.name)}`}</h2><b class="pin4">${esc(mpin)}</b><p>Give this MPIN to the user now. You see it only once.</p><button class="btn" type="button" id="copy">Copy the message</button><button class="btn quiet" type="button" id="hidePin">Hide</button>`;
   $('copy').addEventListener('click', async e => { try { await navigator.clipboard.writeText(say); e.target.textContent = 'Copied'; } catch (err) { e.target.textContent = 'Could not copy. Write it down.'; } });

@@ -1,4 +1,4 @@
-# EagleHunt
+# Interview Hunt
 
 A personal study space for interview preparation. Today it holds three courses: data structures and algorithms, Python for JavaScript developers, and English for your career. More are added later in `web/courses/`.
 

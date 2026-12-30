@@ -1,13 +1,13 @@
 {
-  "name": "EagleHunt",
-  "short_name": "EagleHunt",
-  "description": "A personal study space for interview preparation. Courses: data structures and algorithms (337 problems, each explained and animated).",
+  "name": "Interview Hunt",
+  "short_name": "Interview Hunt",
+  "description": "Prepare for interviews: data structures and algorithms, Python and career English, with reviews at the right time.",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",
   "orientation": "any",
-  "background_color": "#F3F5F7",
-  "theme_color": "#172033",
+  "background_color": "#F7F8FA",
+  "theme_color": "#16213A",
   "icons": [
     {
       "src": "core/icons/icon-192.png",

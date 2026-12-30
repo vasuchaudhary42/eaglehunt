@@ -1,4 +1,4 @@
-// EagleHunt sync: keeps each device's progress in step with the server (api/app.mjs).
+// Interview Hunt sync: keeps each device's progress in step with the server (api/app.mjs).
 //
 // The device is always the main copy: pages save to localStorage as before, and nothing
 // waits for the network. This file sends what changed and brings in what other devices

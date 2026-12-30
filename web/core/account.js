@@ -1,4 +1,4 @@
-// EagleHunt account: who is signed in on this browser, and whose study data is stored in it.
+// Interview Hunt account: who is signed in on this browser, and whose study data is stored in it.
 // Load it before sync.js, on every page. Pages keep reading and writing localStorage as before.
 //
 // - eh.token  the session token (the server keeps only its fingerprint); eh.user { id, name, role } for the page to show.

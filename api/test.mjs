@@ -438,7 +438,7 @@ await test('reminders: subscribe, bad input refused, test message decrypts and i
   assert.equal(sentRequests.length, 1); assert.equal(sentRequests[0].url, ENDPOINT);
   await checkVapid(sentRequests[0]);
   const msg = await phone.decrypt(sentRequests[0].init.body);
-  assert.equal(msg.title, 'EagleHunt (test)'); assert.match(msg.body, /^Reminders work\./);
+  assert.equal(msg.title, 'Interview Hunt (test)'); assert.match(msg.body, /^Reminders work\./);
 });
 
 await test('reminders: sent once at the chosen local time, only when reviews are due', async () => {

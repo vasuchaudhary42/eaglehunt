@@ -1,4 +1,6 @@
-# EagleHunt
+# Interview Hunt
+
+The product is called **Interview Hunt** since 2026-12-30 (before: EagleHunt). The web address, the Worker, the repo, the skill and the saved keys (`eh.*`) keep the old name on purpose: changing them would cut off installed apps and saved progress.
 
 A personal study space for interview preparation. AI writes the courses; the owner studies from them on the web and on the phone (installed from the browser). Today it holds three courses: DSA (19 topics, 337 problems, each explained, tested and animated), Python (21 chapters of notes in two tracks) and English for your career (144 lessons in 24 units; all are written; plus the Sounds, Speaking and Writing books). More courses are added later, each in its own folder, built the same way.
 
@@ -14,6 +16,7 @@ The web app is static (no build step, works offline) and lives in `web/`. Everyt
 | `web/courses/<id>/` | One course: its own `index.html`, its content, its `check.js`. DSA's rules: `dsa-course` skill; Python's: `course-python` skill; English's: `course-english` skill |
 | `web/core/` | Shared by every course: `style.css`, `fonts/`, `icons/`, `push.js` (daily reminder sign-up), `sync.js` (progress across devices; a course opts in with a `sync` entry in the registry and calls `EH.sync.touched(key)` after saving) |
 | `web/login.html`, `web/account.html`, `web/admin.html` | Sign in and create an account; the learner's own page (name, MPIN, devices, export, sign out); the admin's page to add, edit and block users |
+| `web/core/course.css` | The frame of a course page (top bar, phone tabs, overview, path), used by DSA and Python |
 | `web/core/pages.css`, `web/core/shell.js` | The look, top bar and MPIN boxes of home and those three pages |
 | `web/core/account.js` | Who is signed in, and whose data is in this browser. Loaded before `sync.js` on every page |
 | `web/sw.js` | Offline cache: the core files plus every file in the registry, each with a fingerprint, so a browser takes a new version only as a whole |
@@ -43,5 +46,6 @@ The web app is static (no build step, works offline) and lives in `web/`. Everyt
 11. Database migrations are numbered up/down pairs in `db/migrations/`, and every one must be safe to run twice.
 12. Stay on free plans. Anything that would cost money is the owner's decision, asked first.
 13. Secrets (the Neon connection string, the access key) never go into the repo, chat or a command line Claude runs. The owner sets them in the Cloudflare dashboard.
+14. One theme: every colour, the type and the corners come from the variables in `web/core/style.css` (the note at its top says what each is for). No page sets its own colours, gradients or shadows.
 
 Load the `eaglehunt` skill before changing the repo structure or adding a course; load the course's own skill (`dsa-course`, `course-python`, `course-english`) before changing its content.

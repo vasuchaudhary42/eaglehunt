@@ -3,9 +3,9 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>EagleHunt</title>
+<title>Interview Hunt</title>
 <link rel="manifest" href="manifest.webmanifest">
-<meta name="theme-color" content="#172033">
+<meta name="theme-color" content="#16213A">
 <link rel="apple-touch-icon" href="core/icons/apple-touch-icon.png">
 <link rel="icon" type="image/png" sizes="32x32" href="core/icons/favicon-32.png">
 <link rel="stylesheet" href="core/fonts/fonts.css">
@@ -18,28 +18,27 @@
 <style>
 .home{max-width:1200px;margin:0 auto;padding:0 24px 50px}
 .home h2{margin:26px 0 12px;font-size:23px}
-.hero{position:relative;overflow:hidden;background:var(--deck);color:#fff}
-.hero svg.hills{position:absolute;left:0;bottom:0;width:100%;height:100px}.hills .h1{fill:var(--deck2)}.hills .h2{fill:#1D4E9E}:root[data-theme="dark"] .hills .h2{fill:#183F80}
-.hero-in{position:relative;max-width:1200px;margin:0 auto;padding:24px 24px 62px;display:flex;flex-wrap:wrap;gap:26px 64px;align-items:flex-end}
-.hero :focus-visible{outline-color:#fff}
-.hero h1{margin:0;font-size:clamp(30px,3.6vw,42px);max-width:none}.hero p{margin:5px 0 16px;color:var(--ondeck)}
+.hero{background:var(--surface);border-bottom:1px solid var(--line)}
+.hero-in{max-width:1200px;margin:0 auto;padding:36px 24px 38px;display:flex;flex-wrap:wrap;gap:28px 64px;align-items:flex-end}
+.hero h1{margin:0;font-size:clamp(28px,3.2vw,38px);max-width:none}.hero p{margin:4px 0 18px;color:var(--muted)}
 .hi{flex:1.4 1 420px;min-width:0}.wk{flex:1 1 340px;min-width:0}
-.next{border:0;display:flex;align-items:center;gap:14px;max-width:520px;background:var(--surface);color:var(--ink);border-radius:14px;padding:15px 18px;text-decoration:none}
-.next>span{flex:1;min-width:0}.next small{display:block;font-size:15px;color:var(--muted)}.next b{font-size:20px;line-height:1.25}
-.next i{flex:none;width:46px;height:46px;border-radius:50%;background:var(--p1);display:grid;place-items:center}.next i svg{width:21px;fill:none;stroke:var(--onp1);stroke-width:2.8;stroke-linecap:round;stroke-linejoin:round}
+.next{border:0;display:flex;align-items:center;gap:14px;max-width:560px;background:var(--lead);color:#fff;border-radius:12px;padding:18px 20px;text-decoration:none}
+.next>span{flex:1;min-width:0}.next small{display:block;font-size:15px;color:var(--ondeck)}.next b{font-size:20px;line-height:1.3}
+.next i{flex:none;width:44px;height:44px;border-radius:50%;background:#fff;display:grid;place-items:center}.next i svg{width:20px;fill:none;stroke:#16213A;stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round}
 .next:hover i{transform:translateX(3px)}@media(prefers-reduced-motion:no-preference){.next i{transition:transform .15s}}
-.wkh{display:flex;justify-content:space-between;align-items:baseline;gap:12px;margin-bottom:11px}.hero .wkh h2{margin:0;font-size:18px}.wkh span{color:var(--ondeck);font-size:15px}
-.days{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:8px;text-align:center;font-size:14px;color:var(--ondeck)}
-.days b{display:grid;place-items:center;height:38px;max-width:44px;margin:0 auto 5px;border-radius:10px;background:rgba(255,255,255,.1);font-size:16px}
-.days .did b{background:#F0A45F;color:#172033}.days .now{color:#fff}.days .now b{box-shadow:0 0 0 2.5px #fff}
+.wkh{display:flex;justify-content:space-between;align-items:baseline;gap:12px;margin-bottom:12px}.hero .wkh h2{margin:0;font-size:17px}.wkh span{color:var(--muted);font-size:15px}
+.days{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:8px;text-align:center;font-size:14px;color:var(--muted)}
+.days b{display:grid;place-items:center;height:40px;margin:0 0 5px;border-radius:8px;background:var(--soft);font-size:16px}
+.days .did b{background:color-mix(in srgb,var(--p1) 16%,var(--surface));color:var(--p1)}.days .now{color:var(--ink);font-weight:700}.days .now b{box-shadow:inset 0 0 0 2px var(--p1)}
 .courses{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,310px),1fr));gap:16px}
-.course{--t:var(--c);display:flex;flex-direction:column;gap:11px;padding:18px 20px 20px;border-top:8px solid var(--c)}
-:root[data-theme="dark"] .course{--t:color-mix(in srgb,var(--c) 50%,#fff)}
-.course .hd{display:flex;gap:14px;align-items:flex-start}.course h3{flex:1;margin:0;font-size:20px;line-height:1.25}.course h3 a{color:inherit;text-decoration:none}.course h3 a:hover{text-decoration:underline}
-.course .pc{font-size:25px;line-height:1.1;color:var(--t)}.course .bar2{margin:0}.course .bar2 i{background:var(--t)}
+.course{display:flex;flex-direction:column;gap:12px;padding:20px}
+.course{--t:var(--c)}:root[data-theme="dark"] .course{--t:color-mix(in srgb,var(--c) 50%,#fff)}
+.ci{flex:none;width:42px;height:42px;border-radius:10px;display:grid;place-items:center;background:color-mix(in srgb,var(--t) 13%,transparent);color:var(--t)}.ci svg{width:23px;fill:none;stroke:currentColor;stroke-width:2.1;stroke-linecap:round;stroke-linejoin:round}
+.course .hd{display:flex;gap:12px;align-items:center}.course h3{flex:1;margin:0;font-size:20px;line-height:1.25}.course h3 a{color:inherit;text-decoration:none}.course h3 a:hover{text-decoration:underline}
+.course .pc{font-size:22px;line-height:1.25}.course .bar2{margin:0}.course .bar2 i{background:var(--t)}
 .course .st{display:flex;flex-wrap:wrap;justify-content:space-between;gap:0 12px;font-size:15px;color:var(--muted)}.course .st a{color:var(--p2);font-weight:700}.course .st b{color:var(--good)}
 @media(hover:none){.course .st a{padding:8px 0;margin:-8px 0}}
-.links{display:flex;flex-wrap:wrap;gap:8px;margin-top:auto}.links a{min-height:44px;padding:0 14px;border-radius:10px;background:var(--soft);color:var(--ink);font-weight:700;font-size:15px;text-decoration:none;display:flex;align-items:center}.links a:hover{background:var(--line)}
+.links{display:flex;flex-wrap:wrap;gap:8px;margin-top:auto}.links a{min-height:44px;padding:0 14px;border-radius:8px;background:var(--soft);color:var(--ink);font-weight:700;font-size:15px;text-decoration:none;display:flex;align-items:center}.links a:hover{background:var(--line)}
 .blurb{margin:0;font-size:15.5px;line-height:1.45;color:var(--muted)}
 .set{margin-top:18px;padding:4px 20px;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,380px),1fr));gap:0 40px}.set:not(:has(section:not([hidden]))){display:none}
 .sync h2{margin:0;font-size:17px}.sync p{margin:0;font-size:15px}
@@ -49,13 +48,12 @@
 .sync .msg{flex-basis:100%;font-size:15px}.sync .msg:empty{display:none}.sync .msg.bad{color:var(--bad)}
 .card.sync{margin-top:18px;display:grid;gap:9px}
 .saved{display:flex;flex-wrap:wrap;align-items:center;gap:4px 10px;margin:16px 0 0;color:var(--muted);font-size:15px}.saved::before{content:"";width:10px;height:10px;border-radius:50%;background:var(--good)}.saved.bad::before{background:var(--bad)}
-@media(max-width:600px){.home{padding:0 20px 36px}.home h2{margin-top:20px}.hero-in{padding:12px 20px 46px;gap:20px}.hi,.wk{flex-basis:100%}.hero svg.hills{height:74px}}
+@media(max-width:600px){.home{padding:0 20px 36px}.home h2{margin-top:20px}.hero-in{padding:20px 20px 24px;gap:22px}.hi,.wk{flex-basis:100%}}
 </style>
 </head>
 <body>
 <header class="deck" data-page="home"></header>
-<section class="hero"><svg class="hills" viewBox="0 0 390 150" preserveAspectRatio="none" aria-hidden="true"><path class="h1" d="M0 150V92l70-42 58 38 74-62 82 66 46-30 60 44v44z"/><path class="h2" d="M0 150v-26l92-34 76 32 88-44 134 60v12z"/></svg>
-  <div class="hero-in"><div class="hi"><h1 id="hello">EagleHunt</h1><p id="todo"></p><a class="next" id="next"></a></div>
+<section class="hero">  <div class="hero-in"><div class="hi"><h1 id="hello">Interview Hunt</h1><p id="todo"></p><a class="next" id="next"></a></div>
   <section class="wk" aria-label="Your last 7 days"><div class="wkh"><h2>Your last 7 days</h2><span id="streak"></span></div><ol class="days" id="days"></ol></section></div></section>
 <main class="home">
   <h2>Your courses</h2>
@@ -95,7 +93,7 @@ function render() {
   $('days').innerHTML = [6, 5, 4, 3, 2, 1, 0].map(i => { const d = back(i), k = per[dayKey(d)] || 0; return `<li class="${k ? 'did' : ''}${i ? '' : ' now'}"><b aria-hidden="true">${k > 99 ? '99+' : k || '–'}</b><span aria-hidden="true">${d.toLocaleDateString(undefined, { weekday: 'short' })}</span><span class="vh">${d.toLocaleDateString(undefined, { weekday: 'long' })}: ${k} done</span></li>`; }).join('');
   $('courses').innerHTML = all.map(({ c, due, done }) => {
     const p = c.progress, page = c.path + 'index.html', pc = p.total ? done / p.total * 100 : 0;
-    return `<article class="card course" style="--c:${esc(c.colour)}"><div class="hd"><h3><a href="${esc(page)}">${esc(c.title)}</a></h3>${done ? `<strong class="pc">${pc < 1 ? '&lt;1' : Math.floor(pc)}%</strong>` : ''}</div>
+    return `<article class="card course" style="--c:${esc(c.colour)}"><div class="hd"><span class="ci" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="${esc(c.icon)}"/></svg></span><h3><a href="${esc(page)}">${esc(c.title)}</a></h3>${done ? `<strong class="pc">${pc < 1 ? '&lt;1' : Math.floor(pc)}%</strong>` : ''}</div>
       ${done ? '' : `<p class="blurb">${esc(c.blurb)}</p>`}<div class="bar2" aria-hidden="true"><i style="width:${pc}%"></i></div>
       <div class="st"><span>${done} of ${p.total} ${esc(p.label)}</span>${due ? `<a href="${esc(page + (c.review || ''))}">${due} to review</a>` : done ? '<b>No reviews due</b>' : ''}</div>
       <div class="links">${done ? '' : `<a href="${esc(page)}">Start</a>`}${(c.links || []).map(([name, hash]) => `<a href="${esc(page + hash)}">${esc(name)}</a>`).join('')}</div></article>`;
@@ -136,7 +134,7 @@ async function renderRemind() {
   const head = '<h2>Daily reminder</h2>', tx = t => `<div class="tx">${head}<p class="muted">${t}</p></div>`;
   if (!R.supported()) {
     rbox.innerHTML = tx(R.isIOS && !R.installed()
-      ? 'On iPhone, reminders work in the installed app. Install EagleHunt first, open it from the Home Screen, and turn the reminder on there.'
+      ? 'On iPhone, reminders work in the installed app. Install Interview Hunt first, open it from the Home Screen, and turn the reminder on there.'
       : 'This browser cannot show reminders. Chrome, Edge, Firefox and Safari can.');
     return;
   }
@@ -176,7 +174,7 @@ function renderInstall() {
   }
   if (R.isIOS) {
     ibox.hidden = false;
-    ibox.innerHTML = '<div class="tx"><h2>Install as an app</h2><p class="muted">In Safari, tap <b>Share</b>, then <b>Add to Home Screen</b>. Open EagleHunt from the Home Screen: it runs full screen, works offline, and can show the daily reminder.</p></div>';
+    ibox.innerHTML = '<div class="tx"><h2>Install as an app</h2><p class="muted">In Safari, tap <b>Share</b>, then <b>Add to Home Screen</b>. Open Interview Hunt from the Home Screen: it runs full screen, works offline, and can show the daily reminder.</p></div>';
     return;
   }
   ibox.hidden = true;

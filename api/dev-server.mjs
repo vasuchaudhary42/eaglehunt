@@ -62,4 +62,4 @@ http.createServer(async (req, res) => {
     res.writeHead(200, head); res.end(data);
   }
   catch { res.writeHead(404, { 'content-type': 'text/plain' }).end('not found'); }
-}).listen(PORT, () => console.log(`EagleHunt dev: http://localhost:${PORT} (API ${db ? 'on local PostgreSQL' : 'without a database'}${HOT ? ', hot reload on' : ''})`));
+}).listen(PORT, () => console.log(`Interview Hunt dev: http://localhost:${PORT} (API ${db ? 'on local PostgreSQL' : 'without a database'}${HOT ? ', hot reload on' : ''})`));

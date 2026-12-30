@@ -1,7 +1,7 @@
-// EagleHunt course registry. The home page, sw.js and tools/check.js all read this list.
+// Interview Hunt course registry. The home page, sw.js and tools/check.js all read this list.
 // To add a course: make courses/<id>/ (see .claude/skills/eaglehunt/SKILL.md), then add one entry here.
 // sync: optional; which saved keys core/sync.js keeps in step across devices (see that file).
-// logs: saved lists with one entry (d: day, t: time) for each thing done. links: [name, page] on the home card; review: the page with the due reviews.
+// icon: the path of a 24 by 24 line drawing. logs: saved lists with one entry (d: day, t: time) for each thing done. links: [name, page] on the home card; review: the page with the due reviews.
 // due: optional; which records of progress.key are reviews (all of them when it is missing).
 // files: every file the course serves, relative to its folder. tools/check.js fails if one is missing or unlisted.
 const COURSES = [
@@ -11,6 +11,7 @@ const COURSES = [
     blurb: 'Coding interviews: 19 topics, 337 problems, each explained and animated step by step, with an interview mode.',
     path: 'courses/dsa/',
     colour: '#2f5fd0',
+    icon: 'M8 4C5 4 6 10 3 12c3 2 2 8 5 8M16 4c3 0 2 6 5 8-3 2-2 8-5 8',
     logs: ['dsa.log', 'dsa.iv'], review: '#today',
     links: [['Today', '#today'], ['Problems', '#bank'], ['Interview mode', '#interview']],
     progress: { key: 'dsa.p', total: 337, done: v => Object.values(v || {}).filter(x => x && x.s).length, label: 'problems solved' },
@@ -265,6 +266,7 @@ const COURSES = [
     blurb: 'Two tracks of notes: the language and its tools compared with JavaScript, then NumPy, pandas and PyTorch up to a complete AI project.',
     path: 'courses/python/',
     colour: '#2f7d6d',
+    icon: 'M4 17l6-5-6-5M12 19h8',
     logs: ['python.log'], review: '#today',
     links: [['Today', '#today'], ['My notes', '#notes']],
     progress: { key: 'python.p', total: 21, done: v => Object.values(v || {}).filter(x => x && x.s).length, label: 'chapters read' },
@@ -328,6 +330,7 @@ const COURSES = [
     blurb: 'Speak clear, correct English at work, in interviews and in daily life: 49 speaking units of about 10 minutes, 60 grammar topics, words, sounds and writing.',
     path: 'courses/english/',
     colour: '#8a4f1d',
+    icon: 'M4 5h16v11h-9l-5 4v-4H4z',
     logs: ['english.log'], review: '#practice', due: unit => /^[wxb]\./.test(unit),      // words, mistakes and speaking units
     links: [['Practice', '#practice'], ['Words', '#words'], ['Grammar', '#grammar']],
     progress: { key: 'english.p', total: 49, done: v => Object.entries(v || {}).filter(([u, x]) => u.startsWith('b.sp-') && x && x.s).length, label: 'speaking units done' },

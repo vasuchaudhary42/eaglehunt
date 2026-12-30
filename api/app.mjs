@@ -1,4 +1,4 @@
-// EagleHunt API. Plain Request -> Response, no framework, no host-specific code:
+// Interview Hunt API. Plain Request -> Response, no framework, no host-specific code:
 // api/worker.mjs runs it on Cloudflare with Neon; api/test.mjs runs it against a local PostgreSQL.
 //
 // handle(request, { db, accessKey, push, ai })
@@ -304,7 +304,7 @@ async function dueByCourse(db, pid, day) {
 
 const reminderText = due => {
   const n = due.reduce((t, r) => t + r.n, 0);
-  return { title: 'EagleHunt', body: `${n} review${n === 1 ? '' : 's'} due today. A few minutes now keeps your streak going.`, url: `courses/${due[0].course}/index.html#today` };
+  return { title: 'Interview Hunt', body: `${n} review${n === 1 ? '' : 's'} due today. A few minutes now keeps your streak going.`, url: `courses/${due[0].course}/index.html#today` };
 };
 
 async function deliver(db, push, sub, message) {
@@ -335,7 +335,7 @@ async function pushTest(db, pid, push) {
   for (const sub of subs) {
     const due = await dueByCourse(db, pid, localNow(new Date(), sub.tz_offset).day);
     const n = due.reduce((t, r) => t + r.n, 0);
-    const message = { title: 'EagleHunt (test)', body: `Reminders work. ${n} review${n === 1 ? '' : 's'} due today.`, url: due.length ? `courses/${due[0].course}/index.html#today` : '' };
+    const message = { title: 'Interview Hunt (test)', body: `Reminders work. ${n} review${n === 1 ? '' : 's'} due today.`, url: due.length ? `courses/${due[0].course}/index.html#today` : '' };
     if (await deliver(db, push, sub, message)) sent++;
   }
   return { devices: subs.length, sent };

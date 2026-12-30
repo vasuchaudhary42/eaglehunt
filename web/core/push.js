@@ -1,4 +1,4 @@
-// EagleHunt daily reminder: one notification at a chosen time, only on days with reviews due.
+// Interview Hunt daily reminder: one notification at a chosen time, only on days with reviews due.
 // The server sends it (api/app.mjs sendReminders); this file subscribes the device. Needs sync.js.
 (() => {
   'use strict';
@@ -19,7 +19,7 @@
 
   async function enable(hour) {
     if (!S.connected()) throw new Error('Save this browser online first: the reminder is sent by the server.');
-    if (!supported()) throw new Error(isIOS ? 'On iPhone, open EagleHunt from the Home Screen first.' : 'This browser cannot show reminders.');
+    if (!supported()) throw new Error(isIOS ? 'On iPhone, open Interview Hunt from the Home Screen first.' : 'This browser cannot show reminders.');
     const perm = await Notification.requestPermission();
     if (perm !== 'granted') throw new Error('Notifications are blocked for this site. Allow them in the browser settings, then try again.');
     const { key } = await (await S.request('push/key')).json();

@@ -1898,7 +1898,7 @@
 
   function myResults() {
     const c = EN.counts(P, today()), reads = LOG.hist.filter(e => e.k === 'read');
-    const lines = [`EagleHunt English results, ${today()}`, `Lessons done: ${c.days} of ${EN.TOTAL_DAYS}. Words started: ${c.words}. Mistake bank: ${c.bank} open, ${c.cleared} cleared.`, '', 'Reading aloud (date, unit, understood %, words a minute, pauses, missed words):'];
+    const lines = [`Interview Hunt English results, ${today()}`, `Lessons done: ${c.days} of ${EN.TOTAL_DAYS}. Words started: ${c.words}. Mistake bank: ${c.bank} open, ${c.cleared} cleared.`, '', 'Reading aloud (date, unit, understood %, words a minute, pauses, missed words):'];
     reads.slice(-40).forEach(e => lines.push(`- ${e.d} ${e.slug}: ${e.u === null || e.u === undefined ? '-' : e.u + '%'}, ${e.wpm || '-'} wpm, pauses ${e.kept !== null && e.kept !== undefined ? e.kept + ' kept' : e.p}, missed: ${(e.m || []).join(' ') || '-'}`));
     lines.push('', 'Mistake bank (times missed, item, right answer):');
     Object.entries(P).filter(([u, st]) => u.startsWith('x.') && st && st.s).sort((a, b) => (b[1].m || 0) - (a[1].m || 0)).slice(0, 60).forEach(([u, st]) => { const it = getItem(u.slice(2)); lines.push(`- ${st.m || 1}x ${u.slice(2)}${st.r ? ' (cleared)' : ''}: ${it ? EN.answerText(it) : '?'}`); });
@@ -2099,7 +2099,7 @@
         <p class="small kick">Stories, lessons and interviews use an Indian English voice, since most of your work talk is with Indian colleagues. Sound practice uses a British or American voice, because some Indian device voices say v and w the same way.</p></section>
 ${!s.simple ? `      <section class="card"><h2>Word check</h2>
         <label class="ck"><input type="checkbox" id="check"${s.check === false ? '' : ' checked'}><span>Let a machine tell me which words it understood when I read aloud</span></label>
-        <p class="small kick">${A.serverReady() ? 'On. Your recording goes to the EagleHunt server to be turned into text, and is not kept there. Recordings themselves stay on this device.' : self.EH && EH.sync.connected() ? 'You are offline or the check is switched off.' : 'The word check on a phone needs this browser to be saved online: see the EagleHunt start page.'}</p></section>
+        <p class="small kick">${A.serverReady() ? 'On. Your recording goes to the Interview Hunt server to be turned into text, and is not kept there. Recordings themselves stay on this device.' : self.EH && EH.sync.connected() ? 'You are offline or the check is switched off.' : 'The word check on a phone needs this browser to be saved online: see the Interview Hunt start page.'}</p></section>
       <section class="card"><h2>My facts</h2><p class="small kick">The speaking steps fill these in, and lesson by lesson they become your interview script.</p>
         <div class="frames">${SLOTS.map(([k, n]) => `<div class="fl"><span style="width:84px">${n}</span><input class="inp" style="flex:1" data-slot="${k}" aria-label="${n}" value="${esc(noteOf('l.' + k))}" autocomplete="off"></div>`).join('')}</div></section>` : ''}
       <section class="card"><h2>Answers</h2>
@@ -2793,7 +2793,7 @@ ${!s.simple ? `      <section class="card"><h2>Word check</h2>
       if (BACK && simple()) { BACK[0] = '#home'; BACK[1] = 'Home'; }
       if (BACK) view.insertAdjacentHTML('afterbegin', `<a class="back" href="${BACK[0]}">${UI.chev}${esc(BACK[1])}</a>`);
     }
-    document.title = `${({ path: 'Lessons · ', day: 'Lesson · ', grammar: 'Grammar · ', write: 'Write · ', first: 'First check · ', read: 'Read aloud · ', words: 'Words · ', progress: 'Progress · ', library: 'Library · ', practice: 'Practice · ', lists: 'Lists · ', book: 'Book · ', unit: 'Unit · ', find: 'Search · ', flash: 'Flashcards · ', talk: 'Talk partner · ', settings: 'Settings · ', more: 'Settings · ', play: 'Games · ', diary: 'Voice diary · ', mission: 'Missions · ', interview: 'Mock interview · ' })[p[0]] || ''}English · EagleHunt`;
+    document.title = `${({ path: 'Lessons · ', day: 'Lesson · ', grammar: 'Grammar · ', write: 'Write · ', first: 'First check · ', read: 'Read aloud · ', words: 'Words · ', progress: 'Progress · ', library: 'Library · ', practice: 'Practice · ', lists: 'Lists · ', book: 'Book · ', unit: 'Unit · ', find: 'Search · ', flash: 'Flashcards · ', talk: 'Talk partner · ', settings: 'Settings · ', more: 'Settings · ', play: 'Games · ', diary: 'Voice diary · ', mission: 'Missions · ', interview: 'Mock interview · ' })[p[0]] || ''}English · Interview Hunt`;
     window.scrollTo(0, 0);
   }
   addEventListener('hashchange', route);
@@ -2814,7 +2814,7 @@ ${!s.simple ? `      <section class="card"><h2>Word check</h2>
   const loadWords = () => EN.vocab.refresh().then(changed => {
     if (changed) addMyWords();
     const page = document.body.dataset.page, busy = document.body.dataset.mode || VW.form || VW.pen || VW.rev || /^(INPUT|TEXTAREA|SELECT)$/.test((document.activeElement || {}).tagName || '');
-    if ((changed || EN.vocab.error) && !busy && ['words', 'library', 'home', 'today'].includes(page) && (changed || !VOC().length)) { const y = scrollY; route(); scrollTo(0, y); }
+    if ((changed || EN.vocab.error) && !busy && ['words', 'library', 'home', 'today', 'progress'].includes(page) && (changed || !VOC().length)) { const y = scrollY; route(); scrollTo(0, y); }
   });
   Promise.all(PLAN.WEEKS.filter(w => w.ready).map(w => loadWeek(w.n)).concat(EN.vocab.open())).then(() => { addMyWords(); route(); loadWords(); }, () => { view.innerHTML = '<p class="msg bad">The course could not be loaded. Check your connection and reload the page.</p>'; });
 })();

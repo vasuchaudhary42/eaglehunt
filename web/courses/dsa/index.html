@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <link rel="manifest" href="../../manifest.webmanifest">
-<meta name="theme-color" content="#172033">
+<meta name="theme-color" content="#16213A">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
@@ -12,7 +12,7 @@
 <link rel="icon" type="image/png" href="../../core/icons/favicon-32.png">
 
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>DSA · EagleHunt</title>
+<title>DSA · Interview Hunt</title>
 <link rel="stylesheet" href="../../core/fonts/fonts.css">
 <link rel="stylesheet" href="../../core/style.css">
 <link rel="stylesheet" href="../../core/course.css">
@@ -21,7 +21,7 @@
 <body>
 <a class="skip" href="#view" id="skip">Skip to the content</a>
 <header class="top"><div class="top-in">
-  <a class="mark" href="../../index.html" title="All courses" aria-label="EagleHunt, all courses">EH</a><a class="cname" href="#home">DSA</a>
+  <a class="mark" href="../../index.html" title="All courses" aria-label="Interview Hunt, all courses"></a><a class="cname" href="#home">DSA</a>
   <nav class="tnav" aria-label="Course">
     <a href="#home" data-n="home">Learn</a><a href="#today" data-n="today">Today<span class="due" data-due-n hidden></span></a><a href="#bank" data-n="bank">Problems</a><a href="#interview" data-n="interview">Interview</a><a href="#more" data-n="more">More</a>
   </nav>
@@ -251,10 +251,9 @@ function activeDays() { const s = new Set(); LOG.hist.forEach(e => e.d && s.add(
 function streak() { const s = activeDays(); let d = today(), n = 0; if (!s.has(d)) d = addDays(d, -1); while (s.has(d)) { n++; d = addDays(d, -1); } return n; }
 
 /* ---------------- views ---------------- */
-const HILLS = '<svg class="hills" viewBox="0 0 390 150" preserveAspectRatio="none" aria-hidden="true"><path class="h1" d="M0 150V92l70-42 58 38 74-62 82 66 46-30 60 44v44z"/><path class="h2" d="M0 150v-26l92-34 76 32 88-44 134 60v12z"/></svg>';
 function heroHome() {
   const done = BANK.filter(solved).length, nx = nextUp(), due = dueList().length, sk = streak();
-  return `<section class="hero">${HILLS}<div class="hero-in"><div class="hmain"><h1>Data structures and algorithms</h1>
+  return `<section class="hero"><div class="hero-in"><div class="hmain"><h1>Data structures and algorithms</h1>
     <div class="hnext">${nx ? `<div><span class="muted">${done ? 'Next problem' : 'Your first problem'}, in ${esc(TOPIC[nx.topic].n)}</span><strong>${nx.num}. ${esc(nx.title)}</strong></div><div class="hact"><a class="hbtn" href="#p-${nx.slug}">Open the problem</a><span class="diff ${nx.diff}">${nx.diff}</span><span class="muted">${TIER_NAME[nx.tier]}</span></div>` : '<div><strong>Every problem is solved.</strong></div><div class="hact"><a class="hbtn" href="#today">Go to your reviews</a></div>'}</div></div>
     <div class="hnums"><a href="#bank"><b>${done}</b><span>of ${BANK.length} solved</span></a><a href="#today"><b>${due}</b><span>review${due === 1 ? '' : 's'} due</span></a><a href="#today"><b>${sk}</b><span>day${sk === 1 ? '' : 's'} in a row</span></a></div></div></section>`;
 }
@@ -585,7 +584,7 @@ const reloadSaved = keys => {
 };
 addEventListener('eh:changed', e => reloadSaved(e.detail.keys));
 addEventListener('storage', e => { if (e.key) reloadSaved([e.key]); });
-function setTitle() { const h = (location.hash || '#home').slice(1); const t = h.startsWith('t-') && TOPIC[h.slice(2)] ? TOPIC[h.slice(2)].n : h.startsWith('rev-') && TOPIC[h.slice(4)] ? 'Revision: ' + TOPIC[h.slice(4)].n : h.startsWith('p-') && BYSLUG[h.slice(2)] ? BYSLUG[h.slice(2)].num + '. ' + BYSLUG[h.slice(2)].title : ({ bank: 'Problem bank', maps: 'Strategy maps', interview: 'Interview mode', glossary: 'Glossary', cheat: 'Cheat sheet', today: 'Today', revise: 'Revision sheet', progress: 'Readiness', notes: 'Mistake log', more: 'More' })[h]; document.title = (t ? t + ' · ' : '') + 'DSA · EagleHunt'; }
+function setTitle() { const h = (location.hash || '#home').slice(1); const t = h.startsWith('t-') && TOPIC[h.slice(2)] ? TOPIC[h.slice(2)].n : h.startsWith('rev-') && TOPIC[h.slice(4)] ? 'Revision: ' + TOPIC[h.slice(4)].n : h.startsWith('p-') && BYSLUG[h.slice(2)] ? BYSLUG[h.slice(2)].num + '. ' + BYSLUG[h.slice(2)].title : ({ bank: 'Problem bank', maps: 'Strategy maps', interview: 'Interview mode', glossary: 'Glossary', cheat: 'Cheat sheet', today: 'Today', revise: 'Revision sheet', progress: 'Readiness', notes: 'Mistake log', more: 'More' })[h]; document.title = (t ? t + ' · ' : '') + 'DSA · Interview Hunt'; }
 window.addEventListener('hashchange', setTitle);
 const LCSLUG = Object.fromEntries(BANK.map(p => [p.num, p.slug]));
 // Everything the Playground of a topic can play: one entry per problem that has an animation,

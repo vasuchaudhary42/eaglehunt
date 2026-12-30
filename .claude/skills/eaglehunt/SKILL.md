@@ -5,6 +5,8 @@ description: How the EagleHunt repo is organised and how to add a new course to 
 
 # EagleHunt: the repo and how to add a course
 
+The product's name is Interview Hunt (2026-12-30); this skill, the repo and the address keep the old name. The theme lives in `web/core/style.css` (`--deck` top bar, `--lead` the one card to do next, `--p1` actions, `--accent` what is due); a course adds an `icon` (a 24 by 24 line path) to its registry entry. The mark is `web/core/icons/mark.svg`; the PNG icons are drawn from it with `rsvg-convert`.
+
 ## 1. How the pieces fit
 
 - `web/courses/registry.js` defines `COURSES`, one entry per course:

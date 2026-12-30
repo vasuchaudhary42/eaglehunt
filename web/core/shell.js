@@ -17,7 +17,7 @@
   function bar() {
     const h = document.querySelector('header.deck[data-page]'); if (!h) return;
     const u = A.user(), at = p => (h.dataset.page === p ? ' aria-current="page"' : '');
-    h.innerHTML = `<div class="deck-in"><a class="brand" href="index.html"><span class="mark" aria-hidden="true">EH</span>EagleHunt</a>
+    h.innerHTML = `<div class="deck-in"><a class="brand" href="index.html"><span class="mark" aria-hidden="true"></span>Interview Hunt</a>
       <a class="go wide" href="index.html"${at('home')}>Courses</a>${u && u.role === 'admin' ? `<a class="go" id="adminLink" href="admin.html"${at('users')}>Users</a>` : ''}
       <button class="go" type="button" id="theme"></button>
       ${u ? `<a class="go" href="account.html"${at('account')} aria-label="Your account"><span class="av" aria-hidden="true">${esc(initials(u.name))}</span><span class="wide">${esc(u.name.split(' ')[0])}</span></a>` : ''}</div>`;

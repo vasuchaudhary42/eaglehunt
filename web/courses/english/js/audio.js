@@ -188,7 +188,7 @@
     }
     const live = take.live ? await take.live : '';
     if (live) return { text: live, words: null, via: 'browser' };
-    return { text: null, why: !navigator.onLine ? 'You are offline, so there is no word check. Pace and pauses are still measured.' : 'Turn on sync on the EagleHunt home page to get the word check on this device.' };
+    return { text: null, why: !navigator.onLine ? 'You are offline, so there is no word check. Pace and pauses are still measured.' : 'Turn on sync on the Interview Hunt home page to get the word check on this device.' };
   }
 
   /* ---------------- the mirror ---------------- */

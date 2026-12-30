@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <link rel="manifest" href="../../manifest.webmanifest">
-<meta name="theme-color" content="#172033">
+<meta name="theme-color" content="#16213A">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
@@ -11,7 +11,7 @@
 <link rel="apple-touch-icon" href="../../core/icons/apple-touch-icon.png">
 <link rel="icon" type="image/png" href="../../core/icons/favicon-32.png">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Python · EagleHunt</title>
+<title>Python · Interview Hunt</title>
 <link rel="stylesheet" href="../../core/fonts/fonts.css">
 <link rel="stylesheet" href="../../core/style.css">
 <link rel="stylesheet" href="../../core/course.css">
@@ -56,7 +56,7 @@ aside a .ok{color:var(--good);font-weight:700}
 <body>
 <a class="skip" href="#view" id="skip">Skip to the content</a>
 <header class="top"><div class="top-in">
-  <a class="mark" href="../../index.html" title="All courses" aria-label="EagleHunt, all courses">EH</a><a class="cname" href="#home">Python</a>
+  <a class="mark" href="../../index.html" title="All courses" aria-label="Interview Hunt, all courses"></a><a class="cname" href="#home">Python</a>
   <nav class="tnav" aria-label="Course"><a href="#home" data-n="home">Learn</a><a href="#today" data-n="today">Today<span class="due" data-due-n hidden></span></a><a href="#notes" data-n="notes">My notes</a></nav>
   <button class="ttheme" id="theme" type="button"></button>
 </div></header>
@@ -138,10 +138,9 @@ const linkFor = c => href => {
 let CUR = null;   // { id, toc } of the chapter on screen
 
 /* ---------------- views ---------------- */
-const HILLS = '<svg class="hills" viewBox="0 0 390 150" preserveAspectRatio="none" aria-hidden="true"><path class="h1" d="M0 150V92l70-42 58 38 74-62 82 66 46-30 60 44v44z"/><path class="h2" d="M0 150v-26l92-34 76 32 88-44 134 60v12z"/></svg>';
 function heroHome() {
   const done = CHAPTERS.filter(isRead).length, due = dueList().length, nx = nextChapter(), sk = streak();
-  return `<section class="hero">${HILLS}<div class="hero-in"><div class="hmain"><h1>Python for JavaScript developers</h1>
+  return `<section class="hero"><div class="hero-in"><div class="hmain"><h1>Python</h1>
     <div class="hnext">${nx ? `<div><span class="muted">${store.get('python.last', null) === nx.id ? 'Continue reading' : done ? 'Next chapter' : 'Your first chapter'}, in ${esc(TRACK[nx.track].n)}</span><strong>${nx.no}. ${esc(nx.n)}</strong></div><div class="hact"><a class="hbtn" href="#c/${nx.id}">Open the chapter</a><span class="muted">about ${nx.hrs} hours</span></div>` : '<div><strong>Every chapter is read.</strong></div><div class="hact"><a class="hbtn" href="#today">Go to your reviews</a></div>'}</div></div>
     <div class="hnums"><a href="#home"><b>${done}</b><span>of ${CHAPTERS.length} chapters read</span></a><a href="#today"><b>${due}</b><span>review${due === 1 ? '' : 's'} due</span></a><a href="#today"><b>${sk}</b><span>day${sk === 1 ? '' : 's'} in a row</span></a></div></div></section>`;
 }
@@ -237,7 +236,7 @@ function route() {
 function setTitle() {
   const h = (location.hash || '#home').slice(1), p = h.split('/');
   const t = p[0] === 'c' && BYID[p[1]] ? BYID[p[1]].n : ({ today: 'Today', notes: 'My notes' })[h];
-  document.title = (t ? t + ' · ' : '') + 'Python · EagleHunt';
+  document.title = (t ? t + ' · ' : '') + 'Python · Interview Hunt';
 }
 // Redraw what shows progress without losing the reader's place in a chapter.
 function refresh() {
