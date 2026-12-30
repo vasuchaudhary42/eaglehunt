@@ -121,7 +121,9 @@
   function recCancel() { if (!rec) return; const r = rec; rec = null; try { r.mr.stop(); } catch (e) { /* already stopped */ } r.stream.getTracks().forEach(t => t.stop()); if (r.live) r.live.stop(); }
 
   /* ---------------- takes stay on this device ---------------- */
-  const idb = () => new Promise((res, rej) => { const q = indexedDB.open('english', 1); q.onupgradeneeded = () => q.result.createObjectStore('takes'); q.onsuccess = () => res(q.result); q.onerror = () => rej(q.error); });
+  // Each learner on this browser has recordings of their own. The owner's store keeps its old name.
+  const takesDb = () => { const A = root.EH && root.EH.account, id = A && A.of(); return id && id !== A.OWNER ? `english.${id}` : 'english'; };
+  const idb = () => new Promise((res, rej) => { const q = indexedDB.open(takesDb(), 1); q.onupgradeneeded = () => q.result.createObjectStore('takes'); q.onsuccess = () => res(q.result); q.onerror = () => rej(q.error); });
   const tx = (mode, fn) => idb().then(db => new Promise((res, rej) => { const t = db.transaction('takes', mode), q = fn(t.objectStore('takes')); t.oncomplete = () => { db.close(); res(q && q.result); }; t.onerror = t.onabort = () => { db.close(); rej(t.error); }; }));
   const saveTake = (key, blob, meta) => tx('readwrite', s => s.put({ blob, meta: meta || {}, at: Date.now() }, key)).catch(() => null);
   const loadTake = key => tx('readonly', s => s.get(key)).then(v => v || null).catch(() => null);

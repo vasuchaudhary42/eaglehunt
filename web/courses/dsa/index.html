@@ -35,6 +35,7 @@
 </div>
 <footer>Problem lists verified from public sources: NeetCode’s problem data for Blind 75 and NeetCode 150, and published copies of LeetCode Top Interview 150 and LeetCode 75. Every template was tested against brute-force solutions on random inputs. Progress is saved in this browser only.</footer>
 <script src="../../courses/registry.js"></script>
+<script src="../../core/account.js"></script>
 <script src="../../core/sync.js"></script>
 <script src="js/data.js"></script>
 <script src="js/engine.js"></script>
@@ -253,7 +254,7 @@ function viewHome() {
     <div class="card"><div class="muted" style="font-size:14px">Your progress</div><div class="stat"><b>${done} of ${total}</b><span>problems solved · top priority ${cntDone('top')} of ${cnt('top')} · must know ${cntDone('must')} of ${cnt('must')}</span></div><div class="bar2"><i style="width:${total ? done / total * 100 : 0}%"></i></div></div>
     <div class="card"><div class="muted" style="font-size:14px">Reviews due</div>${due.length ? `<div class="stat"><b>${due.length}</b><span>solved problems waiting for a review · streak ${streak()} day${streak() === 1 ? '' : 's'}</span></div><a class="chip primary" style="margin-top:8px" href="#today">Review them</a>` : `<p style="margin:6px 0 0">Nothing due. A problem you solve comes back the next day, then after 3, 7, 14 and 30 days. <a href="#today">Today’s plan</a></p>`}</div>
   </div>
-  <div class="card" style="margin-top:12px"><div class="muted" style="font-size:14px">Back up or move your progress</div><p style="margin:6px 0 10px">Progress is stored on this device. Turn on sync on the <a href="../../index.html">EagleHunt home page</a> to save it online and see it on your other devices. You can also export it as a file, and import it on another device.</p><div class="filters" style="margin:0"><button class="chip" type="button" id="bkExport">Export progress</button><label class="chip" style="cursor:pointer">Import progress<input type="file" id="bkImport" accept="application/json,.json" style="display:none"></label><span class="muted" id="bkMsg"></span></div></div>
+  <div class="card" style="margin-top:12px"><div class="muted" style="font-size:14px">Back up or move your progress</div><p style="margin:6px 0 10px">Progress is saved on this device and in your account, so you see it on every device where you sign in. You can also export it as a file, and import it on another device.</p><div class="filters" style="margin:0"><button class="chip" type="button" id="bkExport">Export progress</button><label class="chip" style="cursor:pointer">Import progress<input type="file" id="bkImport" accept="application/json,.json" style="display:none"></label><span class="muted" id="bkMsg"></span></div></div>
   <h2>Practise without the topic label</h2>
   <div class="card next" style="max-width:760px"><div class="t">Interview mode</div><p style="margin:6px 0 10px">A random problem with its topic hidden and a timer. Pick the technique first, then solve. It tracks which topics you misidentify, so you know what to revise.</p><a class="chip primary" href="#interview">Start a round</a></div>
   <h2>Extra practice labs</h2>

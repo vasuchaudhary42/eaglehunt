@@ -1,6 +1,6 @@
 # EagleHunt: design
 
-Updated 2026-12-14. Rule: everything runs on free plans, for one user (the owner).
+Updated 2026-12-30. Rule: everything runs on free plans, for the owner and the users who register.
 
 ## 1. What it is
 
@@ -66,17 +66,22 @@ Why this shape:
 
 ## 5. Database
 
-One user now. The tables still carry a profile id, so adding another person later needs no change.
+**Accounts since 2026-12-30** (the owner's decision; from 2026-12-26 until then there was one user and no login). Anyone may register with name, phone, email and a 4-digit MPIN. The admin (the owner) adds users on `/admin.html`; the server makes their MPIN and shows it once. Sign-in is phone or email plus MPIN. Every row of study data belongs to one profile, and every query carries the id of the signed-in learner.
 
-**Since 2026-12-26 there is no key** (the owner's decision): one user, the owner, always signed in (`OPEN_OWNER` in `wrangler.jsonc`, `openOwner` in `api/app.mjs`). Anyone who knows the address can read and change the study data, so no route returns the owner's email or phone. A second user needs a login first. The rest of this paragraph is how it works when `OPEN_OWNER` is taken out.
-
-**Keeping strangers out without a password**: the site address is public, so the API needs a key. You set one secret access key once on Cloudflare (as an environment secret). Each of your devices asks for it once and keeps it. Requests without it are refused.
+- **The MPIN is never stored as text.** `profiles.mpin_hash` is an HMAC-SHA-256 with `ACCESS_KEY`, a secret that lives only on Cloudflare. **Never change `ACCESS_KEY`**: every MPIN would stop working. Nobody can look an MPIN up; the admin can only make a new one, which signs that user out everywhere.
+- **Four digits are few**, so guessing is limited on the server: 5 wrong tries lock the account for 15 minutes, 10 for an hour, 15 for a day. One network address gets 60 sign-in tries and 10 new accounts an hour. MPINs such as 1111 and 1234 are refused.
+- **A session** is a random token kept by the browser; the table holds only its SHA-256.
+- **Blocked, not deleted**: a blocked user cannot sign in, and the data stays.
+- **Phone and email are not verified**: a code by SMS costs money.
+- **The admin's own MPIN** is set with a one-time link from `bash db/apply.sh`; `bash db/apply.sh --admin` makes a new link when it is forgotten.
 
 Every table carries `course`, so a new course needs no new table.
 
 | Table | Holds | Used for |
 |---|---|---|
-| `profiles` | name, target interview date, daily goal | countdown, daily target |
+| `profiles` | name, phone, email, role (user or admin), blocked or not, who added it, the protected MPIN, target interview date, daily goal | sign-in, the admin page, countdown, daily target |
+| `sessions` (00005) | per signed-in device: the token's fingerprint, last used, end date | staying signed in |
+| `auth_limits` (00005) | wrong tries per account and per network address (as a fingerprint) | stops MPIN guessing |
 | `unit_progress` | per unit: status (open, started, solved), first done, next review, and `state`: the device's full record (review stage, hints used, solution seen, confidence ...) | spaced reviews; what you did alone |
 | `attempts` | per try: date, minutes, result (alone, with hints, saw solution, gave up), mode | speed and success per topic |
 | `practice_rounds` | timed rounds: method chosen, right or not, solved, seconds | methods you mistake under time pressure |
@@ -95,7 +100,11 @@ Migrations are numbered up/down pairs (`00001_init`), run with `psql` from your 
 
 | Route | Does |
 |---|---|
-| `GET /api/health` | no key needed: whether the key and the database are set up |
+| `GET /api/health` | no sign-in needed: whether the secret and the database are set up |
+| `POST /api/register`, `POST /api/login`, `POST /api/logout` | a new account; sign in with phone or email and MPIN; end this session |
+| `POST /api/setup` | the admin account, with the one-time code from `db/apply.sh` |
+| `POST /api/mpin` | change the own MPIN (the old one is needed) |
+| `GET, POST /api/admin/users`, `PATCH /api/admin/users/<id>`, `POST /api/admin/users/<id>/mpin` | admin only: list and search, add, edit or block, make a new MPIN |
 | `GET /api/me`, `PATCH /api/me` | the profile, its goal and target date |
 | `GET /api/sync?since=…` | everything changed since the last sync |
 | `POST /api/sync` | the device's changes |
@@ -104,9 +113,9 @@ Migrations are numbered up/down pairs (`00001_init`), run with `psql` from your 
 | `GET /api/push/key`, `POST /api/push/subscribe`, `POST /api/push/unsubscribe`, `POST /api/push/test` | the daily reminder: the server's public key, turn on or off for this device, send a test now |
 | `POST /api/speech` | the English course's word check: a recording (base64) in, the words a speech model heard out, with a time for each word. Nothing is stored. It uses Cloudflare Workers AI (`ai` binding in `wrangler.jsonc`, model `@cf/openai/whisper-large-v3-turbo`) on the free daily allowance: 10,000 units a day, about 47 a minute of audio; over that it answers 429 and the page says so |
 
-Every route except health needs the access key, sent as `Authorization: Bearer <key>`. A pull re-reads 2 minutes before `since`, so a row saved during the last pull is not missed; merging is safe to repeat.
+Every route except health, register, login, setup and vocab needs a session, sent as `Authorization: Bearer <token>`. A pull re-reads 2 minutes before `since`, so a row saved during the last pull is not missed; merging is safe to repeat.
 
-**In the app** (`web/core/sync.js`): each course's registry entry names the saved keys to sync (`sync.state`: one record per unit; `sync.events`: a list that only grows) and how to turn them into rows. Pages call `EH.sync.touched(key)` after saving. The key is entered once per device on the home page, which also shows the sync state and has Export. A device's very first sync sends its units with time 0, so where both sides have a unit the online copy wins. Event ids are made from the event's content, so resending never duplicates. Settings (theme, filters) stay per device.
+**In the app** (`web/core/sync.js`): each course's registry entry names the saved keys to sync (`sync.state`: one record per unit; `sync.events`: a list that only grows) and how to turn them into rows. Pages call `EH.sync.touched(key)` after saving. The home page shows who is signed in and the sync state, and has Export, Change MPIN and Sign out. `web/core/account.js` keeps the token and knows whose data is in the browser: signing out sends what is left and clears it, and data that could not be sent is set aside until that learner signs in again. A device's very first sync sends its units with time 0, so where both sides have a unit the online copy wins. Event ids are made from the event's content, so resending never duplicates. Settings (theme, filters) stay per device.
 
 **Study features (DSA, phase 4)** are computed on the device from synced data, so they work offline: spaced reviews (a solved problem returns after 1, 3, 7, 14, 30 days; five clean reviews = mastered; needing help restarts at 1 day), Today (reviews due, then new problems up to a daily goal; streak), Readiness (share of core problems held; weak spots = reviews needing help or overdue, or wrong technique in interview mode), and the mistake log (a note per problem). The solve and review log syncs as `attempts`, notes as `notes`.
 

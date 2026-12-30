@@ -3,7 +3,7 @@
 // The device is always the main copy: pages save to localStorage as before, and nothing
 // waits for the network. This file sends what changed and brings in what other devices
 // changed. Which keys it syncs comes from each course's `sync` entry in courses/registry.js.
-// Load registry.js before this file. Pages call EH.sync.touched(key) after they save a key.
+// Load registry.js and account.js before this file. Pages call EH.sync.touched(key) after they save a key.
 //
 // Rules (docs/ECOSYSTEM.md, section 6):
 // - State keys (one record per unit): a unit is sent when it differs from what was last synced;
@@ -16,14 +16,19 @@
   'use strict';
   const LINK = 'eh.online', STATE = 'eh.sync', DIRTY = 'eh.dirty';
   const OWN = new URL('../api/', document.currentScript.src).href, LIVE = 'https://eaglehunt.vasuchaudhary42.workers.dev/api/';
-  // One user, the owner, always signed in: no key (OPEN_OWNER in wrangler.jsonc).
-  // The live site saves by itself. On the owner's own computer the local server usually has no database; then the live one
+  const A = self.EH.account;
+  // Every request carries the session token of the signed-in learner (core/account.js).
+  // The live site saves by itself. On a developer's computer the local server may have no database; then the live one
   // is used, but only after "Save this browser online" is pressed once, so that trying things out on a local copy (a test,
   // another browser) never writes into the real progress.
-  const HERE = /^(localhost|127\.0\.0\.1)$/.test(location.hostname);
+  const HERE = A.HERE;
   const linked = () => { try { return localStorage.getItem(LINK) === '1'; } catch (e) { return false; } };
   let base = HERE ? null : OWN;                             // null: a local copy that is not saving online
-  const ready = !HERE ? Promise.resolve() : fetch(OWN + 'health', { cache: 'no-store' }).then(r => r.ok, () => false).then(ok => { base = ok ? OWN : linked() ? LIVE : null; });
+  const ready = !HERE ? Promise.resolve() : fetch(OWN + 'health', { cache: 'no-store' }).then(r => r.ok, () => false).then(ok => {
+    base = ok ? OWN : linked() ? LIVE : null;
+    if (ok && !A.token() && !document.documentElement.hasAttribute('data-open')) A.toSignIn();
+  });
+  const on = () => Boolean(base && A.token());
   try { localStorage.removeItem('eh.key'); } catch (e) { /* from the time of the access key */ }
   const UNIT = /^[a-z0-9][a-z0-9._-]{0,119}$/, DAY = /^\d{4}-\d{2}-\d{2}$/;
 
@@ -38,31 +43,36 @@
   const WATCHED = new Set(COURSES_SYNCED.flatMap(c => [...(c.sync.state || []), ...(c.sync.events || [])].map(a => a.key)));
 
   // ---------- status, for the page to show ----------
-  let status = { state: base ? 'idle' : 'off', last: read(STATE, {}).last || null, error: null };
+  let status = { state: on() ? 'idle' : 'off', last: read(STATE, {}).last || null, error: null };
   const listeners = new Set();
   const setStatus = patch => { status = { ...status, ...patch }; listeners.forEach(f => { try { f(status); } catch (e) { /* a page's listener must not stop sync */ } }); };
 
   class ApiError extends Error { constructor(code, message) { super(message); this.code = code; } }
   async function api(path, opts = {}) {
-    const res = await fetch(base + path, {
+    const token = A.token();
+    const res = await fetch((base || LIVE) + path, {
       ...opts, cache: 'no-store',
-      headers: opts.body ? { 'content-type': 'application/json' } : {},
+      headers: { ...(opts.body ? { 'content-type': 'application/json' } : {}), ...(token ? { authorization: `Bearer ${token}` } : {}) },
     });
     if (!res.ok) {
       const body = await res.json().catch(() => ({}));
+      if (res.status === 401 && token && token === A.token() && !['login', 'register', 'setup'].includes(path)) A.expired();
       throw new ApiError(res.status, body.error || `HTTP ${res.status}`);
     }
     return res;
   }
 
+  // The learner is part of the id: two learners can have an entry with the same content. The owner's ids are older than accounts.
   async function eventId(course, table, entry) {
-    const bytes = new Uint8Array(await crypto.subtle.digest('SHA-256', new TextEncoder().encode(`${course}|${table}|${canon(entry)}`)));
+    const id = A.of(), learner = !id || id === A.OWNER ? '' : `${id}|`;
+    const bytes = new Uint8Array(await crypto.subtle.digest('SHA-256', new TextEncoder().encode(`${learner}${course}|${table}|${canon(entry)}`)));
     const x = [...bytes.slice(0, 16)].map(b => b.toString(16).padStart(2, '0')).join('');
     return `${x.slice(0, 8)}-${x.slice(8, 12)}-4${x.slice(13, 16)}-${(8 | (parseInt(x[16], 16) & 3)).toString(16)}${x.slice(17, 20)}-${x.slice(20, 32)}`;
   }
 
   // ---------- one sync: send, then fetch ----------
   async function syncOnce() {
+    const token = A.token(), same = () => { if (A.token() !== token) throw new ApiError(401, 'Signed out.'); };
     const st = read(STATE, {});
     st.shadow = st.shadow || {};   // "course/table/unit" -> canon of the unit as last synced
     st.sent = st.sent || {};       // "course/table" -> { eventId: 1 } already on the server
@@ -104,8 +114,10 @@
       await api('sync', { method: 'POST', body: JSON.stringify(body) });
       onSent.forEach(f => f());
     }
+    same();
 
     const got = await (await api(`sync${st.since ? `?since=${encodeURIComponent(st.since)}` : ''}`)).json();
+    same();                                       // nothing may be written after another learner signed in
     const now = read(DIRTY, {});
     const busy = k => (now[k] || 0) > started;    // saved again while we were talking to the server: leave it for next time
     const changed = new Set();
@@ -147,14 +159,14 @@
   // ---------- running it: one at a time, across tabs too ----------
   let running = null, again = false, timer = null;
   function now() {
-    if (!base) { setStatus({ state: 'off' }); return Promise.resolve(null); }
+    if (!on()) { setStatus({ state: base && HERE === false ? 'error' : 'off', error: 'You are signed out. Sign in again to save online.' }); return Promise.resolve(null); }
     if (running) { again = true; return running; }
     setStatus({ state: 'syncing', error: null });
-    const job = () => syncOnce();
+    const job = () => (on() ? syncOnce() : null);
     running = (navigator.locks ? navigator.locks.request('eh-sync', job) : job())
       .then(r => { setStatus({ state: 'ok', last: Date.now(), error: null }); return r; })
       .catch(e => {
-        if (e instanceof ApiError) setStatus({ state: 'error', error: e.message });
+        if (e instanceof ApiError) setStatus({ state: 'error', error: e.code === 401 ? 'You are signed out. Sign in again to save online.' : e.message });
         else setStatus({ state: 'offline', error: 'Offline. Changes are kept on this device and sent later.' });
         return null;
       })
@@ -165,16 +177,29 @@
   function touched(k) {
     if (!WATCHED.has(k)) return;
     const d = read(DIRTY, {}); d[k] = Date.now(); write(DIRTY, d);
-    if (!base) return;
+    if (!on()) return;
     clearTimeout(timer); timer = setTimeout(now, 3000);
   }
 
-  // A local copy starts saving into the live database. Its progress is added to what is there: see "The very first sync" above.
+  // A local copy starts saving into the live database: sign in first. Its progress is added to what is there: see "The very first sync" above.
   function saveOnline() {
     try { localStorage.setItem(LINK, '1'); } catch (e) { return Promise.resolve(null); }
     base = base || LIVE;
+    if (!A.token()) { A.toSignIn(); return Promise.resolve(null); }
     if (navigator.storage && navigator.storage.persist) navigator.storage.persist().catch(() => {});
     return now();
+  }
+
+  // Sends what is left, ends the session on the server, then clears this browser (or sets aside what could not be sent).
+  async function signOut() {
+    clearTimeout(timer);
+    for (let i = 0; running && i < 3; i++) await running;
+    await now();
+    const sent = status.state === 'ok' && !Object.keys(read(DIRTY, {})).length;
+    if (self.EH.reminders && self.EH.reminders.saved()) await self.EH.reminders.disable().catch(() => {});
+    await api('logout', { method: 'POST' }).catch(() => {});
+    A.signedOut(sent);
+    location.replace(A.ROOT + 'login.html');
   }
 
   async function exportData() {
@@ -187,22 +212,22 @@
   }
 
   // Sync when the page opens, when the network comes back, and when the page is shown again.
-  ready.then(() => { setStatus({ state: base ? 'idle' : 'off' }); if (base) setTimeout(now, 800); });
+  ready.then(() => { setStatus({ state: on() ? 'idle' : 'off' }); if (on()) setTimeout(now, 800); });
   addEventListener('online', () => now());
   document.addEventListener('visibilitychange', () => {
-    if (!base) return;
+    if (!on()) return;
     if (document.visibilityState === 'hidden' && Object.keys(read(DIRTY, {})).length) now();
     if (document.visibilityState === 'visible' && Date.now() - (status.last || 0) > 60_000) now();
   });
 
   self.EH = self.EH || {};
   self.EH.sync = {
-    connected: () => Boolean(base),
+    connected: on, ready,
     status: () => status,
     on: fn => { listeners.add(fn); return () => listeners.delete(fn); },
-    now, touched, saveOnline, exportData,
+    now, touched, saveOnline, signOut, exportData,
     // Read-only course content (the words): a local copy with no database reads it from the live site, saved online or not.
     read: path => ready.then(() => fetch((base || LIVE) + path, { cache: 'no-store' })),
-    request: (path, opts) => api(path, opts),   // a call to /api/<path>, for other core files
+    request: (path, opts) => ready.then(() => api(path, opts)),   // a call to /api/<path>, for other core files
   };
 })();

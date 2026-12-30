@@ -13,10 +13,13 @@ The web app is static (no build step, works offline) and lives in `web/`. Everyt
 | `web/courses/registry.js` | The list of courses and every file each one serves. Home, `sw.js` and the checks read it |
 | `web/courses/<id>/` | One course: its own `index.html`, its content, its `check.js`. DSA's rules: `dsa-course` skill; Python's: `course-python` skill; English's: `course-english` skill |
 | `web/core/` | Shared by every course: `style.css`, `fonts/`, `icons/`, `push.js` (daily reminder sign-up), `sync.js` (progress across devices; a course opts in with a `sync` entry in the registry and calls `EH.sync.touched(key)` after saving) |
+| `web/login.html`, `web/admin.html` | Sign in and create an account; the admin's page to add, edit and block users |
+| `web/core/account.js` | Who is signed in, and whose data is in this browser. Loaded before `sync.js` on every page |
 | `web/sw.js` | Offline cache: the core files plus every file in the registry, each with a fingerprint, so a browser takes a new version only as a whole |
 | `api/app.mjs` | The API: plain Request -> Response, takes `db.query(text, params)`, so it runs on any host |
+| `api/accounts.mjs` | Accounts: register, sign in, sessions, 4-digit MPINs, limits on guessing, the admin's user list |
 | `api/push.mjs` | Web Push (RFC 8291 encryption, RFC 8292 VAPID) with WebCrypto only; the daily reminder uses it |
-| `api/worker.mjs`, `wrangler.jsonc` | The Cloudflare Worker: `web/` as static files, `/api/*` to the API with Neon. Also the every-30-minute schedule for reminders. Secrets `DATABASE_URL`, `ACCESS_KEY`, `VAPID_PUBLIC_KEY`, `VAPID_PRIVATE_KEY` live on Cloudflare only (`tools/setup-push.mjs` makes the VAPID pair) |
+| `api/worker.mjs`, `wrangler.jsonc` | The Cloudflare Worker: `web/` as static files, `/api/*` to the API with Neon. Also the every-30-minute schedule for reminders. Secrets `DATABASE_URL`, `ACCESS_KEY`, `VAPID_PUBLIC_KEY`, `VAPID_PRIVATE_KEY` live on Cloudflare only (never change `ACCESS_KEY`: every MPIN is protected with it) (`tools/setup-push.mjs` makes the VAPID pair) |
 | `api/dev-server.mjs` | Local run of the site and API on a local PostgreSQL; `localhost` and `127.0.0.1` act as two devices. `npm run dev:hot` adds `--hot`: pages reload when a file under `web/` changes, and the offline cache is switched off |
 | `api/test.mjs` | API tests against a local PostgreSQL (`TEST_DATABASE_URL=... npm run test:api`); refuses any non-local host |
 | `db/migrations/` | PostgreSQL migrations, `NNNNN_name.up.sql` / `.down.sql` |

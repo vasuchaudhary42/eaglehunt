@@ -1,7 +1,7 @@
 {
   "name": "EagleHunt",
   "short_name": "EagleHunt",
-  "description": "A personal study space for interview preparation. Courses: data structures and algorithms (323 problems, each explained and animated).",
+  "description": "A personal study space for interview preparation. Courses: data structures and algorithms (337 problems, each explained and animated).",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",

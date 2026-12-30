@@ -2,7 +2,7 @@
 
 A personal study space for interview preparation. Today it holds three courses: data structures and algorithms, Python for JavaScript developers, and English for your career. More are added later in `web/courses/`.
 
-Everything runs in the browser: the courses, Interview mode and your progress. There is no server code and no build step. Once the app has been opened, it works offline.
+Everything runs in the browser: the courses, Interview mode and your progress. There is no build step. Learners sign in with phone or email and a 4-digit MPIN, and their progress is saved in the database. Once the app has been opened, it works offline.
 
 ## Deploy (free)
 
@@ -24,7 +24,7 @@ On Android or desktop Chrome or Edge, use the install icon in the address bar, o
 
 ## Your progress
 
-- Progress is saved on each device, in the browser storage of your app's URL. It never leaves your device.
+- Progress is saved on the device first, then in your account, so every device where you sign in shows the same.
 - To back it up or move it to another device: Handbook home → **Export progress**, then on the other device → **Import progress**.
 - Deleting the home-screen app or clearing Safari website data deletes the progress on that device, so export a backup now and then.
 - Progress belongs to the site's domain (for example `you.github.io`), not to the path, so renaming the repository keeps it. Moving to a different domain starts an empty tracker: import your backup there.

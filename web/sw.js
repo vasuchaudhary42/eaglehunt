@@ -1,13 +1,16 @@
 // Offline support for every EagleHunt page. Bump VERSION whenever you deploy changed files.
 // Then run `node tools/stamp.js`: it writes the list of files with their fingerprints.
-const VERSION = 'eaglehunt-v57';
+const VERSION = 'eaglehunt-v58';
 // <files> written by tools/stamp.js, do not edit
 const FILES = {
-  "index.html": '0e0838c26ed56591',
-  "manifest.webmanifest": 'c30e5c8316992ee9',
+  "index.html": '6b620c3faaed10ce',
+  "login.html": '0662b155f02b48c8',
+  "admin.html": '904de8b7fefb8606',
+  "manifest.webmanifest": '77d819688b25da6c',
   "courses/registry.js": '4e3defc881a07ff8',
   "core/style.css": 'd09f9965391591d7',
-  "core/sync.js": '3242806fe9764230',
+  "core/account.js": '287cca421cf9b4c2',
+  "core/sync.js": '7d5570e9c1a7a20c',
   "core/push.js": '115fccb258cb7d47',
   "core/review.js": '187f409d6cab0695',
   "core/fonts/fonts.css": '9f99a21853c9fdfc',
@@ -19,7 +22,7 @@ const FILES = {
   "core/icons/favicon-32.png": '451649d85db4a339',
   "core/icons/icon-192.png": 'b3db82fd869dc833',
   "core/icons/icon-512.png": 'be6145a7326e812f',
-  "courses/dsa/index.html": '22dd9216743957c5',
+  "courses/dsa/index.html": '9f2f7eba7871426c',
   "courses/dsa/js/data.js": '844aa14e67c77386',
   "courses/dsa/js/engine.js": 'be7da7160fa41c18',
   "courses/dsa/js/algos.js": '41d78d8572e86a36',
@@ -220,7 +223,7 @@ const FILES = {
   "courses/dsa/labs/trees.html": 'f7e863b8fbdf3b79',
   "courses/dsa/labs/tries.html": 'd4cb33d11dd7eca5',
   "courses/dsa/labs/two-pointers.html": 'a7cc25769f31f16c',
-  "courses/python/index.html": 'ced8ef91752059a7',
+  "courses/python/index.html": '6efb1c865e00bddd',
   "courses/python/js/data.js": '09bca9c3c82fbb30',
   "courses/python/js/md.js": 'bb8980b3f19a9c16',
   "courses/python/notes/01-setup-and-environment.md": 'f79f1257a73f1f8f',
@@ -244,10 +247,10 @@ const FILES = {
   "courses/python/notes/12-data-pandas.md": '3359325f08b27df5',
   "courses/python/notes/13-best-practices.md": 'b1e8564ca8f0c124',
   "courses/python/notes/14-final-projects.md": '4f5a61246db56cda',
-  "courses/english/index.html": '137a35115a13ba97',
+  "courses/english/index.html": 'c928968e7a1c4bc0',
   "courses/english/js/engine.js": 'a677fa5ca92acabc',
   "courses/english/js/plan.js": 'cd6010a701c4ad10',
-  "courses/english/js/audio.js": '3843d78e0fc16a81',
+  "courses/english/js/audio.js": '28a35c5f03caddf4',
   "courses/english/js/anim.js": '3aabfa1d5ecd4220',
   "courses/english/js/app.js": 'ccc7ef441b004afe',
   "courses/english/js/diag.js": '2f68cee9290642fb',

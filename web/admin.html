@@ -1,0 +1,134 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Users · EagleHunt admin</title>
+<meta name="theme-color" content="#172033">
+<link rel="apple-touch-icon" href="core/icons/apple-touch-icon.png">
+<link rel="icon" type="image/png" sizes="32x32" href="core/icons/favicon-32.png">
+<link rel="stylesheet" href="core/fonts/fonts.css">
+<link rel="stylesheet" href="core/style.css">
+<style>
+.adm{max-width:1080px;margin:0 auto;padding:20px 20px 60px}
+.adm h1{margin:8px 0 4px;font-size:34px}
+.adm h2{margin:0 0 10px;font-size:20px}
+.fields{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px;align-items:end}
+label{display:grid;gap:4px;font-weight:700;font-size:15px}
+input{width:100%;min-width:0;font:inherit;font-weight:400;padding:9px 11px;border-radius:10px;border:1.5px solid var(--line);background:var(--paper);color:var(--ink)}
+.fields .chip{padding:10px 14px;font-size:15.5px}
+.msg{margin:8px 0 0;min-height:1.5em;color:var(--bad)}.msg.good{color:var(--good)}
+.newpin{border-color:var(--good);margin-top:14px}
+.newpin b.pin{font-family:"JetBrains Mono",monospace;font-size:34px;letter-spacing:.2em;display:block;margin:4px 0}
+.top{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:26px 0 10px}
+.top h2{margin:0;flex:1 1 auto}.top input{flex:1 1 240px;max-width:360px}
+.user{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1.5fr) minmax(0,1.1fr) auto;gap:6px 18px;align-items:center;margin-top:10px}
+.user>div{min-width:0;overflow-wrap:anywhere}
+.user .small{font-size:14.5px;color:var(--muted)}
+.user .acts{display:flex;flex-wrap:wrap;gap:6px;justify-content:flex-end}
+.user form{grid-column:1/-1;margin-top:8px}
+.user.off{opacity:.75}
+.danger{color:var(--bad);border-color:var(--bad)}
+@media (max-width:800px){.user{grid-template-columns:minmax(0,1fr)}.user .acts{justify-content:flex-start}}
+[hidden]{display:none!important}
+</style>
+</head>
+<body>
+<header class="bar"><div class="bar-in"><a class="brand" href="index.html">EagleHunt</a><span class="sp"></span><a class="chip" href="index.html">Home</a></div></header>
+<main class="adm">
+  <h1>Users</h1>
+  <p class="lede" id="lede">Add a user here, or let people create their own account on the sign-in page.</p>
+  <div id="all" hidden>
+    <section class="card"><h2>Add a user</h2>
+      <form id="add" class="fields" novalidate>
+        <label>Name<input name="name" maxlength="60" autocomplete="off"></label>
+        <label>Phone<input name="phone" type="tel" maxlength="30" autocomplete="off" placeholder="98765 43210"></label>
+        <label>Email<input name="email" type="email" maxlength="200" autocomplete="off" autocapitalize="none" spellcheck="false"></label>
+        <button class="chip primary">Add and make an MPIN</button>
+      </form>
+      <p class="msg" id="addMsg" role="alert"></p>
+    </section>
+    <section class="card newpin" id="pinBox" hidden aria-live="polite"></section>
+    <div class="top"><h2 id="count">Users</h2><input id="find" type="search" placeholder="Search name, phone or email" aria-label="Search users"></div>
+    <p class="msg" id="listMsg" role="alert" style="margin:0"></p>
+    <div id="list"></div>
+    <div class="top" id="pager" hidden><button class="chip" type="button" id="prev">Newer</button><span class="muted" id="where"></span><button class="chip" type="button" id="nextP">Older</button></div>
+  </div>
+</main>
+<script src="courses/registry.js"></script>
+<script src="core/account.js"></script>
+<script src="core/sync.js"></script>
+<script>
+const $ = id => document.getElementById(id), A = EH.account;
+// Names and emails are typed by strangers: they go into the page only through esc().
+const esc = s => String(s ?? '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;').replace(/'/g, '&#39;');
+document.documentElement.dataset.theme = (() => { try { return JSON.parse(localStorage.getItem('dsa.theme')); } catch (e) { return null; } })() || (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+const ask = async (path, method = 'GET', body) => (await EH.sync.request('admin/' + path, { method, body: body && JSON.stringify(body) })).json();
+const why = e => { if (e.code === 401) { A.toSignIn(); return ''; } return e.code ? e.message : 'No connection. Check your internet and try again.'; };
+const date = t => (t ? new Date(t).toLocaleDateString(undefined, { day: 'numeric', month: 'short', year: 'numeric' }) : 'never');
+const phone = p => (p || '').replace(/^\+91(\d{5})(\d{5})$/, '+91 $1 $2');
+let page = 0, q = '', users = [], editing = null, asked = 0;
+
+function showPin(user, mpin, made) {
+  const say = `EagleHunt\n${A.ROOT.replace(/\/$/, '')}\nPhone: ${user.phone}\nMPIN: ${mpin}\nChange the MPIN after you sign in.`;
+  $('pinBox').hidden = false;
+  $('pinBox').innerHTML = `<h2>${made ? 'User added' : 'New MPIN'}: ${esc(user.name)}</h2><b class="pin">${esc(mpin)}</b>
+    <p class="muted" style="margin:0 0 10px">Give this MPIN to the user now. It is shown only once: the database does not keep it as text.</p>
+    <button class="chip primary" type="button" id="copy">Copy message for the user</button> <button class="chip" type="button" id="hidePin">Hide</button>`;
+  $('copy').addEventListener('click', async e => { try { await navigator.clipboard.writeText(say); e.target.textContent = 'Copied'; } catch (err) { e.target.textContent = 'Could not copy. Write the MPIN down.'; } });
+  $('hidePin').addEventListener('click', () => { $('pinBox').hidden = true; $('pinBox').innerHTML = ''; });
+  $('pinBox').scrollIntoView({ block: 'nearest' });
+}
+const row = u => `<article class="card user ${u.is_active ? '' : 'off'}" data-id="${esc(u.id)}">
+  <div><b>${esc(u.name)}</b> ${u.role === 'admin' ? '<span class="badge common">Admin</span>' : ''} ${u.is_active ? '' : '<span class="badge" style="color:var(--bad)">Blocked</span>'}</div>
+  <div class="small">${esc(phone(u.phone) || 'no phone')}<br>${esc(u.email || 'no email')}</div>
+  <div class="small">${u.created_by === 'admin' ? 'Added by the admin' : u.is_owner ? 'Owner' : 'Registered'} ${date(u.created_at)}<br>Last seen ${date(u.last_seen_at)} · ${u.units_done} done</div>
+  <div class="acts"><button class="chip" type="button" data-do="edit">Edit</button>${u.is_owner ? '' : `<button class="chip" type="button" data-do="mpin">New MPIN</button><button class="chip ${u.is_active ? 'danger' : ''}" type="button" data-do="${u.is_active ? 'block' : 'unblock'}">${u.is_active ? 'Block' : 'Unblock'}</button>`}</div>
+  ${editing === u.id ? `<form class="fields" novalidate><label>Name<input name="name" maxlength="60" value="${esc(u.name)}"></label><label>Phone<input name="phone" type="tel" maxlength="30" value="${esc(u.phone)}"></label><label>Email<input name="email" type="email" maxlength="200" value="${esc(u.email)}"></label><div><button class="chip primary">Save</button> <button class="chip" type="button" data-do="cancel">Cancel</button></div></form>` : ''}
+</article>`;
+const draw = () => { $('list').innerHTML = users.map(row).join('') || '<p class="muted">No user found.</p>'; };
+async function load() {
+  const mine = ++asked;
+  try {
+    const r = await ask(`users?page=${page}&q=${encodeURIComponent(q)}`);
+    if (mine !== asked) return;                       // an older search answered late
+    users = r.users; $('all').hidden = false; $('listMsg').textContent = '';
+    $('count').textContent = `${r.total} ${q ? 'found' : `user${r.total === 1 ? '' : 's'}`}`;
+    const pages = Math.max(1, Math.ceil(r.total / r.per_page));
+    $('pager').hidden = pages === 1; $('where').textContent = `Page ${page + 1} of ${pages}`; $('prev').disabled = page === 0; $('nextP').disabled = page + 1 >= pages;
+    draw();
+  } catch (e) { if (mine !== asked) return; const t = why(e); if ($('all').hidden) $('lede').textContent = t; else $('listMsg').textContent = t; }
+}
+$('add').addEventListener('submit', async e => {
+  e.preventDefault(); const f = e.target, b = f.querySelector('button'), m = $('addMsg');
+  m.textContent = ''; b.disabled = true;
+  try { const r = await ask('users', 'POST', { name: f.name.value, phone: f.phone.value, email: f.email.value }); f.reset(); showPin(r.user, r.mpin, true); page = 0; q = $('find').value = ''; await load(); }
+  catch (err) { m.textContent = why(err); }
+  b.disabled = false;
+});
+let sure = null;                                      // New MPIN and Block need a second press
+$('list').addEventListener('click', async e => {
+  const b = e.target.closest('[data-do]'); if (!b) return;
+  const id = b.closest('[data-id]').dataset.id, what = b.dataset.do;
+  if (what === 'edit' || what === 'cancel') { editing = what === 'edit' && editing !== id ? id : null; draw(); return; }
+  if (what !== 'unblock' && sure !== b) { sure = b; const t = b.textContent; b.textContent = what === 'mpin' ? 'Sure? The old MPIN stops working' : 'Sure? Press again'; setTimeout(() => { if (sure === b) { sure = null; b.textContent = t; } }, 5000); return; }
+  sure = null; b.disabled = true; $('listMsg').textContent = '';
+  try {
+    if (what === 'mpin') { const r = await ask(`users/${id}/mpin`, 'POST'); showPin(r.user, r.mpin, false); }
+    else await ask(`users/${id}`, 'PATCH', { is_active: what === 'unblock' });
+    await load();
+  } catch (err) { b.disabled = false; draw(); $('listMsg').textContent = why(err); }
+});
+$('list').addEventListener('submit', async e => {
+  e.preventDefault(); const f = e.target, id = f.closest('[data-id]').dataset.id; $('listMsg').textContent = '';
+  const u = users.find(x => x.id === id), body = {};
+  for (const k of ['name', 'phone', 'email']) if (f[k].value.trim() !== (u[k] || '')) body[k] = f[k].value;
+  try { if (Object.keys(body).length) await ask(`users/${id}`, 'PATCH', body); editing = null; if (body.name && id === (A.user() || {}).id) A.rename(body.name.trim()); await load(); }
+  catch (err) { $('listMsg').textContent = why(err); }
+});
+let typing; $('find').addEventListener('input', () => { clearTimeout(typing); typing = setTimeout(() => { q = $('find').value.trim(); page = 0; load(); }, 300); });
+$('prev').addEventListener('click', () => { page--; load(); }); $('nextP').addEventListener('click', () => { page++; load(); });
+load();
+</script>
+</body>
+</html>

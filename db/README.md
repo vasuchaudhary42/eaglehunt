@@ -7,7 +7,8 @@ Bring the database up to date (the owner runs this in a terminal; it asks for th
 
     bash db/apply.sh
 
-**Run it before the code that needs it goes live.** It can be run again at any time.
+**Run it before the code that needs it goes live.** It can be run again at any time. While the admin has no MPIN it also prints a one-time
+link for making the admin account; `bash db/apply.sh --admin` prints a new link when the admin's MPIN is forgotten.
 
 The tables and why each exists: `docs/ECOSYSTEM.md`, section 5.
 

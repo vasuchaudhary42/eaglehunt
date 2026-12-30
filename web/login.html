@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="en" data-open>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sign in · EagleHunt</title>
+<meta name="theme-color" content="#172033">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="core/icons/apple-touch-icon.png">
+<link rel="icon" type="image/png" sizes="32x32" href="core/icons/favicon-32.png">
+<link rel="stylesheet" href="core/fonts/fonts.css">
+<link rel="stylesheet" href="core/style.css">
+<style>
+.door{max-width:440px;margin:0 auto;padding:24px 20px 60px}
+.door h1{font-size:32px;margin:8px 0 4px}
+.tabs{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:18px 0 12px}
+.tabs .chip{padding:10px;font-size:16px}
+form{display:grid;gap:14px}
+label{display:grid;gap:4px;font-weight:700;font-size:15px}
+label small{font-weight:400;color:var(--muted);font-size:14px}
+input{width:100%;font:inherit;font-weight:400;padding:11px 12px;border-radius:10px;border:1.5px solid var(--line);background:var(--paper);color:var(--ink)}
+.pin{display:flex;gap:8px}.pin input{letter-spacing:.5em;font-family:"JetBrains Mono",monospace;font-size:20px}
+.go{padding:12px;font-size:16.5px}
+.go:disabled{opacity:.6}
+.msg{margin:0;min-height:1.5em;color:var(--bad)}
+[hidden]{display:none!important}
+</style>
+</head>
+<body>
+<main class="door">
+  <h1 id="title">EagleHunt</h1>
+  <p class="lede" id="lede" style="margin:0">Sign in to study. Your progress is saved in your account.</p>
+  <div class="tabs" id="tabs"><button type="button" class="chip" id="tabIn" aria-pressed="true">Sign in</button><button type="button" class="chip" id="tabNew" aria-pressed="false">Create account</button></div>
+  <section class="card">
+    <form id="form" novalidate>
+      <label data-in="new setup">Name<input name="name" autocomplete="name" maxlength="60"></label>
+      <label data-in="in">Phone or email<input name="login" autocomplete="username" maxlength="200" autocapitalize="none" spellcheck="false"></label>
+      <label data-in="new setup">Phone<input name="phone" type="tel" autocomplete="tel" maxlength="30" placeholder="98765 43210"></label>
+      <label data-in="new setup">Email<input name="email" type="email" autocomplete="email" maxlength="200" autocapitalize="none" spellcheck="false" placeholder="name@example.com"></label>
+      <label data-in="setup">Set-up code<input name="code" autocomplete="off" maxlength="60" autocapitalize="none" spellcheck="false"></label>
+      <label for="mpin"><span id="pinName">MPIN</span><small id="pinHint"></small><span class="pin"><input id="mpin" name="mpin" type="password" inputmode="numeric" pattern="[0-9]*" maxlength="4"><button type="button" class="chip" id="show" aria-pressed="false">Show</button></span></label>
+      <button class="chip primary go" id="go">Sign in</button>
+      <p class="msg" id="msg" role="alert"></p>
+    </form>
+    <p class="muted" id="foot" style="margin:0;font-size:14.5px"></p>
+  </section>
+</main>
+<script src="courses/registry.js"></script>
+<script src="core/account.js"></script>
+<script src="core/sync.js"></script>
+<script>
+const $ = id => document.getElementById(id), A = EH.account, form = $('form');
+document.documentElement.dataset.theme = (() => { try { return JSON.parse(localStorage.getItem('dsa.theme')); } catch (e) { return null; } })() || (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+// Where to go afterwards: only a page of this site.
+const next = (() => { try { const u = new URL(new URLSearchParams(location.search).get('next') || 'index.html', A.ROOT); return u.href.startsWith(A.ROOT) && !/\/login(\.html)?$/.test(u.pathname) ? u.href : A.ROOT + 'index.html'; } catch (e) { return A.ROOT + 'index.html'; } })();
+const VIEW = {
+  in: { go: 'Sign in', path: 'login', pin: 'MPIN', hint: '4 digits', auto: 'current-password', foot: 'Forgot your MPIN? Ask the admin for a new one.' },
+  new: { go: 'Create account', path: 'register', pin: 'Choose an MPIN', hint: '4 digits. You need it every time you sign in.', auto: 'new-password', foot: '' },
+  setup: { go: 'Set up the admin account', path: 'setup', pin: 'Choose an MPIN', hint: '4 digits. You need it every time you sign in.', auto: 'new-password', foot: 'The code comes from db/apply.sh.' },
+};
+let view = 'in';
+function show(v) {
+  view = v; const x = VIEW[v];
+  form.querySelectorAll('[data-in]').forEach(l => { l.hidden = !l.dataset.in.split(' ').includes(v); });
+  $('tabs').hidden = v === 'setup'; $('tabIn').setAttribute('aria-pressed', v === 'in'); $('tabNew').setAttribute('aria-pressed', v === 'new');
+  $('go').textContent = x.go; $('pinName').textContent = x.pin; $('pinHint').textContent = x.hint; $('foot').textContent = x.foot; $('msg').textContent = '';
+  form.mpin.autocomplete = x.auto; form.mpin.value = '';
+  if (v === 'setup') { $('title').textContent = 'Admin account'; $('lede').textContent = 'One time only. Your saved progress stays in this account.'; }
+}
+$('tabIn').addEventListener('click', () => show('in')); $('tabNew').addEventListener('click', () => show('new'));
+$('show').addEventListener('click', () => { const on = form.mpin.type === 'password'; form.mpin.type = on ? 'text' : 'password'; $('show').textContent = on ? 'Hide' : 'Show'; $('show').setAttribute('aria-pressed', on); });
+form.mpin.addEventListener('input', () => { form.mpin.value = form.mpin.value.replace(/\D/g, '').slice(0, 4); });
+form.addEventListener('submit', async e => {
+  e.preventDefault();
+  const names = { in: ['login', 'mpin'], new: ['name', 'phone', 'email', 'mpin'], setup: ['code', 'name', 'phone', 'email', 'mpin'] }[view];
+  const body = Object.fromEntries(names.map(n => [n, form[n].value.trim()]));
+  const empty = names.find(n => !body[n]);
+  if (empty) { $('msg').textContent = 'Fill in every field.'; form[empty].focus(); return; }
+  if (body.mpin.length !== 4) { $('msg').textContent = 'The MPIN is 4 digits.'; form.mpin.focus(); return; }
+  $('msg').textContent = ''; $('go').disabled = true;
+  try {
+    const r = await (await EH.sync.request(VIEW[view].path, { method: 'POST', body: JSON.stringify(body) })).json();
+    A.signedIn(r); location.replace(next);
+  } catch (err) {
+    $('msg').textContent = err.code ? err.message : 'No connection. Check your internet and try again.';
+    $('go').disabled = false;
+  }
+});
+const code = (location.hash.match(/^#setup=?([\w-]*)/) || [])[1];
+if (code !== undefined) { show('setup'); form.code.value = code; history.replaceState(null, '', location.pathname + location.search); }
+else if (A.token()) location.replace(next);
+else show('in');
+if ('serviceWorker' in navigator) addEventListener('load', () => navigator.serviceWorker.register('sw.js').catch(() => {}));
+</script>
+</body>
+</html>

@@ -3,14 +3,24 @@
 //
 // handle(request, { db, accessKey, push, ai })
 //   db.query(text, params) -> Promise<rows[]>   ($1, $2 ... placeholders)
-//   accessKey                                   the one secret every device sends as "Authorization: Bearer <key>"
+//   accessKey                                   the server's own secret (16 characters or more): MPINs are stored as an HMAC with it
 //   push                                        { publicKey, privateJwk, subject, fetch? } for reminders, or null
 //   ai                                          { run(model, input) } (Cloudflare Workers AI) for speech to text, or null
 //
 // Routes (design: docs/ECOSYSTEM.md, section 6):
-//   GET   /api/health         no key; says whether the key and the database are set up
-//   GET   /api/me             the owner's profile
+// Every route except health, register, login, setup and vocab needs a signed-in user: "Authorization: Bearer <session token>".
+//   GET   /api/health         says whether the key and the database are set up
+//   POST  /api/register       { name, phone, email, mpin } -> { token, user }: anybody may make an account
+//   POST  /api/login          { login: phone or email, mpin } -> { token, user }
+//   POST  /api/setup          { code, name, phone, email, mpin } -> { token, user }: the owner's account, with the code from db/apply.sh
+//   POST  /api/logout         ends this session
+//   POST  /api/mpin           { old, mpin }: change the own MPIN; other devices are signed out
+//   GET   /api/me             the signed-in user
 //   PATCH /api/me             { name?, target_date?, daily_goal? }
+//   GET   /api/admin/users?q=&page=       admin only: the users, newest first
+//   POST  /api/admin/users                { name, phone, email } -> { user, mpin }: the MPIN is made here and shown once
+//   PATCH /api/admin/users/<id>           { name?, phone?, email?, is_active? }
+//   POST  /api/admin/users/<id>/mpin      -> { user, mpin }: a new MPIN; the user is signed out everywhere
 //   GET   /api/sync?since=    everything the server stored after `since` (ISO time), plus `now` for next time
 //   POST  /api/sync           { progress?, notes?, attempts?, practice_rounds?, answers? }
 //   GET   /api/vocab?v=       every word of the English vocabulary (vocab_sets, vocab_words), or { version, same } when v is the newest
@@ -23,6 +33,8 @@
 // sendReminders({ db, push, now }) runs from the Worker's schedule every 30 minutes.
 
 import { sendPush } from './push.mjs';
+import { HttpError, bad, text } from './http.mjs';
+import * as accounts from './accounts.mjs';
 
 const MAX_BODY = 2_000_000;     // bytes
 const MAX_ROWS = 5_000;         // per table per request
@@ -34,22 +46,12 @@ const UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
 const DAY = /^\d{4}-\d{2}-\d{2}$/;
 const STATUS = ['open', 'started', 'solved'];
 
-class HttpError extends Error {
-  constructor(status, message) { super(message); this.status = status; }
-}
-const bad = message => new HttpError(400, message);
-
 const json = (status, body) => new Response(JSON.stringify(body), {
   status,
   headers: { 'content-type': 'application/json; charset=utf-8', 'cache-control': 'no-store' },
 });
 
 // ---------- field checks ----------
-const text = (v, max = 200) => {
-  if (v === undefined || v === null) return null;
-  if (typeof v !== 'string' || v.length > max) throw bad(`expected text up to ${max} characters`);
-  return v;
-};
 const int = (v, max = 1_000_000) => {
   if (v === undefined || v === null) return null;
   if (!Number.isInteger(v) || v < 0 || v > max) throw bad(`expected a whole number from 0 to ${max}`);
@@ -175,33 +177,19 @@ async function insertEvents(db, pid, table, spec, rows) {
 }
 
 // ---------- routes ----------
-const PROFILE_COLS = 'id, name, target_date::text AS target_date, daily_goal, updated_at';
+const PROFILE_COLS = 'id, name, email, phone, role, target_date::text AS target_date, daily_goal, updated_at';
 
-// The signed-in user of every request. Today that is always the owner (is_owner); with a login, look the user up here.
-async function ownerId(db) {
-  const rows = await db.query('SELECT id FROM profiles WHERE is_owner');
-  if (!rows.length) throw new HttpError(503, 'no owner profile: run db/migrations/00001_init.up.sql');
-  return rows[0].id;
-}
-
-async function getMe(db) {
-  const rows = await db.query(`SELECT ${PROFILE_COLS} FROM profiles WHERE is_owner`);
-  if (!rows.length) throw new HttpError(503, 'no owner profile: run db/migrations/00001_init.up.sql');
-  return rows[0];
-}
-
-async function patchMe(db, body) {
-  const set = [], params = [];
+async function patchMe(db, pid, body) {
+  const set = [], params = [pid];
   if ('name' in body) { const n = text(body.name, 60); if (!n || !n.trim()) throw bad('name cannot be empty'); params.push(n.trim()); set.push(`name = $${params.length}`); }
   if ('target_date' in body) { params.push(day(body.target_date)); set.push(`target_date = $${params.length}::date`); }
   if ('daily_goal' in body) { const g = int(body.daily_goal, 50); if (!g) throw bad('daily_goal must be 1 to 50'); params.push(g); set.push(`daily_goal = $${params.length}`); }
   if (!set.length) throw bad('nothing to change: send name, target_date or daily_goal');
-  const rows = await db.query(`UPDATE profiles SET ${set.join(', ')}, updated_at = now() WHERE is_owner RETURNING ${PROFILE_COLS}`, params);
+  const rows = await db.query(`UPDATE profiles SET ${set.join(', ')}, updated_at = now() WHERE id = $1 RETURNING ${PROFILE_COLS}`, params);
   return rows[0];
 }
 
-async function pushSync(db, body) {
-  const pid = await ownerId(db);
+async function pushSync(db, pid, body) {
   const known = [...Object.keys(STATE), ...Object.keys(EVENTS)];
   const unknown = Object.keys(body).filter(k => !known.includes(k));
   if (unknown.length) throw bad(`unknown keys: ${unknown.join(', ')}`);
@@ -224,8 +212,7 @@ async function pushSync(db, body) {
   return { stored };
 }
 
-async function pullSync(db, since, all) {
-  const pid = await ownerId(db);
+async function pullSync(db, pid, since, all) {
   let from = '1970-01-01T00:00:00Z';
   if (!all && since) from = time(since);
   const [{ now }] = await db.query('SELECT now() AS now');
@@ -243,16 +230,6 @@ async function pullSync(db, since, all) {
     q('answers', ev(Object.keys(EVENTS.answers.cols).join(', '))),
   ]);
   return { now: new Date(now).toISOString(), progress, notes, attempts, practice_rounds, answers };
-}
-
-// Compare digests, so the time taken says nothing about how much of the key was right.
-async function sameKey(given, expected) {
-  const enc = new TextEncoder();
-  const [a, b] = await Promise.all([given, expected].map(s => crypto.subtle.digest('SHA-256', enc.encode(s))));
-  const x = new Uint8Array(a), y = new Uint8Array(b);
-  let diff = 0;
-  for (let i = 0; i < x.length; i++) diff |= x[i] ^ y[i];
-  return diff === 0;
 }
 
 async function readBody(request) {
@@ -293,8 +270,7 @@ async function speech(ai, body) {
 const GONE = [404, 410];   // the browser dropped the subscription
 const pushReady = push => Boolean(push && push.publicKey && push.privateJwk && push.subject);
 
-async function subscribe(db, body) {
-  const pid = await ownerId(db);
+async function subscribe(db, pid, body) {
   const endpoint = text(body.endpoint, 1000);
   if (!endpoint || !/^https:\/\//.test(endpoint)) throw bad('endpoint must be an https URL');
   const keys = body.keys || {};
@@ -305,7 +281,7 @@ async function subscribe(db, body) {
   if (!Number.isInteger(body.tz_offset) || Math.abs(body.tz_offset) > 840) throw bad('tz_offset must be minutes, -840 to 840');
   await db.query(
     `INSERT INTO push_subscriptions (endpoint, profile_id, p256dh, auth, hour, tz_offset) VALUES ($1, $2, $3, $4, $5, $6)
-     ON CONFLICT (endpoint) DO UPDATE SET p256dh = excluded.p256dh, auth = excluded.auth, hour = excluded.hour,
+     ON CONFLICT (endpoint) DO UPDATE SET profile_id = excluded.profile_id, p256dh = excluded.p256dh, auth = excluded.auth, hour = excluded.hour,
        tz_offset = excluded.tz_offset, last_sent = NULL, updated_at = now()`,
     [endpoint, pid, p256dh, auth, hour, body.tz_offset],
   );
@@ -339,7 +315,7 @@ async function deliver(db, push, sub, message) {
 
 export async function sendReminders({ db, push, now = new Date() }) {
   if (!db || !pushReady(push)) return { checked: 0, sent: 0 };
-  const subs = await db.query('SELECT endpoint, profile_id, p256dh, auth, hour, tz_offset, last_sent::text AS last_sent FROM push_subscriptions');
+  const subs = await db.query('SELECT endpoint, profile_id, p256dh, auth, hour, tz_offset, last_sent::text AS last_sent FROM push_subscriptions WHERE profile_id IN (SELECT id FROM profiles WHERE is_active)');
   let checked = 0, sent = 0;
   for (const sub of subs) {
     const local = localNow(now, sub.tz_offset);
@@ -352,8 +328,7 @@ export async function sendReminders({ db, push, now = new Date() }) {
   return { checked, sent };
 }
 
-async function pushTest(db, push) {
-  const pid = await ownerId(db);
+async function pushTest(db, pid, push) {
   const subs = await db.query('SELECT endpoint, p256dh, auth, tz_offset FROM push_subscriptions WHERE profile_id = $1', [pid]);
   if (!subs.length) throw bad('no device has reminders on');
   let sent = 0;
@@ -367,7 +342,7 @@ async function pushTest(db, push) {
 }
 
 // A copy of the site on the owner's own computer (npm run dev:hot, with no database of its own) saves to the live API.
-// Only localhost pages may read the answers, and every route but health still needs the access key.
+// Only localhost pages may read the answers, and they too need a signed-in user.
 const LOCAL = /^http:\/\/(localhost|127\.0\.0\.1)(:\d{1,5})?$/;
 export async function handle(request, env) {
   const origin = request.headers.get('origin') || '', local = LOCAL.test(origin);
@@ -377,54 +352,71 @@ export async function handle(request, env) {
   if (local) for (const [k, v] of Object.entries(cors)) res.headers.set(k, v);
   return res;
 }
-// openOwner (OPEN_OWNER in wrangler.jsonc): there is one user, the owner, and every visitor is treated as them; no key.
-// The owner chose this on 2026-12-26. Anyone who knows the address can then read and change the study data, so nothing
-// personal (email, phone) may be returned by any route. Take the setting out and the access key is needed again; a
-// second user needs a real login first. Pages of other websites are refused: without a key they could write here.
+// Pages of other websites are refused, so that nobody can build a copy of the sign-in page that works against this API.
 const ownPage = request => {
   const origin = request.headers.get('origin');
   return !origin || LOCAL.test(origin) || origin === new URL(request.url).origin;
 };
-async function answer(request, { db, accessKey, push = null, ai = null, openOwner = false }) {
+async function answer(request, { db, accessKey, push = null, ai = null }) {
   const url = new URL(request.url);
   const path = url.pathname.replace(/\/+$/, '');
   const m = request.method;
   try {
+    const keySet = typeof accessKey === 'string' && accessKey.length >= 16;
     if (path === '/api/health' && m === 'GET') {
-      const keySet = typeof accessKey === 'string' && accessKey.length >= 16;
       let database = false;
-      if (db) { try { await db.query('SELECT 1 FROM profiles WHERE is_owner'); database = true; } catch { database = false; } }
-      const ok = database && (keySet || openOwner); return json(ok ? 200 : 503, { ok, key_set: keySet, open_owner: openOwner, database });
+      if (db) { try { await db.query('SELECT 1 FROM sessions LIMIT 1'); database = true; } catch { database = false; } }
+      const ok = database && keySet; return json(ok ? 200 : 503, { ok, key_set: keySet, database });
     }
-    if (openOwner && !ownPage(request)) throw new HttpError(403, 'not from this site');
-    if (!openOwner && (typeof accessKey !== 'string' || accessKey.length < 16)) throw new HttpError(503, 'ACCESS_KEY is not set (16 characters or more)');
+    if (!ownPage(request)) throw new HttpError(403, 'not from this site');
     if (!db) throw new HttpError(503, 'DATABASE_URL is not set');
-    const auth = request.headers.get('authorization') || '';
-    const given = auth.startsWith('Bearer ') ? auth.slice(7) : '';
-    if (!openOwner && (!given || !(await sameKey(given, accessKey)))) throw new HttpError(401, 'wrong or missing access key');
-
-    if (path === '/api/me' && m === 'GET') return json(200, await getMe(db));
-    if (path === '/api/me' && m === 'PATCH') return json(200, await patchMe(db, await readBody(request)));
-    if (path === '/api/sync' && m === 'GET') return json(200, await pullSync(db, url.searchParams.get('since'), false));
-    if (path === '/api/sync' && m === 'POST') return json(200, await pushSync(db, await readBody(request)));
     if (path === '/api/vocab' && m === 'GET') return await vocab(db, url.searchParams.get('v'));
+    if (!keySet) throw new HttpError(503, 'ACCESS_KEY is not set (16 characters or more)');
+
+    // Without a session: the ways to get one.
+    const ip = request.headers.get('cf-connecting-ip') || 'local';
+    if (path === '/api/register' && m === 'POST') return json(201, await accounts.register(db, accessKey, await readBody(request), ip));
+    if (path === '/api/login' && m === 'POST') return json(200, await accounts.login(db, accessKey, await readBody(request), ip));
+    if (path === '/api/setup' && m === 'POST') return json(200, await accounts.setup(db, accessKey, await readBody(request), ip));
+
+    const auth = request.headers.get('authorization') || '';
+    const { user, hash } = await accounts.whoIs(db, auth.startsWith('Bearer ') ? auth.slice(7) : ''), pid = user.id;
+    if (path === '/api/logout' && m === 'POST') { await accounts.logout(db, hash); return json(200, { ok: true }); }
+    if (path === '/api/mpin' && m === 'POST') return json(200, await accounts.changeMpin(db, accessKey, user, hash, await readBody(request)));
+    if (path === '/api/me' && m === 'GET') return json(200, user);
+    if (path === '/api/me' && m === 'PATCH') return json(200, await patchMe(db, pid, await readBody(request)));
+
+    if (path === '/api/admin' || path.startsWith('/api/admin/')) {
+      if (user.role !== 'admin') throw new HttpError(403, 'Only the admin can do this.');
+      if (path === '/api/admin/users' && m === 'GET') return json(200, await accounts.listUsers(db, url.searchParams));
+      if (path === '/api/admin/users' && m === 'POST') return json(201, await accounts.addUser(db, accessKey, await readBody(request)));
+      const [, id, mpin] = path.match(/^\/api\/admin\/users\/([0-9a-f-]{36})(\/mpin)?$/i) || [];
+      if (id && UUID.test(id)) {
+        if (!mpin && m === 'PATCH') return json(200, await accounts.editUser(db, user, id.toLowerCase(), await readBody(request)));
+        if (mpin && m === 'POST') return json(200, await accounts.resetMpin(db, accessKey, user, id.toLowerCase()));
+      }
+      throw new HttpError(404, 'no such route');
+    }
+
+    if (path === '/api/sync' && m === 'GET') return json(200, await pullSync(db, pid, url.searchParams.get('since'), false));
+    if (path === '/api/sync' && m === 'POST') return json(200, await pushSync(db, pid, await readBody(request)));
     if (path.startsWith('/api/push/')) {
       if (!pushReady(push)) throw new HttpError(503, 'reminders are not set up on the server (run tools/setup-push.mjs)');
       if (path === '/api/push/key' && m === 'GET') return json(200, { key: push.publicKey });
-      if (path === '/api/push/subscribe' && m === 'POST') return json(200, await subscribe(db, await readBody(request)));
+      if (path === '/api/push/subscribe' && m === 'POST') return json(200, await subscribe(db, pid, await readBody(request)));
       if (path === '/api/push/unsubscribe' && m === 'POST') {
         const body = await readBody(request);
-        await db.query('DELETE FROM push_subscriptions WHERE endpoint = $1', [text(body.endpoint, 1000)]);
+        await db.query('DELETE FROM push_subscriptions WHERE endpoint = $1 AND profile_id = $2', [text(body.endpoint, 1000), pid]);
         return json(200, { ok: true });
       }
-      if (path === '/api/push/test' && m === 'POST') return json(200, await pushTest(db, push));
+      if (path === '/api/push/test' && m === 'POST') return json(200, await pushTest(db, pid, push));
     }
     if (path === '/api/speech' && m === 'POST') {
       if (!ai || typeof ai.run !== 'function') throw new HttpError(503, 'the speech check is not set up on the server');
       return json(200, await speech(ai, await readBody(request)));
     }
     if (path === '/api/export' && m === 'GET') {
-      const [profile, data] = await Promise.all([getMe(db), pullSync(db, null, true)]);
+      const profile = user, data = await pullSync(db, pid, null, true);
       return new Response(JSON.stringify({ exported_at: data.now, profile, ...data }, null, 1), {
         headers: {
           'content-type': 'application/json; charset=utf-8',
@@ -440,3 +432,6 @@ async function answer(request, { db, accessKey, push = null, ai = null, openOwne
     return json(500, { error: 'server error' });
   }
 }
+
+// From the Worker's schedule: signed-out sessions and old counts of tries are removed.
+export const cleanUp = accounts.cleanUp;

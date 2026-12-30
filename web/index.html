@@ -25,6 +25,7 @@
 .sync{margin-top:22px;max-width:720px}
 .sync h2{margin:0 0 6px;font-size:19px}
 .sync p{margin:0 0 10px}
+.sync [hidden]{display:none!important}
 .sync form,.sync .acts{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
 .sync input{flex:1 1 260px;min-width:0;font:inherit;padding:8px 10px;border-radius:10px;border:1.5px solid var(--line);background:var(--paper);color:var(--ink)}
 .sync .msg{margin-top:8px;font-size:14.5px;min-height:1.2em}
@@ -35,7 +36,7 @@
 </style>
 </head>
 <body>
-<header class="bar"><div class="bar-in"><a class="brand" href="index.html">EagleHunt</a><span class="sp"></span><button class="chip" type="button" id="theme">Dark mode</button></div></header>
+<header class="bar"><div class="bar-in"><a class="brand" href="index.html">EagleHunt</a><span class="sp"></span><a class="chip" id="adminLink" href="admin.html" hidden>Admin</a><button class="chip" type="button" id="theme">Dark mode</button></div></header>
 <main class="home">
   <h1>EagleHunt</h1>
   <p class="lede">Your study space for interview preparation. Pick a course. Your progress is saved on this device first, then online.</p>
@@ -44,6 +45,7 @@
   <div class="cards2"><section class="card sync" id="remind" aria-live="polite"></section><section class="card sync" id="install" hidden></section></div>
 </main>
 <script src="courses/registry.js"></script>
+<script src="core/account.js"></script>
 <script src="core/sync.js"></script>
 <script src="core/push.js"></script>
 <script>
@@ -58,24 +60,34 @@ addEventListener('eh:changed', renderCourses);
 addEventListener('storage', renderCourses);
 
 // ---------- sync card ----------
-const S = EH.sync, box = document.getElementById('sync');
+const S = EH.sync, A = EH.account, box = document.getElementById('sync');
 const ago = t => { const s = Math.round((Date.now() - t) / 1000); return s < 45 ? 'just now' : s < 3600 ? `${Math.round(s / 60)} min ago` : s < 86400 ? `${Math.round(s / 3600)} h ago` : new Date(t).toLocaleDateString(); };
 const say = st => ({ syncing: 'Syncing…', ok: `Synced ${st.last ? ago(st.last) : ''}.`, idle: st.last ? `Last synced ${ago(st.last)}.` : 'Ready to sync.', offline: st.error, error: `Sync failed: ${st.error}`})[st.state] || '';
 function renderSync() {
   const st = S.status();
-  if (!S.connected()) {          // only on a local copy of the site
+  if (!S.connected()) {          // a local copy of the site, or a session that ended
     box.innerHTML = `<h2>Not saved online</h2>
-      <p class="muted">This is a copy of the site on your computer. Its progress is only in this browser. Press once to save it with the rest.</p>
-      <div class="acts"><button class="chip primary" type="button" id="syncStart">Save this browser online</button></div><div class="msg" id="syncMsg"></div>`;
+      <p class="muted">${A.HERE ? 'This is a copy of the site on your computer. Its progress is only in this browser. Sign in once to save it with the rest.' : 'You are signed out. New progress stays in this browser until you sign in again.'}</p>
+      <div class="acts"><button class="chip primary" type="button" id="syncStart">${A.HERE ? 'Save this browser online' : 'Sign in'}</button></div><div class="msg" id="syncMsg"></div>`;
     document.getElementById('syncStart').addEventListener('click', e => { e.target.disabled = true; S.saveOnline().then(renderSync); });
     return;
   }
   const bad = st.state === 'error' || st.state === 'offline';
   box.innerHTML = `<h2>Your progress is saved online</h2>
     <p class="muted"><span id="who"></span>It is the same on every device.</p>
-    <div class="acts"><button class="chip" type="button" id="syncNow">Sync now</button><button class="chip" type="button" id="syncExport">Export my data</button></div>
+    <div class="acts"><button class="chip" type="button" id="syncNow">Sync now</button><button class="chip" type="button" id="syncExport">Export my data</button><button class="chip" type="button" id="pinOpen">Change MPIN</button><button class="chip" type="button" id="signOut">Sign out</button></div>
+    <form id="pinForm" hidden style="margin-top:10px"><input name="old" type="password" inputmode="numeric" maxlength="4" autocomplete="current-password" placeholder="Present MPIN" aria-label="Present MPIN"><input name="mpin" type="password" inputmode="numeric" maxlength="4" autocomplete="new-password" placeholder="New MPIN, 4 digits" aria-label="New MPIN, 4 digits"><button class="chip primary">Save</button></form>
     <div class="msg ${bad ? 'bad' : ''}" id="syncMsg">${esc(say(st))}</div>`;
-  S.request('me').then(r => r.json()).then(u => { const w = document.getElementById('who'); if (w && u.name && u.name !== 'Me') w.textContent = `Signed in as ${u.name}. `; }).catch(() => {});
+  const who = u => { const w = document.getElementById('who'); if (w && u) w.textContent = `Signed in as ${u.name}. `; document.getElementById('adminLink').hidden = !u || u.role !== 'admin'; };
+  who(A.user());
+  document.getElementById('signOut').addEventListener('click', e => { e.target.disabled = true; e.target.textContent = 'Saving and signing out…'; S.signOut(); });
+  const pf = document.getElementById('pinForm');
+  document.getElementById('pinOpen').addEventListener('click', () => { pf.hidden = !pf.hidden; if (!pf.hidden) pf.old.focus(); });
+  pf.addEventListener('submit', async e => {
+    e.preventDefault(); const msg = document.getElementById('syncMsg');
+    try { await S.request('mpin', { method: 'POST', body: JSON.stringify({ old: pf.old.value, mpin: pf.mpin.value }) }); pf.reset(); pf.hidden = true; msg.className = 'msg'; msg.textContent = 'MPIN changed. Your other devices must sign in again.'; }
+    catch (err) { msg.className = 'msg bad'; msg.textContent = err.code ? err.message : 'No connection. Try again.'; }
+  });
   document.getElementById('syncNow').addEventListener('click', () => S.now());
   document.getElementById('syncExport').addEventListener('click', async e => {
     const msg = document.getElementById('syncMsg'); e.target.disabled = true;

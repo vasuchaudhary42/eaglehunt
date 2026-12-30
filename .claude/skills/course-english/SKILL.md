@@ -326,6 +326,6 @@ The owner's design: a list where a list helps, one word at a time only to revise
 - **Styles** are in `css/words.css`. Class names must not repeat one of `index.html` (`.wr`, `.wd`, `.quiet` did, and broke the rows).
 - **Too simple is a fault**: "responsible", "temporary", "whether" and "suggest" were rejected by the owner.
 
-**Saving.** There is no access key: one user, always signed in (`OPEN_OWNER`). The live site saves by itself. A localhost copy saves into the live database only after "Save this browser online" is pressed once in that browser (`eh.online`), so tests on a local copy never touch the real progress: **never press it in a test**, and point tests at a local database. Library and Words show a red bar until then (`savedHtml`).
+**Saving.** Learners sign in (since 2026-12-30), and the live site saves by itself; recordings are kept per learner in the browser. A localhost copy saves into the live database only after "Save this browser online" is pressed once in that browser (`eh.online`), so tests on a local copy never touch the real progress: **never press it in a test**, and point tests at a local database. Library and Words show a red bar until then (`savedHtml`).
 
 **No Home page** (2026-12-26, the owner: "there is nothing at Home"). Library is the first page: the next speaking unit, Say it again and due reviews as rows, then the parts of the course. `#home` and `#today` open it. Tabs: Library, Practice, Progress.
