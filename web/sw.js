@@ -1,10 +1,10 @@
 // Offline support for every EagleHunt page. Bump VERSION whenever you deploy changed files.
 // Then run `node tools/stamp.js`: it writes the list of files with their fingerprints.
-const VERSION = 'eaglehunt-v59';
+const VERSION = 'eaglehunt-v60';
 // <files> written by tools/stamp.js, do not edit
 const FILES = {
   "index.html": 'f8b3ddcb3ed90761',
-  "login.html": '9e1a3842ce93e2f3',
+  "login.html": '622267b2b3d631e6',
   "admin.html": 'd96f2536e5ca2cd3',
   "account.html": 'f8d945ee61e6893b',
   "manifest.webmanifest": '77d819688b25da6c',

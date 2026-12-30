@@ -21,7 +21,7 @@ body{background:var(--surface)}
 .door{position:relative;margin:-22px auto 0;background:var(--surface);border-radius:22px 22px 0 0;padding:24px;max-width:488px;min-height:calc(100vh - 230px)}
 form{display:grid;gap:15px}.go2{min-height:50px}
 .foot{margin:14px 0 0;padding:12px 14px;border-radius:10px;background:var(--paper);font-size:15px}
-.swap{margin:22px 0 0;text-align:center;color:var(--muted)}.swap button{border:0;background:none;color:var(--p1);font:inherit;font-weight:700;text-decoration:underline;cursor:pointer;min-height:44px}
+.swap{margin:22px 0 0;text-align:center;color:var(--muted)}.swap .btn{width:100%;min-height:50px;margin-top:8px;color:var(--p1);border-color:var(--p1)}
 .pinhead{display:flex;align-items:center;justify-content:space-between}.pinhead button{border:0;background:none;color:var(--p1);font:inherit;font-weight:700;cursor:pointer;min-height:44px}
 @media(min-width:700px){body{background:#2563C9}.hill{padding-bottom:150px}.hill .hills{height:180px}.hill .bird{left:calc(50% + 170px);top:92px}.door{margin-top:-70px!important}.door{border-radius:22px;margin-bottom:40px;min-height:0;box-shadow:0 18px 50px rgb(0 0 0/.28)}}
 </style>
@@ -44,7 +44,7 @@ form{display:grid;gap:15px}.go2{min-height:50px}
     <p class="say bad" id="msg" role="alert"></p>
   </form>
   <p class="foot" id="foot"></p>
-  <p class="swap" id="swap"><span id="swapText"></span> <button type="button" id="swapGo"></button></p>
+  <p class="swap" id="swap"><span id="swapText"></span> <button class="btn" type="button" id="swapGo"></button></p>
 </main>
 <script src="courses/registry.js"></script>
 <script src="core/account.js"></script>
@@ -55,8 +55,8 @@ const $ = id => document.getElementById(id), A = EH.account, form = $('form');
 // Where to go afterwards: only a page of this site.
 const next = (() => { try { const u = new URL(new URLSearchParams(location.search).get('next') || 'index.html', A.ROOT); return u.href.startsWith(A.ROOT) && !/\/login(\.html)?$/.test(u.pathname) ? u.href : A.ROOT + 'index.html'; } catch (e) { return A.ROOT + 'index.html'; } })();
 const VIEW = {
-  in: { title: 'Welcome back', lede: 'Sign in to go on studying.', go: 'Sign in', path: 'login', pin: 'MPIN', hint: 'You are signed in after the fourth digit.', auto: 'current-password', foot: 'Forgot your MPIN? Ask the admin for a new one.', swap: ['New here?', 'Create an account', 'new'] },
-  new: { title: 'Create your account', lede: 'Your progress is saved in it.', go: 'Create account', path: 'register', pin: 'Choose a 4-digit MPIN', hint: 'You need it every time you sign in. Do not use 1111 or 1234.', auto: 'new-password', swap: ['Have an account?', 'Sign in', 'in'] },
+  in: { title: 'Welcome back', lede: 'Sign in to go on studying.', go: 'Sign in', path: 'login', pin: 'MPIN', hint: 'You are signed in after the fourth digit.', auto: 'current-password', foot: 'Forgot your MPIN? Ask the admin for a new one.', swap: ['New here? Anyone can join.', 'Register', 'new'] },
+  new: { title: 'Create your account', lede: 'Your progress is saved in it.', go: 'Register', path: 'register', pin: 'Choose a 4-digit MPIN', hint: 'You need it every time you sign in. Do not use 1111 or 1234.', auto: 'new-password', swap: ['Have an account?', 'Sign in', 'in'] },
   setup: { title: 'Admin account', lede: 'One time only. Your saved progress stays in this account.', go: 'Set up the admin account', path: 'setup', pin: 'Choose a 4-digit MPIN', hint: 'You need it every time you sign in. Do not use 1111 or 1234.', auto: 'new-password', foot: 'The code comes from db/apply.sh.' },
 };
 let view = 'in', busy = false;
@@ -89,7 +89,7 @@ form.addEventListener('submit', async e => {
 const code = (location.hash.match(/^#setup=?([\w-]*)/) || [])[1];
 if (code !== undefined) { show('setup'); form.code.value = code; history.replaceState(null, '', location.pathname + location.search); }
 else if (A.token()) location.replace(next);
-else show('in');
+else show(location.hash === '#register' ? 'new' : 'in');
 if ('serviceWorker' in navigator) addEventListener('load', () => navigator.serviceWorker.register('sw.js').catch(() => {}));
 </script>
 </body>
