@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <link rel="manifest" href="../../manifest.webmanifest">
-<meta name="theme-color" content="#16213A">
+<meta name="theme-color" content="#FFFFFF">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
@@ -569,10 +569,10 @@ document.addEventListener('click', e => {
 });
 function initTheme() {
   const saved = store.get('dsa.theme', null); if (saved) document.documentElement.setAttribute('data-theme', saved);
-  const isDark = () => (document.documentElement.getAttribute('data-theme') || (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light')) === 'dark';
+  const isDark = () => (document.documentElement.getAttribute('data-theme') || 'light') === 'dark';
   const label = () => { $('theme').textContent = isDark() ? 'Light' : 'Dark'; $('theme').setAttribute('aria-label', `Switch to ${isDark() ? 'light' : 'dark'} mode`); };
   $('theme').addEventListener('click', () => { const n = isDark() ? 'light' : 'dark'; document.documentElement.setAttribute('data-theme', n); store.set('dsa.theme', n); label(); });
-  try { matchMedia('(prefers-color-scheme: dark)').addEventListener('change', label); } catch (e) {} label();
+   label();
 }
 window.addEventListener('hashchange', () => { labStop(); route(); });
 // Progress changed by sync (another device) or by another tab: reload it, and redraw unless a timed round is running.
@@ -802,7 +802,7 @@ function ivRender() {
     box.innerHTML = head + `<h3 style="margin-top:12px">Step 1: before coding, which technique fits?</h3><p class="muted" style="margin:0 0 8px">Read the problem on LeetCode, then decide within the first few minutes, the way you would aloud in an interview.</p><div class="filters">${TECH.map(t => `<button class="chip" type="button" data-tech="${t.id}">${esc(t.n)}</button>`).join('')}<button class="chip" type="button" data-tech="unsure">Not sure</button></div>`;
   } else if (IVS.phase === 'reveal') {
     const t = TOPIC[p.topic], ok = IVS.chosen === p.topic, fam = famOf(p.slug);
-    box.innerHTML = head + `<div class="result" style="border:2px solid ${ok ? 'var(--good)' : 'var(--p2)'};border-radius:14px;padding:12px 14px;margin-top:12px"><b>${ok ? 'Right technique.' : IVS.chosen === 'unsure' ? 'The intended technique:' : 'Not the intended technique.'}</b> This problem is filed under <a href="#t-${t.id}">${esc(t.n)}</a>${(so => so ? `. Strategy: <b>${esc(so.st.n)}</b>` : '')(stratOf(p))}. <a href="#p-${p.slug}">Open the explanation and animation</a> after you have tried it.
+    box.innerHTML = head + `<div class="result" style="border:2px solid ${ok ? 'var(--good)' : 'var(--p2)'};border-radius:8px;padding:12px 14px;margin-top:12px"><b>${ok ? 'Right technique.' : IVS.chosen === 'unsure' ? 'The intended technique:' : 'Not the intended technique.'}</b> This problem is filed under <a href="#t-${t.id}">${esc(t.n)}</a>${(so => so ? `. Strategy: <b>${esc(so.st.n)}</b>` : '')(stratOf(p))}. <a href="#p-${p.slug}">Open the explanation and animation</a> after you have tried it.
       ${ok ? '' : `<div style="margin-top:6px"><b>Signals to look for:</b> ${t.sig.map(esc).join('; ')}.</div>${t.lab ? `<div style="margin-top:6px"><a href="${t.lab}">Open the ${esc(t.n.toLowerCase())} lab</a></div>` : ''}`}
       ${!ok && IVS.chosen !== 'unsure' ? `<div style="margin-top:8px"><button class="chip" type="button" id="ivAlsoOk">My approach is different but valid</button></div>` : ''}</div>
       <h3 style="margin-top:14px">Step 2: solve it, then record the result</h3><div class="filters"><button class="chip primary" type="button" data-res="1">Solved within time</button><button class="chip" type="button" data-res="0">Not solved</button></div>`;

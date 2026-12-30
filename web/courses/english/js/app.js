@@ -2085,7 +2085,7 @@
 
   // Settings: the voice, the word check, my own facts, dark mode. Nothing to study here.
   function viewSettings() {
-    const s = A.settings(), voices = A.voices(), isDark = () => (document.documentElement.getAttribute('data-theme') || (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light')) === 'dark';
+    const s = A.settings(), voices = A.voices(), isDark = () => (document.documentElement.getAttribute('data-theme') || 'light') === 'dark';
     const SLOTS = [['name', 'Name'], ['job', 'Job'], ['company', 'Company'], ['city', 'City']];
     paint(`<div><h1>Settings</h1></div>
       <section class="card"><h2>Course</h2>
@@ -2379,7 +2379,7 @@ ${!s.simple ? `      <section class="card"><h2>Word check</h2>
     paint(`<h1>Library</h1><div id="saved">${savedHtml()}</div>
       <div class="stepz">${nextRow}${LESSONS ? '' : againRow(sayAgain())}${due ? stepRow('practice', UI.practice, `Review ${n0(due)}`, 'Words and mistakes that are due now', '#practice') : ''}</div>
       <form class="search" onsubmit="return false"><input class="inp" id="q" type="search" placeholder="Search a word, a rule, a phrase" aria-label="Search the course" data-enter="find" ${NOFIX}><button type="button" data-a="find" aria-label="Search">${UI.search}</button></form>
-      <div class="cats">${CATS().map(x => `<a class="cat" data-c="${x.id}" href="${x.href}"><span class="ic">${UI[x.id]}</span><b>${esc(x.name)}</b><span class="sub">${esc(x.sub)}</span>${bar(x.done, x.of)}<span class="num">${n0(x.done)} of ${n0(x.of)} ${x.unit}</span></a>`).join('')}</div>`, Object.assign(seqActs(), { find: () => { const q = $('q').value.trim(); if (q.length >= 2) location.hash = '#find/' + encodeURIComponent(q); } }));
+      <div class="cats">${CATS().map(x => `<a class="cat" data-c="${x.id}" href="${x.href}"><span class="ic">${UI[x.id]}</span><b>${esc(x.name)}</b><span class="sub">${esc(x.sub)}</span>${bar(x.done, x.of)}<span class="num">${x.of ? `${n0(x.done)} of ${n0(x.of)} ${x.unit}` : 'Loading…'}</span></a>`).join('')}</div>`, Object.assign(seqActs(), { find: () => { const q = $('q').value.trim(); if (q.length >= 2) location.hash = '#find/' + encodeURIComponent(q); } }));
   }
   function viewLists() {
     paint(`<div data-c="lists"><p class="kick">${LISTS().length} lists · ${n0(listsDone())} of ${n0(listsAll())} rows learnt</p><h1>Lists</h1></div>

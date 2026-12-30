@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <link rel="manifest" href="../../manifest.webmanifest">
-<meta name="theme-color" content="#16213A">
+<meta name="theme-color" content="#FFFFFF">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
@@ -36,7 +36,6 @@
 .md input[type=checkbox]{vertical-align:-2px}
 .st{color:#1E7F55}.cm{color:var(--muted);font-style:italic}.bi{color:var(--p1)}.dc{color:var(--p2)}
 :root[data-theme="dark"] .st{color:#4CC38A}
-@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .st{color:#4CC38A}}
 .path li{display:flex;align-items:center}.path a{flex:1;min-width:0}.path .late{color:var(--p2);font-weight:700}
 .path label{flex:none;display:grid;place-items:center;width:58px;align-self:stretch;cursor:pointer}.path input,.pmeta input{width:22px;height:22px;accent-color:var(--good);cursor:pointer;flex:none}
 .pmeta label{display:flex;gap:10px;align-items:center;min-height:44px;cursor:pointer}
@@ -283,10 +282,10 @@ addEventListener('eh:changed', e => reloadSaved(e.detail.keys));
 addEventListener('storage', e => { if (e.key) reloadSaved([e.key]); });
 {
   const saved = store.get('dsa.theme', null); if (saved) document.documentElement.setAttribute('data-theme', saved);   // one theme for the whole site; the key name is historical
-  const isDark = () => (document.documentElement.getAttribute('data-theme') || (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light')) === 'dark';
+  const isDark = () => (document.documentElement.getAttribute('data-theme') || 'light') === 'dark';
   const label = () => { $('theme').textContent = isDark() ? 'Light' : 'Dark'; };
   $('theme').addEventListener('click', () => { const n = isDark() ? 'light' : 'dark'; document.documentElement.setAttribute('data-theme', n); try { localStorage.setItem('dsa.theme', JSON.stringify(n)); } catch (err) {} label(); });
-  try { matchMedia('(prefers-color-scheme: dark)').addEventListener('change', label); } catch (e) {} label();
+   label();
 }
 route();
 </script><script>if ("serviceWorker" in navigator) addEventListener("load", () => navigator.serviceWorker.register("../../sw.js").catch(() => {}));

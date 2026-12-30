@@ -6,7 +6,7 @@
   const read = k => { try { return JSON.parse(localStorage.getItem(k)); } catch (e) { return null; } };
   // Names and emails are typed by strangers: they go into a page only through esc().
   const esc = s => String(s ?? '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;').replace(/'/g, '&#39;');
-  const theme = () => read('dsa.theme') || (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+  const theme = () => read('dsa.theme') || 'light';
   root.dataset.theme = theme();
   const initials = n => (String(n || '').match(/[\p{L}\p{N}]+/gu) || ['?']).slice(0, 2).map(w => [...w][0]).join('').toUpperCase();
   const day = t => (t ? new Date(t).toLocaleDateString(undefined, { day: 'numeric', month: 'short', year: new Date(t).getFullYear() === new Date().getFullYear() ? undefined : 'numeric' }) : 'never');
