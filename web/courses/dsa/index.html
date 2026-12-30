@@ -51,6 +51,7 @@
 <script src="js/examples.js"></script>
 <script src="js/labs.js"></script>
 <script src="js/lesson.js"></script>
+<script src="js/famous.js"></script>
 <script src="js/lessons/index.js"></script>
 <script src="js/problems/arrays-1.js"></script>
 <script src="js/problems/arrays-2.js"></script>
@@ -88,6 +89,10 @@
 <script src="js/problems/new-2.js"></script>
 <script src="js/problems/new-3.js"></script>
 <script src="js/problems/new-4.js"></script>
+<script src="js/problems/new-5.js"></script>
+<script src="js/problems/new-6.js"></script>
+<script src="js/problems/new-7.js"></script>
+<script src="js/problems/new-8.js"></script>
 <script src="js/problems/prefix-1.js"></script>
 <script src="js/problems/prefix-2.js"></script>
 <script src="js/problems/sort-1.js"></script>
@@ -144,6 +149,10 @@
 <script src="js/think/new-2.js"></script>
 <script src="js/think/new-3.js"></script>
 <script src="js/think/new-4.js"></script>
+<script src="js/think/new-5.js"></script>
+<script src="js/think/new-6.js"></script>
+<script src="js/think/new-7.js"></script>
+<script src="js/think/new-8.js"></script>
 <script src="js/think/prefix-1.js"></script>
 <script src="js/think/prefix-2.js"></script>
 <script src="js/think/sort-1.js"></script>
@@ -260,10 +269,38 @@ function viewHome() {
   return `${reviewsDue()}<div class="hrow"><h2>Topics in order</h2><span class="muted">${TOPICS.length} topics</span></div>
   <ol class="path">${TOPICS.map((t, i) => { const s = topicStats(t.id), all = s.n && s.d === s.n; return `<li><a href="#t-${t.id}" class="${t.id === at ? 'now' : ''}"><span class="pn ${all ? 'all' : s.d ? 'some' : ''}" aria-hidden="true">${all ? '✓' : i + 1}</span><span class="pt"><strong>${esc(t.n)}</strong><span>${s.n ? `${s.d} of ${s.n} solved` : 'Read first'}</span></span>${s.n ? `<span class="bar2" aria-hidden="true"><i style="width:${s.d / s.n * 100}%"></i></span>` : ''}</a></li>`; }).join('')}</ol>`;
 }
+/* ---------------- famous algorithms (js/famous.js) ---------------- */
+const FAMID = Object.fromEntries(FAMOUS.map(x => [x.id, x])), LEVEL = ['', 'Must know', 'Good to know', 'Advanced'];
+let FV = 'all';
+const alink = x => `<a href="#a-${x.id}">${esc(x.n)}</a>`;
+// The algorithms a problem belongs to: its own page plays the animation, or the algorithm names it for practice.
+const algosOf = p => FAMOUS.filter(x => x.num === p.num || (x.own && x.ps.includes(p.num)));
+function viewAlgos() {
+  const show = FAMOUS.filter(x => FV === 'all' || x.lv === Number(FV)), groups = [...new Set(show.map(x => x.g))];
+  return `<h1>Famous algorithms</h1><p class="lede">The algorithms interviewers ask for by name. Each page has the idea, the steps, tested code and an animation.</p>
+  <div class="filters">${[['all', 'All'], ['1', LEVEL[1]], ['2', LEVEL[2]], ['3', LEVEL[3]]].map(([k, n]) => `<button class="chip" type="button" data-fa="${k}" aria-pressed="${FV === k}">${n}</button>`).join('')}<span class="muted">${show.length} algorithms</span></div>
+  ${groups.map(g => `<h2>${esc(g)}</h2><div class="alist">${show.filter(x => x.g === g).map(x => `<a href="#a-${x.id}"><b>${esc(x.n)}</b><span>${esc(x.one)}</span><i>${esc(x.t.split(/,| on average| to build| for /)[0])}</i></a>`).join('')}</div>`).join('')}`;
+}
+function viewAlgo(id) {
+  const x = FAMID[id]; if (!x) return viewAlgos();
+  const a = famousAlgo(x), i = FAMOUS.indexOf(x), prev = FAMOUS[i - 1], next = FAMOUS[i + 1], ps = x.ps.map(n => BYNUM[n]);
+  return `<p class="muted" style="margin:0"><a href="#algos">Famous algorithms</a> · ${esc(x.g)}</p><h1>${esc(x.n)}</h1><p class="lede">${tip(esc(x.one))}</p>
+  <div class="costs"><div class="cost"><span>Time</span><b>${esc(x.t)}</b></div><div class="cost"><span>Extra memory</span><b>${esc(x.s)}</b></div></div>
+  <h2>When to use it</h2><p class="whybox">${tip(esc(x.when))}</p>
+  <h2>Why it works</h2><p class="whybox">${tip(esc(x.idea))}</p>
+  <h2>The steps</h2><ol class="stepcards">${x.steps.map(t => `<li>${esc(t)}</li>`).join('')}</ol>
+  <h2>The code</h2><div class="codebox"><button class="chip copy" type="button" data-copya="${x.id}">Copy</button><pre class="code">${hl(a.code.join('\n'))}</pre></div>${(a.uses || []).includes('DSU') ? '<p class="muted">DSU is the Union-Find helper: <a href="#a-union-find">see how it works</a>.</p>' : ''}
+  ${labHTML([a])}
+  <h2>Common bug</h2><ul class="bugs"><li>${tip(esc(x.trap))}</li></ul>
+  <h2>What to say in the interview</h2><p class="whybox">${tip(esc(x.say))}</p>
+  ${x.vs ? `<h2>Do not mix it up with</h2><ul class="plain">${x.vs.map(([k, t]) => `<li>${alink(FAMID[k])}: ${esc(t)}</li>`).join('')}</ul>` : ''}
+  <h2>Practise it</h2><ul class="plain">${ps.map(p => `<li>${plink(p)} <span class="diff ${p.diff}">${p.diff}</span></li>`).join('')}</ul>
+  <div class="filters" style="margin-top:24px">${prev ? `<a class="chip" href="#a-${prev.id}">Previous: ${esc(prev.n)}</a>` : ''}${next ? `<a class="chip primary" href="#a-${next.id}">Next: ${esc(next.n)}</a>` : ''}</div>`;
+}
 function viewMore() {
   const c = (h, n, d) => `<a class="card tcard" href="${h}"><h3>${n}</h3><p>${d}</p></a>`;
   return `<h1>More</h1>
-  <div class="grid2">${c('#revise', 'Revision sheet', 'Every method in a few plain steps.')}${c('#maps', 'Strategy maps', 'Which strategies a topic has, and the problems that train them.')}${c('#cheat', 'Cheat sheet', 'Signals, techniques and costs on one page.')}</div>`;
+  <div class="grid2">${c('#algos', 'Famous algorithms', `${FAMOUS.length} algorithms by name, from binary search to segment tree.`)}${c('#revise', 'Revision sheet', 'Every method in a few plain steps.')}${c('#maps', 'Strategy maps', 'Which strategies a topic has, and the problems that train them.')}${c('#cheat', 'Cheat sheet', 'Signals, techniques and costs on one page.')}</div>`;
 }
 
 function viewTopic(id) {
@@ -367,10 +404,10 @@ function viewCheat() {
 /* ---------------- shell ---------------- */
 function renderSide(cur) {
   const link = (h, label, extra = '') => `<a href="#${h}" ${cur === h ? 'aria-current="page"' : ''}>${label}${extra}</a>`;
-  $('side').innerHTML = `<div class="grp">Topics in order</div>` + TOPICS.map((t, i) => { const s = topicStats(t.id); return link('t-' + t.id, `${i + 1}. ${esc(t.n)}`, s.n ? `<span class="cnt">${s.d}/${s.n}</span><span class="mini"><i style="width:${s.d / s.n * 100}%"></i></span>` : ''); }).join('') + `<div class="grp">Look up</div>` + link('revise', 'Revision sheet') + link('progress', 'Progress') + link('maps', 'Strategy maps') + link('cheat', 'Cheat sheet');
+  $('side').innerHTML = `<div class="grp">Topics in order</div>` + TOPICS.map((t, i) => { const s = topicStats(t.id); return link('t-' + t.id, `${i + 1}. ${esc(t.n)}`, s.n ? `<span class="cnt">${s.d}/${s.n}</span><span class="mini"><i style="width:${s.d / s.n * 100}%"></i></span>` : ''); }).join('') + `<div class="grp">Look up</div>` + link('algos', 'Famous algorithms') + link('revise', 'Revision sheet') + link('progress', 'Progress') + link('maps', 'Strategy maps') + link('cheat', 'Cheat sheet');
   // On a problem page its topic is the open one in the list.
   const p = cur.startsWith('p-') && BYSLUG[cur.slice(2)], on = p && $('side').querySelector(`a[href="#t-${p.topic}"]`); if (on) on.setAttribute('aria-current', 'true');
-  const tab = ['bank', 'interview', 'progress'].includes(cur) ? cur : /^(more|revise|maps|cheat|rev-.*)$/.test(cur) ? 'more' : 'home', n = dueList().length;
+  const tab = ['bank', 'interview', 'progress'].includes(cur) ? cur : /^(more|revise|maps|cheat|algos|(rev|a)-.*)$/.test(cur) ? 'more' : 'home', n = dueList().length;
   document.querySelectorAll('[data-n]').forEach(a => { if (a.dataset.n === tab) a.setAttribute('aria-current', a.hash === '#' + cur ? 'page' : 'true'); else a.removeAttribute('aria-current'); });
   document.querySelectorAll('[data-due-n]').forEach(x => { x.hidden = !n; x.textContent = n > 99 ? '99+' : n; x.setAttribute('aria-label', `${n} due`); });
 }
@@ -417,6 +454,7 @@ function viewSelftest() {
     a.presets.forEach((d, k) => { try { if (/undefined|NaN|\[object/.test(exampleOf(a, d, DSA.exampleHTML))) throw new Error('bad text'); } catch (e) { errs.push(`${p.num} ${p.title}, input and output of example ${k + 1}: ${e.message}`); } });
     try { viewProblem(p.slug); } catch (e) { errs.push(`${p.num} ${p.title}: page fails: ${e.message}`); }
   }
+  for (const x of FAMOUS) { try { const a = famousAlgo(x); a.presets.forEach(d => { const F = a.run(JSON.parse(JSON.stringify(d))); played++; F.forEach(f => { frames++; if (/undefined|NaN/.test(f.panels.map(rPanel).join(''))) throw new Error('bad frame at line ' + f.line); }); }); if (/undefined|NaN/.test(viewAlgo(x.id))) throw new Error('bad text'); } catch (e) { errs.push(`${x.n}: ${e.message}`); } }
   return `<h1>Self test</h1><p class="lede" id="stSummary">${BANK.length} problems, ${pages} with a written page, ${played} examples played, ${frames} frames drawn, ${errs.length} errors.</p>${errs.length ? `<div class="card"><ul class="sig">${errs.map(x => `<li>${esc(x)}</li>`).join('')}</ul></div>` : ''}`;
 }
 
@@ -473,6 +511,7 @@ function viewRevise(id) {
 document.addEventListener('change', e => { if (e.target.id === 'rvTopic') location.hash = e.target.value; });
 document.addEventListener('click', e => {
   const f = e.target.closest('[data-rv]'); if (f) { RV = f.dataset.rv; route(); return; }
+  const fa = e.target.closest('[data-fa]'); if (fa) { FV = fa.dataset.fa; route(); return; }
   const o = e.target.closest('[data-rvopen]'); if (o) document.querySelectorAll('details.rev').forEach(d => { d.open = o.dataset.rvopen === '1'; });
 });
 
@@ -508,6 +547,7 @@ function viewProblem(slug) {
     ${w.follow ? `<h3>If they ask more</h3><div class="whybox">${tip(esc(w.follow))}</div>` : ''}</div></details>` : ''}
   <h2 id="notes">My notes</h2><p class="lede" style="margin-bottom:8px">The bug you made, the idea you missed, the case you forgot. Saved as you type.</p>
   <textarea class="note" id="noteBox" data-slug="${p.slug}" rows="4" aria-label="My notes on ${esc(p.title)}">${esc((NOTES[p.slug] || {}).b || '')}</textarea><div class="muted" id="noteMsg" style="font-size:13px;min-height:1.2em"></div>
+  ${(l => (l.length ? `<h2>The algorithm by name</h2><div class="trains">${l.map(alink).join(' ')}</div>` : ''))(algosOf(p))}
   ${so ? (tr => tr.length ? `<h2>Same strategy</h2><div class="trains">${tr.map(plink).join(' ')}</div>` : '')(trainedBy(so.topic, so.k).filter(x => x !== p)) : ''}
   <div class="filters" style="margin-top:24px">${prev ? `<a class="chip" href="#p-${prev.slug}">Previous: ${prev.num}. ${esc(prev.title)}</a>` : ''}${next ? `<a class="chip primary" href="#p-${next.slug}">Next: ${next.num}. ${esc(next.title)}</a>` : ''}</div>`;
 }
@@ -517,13 +557,14 @@ function route() {
   const h = (location.hash || '#home').slice(1) || 'home';
   if (h === 'view') return;                                      // the skip link
   let html;
-  if (h.startsWith('t-')) html = viewTopic(h.slice(2)); else if (h === 'revise' || h.startsWith('rev-')) html = viewRevise(h.slice(4)); else if (h.startsWith('p-')) html = viewProblem(h.slice(2)); else if (h === 'selftest') html = viewSelftest(); else if (h === 'bank') html = viewBank(); else if (h === 'cheat') html = viewCheat(); else if (h === 'maps') html = viewMaps(); else if (h === 'interview') html = viewInterview(); else if (h === 'progress') html = viewProgress(); else if (h === 'more') html = viewMore(); else html = viewHome();
-  const known = /^(t-|p-|rev-)/.test(h) ? Boolean(TOPIC[h.replace(/^(t|rev)-/, '')] || BYSLUG[h.slice(2)]) : ['revise', 'progress', 'bank', 'cheat', 'maps', 'interview', 'selftest', 'more'].includes(h);
+  if (h.startsWith('t-')) html = viewTopic(h.slice(2)); else if (h === 'revise' || h.startsWith('rev-')) html = viewRevise(h.slice(4)); else if (h.startsWith('p-')) html = viewProblem(h.slice(2)); else if (h === 'algos' || h.startsWith('a-')) html = viewAlgo(h.slice(2)); else if (h === 'selftest') html = viewSelftest(); else if (h === 'bank') html = viewBank(); else if (h === 'cheat') html = viewCheat(); else if (h === 'maps') html = viewMaps(); else if (h === 'interview') html = viewInterview(); else if (h === 'progress') html = viewProgress(); else if (h === 'more') html = viewMore(); else html = viewHome();
+  const known = h.startsWith('a-') ? Boolean(FAMID[h.slice(2)]) : /^(t-|p-|rev-)/.test(h) ? Boolean(TOPIC[h.replace(/^(t|rev)-/, '')] || BYSLUG[h.slice(2)]) : ['revise', 'progress', 'bank', 'cheat', 'maps', 'interview', 'selftest', 'more', 'algos'].includes(h);
   $('wrap').classList.toggle('full', !known || h === 'progress'); $('hero').innerHTML = known ? '' : heroHome();
   $('view').innerHTML = html;
   renderSide(h);
   if (h === 'progress') EH.heat($('heat'), LOG.hist.filter(e => e.k === 'solve' || e.k === 'review'), ['problem', 'problems']);
   if (h.startsWith('t-')) { labInit(topicAlgos(h.slice(2))); chooserInit(h.slice(2)); quizInit(h.slice(2)); }
+  if (FAMID[h.slice(2)] && h.startsWith('a-')) labInit([famousAlgo(FAMID[h.slice(2)])]);
   if (h.startsWith('p-')) { const p = BYSLUG[h.slice(2)]; labInit(p ? problemAlgos(p) : []); lessonInit(p); }
   if (h === 'interview') { ivRender(); const r = $('ivReset'); if (r) r.addEventListener('click', () => { if (confirm('Clear your interview-mode history?')) { IV = { hist: [], cleared: Date.now() }; store.set(IVK, IV); route(); } }); }
   if (h === 'bank') {
@@ -554,7 +595,7 @@ document.addEventListener('input', e => {
 document.addEventListener('click', e => {
   const w = e.target.closest('button[data-watch]'); if (w) { const i = LS.algos.findIndex(a => a.id === w.dataset.watch); if (i >= 0) { labLoad(i); $('lab').scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth', block: 'start' }); } return; }
   const b = e.target.closest('button[data-copy]'); if (b) { const code = TPL[b.dataset.copy].code; const done = () => { b.textContent = 'Copied'; setTimeout(() => { b.textContent = 'Copy'; }, 1500); }; try { navigator.clipboard.writeText(code).then(done, () => { b.textContent = 'Select and copy'; }); } catch (err) { b.textContent = 'Select and copy'; } }
-  const cp = e.target.closest('button[data-copyp]'); if (cp) { const pl = playCode(Number(cp.dataset.copyp)); const done = () => { cp.textContent = 'Copied'; setTimeout(() => { cp.textContent = 'Copy'; }, 1500); }; try { navigator.clipboard.writeText(pl.join('\n')).then(done, () => { cp.textContent = 'Select and copy'; }); } catch (err) { cp.textContent = 'Select and copy'; } }
+  const cp = e.target.closest('button[data-copyp],button[data-copya]'); if (cp) { const pl = cp.dataset.copya ? famousAlgo(FAMID[cp.dataset.copya]).code : playCode(Number(cp.dataset.copyp)); const done = () => { cp.textContent = 'Copied'; setTimeout(() => { cp.textContent = 'Copy'; }, 1500); }; try { navigator.clipboard.writeText(pl.join('\n')).then(done, () => { cp.textContent = 'Select and copy'; }); } catch (err) { cp.textContent = 'Select and copy'; } }
   const d = e.target.closest('[data-due]'); if (d) { F.status = 'due'; F.list = 'all'; F.topic = 'all'; F.tier = 'all'; F.diff = 'all'; F.q = ''; store.set('dsa.filters', F); }
 });
 function initTheme() {
@@ -574,7 +615,7 @@ const reloadSaved = keys => {
 };
 addEventListener('eh:changed', e => reloadSaved(e.detail.keys));
 addEventListener('storage', e => { if (e.key) reloadSaved([e.key]); });
-function setTitle() { const h = (location.hash || '#home').slice(1); const t = h.startsWith('t-') && TOPIC[h.slice(2)] ? TOPIC[h.slice(2)].n : h.startsWith('rev-') && TOPIC[h.slice(4)] ? 'Revision: ' + TOPIC[h.slice(4)].n : h.startsWith('p-') && BYSLUG[h.slice(2)] ? BYSLUG[h.slice(2)].num + '. ' + BYSLUG[h.slice(2)].title : ({ bank: 'Problem bank', maps: 'Strategy maps', interview: 'Interview mode', cheat: 'Cheat sheet', revise: 'Revision sheet', progress: 'Progress', more: 'More' })[h]; document.title = (t ? t + ' · ' : '') + 'DSA · Interview Hunt'; }
+function setTitle() { const h = (location.hash || '#home').slice(1); const t = h.startsWith('t-') && TOPIC[h.slice(2)] ? TOPIC[h.slice(2)].n : h.startsWith('rev-') && TOPIC[h.slice(4)] ? 'Revision: ' + TOPIC[h.slice(4)].n : h.startsWith('p-') && BYSLUG[h.slice(2)] ? BYSLUG[h.slice(2)].num + '. ' + BYSLUG[h.slice(2)].title : h.startsWith('a-') && FAMID[h.slice(2)] ? FAMID[h.slice(2)].n : ({ algos: 'Famous algorithms', bank: 'Problem bank', maps: 'Strategy maps', interview: 'Interview mode', cheat: 'Cheat sheet', revise: 'Revision sheet', progress: 'Progress', more: 'More' })[h]; document.title = (t ? t + ' · ' : '') + 'DSA · Interview Hunt'; }
 window.addEventListener('hashchange', setTitle);
 const LCSLUG = Object.fromEntries(BANK.map(p => [p.num, p.slug]));
 // Everything the Playground of a topic can play: one entry per problem that has an animation,
@@ -612,7 +653,7 @@ function labLoad(i, d) {
 function labRender() {
   const F = LS.F[LS.k];
   $('labIO').innerHTML = DSA.exampleLine(LS.ex, LS.predict && !F.end);
-  $('labStage').innerHTML = F.panels.map(rPanel).join('');
+  ROOM = $('labStage').clientWidth - 2; $('labStage').innerHTML = F.panels.map(rPanel).join(''); ROOM = 0;   // drawings fit the phone
   $('labCode').querySelectorAll('.cl').forEach(el => el.classList.toggle('cur', Number(el.dataset.l) === F.line));
   $('labVars').innerHTML = F.vars.map(v => `<div class="var"><span>${esc(v[0])} = </span><b>${esc(v[1])}</b></div>`).join('');
   $('labNote').textContent = F.note; $('labNote').classList.toggle('done', !!F.end);
@@ -795,12 +836,13 @@ function ivRender() {
 
 /* ---------------- find: problems, topics, strategies ---------------- */
 const FB = $('fbox');
-const PLACES = [['Problem bank', 'bank'], ['Interview mode', 'interview'], ['Revision sheet', 'revise'], ['Progress', 'progress'], ['Strategy maps', 'maps'], ['Cheat sheet', 'cheat']];
+const PLACES = [['Famous algorithms', 'algos'], ['Problem bank', 'bank'], ['Interview mode', 'interview'], ['Revision sheet', 'revise'], ['Progress', 'progress'], ['Strategy maps', 'maps'], ['Cheat sheet', 'cheat']];
 function findAll(q) {
   q = q.trim().toLowerCase().replace(/^#/, ''); if (!q) return [];
   const words = q.split(/\s+/), has = s => words.every(w => s.toLowerCase().includes(w)), whole = s => { const l = s.toLowerCase().split(/[^a-z0-9]+/); return words.every(w => l.includes(w)); }, at = p => (String(p.num) === q ? 0 : p.title.toLowerCase() === q ? 1 : whole(p.title) ? 2 + TIERS.indexOf(p.tier) / 10 : p.title.toLowerCase().startsWith(q) ? 3 : 4);
   const ps = BANK.filter(p => String(p.num) === q || has(p.title)).sort((a, b) => at(a) - at(b) || SNO[a.slug] - SNO[b.slug]).slice(0, 12);
   return [...ps.map(p => ({ h: `p-${p.slug}`, t: `${p.num}. ${p.title}`, s: `${p.diff} · ${TOPIC[p.topic].n}${solved(p) ? ' · solved' : ''}` })),
+    ...FAMOUS.filter(x => has(x.n)).slice(0, 6).map(x => ({ h: `a-${x.id}`, t: x.n, s: `Algorithm · ${x.g}` })),
     ...TOPICS.filter(t => has(t.n)).map(t => ({ h: `t-${t.id}`, t: t.n, s: 'Topic' })),
     ...TOPICS.flatMap(t => t.strat.map((st, k) => ({ t, st, k }))).filter(x => has(x.st.n)).slice(0, 6).map(x => ({ h: `t-${x.t.id}`, go: `${x.t.id}:${x.k}`, t: x.st.n, s: `Strategy · ${x.t.n}` })),
     ...PLACES.filter(x => has(x[0])).map(x => ({ h: x[1], t: x[0], s: 'Page' }))];

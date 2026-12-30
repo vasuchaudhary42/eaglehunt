@@ -276,6 +276,11 @@ function checkProblem(p, ctx, rPanel) {
     for (const [d, want] of p.tests || []) { const got = ctx.__DSA.truth(p.num, d); if (!ctx.__DSA.sameOf(p.num)(clone(got), want, d)) out.push(`literal test fails for ${JSON.stringify(d)}: the animation gives ${JSON.stringify(got)}, expected ${JSON.stringify(want)}`); }
     return out;
   }
+  return out.concat(runIssues(p, ctx, rPanel));
+}
+// The code against its slow version, and the animation against both. Also used for the famous algorithms.
+function runIssues(p, ctx, rPanel) {
+  const out = [];
   for (const k of ['fn', 'code', 'call', 'presets', 'gen', 'tests', 'brute', 'run']) if (!p[k]) out.push(`${k} is missing`);
   if (out.some(x => x.endsWith('is missing'))) return out;
   p.code.forEach((ln, i) => { if (ln.length > 92) out.push(`code line ${i + 1} is over 92 characters`); });
@@ -324,6 +329,28 @@ function checkProblem(p, ctx, rPanel) {
 }
 function TPLCODE(ctx, key) { const t = ctx.__TPL[key]; if (!t) throw new Error('uses: unknown helper ' + key); return t.code; }
 
+// Famous algorithms (js/famous.js, section 3f of the skill).
+function famousIssues(ctx, rPanel, all) {
+  vm.runInContext('self = globalThis', ctx); vm.runInContext(fs.readFileSync(path.join(ROOT, 'js/famous.js'), 'utf8'), ctx, { filename: 'js/famous.js' });
+  const list = vm.runInContext('FAMOUS', ctx), bank = new Set(ctx.__BANK.map(b => b.num)), ids = new Set(), out = []; let own = 0;
+  for (const x of list) { if (ids.has(x.id) || !/^[a-z0-9-]+$/.test(x.id)) out.push(`${x.id}: the id is used twice or has other signs than a-z, 0-9 and -`); ids.add(x.id); }
+  for (const x of list) {
+    const bad = t => out.push(`${x.id}: ${t}`);
+    for (const [k, max] of [['one', 20], ['when', 30], ['idea', 45], ['trap', 32], ['say', 32]]) textIssues(k, x[k], max).forEach(bad);
+    if (!Array.isArray(x.steps) || x.steps.length < 3 || x.steps.length > 5) bad('needs 3 to 5 steps'); else x.steps.forEach((t, i) => textIssues(`steps[${i}]`, t, 22).forEach(bad));
+    if (![1, 2, 3].includes(x.lv) || !x.g || !x.n || !x.t || !x.s) bad('needs g, n, lv 1 to 3, t and s');
+    for (const [id, t] of x.vs || []) { if (!ids.has(id) || id === x.id) bad(`vs names "${id}", which is not another algorithm here`); textIssues('vs', t, 18).forEach(bad); }
+    for (const n of x.ps || []) if (!bank.has(n)) bad(`problem ${n} is not in the course`);
+    if (!(x.ps || []).length) bad('needs at least one problem to practise');
+    if ([x.num, x.anim, x.own].filter(Boolean).length !== 1) bad('needs exactly one of num, anim and own');
+    if (x.own) { own++; runIssues(x.own, ctx, rPanel).forEach(bad); }
+    if (!x.own && !all) continue;
+    ctx.__x = x; const a = vm.runInContext('famousAlgo(__x)', ctx); if (!a) { bad('its animation was not found'); continue; }
+    for (const d of a.presets) { const F = a.run(clone(d)), ex = ctx.__DSA.example(a, d, F), h = ctx.__DSA.exampleHTML(ex) + ctx.__DSA.exampleLine(ex, false); if (/undefined|NaN/.test(h)) bad('its example text shows undefined or NaN'); }
+  }
+  console.log(`${list.length} famous algorithms checked, ${own} with their own code.`);
+  return out;
+}
 function main() {
   const only = process.argv.includes('--file') ? [path.basename(arg('file'))] : null;
   const { algos, T, rPanel, ctx } = loadLibrary();
@@ -364,6 +391,7 @@ function main() {
   }
   if (!only) for (const n of Object.keys(where)) if (!have[n]) { bad++; console.log(`FAIL js/lessons/index.js lists problem ${n}, but ${where[n]}.js has no lesson for it`); }
   console.log(`${lc} full lessons checked.`);
+  if (!only || only.includes('famous.js')) { const is = famousIssues(ctx, rPanel, !only); is.forEach(x => { bad++; console.log('FAIL famous ' + x); }); }
   const strat = vm.runInContext('STRAT', ctx);
   const missing = ctx.__BANK.filter(b => !probs[b.num]), noStrat = ctx.__BANK.filter(b => !strat[b.num]);
   if (!only) {

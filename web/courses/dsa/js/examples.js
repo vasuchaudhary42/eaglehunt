@@ -52,7 +52,7 @@ const SPEC = {
   605: { names: { bed: 'flowerbed' } }, 735: { names: { a: 'asteroids' } }, 572: { names: { sub: 'subRoot' } }, 872: { names: { a: 'root1', b: 'root2' } },
   112: { names: { target: 'targetSum' } }, 437: { names: { target: 'targetSum' } }, 547: { names: { m: 'isConnected' } }, 1431: { names: { extra: 'extraCandies' } },
   1235: { names: { start: 'startTime', end: 'endTime' } }, 648: { names: { dict: 'dictionary', s: 'sentence' } }, 986: { names: { first: 'firstList', second: 'secondList' } },
-  212: { input: d => [['board', d.b.map(r => r.split(''))], ['words', d.w]] }, 374: { names: { pick: 'pick (hidden)' } }, 455: { names: { g: 'greed', s: 'cookies' } }, 133: { names: { adj: 'adjList' } },
+  212: { input: d => [['board', d.b.map(r => r.split(''))], ['words', d.w]] }, 374: { names: { pick: 'pick (hidden)' } }, 278: { names: { bad: 'bad (hidden)' } }, 455: { names: { g: 'greed', s: 'cookies' } }, 133: { names: { adj: 'adjList' } },
   841: { flat: true },
   117: { output: (d, res) => txt(res).replace(/"#"/g, '#') },
   // The code returns a count k and leaves the answer in the first k places.

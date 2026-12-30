@@ -1,6 +1,6 @@
 // Renderer: turns one panel of an animation frame into HTML. No DOM, so node can load it.
 const esc = s => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
-// The width of a cell. ROOM is the width a lesson has for its picture (0: not limited): there the cells shrink to fit a phone, but never below their text.
+// The width of a cell. ROOM is the width a lesson or the Playground has for its picture (0: not limited): there the cells shrink to fit a phone, but never below their text.
 let ROOM = 0;
 function cw(n, texts = []) {
   const w = n <= 8 ? 44 : n <= 10 ? 38 : n <= 13 ? 32 : 26; if (!ROOM) return w;

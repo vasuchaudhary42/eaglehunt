@@ -227,6 +227,15 @@ The page draws the structure; authors write plain fields. Jump bar; Problem (tas
 - `steps` are actions, one per step. `traps` are one bug each. Rules in `full.text` go in a list, not in a long paragraph.
 - Costs, `nums[i]` and camelCase names inside a sentence are shown as code by `codeText`.
 
+### 3f. Famous algorithms (`js/famous.js`, `#algos`, `#a-<id>`)
+
+One entry per algorithm an interviewer may ask for by name: `id`, `n` (name), `lv` (1 must know, 2 good to know, 3 advanced), `t` and `s` (time, extra memory), `one` (one line), `when`, `idea` (why it is right), `steps` (3 to 5), `trap`, `say` (one line for the interview), `vs` (pairs `[id, difference]` of algorithms that are easy to mix up) and `ps` (problems to practise).
+
+- The animation and the code come from exactly one of: `num` (a problem with a page), `anim` (an id in `XALG`), `own` (its own `fn, code, call, presets, gen, tests, brute, run`, the same contract as section 2). Use `num` when a problem's page already plays the algorithm; write `own` only when no problem does.
+- An `own` algorithm is run like a problem: typed tests, 300 random inputs against `brute`, and the animation against both. Check: `node tools/check.js dsa --file js/famous.js`.
+- A problem page links to its algorithms by itself (`algosOf`): the same `num`, or an `own` algorithm that lists it in `ps`.
+- Never change an `id`: it is the address of the page.
+
 ## 4. Writing rules (the test enforces most of them)
 
 - Plain, simple English for a reader whose first language is not English. Short sentences (aim for under 25 words; the check fails at 29). Common words. One idea per sentence.
@@ -272,7 +281,7 @@ What it cannot check, so a reviewer must: that the explanation is correct and cl
 
 - Three older labs remain as stand-alone pages (two pointers, sliding window, prefix sums), each with its own copy of the animation code and practice lists without progress sync. The other 15 lab files are redirects; their chooser and quiz are in `js/labs.js`.
 - The older animations' shown code was repaired by the "Listing fixes" block at the end of `js/algos.js` (a line replaced in place, helpers added after the last line). Change a listing there, not in the animation, and the check runs it on the presets.
-- `#selftest` was last run on 2026-12-28: 337 pages, 1013 examples, 0 errors. Run it after any large change.
+- `#selftest` was last run on 2026-12-28: 345 pages, 1013 examples, 0 errors. Run it after any large change.
 - The `key` and `recap` texts were written from each page's own idea and steps and re-read once by the same author. The check proves their form, not their meaning.
 - A few problems sit under a strategy that fits loosely (reviewers named 217 and 383). `STRAT` in `js/data.js` is the place to change that.
 - **S. No.** (the owner, 2026-12-28: "in more than 300 problems it is hard to identify or refer to any problem"): `SNO` in `index.html` is the fixed place of a problem in the full bank, the same with any filter, in topic lists and on the problem page. The first 331 follow topic, priority, level and number; a new problem goes to the end of `BANK` and gets the next number, so no number ever moves. The bank is sorted by it, so its last row shows the total.
