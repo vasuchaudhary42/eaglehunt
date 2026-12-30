@@ -292,7 +292,7 @@ What it cannot check, so a reviewer must: that the explanation is correct and cl
 
 - `dsa.p[slug]`: `s` solved, `d` date solved, `v` reviews passed, `n` next review date (`null` = mastered), `l` last review, `r` mastered. Records without `n` are older ones: due 7 days after `d`.
 - Always change progress through `setSolved`, `setMastered` and `review`; they also write the log (`dsa.log`, synced as `attempts`). Writing `PROG` directly skips the log and the review schedule.
-- `dsa.notes[slug].b` is the mistake log (synced as `notes`). Settings (`dsa.goal`, filters, theme) stay per device.
+- `dsa.notes[slug].b` is the learner's note on a problem page (synced as `notes`). The Mistake log and Glossary pages and the progress file were removed on 2026-12-31 (the owner); the tap-a-word meanings (`GLOSS`) stay. Settings (`dsa.goal`, filters, theme) stay per device.
 - Every write goes through `store.set`, which tells `EH.sync`. A new synced key needs an entry in the registry's `sync` block and a reload line in `reloadSaved`.
 - **No Today page** (2026-12-30, the owner: "Remove Today part. I need clean product"). Due reviews stand on top of Learn (`reviewsDue()`), only when there are some; `#today` still opens Learn, because the daily reminder links to it. No daily goal. The three labs are opened from their topic pages only.
 - **Progress** (2026-12-30, the owner: "use like in leetcode", "Home page must be clean, It must be at progress page"): solved by level, the activity calendar (`core/heat.js`, `EH.heat`), core problems held, topics. No calendar, streak or next-problem card on Home or Learn. The daily reminder was removed from the page; `api/` still has it, unused.

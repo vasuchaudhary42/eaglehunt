@@ -1,6 +1,6 @@
 // Offline support for every Interview Hunt page. Bump VERSION whenever you deploy changed files.
 // Then run `node tools/stamp.js`: it writes the list of files with their fingerprints.
-const VERSION = 'eaglehunt-v64';
+const VERSION = 'eaglehunt-v65';
 // <files> written by tools/stamp.js, do not edit
 const FILES = {
   "index.html": 'cc2222546413e5fc',
@@ -26,7 +26,7 @@ const FILES = {
   "core/icons/favicon-32.png": 'ebae464af34fb091',
   "core/icons/icon-192.png": '64ab30025a895b50',
   "core/icons/icon-512.png": 'c942614c67212dc1',
-  "courses/dsa/index.html": 'efe08d1822e45d6d',
+  "courses/dsa/index.html": 'dc642ead60edca36',
   "courses/dsa/css/shell.css": 'f9453859dbbc4e1a',
   "courses/dsa/js/data.js": 'badb7b7d3e0dc3ab',
   "courses/dsa/js/engine.js": 'be7da7160fa41c18',
@@ -221,13 +221,13 @@ const FILES = {
   "courses/dsa/labs/heaps.html": '4b0dae6952b01c50',
   "courses/dsa/labs/intervals.html": 'f2d96751f8a65f62',
   "courses/dsa/labs/linked-lists.html": '1271e09a3dbfea11',
-  "courses/dsa/labs/prefix-sums.html": 'd98576a8be9364eb',
-  "courses/dsa/labs/sliding-window.html": '23825dd6049d6d18',
+  "courses/dsa/labs/prefix-sums.html": '7336614a23db8d09',
+  "courses/dsa/labs/sliding-window.html": 'f084bcf23be23e44',
   "courses/dsa/labs/sort.html": 'de15b8efbcc855c9',
   "courses/dsa/labs/stack.html": '55c99f3cc09ba72d',
   "courses/dsa/labs/trees.html": 'ff4c3fa9a82433a8',
   "courses/dsa/labs/tries.html": '957d4546a9522995',
-  "courses/dsa/labs/two-pointers.html": '70fdbef5a28b7e17',
+  "courses/dsa/labs/two-pointers.html": '4100a161a301d8a1',
   "courses/python/index.html": 'ff1f97becc476f7f',
   "courses/python/js/data.js": '09bca9c3c82fbb30',
   "courses/python/js/md.js": 'bb8980b3f19a9c16',

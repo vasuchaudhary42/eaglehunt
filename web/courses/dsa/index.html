@@ -263,9 +263,7 @@ function viewHome() {
 function viewMore() {
   const c = (h, n, d) => `<a class="card tcard" href="${h}"><h3>${n}</h3><p>${d}</p></a>`;
   return `<h1>More</h1>
-  <h2>Revise</h2><div class="grid2">${c('#revise', 'Revision sheet', 'Every method in a few plain steps.')}${c('#notes', 'Mistake log', 'Your own notes from the problem pages.')}</div>
-  <h2>Look up</h2><div class="grid2">${c('#maps', 'Strategy maps', 'Which strategies a topic has, and the problems that train them.')}${c('#cheat', 'Cheat sheet', 'Signals, techniques and costs on one page.')}${c('#glossary', 'Glossary', 'Every technical word in plain English.')}</div>
-  <h2>Your progress as a file</h2><div class="card"><p style="margin:0 0 10px">Your account saves it already. This is an extra copy.</p><div class="filters" style="margin:0"><button class="chip" type="button" id="bkExport">Export progress</button><label class="chip" style="cursor:pointer">Import progress<input type="file" id="bkImport" accept="application/json,.json" class="vh"></label><span class="muted" id="bkMsg"></span></div></div>`;
+  <div class="grid2">${c('#revise', 'Revision sheet', 'Every method in a few plain steps.')}${c('#maps', 'Strategy maps', 'Which strategies a topic has, and the problems that train them.')}${c('#cheat', 'Cheat sheet', 'Signals, techniques and costs on one page.')}</div>`;
 }
 
 function viewTopic(id) {
@@ -369,10 +367,10 @@ function viewCheat() {
 /* ---------------- shell ---------------- */
 function renderSide(cur) {
   const link = (h, label, extra = '') => `<a href="#${h}" ${cur === h ? 'aria-current="page"' : ''}>${label}${extra}</a>`;
-  $('side').innerHTML = `<div class="grp">Topics in order</div>` + TOPICS.map((t, i) => { const s = topicStats(t.id); return link('t-' + t.id, `${i + 1}. ${esc(t.n)}`, s.n ? `<span class="cnt">${s.d}/${s.n}</span><span class="mini"><i style="width:${s.d / s.n * 100}%"></i></span>` : ''); }).join('') + `<div class="grp">Look up</div>` + link('revise', 'Revision sheet') + link('progress', 'Readiness') + link('notes', 'Mistake log') + link('maps', 'Strategy maps') + link('cheat', 'Cheat sheet') + link('glossary', 'Glossary');
+  $('side').innerHTML = `<div class="grp">Topics in order</div>` + TOPICS.map((t, i) => { const s = topicStats(t.id); return link('t-' + t.id, `${i + 1}. ${esc(t.n)}`, s.n ? `<span class="cnt">${s.d}/${s.n}</span><span class="mini"><i style="width:${s.d / s.n * 100}%"></i></span>` : ''); }).join('') + `<div class="grp">Look up</div>` + link('revise', 'Revision sheet') + link('progress', 'Progress') + link('maps', 'Strategy maps') + link('cheat', 'Cheat sheet');
   // On a problem page its topic is the open one in the list.
   const p = cur.startsWith('p-') && BYSLUG[cur.slice(2)], on = p && $('side').querySelector(`a[href="#t-${p.topic}"]`); if (on) on.setAttribute('aria-current', 'true');
-  const tab = ['bank', 'interview', 'progress'].includes(cur) ? cur : /^(more|revise|notes|maps|cheat|glossary|rev-.*)$/.test(cur) ? 'more' : 'home', n = dueList().length;
+  const tab = ['bank', 'interview', 'progress'].includes(cur) ? cur : /^(more|revise|maps|cheat|rev-.*)$/.test(cur) ? 'more' : 'home', n = dueList().length;
   document.querySelectorAll('[data-n]').forEach(a => { if (a.dataset.n === tab) a.setAttribute('aria-current', a.hash === '#' + cur ? 'page' : 'true'); else a.removeAttribute('aria-current'); });
   document.querySelectorAll('[data-due-n]').forEach(x => { x.hidden = !n; x.textContent = n > 99 ? '99+' : n; x.setAttribute('aria-label', `${n} due`); });
 }
@@ -508,7 +506,7 @@ function viewProblem(slug) {
     <h3>What it costs</h3>${costHTML(w.cx)}
     <h3>Bugs to avoid</h3><ul class="bugs">${w.traps.map(x => `<li>${tip(esc(x))}</li>`).join('')}</ul>
     ${w.follow ? `<h3>If they ask more</h3><div class="whybox">${tip(esc(w.follow))}</div>` : ''}</div></details>` : ''}
-  <h2 id="notes">My notes</h2><p class="lede" style="margin-bottom:8px">The bug you made, the idea you missed, the case you forgot. Saved as you type, and collected in the <a href="#notes">mistake log</a>.</p>
+  <h2 id="notes">My notes</h2><p class="lede" style="margin-bottom:8px">The bug you made, the idea you missed, the case you forgot. Saved as you type.</p>
   <textarea class="note" id="noteBox" data-slug="${p.slug}" rows="4" aria-label="My notes on ${esc(p.title)}">${esc((NOTES[p.slug] || {}).b || '')}</textarea><div class="muted" id="noteMsg" style="font-size:13px;min-height:1.2em"></div>
   ${so ? (tr => tr.length ? `<h2>Same strategy</h2><div class="trains">${tr.map(plink).join(' ')}</div>` : '')(trainedBy(so.topic, so.k).filter(x => x !== p)) : ''}
   <div class="filters" style="margin-top:24px">${prev ? `<a class="chip" href="#p-${prev.slug}">Previous: ${prev.num}. ${esc(prev.title)}</a>` : ''}${next ? `<a class="chip primary" href="#p-${next.slug}">Next: ${next.num}. ${esc(next.title)}</a>` : ''}</div>`;
@@ -519,8 +517,8 @@ function route() {
   const h = (location.hash || '#home').slice(1) || 'home';
   if (h === 'view') return;                                      // the skip link
   let html;
-  if (h.startsWith('t-')) html = viewTopic(h.slice(2)); else if (h === 'revise' || h.startsWith('rev-')) html = viewRevise(h.slice(4)); else if (h.startsWith('p-')) html = viewProblem(h.slice(2)); else if (h === 'selftest') html = viewSelftest(); else if (h === 'bank') html = viewBank(); else if (h === 'cheat') html = viewCheat(); else if (h === 'maps') html = viewMaps(); else if (h === 'interview') html = viewInterview(); else if (h === 'glossary') html = viewGlossary(); else if (h === 'progress') html = viewProgress(); else if (h === 'notes') html = viewNotes(); else if (h === 'more') html = viewMore(); else html = viewHome();
-  const known = /^(t-|p-|rev-)/.test(h) ? Boolean(TOPIC[h.replace(/^(t|rev)-/, '')] || BYSLUG[h.slice(2)]) : ['revise', 'progress', 'notes', 'bank', 'cheat', 'maps', 'interview', 'glossary', 'selftest', 'more'].includes(h);
+  if (h.startsWith('t-')) html = viewTopic(h.slice(2)); else if (h === 'revise' || h.startsWith('rev-')) html = viewRevise(h.slice(4)); else if (h.startsWith('p-')) html = viewProblem(h.slice(2)); else if (h === 'selftest') html = viewSelftest(); else if (h === 'bank') html = viewBank(); else if (h === 'cheat') html = viewCheat(); else if (h === 'maps') html = viewMaps(); else if (h === 'interview') html = viewInterview(); else if (h === 'progress') html = viewProgress(); else if (h === 'more') html = viewMore(); else html = viewHome();
+  const known = /^(t-|p-|rev-)/.test(h) ? Boolean(TOPIC[h.replace(/^(t|rev)-/, '')] || BYSLUG[h.slice(2)]) : ['revise', 'progress', 'bank', 'cheat', 'maps', 'interview', 'selftest', 'more'].includes(h);
   $('wrap').classList.toggle('full', !known || h === 'progress'); $('hero').innerHTML = known ? '' : heroHome();
   $('view').innerHTML = html;
   renderSide(h);
@@ -576,7 +574,7 @@ const reloadSaved = keys => {
 };
 addEventListener('eh:changed', e => reloadSaved(e.detail.keys));
 addEventListener('storage', e => { if (e.key) reloadSaved([e.key]); });
-function setTitle() { const h = (location.hash || '#home').slice(1); const t = h.startsWith('t-') && TOPIC[h.slice(2)] ? TOPIC[h.slice(2)].n : h.startsWith('rev-') && TOPIC[h.slice(4)] ? 'Revision: ' + TOPIC[h.slice(4)].n : h.startsWith('p-') && BYSLUG[h.slice(2)] ? BYSLUG[h.slice(2)].num + '. ' + BYSLUG[h.slice(2)].title : ({ bank: 'Problem bank', maps: 'Strategy maps', interview: 'Interview mode', glossary: 'Glossary', cheat: 'Cheat sheet', revise: 'Revision sheet', progress: 'Progress', notes: 'Mistake log', more: 'More' })[h]; document.title = (t ? t + ' · ' : '') + 'DSA · Interview Hunt'; }
+function setTitle() { const h = (location.hash || '#home').slice(1); const t = h.startsWith('t-') && TOPIC[h.slice(2)] ? TOPIC[h.slice(2)].n : h.startsWith('rev-') && TOPIC[h.slice(4)] ? 'Revision: ' + TOPIC[h.slice(4)].n : h.startsWith('p-') && BYSLUG[h.slice(2)] ? BYSLUG[h.slice(2)].num + '. ' + BYSLUG[h.slice(2)].title : ({ bank: 'Problem bank', maps: 'Strategy maps', interview: 'Interview mode', cheat: 'Cheat sheet', revise: 'Revision sheet', progress: 'Progress', more: 'More' })[h]; document.title = (t ? t + ' · ' : '') + 'DSA · Interview Hunt'; }
 window.addEventListener('hashchange', setTitle);
 const LCSLUG = Object.fromEntries(BANK.map(p => [p.num, p.slug]));
 // Everything the Playground of a topic can play: one entry per problem that has an animation,
@@ -680,15 +678,15 @@ document.addEventListener('click', e => {
   if ((location.hash || '').slice(1) === 't-' + id) go(); else { location.hash = 't-' + id; setTimeout(go, 80); }
 });
 
-/* ---------------- glossary and term tips ---------------- */
+/* ---------------- term tips ---------------- */
 const GMAP = new Map(GLOSS.map(g => [g[0].toLowerCase(), g]));
 const ALIAS = { memoised: 'memoisation', memoise: 'memoisation', memoized: 'memoisation', 'monotonic stack': 'monotonic', 'monotonic deque': 'monotonic', bipartition: 'bipartite', partitioning: 'partition', partitioned: 'partition', 'prefix sums': 'prefix sum', 'prefix array': 'prefix sum', 'prefixes': 'prefix sum', 'exchange argument': 'swap-in proof', 'greedy by priority': 'greedy', 'adjacency lists': 'adjacency list', 'hash set': 'hash map', 'in-degrees': 'in-degree', windows: 'window', subarrays: 'subarray', subsequences: 'subsequence', heaps: 'heap', tries: 'trie', pivots: 'pivot', predicates: 'predicate', invariants: 'invariant', states: 'state', transitions: 'transition', comparators: 'comparator', sentinels: 'sentinel', 'base cases': 'base case', recurrences: 'recurrence', 'connected components': 'connected component', 'dummy node': 'dummy head' };
 const GRE = new RegExp('\\b(' + [...GLOSS.map(g => g[0]), ...Object.keys(ALIAS)].map(s => s.replace(/[-\/\\^$*+?.()|[\]{}]/g, '\\$&')).sort((a, b) => b.length - a.length).join('|') + ')\\b', 'i');
 function tip(escapedText) { const m = GRE.exec(escapedText); if (!m) return escapedText; const key = m[1].toLowerCase(); const g = GMAP.get(key) || GMAP.get(ALIAS[key]); if (!g) return escapedText;
   return escapedText.slice(0, m.index) + `<button type="button" class="term" data-term="${esc(g[0])}">${m[0]}</button>` + escapedText.slice(m.index + m[0].length); }
 document.addEventListener('click', e => { const b = e.target.closest('button.term'); const open = document.querySelector('.termpop'); if (open) open.remove(); if (!b) return; const g = GMAP.get(b.dataset.term.toLowerCase()); if (!g) return;
-  const pop = document.createElement('div'); pop.className = 'termpop'; pop.innerHTML = `<b>${esc(g[0])}</b><div>${esc(g[1])}</div><a href="#glossary">All terms</a>`; const host = b.closest('dd,li,p'); if (host) host.appendChild(pop); else b.insertAdjacentElement('afterend', pop); });
-/* ---------------- reviews due, readiness, mistake log ---------------- */
+  const pop = document.createElement('div'); pop.className = 'termpop'; pop.innerHTML = `<b>${esc(g[0])}</b><div>${esc(g[1])}</div>`; const host = b.closest('dd,li,p'); if (host) host.appendChild(pop); else b.insertAdjacentElement('afterend', pop); });
+/* ---------------- reviews due, progress ---------------- */
 // The reviews that are due: on top of Learn, and only when there are some. #today (the daily reminder) opens Learn too.
 function reviewsDue() {
   const due = dueList(); if (!due.length) return '';
@@ -732,13 +730,6 @@ function viewProgress() {
   <h2>By topic</h2>
   <div class="tw"><table class="tbl"><thead><tr><th>Topic</th><th>Core solved</th><th>Held</th><th>Reviews passed</th><th>Right technique in interview mode</th><th>Status</th></tr></thead><tbody>${rows.map(r => `<tr><td><a href="#t-${r.t.id}">${esc(r.t.n)}</a></td><td>${r.done} / ${r.core}</td><td>${r.held}</td><td>${r.rev ? `${r.pass} / ${r.rev}` : '–'}</td><td>${r.iv ? `${r.ivOk} / ${r.iv}` : '–'}</td><td>${status(r)}</td></tr>`).join('')}</tbody></table></div>`;
 }
-function viewNotes() {
-  const list = Object.entries(NOTES).filter(([s, n]) => BYSLUG[s] && n && n.b).map(([s, n]) => [BYSLUG[s], n.b]).sort(([a], [b]) => ORDER.indexOf(a.topic) - ORDER.indexOf(b.topic) || a.num - b.num);
-  return `<h1>Mistake log</h1>
-  <p class="lede">Your notes from the problem pages: the bug you made, the idea you missed, the case you forgot. Read them before an interview. To add one, use the notes box at the bottom of any problem page.</p>
-  ${list.length ? list.map(([p, b]) => `<div class="card" style="margin-top:10px"><div class="t">${plink(p)} <span class="muted">· <a href="#t-${p.topic}">${esc(TOPIC[p.topic].n)}</a></span></div><p style="margin:6px 0 0;white-space:pre-wrap">${esc(b)}</p></div>`).join('') : '<p>No notes yet.</p>'}`;
-}
-function viewGlossary() { return `<h1>Glossary</h1><p class="lede">Every technical word used in this handbook, in plain English. In topic pages, tap an underlined word to see its meaning.</p><div class="tw"><table class="tbl"><thead><tr><th>Term</th><th>Meaning</th></tr></thead><tbody>${GLOSS.map(g => `<tr><td><b>${esc(g[0])}</b></td><td>${esc(g[1])}</td></tr>`).join('')}</tbody></table></div>`; }
 
 /* ---------------- interview mode ---------------- */
 const IVK = 'dsa.iv';
@@ -802,22 +793,9 @@ function ivRender() {
   IVS.timer = setInterval(() => { if (IVS.paused) return; IVS.left = Math.round((IVS.end - Date.now()) / 1000); const c = $('ivClock'); if (!c) { clearInterval(IVS.timer); return; } c.textContent = mmss(IVS.left); c.style.color = IVS.left < 0 ? 'var(--bad)' : ''; }, 1000);
 }
 
-/* ---------------- backup ---------------- */
-function bkKeys() { const out = {}; for (let i = 0; i < localStorage.length; i++) { const k = localStorage.key(i); if (/^(dsa|lab|sw|ps|tp)\./.test(k)) out[k] = localStorage.getItem(k); } return out; }
-document.addEventListener('click', e => { if (e.target.id !== 'bkExport') return;
-  try { const blob = new Blob([JSON.stringify({ app: 'dsa-handbook', version: 1, exported: new Date().toISOString(), data: bkKeys() }, null, 2)], { type: 'application/json' });
-    const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = `dsa-progress-${today()}.json`; document.body.appendChild(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(a.href), 2000);
-    $('bkMsg').textContent = 'Exported.'; } catch (err) { $('bkMsg').textContent = 'Export failed: ' + err.message; } });
-document.addEventListener('change', e => { if (e.target.id !== 'bkImport' || !e.target.files.length) return;
-  const r = new FileReader(); r.onload = () => { try { const j = JSON.parse(r.result); if (j.app !== 'dsa-handbook' || !j.data || typeof j.data !== 'object') throw new Error('This is not a DSA progress file.');
-      const n = Object.keys(j.data).filter(k => /^(dsa|lab|sw|ps|tp)\./.test(k)).length; if (!confirm(`Replace the progress on this device with the ${n} saved item(s) from ${String(j.exported || '').slice(0, 10)}?`)) return;
-      Object.keys(bkKeys()).forEach(k => localStorage.removeItem(k)); for (const [k, v] of Object.entries(j.data)) if (/^(dsa|lab|sw|ps|tp)\./.test(k) && typeof v === 'string') localStorage.setItem(k, v);
-      if (self.EH && EH.sync) ['dsa.p', 'dsa.iv'].forEach(k => EH.sync.touched(k));   // the imported file counts as a new change
-      location.reload(); } catch (err) { $('bkMsg').textContent = 'Import failed: ' + err.message; } }; r.readAsText(e.target.files[0]); e.target.value = ''; });
-
 /* ---------------- find: problems, topics, strategies ---------------- */
 const FB = $('fbox');
-const PLACES = [['Problem bank', 'bank'], ['Interview mode', 'interview'], ['Revision sheet', 'revise'], ['Progress', 'progress'], ['Mistake log', 'notes'], ['Strategy maps', 'maps'], ['Cheat sheet', 'cheat'], ['Glossary', 'glossary']];
+const PLACES = [['Problem bank', 'bank'], ['Interview mode', 'interview'], ['Revision sheet', 'revise'], ['Progress', 'progress'], ['Strategy maps', 'maps'], ['Cheat sheet', 'cheat']];
 function findAll(q) {
   q = q.trim().toLowerCase().replace(/^#/, ''); if (!q) return [];
   const words = q.split(/\s+/), has = s => words.every(w => s.toLowerCase().includes(w)), whole = s => { const l = s.toLowerCase().split(/[^a-z0-9]+/); return words.every(w => l.includes(w)); }, at = p => (String(p.num) === q ? 0 : p.title.toLowerCase() === q ? 1 : whole(p.title) ? 2 + TIERS.indexOf(p.tier) / 10 : p.title.toLowerCase().startsWith(q) ? 3 : 4);
