@@ -3,7 +3,7 @@
 const VERSION = 'eaglehunt-v58';
 // <files> written by tools/stamp.js, do not edit
 const FILES = {
-  "index.html": '6b620c3faaed10ce',
+  "index.html": '57e57dd31166764c',
   "login.html": '0662b155f02b48c8',
   "admin.html": '904de8b7fefb8606',
   "manifest.webmanifest": '77d819688b25da6c',
