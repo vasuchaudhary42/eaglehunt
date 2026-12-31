@@ -398,14 +398,24 @@ const above = lines => lines.flatMap(l => { const m = l.match(/^(\s*)(\S.*?)\s+(
 const tick = t => esc(t).replace(/`([^`]+)`/g, '<code>$1</code>');
 // A line too long for its box goes on two signs further in.
 const hangCode = lines => hl(above(lines)).split('\n').map(l => `<span class="cw" style="--i:${l.search(/\S|$/) + 2}ch">${l || ' '}</span>`).join('');
-// A strategy card with its own steps: task, first idea | the strategy, code | why, bug and animation, then what changes in each problem.
+// A strategy card with its own steps: task, first idea | the strategy, pictures, then the learner writes the code and compares, then what changes in each problem.
+const CODEOPEN = new Set();   // the cards whose code is open, so a tick does not close them
+document.addEventListener('toggle', e => { const c = e.target.dataset && e.target.dataset.sc; if (c) CODEOPEN[e.target.open ? 'add' : 'delete'](c); }, true);
+// Lines of a problem's tested code: [[from, to], …], moved to the left edge.
+function keyLines(num, parts) {
+  const cut = parts.map(([a, b]) => { const ls = playCode(num).slice(a - 1, b), left = Math.min(...ls.filter(x => x.trim()).map(x => x.search(/\S/))); return ls.map(x => x.slice(left).replace(/ {2,}\/\//, '  //')); });
+  return cut.map(ls => ls.join('\n')).join('\n// …\n').split('\n');
+}
 function strategyHTML(id, k, w, st, ps, bad) {
+  const main = BYNUM[w.num], key = `${id}:${k}`;
   return `<div class="vs2"><div><h4>First idea</h4><pre class="code">${hangCode(w.first.lines)}</pre><p>${tick(w.first.say)}${bad ? ` It gives <code>${esc(w.first.shown || valText(w.first.gives))}</code>.` : ''}</p></div>
     <div class="plan"><h4>The strategy</h4><ol class="steps">${w.steps.map(x => `<li>${tick(x)}</li>`).join('')}</ol><p><b>Why it works:</b> ${tick(w.why)}</p></div></div>
-    <div class="vs2"><div class="good"><h4>The code</h4><div class="codebox"><button class="chip copy" type="button" data-copyshow="${id}:${k}">Copy</button><pre class="code">${hangCode(w.best.lines)}</pre></div></div>
-    <div><h4>Cost</h4><p>${tick(w.best.say)}</p><p class="pbug"><b>Common bug:</b> ${tick(st.trap)}</p></div></div>
-    ${stratAlgo(id, k) ? `<div class="stlab"><button class="chip" type="button" data-watch="${id}:${k}">▶ Watch it run</button></div>` : ''}
-    <h4>Problems</h4><ul class="plist twist">${ps.map(p => prow(p).replace('</li>', `<span class="pw">${esc(w.pw[p.num])}</span></li>`)).join('')}</ul></section>`;
+    <h4>See it</h4><div class="tpics">${w.draw().map(rPanel).join('')}</div>
+    ${stratAlgo(id, k) ? `<div class="stlab"><button class="chip" type="button" data-watch="${key}">▶ Watch it run</button></div>` : ''}
+    <p class="turn"><b>Your turn:</b> write the code from the steps, on paper or on ${LCX(main.slug, 'LeetCode ↗')}. Then compare.</p>
+    <details class="fold" data-sc="${key}"${CODEOPEN.has(key) ? ' open' : ''}><summary>Show the code</summary><div class="vs2"><div class="good"><div class="codebox"><button class="chip copy" type="button" data-copyshow="${key}">Copy</button><pre class="code">${hangCode(w.best.lines)}</pre></div></div>
+    <div><h4>Cost</h4><p>${tick(w.best.say)}</p><p class="pbug"><b>Common bug:</b> ${tick(st.trap)}</p></div></div></details>
+    <h4>Problems</h4><ul class="plist twist">${ps.map(p => prow(p).replace('</li>', `<span class="pw">${esc(w.pw[p.num])}</span>${(w.keys || {})[p.num] ? `<details class="fold small klines" data-sc="${key}:${p.num}"${CODEOPEN.has(`${key}:${p.num}`) ? ' open' : ''}><summary>Key lines</summary><pre class="code">${hangCode(keyLines(p.num, w.keys[p.num]))}</pre></details>` : ''}</li>`)).join('')}</ul></section>`;
 }
 function patternHTML(id, k, no) {
   const st = TOPIC[id].strat[k], w = st.show, ps = trainedBy(id, k), [args, want] = w.tests[0], bad = w.first.gives !== undefined;
@@ -418,18 +428,19 @@ function patternHTML(id, k, no) {
     <details class="fold small"><summary>The strategy in steps, and why it works</summary><ol class="steps">${st.steps.map(x => `<li>${esc(x)}</li>`).join('')}</ol><p>${tip(esc(st.idea))}</p><p class="muted">${esc(st.cx)}</p></details>
     ${ps.length ? `<h4>Problems</h4><ul class="plist">${ps.map(prow).join('')}</ul>` : ''}</section>`);
 }
+// The strategy tree: the topic, its families, their strategies, and the problems of each.
+function treeHTML(t, order) {
+  const cols = Math.min(t.groups.length, 3);
+  return `<div class="stree" style="--cols:${cols}"><div class="troot">${esc(t.n)}</div><div class="tfams">${t.groups.map((g, n) => `<div class="tfam${n >= cols ? ' low' : ''}"><div class="tbox"><h3>${esc(g.n)}</h3>${g.hint ? `<p>${esc(g.hint)}</p>` : ''}<ul>${g.s.map(k => `<li><a class="tst" href="#t-${t.id}" data-goto="${t.id}:${k}">${order.indexOf(k) + 1}. ${esc(t.strat[k].n)}</a><span class="tcue">${esc(t.strat[k].cue)}</span><div class="tps">${trainedBy(t.id, k).map(p => `<a href="#p-${p.slug}" class="${solved(p) ? 'ok' : ''}">${solved(p) ? '✓ ' : ''}${p.num}. ${esc(p.title)}</a>`).join('')}</div></li>`).join('')}</ul></div></div>`).join('')}</div></div>`;
+}
 function topicByPattern(t) {
-  const id = t.id, i = ORDER.indexOf(id), ps = byTopic(id), s = topicStats(id), nx = nextIn(id), prev = ORDER[i - 1], next = ORDER[i + 1], order = t.groups.flatMap(g => g.s);
+  const id = t.id, i = ORDER.indexOf(id), ps = byTopic(id), s = topicStats(id), prev = ORDER[i - 1], next = ORDER[i + 1], order = t.groups.flatMap(g => g.s);
+  const basics = `<details class="fold" id="basicsBox"><summary>New to ${esc(t.n.toLowerCase())}? Start here: short parts with pictures</summary>${ideaHTML(t)}</details>`;
   return `<div class="muted" style="margin-top:22px">Topic ${i + 1} of ${TOPICS.length}</div><h1 style="margin-top:6px">${esc(t.n)}</h1>
   <p class="lede">${ps.length ? `${order.length} ${order.length > 1 ? 'strategies cover' : 'strategy covers'} the ${ps.length} problems of this topic. Learn a strategy, then solve its problems.` : `${order.length} habits that every later topic needs. Read them once, then start with arrays.`}</p>
-  ${ps.length ? `<div class="tgo">${nx ? `<a class="chip primary" href="#p-${nx.slug}">${s.d ? 'Next' : 'First problem'}: ${nx.num}. ${esc(nx.title)}</a>` : ''}<a class="chip" href="#rev-${id}">Revision sheet</a><span class="muted">${s.coreDone} of ${s.core.length} core solved · ${s.d} of ${s.n} in all</span></div>` : ''}
-  <nav class="jump" aria-label="Parts of this page">${[['pats', ps.length ? 'Strategies' : 'All habits'], t.which && ['chooser', 'Which one fits?'], ['quiz', 'Quiz'], ['basics', 'Basics']].filter(Boolean).map(([k, n]) => `<button type="button" data-jump="${k}">${n}</button>`).join('')}</nav>
-  <h2 id="pats">${ps.length ? 'Strategies' : 'All habits on one screen'}</h2><div class="tw"><table class="tbl pmap"><thead><tr><th>${ps.length ? 'The problem says' : 'Use it when'}</th><th>${ps.length ? 'Strategy' : 'Habit'}</th>${ps.length ? '<th>Problems</th>' : ''}</tr></thead><tbody>${order.map((k, n) => `<tr><td>${esc(t.strat[k].cue)}</td><td><a href="#t-${id}" data-goto="${id}:${k}">${n + 1}. ${esc(t.strat[k].n)}</a></td>${ps.length ? `<td class="sps">${trainedBy(id, k).map(p => `<a href="#p-${p.slug}" title="${esc(p.title)}" class="${solved(p) ? 'ok' : ''}">${solved(p) ? '✓ ' : ''}${p.num}</a>`).join(' ')}</td>` : ''}</tr>`).join('')}</tbody></table></div>
+  ${ps.length ? `<div class="tgo"><a class="chip" href="#rev-${id}">Revision sheet</a><span class="muted">${s.coreDone} of ${s.core.length} core solved · ${s.d} of ${s.n} in all</span></div>` : ''}
+  ${t.idea.length ? basics : ''}<h2 id="pats">${ps.length ? 'Strategies' : 'All habits on one screen'}</h2>${ps.length ? treeHTML(t, order) : `<div class="tw"><table class="tbl pmap"><thead><tr><th>${ps.length ? 'The problem says' : 'Use it when'}</th><th>${ps.length ? 'Strategy' : 'Habit'}</th>${ps.length ? '<th>Problems</th>' : ''}</tr></thead><tbody>${order.map((k, n) => `<tr><td>${esc(t.strat[k].cue)}</td><td><a href="#t-${id}" data-goto="${id}:${k}">${n + 1}. ${esc(t.strat[k].n)}</a></td>${ps.length ? `<td class="sps">${trainedBy(id, k).map(p => `<a href="#p-${p.slug}" class="${solved(p) ? 'ok' : ''}">${solved(p) ? '✓ ' : ''}${p.num}. ${esc(p.title)}</a>`).join('')}</td>` : ''}</tr>`).join('')}</tbody></table></div>`}
   ${order.map((k, n) => patternHTML(id, k, n + 1)).join('')}
-  ${t.which ? '<h2 id="chooser">Which one fits?</h2><p class="lede">Read a problem, then answer from what it says.</p><div class="card" id="chBox"></div>' : ''}
-  <h2 id="quiz">Quick quiz</h2><div class="card" id="qzBox"></div>
-  <h2 id="basics">Basics</h2><details class="fold" id="basicsBox"><summary>New to ${esc(t.n.toLowerCase())}? Short parts with pictures</summary>${ideaHTML(t)}</details>
-  <h2>In JavaScript</h2><div class="card"><ul class="sig">${t.traps.map(x => `<li>${tip(esc(x))}</li>`).join('')}</ul></div>
   <div class="filters" style="margin-top:24px">${prev ? `<a class="chip" href="#t-${prev}">Previous: ${esc(TOPIC[prev].n)}</a>` : ''}${next ? `<a class="chip primary" href="#t-${next}">Next: ${esc(TOPIC[next].n)}</a>` : ''}</div>`;
 }
 document.addEventListener('click', async e => { const b = e.target.closest('[data-copyshow]'); if (!b) return; const [id, k] = b.dataset.copyshow.split(':'); try { await navigator.clipboard.writeText(TOPIC[id].strat[k].show.best.lines.join('\n')); b.textContent = 'Copied'; } catch (err) { b.textContent = 'Select the code to copy'; } setTimeout(() => { b.textContent = 'Copy'; }, 1500); });
