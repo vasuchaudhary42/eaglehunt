@@ -137,9 +137,10 @@ DSA.problem({
 });
 
 // ---------- 1192 ----------
-const PLACE = [[0.02, 0.08], [0.5, 0.5], [0.02, 0.9], [0.72, 0.95], [0.26, 0.5], [1, 0.6], [0.72, 0.05]];   // example 1, by node
-const EX1 = [[0, 4], [4, 2], [2, 0], [4, 1], [1, 6], [6, 3], [3, 1], [3, 5]];
-const at = (n, con) => (JSON.stringify(con) === JSON.stringify(EX1) ? PLACE.map(([x, y]) => ({ x, y })) : Array.from({ length: n }, (_, i) => ({ x: 0.5 + 0.44 * Math.cos(2 * Math.PI * i / n - Math.PI / 2), y: 0.45 + 0.42 * Math.sin(2 * Math.PI * i / n - Math.PI / 2) })));
+const EX1 = [[0, 1], [1, 2], [2, 3], [3, 1], [3, 4]], EX2 = [[0, 4], [4, 2], [2, 0], [4, 1], [1, 6], [6, 3], [3, 1], [3, 5]];
+const PLACE1 = [[0.02, 0.5], [0.34, 0.5], [0.64, 0.05], [0.64, 0.92], [0.98, 0.92]], PLACE2 = [[0.02, 0.08], [0.5, 0.5], [0.02, 0.9], [0.72, 0.95], [0.26, 0.5], [1, 0.6], [0.72, 0.05]];   // by node
+const place = con => [[EX1, PLACE1], [EX2, PLACE2]].filter(([e]) => JSON.stringify(e) === JSON.stringify(con)).map(x => x[1])[0];
+const at = (n, con) => (place(con) ? place(con).map(([x, y]) => ({ x, y })) : Array.from({ length: n }, (_, i) => ({ x: 0.5 + 0.44 * Math.cos(2 * Math.PI * i / n - Math.PI / 2), y: 0.45 + 0.42 * Math.sin(2 * Math.PI * i / n - Math.PI / 2) })));
 const sorted = list => JSON.stringify(list.map(([a, b]) => (a < b ? `${a}-${b}` : `${b}-${a}`)).sort());
 // How many nodes a walk from node 0 reaches when the connection with index `cut` is missing.
 const reached = (n, con, cut) => { const seen = new Set([0]); for (let grew = true; grew;) { grew = false; con.forEach(([a, b], i) => { if (i !== cut && seen.has(a) !== seen.has(b)) { seen.add(a); seen.add(b); grew = true; } }); } return seen.size; };
@@ -157,9 +158,9 @@ DSA.problem({
     limits: ['2 ≤ n ≤ 10⁵', 'n − 1 ≤ connections.length ≤ 10⁵', '0 ≤ a, b < n and a ≠ b', 'No pair stands in the list twice, not even turned around.', 'All computers are joined.'],
     fits: d => d.n >= 2 && d.n <= 1e5 && d.connections.length >= d.n - 1 && d.connections.length <= 1e5 && new Set(JSON.parse(sorted(d.connections))).size === d.connections.length && d.connections.every(e => e.length === 2 && e[0] !== e[1] && e.every(x => Number.isInteger(x) && x >= 0 && x < d.n)) && reached(d.n, d.connections, -1) === d.n,
     notes: [
+      'Without 0–1, computer 0 is alone. Without 3–4, computer 4 is alone. The computers 1, 2 and 3 form a circle, so each of its three cables has a way around it.',
       'Without 4–1, the computers 0, 2 and 4 cannot reach 1, 3, 5 and 6. Without 3–5, computer 5 is alone. Every other cable is part of a circle, so there is a way around it.',
       'The computers 0 to 4 form one circle, and the cable 1–3 is a short way through it. Any single cable can fail, and all computers still reach each other.',
-      'There is no circle at all. Each cable is the only way between its two sides, so all three are critical.',
     ],
   },
   ask: 'A network of n computers comes as a list of cables. Return every cable whose failure cuts the network into two parts. The order does not matter.',
@@ -169,7 +170,7 @@ DSA.problem({
     'Walk through the network with DFS and number the computers in the order you meet them. For each part you have walked, ask how far back it can get without the cable you came by.',
     'Give each node low, the smallest number its part can reach with one extra cable. After you come back from a child, compare the low of the child with the number of the node you stand on.',
   ],
-  idea: 'A bridge is the usual name for a critical connection. The DFS steps form a tree that joins all nodes, so a connection outside this tree is never a bridge. Cut a tree step from u to its child v. The part below v is lost, unless an extra connection leads out of it. In a DFS, such a connection can only lead to a node that is still open: to u or to an older one. low[v] is the smallest number that this part can reach. If it is above num[u], there is no other way, and u–v is a bridge.',
+  idea: 'Such a link is usually called a bridge. The steps of the DFS alone join all nodes, so a link that is no step is never a bridge. Now take a step from u to a new node v and cut it. The part behind v is lost, unless an extra link leads back to u or to an older node. low[v] is the smallest number this part gets back to. If it is above num[u], there is no way back, and u–v is a bridge.',
   steps: [
     'Store the neighbours of every node.',
     'Start a DFS at node 0. Give each new node the next number: num = low = this number.',
@@ -222,7 +223,7 @@ DSA.problem({
     '}',
   ],
   call: (f, d) => f(d.n, d.connections),
-  presets: [{ n: 7, connections: EX1 }, { n: 5, connections: [[0, 2], [2, 1], [1, 4], [4, 3], [3, 0], [1, 3]] }, { n: 4, connections: [[2, 0], [2, 1], [3, 2]] }],
+  presets: [{ n: 5, connections: EX1 }, { n: 7, connections: EX2 }, { n: 5, connections: [[0, 2], [2, 1], [1, 4], [4, 3], [3, 0], [1, 3]] }],
   // A random tree with a few extra links; the numbers are mixed.
   gen: () => {
     const n = 2 + rnd(6), id = Array.from({ length: n }, (_, i) => i).sort(() => Math.random() - 0.5), con = [], has = new Set();
@@ -234,7 +235,7 @@ DSA.problem({
   tests: [
     [{ n: 2, connections: [[0, 1]] }, [[0, 1]]], [{ n: 3, connections: [[0, 1], [1, 2], [2, 0]] }, []], [{ n: 3, connections: [[0, 1], [1, 2]] }, [[1, 2], [0, 1]]],
     [{ n: 4, connections: [[0, 1], [1, 2], [2, 0], [1, 3]] }, [[1, 3]]], [{ n: 5, connections: [[0, 1], [1, 2], [2, 0], [2, 3], [3, 4], [4, 2]] }, []],
-    [{ n: 6, connections: [[0, 1], [1, 2], [2, 0], [2, 3], [3, 4], [4, 5], [5, 3]] }, [[3, 2]]], [{ n: 7, connections: EX1 }, [[1, 4], [3, 5]]],
+    [{ n: 6, connections: [[0, 1], [1, 2], [2, 0], [2, 3], [3, 4], [4, 5], [5, 3]] }, [[3, 2]]], [{ n: 7, connections: EX2 }, [[1, 4], [3, 5]]], [{ n: 4, connections: [[2, 0], [2, 1], [3, 2]] }, [[0, 2], [1, 2], [2, 3]]],
   ],
   // Any order, and each pair may be turned around.
   same: (got, want) => Array.isArray(got) && Array.isArray(want) && got.every(e => Array.isArray(e) && e.length === 2) && sorted(got) === sorted(want),
@@ -247,15 +248,15 @@ DSA.problem({
     const edge = (a, b, cur) => { const down = is(tree, a, b), [x, y] = down && !tree.some(t => t[0] === a && t[1] === b) ? [b, a] : [a, b]; return { a: x, b: y, dir: down, c: is(bridges, a, b) ? 'hit' : cur && is([cur], a, b) ? 'on' : down ? 'sel' : is(extra, a, b) ? 'r2' : '' }; };
     const show = (u = -1, v = -1) => [GR('under each node: num | low. Arrows = DFS steps, green = bridge', pos.map((p, i) => ({ id: i, v: i, x: p.x, y: p.y, c: i === u ? 'on' : i === v ? 'r2' : open.includes(i) ? 'sel' : num[i] >= 0 ? 'pre' : '', lab: num[i] >= 0 ? `${num[i]} | ${low[i]}` : '' })), con.map(([a, b]) => edge(a, b, v < 0 ? null : [u, v]))), L('open calls', open, 'stack'), L('bridges', bridges.map(([a, b]) => `${a} – ${b}`))];
     const vars = (u, v) => [['u', u], ['num[u]', num[u]], ['low[u]', low[u]]].concat(v === undefined ? [] : [['v', v], ['num[v]', num[v]], ['low[v]', low[v]]]);
-    s(7, `The network has ${n} nodes and ${con.length} connection${con.length === 1 ? '' : 's'}. No node has a number yet. The first node we meet will get number 0.`, show(), [['n', n], ['next', next]]);
+    s(7, `The network has ${n} nodes and ${con.length} connection${con.length === 1 ? '' : 's'}. No node has a number yet. The first node we meet gets number 0, the next one 1. So a smaller number means an older node.`, show(), [['n', n], ['next', next]]);
     const visit = (u, parent) => {
       num[u] = low[u] = next++; open.push(u); if (parent >= 0) tree.push([parent, u]);
-      s(9, `${parent < 0 ? 'Start at' : `Go from node ${parent} to`} node ${u}. It gets number ${num[u]}. ${num[u] < 2 ? `Its low is also ${num[u]}, because it knows no way to an older node yet.` : `So num and low are both ${num[u]} for now.`}`, show(u), vars(u));
+      s(9, `${parent < 0 ? 'Start at' : `Go from node ${parent} to`} node ${u}. It gets number ${num[u]}. ${num[u] < 2 ? `Its low is also ${num[u]}: it knows no way to an older node yet.` : `So num and low are both ${num[u]} for now.`}`, show(u), vars(u));
       for (const v of near[u]) {
         if (v === parent) { s(11, num[u] === 1 ? `Node ${u} has a link to node ${v}, but this is the link we came by. We want to know if there is another way, so skip it.` : `Skip the link from ${u} back to ${v}: we came by it.`, show(u, v), vars(u, v)); continue; }
         if (num[v] === -1) {
           visit(v, u); const was = low[u]; low[u] = Math.min(low[u], low[v]);
-          s(14, `Node ${v} is done, back at node ${u}. The part below ${u} by this link reaches number ${low[v]}. ${low[u] < was ? `That is older than ${was}, so low of ${u} becomes ${low[u]}.` : `That is no better than ${was}, so low of ${u} stays ${low[u]}.`}`, show(u, v), vars(u, v));
+          s(14, `Node ${v} is done, back at node ${u}. ${low[v] === num[v] ? `The part behind this link gets back no further than ${v} itself` : `The part behind this link gets back to number ${low[v]}`}. ${low[u] < was ? `That is older than ${was}, so low of ${u} becomes ${low[u]}.` : `That is no better than ${was}, so low of ${u} stays ${low[u]}.`}`, show(u, v), vars(u, v));
           const opts = ['A bridge: that part cannot get back', `No bridge: that part has another way to ${u}`, `No bridge: that part gets past ${u} to an older node`], k = low[v] > num[u] ? 0 : low[v] === num[u] ? 1 : 2;
           if (!k) bridges.push([u, v]);
           s(15, k === 0 ? `low of ${v} is ${low[v]}, and num of ${u} is ${num[u]}. The low is greater, so nothing behind ${v} reaches ${u} or an older node. ${u}–${v} is a bridge.` : k === 1 ? `low of ${v} is ${low[v]}, the same as num of ${u}. The part behind ${v} has a second way to ${u} itself. So ${u}–${v} is not a bridge.` : `low of ${v} is ${low[v]}, and num of ${u} is ${num[u]}. The part behind ${v} reaches a node older than ${u}. So ${u}–${v} is not a bridge.`, show(u, v), vars(u, v),

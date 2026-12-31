@@ -123,7 +123,7 @@ DSA.lesson(33, {
       note: 'One value is always in order. But a[lo] and a[m] are the same value here, so the test needs the equals sign. Without it, the code would trust the right half, and that one drops from 7 to 1.', panels: [row('the left half is just the 7', [7, 1], { 0: 'sel', 1: 'bad' }, range(0, 1, 0, 'm'))] },
   ],
   parts: [
-    { name: 'Set up', lines: [2, 3], what: 'The range is the whole array. Go on while it holds at least one value.', why: 'The last single value can be the target too, so lo and hi may be equal.' },
+    { name: 'Set up', lines: [2, 3], what: 'The range is the whole array. Go on while it holds at least one value.', why: 'The last single value can be the target too, so lo and hi may be equal. m is tested and then dropped in every round, so the range always gets smaller.' },
     { name: 'Look at the middle', lines: [4, 5], what: 'If the middle value is the target, return its index.', why: 'After this line, m itself is finished. Both moves below may step past it.' },
     { name: 'The left half is sorted', lines: [6, 7], what: 'If x lies from a[lo] up to a[m], go left. In every other case go right.', why: 'a[lo] <= a[m] means there is no drop between them, so these two ends tell the truth.' },
     { name: 'The right half is sorted', lines: [8, 10], what: 'If x lies above a[m] and up to a[hi], go right. In every other case go left.', why: 'The drop is on the left side, so now the ends a[m] and a[hi] can be trusted.' },
@@ -258,7 +258,7 @@ DSA.lesson(4, {
   ],
   parts: [
     { name: 'Shorter array first', lines: [2, 3], what: 'Make A the shorter array. half is the size of the left part.', why: 'Then half − i always fits into B. The + 1 gives the extra value to the left part when the total is odd.' },
-    { name: 'All choices for i', lines: [4, 5], what: 'A can give 0, 1, 2 and so on, up to all m values.', why: 'hi is m and not m − 1. We search a number of values, not an index.' },
+    { name: 'All choices for i', lines: [4, 5], what: 'A can give 0, 1, 2 and so on, up to all m values.', why: 'hi is m and not m − 1. We search a number of values, not an index. A choice that fails is dropped, so the loop runs while lo <= hi.' },
     { name: 'Try one cut', lines: [6, 6], what: 'Take the middle choice for i. B gives the rest.', why: 'The left part must always hold exactly half values.' },
     { name: 'The four border values', lines: [7, 8], what: 'Read the last left and the first right value of each array.', why: 'If a side is empty, −∞ or ∞ takes its place, and no test can fail because of it.' },
     { name: 'Is the cut right?', lines: [9, 9], what: 'Compare across the arrays. If both tests pass, the median is next to the cut.', why: 'Odd total: the largest left value. Even total: the average of the largest left and the smallest right value.' },

@@ -395,6 +395,71 @@ OWN.counting = {
   },
 };
 
+// ---------- strongly connected components (Kosaraju) ----------
+OWN.scc = {
+  fn: 'strongGroups',
+  code: [
+    'function strongGroups(n, edges) {',
+    '  const out = Array.from({ length: n }, () => []);    // where the arrows go',
+    '  const back = Array.from({ length: n }, () => []);   // where they come from',
+    '  for (const [a, b] of edges) { out[a].push(b); back[b].push(a); }',
+    '',
+    '  const walk = (a, next, seen, list) => {             // DFS from a',
+    '    seen.add(a);',
+    '    for (const b of next[a]) if (!seen.has(b)) walk(b, next, seen, list);',
+    '    list.push(a);                                     // all ways from a are done',
+    '    return list;',
+    '  };',
+    '  const seen = new Set(), order = [];',
+    '  for (let a = 0; a < n; a++) if (!seen.has(a)) walk(a, out, seen, order);',
+    '',
+    '  const placed = new Set(), groups = [];',
+    '  for (const a of order.reverse()) {                  // done last comes first',
+    '    if (!placed.has(a)) groups.push(walk(a, back, placed, []));',
+    '  }',
+    '  return groups;',
+    '}',
+  ],
+  call: (f, d) => f(d.n, d.edges),
+  same: DSA.same.unordered2,       // the order of the groups, and inside a group, does not matter
+  presets: [{ n: 5, edges: [[0, 1], [1, 2], [2, 0], [1, 3], [3, 4], [4, 3]] }, { n: 3, edges: [[2, 0], [0, 1], [1, 0]] }, { n: 3, edges: [[0, 1], [1, 2]] }],
+  gen: () => { const n = 1 + rnd(6), seen = new Set(), edges = []; for (let k = 0; k < rnd(11); k++) { const a = rnd(n), b = rnd(n); if (a === b || seen.has(a * 9 + b)) continue; seen.add(a * 9 + b); edges.push([a, b]); } return { n, edges }; },
+  tests: [[{ n: 1, edges: [] }, [[0]]], [{ n: 2, edges: [[0, 1]] }, [[0], [1]]], [{ n: 2, edges: [[0, 1], [1, 0]] }, [[0, 1]]], [{ n: 4, edges: [[0, 1], [1, 2], [2, 3], [3, 0]] }, [[0, 1, 2, 3]]], [{ n: 4, edges: [[3, 2], [2, 3], [2, 0], [0, 1]] }, [[2, 3], [0], [1]]]],
+  // Slow and independent: find out who reaches whom, then put a and b together when both ways exist.
+  brute: d => { const R = Array.from({ length: d.n }, (_, i) => Array.from({ length: d.n }, (_, j) => i === j)); d.edges.forEach(([a, b]) => { R[a][b] = true; }); for (let k = 0; k < d.n; k++) for (let i = 0; i < d.n; i++) for (let j = 0; j < d.n; j++) if (R[i][k] && R[k][j]) R[i][j] = true; const out = []; for (let i = 0; i < d.n; i++) if (!out.some(g => g.includes(i))) out.push(R.map((_, j) => j).filter(j => R[i][j] && R[j][i])); return out; },
+  run(d) {
+    const { n, edges } = d, F = [], s = rec(F), to = Array.from({ length: n }, () => []), from = Array.from({ length: n }, () => []), seen = new Set(), order = [], placed = new Set(), groups = [], path = [], word = l => l.map(names).join(', '), ink = ['hit', 'r2', 'sel'];
+    edges.forEach(([a, b]) => { to[a].push(b); from[b].push(a); });
+    let turned = false; const home = i => groups.findIndex(g => g.includes(i));
+    const show = (at, e = []) => [GR(turned ? 'the same graph, every arrow turned round' : 'graph', ring(n, i => ({ c: i === at ? 'on' : turned ? (home(i) >= 0 ? ink[home(i) % 3] : '') : order.includes(i) ? 'pre' : path.includes(i) ? 'sel' : '' })), edges.map(([a, b]) => (turned ? { a: b, b: a, dir: true, c: e[0] === b && e[1] === a ? 'on' : '' } : { a, b, dir: true, c: e[0] === a && e[1] === b ? 'on' : '' }))),
+      L('order (done last stands last)', order.map(names))].concat(turned ? L('groups', groups.map(g => word(g))) : []);
+    s(4, `${n} node${n === 1 ? '' : 's'}. Which of them can reach each other in both directions? First we walk along the arrows, and write each node down when all its ways are done.`, show(-1), [['n', n]]);
+    const first = (a, by) => {
+      seen.add(a); path.push(a);
+      s(7, by === undefined ? `Start at ${names(a)}, because it was not visited yet.` : `Follow the arrow ${names(by)}→${names(a)}. ${names(a)} is new.`, show(a, by === undefined ? [] : [by, a]), [['a', names(a)]]);
+      for (const b of to[a]) if (!seen.has(b)) first(b, a);
+      order.push(a); path.pop();
+      const why = to[a].length ? `${to[a].length > 1 ? `The arrows of ${names(a)} lead` : `The only arrow of ${names(a)} leads`} to ${word(to[a])}, and ${to[a].length > 1 ? 'all of them were' : `${word(to[a])} was`} visited.` : `No arrow starts at ${names(a)}.`;
+      s(9, `${why} So ${names(a)} is done: write it down as number ${order.length}.`, show(a), [['a', names(a)], ['done', order.length]]);
+    };
+    for (let a = 0; a < n; a++) if (!seen.has(a)) first(a);
+    turned = true; const last = order[n - 1], others = [...new Set([order[0], order[n > 2 ? 1 : 0]])].filter(x => x !== last);
+    s(16, `${names(last)} was done last. So no other group leads into the group of ${names(last)}. Now walk against the arrows, and start there.`, show(-1), [['next', names(last)]], others.length === 2 ? { ask: { q: `Everything is written down: ${word(order)}. In the second round we walk against the arrows. Where do we start?`, right: `At ${names(last)}, it was done last`, wrong: others.map((x, i) => (i ? `At ${names(x)}, it is in the middle` : `At ${names(x)}, it was done first`)) } } : {});
+    const second = (a, by) => {
+      placed.add(a); groups[groups.length - 1].push(a);
+      if (by !== undefined) s(8, `Against the arrow ${names(a)}→${names(by)} we come to ${names(a)}. ${names(a)} can reach ${names(by)}, and it is not in a group yet, so it belongs here.`, show(a, [by, a]), [['a', names(a)], ['group', word(groups[groups.length - 1])]]);
+      for (const b of from[a]) if (!placed.has(b)) second(b, a);
+    };
+    for (const a of order.slice().reverse()) {
+      if (placed.has(a)) continue;
+      groups.push([]); const g = groups[groups.length - 1], open = from[a].filter(b => !placed.has(b));
+      g.push(a); s(17, `${names(a)} is the next one without a group, so it starts group ${groups.length}. ${open.length ? 'Who else leads here?' : from[a].length ? `Only ${word(from[a])} lead${from[a].length === 1 ? 's' : ''} here, and ${from[a].length === 1 ? 'it has' : 'they have'} a group already. So ${names(a)} stays alone.` : `No arrow leads to ${names(a)}, so it stays alone.`}`, show(a), [['a', names(a)], ['group', names(a)]]); g.pop();
+      second(a);
+    }
+    s(19, `${groups.length} group${groups.length === 1 ? '' : 's'}: ${groups.map(word).join(' / ')}. Inside a group every node can reach every other one.`, show(-1), [['groups', groups.length]], { end: true }); F.res = groups; return F;
+  },
+};
+
 // ---------- shuffle ----------
 OWN.shuffle = {
   fn: 'shuffle',
@@ -462,6 +527,132 @@ OWN.knapsack = {
   },
 };
 
+// ---------- LRU cache ----------
+OWN.lru = {
+  fn: 'LRUCache',
+  code: [
+    'class LRUCache {',
+    '  constructor(capacity) {',
+    '    this.cap = capacity;',
+    '    this.map = new Map();              // key -> its node in the list',
+    '    this.head = {};                    // two sentinel nodes: they hold no key',
+    '    this.tail = {};',
+    '    this.head.next = this.tail;',
+    '    this.tail.prev = this.head;',
+    '  }',
+    '  cut(node) {                          // take a node out of the list',
+    '    node.prev.next = node.next;',
+    '    node.next.prev = node.prev;',
+    '  }',
+    '  addFront(node) {                     // put it right after head: the newest place',
+    '    node.prev = this.head;',
+    '    node.next = this.head.next;',
+    '    node.next.prev = node;             // the old first node looks back at it',
+    '    this.head.next = node;',
+    '  }',
+    '  get(key) {',
+    '    const node = this.map.get(key);',
+    '    if (!node) return -1;',
+    '    this.cut(node);',
+    '    this.addFront(node);               // a read is a use',
+    '    return node.value;',
+    '  }',
+    '  put(key, value) {',
+    '    let node = this.map.get(key);',
+    '    if (node) {',
+    '      node.value = value;',
+    '      this.cut(node);',
+    '    } else {',
+    '      node = { key, value };',
+    '      this.map.set(key, node);',
+    '    }',
+    '    this.addFront(node);',
+    '    if (this.map.size > this.cap) {',
+    '      const old = this.tail.prev;      // the last real node: used longest ago',
+    '      this.cut(old);',
+    '      this.map.delete(old.key);        // this is why a node stores its key',
+    '    }',
+    '  }',
+    '}',
+  ],
+  call: (C, d) => DSA.ops(C, d),
+  presets: [
+    { init: [2], ops: [['put', 1, 10], ['put', 2, 20], ['get', 1], ['put', 3, 30], ['get', 2]] },
+    { init: [2], ops: [['put', 1, 10], ['put', 2, 20], ['put', 1, 15], ['put', 3, 30], ['get', 2], ['get', 1]] },
+    { init: [1], ops: [['get', 5], ['put', 5, 50], ['get', 5], ['put', 6, 60], ['get', 5]] },
+  ],
+  gen: () => ({ init: [1 + rnd(3)], ops: Array.from({ length: 3 + rnd(7) }, () => (Math.random() < 0.6 ? ['put', 1 + rnd(4), 1 + rnd(50)] : ['get', 1 + rnd(4)])) }),
+  tests: [
+    [{ init: [1], ops: [['get', 1]] }, [-1]],
+    [{ init: [2], ops: [['put', 1, 1], ['put', 2, 2], ['get', 1], ['put', 3, 3], ['get', 2], ['get', 1], ['get', 3]] }, [null, null, 1, null, -1, 1, 3]],
+    [{ init: [2], ops: [['put', 1, 1], ['put', 2, 2], ['put', 1, 9], ['put', 3, 3], ['get', 1], ['get', 2]] }, [null, null, null, null, 9, -1]],
+    [{ init: [3], ops: [['put', 1, 1], ['put', 2, 2], ['put', 3, 3], ['get', 2], ['put', 4, 4], ['get', 1], ['get', 3]] }, [null, null, null, 2, null, -1, 3]],
+  ],
+  // Slow and different: no list. Each entry has the time of its last use, and every call scans all entries.
+  brute: d => { const all = []; return d.ops.map(([m, k, v], t) => { const e = all.find(x => x.k === k); if (e) e.t = t; if (m === 'get') return e ? e.v : -1; if (e) { e.v = v; return null; } if (all.length === d.init[0]) { const old = Math.min(...all.map(x => x.t)); all.splice(all.findIndex(x => x.t === old), 1); } all.push({ k, v, t }); return null; }); },
+  run(d) {
+    const cap = d.init[0], F = [], s = rec(F), res = [], map = new Map(), head = { id: 'head' }, tail = { id: 'tail' };
+    head.next = tail; tail.prev = head;
+    let row = [head, tail], q = -1;                 // row: the nodes in the order they are drawn
+    const id = x => (x ? x.id : '–'), many = n => `${n} ${n === 1 ? 'key' : 'keys'}`, call = ([m, ...a]) => `${m}(${a.join(', ')})`;
+    // marks: node -> colour. links: the links that changed in this step, as [node, 'next' or 'prev'].
+    const show = (node, c, links = []) => {
+      const line = [], ch = (x, k) => (links.some(([y, l]) => x === y && k === l) ? 'on' : '');
+      row.forEach((x, i) => {
+        line.push({ v: x.key === undefined ? x.id : `${x.key}: ${x.value}`, c: x === node ? c : x.key === undefined ? 'pre' : '' });
+        const y = row[i + 1]; if (!y) return;
+        const r = x.next === y, l = y.prev === x;
+        line.push({ v: r && l ? '⇄' : r ? '→' : l ? '←' : ' ', c: (r && ch(x, 'next')) || (l && ch(y, 'prev')) || '' });
+      });
+      return [
+        G('calls (the marked one runs now)', [d.ops.map((o, i) => ({ v: call(o), c: i === q ? 'on' : i < q ? 'pre' : '' })), d.ops.map((_, i) => ({ v: i < res.length ? (res[i] === null ? 'null' : res[i]) : '', c: i < res.length && res[i] !== null ? 'hit' : '' }))], { rh: ['call', 'returns'] }),
+        L(`map: from a key to its node (capacity ${cap})`, [...map].map(([k, x]) => `${k} → ${x.id}`)),
+        G('the list as key: value, newest on the left', [line]),
+        G('all links (marked = changed in this step)', ['prev', 'next'].map(k => row.map(x => ({ v: id(x[k]), c: ch(x, k) }))), { ch: row.map(id), rh: ['prev', 'next'] }),
+      ];
+    };
+    const vars = (...more) => [['cap', cap], ['size', map.size], ...more];
+    const cut = (x, why) => {
+      const a = x.prev, b = x.next; a.next = b; b.prev = a;
+      s(12, `cut(${x.id})${why}: two links change. ${a.id}.next is now ${b.id}, and ${b.id}.prev is now ${a.id}. No node leads to ${x.id} any more.`, show(x, 'out', [[a, 'next'], [b, 'prev']]), vars());
+    };
+    const addFront = x => {
+      const b = head.next; row = [head, x, ...row.filter(y => y !== head && y !== x)];
+      x.prev = head; x.next = b;
+      s(16, `addFront(${x.id}): first its own links. prev leads to head, and next leads to ${b.id}, which head.next still holds.`, show(x, 'on', [[x, 'prev'], [x, 'next']]), vars());
+      b.prev = x; head.next = x;
+      s(18, `Now its neighbours: ${b.id}.prev and head.next lead to ${x.id}. It is the newest node.`, show(x, 'hit', [[b, 'prev'], [head, 'next']]), vars());
+    };
+    s(8, `The list has only its two sentinel nodes, head and tail. They hold no key and never leave, so every real node always has two neighbours.`, show(null, '', [[head, 'next'], [tail, 'prev']]), vars());
+    d.ops.forEach(([m, key, value], i) => {
+      q = i; const x = map.get(key), order = row.filter(y => y.key !== undefined);
+      if (m === 'get') {
+        const ask = { q: `The cache holds ${order.length ? `the keys ${order.map(y => y.key).join(', ')} (newest first)` : 'no keys'}. What does get(${key}) do?`, right: x ? `it returns ${x.value} and moves ${x.id} to the front` : 'it returns −1 and changes nothing', wrong: x ? [`it returns ${x.value} and changes nothing`, 'it returns −1'] : ['it adds the key', 'it removes the oldest key'] };
+        if (!x) { res.push(-1); s(22, `get(${key}): the map does not know key ${key}. Return −1. The list stays as it is.`, show(), vars(['key', key]), { ask }); return; }
+        s(21, `get(${key}): the map leads straight to ${x.id}, with no walk along the list. Its value is ${x.value}.`, show(x, 'on'), vars(['key', key]), { ask });
+        cut(x, ''); addFront(x); res.push(x.value);
+        s(25, `Return ${x.value}. ${x.id} was used just now, so it stands at the front.`, show(x, 'hit'), vars(['key', key]));
+        return;
+      }
+      let n = x;
+      if (x) { const was = x.value; x.value = value; s(30, `put(${key}, ${value}): key ${key} is there already. Its value changes from ${was} to ${value}. This is a use, so the node must move.`, show(x, 'on'), vars(['key', key])); cut(x, ''); }
+      else { n = { id: `n${key}`, key, value }; map.set(key, n); s(34, `put(${key}, ${value}): key ${key} is new. Make a node for it, ${n.id}, and store it in the map. It is not in the list yet.`, show(), vars(['key', key])); }
+      addFront(n);
+      if (map.size > cap) {
+        const old = tail.prev, right = `${old.id}, the one before tail`;
+        s(38, `${many(map.size)}, but room for ${cap}. The node before tail was used longest ago: ${old.id}. tail.prev finds it in one step.`, show(old, 'bad'), vars(['old', old.id]), { ask: { q: `There is room for ${many(cap)}, and the map has ${map.size}. Which node must go?`, right, wrong: [`${n.id}, the one after head`, 'tail, the last node'] } });
+        cut(old, '');
+        map.delete(old.key); row = row.filter(y => y !== old);
+        s(40, `Delete key ${old.key} from the map too. The map needs the key, and ${old.id} has stored it.`, show(), vars());
+      }
+      res.push(null);
+    });
+    q = d.ops.length;
+    s(F[F.length - 1].line, `All calls are done. The answers are ${res.map(x => (x === null ? 'null' : x)).join(', ')}. put returns nothing, shown as null.`, show(), vars(), { end: true });
+    F.res = res; return F;
+  },
+};
+
 add('Sorting', [
 { id: 'insertion-sort', n: 'Insertion sort', lv: 2, t: 'O(n²)', s: 'O(1)', own: OWN.insertion, ps: [912, 88],
   one: 'Take the next value and slide it left to its place among the sorted ones.',
@@ -503,6 +694,14 @@ add('Sorting', [
   trap: 'The range decides the cost. Ten numbers up to a billion need a billion counters.',
   say: 'Sorting by comparing cannot beat O(n log n). This does not compare, so it can be linear.',
   vs: [['quick-sort', 'works for any values, not only a small range']] },
+{ id: 'count-inversions', n: 'Counting inversions with merge sort', lv: 2, t: 'O(n log n)', s: 'O(n)', num: 315, ps: [315, 912, 148],
+  one: 'While two sorted halves merge, count the smaller right values that go before each left value.',
+  when: 'You count pairs where a larger value stands before a smaller one: how far a list is from sorted.',
+  idea: 'Every pair is split by exactly one cut, one value left and one right. In that merge, all smaller right values go before the left one. So one counter answers for many pairs at once.',
+  steps: ['Cut the list in two halves, and sort and count each half.', 'Merge the halves, the smaller front value first.', 'Count how many right values were taken so far.', 'A left value is taken: add this count.', 'The sum of all counts is the number of inversions.'],
+  trap: 'On equal values take the left one first. Otherwise equal pairs are counted as inversions.',
+  say: 'Comparing all pairs is O(n²). Merge sort counts whole blocks of pairs, so it is O(n log n).',
+  vs: [['merge-sort', 'the same cuts and merges, but it counts nothing'], ['fenwick-tree', 'goes from the right and counts the smaller values seen so far']] },
 ]);
 
 add('Searching', [
@@ -674,6 +873,13 @@ add('Linked lists', [
   steps: ['Move slow by one and fast by two.', 'Fast reaches the end: there is no loop.', 'They meet: put one pointer back at the head.', 'Move both by one. They meet at the start of the loop.'],
   trap: 'Test fast and fast.next before the jump. Without a loop, one of them is null at the end: fast for an even length, fast.next for an odd one.',
   say: 'A set of visited nodes is also O(n) in time, but it needs O(n) memory. This needs only two pointers.' },
+{ id: 'lru-cache', n: 'LRU cache with a doubly linked list', lv: 1, t: 'O(1) on average for get and put', s: 'O(capacity)', own: OWN.lru, ps: [146, 460],
+  one: 'A map finds the node, and a doubly linked list keeps the nodes in order of last use.',
+  when: 'A store has room for a fixed number of keys, and the key that was not used for the longest time must go.',
+  idea: 'A node with two links knows both neighbours, so it can leave the list without a walk. Every use moves a node to the front. So the node before tail was used longest ago.',
+  steps: ['Make two empty nodes, head and tail, and link them to each other.', 'cut: link the two neighbours of a node to each other.', 'addFront: put a node between head and the first node.', 'get and put: find the node in the map, cut it, and add it at the front.', 'Too many keys: cut the node before tail and delete its key from the map.'],
+  trap: 'Removing the old node from the list only. Its key stays in the map, so get still finds a value that should be gone.',
+  say: 'The map gives O(1) search and the list gives O(1) moves. Two sentinel nodes save every test for an empty list or a missing neighbour.' },
 ]);
 
 add('Trees and heaps', [
@@ -826,6 +1032,14 @@ add('Graphs', [
   steps: ['Walk with DFS and give each node the next number.', 'low is the smallest number that can be reached from here without the edge you came by.', 'New neighbour: visit it, then take over its low if it is smaller.', 'Neighbour with a number already: low may go down to that number.', 'low of the child is bigger than your number: the edge to it is a bridge.'],
   trap: 'Do not go back over the edge you came by. Otherwise no edge ever looks like a bridge.',
   say: 'Removing each edge and testing again costs O(E · (V + E)). This needs one DFS.' },
+{ id: 'scc', n: 'Strongly connected components (Kosaraju)', lv: 3, t: 'O(V + E)', s: 'O(V + E)', own: OWN.scc, ps: [207, 210],
+  one: 'Two DFS rounds, one along the arrows and one against them, find the groups that reach each other.',
+  when: 'The arrows have a direction, and you need the groups in which every node reaches every other.',
+  idea: 'The node that is done last is in a group that no other group leads into. So walking against the arrows from there cannot leave its group. Take this group away, and the same is true for the rest.',
+  steps: ['Walk along the arrows with DFS. Write a node down when all its ways are done.', 'Turn all arrows round.', 'Take the written nodes from the last to the first.', 'No group yet? Walk from it against the arrows. All new nodes are one group.'],
+  trap: 'Write a node down when it is done, not when you arrive. And start the second round with the last one.',
+  say: 'Each round visits every node and arrow once, so it is O(V + E). Tarjan needs only one round, but Kosaraju is easier to explain.',
+  vs: [['topological-sort', 'needs a graph without cycles. The groups together always form such a graph'], ['bridges', 'for links without a direction: which one holds two parts together'], ['union-find', 'joins nodes too, but it knows no direction']] },
 { id: 'euler-path', n: 'Eulerian path (Hierholzer)', lv: 3, t: 'O(E log E) with sorted neighbours', s: 'O(E)', num: 332, ps: [332],
   one: 'Use every edge once: walk until stuck, and write the way backwards.',
   when: 'Every ticket, road or edge must be used exactly once.',
@@ -910,6 +1124,14 @@ add('Dynamic programming', [
   trap: 'The first row and column are not zero. To delete three letters costs three.',
   say: 'Diagonal means replace, above means delete, left means insert.',
   vs: [['lcs', 'the same table with other rules']] },
+{ id: 'bitmask-dp', n: 'Bitmask DP (DP over sets)', lv: 3, t: 'O(n · 2ⁿ)', s: 'O(2ⁿ)', num: 698, ps: [698],
+  one: 'One result for each set of used items, and the set is written as the bits of a number.',
+  when: 'Each item is used exactly once, n is at most about 16 to 20, and only the used ones matter.',
+  idea: 'n items have n! orders, but only 2ⁿ sets. If the rest of the work depends only on which items are used, one result per set is enough. Adding an item makes the number larger, so counting upwards is a safe order.',
+  steps: ['Say what you store for a set of used items.', 'Give the empty set its start value.', 'Go through the masks from 0 to 2ⁿ − 1.', 'From each one, add every free item and update the larger set.', 'Read the answer at the mask with all bits 1.'],
+  trap: 'Put brackets around the bit tests. In JavaScript === comes before &, and minus comes before <<.',
+  say: 'If n is at most about 20 and every item is used once, I think of a DP over sets of used items.',
+  vs: [['subsets', 'lists all groups. Here each set gets one result that later sets use'], ['knapsack', 'keeps only a sum. That is enough when you fill a single group']] },
 ]);
 
 add('Numbers and bits', [
@@ -948,6 +1170,14 @@ add('Numbers and bits', [
   steps: ['Start at the last place.', 'Pick a random index from 0 up to this place, this place included.', 'Swap the two values.', 'Go one place left and repeat.'],
   trap: 'Picking from all n places every time looks fine, but some orders then come more often.',
   say: 'Sorting with a random comparator is not fair, and it is slower.' },
+{ id: 'reservoir-sampling', n: 'Reservoir sampling', lv: 2, t: 'O(n) for one pass', s: 'O(1), or O(m) for m items', num: 382, ps: [382, 528, 380],
+  one: 'Keep one pick. Item number k takes over with the chance 1/k.',
+  when: 'You choose fairly from a stream or a long list, and you do not know how many items will come.',
+  idea: 'Item k takes over with the chance 1/k. An older item had 1/(k − 1) and stays with (k − 1)/k, and the product is 1/k. So all are equal after every item.',
+  steps: ['The first item is the pick.', 'Count each new item: it is number k.', 'With the chance 1/k it replaces the pick.', 'At the end, return the pick.', 'For m items: keep the first m. Item k comes in with the chance m/k and replaces a random one.'],
+  trap: 'The same chance for every item is not fair. The later items then win too often.',
+  say: 'It needs one pass and no length. If everything fits into an array, one random index is faster.',
+  vs: [['shuffle', 'puts all values in a random order, so it needs all of them in memory']] },
 ]);
 
 self.FAMOUS = FAMOUS;

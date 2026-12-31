@@ -52,7 +52,7 @@ DSA.problem({
     limits: ['1 ≤ strs.length ≤ 10⁴', '0 ≤ strs[i].length ≤ 100', 'The words use only the lowercase letters a to z.'],
     fits: d => d.w.length >= 1 && d.w.length <= 1e4 && d.w.every(w => w.length <= 100 && /^[a-z]*$/.test(w)),
     notes: [
-      '"eat", "tea" and "ate" use one a, one e and one t. "tan" and "nat" use one a, one n and one t. No other word has the letters of "bat", so it stands alone.',
+      '"deal", "lead" and "dale" use one a, one d, one e and one l. "lane" and "lean" use one a, one e, one l and one n. No other word has the letters of "bead", so it stands alone.',
       'Both words use only b and c, and both have 12 letters. But the first has one b and eleven c, and the second has eleven b and one c. So they are not anagrams.',
       'The two empty words are equal, so they share a group. "b" has a letter and cannot join them.',
     ],
@@ -81,12 +81,12 @@ DSA.problem({
     limits: ['0 ≤ nums.length ≤ 10⁵', '−10⁹ ≤ nums[i] ≤ 10⁹'],
     fits: d => d.a.length <= 1e5 && d.a.every(v => Number.isInteger(v) && Math.abs(v) <= 1e9),
     notes: [
-      'The values 1, 2, 3 and 4 are all in the array, so there is a run of 4. For 100 and for 200, neither the number before nor the number after is there, so each is a run of length 1.',
-      'Every value from 0 to 8 is in the array. That is a run of 9 values. The 0 appears twice but counts once.',
+      'The values 5, 6, 7 and 8 are all in the array, so there is a run of 4. The values 12 and 13 make a run of 2. For 20, neither 19 nor 21 is there, so it is a run of length 1.',
+      'Every value from 3 to 9 is in the array. That is a run of 7 values. The 3 and the 6 appear twice, but each counts once.',
       'The array is empty, so there is no run at all and the answer is 0.',
     ],
   },
-  ask: 'In an unsorted array, find the length of the longest run of numbers that follow each other, such as 1, 2, 3, 4. The numbers can be anywhere in the array. It must run in O(n) time.',
+  ask: 'In an unsorted array, find the length of the longest run of numbers that follow each other, such as 5, 6, 7, 8. The numbers can be anywhere in the array. It must run in O(n) time.',
   signals: ['Consecutive values, but O(n) is demanded, so sorting is not allowed.', 'You only need to ask "is this number present?" many times.'],
   hints: ['A set answers "is x present?" in one step. Which questions would you ask it to follow a run?', 'Counting a run from every number repeats work. From which single number of a run is it enough to count?', 'Put all numbers in a set. For each x whose x − 1 is not in the set, count upward while the next number is in the set. Keep the longest count.'],
   idea: 'The longest run cannot grow, so the number just below its first value is missing. That makes its first value a start, and counting only from starts must find it. Each value belongs to the walk of only one start. A value that is not a start is dropped after one lookup, so the total work is O(n).',
@@ -111,7 +111,7 @@ DSA.problem({
     limits: ['1 ≤ nums.length ≤ 10⁵', '−10⁴ ≤ nums[i] ≤ 10⁴', '1 ≤ k ≤ number of different values in nums', 'Only one set of k values is correct.'],
     fits: d => { const n = [...new Set(d.a)].map(x => d.a.filter(y => y === x).length).sort((p, q) => q - p); return d.a.length >= 1 && d.a.length <= 1e5 && d.a.every(v => Number.isInteger(v) && Math.abs(v) <= 1e4) && d.k >= 1 && d.k <= n.length && (d.k === n.length || n[d.k - 1] > n[d.k]); },
     notes: [
-      '1 appears 3 times, 2 appears 2 times and 3 appears once. The best two are 1 and 2.',
+      '8 appears 3 times, 3 appears 2 times and 5 appears once. The best two are 8 and 3.',
       '4 and 6 both appear 3 times, while 5 and 7 appear once. k is 2, so both 4 and 6 are in the answer.',
       'There is only one different value, and k is 1. So the answer is 5, returned in a list.',
     ],
@@ -158,7 +158,7 @@ DSA.problem({
   key: 'An array gives a fair random pick. A map tells where each value sits.',
   recap: ['Keep both: values in the array, and value to place in the map.', 'Insert: add the value at the end of the array and store its place.', 'Remove: copy the last value into the hole, update its place, then cut the end.', 'Random: pick any place of the array. There are no holes, so it is fair.'],
   cx: 'O(1) average time: each operation takes a few map steps and never shifts the array. O(n) space: each value stands in the array and in the map.',
-  traps: ['Deleting the removed value from the map before updating the last value. When both are the same value, the entry comes back as a stale index.', 'Using splice to remove from the middle. It shifts every later value, which is O(n).', 'Forgetting to update the moved value in the map. Its old index now points past the end.'],
+  traps: ['Deleting the removed value from the map before updating the last value. When both are the same value, the deleted entry comes back. A later insert of this value then returns false.', 'Using splice to remove from the middle. It shifts every later value, which is O(n).', 'Forgetting to update the moved value in the map. Its old index now points past the end.'],
   follow: 'With duplicates allowed (381), the map holds a set of indexes for each value.',
 });
 
@@ -320,7 +320,7 @@ DSA.problem({
   ask: 'In a square grid of numbers, count the pairs of one row and one column that hold the same values in the same order.',
   signals: ['Whole rows and columns are compared, not single cells.', 'Many rows can be equal, so each equal one must be counted.'],
   hints: ['Comparing every row with every column cell by cell is O(n³). What could you prepare from the rows first?', 'Turn each row into one value that equal rows share. Then a map can tell how many rows look like a given column.', 'Join each row into a string and count the strings in a map. Build the same string for each column and add the count stored for it.'],
-  idea: 'The commas show where each number ends, so a joined string keeps every value and its place. So a row and a column are equal exactly when their strings are equal. The map counts how many rows have each string. So one lookup per column adds all the rows that match it, with no cell by cell comparing.',
+  idea: 'The commas show where each number ends, so a joined string keeps every value and its place. A row and a column are therefore equal exactly when their strings are equal. The map counts how many rows have each string. So one lookup per column adds all the rows that match it, and no cells are compared one by one.',
   steps: ['Make a map from row key to how many rows have that key.', 'For each row, join its values with commas and add 1 for that key.', 'For each column, collect its values from top to bottom and join them the same way.', 'Add the map count for that key to the answer, or 0 if the key is missing.'],
   key: 'Turn every row into a text key and count it. Then look up every column.',
   recap: ['Make a key for each row: join its values with commas.', 'Count the keys in a map: equal rows share one key.', 'Make a key for each column: read it from top to bottom, joined the same way.', 'Add the count of that key: it says how many rows are equal to this column.'],

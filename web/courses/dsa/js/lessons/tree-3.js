@@ -221,7 +221,7 @@ DSA.lesson(230, {
     },
     {
       name: 'List in sorted order', cx: ['O(n)', 'O(n)'],
-      say: 'Go left first, then write down the node, then go right. This is an in-order walk, and the array comes out sorted.',
+      say: 'Go left first, then write down the node, then go right. This is an inorder walk, and the array comes out sorted.',
       code: ['function kthSmallest(root, k) {', '  const vals = [];', '  const walk = node => {', '    if (!node) return;', '    walk(node.left);', '    vals.push(node.val);', '    walk(node.right);', '  };', '  walk(root);', '  return vals[k - 1];', '}'],
       extra: 'No sorting any more. But for k = 1 it still visits all nodes and stores all values, and we need only one.',
       learn: 'Count the visits and stop at number k. For that we steer the walk ourselves, with a loop and a stack.',
@@ -294,7 +294,7 @@ DSA.lesson(530, {
     { ask: { q: 'A pair with a value between them always loses to a closer pair. Which pairs are left?', right: 'Neighbours in sorted order', wrong: ['Parents and their children', 'Nodes on the same level'] },
       note: 'Between two sorted neighbours stands nothing. So 6 values have only 5 pairs that can win, not 15. The smallest of these five differences is the answer.', panels: [A('all values, sorted', D6S, { cls: i => (i === 2 || i === 3 ? 'hit' : '') }), G('the difference to the next value', [[3, 5, 1, 4, 6].map(v => ({ v, c: v === 1 ? 'hit' : '' }))], { ch: ['1, 4', '4, 9', '9, 10', '10, 14', '14, 20'] })] },
     { ask: { q: 'We need the values in sorted order. In which order must we visit this tree?', right: 'Left part, node, right part', wrong: ['Node, left part, right part', 'Level by level'], show: [T('the search tree', D6)] },
-      note: 'Smaller values are on the left and larger ones on the right, at every node. So this order, called in-order, meets 1, 4, 9, 10, 14, 20. No array and no sorting are needed.', panels: [T('the number of each visit', D6, {}, { 1: '1st', 4: '2nd', 9: '3rd', 10: '4th', 14: '5th', 20: '6th' })] },
+      note: 'Smaller values are on the left and larger ones on the right, at every node. So this order, called inorder, meets 1, 4, 9, 10, 14, 20. No array and no sorting are needed.', panels: [T('the number of each visit', D6, {}, { 1: '1st', 4: '2nd', 9: '3rd', 10: '4th', 14: '5th', 20: '6th' })] },
     { ask: { q: 'The walk stands at 10. Which one value do we compare it with?', right: 'The one we visited just before', wrong: ['Its left child, 4', 'Its right child, 20'] },
       note: 'That value is 9. It stands two levels lower, but the walk comes straight from there. So one variable is enough: prev, the value of the last visit.', panels: [T('10 is compared with prev', D6, { ...paint('pre', 1, 4), 9: 'sel', 10: 'on' }, { 9: 'prev' }), vars('after this comparison', { prev: 9, best: 1 }, { prev: 'sel', best: 'hit' })] },
     { ask: { q: 'Go back to the very first visit, node 1. What do we compare it with?', right: 'With nothing, we only store it', wrong: ['With 0, the start value of prev', 'With 4, because that is its parent'] },
@@ -316,7 +316,7 @@ DSA.lesson(530, {
   },
   say: [
     'If a value lies between two others, those two are not the closest pair. So only neighbours in sorted order can win.',
-    'An in-order walk of a search tree meets the values in sorted order.',
+    'An inorder walk of a search tree meets the values in sorted order.',
     'So I keep the value of the last visit in prev, compare it with the current value, and keep the smallest difference.',
     'Each node is visited once: O(n) time. The space is the call stack, O(h).',
   ],
@@ -373,7 +373,7 @@ DSA.lesson(173, {
     ],
   },
   say: [
-    'The values must come in sorted order, so this is an in-order walk that pauses after each value.',
+    'The values must come in sorted order, so this is an inorder walk that pauses after each value.',
     'During a pause I keep only the nodes that still wait, on a stack. The smallest one is on top.',
     'next takes the top node. Then it goes to the right child and pushes the whole left path from there.',
     'One call can push many nodes. But each node is pushed once and popped once, so next is O(1) on average, and the space is O(h).',

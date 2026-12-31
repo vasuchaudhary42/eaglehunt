@@ -152,7 +152,7 @@ DSA.problem({
   recap: ['Node has a left child: find the rightmost node of the left part by going right as far as possible.', 'Hang the old right part there: nothing is lost.', 'Move the left part to the right: and make the left side empty.', 'Go one step right: and repeat until the end.'],
   cx: 'O(n) time: each link is walked at most twice, once by last and once by cur. O(1) extra space, because only links change.',
   traps: ['Setting cur.right = cur.left first. The old right part is lost, because nothing points at it any more.', 'Forgetting cur.left = null. The result still has left links and is not a list.', 'Hanging the right part under the left child itself, not under the rightmost node of the left part. If the left child has a right child, that part is overwritten and lost.'],
-  follow: 'The judge wants the tree changed in place and no return value; we return the root only to check it. A recursive version walks right, then left, then the node, and links each node to the one before. It uses O(h) stack.',
+  follow: 'LeetCode wants the tree changed in place and no return value. We return the root only to show the result. A recursive version walks right, then left, then the node, and links each node to the one before. It uses O(h) stack.',
   fn: 'flatten',
   code: [
     'function flatten(root) {',
@@ -448,7 +448,7 @@ DSA.problem({
   recap: ['Find the node: go left or right, as in a search.', 'One child or none: put that child in its place.', 'Two children: find the smallest value on the right side. It is the next larger one.', 'Copy it into the node: then delete it from the right side.'],
   cx: 'O(h) time: the walk only goes down, first to the key and then to the next larger value. O(h) space for the recursion, where h is the height of the tree.',
   traps: ['Calling the function without storing its result in left or right. The parent still points at the deleted node.', 'For two children, picking the right child itself as the new value. The next larger value is the leftmost node of the right part.', 'Copying the value but not deleting the old copy. The tree then holds that value twice.'],
-  follow: 'More than one tree is a correct answer; the judge accepts any valid one. You can also use the largest value of the left part. If they ask for no recursion, keep a parent pointer and relink by hand. A tree that is one chain of 10,000 nodes can overflow the call stack in plain Node; a stack of your own avoids that.',
+  follow: 'More than one tree is a correct answer, and LeetCode accepts any of them. You can also use the largest value of the left part. If they ask for no recursion, keep a parent pointer and relink by hand. A tree that is one chain of 10,000 nodes can overflow the call stack in plain Node; a stack of your own avoids that.',
   fn: 'deleteNode',
   code: [
     'function deleteNode(root, key) {',
@@ -544,7 +544,7 @@ DSA.problem({
   recap: ['Start at the root: compare the value with the node.', 'Value is smaller: go left. Value is larger: go right.', 'Found it: return this node. Empty place: it is not in the tree.'],
   cx: 'O(h) time: each step goes one level down in a tree of height h. O(1) space: only one pointer moves.',
   traps: ['Looping while node is not null, without a test for the value. The walk goes past the right node and always ends with null.', 'Saying O(log n) without a condition. That holds only for a balanced tree; a chain gives O(n).', 'Returning the value or true. The task wants the node itself, with its subtree.'],
-  follow: 'Insert (701) is the same walk. Go down until the next place is null and hang the new node there. The judge gets a node back; we print its subtree in level order to check it.',
+  follow: 'Insert (701) is the same walk. Go down until the next place is null and hang the new node there. You return the node itself. The examples show it with everything below it, level by level.',
   fn: 'searchBST',
   code: [
     'function searchBST(root, val) {',

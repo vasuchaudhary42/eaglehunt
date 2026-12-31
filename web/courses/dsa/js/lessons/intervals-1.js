@@ -134,10 +134,10 @@ DSA.lesson(435, {
 DSA.lesson(228, {
   hand: {
     ask: 'Write this list as ranges. Which list of texts is right?',
-    why: '3 and 6 are missing, so the list has three runs: 0 to 2, 4 to 5, and the 7 alone. One number alone is written without an arrow.',
+    why: '6 and 10 are missing, so the list has three runs: 3 to 5, 8 to 9, and the 12 alone. One number alone is written without an arrow.',
     wrong: [
-      [['0->2', '4->5', '7->7'], 'A range with one number is written as that number only, so the last text must be "7".'],
-      [['0->7'], 'This takes only the first and the last number. But 3 and 6 are not in the list, so the range must break there.'],
+      [['3->5', '8->9', '12->12'], 'A range with one number is written as that number only, so the last text must be "12".'],
+      [['3->12'], 'This takes only the first and the last number. But 6 and 10 are not in the list, so the range must break there.'],
     ],
   },
   ideas: [
@@ -145,23 +145,23 @@ DSA.lesson(228, {
       name: 'Write at each gap', cx: ['O(n)', 'O(1)'],
       say: 'Remember where the range started. Compare each number with the one before it. When there is a gap, write the finished range and start a new one.',
       code: ['function summaryRanges(nums) {', '  const out = [];', '  let start = nums[0];', '  for (let i = 1; i < nums.length; i++) {', '    const prev = nums[i - 1];', '    if (nums[i] !== prev + 1) {', '      out.push(start === prev ? `${start}` : `${start}->${prev}`);', '      start = nums[i];', '    }', '  }', '  return out;', '}'],
-      fails: { d: { nums: [0, 1, 2, 4, 5, 7] }, why: 'The range of the 7 starts at the last gap. No gap comes after it, so nothing ever writes it. The last range is always lost.' },
+      fails: { d: { nums: [3, 4, 5, 8, 9, 12] }, why: 'The range of the 12 starts at the last gap. No gap comes after it, so nothing ever writes it. The last range is always lost.' },
       learn: 'A range ends at a gap or at the end of the list. In both cases it must be written.',
     },
   ],
   best: { name: 'Look one step ahead', cx: ['O(n)', 'O(1)'] },
   see: () => {
-    const N = [0, 1, 2, 4, 5, 7];
+    const N = [3, 4, 5, 8, 9, 12];
     const pic = (label, start, i, out) => [A(label, N, { cls: x => (x >= start && x <= i ? 'sel' : x < start ? 'pre' : ''), ptrs: (start === i ? [] : [{ n: 'start', i: start, c: 'p2' }]).concat([{ n: 'i', i, c: 'p1' }]) }), L('out', out)];
     return [
-      { note: 'We do not look back for a gap. We stand on a number and look at the next one. i is on the first number of a range, and start keeps its value, 0. The next number is 1, and that is 0 + 1. So i may move.', panels: pic('start = 0, i = 0', 0, 0, []) },
-      { ask: { q: 'We compare the next number with nums[i] + 1. When would start + 1 be right as well?', right: 'Only for the first step of a range', wrong: ['Always, both are the same number', 'Only when the range starts at 0'] },
-        note: 'start stays 0, so start + 1 stays 1. But the numbers go up, and i goes with them. Each number is compared with its own neighbour. That is how i got to the 2.', panels: pic('start = 0, i = 2', 0, 2, []) },
-      { ask: { q: 'i is on the 2, and the next number is 4. What should we do before i moves again?', right: 'Write the range from start to nums[i]', wrong: ['Write the range from start to the next number', 'Set start to 2'] },
-        note: '4 is not 2 + 1, so i stays where it is. Now both ends are known: start is 0 and nums[i] is 2. We write "0->2".', panels: pic('the range is complete', 0, 2, ['0->2']) },
-      { note: 'Only now i steps over the gap. It lands on the 4, the first number of the next range, so start becomes 4. The 5 joins, then 7 is a gap. We write "4->5".', panels: pic('start = 4, i = 4', 3, 4, ['0->2', '4->5']) },
-      { ask: { q: 'i steps onto the 7, so start is 7. There is no next number. What happens?', right: 'The range ends here, write "7"', wrong: ['Nothing, we write only at a gap', 'The range ends here, write "7->7"'] },
-        note: 'The end of the list stops i in the same way as a gap, and the same line writes the range. No range can get lost. start and nums[i] are equal, so there is no arrow.', panels: pic('start = 7, i = 5', 5, 5, ['0->2', '4->5', '7']) },
+      { note: 'We do not look back for a gap. We stand on a number and look at the next one. i is on the first number of a range, and start keeps its value, 3. The next number is 4, and that is 3 + 1. So i may move.', panels: pic('start = 3, i = 0', 0, 0, []) },
+      { ask: { q: 'We compare the next number with nums[i] + 1. When would start + 1 be right as well?', right: 'Only for the first step of a range', wrong: ['Always, both are the same number', 'Only when the range starts at 1'] },
+        note: 'start stays 3, so start + 1 stays 4. But the numbers go up, and i goes with them. Each number is compared with its own neighbour. That is how i got to the 5.', panels: pic('start = 3, i = 2', 0, 2, []) },
+      { ask: { q: 'i is on the 5, and the next number is 8. What should we do before i moves again?', right: 'Write the range from start to nums[i]', wrong: ['Write the range from start to the next number', 'Set start to 5'] },
+        note: '8 is not 5 + 1, so i stays where it is. Now both ends are known: start is 3 and nums[i] is 5. We write "3->5".', panels: pic('the range is complete', 0, 2, ['3->5']) },
+      { note: 'Only now i steps over the gap. It lands on the 8, the first number of the next range, so start becomes 8. The 9 joins. The next number is 12, so there is a gap. We write "8->9".', panels: pic('start = 8, i = 4', 3, 4, ['3->5', '8->9']) },
+      { ask: { q: 'i steps onto the 12, so start is 12. There is no next number. What happens?', right: 'The range ends here, write "12"', wrong: ['Nothing, we write only at a gap', 'The range ends here, write "12->12"'] },
+        note: 'The end of the list stops i in the same way as a gap, and the same line writes the range. No range can get lost. start and nums[i] are equal, so there is no arrow.', panels: pic('start = 12, i = 5', 5, 5, ['3->5', '8->9', '12']) },
     ];
   },
   parts: [
@@ -174,9 +174,9 @@ DSA.lesson(228, {
   ],
   build: {
     gaps: [
-      { line: 5, q: 'What do we remember about the start of the range?', wrong: ['const start = i;'], why: ['This is the place, not the number. The second range would be written as "3->5", because the 4 stands at place 3.'] },
+      { line: 5, q: 'What do we remember about the start of the range?', wrong: ['const start = i;'], why: ['This is the place, not the number. The second range would be written as "3->9", because the 8 stands at place 3.'] },
       { line: 6, q: 'How long does the range grow?', wrong: ['while (i + 1 < nums.length && nums[i + 1] === start + 1) i++;', 'while (i + 1 < nums.length && nums[i + 1] > nums[i]) i++;'], why: ['start does not move, so a range could never hold more than two numbers.', 'The list is sorted, so the next number is always larger. The whole list would become one range.'] },
-      { line: 7, q: 'Which text do we write?', wrong: ['out.push(`${start}->${nums[i]}`);', 'out.push(start === nums[i] ? `${start}` : `${start}->${nums[i + 1]}`);'], why: ['A number that stands alone would be written as "7->7".', 'i is still on the last number of the range. nums[i + 1] is already behind the gap.'] },
+      { line: 7, q: 'Which text do we write?', wrong: ['out.push(`${start}->${nums[i]}`);', 'out.push(start === nums[i] ? `${start}` : `${start}->${nums[i + 1]}`);'], why: ['A number that stands alone would be written as "12->12".', 'i is still on the last number of the range. nums[i + 1] is already behind the gap.'] },
     ],
   },
   say: [

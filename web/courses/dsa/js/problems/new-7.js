@@ -181,9 +181,8 @@ DSA.problem({
   traps: [
     'Putting the loop over the stop k inside the loops over i and j. A pair is then finished before the parts of its route are known. Example 1 gives 0 and not 4.',
     'Writing near < fewest. In a tie the first city stays, but the task wants the greatest number. Example 1 gives 0 again.',
-    'Storing each road in one direction only. The rows are then too empty, and the counts are too small.',
+    'Storing each road in one direction only. The rows are then too empty, and the counts are too small. Example 3 gives 3 and not 2.',
     'Counting only direct roads. In example 1, the road from 0 to 3 is 7 long, but the route over 1 has the length 3.',
-    'Using the largest int as ∞ in Java or C++. ∞ plus a road then turns negative, and it looks like a very short way. Take a value like 10⁹.',
   ],
   follow: 'You can also run Dijkstra (743) once from every city. That is better when the graph is large and has few roads. Floyd–Warshall is shorter to write and fits small graphs, or graphs with many roads. It also allows negative lengths on one-way roads. If a cell on the diagonal falls below 0 at the end, there is a circle with a negative sum. Then some pairs have no shortest route.',
   fn: 'findTheCity',

@@ -170,7 +170,7 @@ DSA.lesson(1268, {
       learn: 'Each new letter only removes matches. So go on from the last ones, in a structure that keeps words with the same start together.',
     },
   ],
-  best: { name: 'Walk and collect', cx: ['O(all letters)', 'O(all letters)'], steps: n => 80 * n },
+  best: { name: 'Walk and collect', cx: ['O(all letters + typed × 3L)', 'O(all letters)'], steps: n => 80 * n },
   sizes: { of: 'products, and as many typed letters', n: [10, 100, 1000] },
   see: () => [
     { note: 'Our own example: the products "by", "bat", "bags", "bag" and "be", inserted in this order. Under a circle with "end", a product ends. This time that node stores the whole name in node.word. So we can read the name when we get there.', panels: [trie('trie of five products', P1268, {}, E1268)] },
@@ -204,7 +204,7 @@ DSA.lesson(1268, {
     'All products that start with the typed text are after one node of the trie. Each new letter moves me one step further.',
     'From that node I run a DFS. It saves the name on a node first and then visits the letters in order, so the names come in dictionary order.',
     'It stops after three names. If a letter is missing, this list and all later ones are empty.',
-    'Building the trie is O(all letters) in time and space. After that, each typed letter is one step and a short DFS.',
+    'Building the trie is O(all letters) in time and space. After that, each typed letter is one step and a DFS over at most three names.',
     'I would also mention a simpler way: sort once, and after each letter keep only the names that still fit. The trie is better when many words are searched.',
   ],
 });
@@ -367,7 +367,7 @@ DSA.lesson(421, {
     {
       name: 'Always use the largest', cx: ['O(n)', 'O(1)'],
       say: 'A large result needs a large number. So take the largest number of the array and try it with all others.',
-      code: ['function findMaximumXOR(nums) {', '  const big = Math.max(...nums);', '  let best = 0;', '  for (const y of nums) best = Math.max(best, big ^ y);', '  return best;', '}'],
+      code: ['function findMaximumXOR(nums) {', '  const big = nums.reduce((a, b) => Math.max(a, b));', '  let best = 0;', '  for (const y of nums) best = Math.max(best, big ^ y);', '  return best;', '}'],
       fails: { d: { nums: [6, 4, 3] }, why: 'In binary the numbers are 110, 100 and 011. The largest gives 6 XOR 3 = 101, which is 5. But 4 XOR 3 = 111, which is 7. The 6 has the same middle bit as the 3.' },
       learn: 'The size of the numbers does not decide. It matters in which bits they differ.',
     },

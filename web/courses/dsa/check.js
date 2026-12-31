@@ -34,7 +34,8 @@ function loadLibrary() {
   const math = Object.create(Math); math.random = rnd;
   const ctx = vm.createContext({ console, Math: math, JSON });
   // Same files, same order, as index.html loads them. Top-level names are shared, as in a browser.
-  for (const f of ['js/data.js', 'js/engine.js', 'js/algos.js', 'js/examples.js']) vm.runInContext(fs.readFileSync(path.join(ROOT, f), 'utf8'), ctx, { filename: f, timeout: 30000 });
+  const topics = fs.readdirSync(path.join(ROOT, 'js/topics')).filter(f => f.endsWith('.js') && (!process.argv.includes('--file') || f === path.basename(arg('file')))).map(f => 'js/topics/' + f);
+  for (const f of ['js/data.js', 'js/engine.js', 'js/algos.js', 'js/examples.js', ...topics]) vm.runInContext(fs.readFileSync(path.join(ROOT, f), 'utf8'), ctx, { filename: f, timeout: 30000 });
   vm.runInContext('globalThis.__X = XALG; globalThis.__TPL = TPL; globalThis.__rPanel = rPanel; globalThis.__BANK = BANK; globalThis.__DSA = DSA;', ctx);
   // Templates may use the shared Heap class.
   vm.runInContext(ctx.__TPL.Heap.code + '\n;globalThis.Heap = Heap;', ctx);
@@ -351,6 +352,55 @@ function famousIssues(ctx, rPanel, all) {
   console.log(`${list.length} famous algorithms checked, ${own} with their own code.`);
   return out;
 }
+// Topic pages (js/topics/<id>.js, section 3g of the skill).
+const HARD = /\b(monotone|predicate|oracle|dominance|enumerat\w+|contiguous|traverse[sd]?|henceforth)\b/i, PERSON = /\b(he|she|his|her|him|himself|herself)\b/i;
+function topicIssues(t, ctx, rPanel) {
+  const out = [], say = (l, x, max) => { textIssues(l, x, max).forEach(y => out.push(y)); if (typeof x === 'string') { if (HARD.test(x)) out.push(`${l} uses the hard word "${x.match(HARD)[0]}"`); if (PERSON.test(x)) out.push(`${l}: write "they" for a person`); } };
+  if (!Array.isArray(t.strat)) return ['the file js/topics/' + t.id + '.js is missing or does not call DSA.topic'];
+  const strat = vm.runInContext('STRAT', ctx), mine = ctx.__BANK.filter(b => strat[b.num][0] === t.id), nums = new Set(mine.map(b => b.num)), XA = ctx.__X, TPL = ctx.__TPL;
+  say('sum', t.sum, 60);
+  if (!Array.isArray(t.sig) || t.sig.length < 3 || t.sig.length > 6) out.push('sig: 3 to 6 signals'); else t.sig.forEach((x, i) => say(`sig[${i}]`, x, 22));
+  if (!Array.isArray(t.traps) || t.traps.length < 1 || t.traps.length > 6) out.push('traps: 1 to 6 notes'); else t.traps.forEach((x, i) => say(`traps[${i}]`, x, 40));
+  // cards
+  t.strat.forEach((c, i) => {
+    const at = `strat[${i}] (${c.n})`;
+    say(at + ' cue', c.cue, 12);
+    for (const k of ['n', 'when', 'idea', 'ex', 'cx', 'trap']) say(`${at} ${k}`, k === 'ex' ? String(c[k] || '').replace(/[.:;]\s/g, '. ') : c[k], 70);
+    if (!Array.isArray(c.steps) || c.steps.length < 3 || c.steps.length > 6) out.push(`${at}: 3 to 6 steps`); else c.steps.forEach((x, n) => say(`${at} step ${n + 1}`, x.replace(/[.:;]\s/g, '. '), 60));
+    if (c.tpl && !TPL[c.tpl]) out.push(`${at}: no template ${c.tpl}`);
+    if (c.anim && !XA.some(a => a.id === c.anim)) out.push(`${at}: no animation ${c.anim}`);
+  });
+  // learning order and core
+  const seen = []; let later = false;
+  for (const g of t.groups || []) { if (!g.n || !Array.isArray(g.s) || !g.s.length) out.push('a group needs n and s'); else seen.push(...g.s); if (g.hint) say(`group ${g.n} hint`, g.hint, 12); if (later && !g.later) out.push(`group ${g.n}: a group with later: true comes last`); later = later || !!g.later; }
+  if (seen.slice().sort((a, b) => a - b).join() !== t.strat.map((_, i) => i).join()) out.push('groups must name every strategy exactly once');
+  const core = new Set(t.core), late = new Set((t.groups || []).filter(g => g.later).flatMap(g => g.s));
+  for (const n of core) if (!nums.has(n)) out.push(`core: ${n} is not a problem of this topic`);
+  for (const b of mine) if (b.lists.length >= 2 && !core.has(b.num)) out.push(`core: ${b.num} is on ${b.lists.length} lists, so it must be core`);
+  t.strat.forEach((c, i) => { const ps = mine.filter(b => strat[b.num][1] === i); if (ps.length && !late.has(i) && !ps.some(b => core.has(b.num))) out.push(`core: strategy ${i} (${c.n}) has no core problem`); });
+  // the idea
+  if (!Array.isArray(t.idea) || t.idea.length < 3 || t.idea.length > 6) out.push('idea: 3 to 6 parts');
+  let pics = 0, total = 0;
+  (t.idea || []).forEach((b, i) => {
+    const at = `idea[${i}]`; say(`${at}.h`, b.h, 9); (b.p || []).forEach((x, k) => { say(`${at}.p[${k}]`, x, 50); total += words(x); }); if (b.keep) say(`${at}.keep`, b.keep, 26);
+    if (!(b.p || b.see || b.table || b.code)) out.push(`${at} is empty`); if ((b.p || []).length > 3) out.push(`${at}: at most 3 paragraphs`);
+    if (b.see) { let l = []; try { l = b.see(); } catch (e) { out.push(`${at}.see throws: ${e.message}`); } pics++; if (l.length < 3 || l.length > 9) out.push(`${at}.see: 3 to 9 pictures`); l.forEach((f, k) => { say(`${at}.see[${k}]`, f.note, 45); for (const p of f.panels || []) { let h = ''; try { h = rPanel(p); } catch (e) { out.push(`${at}.see[${k}] cannot be drawn: ${e.message}`); } if (/undefined|NaN/.test(h)) out.push(`${at}.see[${k}] shows undefined or NaN`); } if (!(f.panels || []).length) out.push(`${at}.see[${k}] has no picture`); }); }
+    if (b.table) { if (b.table.length < 3 || b.table.length > 9 || b.table.some(r => r.length !== b.table[0].length)) out.push(`${at}.table: 2 to 8 rows of the same width`); b.table.flat().forEach(x => { if (x === '') return; say(`${at}.table`, x, 22); total += words(x); }); }
+    if (b.code) { const c = b.code; if (c.lines.length > 18 || c.lines.some(x => x.length > 84)) out.push(`${at}.code: at most 18 lines of 84 characters`); if ((c.tests || []).length < 3) out.push(`${at}.code: 3 or more tests`);
+      try { const f = vm.runInContext(`(() => { ${c.lines.join('\n')}\n; return ${c.fn}; })()`, ctx, { timeout: 2000 }); for (const [args, want] of c.tests || []) { ctx.__job = () => f(...clone(args)); const got = vm.runInContext('__job()', ctx, { timeout: 1000 }); if (JSON.stringify(got) !== JSON.stringify(want)) out.push(`${at}.code gives ${JSON.stringify(got)} for ${JSON.stringify(args)}, not ${JSON.stringify(want)}`); } } catch (e) { out.push(`${at}.code: ${e.message}`); } }
+  });
+  if (!pics) out.push('idea: at least one part with pictures (see)'); if (total > 460) out.push(`idea: ${total} words, at most 460`);
+  // chooser
+  const TP = vm.runInContext('TOPICS', ctx), hit = new Set();
+  const tree = (w, own) => { for (const [k, nd] of Object.entries(w)) { say(`which.${k}`, nd.q, 22); if (nd.o.length < 2 || nd.o.length > 8 + (own ? 0 : 3)) out.push(`which.${k}: 2 to 8 answers`); for (const [x, to] of nd.o) { say(`which.${k} answer`, x, 18); if (typeof to === 'string') { if (!w[to]) out.push(`which.${k} leads to "${to}", which is not there`); continue; } if (to.why) say(`which.${k} why`, to.why, 30); if (to.t) { const tt = TP.find(y => y.id === to.t); if (!tt || (to.s !== undefined && tt.strat && !tt.strat[to.s])) out.push(`which.${k}: no such topic or strategy`); } else if (to.alt) say(`which.${k} alt`, to.alt, 12); else if (own && !t.strat[to.s]) out.push(`which.${k}: no strategy ${to.s}`); else hit.add(to.s); } } };
+  if (t.id !== 'found') { if (!t.which || !t.which.start) out.push('which: a tree with a start is needed'); else { tree(t.which, true); t.strat.forEach((c, i) => { if (!late.has(i) && !hit.has(i)) out.push(`which: no answer leads to strategy ${i} (${c.n})`); }); } }
+  if (t.id === 'arrays') tree(vm.runInContext('WHICH', ctx), false);
+  // quiz
+  if (!Array.isArray(t.quiz) || t.quiz.length < 6 || t.quiz.length > 10) out.push('quiz: 6 to 10 questions');
+  let long = 0; (t.quiz || []).forEach((q, i) => { const at = `quiz[${i}]`; say(at + '.q', q.q, 40); say(at + '.e', q.e, 50); const o = [q.right, ...(q.wrong || [])]; if (o.length !== 4 || new Set(o).size !== 4) out.push(`${at}: one right and three different wrong answers`); o.forEach(x => say(at + ' option', String(x), 16)); if (o.slice(1).every(x => String(x).length < String(q.right).length)) long++; if (q.code && q.code.some(x => x.length > 84)) out.push(`${at}.code: lines of at most 84 characters`); });
+  if (long > (t.quiz || []).length / 2) out.push(`quiz: the right answer is the longest one in ${long} questions, so it can be guessed`);
+  return out;
+}
 function main() {
   const only = process.argv.includes('--file') ? [path.basename(arg('file'))] : null;
   const { algos, T, rPanel, ctx } = loadLibrary();
@@ -392,7 +442,12 @@ function main() {
   if (!only) for (const n of Object.keys(where)) if (!have[n]) { bad++; console.log(`FAIL js/lessons/index.js lists problem ${n}, but ${where[n]}.js has no lesson for it`); }
   console.log(`${lc} full lessons checked.`);
   if (!only || only.includes('famous.js')) { const is = famousIssues(ctx, rPanel, !only); is.forEach(x => { bad++; console.log('FAIL famous ' + x); }); }
+  let tc = 0;
+  for (const t of vm.runInContext('TOPICS', ctx)) { if (only && !only.includes(t.id + '.js')) continue; tc++; const is = topicIssues(t, ctx, rPanel); if (is.length) { bad++; console.log(`FAIL topic ${t.id}`); is.slice(0, only ? 60 : 6).forEach(x => console.log('     ' + x)); if (!only && is.length > 6) console.log(`     and ${is.length - 6} more`); } }
+  if (!only || tc) console.log(`${tc} topic pages checked.`);
   const strat = vm.runInContext('STRAT', ctx);
+  for (const b of ctx.__BANK) if (!strat[b.num] || strat[b.num][0] !== b.topic) { bad++; console.log(`FAIL problem ${b.num}: its topic in BANK and in STRAT differ`); }
+  if (new Set(ctx.__BANK.map(b => b.no)).size !== ctx.__BANK.length) { bad++; console.log('FAIL BANK: a serial number (no) is missing or used twice'); }
   const missing = ctx.__BANK.filter(b => !probs[b.num]), noStrat = ctx.__BANK.filter(b => !strat[b.num]);
   if (!only) {
     console.log(`\n${algos.length} animations, ${Object.keys(T).length} templates, ${runs} runs, seed ${SEED}.`);

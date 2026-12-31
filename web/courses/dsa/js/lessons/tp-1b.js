@@ -196,7 +196,7 @@ DSA.lesson(15, {
 });
 
 // 11: the walls, and what one wall holds with every partner that is still in play.
-const H = [1, 8, 6, 2, 5, 4, 8, 3, 7];
+const H = [2, 8, 4, 3, 5, 8, 1, 7];
 const walls = (label, l, r, out = []) => B(label, H, { cls: i => (out.includes(i) ? 'out' : i === l || i === r ? 'on' : ''), ptrs: two(l, r) });
 const holds = (w, partners, top) => G(`water of the wall at index ${w} with the wall at each other index`, [partners.map(p => ({ v: Math.min(H[w], H[p]) * Math.abs(w - p), c: p === top ? 'hit' : 'pre' }))], { rh: ['water'], ch: partners.map(String) });
 
@@ -204,10 +204,10 @@ DSA.lesson(11, {
   pic: d => [B('the walls from the side', d.height)],
   hand: {
     ask: 'Choose two walls. What is the most water they can hold?',
-    why: 'The walls 8 (index 1) and 7 (index 8) are 7 apart. The water reaches the top of the 7, so they hold 7 × 7 = 49.',
+    why: 'The walls 8 (index 1) and 7 (index 7) are 6 apart. The water reaches the top of the 7, so they hold 7 × 6 = 42.',
     wrong: [
-      [40, 'These are the two highest walls, 8 and 8. But they are only 5 apart, so they hold 8 × 5 = 40.'],
-      [56, 'This is 8 × 7, with the water at the higher wall. But the water runs over the lower one, so the level is 7.'],
+      [32, 'These are the two highest walls, 8 and 8. But they are only 4 apart, so they hold 8 × 4 = 32.'],
+      [48, 'This is 8 × 6, with the water at the higher wall. But the water runs over the lower one, so the level is 7.'],
     ],
   },
   ideas: [
@@ -222,14 +222,14 @@ DSA.lesson(11, {
   best: { name: 'Two pointers', cx: ['O(n)', 'O(1)'], steps: n => n },
   sizes: { of: 'walls', n: [10, 1000, 100000] },
   see: () => [
-    { ask: { q: 'The outer walls are 1 and 7, and they hold 1 × 8 = 8. Keep the wall 1 and take any other partner. Can that pair hold more?', right: 'No, it always holds less', wrong: ['Yes, if the partner is an 8', 'Never more, but some hold 8 too'], show: [walls('the widest pair', 0, 8)] },
-      note: 'The water can never stand higher than the wall 1, and each other partner is closer. So the best pair of this wall is already counted. The wall is finished.', panels: [walls('wall 1 is out', 1, 8, [0]), holds(0, [1, 2, 3, 4, 5, 6, 7, 8], 8)] },
-    { ask: { q: 'Now the walls are 8 and 7: 7 × 7 = 49. Suppose we drop the higher wall, the 8. Whatever wall comes next, what is the most that pair can hold?', right: '42, which is 7 × 6', wrong: ['48, which is 8 × 6', 'More than 49, if a high wall comes'] },
-      note: 'The 7 stays, so the level is 7 at most, and the width is now 6. No wall can change that. Here the next wall is 6, and the pair holds only 36. This was the wrong move.', panels: [walls('the wrong move: 6 × 6 = 36', 2, 8, [0])] },
-    { ask: { q: 'We go back to 8 and 7. Which wall is finished?', right: 'The 7', wrong: ['The 8', 'Neither, this pair is the best so far'], show: [walls('back to 7 × 7 = 49', 1, 8, [0])] },
-      note: 'The 7 is the lower wall, and the 8 was its farthest partner. All its other pairs are worse. We keep the 49 in best and let the wall go.', panels: [walls('wall 7 is out', 1, 7, [0, 8]), holds(8, [1, 2, 3, 4, 5, 6, 7], 1)] },
-    { ask: { q: 'The 3 goes out in the same way. Now both walls are 8 high and hold 8 × 5 = 40. Which one may we drop?', right: 'Either one', wrong: ['Neither, both are high', 'Only the left one'], show: [walls('two equal walls', 1, 6, [0, 7, 8])] },
-      note: 'Each of them has just met its farthest partner, and the level cannot rise above 8. So both are finished, and it does not matter which one goes first. The code drops the right one.', panels: [walls('the right 8 is out', 1, 5, [0, 6, 7, 8])] },
+    { ask: { q: 'The outer walls are 2 and 7, and they hold 2 × 7 = 14. Keep the wall 2 and take any other partner. Can that pair hold more?', right: 'No, it always holds less', wrong: ['Yes, if the partner is an 8', 'Never more, but some hold 14 too'], show: [walls('the widest pair', 0, 7)] },
+      note: 'The water can never stand higher than the wall 2, and each other partner is closer. So the best pair of this wall is already counted. The wall is finished.', panels: [walls('wall 2 is out', 1, 7, [0]), holds(0, [1, 2, 3, 4, 5, 6, 7], 7)] },
+    { ask: { q: 'Now the walls are 8 and 7: 7 × 6 = 42. Suppose we drop the higher wall, the 8. Whatever wall comes next, what is the most that pair can hold?', right: '35, which is 7 × 5', wrong: ['40, which is 8 × 5', 'More than 42, if a high wall comes'] },
+      note: 'The 7 stays, so the level is 7 at most, and the width is now 5. No wall can change that. Here the next wall is 4, and the pair holds only 20. This was the wrong move.', panels: [walls('the wrong move: 4 × 5 = 20', 2, 7, [0])] },
+    { ask: { q: 'We go back to 8 and 7. Which wall is finished?', right: 'The 7', wrong: ['The 8', 'Neither, this pair is the best so far'], show: [walls('back to 7 × 6 = 42', 1, 7, [0])] },
+      note: 'The 7 is the lower wall, and the 8 was its farthest partner. All its other pairs are worse. We keep the 42 in best and let the wall go.', panels: [walls('wall 7 is out', 1, 6, [0, 7]), holds(7, [1, 2, 3, 4, 5, 6], 1)] },
+    { ask: { q: 'The 1 goes out in the same way. Now both walls are 8 high and hold 8 × 4 = 32. Which one may we drop?', right: 'Either one', wrong: ['Neither, both are high', 'Only the left one'], show: [walls('two equal walls', 1, 5, [0, 6, 7])] },
+      note: 'Each of them has just met its farthest partner, and the level cannot rise above 8. So both are finished, and it does not matter which one goes first. The code drops the right one.', panels: [walls('the right 8 is out', 1, 4, [0, 5, 6, 7])] },
   ],
   parts: [
     { name: 'Set up', lines: [2, 2], what: 'One pointer at each end, and no water yet.', why: 'This is the widest pair. From here the width can only shrink.' },
@@ -240,7 +240,7 @@ DSA.lesson(11, {
   build: {
     gaps: [
       { line: 2, q: 'Where do the pointers start?', wrong: ['let l = 0, r = 1, best = 0;'], why: ['We must begin with the widest pair. Only then is the partner of a wall the farthest one.'] },
-      { line: 4, q: 'How much water does this pair hold?', wrong: ['const area = Math.max(height[l], height[r]) * (r - l);', 'const area = Math.min(height[l], height[r]) * (r - l + 1);'], why: ['The water runs over the lower wall, so the lower wall sets the level.', 'The width is the distance between the walls. Walls at 1 and 8 are 7 apart, not 8.'] },
+      { line: 4, q: 'How much water does this pair hold?', wrong: ['const area = Math.max(height[l], height[r]) * (r - l);', 'const area = Math.min(height[l], height[r]) * (r - l + 1);'], why: ['The water runs over the lower wall, so the lower wall sets the level.', 'The width is the distance between the walls. Walls at index 1 and index 7 are 6 apart, not 7.'] },
       { line: 6, q: 'When does the left wall go?', wrong: ['if (height[l] > height[r]) l++;', 'if (height[l] < height[l + 1]) l++;'], why: ['This drops the higher wall. The lower one stays and still holds the level down.', 'The neighbour does not matter. Compare the two walls that hold the water.'] },
     ],
   },

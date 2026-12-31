@@ -141,16 +141,16 @@ const runs = (left, right, i, j) => [
 const target = (label, a, k) => A(label, a, { cls: x => (x < k ? 'hit' : ''), ptrs: k < a.length ? [at('k', k, 'p3')] : [] });
 // One row of the whole array, coloured in runs of length w.
 const inRuns = (name, a, w) => [name, a, Object.fromEntries(a.map((_, i) => [i, Math.floor(i / w) % 2 ? 'r2' : 'sel']))];
-const S0 = [38, 27, 43, 3, 9, 82, 10], S1 = [27, 38, 3, 43, 9, 82, 10], S2 = [3, 27, 38, 43, 9, 10, 82], S4 = [3, 9, 10, 27, 38, 43, 82];
+const S0 = [36, 21, 50, 4, 75, 8, 13], S1 = [21, 36, 4, 50, 8, 75, 13], S2 = [4, 21, 36, 50, 8, 13, 75], S4 = [4, 8, 13, 21, 36, 50, 75];
 
 DSA.lesson(912, {
   call: (f, d) => f(d.a),
   hand: {
     ask: 'Sort these numbers from small to large. Which output is right?',
-    why: 'The values are compared as numbers: 3, 9, 10, 27, 38, 43, 82. All seven are there.',
+    why: 'The values are compared as numbers: 4, 8, 13, 21, 36, 50, 75. All seven are there.',
     wrong: [
-      [[10, 27, 3, 38, 43, 82, 9], 'This is text order: "10" comes before "3" because 1 comes before 3. JavaScript does this when you call sort without a comparator.'],
-      [[82, 43, 38, 27, 10, 9, 3], 'This order goes from large to small. The task asks for the smallest value first.'],
+      [[13, 21, 36, 4, 50, 75, 8], 'This is text order: "13" comes before "4" because 1 comes before 4. JavaScript does this when you call sort without a comparator.'],
+      [[75, 50, 36, 21, 13, 8, 4], 'This order goes from large to small. The task asks for the smallest value first.'],
     ],
   },
   ideas: [
@@ -172,17 +172,17 @@ DSA.lesson(912, {
   best: { name: 'Merge sort', cx: ['O(n log n)', 'O(n)'], steps: n => n * Math.ceil(Math.log2(n)) },
   sizes: { of: 'values', n: [10, 1000, 50000] },
   see: () => [
-    { ask: { q: 'A run is a part that is already sorted. Here are two runs. Where can the smallest of all four values stand?', right: 'At the front of L or of R', wrong: ['Anywhere, so we compare all four', 'Always at the front of L'], show: [A('L', [27, 38], { cls: () => 'sel' }), A('R', [3, 43], { cls: () => 'r2' })] },
-      note: 'In a run nothing is smaller than its front. So we compare only the two fronts, at i and j. The smaller one, 3, goes to place k. One comparison settles one place for good.', panels: [...runs([27, 38], [3, 43], 0, 0), target('a, still with the old values', [27, 38, 3, 43], 0)] },
-    { ask: { q: 'We write the 3 to a[0], where 27 stands. What happens to the 27?', right: 'It is written over, but L still has it', wrong: ['It is lost, so we should swap 27 and 3', 'It moves one place to the right in a'] },
-      note: 'This is why L and R are copies. We may write over a, because we read only from L and R. Now j moves to the 43 and k to the next place.', panels: [...runs([27, 38], [3, 43], 0, 1), target('a after one step', [3, 38, 3, 43], 1)] },
-    { note: 'Now 27 is smaller than 43, and then 38 is too. L is used up. R still holds the 43.', panels: [...runs([27, 38], [3, 43], 2, 1), target('three places are settled', [3, 27, 38, 43], 3)] },
-    { ask: { q: 'With what must we still compare the 43?', right: 'With nothing', wrong: ['With the last value we wrote, 38', 'With the first value of the next run'] },
-      note: 'When one run is used up, the rest of the other run is sorted and not smaller than anything written. So copy it. Each value was written once, so joining two runs costs as many steps as they have values.', panels: [...runs([27, 38], [3, 43], 2, 2), target('one sorted run of four', [3, 27, 38, 43], 4)] },
+    { ask: { q: 'A run is a part that is already sorted. Here are two runs. Where can the smallest of all four values stand?', right: 'At the front of L or of R', wrong: ['Anywhere, so we compare all four', 'Always at the front of L'], show: [A('L', [21, 36], { cls: () => 'sel' }), A('R', [4, 50], { cls: () => 'r2' })] },
+      note: 'In a run nothing is smaller than its front. So we compare only the two fronts, at i and j. The smaller one, 4, goes to place k. One comparison settles one place for good.', panels: [...runs([21, 36], [4, 50], 0, 0), target('a, still with the old values', [21, 36, 4, 50], 0)] },
+    { ask: { q: 'We write the 4 to a[0], where 21 stands. What happens to the 21?', right: 'It is written over, but L still has it', wrong: ['It is lost, so we should swap 21 and 4', 'It moves one place to the right in a'] },
+      note: 'This is why L and R are copies. We may write over a, because we read only from L and R. Now j moves to the 50 and k to the next place.', panels: [...runs([21, 36], [4, 50], 0, 1), target('a after one step', [4, 36, 4, 50], 1)] },
+    { note: 'Now 21 is smaller than 50, and then 36 is too. L is used up. R still holds the 50.', panels: [...runs([21, 36], [4, 50], 2, 1), target('three places are settled', [4, 21, 36, 50], 3)] },
+    { ask: { q: 'With what must we still compare the 50?', right: 'With nothing', wrong: ['With the last value we wrote, 36', 'With the first value of the next run'] },
+      note: 'When one run is used up, the rest of the other run is sorted and not smaller than anything written. So copy it. Each value was written once, so joining two runs costs as many steps as they have values.', panels: [...runs([21, 36], [4, 50], 2, 2), target('one sorted run of four', [4, 21, 36, 50], 4)] },
     { ask: { q: 'We can join sorted runs. But the array is in any order. How long is a run that we can always count on at the start?', right: 'One value', wrong: ['Two values', 'Half of the array'], show: [A('the array at the start', S0)] },
-      note: 'One value alone is always sorted. So begin with runs of length w = 1 and join neighbours. Now every run has length 2. The 10 has no partner and waits.', panels: [table('each colour block is one run', span(0, 7), [inRuns('start', S0, 1), inRuns('after w = 1', S1, 2)])] },
-    { ask: { q: 'Now w = 2. The run 9, 82 begins at lo = 4, its partner at mid = 6. Would the partner end just before index lo + 2 × w = 8?', right: 'No, the array ends before that', wrong: ['Yes, all runs have two values now', 'No, it ends just before lo + w = 6'] },
-      note: 'A full partner would fill places 6 and 7, but there is no place 7. So the last run may be shorter. The code calls the first place after the partner hi, and cuts it at the array length: hi = 7.', panels: [table('9, 82 is joined with the short run 10', span(0, 7), [inRuns('after w = 1', S1, 2), inRuns('after w = 2', S2, 4)])] },
+      note: 'One value alone is always sorted. So begin with runs of length w = 1 and join neighbours. Now every run has length 2. The 13 has no partner and waits.', panels: [table('each colour block is one run', span(0, 7), [inRuns('start', S0, 1), inRuns('after w = 1', S1, 2)])] },
+    { ask: { q: 'Now w = 2. The run 8, 75 begins at lo = 4, its partner at mid = 6. Would the partner end just before index lo + 2 × w = 8?', right: 'No, the array ends before that', wrong: ['Yes, all runs have two values now', 'No, it ends just before lo + w = 6'] },
+      note: 'A full partner would fill places 6 and 7, but there is no place 7. So the last run may be shorter. The code calls the first place after the partner hi, and cuts it at the array length: hi = 7.', panels: [table('8, 75 is joined with the short run 13', span(0, 7), [inRuns('after w = 1', S1, 2), inRuns('after w = 2', S2, 4)])] },
     { ask: { q: 'After each pass, the runs are twice as long. About how many passes do 50,000 values need?', right: '16', wrong: ['220', '25,000'] },
       note: '1 doubled 16 times is 65,536, so one run then covers everything. Each pass writes each value at most once. That is n log n steps, and the values cannot change it: a sorted array takes the same passes.', panels: [table('seven values need three passes', span(0, 7), [inRuns('start', S0, 1), inRuns('after w = 1', S1, 2), inRuns('after w = 2', S2, 4), inRuns('after w = 4', S4, 8)])] },
   ],

@@ -88,7 +88,7 @@ DSA.lesson(1137, {
   ideas: [
     {
       name: 'Keep the whole list', cx: ['O(n)', 'O(n)'],
-      say: 'As in Climbing Stairs, store each answer once and go from small to large. t[i] is the number at position i. The first three are given.',
+      say: 'Store each answer once and go from small to large. t[i] is the number at position i. The first three are given.',
       code: ['function tribonacci(n) {', '  const t = [0, 1, 1];', '  for (let i = 3; i <= n; i++) {', '    t[i] = t[i - 1] + t[i - 2] + t[i - 3];', '  }', '  return t[n];', '}'],
       extra: 'It is right and fast. But at the end it holds n + 1 numbers, and only one of them is asked for.',
       learn: 'The rule reads three numbers back, so keep only three numbers.',
@@ -120,7 +120,7 @@ DSA.lesson(1137, {
     gaps: [
       { line: 4, q: 'Which three numbers do we start with?', wrong: ['let a = 1, b = 1, c = 1;', 'let a = 1, b = 1, c = 2;'], why: ['The number at position 0 is 0. With 1 in its place, position 3 becomes 3 and not 2.', 'These are the numbers at positions 1, 2 and 3. The loop also begins at 3, so every answer is one position ahead.'] },
       { line: 5, q: 'Which positions does the loop fill?', wrong: ['for (let i = 3; i < n; i++) {', 'for (let i = 0; i < n; i++) {'], why: ['The loop stops before position n. c still holds the number at position n − 1.', 'This makes n rounds. But position 2 is already in c, so only n − 2 rounds are needed.'] },
-      { line: 6, q: 'What happens in one round?', wrong: ['[a, b, c] = [b, c, b + c];', '[a, b, c] = [a + b + c, a, b];'], why: ['This adds two numbers, as in Climbing Stairs. The oldest one, a, is left out.', 'This shifts the wrong way. The newest number goes into a, and the old c is lost.'] },
+      { line: 6, q: 'What happens in one round?', wrong: ['[a, b, c] = [b, c, b + c];', '[a, b, c] = [a + b + c, a, b];'], why: ['This adds only two numbers. The oldest one, a, is left out.', 'This shifts the wrong way. The newest number goes into a, and the old c is lost.'] },
     ],
   },
   say: [
@@ -181,7 +181,7 @@ DSA.lesson(198, {
   ],
   build: {
     gaps: [
-      { line: 4, q: 'How do take and skip change at a house with x?', wrong: ['[take, skip] = [skip + x, take];', '[take, skip] = [Math.max(take, skip) + x, Math.max(take, skip)];'], why: ['This forces us to rob the house before each house we leave. Two empty houses in a row are then impossible, and 9, 1, 1, 9 gives 10.', 'The larger number may be take, where the house before is robbed. Then two neighbours are robbed.'] },
+      { line: 4, q: 'How do take and skip change at a house with x?', wrong: ['[take, skip] = [skip + x, take];', '[take, skip] = [Math.max(take, skip) + x, Math.max(take, skip)];'], why: ['This forces us to rob the house before each house we leave. Leaving two houses in a row is then impossible, and 9, 1, 1, 9 gives 10.', 'The larger number may be take, where the house before is robbed. Then two neighbours are robbed.'] },
       { line: 6, q: 'Which total is the answer?', wrong: ['return take;', 'return take + skip;'], why: ['take always contains the last house. When the house before it is much richer, leaving the last one is better.', 'These are two different plans for the same houses. You can follow only one of them.'] },
     ],
   },
@@ -382,11 +382,11 @@ DSA.lesson(983, {
   ],
 });
 
-// 790: boards as small grids. A board is two texts, top and bottom; each letter is one piece, '.' is an empty square,
-// '?' is the part that is still to count, ' ' is no square.
-const TONE = { A: 'sel', B: 'r2', C: 'hit', D: 'pre', '?': 'out', ' ': 'none' };
-const tiles = (label, board) => G(label, board.map(row => [...row].map(v => ({ v: v === '.' || v === ' ' ? '' : v, c: TONE[v] || '' }))));
-const two790 = (label, full, half, cls) => table(label, upTo(4), [full, half], cls, ['full', 'half']);
+// 790: boards as small grids. A board is two texts, top and bottom; each letter is one piece,
+// '?' is the part that is still to cover, ' ' is no square.
+const TONE = { A: 'sel', B: 'r2', C: 'hit', '?': 'out', ' ': 'none' };
+const tiles = (label, board) => G(label, board.map(row => [...row].map(v => ({ v: v === ' ' ? '' : v, c: TONE[v] || '' }))));
+const two790 = (label, full, half, cls) => table(label, upTo(full.length - 1), [full, half], cls, ['full', 'half']);
 DSA.lesson(790, {
   hand: {
     preset: 1,
@@ -402,51 +402,52 @@ DSA.lesson(790, {
       name: 'Dominoes only', cx: ['O(n)', 'O(n)'],
       say: 'dp[i] counts the coverings of i columns. The end is one upright domino or two flat ones. So look back one column or two, as in Climbing Stairs.',
       code: ['function numTilings(n) {', '  const MOD = 1e9 + 7, dp = [1, 1];', '  for (let i = 2; i <= n; i++) {', '    dp[i] = (dp[i - 1] + dp[i - 2]) % MOD;', '  }', '  return dp[n];', '}'],
-      fails: { d: { n: 3 }, why: 'The two coverings with L pieces are missing. Take away the last L, and the column before it is only half covered. That rest is not a board with whole columns, so dp has no number for it.' },
-      learn: 'An L leaves an end that is not straight. That shape needs a count of its own.',
+      fails: { d: { n: 3 }, why: 'The two coverings with L pieces are missing. A board can also end with an L, and this rule has no place for it.' },
+      learn: 'The way of thinking is right: look at the end, and count what is left. But the L endings must come in.',
     },
     {
-      name: 'Two kinds of ends', cx: ['O(n)', 'O(n)'],
-      say: 'full[i] counts the coverings of i whole columns. half[i] counts them for i whole columns plus one square of the next column. Each rule asks: which piece covers the end?',
-      code: ['function numTilings(n) {', '  const MOD = 1e9 + 7, full = [1, 1], half = [0, 1];', '  for (let i = 2; i <= n; i++) {', '    full[i] = (full[i - 1] + full[i - 2] + 2 * half[i - 2]) % MOD;', '    half[i] = (full[i - 1] + half[i - 1]) % MOD;', '  }', '  return full[n];', '}'],
-      extra: 'It is right and fast, and you can use it in an interview. It fills two tables. The pictures show where its rules come from, and how one table can do the same.',
-      learn: 'These two rules are the whole idea. The shorter code on this page gives the same sums with one table.',
+      name: 'Add the pair of L pieces', cx: ['O(n)', 'O(n)'],
+      say: 'Two L pieces fit together and fill 3 columns, in 2 ways. So add one more ending: 2 × dp[i − 3].',
+      code: ['function numTilings(n) {', '  const MOD = 1e9 + 7, dp = [1, 1, 2];', '  for (let i = 3; i <= n; i++) {', '    dp[i] = (dp[i - 1] + dp[i - 2] + 2 * dp[i - 3]) % MOD;', '  }', '  return dp[n];', '}'],
+      fails: { d: { n: 4 }, why: 'A flat domino fits between the two L pieces. Then the block is 4 columns wide, again in 2 ways. With more flat dominoes it is 5, 6 or more columns wide. This list of blocks never ends.' },
+      learn: 'Do not list whole blocks. Take away only the last piece, and give the shape that is left a count of its own.',
     },
   ],
-  best: { name: 'One table', cx: ['O(n)', 'O(n)'], tag: 'Shorter code' },
+  best: { name: 'Two shapes, two counts', cx: ['O(n)', 'O(n)'] },
   see: () => [
-    { note: 'full[4] counts all coverings of 4 whole columns. Ask what covers the last column. An upright domino leaves 3 whole columns: full[3]. Two flat dominoes leave 2 whole columns: full[2]. The grey ? squares are the part that is still to cover.', panels: [tiles('one upright domino leaves full[3]', ['???A', '???A']), tiles('two flat dominoes leave full[2]', ['??AA', '??BB'])] },
-    { ask: { q: 'Now one L covers the last column and one square of column 3. Which part is still to cover?', right: '2 whole columns and one square of column 3', wrong: ['3 whole columns', '2 whole columns'] },
-      note: 'This rest has a half-filled end. No full number counts it, so we give it a name: half[2] is the number of coverings of 2 whole columns plus one square. That is the second kind of state.', panels: [tiles('an L leaves half[2]', ['??AA', '???A'])] },
-    { ask: { q: 'The L can also lie the other way up, so the open square is above. How often does half[2] count in full[4]?', right: 'Twice: the mirrored shape has the same count', wrong: ['Once: the mirrored shape is the same covering', 'Not at all for the mirrored one: it needs a third kind of state'] },
-      note: 'Mirror every covering of the first rest and you get every covering of the second. So both have the same count. There is no fifth ending: an L with two squares in column 3 leaves one square that no piece can fill. The rule is full[i] = full[i − 1] + full[i − 2] + 2 × half[i − 2].', panels: [tiles('open square below', ['??AA', '???A']), tiles('its mirror image: open square above', ['???A', '??AA'])] },
-    { ask: { q: 'Now the half shape itself: 2 whole columns and the upper square of column 3. Which pieces can cover that single square?', right: 'A flat domino or an L', wrong: ['Only an L', 'An upright domino or an L'], show: [tiles('half[2]: all ? squares must be covered', ['???', '?? '])] },
-      note: 'Nothing may stand out below it, so the piece must reach to the left. An L takes all of column 2 and leaves full[1]. A flat domino takes one square of column 2 and leaves half[1]. So half[i] = full[i − 1] + half[i − 1].', panels: [tiles('an L leaves full[1]', ['?AA', '?A ']), tiles('a flat domino leaves half[1]', ['?AA', '?? '])] },
-    { ask: { q: 'We fill from small widths up. The start value full[0] is 1: an empty board is covered by placing nothing. What is half[0], a single square?', right: '0', wrong: ['1', '2'] },
-      note: 'No piece fits on one square, so half[0] = 0. With full[1] = 1 and half[1] = 1, the rules fill the rest. full[4] = 5 + 2 + 2 × 2 = 11.', panels: [two790('both counts by width', [1, 1, 2, 5, 11], [0, 1, 2, 4, 9], mark({ '03': 'sel', '02': 'sel', 12: 'r2', '04': 'on' }))] },
-    { note: 'You could stop here: the two tables are a full answer. But the code of this page has no half. To remove it, compare the sums for widths 3 and 4. The 4 is 2 × half[2], and half[2] is full[1] + half[1]. So the 4 is 1 + 1 + 2.', panels: [G('the rule for two widths', [[2, 1, 2], [5, 2, 4]].map((r, i) => r.map((v, j) => ({ v, c: i && j === 2 ? 'on' : '' }))), { rh: ['full[3] = 5', 'full[4] = 11'].map(tight), ch: ['1 back', '2 back', '2 × half'].map(tight) })] },
-    { ask: { q: 'With the 4 split, full[4] is 5 + 2 + 1 + 1 + 2. And full[3] is 2 + 1 + 2. How can we write full[4] without half?', right: '2 × full[3] + full[1]', wrong: ['2 × full[3] + full[2]', '3 × full[3]'] },
-      note: 'Three numbers of the lower row, 2 + 1 + 2, are the whole upper row. Together they are full[3] once more. So full[4] is full[3] two times, and one full[1] is left over: 5 + 5 + 1 = 11.', panels: [G('the 4 is split: 2, 1 and 1', [['', 2, 1, 2, ''], [5, 2, 1, 2, 1]].map((r, i) => r.map((v, j) => ({ v, c: v === '' ? 'none' : j > 0 && j < 4 ? 'r2' : j ? 'on' : 'sel' }))), { rh: ['width 3', 'width 4'].map(tight), ch: ['full[3]', 'full[2]', 'full[1]', '2 × half[1]', 'full[1]'].map(tight) })] },
-    { ask: { q: 'The same works for every width from 3 on: two times the count before, plus the count three columns back. What is the count for width 5?', right: '2 × 11 + 2 = 24', wrong: ['2 × 11 + 5 = 27', '2 × 11 + 1 = 23'], show: [table('counts so far', upTo(5), [[1, 1, 2, 5, 11, null]])] },
-      note: 'Three columns back from 5 is width 2, with 2 coverings. The two tables agree: 11 + 5 + 2 × half[3] = 11 + 5 + 2 × 4 = 24. The code calls the row dp: dp[i] = 2 × dp[i − 1] + dp[i − 3].', panels: [table('dp[5] = 2 × dp[4] + dp[2]', upTo(5), [[1, 1, 2, 5, 11, 24]], mark({ '02': 'r2', '04': 'sel', '05': 'on' }))] },
+    { note: 'These are the 5 coverings of 3 columns, sorted by their end. Two end with an upright domino, one with two flat dominoes, and two with an L. We do not have to draw them. For each ending, count the ways to cover what is left. Then add.', panels: [tiles('upright domino', ['AAC', 'BBC']), tiles('upright domino', ['ABC', 'ABC']), tiles('two flat', ['CAA', 'CBB']), tiles('an L', ['AAB', 'ABB']), tiles('an L', ['ABB', 'AAB'])] },
+    { ask: { q: 'Now 4 columns. An upright domino covers the last one. In how many ways can the rest be covered?', right: '5, the count for 3 columns', wrong: ['3, one way for each column', '1, the domino fits in one way'], show: [tiles('one upright domino', ['???A', '???A'])] },
+      note: 'full[i] is the number of ways to cover i whole columns. The grey ? squares are still to cover. An upright domino leaves full[3], which is 5. Two flat dominoes leave full[2], which is 2.', panels: [tiles('one upright domino leaves full[3]', ['???A', '???A']), tiles('two flat dominoes leave full[2]', ['??AA', '??BB'])] },
+    { ask: { q: 'Now an L covers the last column and one square of column 3. Which part is still to cover?', right: '2 whole columns and one square of column 3', wrong: ['3 whole columns', '2 whole columns'] },
+      note: 'The end of this rest is not straight, so no full number counts it. We give the shape its own name: half[2] is the number of ways to cover 2 whole columns plus one square.', panels: [tiles('an L leaves half[2]', ['??AA', '???A'])] },
+    { ask: { q: 'The L can also lie the other way up. Then the open square is above. How often does half[2] count in full[4]?', right: 'Twice: the mirrored shape has the same count', wrong: ['Once: the mirrored shape is the same covering', 'Once: the mirrored shape needs a third count'] },
+      note: 'Turn every covering of the first rest upside down, and you have every covering of the second: the same count. An L with two squares in column 3 cannot be the end, because one open square would stay. The rule is full[i] = full[i − 1] + full[i − 2] + 2 × half[i − 2].', panels: [tiles('open square below', ['??AA', '???A']), tiles('its mirror image', ['???A', '??AA'])] },
+    { ask: { q: 'Now the second shape: 2 whole columns plus the upper square of column 3. Which pieces can cover that single square?', right: 'A flat domino or an L', wrong: ['Only an L', 'An upright domino or an L'], show: [tiles('half[2]: cover all ? squares', ['???', '?? '])] },
+      note: 'There is no square below it, so the piece must reach to the left. An L takes all of column 2 and leaves full[1]. A flat domino takes one square of column 2 and leaves half[1], here with the open square below. So half[i] = full[i − 1] + half[i − 1].', panels: [tiles('an L leaves full[1]', ['?AA', '?A ']), tiles('a flat domino leaves half[1]', ['?AA', '?? '])] },
+    { ask: { q: 'Both rules look back, so we need start values. full[0] is 1: an empty board is covered by placing nothing. What is half[0], a single square?', right: '0', wrong: ['1', '2'] },
+      note: 'No piece fits on one square, so half[0] = 0. One column has one way, so full[1] = 1. One column plus one square is exactly one L, so half[1] = 1.', panels: [two790('start values', [1, 1, null, null, null], [0, 1, null, null, null], mark({ '00': 'on', '01': 'on', 10: 'on', 11: 'on' }))] },
+    { ask: { q: 'We fill both rows from left to right. full[3] = 5, full[2] = 2 and half[2] = 2. What is full[4]?', right: '11', wrong: ['9', '7'], show: [two790('filled up to width 3', [1, 1, 2, 5, null], [0, 1, 2, 4, null], mark({ '03': 'sel', '02': 'sel', 12: 'r2' }))] },
+      note: 'full[4] = 5 + 2 + 2 × 2 = 11, and half[4] = full[3] + half[3] = 5 + 4 = 9. Each count reads only smaller widths, so they are always ready. The board has whole columns, so the answer is full[n].', panels: [two790('both counts by width', [1, 1, 2, 5, 11], [0, 1, 2, 4, 9], mark({ '03': 'sel', '02': 'sel', 12: 'r2', '04': 'hit' }))] },
   ],
   parts: [
-    { name: 'Start values', lines: [2, 3], what: 'dp[i] counts the coverings of i whole columns. Widths 0, 1 and 2 have 1, 1 and 2 coverings.', why: 'The rule looks back three columns, so it needs three start values. Width 0 has one covering: no piece at all.' },
-    { name: 'Fill upwards', lines: [4, 6], what: 'Each width is two times the width before, plus the count three widths back.', why: 'This is the rule with full and half, after half was put in. The remainder is taken in each round, so the numbers stay small and exact.' },
-    { name: 'Answer', lines: [7, 7], what: 'Return the count for n columns.', why: 'For n = 1 and n = 2 the loop does not run, and the start values are the answer.' },
+    { name: 'Start values', lines: [2, 4], what: 'full[i] counts i whole columns, half[i] counts i whole columns plus one square. Write down both counts for i = 0 and i = 1.', why: 'The rules look back up to two columns, so they need two start values each. An empty board has one covering, a single square has none.' },
+    { name: 'Whole columns', lines: [5, 6], what: 'For each width, add what the four endings leave: an upright domino, two flat ones, and an L in two positions.', why: 'Every covering has exactly one of these endings. The remainder is taken in each round, so the numbers stay small and exact.' },
+    { name: 'One square more', lines: [7, 8], what: 'Add what is left after an L and after a flat domino on the single square.', why: 'Only these two pieces can cover it. The next widths read this count when they end with an L.' },
+    { name: 'Answer', lines: [9, 9], what: 'Return the count for n whole columns.', why: 'The board of the task has a straight end. The other list was only a help on the way.' },
   ],
   build: {
     gaps: [
-      { line: 3, q: 'What are the counts for widths 0, 1 and 2?', wrong: ['const dp = [0, 1, 2];', 'const dp = [1, 1, 1];'], why: ['The empty board has one covering: place nothing. With 0, width 3 gives 4 and not 5.', 'Two columns can be covered by two upright or by two flat dominoes. That is 2.'] },
-      { line: 5, q: 'How do we get the count for i columns?', wrong: ['dp[i] = (2 * dp[i - 1] + dp[i - 2]) % MOD;', 'dp[i] = (dp[i - 1] + dp[i - 2] + 2 * dp[i - 3]) % MOD;', 'dp[i] = 2 * dp[i - 1] + dp[i - 3];'], why: ['The part that is left over lies three columns back. Here width 3 already gives 2 × 2 + 1 = 5, but width 4 gives 12 and not 11.', 'This knows only the pair of L pieces that fills 3 columns. Flat dominoes between two L pieces make longer blocks, so width 4 gives 9.', 'The remainder is missing. The count for 30 columns is already larger than 1,000,000,007.'] },
+      { line: 4, q: 'How does half begin, for 0 and for 1 whole column?', wrong: ['const half = [1, 1];', 'const half = [0, 0];'], why: ['This says that a single square can be covered, but no piece fits on it. Width 2 then gives 4 and not 2.', 'One column plus one square has three squares, exactly one L. With 0, the L coverings of width 3 are lost.'] },
+      { line: 6, q: 'How many ways are there for i whole columns?', wrong: ['full[i] = (full[i - 1] + full[i - 2] + half[i - 2]) % MOD;', 'full[i] = (full[i - 1] + full[i - 2] + 2 * half[i - 1]) % MOD;', 'full[i] = full[i - 1] + full[i - 2] + 2 * half[i - 2];'], why: ['The L can lie in two positions, and each one leaves its own coverings. This counts only one of them.', 'The L covers the last column and one square of the column before. So only i − 2 columns stay whole.', 'The remainder is missing. The count for 30 columns is already larger than 1,000,000,007.'] },
+      { line: 7, q: 'How many ways are there with one square more?', wrong: ['half[i] = (full[i - 1] + 2 * half[i - 1]) % MOD;', 'half[i] = (full[i] + half[i - 1]) % MOD;'], why: ['The single square is in one fixed place. A flat domino can cover it in one way only.', 'full[i] would leave the single square alone. The L that covers it also takes a whole column.'] },
     ],
   },
   say: [
-    'I ask which piece covers the last column. A domino ending leaves whole columns. An L leaves one extra square.',
-    'So I need two counts: full for whole columns, and half for whole columns plus one square. Mirrored shapes have the same count, so half counts twice.',
-    'full[i] is full[i − 1] + full[i − 2] + 2 × half[i − 2]. half[i] is full[i − 1] + half[i − 1].',
-    'When I put half into the first rule, one table is left. Two times the count before, plus the count three widths back. I take the remainder in each round.',
-    'That is O(n) time. The table takes O(n) space, and three variables would make it O(1).',
+    'I look at the last column. It is covered by an upright domino, by two flat dominoes, or by an L.',
+    'The dominoes leave whole columns. An L leaves whole columns plus one square, so I keep two counts: full and half.',
+    'full[i] is full[i − 1] + full[i − 2] + 2 × half[i − 2]. The 2 is there because the L can lie in two positions.',
+    'half[i] is full[i − 1] + half[i − 1], for an L or a flat domino on the single square.',
+    'I fill both lists from small widths up and take the remainder in each round. That is O(n) time and space, and four variables would be enough.',
   ],
 });
 })();

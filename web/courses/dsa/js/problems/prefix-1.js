@@ -238,7 +238,7 @@ DSA.problem({
       'There is no 0 at all, so no piece can have equally many of both.',
     ],
   },
-  ask: 'An array holds only 0s and 1s. Return the length of the longest contiguous part that has as many 0s as 1s.',
+  ask: 'An array holds only 0s and 1s. Return the length of the longest unbroken piece that has as many 0s as 1s.',
   signals: ['A subarray must have equal counts of two kinds of value.', 'One more value can break the balance or repair it, so a sliding window has no rule for when to shrink.'],
   hints: ['Counting 0s and 1s for every subarray is O(n²). Can one number describe how far the two counts are apart?', 'Count +1 for a 1 and −1 for a 0. If this running balance has the same value at two places, what is true of the part between them?', 'Keep a map from each balance to the first index where it appeared, starting with 0 at index −1. When a balance is seen again at i, the length is i minus the stored index.'],
   idea: 'With 1 as +1 and 0 as −1, a part has equal counts exactly when it adds up to 0. A part adds up to 0 exactly when the balance before it equals the balance at its end. Storing only the first index of each balance gives the longest such part.',

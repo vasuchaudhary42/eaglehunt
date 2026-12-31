@@ -75,7 +75,7 @@ DSA.problem({
     limits: ['1 ≤ nums.length ≤ 5 × 10⁴', '−5 × 10⁴ ≤ nums[i] ≤ 5 × 10⁴'],
     fits: d => d.a.length >= 1 && d.a.length <= 5e4 && d.a.every(v => Number.isInteger(v) && Math.abs(v) <= 5e4),
     notes: [
-      'All seven values are in the result, from the smallest, 3, to the largest, 82.',
+      'All seven values are in the result, from the smallest, 4, to the largest, 75.',
       'All six values are in the result. The 1 is the smallest and the 8 is the largest.',
       'The 2 stands there twice, so it is also in the result twice.',
     ],
@@ -213,8 +213,8 @@ DSA.problem({
     limits: ['1 ≤ s.length ≤ 5 × 10⁵', 's holds only small letters, capital letters and digits.'],
     fits: d => d.s.length >= 1 && d.s.length <= 5e5 && /^[A-Za-z0-9]+$/.test(d.s),
     notes: [
-      'The e appears twice, and t and r appear once. So "ee" comes first. Then t and r may follow in any order, so "eert" is right too.',
-      'c and a both appear three times. So "cccaaa" and "aaaccc" are both right. "cacaca" is wrong, because equal characters must stand together.',
+      'The p appears three times, the e twice and the r once. No two counts are equal, so "pppeer" is the only right answer.',
+      'n and o both appear three times. So "nnnooo" and "ooonnn" are both right. "noonon" itself is wrong, because equal characters must stand together.',
       'The b appears three times. A and a are different characters and appear once each, like c. These three may follow in any order.',
     ],
   },
@@ -244,9 +244,9 @@ DSA.problem({
     '}',
   ],
   call: (f, d) => f(d.s),
-  presets: [{ s: 'tree' }, { s: 'cccaaa' }, { s: 'Aabbbc' }],
+  presets: [{ s: 'pepper' }, { s: 'noonon' }, { s: 'Aabbbc' }],
   gen: () => { const n = 1 + Math.floor(Math.random() * 8), letters = pick([['a', 'b'], ['a', 'b', 'c'], ['x', 'y', 'z', 'A', 'a']]); return { s: Array.from({ length: n }, () => pick(letters)).join('') }; },
-  tests: [[{ s: 'tree' }, 'eetr'], [{ s: 'a' }, 'a'], [{ s: 'cccaaa' }, 'aaaccc'], [{ s: 'Aabb' }, 'bbAa'], [{ s: 'zzzz' }, 'zzzz'], [{ s: 'abab' }, 'aabb'], [{ s: 'a1a1b' }, 'aa11b'], [{ s: 'bbaAaA' }, 'bbaaAA'], [{ s: 'loveleetcode' }, 'eeeeoollvtcd']],
+  tests: [[{ s: 'pepper' }, 'pppeer'], [{ s: 'a' }, 'a'], [{ s: 'noonon' }, 'ooonnn'], [{ s: 'Ttoo' }, 'ooTt'], [{ s: 'zzzz' }, 'zzzz'], [{ s: 'abab' }, 'aabb'], [{ s: 'a1a1b' }, 'aa11b'], [{ s: 'bbaAaA' }, 'bbaaAA'], [{ s: 'addressees' }, 'eeesssddar']],
   // Slow and independent: again and again, find the character that is most frequent in what is left, write all its copies, remove them.
   brute: d => { let rest = d.s, out = ''; while (rest.length) { let top = rest[0], most = 0; for (const c of rest) { const k = rest.split(c).length - 1; if (k > most) { most = k; top = c; } } out += top.repeat(most); rest = rest.split(top).join(''); } return out; },
   // Many answers are right. A valid answer uses the same characters, keeps equal ones together, and its group sizes never grow.

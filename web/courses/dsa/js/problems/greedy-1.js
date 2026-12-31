@@ -35,7 +35,7 @@ DSA.problem({
   recap: ['Start with reach 0: walk from left to right.', 'Index is beyond reach: you cannot get here, so return false.', 'Update reach: the larger of reach and index plus jump length.', 'End of the array: return true.'],
   cx: 'O(n) time, because each index is looked at once. O(1) space: one number stands for all indexes you can enter.',
   traps: ['Following only the longest jump from each index. A shorter jump may land on a better index: in [2, 2, 0, 0] the way is 0 → 1 → 3.', 'Updating reach before checking i > reach. Then a stuck index still pushes reach forward.', 'Returning false at the first 0. A zero stops you only when reach ends exactly on it and it is not the last index. [2, 0, 1] is true.'],
-  follow: 'They may ask for the DP version first: mark each index as good if it can get to a good index. That is O(n²); say why one number replaces the table.',
+  follow: 'They may ask for the DP version first: mark each index as good if it can get to a good index. That is O(n²). One number replaces the table, because the indexes you can enter have no gaps: every shorter jump is allowed too.',
 });
 DSA.problem({
   num: 134, anim: 'gas',
@@ -87,7 +87,7 @@ DSA.problem({
   ask: 'Each child has a greed number and each cookie has a size. A child is happy with one cookie whose size is at least the greed number. Return the largest number of happy children.',
   signals: ['Two lists must be matched one to one, and a match needs "big enough".', 'Only the count of matches matters, not which pairs.'],
   hints: ['Which child is the easiest to make happy? Which cookie should that child get?', 'Give the least greedy child the smallest cookie that is big enough. A bigger cookie would be wasted there.', 'Sort both lists. Walk the cookies from small to large. Each time a cookie is big enough for the current child, move to the next child.'],
-  idea: 'This is the swap-in proof. Our choice: the least greedy child gets the smallest cookie that fits. Take any best answer without this pair. If another child holds that cookie, the two children swap: the cookie our child had is at least as big. If our child had none, one happy child replaces another. So the count never gets smaller, and the same holds for the children left.',
+  idea: 'This rule is proved by swapping. Our choice: the least greedy child gets the smallest cookie that fits. Take any best answer without this pair. If another child holds that cookie, the two children swap: the cookie our child had is at least as big. If our child had none, one happy child replaces another. So the count never gets smaller, and the same holds for the children left.',
   steps: ['Sort the greed numbers and the cookie sizes.', 'Keep i, the next child to make happy.', 'For each cookie from small to large: if it is big enough for child i, add 1 to i.', 'Return i.'],
   key: 'Give the smallest cookie that is big enough to the child who wants the least.',
   recap: ['Sort the children and the cookies: from small to large.', 'Cookie is big enough for the current child: give it, and go to the next child.', 'Cookie is too small: throw it away. It is too small for all others too.', 'Return the number of happy children: one for each cookie given.'],
@@ -215,7 +215,7 @@ DSA.problem({
   ask: 'An even number of people must fly to city A or city B. Each person has one cost for A and one for B. Send exactly half to each city and return the lowest total cost.',
   signals: ['Every item goes to one of two groups, and the groups must have equal size.', 'Each item has two prices, so only the difference between them decides.'],
   hints: ['Imagine you first send everyone to city B. What does it cost extra to move one person to A?', 'Moving a person changes the total by cost A minus cost B. You must move exactly half. Which half?', 'Sort the people by cost A minus cost B, smallest first. The first half flies to A and the rest fly to B.'],
-  idea: 'This is the swap-in proof. Suppose a best answer sends p to B and q to A, but p has the smaller A minus B. Swap their cities. The total changes by the difference of p minus the difference of q, which is not above zero. So sorting by that difference is never worse.',
+  idea: 'This rule is proved by swapping. Suppose a best answer sends p to B and q to A, but p has the smaller A minus B. Swap their cities. The total changes by the difference of p minus the difference of q, which is not above zero. So sorting by that difference is never worse.',
   steps: ['Sort the people by cost A − cost B, smallest first.', 'Let n be half the number of people.', 'Add cost A for the first n people.', 'Add cost B for the others.'],
   key: 'Send those to A who save the most by going to A.',
   recap: ['Compute the difference: cost A minus cost B for each person.', 'Sort by it: the people who are cheapest for A come first.', 'First half goes to A, second half to B: add up the costs.'],
@@ -391,7 +391,8 @@ DSA.problem({
   brute: d => { const p = d.prices; const go = (i, holding) => { if (i === p.length) return 0; const wait = go(i + 1, holding); const act = holding ? p[i] + go(i + 1, false) : go(i + 1, true) - p[i]; return Math.max(wait, act); }; return go(0, false); },
   run(d) {
     const p = d.prices, F = [], s = rec(F), rises = [], up = new Set(); let profit = 0;
-    const show = i => [B('prices', p, { cls: x => (x === i ? 'on' : x === i - 1 && i < p.length ? 'sel' : up.has(x) ? 'hit' : x < i ? 'pre' : ''), ptrs: i >= 0 && i < p.length ? [{ n: 'i', i, c: 'p1' }] : [] }), L('rises taken', rises)];
+    const colour = (i, taken) => x => (x === i ? 'on' : x === i - 1 && i < p.length ? 'sel' : taken.has(x) ? 'hit' : x < i ? 'pre' : '');   // the bars are drawn later: keep the rises of this moment
+    const show = i => [B('prices', p, { cls: colour(i, new Set(up)), ptrs: i >= 0 && i < p.length ? [{ n: 'i', i, c: 'p1' }] : [] }), L('rises taken', rises)];
     s(2, 'profit starts at 0. The only fact to remember from the past is yesterday’s price.', show(-1), [['profit', profit]]);
     for (let i = 1; i < p.length; i++) {
       const rise = p[i] > p[i - 1];

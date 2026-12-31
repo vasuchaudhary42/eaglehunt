@@ -144,7 +144,7 @@ DSA.problem({
     ],
   },
   ask: 'You get a text of small letters and may take out at most one of them. Say whether the text can become a palindrome, which reads the same in both directions.',
-  signals: ['The question is about a palindrome, so letters are compared in pairs from both ends.', 'Exactly one mistake is allowed.'],
+  signals: ['The question is about a palindrome, so letters are compared in pairs from both ends.', 'One mistake is allowed, but not two.'],
   hints: ['Compare the first letter with the last one, then the next two, and so on. What do you know when all these pairs are equal?', 'Stop at the first pair that is not equal. Which letters could you take out to repair this pair?', 'Only the left or the right letter of this pair can go. Try both. In each try, the rest between the pointers must be a palindrome without any other removal.'],
   idea: 'Up to the first difference, all pairs are equal. Taking out a letter between the two pointers does not help, because the two different letters still face each other. If a letter outside goes, the next letters move into the places before them. That fits only when all letters from there to the pointer are the same. Then the letter at the pointer can go instead, with the same result. So one of the two letters must go, and the rest must be a palindrome.',
   steps: ['Put one pointer at each end.', 'While the two letters are equal, move both pointers inwards.', 'At the first difference, check the rest without the left letter.', 'If this fails, check the rest without the right letter.', 'Return true if one of the two checks succeeds. If no difference comes, return true.'],

@@ -275,7 +275,7 @@ DSA.lesson(853, {
 });
 
 // ---------- 84 ----------
-const H = [2, 1, 5, 6, 2, 3], H0 = H.concat([0]);
+const H = [3, 1, 6, 7, 2, 4], H0 = H.concat([0]);
 const bars = (label, c, ptrs = [], h = H) => B(label, h, { cls: by(c), ptrs: ptrs.map(([n, i]) => at(n, i)) });
 const wait8 = ids => stack('st, waiting bars (index: height)', H, ids);
 
@@ -284,11 +284,11 @@ DSA.lesson(84, {
   pic: d => [B('the bars', d.h)],
   hand: {
     ask: 'How big is the largest rectangle that fits inside these bars?',
-    why: 'The bars 5 and 6 stand side by side. A rectangle of height 5 fits into both, so its area is 2 × 5 = 10.',
+    why: 'The bars 6 and 7 stand side by side. A rectangle of height 6 fits into both, so its area is 2 × 6 = 12.',
     wrong: [
-      [12, 'This is 2 × 6. But the bar of height 5 is too low, so a corner would stick out above it.'],
-      [6, 'This takes only the highest bar. A lower rectangle can be wider and win.'],
-      [19, 'This adds up all bars. The whole shape is not a rectangle.'],
+      [14, 'This is 2 × 7. But the bar of height 6 is too low, so a corner would stick out above it.'],
+      [7, 'This takes only the highest bar. A lower rectangle can be wider and win.'],
+      [23, 'This adds up all bars. The whole shape is not a rectangle.'],
     ],
   },
   ideas: [
@@ -310,18 +310,18 @@ DSA.lesson(84, {
   best: { name: 'Both borders in one pop', cx: ['O(n)', 'O(n)'], steps: n => 2 * n },
   sizes: { of: 'bars', n: [10, 1000, 100000] },
   see: () => [
-    { ask: { q: 'Take the bar 5 at index 2 as the lowest bar of a rectangle, and widen it to the right. Where must it stop?', right: 'Before index 4', wrong: ['Before index 3', 'At the end of the row'], show: [bars('widen from the 5', { on: [2] })] },
-      note: 'The 6 is higher, so the rectangle fits into it too. The 2 at index 4 is too low. On the left, the 1 at index 1 is too low as well. Between these two borders stand 2 bars: 2 × 5 = 10.', panels: [bars('the 5 between its two borders', { sel: [2, 3], bad: [1, 4] })] },
-    { ask: { q: 'Now read from left to right. We are at i = 3, the 6. When can we measure the rectangle of the 5?', right: 'When a lower bar comes', wrong: ['Now, its left border is known', 'Now, before the 6 covers it'] },
-      note: 'The bars 1, 5 and 6 wait, because none of them has met a lower bar yet. Their heights rise from bottom to top. The first bar, 2, was ended by the 1.', panels: [bars('three bars wait', { on: [3], sel: [1, 2], out: [0] }, [['i', 3]]), wait8([1, 2, 3])] },
-    { ask: { q: 'At i = 4 the height is 2. First the 6 is popped. Its right border is i. Which bar is its left border?', right: 'Index 2, now on top of the stack', wrong: ['Index 1, the lowest bar', 'Index 3, the place of the 6 itself'] },
-      note: 'Below the 6 on the stack is the 5, the nearest lower bar on its left. So left = 2. Between left and i there are 4 − 2 − 1 = 1 bars. The area is 1 × 6 = 6.', panels: [bars('the 6 is measured', { sel: [3], on: [4] }, [['left', 2], ['i', 4]]), wait8([1, 2])] },
-    { ask: { q: 'Next the 5 is popped, and index 1 is on top. The 6 is already gone from the stack. Which places does the rectangle of the 5 cover?', right: 'Its own and that of the 6', wrong: ['Its own only, the 6 has been measured', 'Its own, that of the 6 and that of the 2'] },
-      note: 'A bar leaves the stack, but it still stands in the row. Everything between left and i is at least 5 high. So the width is 4 − 1 − 1 = 2, and the area is 10.', panels: [bars('the 5 is measured', { sel: [2, 3], on: [4] }, [['left', 1], ['i', 4]]), wait8([1])] },
-    { ask: { q: 'The row ends, and the bars of height 1, 2 and 3 still wait. What can we add to end all of them?', right: 'A bar of height 0 at the end', wrong: ['A bar as high as the highest one', 'Nothing, waiting bars cannot win'] },
-      note: 'A 0 is never higher than a waiting bar, so it ends them all with the same loop. The 3 goes first: left = 4 and i = 6, so it is 1 wide. Its area is 3.', panels: [bars('a 0 at index 6', { sel: [5], on: [6] }, [['left', 4], ['i', 6]], H0), wait8([1, 4])] },
+    { ask: { q: 'Take the bar 6 at index 2 as the lowest bar of a rectangle, and widen it to the right. Where must it stop?', right: 'Before index 4', wrong: ['Before index 3', 'At the end of the row'], show: [bars('widen from the 6', { on: [2] })] },
+      note: 'The 7 is higher, so the rectangle fits into it too. The 2 at index 4 is too low. On the left, the 1 at index 1 is too low as well. Between these two borders stand 2 bars: 2 × 6 = 12.', panels: [bars('the 6 between its two borders', { sel: [2, 3], bad: [1, 4] })] },
+    { ask: { q: 'Now read from left to right. We are at i = 3, the 7. When can we measure the rectangle of the 6?', right: 'When a lower bar comes', wrong: ['Now, its left border is known', 'Now, before the 7 covers it'] },
+      note: 'The bars 1, 6 and 7 wait, because none of them has met a lower bar yet. Their heights rise from bottom to top. The first bar, 3, was ended by the 1.', panels: [bars('three bars wait', { on: [3], sel: [1, 2], out: [0] }, [['i', 3]]), wait8([1, 2, 3])] },
+    { ask: { q: 'At i = 4 the height is 2. First the 7 is popped. Its right border is i. Which bar is its left border?', right: 'Index 2, now on top of the stack', wrong: ['Index 1, the lowest bar', 'Index 3, the place of the 7 itself'] },
+      note: 'Below the 7 on the stack is the 6, the nearest lower bar on its left. So left = 2. Between left and i there are 4 − 2 − 1 = 1 bars. The area is 1 × 7 = 7.', panels: [bars('the 7 is measured', { sel: [3], on: [4] }, [['left', 2], ['i', 4]]), wait8([1, 2])] },
+    { ask: { q: 'Next the 6 is popped, and index 1 is on top. The 7 is already gone from the stack. Which places does the rectangle of the 6 cover?', right: 'Its own and that of the 7', wrong: ['Its own only, the 7 has been measured', 'Its own, that of the 7 and that of the 2'] },
+      note: 'A bar leaves the stack, but it still stands in the row. Everything between left and i is at least 6 high. So the width is 4 − 1 − 1 = 2, and the area is 12.', panels: [bars('the 6 is measured', { sel: [2, 3], on: [4] }, [['left', 1], ['i', 4]]), wait8([1])] },
+    { ask: { q: 'The row ends, and the bars of height 1, 2 and 4 still wait. What can we add to end all of them?', right: 'A bar of height 0 at the end', wrong: ['A bar as high as the highest one', 'Nothing, waiting bars cannot win'] },
+      note: 'A 0 is never higher than a waiting bar, so it ends them all with the same loop. The 4 goes first: left = 4 and i = 6, so it is 1 wide. Its area is 4.', panels: [bars('a 0 at index 6', { sel: [5], on: [6] }, [['left', 4], ['i', 6]], H0), wait8([1, 4])] },
     { ask: { q: 'Now the 2 at index 4 is popped. The new top is index 1, and i is 6. How wide is its rectangle?', right: '4', wrong: ['2', '5'] },
-      note: 'It covers indexes 2 to 5, so 6 − 1 − 1 = 4. Measured from its own place it would be only 2 wide. It reaches back under the 5 and the 6, which it ended itself. The area is 8, and 10 stays the best.', panels: [bars('the 2 reaches back', { sel: [2, 3, 4, 5], on: [6] }, [['left', 1], ['i', 6]], H0), wait8([1])] },
+      note: 'It covers indexes 2 to 5, so 6 − 1 − 1 = 4. Measured from its own place it would be only 2 wide. It reaches back under the 6 and the 7, which it ended itself. The area is 8, and 12 stays the best.', panels: [bars('the 2 reaches back', { sel: [2, 3, 4, 5], on: [6] }, [['left', 1], ['i', 6]], H0), wait8([1])] },
     { note: 'Last comes the 1. The stack is empty after this pop, so no bar on the left is lower. The border is the place before the row: left = −1. The width is 6 − (−1) − 1 = 6, the whole row. The area is 6.', panels: [bars('the 1 is as wide as the row', { sel: [0, 1, 2, 3, 4, 5], on: [6] }, [['i', 6]], H0), wait8([])] },
   ],
   parts: [

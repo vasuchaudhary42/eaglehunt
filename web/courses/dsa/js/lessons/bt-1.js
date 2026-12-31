@@ -437,7 +437,7 @@ DSA.lesson(46, {
   ideas: [
     {
       name: 'A start index', cx: ['O(2ⁿ)', 'O(n)'],
-      say: 'Use the pattern of Combinations: after index i, go on with i + 1. Save the path when it holds all numbers.',
+      say: 'Use the start index of Subsets II: after index i, go on with i + 1. Save the path when it holds all numbers.',
       code: ['function permute(a) {', '  const out = [], path = [];', '  const go = start => {', '    if (path.length === a.length) { out.push([...path]); return; }', '    for (let i = start; i < a.length; i++) {', '      path.push(a[i]); go(i + 1); path.pop();', '    }', '  };', '  go(0);', '  return out;', '}'],
       fails: { d: { a: [1, 2, 3] }, why: 'start only moves to the right. After the 2, the 1 can never come, so [2, 1, 3] cannot be built. Only one order is left.' },
       learn: 'Any number may come next, except the ones that are in the path now.',

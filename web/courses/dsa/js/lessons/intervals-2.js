@@ -197,8 +197,8 @@ DSA.lesson(452, {
 });
 
 // 986: two rows of intervals. i and j are the intervals we look at; everything before them is dropped.
-const F1 = [[0, 2], [5, 10], [13, 23]], S1 = [[1, 5], [8, 12], [15, 24]];
-const two = (label, i, j, out, f = F1, s = S1, hi = 24) => [
+const F1 = [[1, 4], [7, 12], [16, 20]], S1 = [[2, 7], [10, 14], [18, 25]];
+const two = (label, i, j, out, f = F1, s = S1, hi = 25) => [
   line(`first, i = ${i}`, f, 0, hi, k => (k === i ? 'on' : k < i ? 'pre' : '')),
   line(`second, j = ${j}`, s, 0, hi, k => (k === j ? 'on' : k < j ? 'pre' : '')),
   ...(out ? [line(label, out, 0, hi, () => 'hit')] : []),
@@ -208,10 +208,10 @@ const F2 = [[1, 9]], S2 = [[2, 3], [5, 6], [8, 12]];
 DSA.lesson(986, {
   hand: {
     ask: 'Which points are covered by both lists?',
-    why: '[0, 2] and [1, 5] share [1, 2]. [5, 10] shares the point 5 with [1, 5], and [8, 10] with [8, 12]. The last two intervals share [15, 23].',
+    why: '[1, 4] and [2, 7] share [2, 4]. [7, 12] shares the point 7 with [2, 7], and [10, 12] with [10, 14]. The last two intervals share [18, 20].',
     wrong: [
-      [[[1, 2], [8, 10], [15, 23]], 'The point 5 is missing. [1, 5] and [5, 10] both contain it, so [5, 5] is a result.'],
-      [[[0, 12], [13, 24]], 'These points are covered by at least one list. We want the points covered by both.'],
+      [[[2, 4], [10, 12], [18, 20]], 'The point 7 is missing. [2, 7] and [7, 12] both contain it, so [7, 7] is a result.'],
+      [[[1, 14], [16, 25]], 'These points are covered by at least one list. We want the points covered by both.'],
     ],
   },
   ideas: [
@@ -233,13 +233,13 @@ DSA.lesson(986, {
   best: { name: 'Drop what ends first', cx: ['O(n + m)', 'O(1)'], steps: n => 2 * n },
   sizes: { of: 'intervals in each list', n: [10, 100, 1000] },
   see: () => [
-    { ask: { q: '[0, 2] and [1, 5] overlap. The shared part begins at the later start. Where does it stop?', right: 'At the earlier end', wrong: ['At the later end', 'At the end of the one that starts later'], show: two('', 0, 0) },
-      note: 'A point is shared only while both intervals cover it. So lo is the later start, 1, and hi is the earlier end, 2.', panels: two('out', 0, 0, [[1, 2]]) },
-    { ask: { q: 'This pair is done. Which of the two can still meet another interval?', right: '[1, 5]', wrong: ['[0, 2]', 'Neither of them'] },
-      note: 'The next intervals of the second list start after 5, so [0, 2] can meet none of them. It is finished: i moves. [1, 5] reaches further and stays.', panels: two('out', 1, 0, [[1, 2]]) },
-    { note: 'Because [1, 5] stayed, we find the point 5: lo = 5 and hi = 5. Now [1, 5] is the one that ends first, so j moves.', panels: two('out', 1, 0, [[1, 2], [5, 5]]) },
-    { ask: { q: 'A few steps later we compare [13, 23] and [8, 12]. The later start is 13, the earlier end is 12. What does this tell us?', right: 'There is a gap between them', wrong: ['They share the points 12 and 13', 'We moved the wrong pointer before'], show: two('out', 2, 1, [[1, 2], [5, 5], [8, 10]]) },
-      note: 'lo > hi means that they share nothing, so we write nothing. The rule for moving stays the same: [8, 12] ends first, so j moves on to [15, 24]. There we find the last shared part, [15, 23].', panels: two('out', 2, 2, [[1, 2], [5, 5], [8, 10], [15, 23]]) },
+    { ask: { q: '[1, 4] and [2, 7] overlap. The shared part begins at the later start. Where does it stop?', right: 'At the earlier end', wrong: ['At the later end', 'At the end of the one that starts later'], show: two('', 0, 0) },
+      note: 'A point is shared only while both intervals cover it. So lo is the later start, 2, and hi is the earlier end, 4.', panels: two('out', 0, 0, [[2, 4]]) },
+    { ask: { q: 'This pair is done. Which of the two can still meet another interval?', right: '[2, 7]', wrong: ['[1, 4]', 'Neither of them'] },
+      note: 'The next intervals of the second list start after 7, so [1, 4] can meet none of them. It is finished: i moves. [2, 7] reaches further and stays.', panels: two('out', 1, 0, [[2, 4]]) },
+    { note: 'Because [2, 7] stayed, we find the point 7: lo = 7 and hi = 7. Now [2, 7] is the one that ends first, so j moves.', panels: two('out', 1, 0, [[2, 4], [7, 7]]) },
+    { ask: { q: 'A few steps later we compare [16, 20] and [10, 14]. The later start is 16, the earlier end is 14. What does this tell us?', right: 'There is a gap between them', wrong: ['They share the points 14 to 16', 'We moved the wrong pointer before'], show: two('out', 2, 1, [[2, 4], [7, 7], [10, 12]]) },
+      note: 'lo > hi means that they share nothing, so we write nothing. The rule for moving stays the same: [10, 14] ends first, so j moves on to [18, 25]. There we find the last shared part, [18, 20].', panels: two('out', 2, 2, [[2, 4], [7, 7], [10, 12], [18, 20]]) },
     { ask: { q: 'Another input. The shared part [2, 3] is written. Which interval do we drop?', right: '[2, 3], it ends first', wrong: ['[1, 9], it starts first', 'Both, because their overlap is found'], show: two('out', 0, 0, [[2, 3]], F2, S2, 12) },
       note: '[1, 9] still meets [5, 6] and a part of [8, 12]. If we dropped it because it starts first, we would lose both. What has started says nothing. What has ended decides.', panels: two('out', 0, 2, [[2, 3], [5, 6], [8, 9]], F2, S2, 12) },
   ],
@@ -266,20 +266,20 @@ DSA.lesson(986, {
 });
 
 // 1851: the intervals of example 1, sorted by start. The dashed line is the query q.
-const Q = [[1, 4], [2, 4], [3, 6], [4, 4]], SZ = [4, 3, 4, 1];
+const Q = [[2, 6], [3, 6], [5, 9], [6, 6]], SZ = [5, 4, 5, 1];
 const swept = (label, q, cls, heap, ans, now) => [
-  line(label, Q, 1, 6, i => cls[i] || '', q, i => `${name(Q[i])} size ${SZ[i]}`),
+  line(label, Q, 2, 9, i => cls[i] || '', q, i => `${name(Q[i])} size ${SZ[i]}`),
   L('heap, top first', heap.map(([s, e]) => `size ${s}, end ${e}`)),
-  A('ans, in the order of the input: 4, 2, 5, 3', ans, { cls: i => (i === now ? 'hit' : '') }),
+  A('ans, in the order of the input: 6, 3, 7, 5', ans, { cls: i => (i === now ? 'hit' : '') }),
 ];
 
 DSA.lesson(1851, {
   hand: {
     ask: 'For each query, find the smallest interval that contains it. Which list of sizes is right?',
-    why: '4 lies in [4, 4], size 1. 2 lies in [1, 4] and [2, 4], so 3. 5 lies only in [3, 6], size 4. For 3 the smallest is [2, 4], size 3.',
+    why: '6 lies in [6, 6], size 1. 3 lies in [2, 6] and [3, 6], so 4. 7 lies only in [5, 9], size 5. For 5 the smallest is [3, 6], size 4.',
     wrong: [
-      [[3, 3, 1, 4], 'These are the answers for the queries 2, 3, 4, 5. They must stand in the order of the input: 4, 2, 5, 3.'],
-      [[0, 2, 3, 2], 'Here the size is right − left. Both ends belong to the interval, so [4, 4] has size 1, not 0.'],
+      [[4, 4, 1, 5], 'These are the answers for the queries 3, 5, 6, 7. They must stand in the order of the input: 6, 3, 7, 5.'],
+      [[0, 3, 4, 3], 'Here the size is right − left. Both ends belong to the interval, so [6, 6] has size 1, not 0.'],
     ],
   },
   ideas: [
@@ -295,22 +295,22 @@ DSA.lesson(1851, {
       say: 'Sort the intervals by start. For each query, add those that have started to a heap, smallest size on top. Remove the top while it has already ended.',
       uses: ['Heap'],
       code: ['function minInterval(intervals, queries) {', '  intervals.sort((a, b) => a[0] - b[0]);', '  const heap = new Heap((a, b) => a[0] - b[0]);   // [size, end]', '  const ans = [];', '  let i = 0;', '  for (const q of queries) {', '    while (i < intervals.length && intervals[i][0] <= q) {', '      const [l, r] = intervals[i++];', '      heap.push([r - l + 1, r]);', '    }', '    while (heap.size && heap.peek()[1] < q) heap.pop();', '    ans.push(heap.size ? heap.peek()[0] : -1);', '  }', '  return ans;', '}'],
-      fails: { d: { iv: [[1, 4], [2, 4], [3, 6], [4, 4]], qs: [4, 2, 5, 3] }, why: 'The query 4 adds [4, 4] to the heap. Then the query 2 comes. [4, 4] has not started at 2, but it is on top, so the answer is 1. The heap cannot go back.' },
+      fails: { d: { iv: [[2, 6], [3, 6], [5, 9], [6, 6]], qs: [6, 3, 7, 5] }, why: 'The query 6 adds [6, 6] to the heap. Then the query 3 comes. [6, 6] has not started at 3, but it is on top, so the answer is 1. The heap cannot go back.' },
       learn: 'The heap only works forward. So answer the queries from small to large.',
     },
   ],
   best: { name: 'Sorted queries, one heap', cx: ['O(n log n + q log q)', 'O(n + q)'], steps: n => 3 * nlogn(n) },
   sizes: { of: 'intervals and queries', n: [10, 1000, 100000] },
   see: () => [
-    { note: 'The queries are sorted now: 2, 3, 4, 5. The dashed line stands at q = 2 and will only move right. Two intervals have started. The heap holds the size and the end of both, and the smallest size, 3, is the answer. It goes to the place of query 2.', panels: swept('q = 2', 2, ['on', 'hit'], [[3, 4], [4, 4]], [-1, 3, -1, -1], 1) },
-    { ask: { q: '[2, 4] is in the heap. For which later queries must we check its start again?', right: 'For none of them', wrong: ['For all of them, a start can fail later', 'Only for those up to 4'] },
-      note: 'The line never moves back, so all later queries are after this start too. That is why the heap stores no start. Only the end can still rule an interval out. At q = 3, [3, 6] comes in, and the top is still 3.', panels: swept('q = 3', 3, ['on', 'hit', 'on'], [[3, 4], [4, 4], [4, 6]], [-1, 3, -1, 3], 3) },
-    { ask: { q: 'At q = 4, [4, 4] comes in with size 1. The bigger ones cannot win now. Why do we keep them?', right: 'Some may stay open longer than [4, 4]', wrong: ['We need to know how many contain 4', 'A repeated query would need the next size'] },
-      note: 'The answer for 4 is 1. But an interval that loses now can win later, when the smaller ones have ended.', panels: swept('q = 4', 4, ['on', 'on', 'on', 'hit'], [[1, 4], [3, 4], [4, 6], [4, 4]], [1, 3, -1, 3], 0) },
-    { ask: { q: 'Now q = 5. On top there is still size 1, end 4. What do we do with it?', right: 'Remove it for good', wrong: ['Skip it now, but keep it for later queries', 'Use it, because its size is the smallest'] },
-      note: 'It ended before 5, and all later queries are 5 or more. So it can never be an answer again. The new top, size 3, has also ended at 4 and goes the same way. Then [3, 6] is on top, and the answer is its size, 4.', panels: swept('q = 5', 5, ['pre', 'pre', 'hit', 'pre'], [[4, 6], [4, 4]], [1, 3, 4, 3], 2) },
-    { ask: { q: 'Below the top there is still size 4, end 4. This is [1, 4], and it has ended as well. What must we do before we read the answer?', right: 'Nothing', wrong: ['Search the heap and remove it', 'Pop the top to get to it'] },
-      note: 'The top is open, and nothing below it is smaller. So an ended interval below cannot change the answer. If it comes to the top later, the same check removes it then.', panels: [L('heap, top first', ['size 4, end 6: open, read it', 'size 4, end 4: ended, no harm'])] },
+    { note: 'The queries are sorted now: 3, 5, 6, 7. The dashed line stands at q = 3 and will only move right. Two intervals have started. The heap holds the size and the end of both, and the smallest size, 4, is the answer. It goes to the place of query 3.', panels: swept('q = 3', 3, ['on', 'hit'], [[4, 6], [5, 6]], [-1, 4, -1, -1], 1) },
+    { ask: { q: '[3, 6] is in the heap. For which later queries must we check its start again?', right: 'For none of them', wrong: ['For all of them, a start can fail later', 'Only for those up to 6'] },
+      note: 'The line never moves back, so all later queries are after this start too. That is why the heap stores no start. Only the end can still rule an interval out. At q = 5, [5, 9] comes in, and the size on top is still 4.', panels: swept('q = 5', 5, ['on', 'hit', 'on'], [[4, 6], [5, 6], [5, 9]], [-1, 4, -1, 4], 3) },
+    { ask: { q: 'At q = 6, [6, 6] comes in with size 1. The bigger ones cannot win now. Why do we keep them?', right: 'Some may stay open longer than [6, 6]', wrong: ['We need to know how many contain 6', 'A repeated query would need the next size'] },
+      note: 'The answer for 6 is 1. But an interval that loses now can win later, when the smaller ones have ended.', panels: swept('q = 6', 6, ['on', 'on', 'on', 'hit'], [[1, 6], [4, 6], [5, 9], [5, 6]], [1, 4, -1, 4], 0) },
+    { ask: { q: 'Now q = 7. On top there is still size 1, end 6. What do we do with it?', right: 'Remove it for good', wrong: ['Skip it now, but keep it for later queries', 'Use it, because its size is the smallest'] },
+      note: 'It ended before 7, and all later queries are 7 or more. So it can never be an answer again. The new top, size 4, has also ended at 6 and goes the same way. Then [5, 9] is on top, and the answer is its size, 5.', panels: swept('q = 7', 7, ['pre', 'pre', 'hit', 'pre'], [[5, 9], [5, 6]], [1, 4, 5, 4], 2) },
+    { ask: { q: 'Below the top there is still size 5, end 6. This is [2, 6], and it has ended as well. What must we do before we read the answer?', right: 'Nothing', wrong: ['Search the heap and remove it', 'Pop the top to get to it'] },
+      note: 'The top is open, and nothing below it is smaller. So an ended interval below cannot change the answer. If it comes to the top later, the same check removes it then.', panels: [L('heap, top first', ['size 5, end 9: open, read it', 'size 5, end 6: ended, no harm'])] },
   ],
   parts: [
     { name: 'Sort both', lines: [2, 3], what: 'Sort the intervals by start and the queries by value. Each query keeps its old place, idx.', why: 'The line then only moves right, and we still know where each answer belongs.' },

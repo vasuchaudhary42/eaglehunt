@@ -2,7 +2,7 @@
 (() => {
 DSA.think(17, [
   { at: 0, q: 'For "23" two loops, one inside the other, would work. Why does the code use recursion?', right: 'The number of loops depends on the number of digits', wrong: ['Loops inside loops would build some strings twice', 'Recursion does fewer steps than loops'], why: 'Recursion is a stack of loops, and its depth is decided while the code runs. Both ways do the same work.' },
-  { at: 11, q: 'Unlike in permutations, nothing marks a letter as used. Why is that right here?', right: 'Each position chooses from its own key', wrong: ['The pop stops a letter from being used twice', 'The digits in the input are always different'], why: 'For "22" the string "aa" is a correct answer. A choice at one position takes nothing away from the next position.' },
+  { at: 11, q: 'The code never marks a letter as used. Why is that right here?', right: 'Each position chooses from its own key', wrong: ['The pop stops a letter from being used twice', 'The digits in the input are always different'], why: 'For "22" the string "aa" is a correct answer. A choice at one position takes nothing away from the next position.' },
   { at: 'end', q: 'The first line, the check for empty input, is removed. What does "" return?', right: '[""], a list with one empty string', wrong: ['[], the same as before', 'It throws an error, because there is no key to read'], why: 'pos equals the length at once, so the empty path is saved as a finished answer.', proof: { swap: ['if (digits.length === 0) return [];', ''], run: f => f(''), gives: [''] } },
 ]);
 DSA.think(22, [

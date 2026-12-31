@@ -287,7 +287,7 @@ DSA.problem({
   key: '"Exactly k" is "at most k" minus "at most k − 1".',
   recap: ['Write one helper: count the pieces with at most a given number of odd values.', 'Grow to the right: when there are too many odd values, shrink from the left.', 'Add the window length: it is the number of good pieces that end here.', 'Call it twice: the result for k minus the result for k − 1.'],
   cx: 'O(n) time: two passes, and in each one left only moves forward. O(1) space: a few counters and no map.',
-  traps: ['Lowering odd for an odd value at left but not moving left past it. The value is still in the window but no longer counted.', 'Adding 1 per right end instead of right − left + 1. Every start from left to right gives its own subarray.', 'Using one window for "exactly k" and adding 1 for it. Even values at both ends give many windows with the same odd count, and one left pointer finds only one.'],
+  traps: ['Using one window for "exactly k" and adding 1 for it. Even values at both ends give many windows with the same odd count, and one left pointer finds only one.', 'Adding 1 per right end instead of right − left + 1. Every start from left to right gives its own subarray.', 'Lowering odd for an odd value at left but not moving left past it. The value is still in the window but no longer counted.'],
   follow: 'Another O(n) way: turn odd into 1 and even into 0, then count subarrays with sum k using prefix sums and a map (560). It needs O(n) space.',
   fn: 'numberOfSubarrays',
   code: [

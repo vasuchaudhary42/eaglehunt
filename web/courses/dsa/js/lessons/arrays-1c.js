@@ -269,10 +269,10 @@ DSA.lesson(448, {
   call: (f, d) => f(d.a),
   hand: {
     ask: 'There are 8 values, so we look for the numbers 1 to 8. Which of them are missing?',
-    why: 'Go through the numbers 1 to 8 and look for each one. 1, 2, 3, 4, 7 and 8 are there. 5 and 6 are not.',
+    why: 'Go through the numbers 1 to 8 and look for each one. 1, 2, 4, 5, 6 and 7 are there. 3 and 8 are not.',
     wrong: [
-      [[2, 3], 'These two appear twice. The task asks for the numbers that do not appear at all.'],
-      [[4, 5], 'These are indexes. Index 4 belongs to the number 5 and index 5 to the number 6, because the numbers begin at 1.'],
+      [[4, 6], 'These two appear twice. The task asks for the numbers that do not appear at all.'],
+      [[2, 7], 'These are indexes. Index 2 belongs to the number 3 and index 7 to the number 8, because the numbers begin at 1.'],
     ],
   },
   ideas: [

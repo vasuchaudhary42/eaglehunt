@@ -453,7 +453,7 @@ DSA.problem({
   recap: ['Use a Map: JavaScript keeps its keys in the order they were added.', 'Get: read the value, delete the key and add it again. Now it is the newest.', 'Put: delete the key if it exists, then add it with the new value.', 'Too many keys: delete the first key of the Map. It is the least recently used.'],
   cx: 'O(1) time on average for get and put: each does only a few Map operations. O(capacity) space: one entry for each key kept.',
   traps: ['Not moving the key in get. A read counts as a use; without the move, a key that was just read gets removed.', 'Updating a key with set alone. set on a key that already exists keeps its old place in the order.', 'Removing the newest key when full. The key to remove is the first one in the Map, not the last.'],
-  follow: 'Many interviewers ask for it without the ordered Map: a hash map from key to node, plus a doubly linked list with a dummy head and tail. A used node is unlinked and added before the dummy tail. When there is one key too many, the node after the head goes, and its key leaves the map too. So each node must also store its key.',
+  follow: 'Many interviewers ask for it without the ordered Map: a hash map from key to node, plus a doubly linked list with a dummy head and tail. A used node is unlinked and added right after the dummy head. When there is one key too many, the node before the dummy tail goes, and its key leaves the map too. So each node must also store its key. The page “LRU cache with a doubly linked list” under Famous algorithms shows this code. It is also faster in practice: in Node, finding the first key of a large Map gets slow after many deletions.',
   fn: 'LRUCache',
   code: [
     'class LRUCache {',
@@ -555,7 +555,7 @@ DSA.problem({
   },
   ask: 'Sort a linked list in ascending order and return its head. Aim for O(n log n) time. Change the links; do not copy the values into an array.',
   signals: ['A linked list must be sorted in O(n log n).', 'A list has no index access, so sorts that jump around, such as heap sort, fit badly.'],
-  hints: ['Which well-known sort only ever reads its data from front to back, one item after the other?', 'Merge sort needs two things: cut a list in half, and join two sorted lists. Both are known list moves.', 'Find the node before the middle with slow and fast, and cut there. Sort both halves with the same function. Merge them with a dummy head.'],
+  hints: ['Which well-known sort only ever reads its data from front to back, one item after the other?', 'Merge sort needs two things: cut a list in half, and join two sorted lists. For both it is enough to walk forward along the links.', 'Find the node before the middle with slow and fast, and cut there. Sort both halves with the same function. Merge them with a dummy head.'],
   idea: 'A list of 0 or 1 node is sorted. If both halves are sorted, the smallest remaining node is always at the front of one half. So the merge builds a sorted list. The list is halved log n times, and each level merges n nodes.',
   steps: ['If the list has 0 or 1 node, return it.', 'Start slow on the head and fast on the second node. Move them one and two steps until fast runs out.', 'slow is now the last node of the first half. Remember mid = slow.next, then cut with slow.next = null.', 'Sort the first half and the second half with the same function.', 'Merge: with a dummy head, attach the smaller front node each time. On a tie take the left one.', 'Attach what is left of one half and return dummy.next.'],
   key: 'Cut in half, sort both halves, merge them.',

@@ -9,8 +9,8 @@ All paths below are relative to the course folder `web/courses/dsa/`. How the re
 
 ## 1. How a problem reaches the learner
 
-- `BANK` in `js/data.js` lists the problem (slug, num, title, diff, lists, topic).
-- `STRAT[num] = [topicId, index]` ties it to one strategy card in `TOPICS[..].strat`. The owner writes this table; do not change it while writing a problem.
+- `BANK` in `js/data.js` lists the problem (slug, num, title, diff, lists, topic, prem, no). `no` is its serial number: a new problem gets the next one, and no number ever changes.
+- `STRAT[num] = [topicId, index]` ties it to one strategy card in `strat` in `js/topics/<topic>.js`. The owner writes this table; do not change it while writing a problem.
 - A `DSA.problem({...})` call in some `js/problems/<file>.js` gives it a page (`#p-<slug>`) and an entry in its topic's Playground.
 - `node tools/check.js dsa` proves the code and the animation are right.
 
@@ -236,6 +236,21 @@ One entry per algorithm an interviewer may ask for by name: `id`, `n` (name), `l
 - A problem page links to its algorithms by itself (`algosOf`): the same `num`, or an `own` algorithm that lists it in `ps`.
 - Never change an `id`: it is the address of the page.
 
+### 3g. Topic pages (`js/topics/<id>.js`, since v67)
+
+One file holds everything of a topic page but the problems; `js/topics/sw.js` is the model. The page goes: summary, Think of it when you read (`sig`), The idea (`idea`), Strategies and their problems (`groups`, `strat`), Which one fits? (`which`), Quick quiz (`quiz`), In JavaScript (`traps`).
+
+- `idea`: 3 to 6 parts, at most 460 words in all. A part has a heading `h` and any of: `p` (1 to 3 short paragraphs; a piece of code goes in backticks), `see: () => [{ panels, note }]` (3 to 9 pictures with the helpers of section 3), `table` (first row = headings), `code: { fn, lines, tests: [[[arguments], result], ...] }` (the check runs it), `keep` (the one sentence to remember). At least one part has pictures. It teaches why the technique works, when it is allowed, and what changes from problem to problem. It does not repeat the cards.
+- `groups`: `{ n, hint, s: [strategy numbers], later? }`. Together they name every strategy once, **in the order to learn them**: easiest and most used first. `later: true` marks strategies for a second round; these groups come last.
+- `core`: the problems to solve first. Every problem on two or more lists is core (the check enforces it), and every strategy that is not `later` has at least one, best an easy or medium one that shows the method alone. Keep core small: it is a promise that these are enough to know the strategies.
+- The problems of a strategy are shown core first, in the order of `core`, then practice from easy to hard. The Next button, Previous and Next on problem pages and the Revision sheet follow the same order (`PATH` in `index.html`).
+- `strat[i]`: `n, cue, when, idea, ex, cx, trap, steps`, optional `tpl` and `anim`. **Append only**: `STRAT` in `data.js` stores the numbers. `cue` is what a problem text says, at most 12 words. How to judge a card: `web/courses/dsa/plan/topic-brief.md`.
+- `which`: `{ key: { q, o: [[answer, next key | { s } | { t, s?, why } | { alt, why }]] } }`, starting at `start`. Every strategy that is not `later` can be reached. The tree over all topics is `WHICH` in `data.js` (Strategy maps page).
+- `quiz`: 6 to 10 of `{ q, right, wrong: [3], e, code? }`. The right answer must not be the longest one in more than half of the questions.
+- Check one topic: `node tools/check.js dsa --file js/topics/sw.js`.
+
+`BANK` entries carry `no` (the fixed serial number), `topic` (always the topic of their strategy) and, for a few, `also` (a second topic that interview mode accepts).
+
 ## 4. Writing rules (the test enforces most of them)
 
 - Plain, simple English for a reader whose first language is not English. Short sentences (aim for under 25 words; the check fails at 29). Common words. One idea per sentence.
@@ -267,7 +282,7 @@ What it cannot check, so a reviewer must: that the explanation is correct and cl
 
 - **A problem**: add it to `BANK` and `STRAT`, write `DSA.problem` in the right file (at most 8 problems per file) and its three developer questions in the `js/think` file of the same name, then run the check for that file.
 - **A problem file**: wrap in an IIFE, add a `<script src>` after `js/examples.js` in the course's `index.html` and the file to the DSA entry in `web/courses/registry.js` (the root check fails if you forget). Do the same for its `js/think` file.
-- **A strategy card**: append to `TOPICS[..].strat` in `js/data.js` (`n, when, idea, ex, cx, trap, steps`, optional `tpl` and `anim`). Append only: `STRAT` stores indexes. To edit card texts, use `node tools/dsa-cards.js` (`out`, `check`, `in`); the fields and the marks are in `plan/card-brief.md`. A moved problem changes in `STRAT` and in `FAM`.
+- **A strategy card**: append to `strat` in `js/topics/<id>.js`, name it in `groups` and reach it from `which` (section 3g). Append only: `STRAT` stores the numbers.
 - **A panel type**: add the helper in `js/algos.js` and the drawing branch in `rPanel`; document it in the table above.
 
 ## 7. Release checklist
@@ -279,21 +294,23 @@ What it cannot check, so a reviewer must: that the explanation is correct and cl
 
 ## 8. Known gaps
 
-- Three older labs remain as stand-alone pages (two pointers, sliding window, prefix sums), each with its own copy of the animation code and practice lists without progress sync. The other 15 lab files are redirects; their chooser and quiz are in `js/labs.js`.
 - The older animations' shown code was repaired by the "Listing fixes" block at the end of `js/algos.js` (a line replaced in place, helpers added after the last line). Change a listing there, not in the animation, and the check runs it on the presets.
-- `#selftest` was last run on 2026-12-28: 345 pages, 1013 examples, 0 errors. Run it after any large change.
+- `#selftest` was last run on 2026-12-31: 356 pages, 1265 examples, 0 errors. Run it after any large change.
 - The `key` and `recap` texts were written from each page's own idea and steps and re-read once by the same author. The check proves their form, not their meaning.
 - A few problems sit under a strategy that fits loosely (reviewers named 217 and 383). `STRAT` in `js/data.js` is the place to change that.
-- **S. No.** (the owner, 2026-12-28: "in more than 300 problems it is hard to identify or refer to any problem"): `SNO` in `index.html` is the fixed place of a problem in the full bank, the same with any filter, in topic lists and on the problem page. The first 331 follow topic, priority, level and number; a new problem goes to the end of `BANK` and gets the next number, so no number ever moves. The bank is sorted by it, so its last row shows the total.
-- **List filter** (2026-12-28): `PLANS` and `inPlan` in `index.html`; NeetCode 250 is label N plus `NC250` in `data.js`. It does not change the priority labels, which count the four lists of `BANK`.
-- Interview mode judges the topic only, and its timer drifts when the tab is in the background.
-- Re-solve is a single box; there is no 3 / 10 / 30 day review schedule.
+- **S. No.** (the owner, 2026-12-28: "in more than 300 problems it is hard to identify or refer to any problem"): the field `no` of a problem in `BANK`. It never changes; a new problem goes to the end of `BANK` with the next number. The Problems page is sorted by it.
+- **List filter** (2026-12-28): `PLANS` and `inPlan` in `index.html`; NeetCode 250 is label N plus `NC250` in `data.js`.
+- **Core and practice** (v67): one mark in place of four priorities. `core` of each topic file; `CORE` and `p.core` in `index.html`. Learn, the side list and Progress count core problems.
+- Interview mode judges the topic only (`topic`, or `also` where two topics are right).
 
 ## The page frame (2026-12-30)
 
 - `css/shell.css` holds the top bar, the phone tabs, the overview, the search box and the phone form of the problem table. The content classes stay in `core/style.css`.
 - Five places, the same on a computer (top bar) and a phone (tabs at the bottom): Learn `#home`, Problems `#bank`, Interview, Progress `#progress`, More `#more`. A new page goes under More and into `PLACES` (search), `known` in `route()` and the `more` pattern in `renderSide()`.
 - `#home` = `heroHome()` (the name and two numbers) and `viewHome()` (the topics as a path). It has no side list, because the page is the list.
+- A topic page has no table of problems and no picker of animations: the problems stand inside their strategy, and "Watch it run" opens the player there. The strategy with the next problem is open; `OPENED` remembers what the learner opened.
+- `#maps` starts with "Which technique fits?" (`WHICH` in `data.js`), then one row a strategy with its `cue` and core problems. `#interview` ends with how to run the 45 minutes. `#cheat` builds its first table from `sig` of the topics and its algorithm table from `FAMOUS`.
+- A word with a meaning (`tip`) is underlined once a page.
 - Search (`/` or the top bar): `findAll(q)` over problems, topics, strategies and pages.
 - Put the thing to do first on a page; explanations go into a `<details class="fold small">`.
 
@@ -303,5 +320,5 @@ What it cannot check, so a reviewer must: that the explanation is correct and cl
 - Always change progress through `setSolved`, `setMastered` and `review`; they also write the log (`dsa.log`, synced as `attempts`). Writing `PROG` directly skips the log and the review schedule.
 - `dsa.notes[slug].b` is the learner's note on a problem page (synced as `notes`). The Mistake log and Glossary pages and the progress file were removed on 2026-12-31 (the owner); the tap-a-word meanings (`GLOSS`) stay. Settings (`dsa.goal`, filters, theme) stay per device.
 - Every write goes through `store.set`, which tells `EH.sync`. A new synced key needs an entry in the registry's `sync` block and a reload line in `reloadSaved`.
-- **No Today page** (2026-12-30, the owner: "Remove Today part. I need clean product"). Due reviews stand on top of Learn (`reviewsDue()`), only when there are some; `#today` still opens Learn, because the daily reminder links to it. No daily goal. The three labs are opened from their topic pages only.
+- **No Today page** (2026-12-30, the owner: "Remove Today part. I need clean product"). Due reviews stand on top of Learn (`reviewsDue()`), only when there are some; `#today` still opens Learn, because the daily reminder links to it. No daily goal.
 - **Progress** (2026-12-30, the owner: "use like in leetcode", "Home page must be clean, It must be at progress page"): solved by level, the activity calendar (`core/heat.js`, `EH.heat`), core problems held, topics. No calendar, streak or next-problem card on Home or Learn. The daily reminder was removed from the page; `api/` still has it, unused.

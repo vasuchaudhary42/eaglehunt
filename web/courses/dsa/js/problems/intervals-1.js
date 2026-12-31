@@ -86,8 +86,8 @@ DSA.problem({
     limits: ['0 ≤ nums.length ≤ 20', '−2³¹ ≤ nums[i] ≤ 2³¹ − 1', 'nums is in rising order, and all values are different.'],
     fits: d => d.nums.length <= 20 && ints(d.nums, -(2 ** 31), 2 ** 31 - 1) && d.nums.every((v, i) => !i || d.nums[i - 1] < v),
     notes: [
-      '0, 1, 2 is one run and 4, 5 is another. 3 and 6 are missing, so the runs end there. 7 stands alone.',
-      '0 stands alone because 1 is missing. Then come the run 2, 3, 4, the single 6, and the run 8, 9.',
+      '3, 4, 5 is one run and 8, 9 is another. 6 and 10 are missing, so the runs end there. 12 stands alone.',
+      '1 stands alone because 2 is missing. Then come the run 4, 5, 6, the single 8, and the run 10, 11.',
       '−2 is exactly 1 larger than −3, so they form one range. The next number is 5, which is not −1, so it stands alone.',
     ],
   },
@@ -116,9 +116,9 @@ DSA.problem({
     '}',
   ],
   call: (f, d) => f(d.nums),
-  presets: [{ nums: [0, 1, 2, 4, 5, 7] }, { nums: [0, 2, 3, 4, 6, 8, 9] }, { nums: [-3, -2, 5] }],
+  presets: [{ nums: [3, 4, 5, 8, 9, 12] }, { nums: [1, 4, 5, 6, 8, 10, 11] }, { nums: [-3, -2, 5] }],
   gen: () => { const n = Math.floor(Math.random() * 9), nums = []; let v = Math.floor(Math.random() * 7) - 3; for (let k = 0; k < n; k++) { nums.push(v); v += Math.random() < 0.55 ? 1 : 2 + Math.floor(Math.random() * 3); } return { nums }; },
-  tests: [[{ nums: [0, 1, 2, 4, 5, 7] }, ['0->2', '4->5', '7']], [{ nums: [0, 2, 3, 4, 6, 8, 9] }, ['0', '2->4', '6', '8->9']], [{ nums: [] }, []], [{ nums: [-1] }, ['-1']], [{ nums: [-3, -2, -1] }, ['-3->-1']], [{ nums: [1, 3] }, ['1', '3']]],
+  tests: [[{ nums: [3, 4, 5, 8, 9, 12] }, ['3->5', '8->9', '12']], [{ nums: [1, 4, 5, 6, 8, 10, 11] }, ['1', '4->6', '8', '10->11']], [{ nums: [] }, []], [{ nums: [-1] }, ['-1']], [{ nums: [-3, -2, -1] }, ['-3->-1']], [{ nums: [1, 3] }, ['1', '3']]],
   // Slow and independent: a value starts a range when the value below it is missing. Then count up through a set.
   brute: d => { const set = new Set(d.nums), out = []; d.nums.forEach(v => { if (set.has(v - 1)) return; let e = v; while (set.has(e + 1)) e++; out.push(e === v ? String(v) : v + '->' + e); }); return out; },
   run(d) {

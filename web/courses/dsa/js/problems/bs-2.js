@@ -68,7 +68,7 @@ DSA.problem({
   signals: ['The array is sorted but rotated, and they ask for O(log n).', 'Any cut in the middle leaves at least one half fully sorted.'],
   hints: ['Cut the array at the middle. Can both halves contain the place where the values drop?', 'Only one half can hold the drop, so the other half is sorted. Compare the first value of the range with the middle value to see which one.', 'In the sorted half, check whether the target lies between its two end values. If yes, search there. If not, search the other half.'],
   idea: 'The values drop at most once, and every value before the drop is larger than every value after it. So a[lo] ≤ a[m] proves that the left half has no drop. If a[lo] is larger, the drop is there, and the right half is sorted. In a sorted half, a target outside its two ends cannot be there. A target between them can only be there. So each step safely removes about half of the range.',
-  steps: ['Keep lo and hi around the range that can still hold the target.', 'Take the middle index m. If it holds the target x, return m.', 'If a[lo] ≤ a[m], the left half is sorted. Go left when a[lo] ≤ x < a[m], otherwise go right.', 'Otherwise the right half is sorted. Go right when a[m] < x ≤ a[hi], otherwise go left.', 'If the range becomes empty, return −1.'],
+  steps: ['Keep lo and hi around the range that can still hold the target. Loop while lo ≤ hi, because the last single value must be tested too.', 'Take the middle index m. If it holds the target x, return m.', 'If a[lo] ≤ a[m], the left half is sorted. Go left when a[lo] ≤ x < a[m], otherwise go right.', 'Otherwise the right half is sorted. Go right when a[m] < x ≤ a[hi], otherwise go left.', 'If the range becomes empty, return −1.'],
   key: 'After a rotation, one half is always sorted. Check if the target is inside that half.',
   recap: ['Look at the middle: return it if it is the target.', 'Find the sorted half: the left half is sorted if its first value is not above the middle.', 'Target lies between the ends of the sorted half: go there.', 'Otherwise go to the other half: repeat until found or the range is empty.'],
   cx: 'O(log n) time, because each step rules out half of the range. O(1) space: only three indexes are kept.',
@@ -133,7 +133,7 @@ DSA.problem({
   recap: ['Search the cut in the shorter array: the cut in the other one follows from it.', 'Look at the four values next to the cuts: two on the left, two on the right.', 'Cut is right: each left value is not above the right value of the other array.', 'Cut is wrong: move left if the short array gives too much, otherwise move right.', 'Read the median: largest left value, or the average of it and the smallest right value.'],
   cx: 'O(log min(m, n)) time, because the search halves the possible cuts of the shorter array. O(1) space: nothing is merged.',
   traps: ['Searching the longer array. Then j = half − i can be negative or larger than the other array. For [1, 2, 3, 4, 5] and [6], no median is found.', 'Forgetting −∞ and ∞ when the cut is at the very start or end of an array.', 'For an even total, returning only the largest left value. The answer is the mean of the two middle values.'],
-  follow: 'A simpler O(m + n) answer walks both arrays like a merge and stops at the middle. Say it first, then explain why the cut search is faster.',
+  follow: 'A simpler O(m + n) answer walks both arrays like a merge and stops at the middle. Say it first. For two arrays of 1000 values it takes about 1000 steps, and the search for the cut needs at most 10.',
 });
 
 // ---- Problems with their own code and animation.
@@ -241,7 +241,7 @@ DSA.problem({
   recap: ['Set the range: from the largest number to the total sum.', 'Try the middle limit: fill a part until the next number would pass the limit, then start a new part.', 'At most k parts: the limit works, so try a smaller one.', 'More than k parts: the limit is too small, so try a bigger one.'],
   cx: 'O(n log S) time, where S is the total sum: each check is one pass, and there are at most about log S checks. O(1) space: only counters.',
   traps: ['Starting lo at 0 or 1. The largest number fits into no part then, but the count does not notice it. For [1, 4, 4] and k = 3 the code would return 1, not 4.', 'Asking for exactly k parts in the check. Fewer parts is fine: a part with two numbers can be cut again, and no sum grows. In example 3 an exact test would return 9, not 4.', 'After starting a new part, setting sum to 0 and losing the current number. The new part starts with it.'],
-  follow: 'A dynamic programming answer also exists: best[i][j] for the first i numbers in j parts, in O(n² × k) time. Explain why the search over limits is faster.',
+  follow: 'A dynamic programming answer also exists: best[i][j] for the first i numbers in j parts, in O(n² × k) time. For 1000 numbers and 50 parts that is about 24 million steps. The search over limits needs at most 30 passes over the 1000 numbers.',
   fn: 'splitArray',
   code: [
     'function splitArray(nums, k) {',
@@ -358,7 +358,8 @@ DSA.problem({
     const w = d.weights, days = d.days, F = [], s = rec(F), tried = [];
     let lo = Math.max(...w), hi = w.reduce((t, x) => t + x, 0);
     // dayOf[i] = the day on which package i is shipped, for the packages loaded so far.
-    const show = (cap, dayOf, cur) => {
+    const show = (cap, daysNow, cur) => {
+      const dayOf = daysNow.slice();   // a copy: the bars are drawn later, when all days are already known
       const groups = []; dayOf.forEach((p, i) => { (groups[p - 1] = groups[p - 1] || []).push(w[i]); });
       return [B('weights (colour changes with the day)', w, { cls: i => (i === cur ? 'on' : dayOf[i] === undefined ? '' : dayOf[i] % 2 ? 'sel' : 'r2'), ptrs: cur !== undefined ? [{ n: 'w', i: cur, c: 'p1' }] : [] }),
         L(cap === undefined ? 'days' : `days with capacity ${cap}`, groups.map((g, i) => `day ${i + 1}: ${g.join(' + ')} = ${g.reduce((t, x) => t + x, 0)}`)),
@@ -436,7 +437,8 @@ DSA.problem({
   brute: d => d.nums.slice().sort((p, q) => p - q)[0],
   run(d) {
     const a = d.nums, F = [], s = rec(F); let lo = 0, hi = a.length - 1;
-    const show = (mid, done) => [B('nums (sorted, then rotated)', a, { cls: i => (done && i === lo ? 'hit' : i < lo || i > hi ? 'out' : i === mid ? 'on' : 'sel'), ptrs: [{ n: 'lo', i: lo, c: 'p1' }, { n: 'hi', i: hi, c: 'p2' }].concat(mid !== undefined ? [{ n: 'mid', i: mid, c: 'p3' }] : []) })];
+    const colour = (l, h, mid, done) => i => (done && i === l ? 'hit' : i < l || i > h ? 'out' : i === mid ? 'on' : 'sel');   // the bars are drawn later: keep lo and hi of this moment
+    const show = (mid, done) => [B('nums (sorted, then rotated)', a, { cls: colour(lo, hi, mid, done), ptrs: [{ n: 'lo', i: lo, c: 'p1' }, { n: 'hi', i: hi, c: 'p2' }].concat(mid !== undefined ? [{ n: 'mid', i: mid, c: 'p3' }] : []) })];
     s(2, a.length === 1 ? 'There is only one value, so the range is already one index wide.' : `The minimum is somewhere from index 0 to ${hi}. The last value of the range, nums[hi], is the guide.`, show(), [['lo', lo], ['hi', hi]]);
     while (lo < hi) {
       const mid = (lo + hi) >> 1, right = a[mid] > a[hi];
@@ -470,7 +472,7 @@ DSA.problem({
     ],
   },
   ask: 'In a sorted array every value appears exactly twice, except one value that appears once. Find that single value in O(log n) time and O(1) space.',
-  signals: ['Sorted input, pairs, and a required O(log n). XOR over everything would be O(n).', 'The single value shifts the pattern of everything after it.'],
+  signals: ['Sorted input, pairs, and a required O(log n). Any way that reads every value is O(n), too slow.', 'The single value shifts the pattern of everything after it.'],
   hints: ['Before the single value, at which indexes does each pair start: even or odd? And after it?', 'Before the single value, a pair starts at an even index. After it, every pair is shifted by one and starts at an odd index.', 'Binary search with mid made even. If nums[mid] equals nums[mid + 1], the single value is further right: lo = mid + 2. Otherwise hi = mid.'],
   idea: 'Left of the single value, pairs sit at indexes (0, 1), (2, 3) and so on. The single value shifts every later pair by one. So take an even index and its right neighbour. If they are equal, no pair has shifted yet, and the single value is further right. If they differ, the single value is at this index or before it.',
   steps: ['Set lo = 0 and hi = the last index.', 'Take mid. If it is odd, subtract 1 so that it is even.', 'If nums[mid] equals nums[mid + 1], the pairs are still in step: lo = mid + 2.', 'Otherwise the single value is at mid or left of it: hi = mid.', 'When lo equals hi, return nums[lo].'],
@@ -478,7 +480,7 @@ DSA.problem({
   recap: ['Look at the middle: if its index is odd, step one back to an even one.', 'Compare with the right neighbour: is this still a proper pair?', 'Equal: everything is in order so far, so go right, past this pair.', 'Different: the single value is here or on the left. The last place left is the answer.'],
   cx: 'O(log n) time, because one look at a pair rules out half of the range. O(1) space: only three indexes are kept.',
   traps: ['Not making mid even. Then the same comparison means opposite things for even and odd mid.', 'Writing lo = mid + 1 after a matching pair. The step back to an even mid can then find the same pair again and again, and the loop never ends.', 'Using lo ≤ hi as the loop test. Then nums[mid + 1] can be read outside the array, and the loop never ends.'],
-  follow: 'A short form compares nums[mid] with nums[mid ^ 1], which is the pair partner of mid. If asked about unsorted input, XOR of all values gives the answer in O(n).',
+  follow: 'If the input is not sorted, XOR (^) of all values gives the answer in O(n). In XOR, two equal numbers cancel out, so only the single value is left. A short form of our code compares nums[mid] with nums[mid ^ 1]. XOR with 1 turns 4 into 5 and 5 into 4, so this is always the partner index.',
   fn: 'singleNonDuplicate',
   code: [
     'function singleNonDuplicate(nums) {',

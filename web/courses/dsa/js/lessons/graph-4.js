@@ -1,4 +1,4 @@
-// Full lessons for js/problems/graph-4.js: union-find (547 explains it from zero; 323, 684 and 721 build on it), trees, two colours, and the path with the smallest largest step.
+// Full lessons for js/problems/graph-4.js: union-find (323 comes first on the learning path, so 323 and 547 both explain it from zero; 684 and 721 build on them), trees, two colours, and the path with the smallest largest step.
 (() => {
 // spots: id -> [x, y] in the picture, both from 0 to 1. Undirected edges: [a, b, class, text].
 const net = (label, spots, edges, cls = {}, val = {}) => GR(label,
@@ -114,18 +114,18 @@ DSA.lesson(323, {
       say: 'Add the edges one by one. Before each one, walk from a over the edges added so far. If the walk does not reach b, the edge joins two groups.',
       code: ['function countComponents(n, edges) {', '  const adj = Array.from({ length: n }, () => []);', '  let count = n;', '  for (const [a, b] of edges) {', '    const seen = new Set([a]), stack = [a];', '    while (stack.length)', '      for (const v of adj[stack.pop()])', '        if (!seen.has(v)) { seen.add(v); stack.push(v); }', '    if (!seen.has(b)) count--;', '    adj[a].push(b); adj[b].push(a);', '  }', '  return count;', '}'],
       slow: { steps: e => e * e, why: 'Every edge starts a new walk over the same nodes and edges. The walk before it already found out who belongs together, but nothing of it was kept.' },
-      learn: 'We need no way from a to b. We only need to know if they are in one group, and a root says that.',
+      learn: 'We need no way from a to b, only whether they are in one group. One leader for each group can tell us that.',
     },
   ],
   best: { name: 'Union-find on the list', cx: ['O(n + E × log n)', 'O(n)'], steps: e => e * 12 },
   sizes: { of: 'edges', n: [100, 1000, 5000] },
   see: () => [
-    { note: 'As in Number of Provinces (547), each node starts as its own root. There the input was a table with a row for every city. Here it is a list of edges, and node 5 is not in it at all. So count starts from n, not from the nodes we meet.', panels: [F323('no edge read yet', [0, 1, 2, 3, 4, 5]), L('edges', pairs([[0, 1], [1, 2], [3, 4], [0, 2]]))] },
-    { note: 'Three edges are read, and each one joined two roots: count = 6 − 3 = 3. This code always puts the root of a under the root of b. It keeps no sizes, so a longer chain can grow: 0 → 1 → 2.', panels: [F323('after [0, 1], [1, 2], [3, 4]', [1, 2, 2, 4, 4, 5]), par([1, 2, 2, 4, 4, 5])] },
+    { note: 'Every node gets one arrow, stored in parent. At the start it points to the node itself. Such a node is a root, the leader of its group. Six roots are six groups. Node 5 is in no edge at all, so count starts from n, not from the nodes we meet.', panels: [F323('no edge read yet', [0, 1, 2, 3, 4, 5]), L('edges', pairs([[0, 1], [1, 2], [3, 4], [0, 2]]))] },
+    { note: 'Three edges are read. For each one, the root of a got an arrow to the root of b. So one root was gone each time: count = 6 − 3 = 3. To find the root of a node, follow the arrows: 0 → 1 → 2.', panels: [F323('after [0, 1], [1, 2], [3, 4]', [1, 2, 2, 4, 4, 5]), par([1, 2, 2, 4, 4, 5])] },
     { ask: { q: 'Now comes [0, 2]. How do we find out if 0 and 2 are in one group?', right: 'Compare where the two walks end', wrong: ['Compare parent[0] with parent[2]', 'Look for an arrow from 0 straight to 2'] },
       note: 'parent[0] is 1 and parent[2] is 2. They differ, and still both nodes are in one group. Only the roots decide: find(0) and find(2) are both 2. The edge joins nothing, so count stays 3.', panels: [F323('both walks end at 2', [1, 2, 2, 4, 4, 5], { 0: 'on', 1: 'on' }), par([1, 2, 2, 4, 4, 5], i => (i === 0 ? 'bad' : ''))] },
     { ask: { q: 'The walk from 0 had two steps. Which change makes the next walk shorter and keeps the groups as they are?', right: 'Point 0 to the parent of its parent', wrong: ['Point 0 to itself', 'Point the root 2 to node 0'] },
-      note: 'Inside find, parent[x] = parent[parent[x]] skips one node. 0 now points to 2, which was above it already. So the root is the same and the group too. In 547 a recursive find did this on the way back. Here a loop does it on the way up.', panels: [F323('0 skips node 1', [2, 2, 2, 4, 4, 5], { 0: 'on' }), par([2, 2, 2, 4, 4, 5], i => (i === 0 ? 'on' : ''))] },
+      note: 'Inside find, parent[x] = parent[parent[x]] skips one node. 0 now points to 2, which was above it already. So the root is the same and the group too. Every find shortens its way like this, so the ways stay short.', panels: [F323('0 skips node 1', [2, 2, 2, 4, 4, 5], { 0: 'on' }), par([2, 2, 2, 4, 4, 5], i => (i === 0 ? 'on' : ''))] },
     { ask: { q: 'Suppose the list began with [0, 2], and [0, 1] and [1, 2] came later. Which of these three edges would join nothing?', right: 'The one that is read last', wrong: ['It would still be [0, 2]', 'None, each one would join two groups'] },
       note: 'The first two always join three nodes, and the third finds them joined. Here that is [1, 2]. So the order decides which edge is useless, but not how many are. Two of the three edges count in any order, so the answer is always 3.', panels: [forest('after [0, 2], [0, 1], [3, 4]: 1 and 2 share a root', { ...S323, 1: [0.42, 0.02], 2: [0.2, 0.5] }, [2, 1, 1, 4, 4, 5]), L('edges in the new order', pairs([[0, 2], [0, 1], [3, 4], [1, 2]]))] },
   ],

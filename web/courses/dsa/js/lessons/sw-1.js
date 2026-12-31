@@ -128,18 +128,18 @@ DSA.lesson(424, {
   ],
 });
 
-// 76: the window with the needed letters. "B → −1" means one copy more than needed.
-const S76 = 'ADOBECODEBANC', w76 = (label, l, r, a, b, c, at) => [win(label, S76, l, r, { at, n: ['l', 'r'] }), L('still needed', [`A → ${a}`, `B → ${b < 0 ? '−' + -b : b}`, `C → ${c}`]), L('letters with a count above 0', [`missing = ${[a, b, c].filter(x => x > 0).length}`])];
+// 76: the window with the needed letters. "A → −1" means one copy more than needed.
+const S76 = 'CRAFTYYACHT', w76 = (label, l, r, c, a, t, at) => [win(label, S76, l, r, { at, n: ['l', 'r'] }), L('still needed', [`C → ${c}`, `A → ${a < 0 ? '−' + -a : a}`, `T → ${t}`]), L('letters with a count above 0', [`missing = ${[c, a, t].filter(x => x > 0).length}`])];
 
 DSA.lesson(76, {
   call: (f, d) => f(d.s, d.t),
   hand: {
-    ask: 'Which is the shortest piece of s that holds an A, a B and a C?',
-    why: '"BANC" holds all three letters in 4 places. The N is extra, and that is allowed. No piece of length 3 holds all three.',
+    ask: 'Which is the shortest piece of s that holds a C, an A and a T?',
+    why: '"ACHT" holds all three letters in 4 places. The H is extra, and that is allowed. No piece of length 3 holds all three.',
     wrong: [
-      ['ADOBEC', 'This is the first piece that holds all three. The task asks for the shortest one, and a shorter one comes later.'],
-      ['ABC', 'These letters never stand side by side in s. The answer must be one unbroken piece of s.'],
-      ['', 'This looks for the exact text "ABC". The letters may stand in any order, with others between them.'],
+      ['CRAFT', 'This is the first piece that holds all three. The task asks for the shortest one, and a shorter one comes later.'],
+      ['CAT', 'These letters never stand side by side in s. The answer must be one unbroken piece of s.'],
+      ['', 'This looks for the exact text "CAT". The letters may stand in any order, with others between them.'],
     ],
   },
   ideas: [
@@ -154,21 +154,21 @@ DSA.lesson(76, {
       name: 'Move both ends', cx: ['O(n + m)', 'O(m)'],
       say: 'Keep one window. Grow it until it is complete. Then drop letters on the left, and a needed letter becomes open again.',
       code: ['function minWindow(s, t) {', '  const need = {};', '  for (const c of t) need[c] = (need[c] || 0) + 1;', '  let open = t.length, l = 0, from = 0, len = Infinity;', '  for (let r = 0; r < s.length; r++) {', '    if (need[s[r]] > 0) { need[s[r]]--; open--; }', '    while (open === 0) {', '      if (r - l + 1 < len) { from = l; len = r - l + 1; }', '      if (s[l] in need) { need[s[l]]++; open++; }', '      l++;', '    }', '  }', '  return len === Infinity ? "" : s.slice(from, from + len);', '}'],
-      fails: { d: { s: S76, t: 'ABC' }, why: 'The window holds two B at one moment, but the count stops at 0 and forgets the second one. When the first B leaves, the code thinks that no B is left. It stops shrinking too early.' },
+      fails: { d: { s: S76, t: 'CAT' }, why: 'The window holds two A at one moment, but the count stops at 0 and forgets the second one. When the first A leaves, the code thinks that no A is left. It stops shrinking too early.' },
       learn: 'Extra copies must be counted too. A needed count may go below 0.',
     },
   ],
   best: { name: 'Window with need counts', cx: ['O(n + m)', 'O(m)'], steps: n => 2 * n }, sizes: { of: 'letters in s', n: [10, 1000, 100000] },
   see: () => [
-    { note: 'The window has grown to "ADOBEC". No count is above 0, so missing is 0. This one number tells us that the window is complete. Its length is 6.', panels: w76('first complete window', 0, 5, 0, 0, 0) },
+    { note: 'The window has grown to "CRAFT". No count is above 0, so missing is 0. This one number tells us that the window is complete. Its length is 5.', panels: w76('first complete window', 0, 4, 0, 0, 0) },
     { ask: { q: 'We noted this window. May start 0 leave now, and never come back?', right: 'Yes, a later end only makes it longer', wrong: ['No, a shorter piece may still start at 0', 'Only when the first letter is not needed'] },
-      note: 'Start 0 has given its best piece, so it is finished. The A leaves, and we need one A again. The window is not complete now, so the right side must grow.', panels: w76('start 0 is finished', 1, 5, 1, 0, 0) },
-    { ask: { q: 'The window grows and meets a second B at index 9. What should the count of B say?', right: '−1, one copy too many', wrong: ['0, because B is already covered', '1, because the new B must be paid for'] },
-      note: 'Below 0 means "we have extra". This is the fact that the last idea forgot. The window still needs an A.', panels: w76('two B inside', 1, 9, 1, -1, 0, { 3: 'on', 9: 'on' }) },
-    { ask: { q: 'An A came in at index 10, so the window is complete again. We drop D and O, and then the B at index 3. What does the count of B say now?', right: '0, so no B is missing', wrong: ['1, so one B is missing', '−1, because one B is still inside'] },
-      note: 'The B at index 9 takes over. The window breaks only when a count goes above 0. So we can go on and drop more letters.', panels: w76('the extra B paid for it', 4, 10, 0, 0, 0, { 9: 'on' }) },
-    { ask: { q: 'The last C makes "ODEBANC" complete. We compare its length, 7, with the best one. How many starts must we compare for this end?', right: 'Several, while the window stays complete', wrong: ['One, the start where the window is now', 'All 13, one for each letter of s'], show: w76('complete again', 6, 12, 0, 0, 0) },
-      note: 'The window shrinks from 7 to 6, 5 and 4 letters, and it is complete each time. So we compare before each drop. The last one is "BANC". Then the B leaves, and the window is broken.', panels: w76('the shortest complete window', 9, 12, 0, 0, 0, { 9: 'hit', 10: 'hit', 11: 'hit', 12: 'hit' }) },
+      note: 'Start 0 has given its best piece, so it is finished. The C leaves, and we need one C again. The window is not complete now, so the right side must grow.', panels: w76('start 0 is finished', 1, 4, 1, 0, 0) },
+    { ask: { q: 'The window grows and meets a second A at index 7. What should the count of A say?', right: '−1, one copy too many', wrong: ['0, because A is already covered', '1, because the new A must be paid for'] },
+      note: 'Below 0 means "we have extra". This is the fact that the last idea forgot. The window still needs a C.', panels: w76('two A inside', 1, 7, 1, -1, 0, { 2: 'on', 7: 'on' }) },
+    { ask: { q: 'A C came in at index 8, so the window is complete again. We drop the R, and then the A at index 2. What does the count of A say now?', right: '0, so no A is missing', wrong: ['1, so one A is missing', '−1, because one A is still inside'] },
+      note: 'The A at index 7 takes over. The window breaks only when a count goes above 0. So we can go on and drop more letters.', panels: w76('the extra A paid for it', 3, 8, 0, 0, 0, { 7: 'on' }) },
+    { ask: { q: 'The last T makes "YYACHT" complete. We compare its length, 6, with the best one. How many starts must we compare for this end?', right: 'Several, while the window stays complete', wrong: ['One, the start where the window is now', 'All 11, one for each letter of s'], show: w76('complete again', 5, 10, 0, 0, 0) },
+      note: 'The window shrinks from 6 to 5 and 4 letters, and it is complete each time. So we compare before each drop. The last one is "ACHT". Then the A leaves, and the window is broken.', panels: w76('the shortest complete window', 7, 10, 0, 0, 0, { 7: 'hit', 8: 'hit', 9: 'hit', 10: 'hit' }) },
   ],
   parts: [
     { name: 'Count the need', lines: [2, 2], what: 'Count the letters of t. missing says how many different letters are not covered yet.', why: 'One number tells us if the window is complete. We never compare whole maps.' },

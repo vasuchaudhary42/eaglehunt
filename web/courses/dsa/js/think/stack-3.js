@@ -12,7 +12,7 @@ DSA.think(224, [
 ]);
 DSA.think(649, [
   { at: 0, q: 'A senator may remove any opponent. Which choice is best?', right: 'The opponent whose turn comes next', wrong: ['The opponent whose turn comes last', 'Any of them: only the numbers count'], why: 'The next opponent would soon remove one of your own senators. This choice takes away a dangerous turn, not only a person.' },
-  { at: 7, q: 'The winner goes back into the queue as a + n. What does the + n express?', right: 'The next turn comes after all who still wait', wrong: ['This senator has used up the only ban', 'This senator now stands behind n opponents'], why: 'Positions in the first round are all below n. Adding n keeps the order and separates the rounds, so one comparison shows who acts first.' },
+  { at: 7, q: 'The winner goes back into the queue as a + n. What does the + n express?', right: 'The next turn comes after all who still wait', wrong: ['This senator may not remove anyone again', 'This senator now stands behind n opponents'], why: 'Positions in the first round are all below n. Adding n keeps the order and separates the rounds, so one comparison shows who acts first.' },
   { at: 'end', q: 'A Radiant winner is put back as a, without + n. What does "RDD" return?', right: '"Radiant"', wrong: ['"Dire"', 'Nothing: the loop never ends'], why: 'R removes the first D and then acts again before the second D had its turn. In a fair round, the second D removes R and Dire wins.', proof: { swap: ['rad.push(a + n)', 'rad.push(a)'], run: f => f('RDD'), gives: 'Radiant' } },
 ]);
 DSA.think(933, [

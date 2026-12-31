@@ -405,7 +405,7 @@ Added after a review of the whole set (2026-12-28). Each one teaches something t
 - [x] 528. Random Pick with Weight (Medium): prefix sums and binary search together, and a random choice
 - [x] 204. Count Primes (Medium): the sieve
 
-Looked at and left out, because the idea is here already or interviews ask it rarely: 1249, 460, 378, 698 (set as a bit mask), 307 (Fenwick tree), 1192, 218, 862.
+Looked at and left out, because the idea is here already or interviews ask it rarely: 378, 862. (1249, 460, 698, 307, 1192 and 218 were added later.)
 
 ## Added 2026-12-28 after the comparison with NeetCode 250 (6 problems)
 
@@ -418,3 +418,24 @@ Looked at and left out, because the idea is here already or interviews ask it ra
 - [x] 310. Minimum Height Trees (Medium)
 - [x] 877. Stone Game (Medium)
 - [x] 895. Maximum Frequency Stack (Hard)
+
+## Added 2026-12-31: the first problem of a strategy (4 problems)
+
+`new-11.js`
+- [x] 733. Flood Fill (Easy)
+- [x] 344. Reverse String (Easy)
+- [x] 203. Remove Linked List Elements (Easy)
+- [x] 701. Insert into a Binary Search Tree (Medium)
+
+## Added 2026-12-31: methods that no other page teaches (7 problems)
+
+`new-9.js`
+- [x] 8. String to Integer (atoi) (Medium)
+- [x] 1249. Minimum Remove to Make Valid Parentheses (Medium)
+- [x] 315. Count of Smaller Numbers After Self (Hard)
+- [x] 460. LFU Cache (Hard)
+
+`new-10.js`
+- [x] 382. Linked List Random Node (Medium)
+- [x] 698. Partition to K Equal Sum Subsets (Medium)
+- [x] 218. The Skyline Problem (Hard)

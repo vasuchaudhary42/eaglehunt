@@ -45,7 +45,7 @@ DSA.problem({
   key: 'Go level by level and link each node to the one after it.',
   recap: ['Put the root in a list: this is the first level.', 'Link neighbours: each node points to the next one in the list. The last one points to nothing.', 'Collect all children: left before right. They are the next level.', 'Repeat: until a level is empty.'],
   cx: 'O(n) time: each node is put into a list once and read once. O(w) extra space, because a list holds at most the widest level, with w nodes.',
-  traps: ['Joining only the two children of one parent. The right child of one parent must also reach the first child of a later parent.', 'Using one long queue without knowing where a level ends. The last node of a level then points at the first node of the level below.', 'Testing only the left child and then pushing both, as you can in problem 116. Here the right child can be missing, and the next round crashes on null.'],
+  traps: ['Joining only the two children of one parent. The right child of one parent must also reach the first child of a later parent.', 'Using one long queue without knowing where a level ends. The last node of a level then points at the first node of the level below.', 'Testing only the left child and then pushing both. That is safe only when every parent has two children, as in problem 116. Here the right child can be missing, and the next round crashes on null.'],
   follow: 'They often ask for O(1) extra space. Walk a finished level through its next pointers and build the level below with a dummy head and a tail. On LeetCode the function returns the root; this page prints each level through its next pointers, with # after each level.',
   fn: 'connect',
   code: [

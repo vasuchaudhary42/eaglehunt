@@ -21,9 +21,9 @@ DSA.problem({
     limits: ['2 ≤ height.length ≤ 10⁵', '0 ≤ height[i] ≤ 10⁴'],
     fits: d => d.height.length >= 2 && d.height.length <= 1e5 && d.height.every(v => Number.isInteger(v) && v >= 0 && v <= 1e4),
     notes: [
-      'The walls 8 (index 1) and 7 (index 8) are 7 apart. The water reaches height 7, so they hold 7 × 7 = 49. No other pair holds more.',
-      'The first and the last wall are both 4 high and stand 4 apart. They hold 4 × 4 = 16.',
-      'The two outer walls hold 1 × 2 = 2. The higher wall in the middle has only neighbours of height 1, so each of those pairs holds 1.',
+      'The walls 8 (index 1) and 7 (index 7) are 6 apart. The water reaches height 7, so they hold 7 × 6 = 42. No other pair holds more.',
+      'The first and the last wall are both 5 high and stand 4 apart. They hold 5 × 4 = 20. The 6 in the middle is only 2 away from each of them, so it holds at most 5 × 2 = 10.',
+      'The two outer walls hold 3 × 2 = 6. The higher wall in the middle has only neighbours of height 3, so each of those pairs holds 3.',
     ],
   },
   ask: 'Each number is the height of a wall. Pick two walls. They hold water up to the shorter wall, across the distance between them. Return the largest amount of water any two walls can hold.',
@@ -50,9 +50,9 @@ DSA.problem({
     '}',
   ],
   call: (f, d) => f(d.height),
-  presets: [{ height: [1, 8, 6, 2, 5, 4, 8, 3, 7] }, { height: [4, 3, 2, 1, 4] }, { height: [1, 2, 1] }],
+  presets: [{ height: [2, 8, 4, 3, 5, 8, 1, 7] }, { height: [5, 2, 6, 3, 5] }, { height: [3, 7, 3] }],
   gen: () => ({ height: R(2 + Math.floor(Math.random() * 7), 0, 9) }),
-  tests: [[{ height: [1, 8, 6, 2, 5, 4, 8, 3, 7] }, 49], [{ height: [1, 1] }, 1], [{ height: [4, 3, 2, 1, 4] }, 16], [{ height: [1, 2, 1] }, 2], [{ height: [0, 5] }, 0]],
+  tests: [[{ height: [2, 8, 4, 3, 5, 8, 1, 7] }, 42], [{ height: [3, 2] }, 2], [{ height: [5, 2, 6, 3, 5] }, 20], [{ height: [3, 7, 3] }, 6], [{ height: [0, 5] }, 0]],
   brute: d => { let best = 0; d.height.forEach((a, i) => d.height.forEach((b, j) => { if (j > i) best = Math.max(best, (a < b ? a : b) * (j - i)); })); return best; },
   run(d) {
     const h = d.height, n = h.length, F = [], s = rec(F); let l = 0, r = n - 1, best = 0, bl = -1, br = -1, asked = 0;

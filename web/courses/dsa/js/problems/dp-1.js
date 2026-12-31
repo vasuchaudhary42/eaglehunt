@@ -62,32 +62,34 @@ DSA.problem({
     ],
   },
   ask: 'Count the ways to cover a 2 × n board completely. You have 2 × 1 dominoes and L-shaped trominoes made of three squares, and you may turn them. Return the count modulo 1 000 000 007.',
-  signals: ['Count all the ways to build something of size n, and the count is huge.', 'A board of width n can end in a few fixed shapes, and each one leaves a smaller board.'],
-  hints: ['Draw all coverings of width 1, 2 and 3 by hand. Can you see how each count depends on earlier counts?', 'Ask how a full tiling can end on the right side. Each ending leaves a smaller full board behind it.', 'The last block is a standing domino, two flat dominoes, or a wider block with an L piece at each end. Add the counts of the boards they leave. Then subtract the same sum for width i − 1.'],
-  idea: 'Sort the tilings by their last block, the part after the last straight vertical cut. A standing domino leaves dp[i − 1] ways. Two flat dominoes leave dp[i − 2] ways. A block closed by a tromino at each side can be 3, 4, 5 or more columns wide. After its first tromino one square sticks out. A flat domino moves this open end one column on, and a second tromino closes the block. So each width has exactly 2 forms, one the mirror image of the other. That makes dp[i] equal to dp[i − 1] + dp[i − 2] + 2 × (dp[i − 3] + … + dp[0]). Write the same sum for dp[i − 1] and subtract it. Most terms cancel, and dp[i] = 2 × dp[i − 1] + dp[i − 3] is left.',
-  steps: ['State: dp[i] is the number of ways to cover a 2 × i board completely.', 'Transition: dp[i] = 2 × dp[i − 1] + dp[i − 3], taken modulo 1 000 000 007.', 'Base cases: dp[0] = 1 for the empty board, dp[1] = 1 and dp[2] = 2.', 'Order: fill i from 3 up to n, because each cell reads smaller cells only.', 'Answer: dp[n].'],
-  key: 'The formula is: two times the count before, plus the count three before.',
-  recap: ['Know the first values: 1 way for width 0, 1 way for width 1, 2 ways for width 2.', 'Each next width: 2 times the last value, plus the value three widths before.', 'Why it works: the last block is one standing domino, two flat ones, or a wider block with a tromino at each side. Adding these up gives the formula.', 'Divide by 1 000 000 007 and keep the remainder: the numbers get very large.'],
-  cx: 'O(n) time: each width is one small sum. O(n) space: the table has one cell per width. Keeping only the last three values makes it O(1).',
-  traps: ['Forgetting the modulo inside the loop. From n = 48 on, the counts are too large for a JavaScript number to hold exactly.', 'Counting only one of the two mirror forms of a wide block. Then n = 3 gives 4, not 5.', 'Setting dp[0] = 0. The empty board has exactly one tiling: place nothing. With 0, n = 3 gives 4, not 5.'],
-  follow: 'Another well-known version keeps two states per column: fully covered, and covered with one square sticking out. It is easier to derive and gives the same numbers.',
+  signals: ['Count all the ways to build something of size n, and the count is huge.', 'A board can end in a few fixed shapes, and each one leaves a smaller board.'],
+  hints: ['Draw all coverings of a board with 3 columns. Then look only at the right end of each one. Which pieces can lie there?', 'Take the last pieces away. Dominoes leave a board of whole columns. What shape does an L leave behind?', 'Count two shapes: whole columns, and whole columns plus one square. A full board ends with an upright domino, two flat ones, or an L in two positions. An L or a flat domino covers the single square.'],
+  idea: 'Ask what covers the last column. It is one upright domino, two flat dominoes, or an L. The dominoes leave a board of whole columns. An L leaves whole columns plus one square, so this second shape gets a count of its own. The L can lie in two positions, one the mirror image of the other, and both leave the same number of coverings. In the second shape, only an L or a flat domino can cover the single square, and both lead to a smaller shape that is already counted. Every covering has exactly one of these endings. So no covering is missed, and none is counted twice.',
+  steps: ['State: full[i] is the number of ways to cover i whole columns. half[i] is the same for i whole columns plus one square of the next column.', 'full[i]: an upright domino leaves full[i − 1], two flat dominoes leave full[i − 2], and an L in two positions leaves 2 × half[i − 2]. Add them.', 'half[i]: on the single square, an L leaves full[i − 1], and a flat domino leaves half[i − 1]. Add them.', 'Base cases: full[0] = 1 and full[1] = 1, half[0] = 0 and half[1] = 1.', 'Order: i from 2 up to n. Take both sums modulo 1 000 000 007.', 'Answer: full[n].'],
+  key: 'Count two shapes: a board with a straight end, and the same board with one square more.',
+  recap: ['Two counts for each width: one for whole columns, one for whole columns plus one square.', 'Straight end: add what is left after an upright domino, two flat ones, and an L in two positions.', 'One square more: add what is left after an L and after a flat domino.', 'Start: the empty board has one covering, place nothing. A single square has none.', 'Keep the remainder in each round: the counts get very large.'],
+  cx: 'O(n) time: each width needs two small sums. O(n) space: there are two numbers for each width. Only the last two widths are read, so four variables would make it O(1).',
+  traps: ['Forgetting the modulo inside the loop. From n = 48 on, the counts are too large for a JavaScript number to hold exactly.', 'Counting the L only once. It can lie in two positions, so half counts twice. With once, n = 4 gives 8, not 11.', 'Setting full[0] = 0. The empty board has exactly one covering: place nothing. With 0, n = 2 gives 1, not 2.'],
+  follow: 'Can one list do it? Yes. Take the rule for full[i] and subtract the rule for full[i − 1]. Then half disappears. What stays is full[i] = 2 × full[i − 1] + full[i − 3], for i from 3 on, with the start values 1, 1, 2. It is short, but you must be able to explain it, and the two counts are the way to do that.',
   fn: 'numTilings',
   code: [
     'function numTilings(n) {',
     '  const MOD = 1e9 + 7;',
-    '  const dp = [1, 1, 2];                // dp[i] = ways to cover a 2 x i board',
-    '  for (let i = 3; i <= n; i++) {',
-    '    dp[i] = (2 * dp[i - 1] + dp[i - 3]) % MOD;',
+    '  const full = [1, 1];     // full[i]: ways to cover i whole columns',
+    '  const half = [0, 1];     // half[i]: ways for i whole columns plus one square',
+    '  for (let i = 2; i <= n; i++) {',
+    '    full[i] = (full[i - 1] + full[i - 2] + 2 * half[i - 2]) % MOD;',
+    '    half[i] = (full[i - 1] + half[i - 1]) % MOD;',
     '  }',
-    '  return dp[n];',
+    '  return full[n];',
     '}',
   ],
   call: (f, d) => f(d.n),
   presets: [{ n: 7 }, { n: 3 }, { n: 1 }],
   gen: () => ({ n: Math.random() < 0.6 ? 1 + Math.floor(Math.random() * 9) : 10 + Math.floor(Math.random() * 15) }),
   tests: [[{ n: 1 }, 1], [{ n: 2 }, 2], [{ n: 3 }, 5], [{ n: 4 }, 11], [{ n: 30 }, 312342182]],
-  // Small boards: place pieces one by one and count the full boards. Larger boards: a different DP with two
-  // states per column (full, or one square sticking out), in BigInt.
+  // Small boards: place pieces one by one and count the full boards. Larger boards: the short rule with one list,
+  // 2 × the count before plus the count three widths back, in BigInt.
   brute: d => {
     const n = d.n;
     if (n <= 9) {
@@ -109,22 +111,30 @@ DSA.problem({
       };
       return go();
     }
-    const M = 1000000007n, full = [1n, 1n], part = [0n, 0n];
-    for (let i = 2; i <= n; i++) { full[i] = (full[i - 1] + full[i - 2] + 2n * part[i - 1]) % M; part[i] = (part[i - 1] + full[i - 2]) % M; }
-    return Number(full[n]);
+    const M = 1000000007n, w = [1n, 1n, 2n];
+    for (let i = 3; i <= n; i++) w[i] = (2n * w[i - 1] + w[i - 3]) % M;
+    return Number(w[n]);
   },
   run(d) {
-    const n = d.n, MOD = 1e9 + 7, dp = [1, 1, 2], F = [], s = rec(F);
-    const show = (i, done) => [strip('dp[i] = ways to cover a 2 × i board', dp, x => (done ? (x === n ? 'hit' : '') : x === i ? 'on' : i >= 3 && x === i - 1 ? 'sel' : i >= 3 && x === i - 3 ? 'r2' : ''))].concat(i >= 3 && i <= 9 ? [L(`the same ${dp[i]} tilings, sorted by the width of their last block`, dp.slice(0, i).map((v, k) => (i - k < 3 ? `${i - k} wide: ${v}` : `${i - k} wide: 2 × ${v}`)).reverse())] : []);
-    s(3, 'State: dp[i] is the number of ways to cover a 2 × i board. Base cases: dp[0] = 1 (place nothing), dp[1] = 1 and dp[2] = 2.', show(-1), [['n', n]]);
-    for (let i = 3; i <= n; i++) {
-      const raw = 2 * dp[i - 1] + dp[i - 3], v = raw % MOD;
-      const ask = i === Math.min(n, 4) ? { ask: { q: `dp[${i - 1}] = ${dp[i - 1]} and dp[${i - 3}] = ${dp[i - 3]}. What is dp[${i}]?`, right: String(v), wrong: others(v, [dp[i - 1] + dp[i - 2], dp[i - 1] + dp[i - 2] + dp[i - 3], 2 * dp[i - 1]]) } } : {};
-      dp[i] = v;
-      s(5, `dp[${i}] = 2 × dp[${i - 1}] + dp[${i - 3}] = 2 × ${dp[i - 1]} + ${dp[i - 3]} = ${raw}.${raw !== v ? ' After the modulo it is ' + v + '.' : ''}${i <= 9 ? ` Sorted by the last block, the sum is the same: ${dp.slice(0, i).reverse().map((x, k) => (k < 2 ? x : `2 × ${x}`)).join(' + ')}.` : ''}`, show(i), [['i', i], ['dp[i]', v]], ask);
+    const n = d.n, MOD = 1e9 + 7, full = [1, 1], half = [0, 1], F = [], s = rec(F);
+    // Both counts by width. m: { f4: 'on', h2: 'sel' }. A long table shows its last 8 columns.
+    const both = (m = {}) => { const w = Math.max(full.length, half.length), from = Math.max(0, w - 8), cols = Array.from({ length: w - from }, (_, k) => from + k); return G('both counts by width', [['f', full], ['h', half]].map(([r, l]) => cols.map(x => ({ v: l[x] === undefined ? '·' : l[x], c: m[r + x] || '' }))), { rh: ['full', 'half'], ch: cols }); };
+    const board = (label, rows) => G(label, rows.map(r => [...r].map(v => ({ v: v === '?' ? '?' : '', c: v === '?' ? 'out' : 'none' }))));
+    const sum = (label, rows) => G(label, rows.map(r => r.map((v, j) => ({ v: String(v).replace(/ /g, '\u00a0'), c: j === 2 ? 'sel' : '' }))), { ch: ['the end is', 'it leaves', 'ways'].map(x => x.replace(/ /g, '\u00a0')) });
+    s(3, 'full[i] is the number of ways to cover i whole columns. The empty board has one way: place nothing. One column has one way: an upright domino.', [board('full[3] counts this shape', ['???', '???']), both({ f0: 'on', f1: 'on' })], [['n', n], ['full', '1, 1']]);
+    s(4, 'half[i] is the number of ways for i whole columns plus one square. A single square has no way, because no piece fits on it. One column plus one square is exactly one L.', [board('half[3] counts this shape', ['????', '??? ']), both({ h0: 'on', h1: 'on' })], [['n', n], ['half', '0, 1']]);
+    for (let i = 2; i <= n; i++) {
+      const a = full[i - 1], b = full[i - 2], h = half[i - 2], raw = a + b + 2 * h, v = raw % MOD;
+      const ask = i === Math.min(n, 4) ? { ask: { q: `full[${i - 1}] = ${a}, full[${i - 2}] = ${b} and half[${i - 2}] = ${h}. What is full[${i}]?`, right: String(v), wrong: others(v, [a + b + h, a + b, v + 1, v + 2]) } } : {};
+      full[i] = v;
+      s(6, `${i} whole columns. Ways after an upright domino: ${a}. After two flat ones: ${b}. After an L in two positions: 2 × ${h}. Together ${raw}.${raw !== v ? ' After the modulo it is ' + v + '.' : ''}`, [both({ ['f' + i]: 'on', ['f' + (i - 1)]: 'sel', ['f' + (i - 2)]: 'sel', ['h' + (i - 2)]: 'r2' }), sum(`what covers the last of ${i} columns`, [['upright domino', `full[${i - 1}]`, a], ['two flat dominoes', `full[${i - 2}]`, b], ['L, two positions', `2 × half[${i - 2}]`, 2 * h]])], [['i', i], ['full[i]', v]], ask);
+      const k = half[i - 1], raw2 = a + k, w = raw2 % MOD;
+      const ask2 = i === 5 ? { ask: { q: `${i} whole columns plus one square: full[${i - 1}] = ${a} and half[${i - 1}] = ${k}. What is half[${i}]?`, right: String(w), wrong: others(w, [a + 2 * k, a + b]) } } : {};
+      half[i] = w;
+      s(7, `${i} columns plus one square. Ways after an L on that square: ${a}. After a flat domino: ${k}. Together ${raw2}.${raw2 !== w ? ' After the modulo it is ' + w + '.' : ''}`, [both({ ['h' + i]: 'on', ['f' + (i - 1)]: 'sel', ['h' + (i - 1)]: 'r2' }), sum(`what covers the square after column ${i}`, [['an L', `full[${i - 1}]`, a], ['flat domino', `half[${i - 1}]`, k]])], [['i', i], ['half[i]', w]], ask2);
     }
-    s(7, n < 3 ? `n = ${n} is a base case, so the loop never runs. The answer is dp[${n}] = ${dp[n]}.` : `The table is filled up to n. The answer is dp[${n}] = ${dp[n]}.`, show(-1, true), [['answer', dp[n]]], { end: true });
-    F.res = dp[n]; return F;
+    s(9, n < 2 ? `n = ${n} is a base case, so the loop never runs. The answer is full[${n}] = ${full[n]}.` : `Both lists are filled up to n. The board has whole columns, so the answer is full[${n}] = ${full[n]}.`, [both({ ['f' + n]: 'hit' })], [['answer', full[n]]], { end: true });
+    F.res = full[n]; return F;
   },
 });
 
@@ -347,9 +357,9 @@ DSA.problem({
     ],
   },
   ask: 'Letters A to Z are written as the numbers 1 to 26. You get a string of digits. Count the ways to split it into numbers from 1 to 26. A piece may not start with 0.',
-  signals: ['Count the ways to split a string, where each piece has one or two characters.', 'The count for a prefix depends only on the two shorter prefixes before it.'],
-  hints: ['Look at the end of the string. The last letter used either one digit or two digits.', 'One digit works unless it is 0. Two digits work when they form a number from 10 to 26.', 'Keep the counts for the two shorter prefixes. Add the first if the last digit is valid. Add the second if the last pair is valid.'],
-  idea: 'Every decoding of a prefix ends with a one-digit letter or a two-digit letter, so the two groups do not overlap. The first group is as large as the count without the last digit. The second is as large as the count without the last two. A choice that is not valid adds nothing.',
+  signals: ['Count the ways to split a string, where each piece has one or two characters.', 'The count for the first i digits depends only on the counts for i − 1 and for i − 2 digits.'],
+  hints: ['Look at the end of the string. The last letter used either one digit or two digits.', 'One digit works unless it is 0. Two digits work when they form a number from 10 to 26.', 'Keep two counts: one without the last digit, one without the last two digits. Add the first if the last digit is valid. Add the second if the last pair is valid.'],
+  idea: 'A decoding is one way to read digits as letters. A prefix is the first digits of s. Every decoding of a prefix ends with a one-digit letter or a two-digit letter, so the two groups do not overlap. The first group is as large as the count without the last digit. The second is as large as the count without the last two. A choice that is not valid adds nothing.',
   steps: ['prev and cur hold the ways for the two shorter prefixes. cur starts at 1: the empty prefix has one decoding. The first round does not use prev, so its start value does not matter.', 'For each new digit, start ways at 0.', 'If the digit is not 0, add cur.', 'If the last two digits form a number from 10 to 26, add prev.', 'Shift: prev = cur and cur = ways. Return cur at the end.'],
   key: 'The last letter comes from one digit or from two digits. Add both ways.',
   recap: ['Start: an empty text has 1 way.', 'Last digit is not 0: add the ways of the text without this digit.', 'Last two digits are 10 to 26: add the ways of the text without these two.', 'Neither is possible: there are 0 ways.'],

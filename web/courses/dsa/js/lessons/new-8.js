@@ -89,17 +89,20 @@ const NUM = [0, 3, 2, 5, 1, 6, 4], LOW = [0, 3, 0, 3, 0, 6, 3], EXTRA = ['2-0', 
 const net = (label, cls = {}, lab = () => '', line = {}, dir = true, also = []) => GR(label, PLACE.map(([x, y], i) => ({ id: i, v: i, x, y, c: Object.keys(cls).find(k => cls[k].includes(i)) || '', lab: lab(i) })), CON.concat(also).map(([a, b]) => { const key = `${a}-${b}`, step = dir && !EXTRA.includes(key) && !also.some(e => e[0] === a && e[1] === b); return { a, b, dir: step, c: line[key] || (step ? 'sel' : dir ? 'r2' : '') }; }));
 const nums = i => String(NUM[i]), pair = i => `${NUM[i]} | ${LOW[i]}`;
 const table = (label, known, cls = {}) => G(label, [NUM.map((v, i) => ({ v, c: cls['n' + i] || '' })), LOW.map((v, i) => ({ v: known.includes(i) ? v : '·', c: cls['l' + i] || '' }))], { rh: ['num', 'low'], ch: PLACE.map((_, i) => `node ${i}`) });
+// The small network of example 1. The DFS meets the nodes in the order 0, 1, 2, 3, 4, so a name is also a number.
+const SPOT = [[0.02, 0.5], [0.34, 0.5], [0.64, 0.05], [0.64, 0.92], [0.98, 0.92]], SMALL = [[0, 1], [1, 2], [2, 3], [3, 1], [3, 4]];
+const small = (label, cls = {}, lab = () => '', line = {}, dir = true) => GR(label, SPOT.map(([x, y], i) => ({ id: i, v: i, x, y, c: Object.keys(cls).find(k => cls[k].includes(i)) || '', lab: lab(i) })), SMALL.map(([a, b]) => { const key = `${a}-${b}`, step = dir && key !== '3-1'; return { a, b, dir: step, c: line[key] || (step ? 'sel' : dir ? 'r2' : '') }; }));
+const known = low => i => (low[i] === undefined ? `${i}` : `${i} | ${low[i]}`);   // num, or num | low
 const NEAR = ['  const near = Array.from({ length: n }, () => []);', '  for (const [a, b] of connections) { near[a].push(b); near[b].push(a); }'];
 
 DSA.lesson(1192, {
-  pic: d => [d.n === 7 ? net('the network', {}, () => '', {}, false) : L('connections', d.connections.map(e => e.join(' – ')))],
+  pic: d => [d.n === 7 ? net('the network', {}, () => '', {}, false) : JSON.stringify(d.connections) === JSON.stringify(SMALL) ? small('the network', {}, () => '', {}, false) : L('connections', d.connections.map(e => e.join(' – ')))],
   hand: {
     ask: 'Which cables must not fail? Find every cable whose loss cuts this network into two parts.',
-    why: 'Take away 4–1, and the three computers on the left lose the others. Take away 3–5, and computer 5 is alone. Every other cable lies on a circle, so there is a way around it.',
+    why: 'Take away 0–1, and computer 0 is alone. Take away 3–4, and computer 4 is alone. The other three cables form a circle: when one of them fails, there is a way around it.',
     wrong: [
-      [[[3, 5]], 'This finds only the cable to a computer with one link. The cable 4–1 joins two circles. Both of its ends have more links, and it is still the only way across.'],
-      [[[4, 1]], 'The part that is cut off may be a single computer. Without 3–5, computer 5 cannot reach anybody.'],
-      [[[4, 1], [3, 5], [1, 6]], 'Without 1–6 there is still the way 1–3–6. So this cable may fail.'],
+      [[[0, 1]], 'Computer 4 has only one cable too. Without 3–4 it cannot reach anybody.'],
+      [[[0, 1], [3, 4], [1, 2]], 'Without 1–2 there is still the way 1, 3, 2. So this cable may fail.'],
     ],
   },
   ideas: [
@@ -111,36 +114,32 @@ DSA.lesson(1192, {
       learn: 'One walk must be enough. While we walk, each part should tell us if it has another way back.',
     },
     {
-      name: 'Ask the next computer', cx: ['O(n + c)', 'O(n + c)'],
-      say: 'Walk with DFS. When we step from u to a new computer v, look at the links of v. If v has no other link to a visited computer, call u–v critical.',
-      code: ['function criticalConnections(n, connections) {', ...NEAR, '  const seen = new Array(n).fill(false), out = [];', '  const visit = (u, parent) => {', '    seen[u] = true;', '    let back = false;                  // has u itself another link back?', '    for (const v of near[u]) {', '      if (v === parent) continue;', '      if (seen[v]) back = true;', '      else if (!visit(v, u)) out.push([u, v]);', '    }', '    return back;', '  };', '  visit(0, -1);', '  return out;', '}'],
-      fails: { d: { n: 3, connections: [[0, 1], [1, 2], [2, 0]] }, why: 'In this circle the walk goes 0, 1, 2. Computer 1 has no direct link back, so 0–1 is reported. But computer 2, one step further, is joined to 0. The way back began deeper.' },
-      learn: 'The way back can begin anywhere behind the cable. So a child must report for its whole part.',
-    },
-    {
       name: 'Pass a yes or no up', cx: ['O(n + c)', 'O(n + c)'],
-      say: 'Now a child also says yes when any computer behind it has a link back. Only a part without any link back makes a critical cable.',
+      say: 'Walk once with DFS. When a computer and everything behind it are done, it answers one question: does a second link lead from here back to a visited computer? If the answer is no, the cable to it is critical.',
       code: ['function criticalConnections(n, connections) {', ...NEAR, '  const seen = new Array(n).fill(false), out = [];', '  const visit = (u, parent) => {', '    seen[u] = true;', '    let back = false;', '    for (const v of near[u]) {', '      if (v === parent) continue;', '      if (seen[v]) { back = true; continue; }', '      const below = visit(v, u);', '      if (!below) out.push([u, v]);', '      back = back || below;            // the whole part of v counts', '    }', '    return back;', '  };', '  visit(0, -1);', '  return out;', '}'],
-      fails: { d: { n: 7, connections: CON }, why: 'The cable 4–1 is missing in the answer. Computer 3 has a link back, so its part says yes. But this link ends at 1. It never gets back to 4, so it does not help the cable 4–1.' },
+      fails: { d: { n: 5, connections: SMALL }, why: 'The cable 0–1 is missing in the answer. Computer 3 has a second link back, so it says yes. 2 and 1 pass this yes on to 0. But the link ends at 1. It never gets back to 0, so it does not help the cable 0–1.' },
       learn: 'Yes or no is not enough. We must know how far back the link goes. A number can say that.',
     },
   ],
   best: { name: 'Pass up how far back', cx: ['O(n + c)', 'O(n + c)'], steps: n => 4 * n },
   sizes: { of: 'computers', n: [10, 1000, 100000] },
   see: () => [
-    { ask: { q: 'The arrows are the steps of one DFS that starts at 0. It did not need the links 2–0 and 3–1. Can one of these two be critical?', right: 'Neither, the arrows join all nodes', wrong: ['Only 2–0, because it leads to the start', 'Both, because no arrow uses them'], show: [net('arrows = steps of the DFS')] },
-      note: 'The arrows alone reach every node. So without 2–0 or 3–1 the network still holds together. Only an arrow can be critical, and we test each one. The number under a node, num, says in which order the DFS met it. A smaller number means an older node.', panels: [net('num = order of the visit', {}, nums)] },
-    { ask: { q: 'Cut the arrow from 1 to 6. The nodes 6, 3 and 5 are behind it. What can still save them?', right: 'Any link from 6, 3 or 5 to the rest', wrong: ['Only a second link of node 6 itself', 'Nothing, because the arrow is gone'] },
-      note: 'Node 3 has the extra link to 1. So the part behind the cut is still joined to the rest: 6 goes over 3 to 1. The link does not begin at 6. That is why a node must answer for everything behind it.', panels: [net('the arrow 1–6 is cut', { on: [6, 3, 5] }, nums, { '1-6': 'bad', '3-1': 'hit' })] },
-    { ask: { q: 'Say there was one more link, 2–5. The DFS stands at 2 and has not met 5 yet. What would it do?', right: 'Step to 5 at once', wrong: ['Skip 5 and meet it later, from 3', 'Note 2–5 as an extra link'] },
-      note: 'So 2–5 would be an arrow. No link is ever left over between two separate branches: the first branch would have stepped along it. So an extra link always leads back to a node on the way from the start. That is why a smaller number means further back.', panels: [net('green: extra links lead back along the arrows', {}, nums, { '2-0': 'hit', '3-1': 'hit' })] },
-    { ask: { q: 'We need one value for a node: the oldest number that its part can reach. We call it low. The DFS is at 3 and sees the extra link to 1. What is low of 3?', right: '3, the number of node 1', wrong: ['1, the name of the node', '5, its own number'] },
-      note: 'Node 3 has number 5. By its extra link it reaches node 1, which has number 3. So low falls from 5 to 3. Node 5 is a dead end: its low stays 6, its own number. Under the nodes we now write num | low.', panels: [net('num | low', { on: [3], sel: [1] }, i => (i === 3 || i === 5 ? pair(i) : nums(i)), { '3-1': 'on' }), table('the two numbers', [3, 5], { l3: 'on', n1: 'sel' })] },
-    { ask: { q: 'We step back from 3 to 6, and from 6 to 1. Node 6 has number 4 and no extra link of its own. What is low of 6?', right: '3', wrong: ['4', '5'] },
-      note: 'What node 3 reaches, node 6 reaches too: it goes down the arrow first. So 6 takes over the 3. Now test the arrow 1–6. low of 6 is 3, and num of 1 is 3. The part gets back to node 1 itself, so 1–6 is safe.', panels: [net('6 takes over low from 3', { on: [6], sel: [1] }, i => ([3, 5, 6].includes(i) ? pair(i) : nums(i)), { '1-6': 'on', '6-3': 'on' }), table('test 1–6: 3 is not above 3', [3, 5, 6], { l6: 'on', n1: 'sel' })] },
-    { ask: { q: 'Back at 4. low of 1 is 3, and num of 4 is 1. What does this say about the link 4–1?', right: 'Critical: no way leads back to 4', wrong: ['Safe: the part of 1 has a link back', 'Critical: node 1 has no extra link'] },
-      note: 'The oldest number behind this link is 3, and node 4 has number 1. So nothing from there comes back to 4 or to an older node. The link is the only way. The yes or no of the last idea could not see this.', panels: [net('4–1 is critical', { on: [1, 6, 3, 5], sel: [4] }, i => (i === 0 || i === 4 || i === 2 ? nums(i) : pair(i)), { '4-1': 'hit' }), table('test 4–1: 3 is above 1', [1, 3, 5, 6], { l1: 'on', n4: 'sel' })] },
-    { note: 'On the left, the link 2–0 gave low 0 to 2 and 4. For each arrow, compare low at its tip with num at its start. Low is larger only twice: 4–1 with 3 above 1, and 3–5 with 6 above 5. These two links are critical. Such a link is called a bridge.', panels: [net('num | low, green = critical', {}, pair, { '4-1': 'hit', '3-5': 'hit' }), table('the final numbers', [0, 1, 2, 3, 4, 5, 6])] },
+    { ask: { q: 'One DFS starts at 0. Each arrow is a step to a new computer. The walk did not need the link 3–1. Can this link be critical?', right: 'No, the arrows alone join all computers', wrong: ['Yes, because no arrow uses it', 'No, because we met 1 before 3'], show: [small('arrows = steps of the DFS')] },
+      note: 'Only an arrow can be critical, so we test each arrow. Under each computer stands num, its number in the order of the visit. Here the walk goes 0, 1, 2, 3, 4, so number and name are the same. A smaller number means: we met it earlier. We say it is older.', panels: [small('num = order of the visit', {}, known({}))] },
+    { ask: { q: 'Cut the arrow from 1 to 2. The computers 2, 3 and 4 are behind it. What can still save them?', right: 'Any link from 2, 3 or 4 back to the rest', wrong: ['Only a second link of computer 2 itself', 'Nothing, because the arrow is gone'] },
+      note: 'Computer 3 has the link to 1, so all three still reach the rest. This link does not start at 2. That is why a computer must answer for everything behind it, not only for itself.', panels: [small('the arrow 1–2 is cut', { on: [2, 3, 4] }, known({}), { '1-2': 'bad', '3-1': 'hit' })] },
+    { ask: { q: 'For each computer we keep one more number, low: the oldest number that its part gets back to. The walk is at 3 and sees the link to 1. What is low of 3?', right: '1', wrong: ['3', '2'] },
+      note: 'At first low of 3 is 3, its own number. The link to 1 leads further back, so low falls to 1. We do not count the arrow from 2, because it is the link that we want to test. Under the computers we now write num | low.', panels: [small('num | low', { on: [3], sel: [1] }, known({ 3: 1 }), { '3-1': 'on' })] },
+    { ask: { q: 'The walk steps from 3 to 4. Computer 4 has no other link, so its low stays 4. Is the arrow 3–4 critical?', right: 'Yes, 4 cannot get back to 3', wrong: ['No, because low of 3 is 1', 'Yes, because low of 3 is smaller than 3'] },
+      note: 'This is the test: compare low behind the arrow with num at its start. low of 4 is 4, and num of 3 is 3. The low is greater, so nothing from there gets back to 3. The link is critical.', panels: [small('test 3–4: low 4 is above num 3', { on: [4], sel: [3] }, known({ 3: 1, 4: 4 }), { '3-4': 'hit' })] },
+    { ask: { q: 'We step back from 3 to 2. Computer 2 has no extra link of its own. What is low of 2?', right: '1, taken over from 3', wrong: ['2, its own number', '3, the number of the next computer'] },
+      note: 'What 3 can reach, 2 can reach too: it goes to 3 first. Test 2–3: low 1 is not above num 2, so it is safe. Then test 1–2: low 1 is not above num 1. The part gets back to 1 itself, and that is enough.', panels: [small('2 takes over low from 3', { on: [2], sel: [1] }, known({ 2: 1, 3: 1, 4: 4 }), { '3-4': 'hit', '1-2': 'on', '2-3': 'on' })] },
+    { ask: { q: 'Last test: the arrow 0–1. low of 1 is 1, and num of 0 is 0. What does this say?', right: 'Critical, the way back ends at 1', wrong: ['Safe, because 3 has a link back', 'Safe, because 1 has three links'] },
+      note: 'Low 1 is above num 0. The part behind this arrow gets back to 1, but never to 0. So 0–1 is critical too. The yes or no of the last idea could not see this. The number can.', panels: [small('test 0–1: low 1 is above num 0', { on: [1], sel: [0] }, known({ 0: 0, 1: 1, 2: 1, 3: 1, 4: 4 }), { '0-1': 'hit', '3-4': 'hit' })] },
+    { ask: { q: 'Example 2: the walk now goes 0, 4, 2 and later 1, 6, 3, 5. Say there was one more link, 2–5. What would the walk do at 2?', right: 'Step to 5 at once', wrong: ['Leave 2–5 over as an extra link', 'Skip 5 and meet it later, from 3'], show: [net('example 2: num = order of the visit', {}, nums)] },
+      note: 'So an extra link never joins two separate branches: the first branch would have walked along it. It always leads back along the way we came, like 2–0 and 3–1 here. That is why a smaller number really means further back.', panels: [net('num = order of the visit; green = extra links', {}, nums, { '2-0': 'hit', '3-1': 'hit' })] },
+    { ask: { q: 'Here names and numbers differ. low of 6 is 3, and num of 1 is 3. Is the arrow 1–6 critical?', right: 'No, the part of 6 gets back to 1', wrong: ['Yes, because low of 6 is greater than 1', 'No, because low of 6 is smaller than 6'] },
+      note: 'Compare the numbers under the nodes, not the names. Low is above num only twice: at 4–1 with 3 above 1, and at 3–5 with 6 above 5. These two links are critical. Such a link is usually called a bridge.', panels: [net('num | low, green = critical', {}, pair, { '4-1': 'hit', '3-5': 'hit' }), table('the final numbers', [0, 1, 2, 3, 4, 5, 6])] },
   ],
   parts: [
     { name: 'Neighbours', lines: [2, 3], what: 'Write every connection into the lists of both of its ends.', why: 'Data goes both ways, and the DFS asks each node for all its links.' },
@@ -148,7 +147,7 @@ DSA.lesson(1192, {
     { name: 'Enter a node', lines: [8, 9], what: 'Give it the next number, and set low to the same number.', why: 'Before it has seen a link back, the oldest node it reaches is itself.' },
     { name: 'Skip the way in', lines: [10, 11], what: 'Look at each neighbour, but not at the parent.', why: 'We ask what is left when this very link fails. It cannot count as its own second way.' },
     { name: 'A new neighbour', lines: [12, 15], what: 'Visit it first. Take over its low if it is smaller. Then test the link to it.', why: 'low of the child is final only after the visit, when its whole part is done.' },
-    { name: 'An extra link', lines: [16, 18], what: 'The neighbour has a number already. Keep the smaller of low and this number.', why: 'If the neighbour is older, this is a way back. If it is younger, its number is larger and changes nothing.' },
+    { name: 'An extra link', lines: [16, 18], what: 'The neighbour has a number already. Keep the smaller of low and this number.', why: 'If the neighbour is older, this is a way back. If we met it later, its number is larger and changes nothing.' },
     { name: 'Start and answer', lines: [21, 22], what: 'Start at node 0, which has no parent, and return the bridges.', why: 'All nodes are joined, so one start reaches everybody.' },
   ],
   build: {

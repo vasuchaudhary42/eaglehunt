@@ -1,4 +1,4 @@
-// Trees and binary search trees, part 3: level sums, lowest common ancestor, in-order on a BST, building from traversals.
+// Trees and binary search trees, part 3: level sums, lowest common ancestor, inorder on a BST, building from traversals.
 // Rules are in .claude/skills/dsa-course/SKILL.md. Check with: node tools/check.js --file js/problems/tree-3.js
 (() => {
 // How every statement describes a tree given by its root.
@@ -231,7 +231,7 @@ DSA.problem({
   follow: 'What if p or q may be missing? Then never stop early. Visit both sides first and count how many of p and q were found; p and q still report themselves. Accept the answer only when the count is 2. A chain of 100,000 nodes overflows the call stack in plain Node; a stack of your own avoids that.',
 });
 
-// ---- In-order means sorted
+// ---- Inorder means sorted
 DSA.problem({
   num: 173,
   full: {
@@ -251,7 +251,7 @@ DSA.problem({
   },
   ask: 'Build an iterator over a binary search tree. Each call to next returns the next smallest value. hasNext says if a value is left. Use memory for about one root-to-leaf path only, not for all values.',
   signals: ['Values of a search tree are wanted in sorted order, one at a time.', 'The memory limit is the height of the tree, so you cannot copy all values into an array first.'],
-  hints: ['An in-order walk gives the values in sorted order. How can you pause that walk after every value?', 'A recursive walk remembers the nodes it will come back to. Keep those nodes on your own stack instead.', 'Push the root and then every left child on the way down. For next, pop a node, then push its right child and all left children below that. Return the popped value.'],
+  hints: ['An inorder walk gives the values in sorted order. How can you pause that walk after every value?', 'A recursive walk remembers the nodes it will come back to. Keep those nodes on your own stack instead.', 'Push the root and then every left child on the way down. For next, pop a node, then push its right child and all left children below that. Return the popped value.'],
   idea: 'Every value not returned yet is on the stack or in the right subtree of a node on the stack. Values in a right subtree are larger than their node, so they can wait. Each node is smaller than the one under it in the stack, so the top is the smallest value left. After the top is popped, the values of its right subtree come next: they are larger than it, but smaller than every node still on the stack. pushLeft puts the left path of that subtree on top, so the rule holds again.',
   steps: ['Write a helper pushLeft: push a node, move to its left child, and repeat until there is no node.', 'Constructor: call pushLeft with the root.', 'next: pop a node. Call pushLeft with its right child. Return the value of the popped node.', 'hasNext: return true if the stack is not empty.'],
   key: 'Keep the path to the next smallest node on a stack.',
@@ -353,8 +353,8 @@ DSA.problem({
   },
   ask: 'Return the k-th smallest value of a binary search tree. k starts at 1, so k = 1 means the smallest value.',
   signals: ['A search tree and a question about rank or sorted position.', 'You need only the first k values in sorted order, not all of them.'],
-  hints: ['In which order does an in-order walk visit the values of a search tree?', 'In sorted order. So count the nodes as you visit them and stop at number k.', 'Use a stack. Push nodes while going left. Pop one node: that is the next value. Subtract 1 from k. At 0 return it, otherwise go to its right child.'],
-  idea: 'In a search tree, everything on the left of a node is smaller and everything on the right is larger. An in-order walk visits left, node, right, so it meets the values from smallest to largest. The k-th node it meets is the answer.',
+  hints: ['In which order does an inorder walk visit the values of a search tree?', 'In sorted order. So count the nodes as you visit them and stop at number k.', 'Use a stack. Push nodes while going left. Pop one node: that is the next value. Subtract 1 from k. At 0 return it, otherwise go to its right child.'],
+  idea: 'In a search tree, everything on the left of a node is smaller and everything on the right is larger. An inorder walk visits left, node, right, so it meets the values from smallest to largest. The k-th node it meets is the answer.',
   steps: ['Start with an empty stack and cur at the root.', 'While cur is a node, push it and move to its left child.', 'Pop a node. It is the next value in sorted order.', 'Subtract 1 from k. If k is 0, return the value of this node.', 'Otherwise set cur to its right child and repeat.'],
   key: 'Visit left, node, right. In a search tree this gives the values in sorted order.',
   recap: ['Go left as far as possible: put every node on a stack.', 'Take the top node off: it is the next smallest value.', 'Count it: if it is number k, return it.', 'Go to its right child: and repeat.'],
@@ -383,14 +383,14 @@ DSA.problem({
   },
   ask: 'Given a binary search tree with at least two nodes, return the smallest difference between the values of any two different nodes.',
   signals: ['A search tree and a question about values that are close to each other.', 'In sorted order, the two closest values are always neighbours.'],
-  hints: ['If the values were in a sorted array, which pairs would you need to compare?', 'Only neighbours. An in-order walk of a search tree visits the values in sorted order, so each node needs only the value visited just before it.', 'Walk in-order and keep prev, the last visited value. At each node, compare its value minus prev with the best. Then set prev to this value.'],
-  idea: 'Take any two values that are not neighbours in sorted order. A value lies between them, and it is closer to each of them than they are to each other. So the smallest difference is between two sorted neighbours, and in-order gives exactly those pairs.',
+  hints: ['If the values were in a sorted array, which pairs would you need to compare?', 'Only neighbours. An inorder walk of a search tree visits the values in sorted order, so each node needs only the value visited just before it.', 'Walk inorder and keep prev, the last visited value. At each node, compare its value minus prev with the best. Then set prev to this value.'],
+  idea: 'Take any two values that are not neighbours in sorted order. A value lies between them, and it is closer to each of them than they are to each other. So the smallest difference is between two sorted neighbours, and inorder gives exactly those pairs.',
   steps: ['Set prev to null and best to Infinity.', 'Visit the left subtree.', 'If prev is not null, set best to the smaller of best and value − prev.', 'Set prev to the value of this node.', 'Visit the right subtree. After the walk, return best.'],
   key: 'In sorted order, the smallest difference is always between two neighbours.',
   recap: ['Visit left, node, right: this gives the values in sorted order.', 'Remember the value before: at first there is none.', 'Compare: this value minus the one before. Keep the smallest difference.'],
   cx: 'O(n) time: each node is visited once and gets a fixed amount of work. O(h) space for the call stack, where h is the height of the tree.',
   traps: ['Comparing each node only with its two children. The closest value can be far away in the tree, such as the root and the leftmost node of its right subtree.', 'Testing "if (prev)" when a value can be 0. Zero is falsy, so compare prev with null.', 'Keeping prev as a parameter of the recursive call. It must be shared by all calls, so keep it outside.'],
-  follow: 'What if the tree is not a search tree? Then in-order is not sorted. Collect all values, sort them and compare neighbours: O(n log n). Problem 783 is this same problem under another name. A tree that is one chain of 10,000 nodes can overflow the call stack in plain Node; a stack of your own avoids that.',
+  follow: 'What if the tree is not a search tree? Then inorder is not sorted. Collect all values, sort them and compare neighbours: O(n log n). Problem 783 is this same problem under another name. A tree that is one chain of 10,000 nodes can overflow the call stack in plain Node; a stack of your own avoids that.',
   fn: 'getMinimumDifference',
   code: [
     'function getMinimumDifference(root) {',

@@ -136,7 +136,7 @@ DSA.lesson(437, {
       say: 'Take each node as the start of a path. Go down from it, and count every node where the sum is exactly the target.',
       code: ['function pathSum(root, target) {', '  const from = (node, rest) => {', '    if (!node) return 0;', '    rest -= node.val;', '    return (rest === 0 ? 1 : 0) + from(node.left, rest) + from(node.right, rest);', '  };', '  if (!root) return 0;', '  return from(root, target) + pathSum(root.left, target) + pathSum(root.right, target);', '}'],
       slow: { steps: n => n * (n + 1) / 2, why: 'A node is visited again for every start above it. In a tree that is one long chain, this adds up to about n² / 2 visits.' },
-      learn: 'Problem 560 had the same trouble in an array. There we fixed the end of the piece and looked up earlier totals in a map.',
+      learn: 'Problem 560, Subarray Sum Equals K, had the same trouble. There we looked up earlier totals in a map.',
     },
     {
       name: 'The map from 560', cx: ['O(n)', 'O(n)'],

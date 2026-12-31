@@ -4,8 +4,10 @@ const A = (label, vals, o = {}) => ({ t: 'arr', label, cells: vals.map((v, i) =>
 const L = (label, items, kind = 'list') => ({ t: 'list', label, items: items.map(String), kind });
 const G = (label, rows, o = {}) => ({ t: 'grid', label, rows, rh: o.rh, ch: o.ch });
 // Bars with water on top (water[i] units above bar i).
-const WB = (label, vals, water, o = {}) => ({ t: 'water', label, vals, water, cls: o.cls || (() => ''), ptrs: o.ptrs || [] });
-const B = (label, vals, o = {}) => ({ t: 'bars', label, vals, cls: o.cls || (() => ''), ptrs: o.ptrs || [] });
+// Colours are read now, not when the frame is drawn: by then the variables hold their final values.
+const frozen = (vals, f) => { const c = vals.map((v, i) => (f ? f(i, v) || '' : '')); return i => c[i]; };
+const WB = (label, vals, water, o = {}) => ({ t: 'water', label, vals: [...vals], water: [...water], cls: frozen(vals, o.cls), ptrs: o.ptrs || [] });
+const B = (label, vals, o = {}) => ({ t: 'bars', label, vals: [...vals], cls: frozen(vals, o.cls), ptrs: o.ptrs || [] });
 const R = (n, lo, hi) => Array.from({ length: n }, () => lo + Math.floor(Math.random() * (hi - lo + 1)));
 const pick = a => a[Math.floor(Math.random() * a.length)];
 function rec(F) { return (line, note, panels, vars, extra) => F.push(Object.assign({ line, note, panels, vars: vars || [] }, extra || {})); }
@@ -72,7 +74,7 @@ ALG.push({ id: 'twosum', topic: 'hash', name: 'Two Sum with a hash map', lc: 1,
   check: (d, F, T) => JSON.stringify(F.res) === JSON.stringify(T.twoSum(d.a, d.t)) });
 ALG.push({ id: 'consec', topic: 'hash', name: 'Longest consecutive sequence', lc: 128,
   code: ['function longestConsecutive(a) {', '  const s = new Set(a); let best = 0;', '  for (const x of s) {', '    if (s.has(x - 1)) continue;', '    let y = x;', '    while (s.has(y + 1)) y++;', '    best = Math.max(best, y - x + 1);', '  }', '  return best;', '}'],
-  presets: [{ a: [100, 4, 200, 1, 3, 2] }, { a: [0, 3, 7, 2, 5, 8, 4, 6, 0, 1] }, { a: [] }], gen: () => ({ a: R(8, 0, 12) }),
+  presets: [{ a: [20, 8, 7, 12, 5, 13, 6] }, { a: [6, 3, 9, 4, 7, 5, 3, 8, 6] }, { a: [] }], gen: () => ({ a: R(8, 0, 12) }),
   run(d) { const set = new Set(d.a), xs = [...set], sorted = [...set].sort((p, q) => p - q), F = [], s = rec(F); let best = 0;
     const show = (cur, run) => [A('set (shown sorted)', sorted, { cls: (_, v) => run && v >= run[0] && v <= run[1] ? 'sel' : v === cur ? 'on' : '' })];
     s(2, 'Put every value in a set. Copies disappear, and "is this number there?" now takes one step.', show(), [['best', 0]]);
@@ -104,7 +106,7 @@ ALG.push({ id: 'lsub', topic: 'sw', name: 'Longest substring without repeats', l
   check: (d, F, T) => F.res === T.longestUnique(d.s) });
 ALG.push({ id: 'minwin', topic: 'sw', name: 'Minimum window substring', lc: 76,
   code: ['function minWindow(s, t) {', '  const need = countChars(t); let missing = need.size, l = 0, best = [0, Infinity];', '  for (let r = 0; r < s.length; r++) {', '    if (need.has(s[r])) { need.set(s[r], need.get(s[r]) - 1); if (need.get(s[r]) === 0) missing--; }', '    while (missing === 0) {', '      if (r - l < best[1] - best[0]) best = [l, r];', '      if (need.has(s[l])) { need.set(s[l], need.get(s[l]) + 1); if (need.get(s[l]) > 0) missing++; }', '      l++;', '    }', '  }', '  return best[1] === Infinity ? "" : s.slice(best[0], best[1] + 1);', '}'],
-  presets: [{ s: 'ADOBECODEBANC', t: 'ABC' }, { s: 'aabdcab', t: 'abc' }, { s: 'abcb', t: 'aa' }], gen: () => {   // the shortest piece must be the only one of its length
+  presets: [{ s: 'CRAFTYYACHT', t: 'CAT' }, { s: 'aabdcab', t: 'abc' }, { s: 'abcb', t: 'aa' }], gen: () => {   // the shortest piece must be the only one of its length
     for (;;) { const s = R(10, 0, 3).map(x => 'abcd'[x]).join(''), t = R(R(1, 1, 3)[0], 0, 2).map(x => 'abc'[x]).join(''), all = w => [...t].every(c => w.split(c).length >= t.split(c).length);
       let n = 1, hits = 0; for (; n <= s.length && !hits; n++) for (let i = 0; i + n <= s.length; i++) if (all(s.slice(i, i + n))) hits++;
       if (hits <= 1) return { s, t }; } },
@@ -160,7 +162,7 @@ ALG.push({ id: 'diffarr', topic: 'prefix', name: 'Difference array for range upd
 // ---------- sorting ----------
 ALG.push({ id: 'msort', topic: 'sort', name: 'Merge sort, bottom-up', lc: 912,
   code: ['function sortArray(a) {', '  for (let w = 1; w < a.length; w *= 2)', '    for (let lo = 0; lo < a.length - w; lo += 2 * w)', '      merge(a, lo, lo + w, Math.min(lo + 2 * w, a.length));', '  return a;', '}', 'function merge(a, lo, mid, hi) {', '  const L = a.slice(lo, mid), R = a.slice(mid, hi);', '  let i = 0, j = 0, k = lo;', '  while (i < L.length && j < R.length) a[k++] = L[i] <= R[j] ? L[i++] : R[j++];', '  while (i < L.length) a[k++] = L[i++];', '  while (j < R.length) a[k++] = R[j++];', '}'],
-  presets: [{ a: [38, 27, 43, 3, 9, 82, 10] }, { a: [5, 1, 4, 2, 8, 6] }, { a: [2, 1, 2] }], gen: () => ({ a: R(8, 1, 50) }),
+  presets: [{ a: [36, 21, 50, 4, 75, 8, 13] }, { a: [6, 1, 4, 8, 2, 5] }, { a: [2, 1, 2] }], gen: () => ({ a: R(8, 1, 50) }),
   run(d) { const a = d.a.slice(), n = a.length, F = [], s = rec(F); let passes = 0;
     const show = (lo, mid, hi, k) => [A('a', a, { cls: x => x >= lo && x < mid ? 'sel' : x >= mid && x < hi ? 'r2' : '', ptrs: k !== undefined ? [{ n: 'written', i: k, c: 'p1' }] : [] })];
     s(2, 'Start with width w = 1: one value alone is a sorted run. Each pass merges neighbouring runs into runs twice as long.', show(-1, -1, -1), [['w', 1]]);
@@ -175,7 +177,7 @@ ALG.push({ id: 'msort', topic: 'sort', name: 'Merge sort, bottom-up', lc: 912,
   check: (d, F, T) => JSON.stringify(F.res) === JSON.stringify(T.mergeSort(d.a)) });
 ALG.push({ id: 'qsel', topic: 'sort', name: 'Quickselect: k-th largest', lc: 215,
   code: ['function findKthLargest(a, k) {', '  let lo = 0, hi = a.length - 1; const target = a.length - k;', '  while (true) {', '    const p = a[hi]; let w = lo;', '    for (let i = lo; i < hi; i++)', '      if (a[i] < p) { [a[i], a[w]] = [a[w], a[i]]; w++; }', '    [a[w], a[hi]] = [a[hi], a[w]];', '    if (w === target) return a[w];', '    if (w < target) lo = w + 1; else hi = w - 1;', '  }', '}'],
-  presets: [{ a: [3, 2, 1, 5, 6, 4], k: 2 }, { a: [3, 2, 3, 1, 2, 4, 5, 5, 6], k: 4 }, { a: [1, 2, 3, 4, 5], k: 5 }], gen: () => { const a = R(8, 1, 20); return { a, k: 1 + Math.floor(Math.random() * a.length) }; },
+  presets: [{ a: [8, 3, 14, 5, 20, 11], k: 2 }, { a: [7, 4, 9, 2, 7, 9, 5, 4], k: 4 }, { a: [1, 2, 3, 4, 5], k: 5 }], gen: () => { const a = R(8, 1, 20); return { a, k: 1 + Math.floor(Math.random() * a.length) }; },
   run(d) { const a = d.a.slice(), F = [], s = rec(F); let lo = 0, hi = a.length - 1; const target = a.length - d.k;
     const show = (w, i) => [A('a', a, { cls: x => x < lo || x > hi ? 'out' : x === hi ? 'r2' : x < w ? 'sel' : '', ptrs: [{ n: 'w', i: w, c: 'p1' }].concat(i !== undefined ? [{ n: 'i', i, c: 'p2' }] : []) })];
     s(2, `In sorted order, the answer for k = ${d.k} stands at index n − k = ${target}. So the task is to find out which value belongs at index ${target}.`, show(lo), [['target', target]]);
@@ -234,7 +236,7 @@ ALG.push({ id: 'rooms', topic: 'intervals', name: 'Meeting rooms by event sweep'
   code: ['function minMeetingRooms(iv) {', '  const ev = [];', '  for (const [a, b] of iv) ev.push([a, 1], [b, -1]);', '  ev.sort((x, y) => x[0] - y[0] || x[1] - y[1]);   // ends first on ties', '  let cur = 0, best = 0;', '  for (const [, d] of ev) { cur += d; best = Math.max(best, cur); }', '  return best;', '}'],
   presets: [{ iv: [[1, 6], [2, 4], [4, 8], [5, 7]] }, { iv: [[0, 9], [1, 2], [3, 4], [5, 6]] }, { iv: [[1, 3], [3, 5], [5, 8]] }], gen: () => ({ iv: Array.from({ length: 5 }, () => { const a = R(1, 0, 14)[0]; return [a, a + R(1, 1, 5)[0]]; }) }),
   run(d) { const iv = d.iv, F = [], s = rec(F), ev = []; for (const [a, b] of iv) ev.push([a, 1], [b, -1]); ev.sort((x, y) => x[0] - y[0] || x[1] - y[1]); let cur = 0, best = 0; const lo = Math.min(...iv.map(x => x[0])), hi = Math.max(...iv.map(x => x[1]));
-    const show = (k, t) => [TM('meetings', iv.map(x => ({ a: x[0], b: x[1], c: t !== undefined && x[0] <= t && t < x[1] ? 'on' : '', lab: `[${x[0]}, ${x[1]})` })), lo, hi, t), L('events (time, +1 start / −1 end)', ev.map(([tt, dd], i) => `${i === k ? "▶ " : ""}(${tt}, ${dd > 0 ? "+1" : "−1"})`))];
+    const show = (k, t) => [TM('meetings', iv.map(x => ({ a: x[0], b: x[1], c: t !== undefined && x[0] <= t && t < x[1] ? 'on' : '', lab: `[${x[0]}, ${x[1]}]` })), lo, hi, t), L('events (time, +1 start / −1 end)', ev.map(([tt, dd], i) => `${i === k ? "▶ " : ""}(${tt}, ${dd > 0 ? "+1" : "−1"})`))];
     const rooms = n => `${n} room${n === 1 ? "" : "s"}`;
     s(4, 'Each meeting becomes +1 at its start and −1 at its end. Sort by time, and put ends before starts at the same time: a meeting that ends frees its room for one that starts at that moment.', show(-1), [['events', ev.length]]);
     ev.forEach(([t, dd], k) => { const was = best; cur += dd; best = Math.max(best, cur);
@@ -256,7 +258,7 @@ ALG.push({ id: 'ngreater', topic: 'stack', name: 'Next greater element (monotoni
   check: (d, F, T) => JSON.stringify(F.res) === JSON.stringify(T.nextGreater(d.a)) });
 ALG.push({ id: 'histo', topic: 'stack', name: 'Largest rectangle in a histogram', lc: 84,
   code: ['function largestRectangleArea(h) {', '  const st = [], H = h.concat([0]); let best = 0;  // 0 flushes the stack', '  for (let i = 0; i < H.length; i++) {', '    while (st.length && H[st[st.length - 1]] >= H[i]) {', '      const top = H[st.pop()];', '      const left = st.length ? st[st.length - 1] : -1;', '      best = Math.max(best, top * (i - left - 1));', '    }', '    st.push(i);', '  }', '  return best;', '}'],
-  presets: [{ h: [2, 1, 5, 6, 2, 3] }, { h: [2, 4] }, { h: [3, 3, 3] }], gen: () => ({ h: R(7, 0, 7) }),
+  presets: [{ h: [3, 1, 6, 7, 2, 4] }, { h: [3, 5] }, { h: [3, 3, 3] }], gen: () => ({ h: R(7, 0, 7) }),
   run(d) { const H = d.h.concat([0]), F = [], s = rec(F), st = []; let best = 0, bestR = null;
     const show = (i, rect) => [B('heights (the last bar, 0, was added by the code)', H, { cls: x => rect && x > rect[0] && x < rect[1] ? 'sel' : bestR && x > bestR[0] && x < bestR[1] ? 'best' : x === i ? 'on' : '', ptrs: i < H.length ? [{ n: 'i', i, c: 'p1' }] : [] }), L('stack (index: height)', st.map(x => `${x}: ${H[x]}`), 'stack')];
     let asks = 0;
@@ -337,7 +339,7 @@ ALG.push({ id: 'combsum', topic: 'bt', name: 'Combination sum with pruning', lc:
     const go = (start, rem) => { if (rem === 0) { out.push([...path]); s(4, `Nothing is missing any more: ${path.join(' + ')} = ${d.t}. Save a copy of ${P()}.`, show(-1, rem), [['start', start], ['rem', rem]]); return; }
       for (let i = start; i < c.length; i++) { if (c[i] > rem) { s(5, `The path is ${P()} and ${rem} is missing. ${c[i]} is bigger than ${rem}${i < c.length - 1 ? ', and so is every later candidate' : ''}. Stop this loop.`, show(i, rem), [['start', start], ['i', i], ['rem', rem]], i > start && i < c.length - 1 && !stops++ ? { ask: { q: `The path is ${P()}, ${rem} is missing, and the next candidate is ${c[i]}. What happens?`, right: 'The loop stops, later candidates are too big as well', wrong: [`${c[i]} is skipped and the loop tries ${c[i + 1]}`, 'The path is saved, because nothing more fits'] } } : {}); break; }
         path.push(c[i]); const left = rem - c[i];
-        s(6, `Take ${c[i]}: the path is ${P()} and ${left ? `${left} is still missing` : 'nothing is missing'}.${path.length > 1 && c[i] <= left ? ` The next call starts at index ${i} again, so ${c[i]} may come once more.` : ''}`, show(i, left), [['start', start], ['i', i], ['rem', left]], path.length === 2 && i === start && i < c.length - 1 ? { ask: { q: `${path[0]} was just taken and ${rem} is missing. Which candidate does the next call try first?`, right: `${c[i]} again, because reuse is allowed`, wrong: [`${c[i + 1]}, the one after it`, `${c[c.length - 1]}, the biggest one`] } } : {});
+        s(6, `Take ${c[i]}: the path is ${P()} and ${left ? `${left} is still missing` : 'nothing is missing'}.${path.length > 1 && c[i] <= left ? ` The next call starts at index ${i} again, so ${c[i]} may come once more.` : ''}`, show(i, left), [['start', start], ['i', i], ['rem', left]], path.length === 2 && i === start && i < c.length - 2 ? { ask: { q: `${path[0]} was just taken and ${rem} is missing. Which candidate does the next call try first?`, right: `${c[i]} again, because reuse is allowed`, wrong: [`${c[i + 1]}, the one after it`, `${c[c.length - 1]}, the biggest one`] } } : {});
         go(i, left); path.pop(); s(6, `Back from that call. Remove ${c[i]}: the path is ${P()} and ${rem} is missing again.`, show(i, rem), [['start', start], ['i', i], ['rem', rem]]); } };
     go(0, d.t); s(10, out.length ? `${out.length} group${out.length === 1 ? '' : 's'} with sum ${d.t}: ${out.map(x => `[${x.join(', ')}]`).join(', ')}.` : `No group adds up to ${d.t}, so the answer is an empty list.`, show(-1), [['groups', out.length]], { end: true }); F.res = out; return F; },
   check: (d, F, T) => JSON.stringify(F.res) === JSON.stringify(T.combinationSum(d.c, d.t)) });
@@ -387,7 +389,7 @@ ALG.push({ id: 'isbst', topic: 'tree', name: 'Validate a BST with bounds', lc: 9
   run(d) { const tr = buildTree(d.lv), F = [], s = rec(F), B2 = {}; let bad = -1;
     const fmt = x => x === Infinity ? '∞' : x === -Infinity ? '−∞' : x;
     const show = cur => [TR('tree (label = allowed range)', tr, i => i === bad ? 'bad' : i === cur ? 'on' : B2[i] ? 'pre' : '', i => B2[i] ? `(${fmt(B2[i][0])}, ${fmt(B2[i][1])})` : '')];
-    s(1, 'Every node must lie strictly inside a range inherited from all its ancestors, not just its parent.', show(-1), []);
+    s(1, 'Every node must lie strictly inside a range set by all the nodes above it, not only by its parent.', show(-1), []);
     const go = (i, lo, hi, par, left) => { if (i < 0) return true; B2[i] = [lo, hi]; const v = tr.nodes[i].v, ok = v > lo && v < hi;
       const ask = { q: `Node ${v}, allowed range (${fmt(lo)}, ${fmt(hi)}). Valid?`, opts: ['Yes, inside the range', 'No, outside the range'], ans: ok ? 0 : 1 };
       if (!ok) { bad = i; s(3, `${v} is outside (${fmt(lo)}, ${fmt(hi)}), so this is not a valid search tree. ${(left ? v < par : v > par) ? `Compared only with its parent ${par}, it would look right.` : `Even its parent ${par} shows the mistake.`}`, show(i), [['val', v], ['lo', fmt(lo)], ['hi', fmt(hi)]], { ask }); return false; }
@@ -628,7 +630,7 @@ const push = x => NEW.push(x);
 // ---------- arrays ----------
 push({ topic: 'arrays', si: 2, id: 'disap', name: 'Find all numbers disappeared (index as storage)', lc: 448,
   code: ['function findDisappearedNumbers(a) {', '  for (const x of a) {', '    const i = Math.abs(x) - 1;', '    if (a[i] > 0) a[i] = -a[i];        // mark value i + 1 as seen', '  }', '  const out = [];', '  for (let i = 0; i < a.length; i++) if (a[i] > 0) out.push(i + 1);', '  return out;', '}'],
-  presets: [{ a: [4, 3, 2, 7, 8, 2, 3, 1] }, { a: [1, 1] }, { a: [2, 3, 1] }], gen: () => { const n = 8; return { a: R(n, 1, n) }; },
+  presets: [{ a: [6, 4, 7, 1, 4, 2, 6, 5] }, { a: [3, 3, 3] }, { a: [2, 3, 1] }], gen: () => { const n = 8; return { a: R(n, 1, n) }; },
   run(d) { const a = d.a.slice(), F = [], s = rec(F), out = [];
     const show = (i, j) => [A('a (a negative sign means “the value at this index + 1 was seen”)', a, { cls: k => k === j ? 'on' : a[k] < 0 ? 'sel' : '', ptrs: i >= 0 ? [{ n: 'read', i, c: 'p1' }] : [] }), L('missing', out)];
     s(2, 'Values are in [1, n], so value v can use index v − 1 as its “seen” flag. Flipping the sign stores the flag without losing the value.', show(-1), []);
@@ -674,7 +676,7 @@ push({ topic: 'arrays', si: 4, id: 'bm', name: 'Majority element (Boyer–Moore 
 // ---------- hash ----------
 push({ topic: 'hash', si: 1, id: 'anagrams', name: 'Group anagrams (canonical key)', lc: 49,
   code: ['function groupAnagrams(words) {', '  const g = new Map();', '  for (const w of words) {', '    const c = new Array(26).fill(0);', '    for (const ch of w) c[ch.charCodeAt(0) - 97]++;', '    const key = c.join("#");                // same letters, same key', '    if (!g.has(key)) g.set(key, []);', '    g.get(key).push(w);', '  }', '  return [...g.values()];', '}'],
-  presets: [{ w: ['eat', 'tea', 'tan', 'ate', 'nat', 'bat'] }, { w: ['bccccccccccc', 'bbbbbbbbbbbc'] }, { w: ['', 'b', ''] }], gen: () => ({ w: Array.from({ length: 6 }, () => R(2 + Math.floor(Math.random() * 2), 0, 2).map(x => 'abc'[x]).join('')) }),
+  presets: [{ w: ['deal', 'lead', 'lane', 'dale', 'lean', 'bead'] }, { w: ['bccccccccccc', 'bbbbbbbbbbbc'] }, { w: ['', 'b', ''] }], gen: () => ({ w: Array.from({ length: 6 }, () => R(2 + Math.floor(Math.random() * 2), 0, 2).map(x => 'abc'[x]).join('')) }),
   run(d) { const F = [], s = rec(F), g = new Map(), readable = c => c.map((v, i) => v ? String.fromCharCode(97 + i) + v : '').join('');
     const letters = [...new Set(d.w.join(''))].sort(), name = k => readable(k.split('#').map(Number)) || '26 zeroes';
     const show = (i, key) => [G('letter counts (only the letters that appear)', d.w.map((w, k) => (letters.length ? letters : ['–']).map(ch => ({ v: k <= i ? w.split(ch).length - 1 : '·', c: k === i ? 'on' : k < i ? 'pre' : '' }))), { rh: d.w.map(w => `"${w}"`), ch: letters.length ? letters : ['–'] }), L('groups (key → words)', [...g].map(([k, v]) => `${k === key ? '▶ ' : ''}${name(k)} → ${v.map(w => `"${w}"`).join(', ')}`), 'map')];
@@ -687,7 +689,7 @@ push({ topic: 'hash', si: 1, id: 'anagrams', name: 'Group anagrams (canonical ke
   check: d => F => { const key = w => w.split('').sort().join(''); const ex = new Map(); d.w.forEach(w => { if (!ex.has(key(w))) ex.set(key(w), []); ex.get(key(w)).push(w); }); return JSON.stringify(F.res.map(x => x.join()).sort()) === JSON.stringify([...ex.values()].map(x => x.join()).sort()); } });
 push({ topic: 'hash', si: 3, id: 'topk', name: 'Top k frequent (bucket by frequency)', lc: 347,
   code: ['function topKFrequent(a, k) {', '  const cnt = new Map(); for (const x of a) cnt.set(x, (cnt.get(x) || 0) + 1);', '  const bucket = Array.from({ length: a.length + 1 }, () => []);', '  for (const [x, c] of cnt) bucket[c].push(x);     // index = frequency', '  const out = [];', '  for (let c = a.length; c > 0 && out.length < k; c--) out.push(...bucket[c]);', '  return out.slice(0, k);', '}'],
-  presets: [{ a: [1, 1, 1, 2, 2, 3], k: 2 }, { a: [4, 4, 5, 6, 6, 6, 4, 7], k: 2 }, { a: [5, 5, 5], k: 1 }], gen: () => { for (;;) { const a = R(9, 1, 5), k = R(1, 1, 3)[0], n = [...new Set(a)].map(x => a.filter(y => y === x).length).sort((p, q) => q - p); if (n.length === k || n[k - 1] > n[k]) return { a, k }; } },
+  presets: [{ a: [8, 3, 8, 5, 3, 8], k: 2 }, { a: [4, 4, 5, 6, 6, 6, 4, 7], k: 2 }, { a: [5, 5, 5], k: 1 }], gen: () => { for (;;) { const a = R(9, 1, 5), k = R(1, 1, 3)[0], n = [...new Set(a)].map(x => a.filter(y => y === x).length).sort((p, q) => q - p); if (n.length === k || n[k - 1] > n[k]) return { a, k }; } },
   run(d) { const a = d.a, F = [], s = rec(F), cnt = new Map(), bucket = Array.from({ length: a.length + 1 }, () => []), out = [];
     let made = false; const n = a.length, k = d.k, t = c => `${c} time${c === 1 ? '' : 's'}`;
     const show = (c, x) => [A('a', a, { cls: i => a[i] === x ? 'on' : '' }), L('counts (value → frequency)', [...cnt].map(([x, v]) => `${x} → ${v}`), 'map')].concat(made ? [G('buckets: index = frequency', [bucket.map((b, i) => ({ v: b.join(', ') || '·', c: i === c ? 'on' : '' }))], { ch: bucket.map((_, i) => i) })] : [], [L('out', out)]);

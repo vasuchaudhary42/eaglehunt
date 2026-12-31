@@ -78,10 +78,10 @@ DSA.lesson(49, {
   call: (f, d) => f(d.w),
   hand: {
     ask: 'Put the words into groups of anagrams. Which result is right?',
-    why: '"eat", "tea" and "ate" have the same three letters. So do "tan" and "nat". "bat" has no partner, so it is a group of one.',
+    why: '"deal", "lead" and "dale" have the same four letters. So do "lane" and "lean". "bead" has no partner, so it is a group of one.',
     wrong: [
-      [[['eat', 'tea', 'ate'], ['tan', 'nat']], '"bat" is missing. Every word of the input must stand in a group, also a word without a partner.'],
-      [[['eat', 'tea', 'ate'], ['tan', 'nat', 'bat']], '"bat" shares only a and t with "tan". Anagrams must use exactly the same letters.'],
+      [[['deal', 'lead', 'dale'], ['lane', 'lean']], '"bead" is missing. Every word of the input must stand in a group, also a word without a partner.'],
+      [[['deal', 'lead', 'dale'], ['lane', 'lean', 'bead']], '"bead" shares only a and e with "lane". Anagrams must use exactly the same letters.'],
     ],
   },
   ideas: [
@@ -102,17 +102,17 @@ DSA.lesson(49, {
   ],
   best: { name: 'Counts with a separator', cx: ['O(n × k)', 'O(n × k)'], steps: n => n }, sizes: { of: 'words', n: [10, 1000, 10000] },
   see: () => [
-    { ask: { q: 'Before we repair the text: what must a key do at all? We test a very simple one, the length of the word. Is it a good key?', right: 'No, other words can get the same key', wrong: ['No, anagrams can have different lengths', 'Yes, equal length means the same group'], show: [G('three words', [['e', 'a', 't'], ['t', 'e', 'a'], ['t', 'a', 'n']].map(r => r.map(v => ({ v, c: '' }))))] },
-      note: 'All three words get the key 3, so "tan" would join the wrong group. The length forgets which letters there are. A good key is equal for anagrams, and different for all other words.', panels: [G('the length as the key', [[{ v: 3, c: 'sel' }], [{ v: 3, c: 'sel' }], [{ v: 3, c: 'bad' }]], { rh: ['"eat"', '"tea"', '"tan"'], ch: ['key'] })] },
+    { ask: { q: 'Before we repair the text: what must a key do at all? We test a very simple one, the length of the word. Is it a good key?', right: 'No, other words can get the same key', wrong: ['No, anagrams can have different lengths', 'Yes, equal length means the same group'], show: [G('three words', [['d', 'e', 'a', 'l'], ['l', 'e', 'a', 'd'], ['l', 'a', 'n', 'e']].map(r => r.map(v => ({ v, c: '' }))))] },
+      note: 'All three words get the key 4, so "lane" would join the wrong group. The length forgets which letters there are. A good key is equal for anagrams, and different for all other words.', panels: [G('the length as the key', [[{ v: 4, c: 'sel' }], [{ v: 4, c: 'sel' }], [{ v: 4, c: 'bad' }]], { rh: ['"deal"', '"lead"', '"lane"'], ch: ['key'] })] },
     { ask: { q: 'Now we count each letter of a word. What do the counts forget about the word?', right: 'The order of its letters', wrong: ['How often a letter appears', 'Nothing: the word can be read back'] },
-      note: 'The order is exactly what may differ between anagrams. Everything else is kept, so "tan" gets other counts. Sorted letters, like "aet", would work too. But sorting k letters takes more time than counting them.', panels: [counts('5 of the 26 counts, the rest is 0', ['a', 'b', 'e', 'n', 't'], [['eat', [1, 0, 1, 0, 1], 'sel'], ['tea', [1, 0, 1, 0, 1], 'sel'], ['tan', [1, 0, 0, 1, 1], '']])] },
-    { ask: { q: '"eat" and "tea" each have their own array with the same 26 counts. Can this array itself be the key in the map?', right: 'No, the map sees two different keys', wrong: ['Yes, the map compares the numbers inside', 'No, an array cannot be a key at all'] },
-      note: 'A Map asks "is it the same array?", not "does it hold the same numbers?". Text is compared by its content. So we turn the counts into text.', panels: [G('as an array and as text', [[{ v: 'array 1', c: 'bad' }, { v: '1#0#0#0#1…', c: 'hit' }], [{ v: 'array 2', c: 'bad' }, { v: '1#0#0#0#1…', c: 'hit' }]], { rh: ['"eat"', '"tea"'], ch: ['array', 'text'] })] },
+      note: 'The order is exactly what may differ between anagrams. Everything else is kept, so "lane" gets other counts. Sorted letters, like "adel", would work too. But sorting k letters takes more time than counting them.', panels: [counts('6 of the 26 counts, the rest is 0', ['a', 'b', 'd', 'e', 'l', 'n'], [['deal', [1, 0, 1, 1, 1, 0], 'sel'], ['lead', [1, 0, 1, 1, 1, 0], 'sel'], ['lane', [1, 0, 0, 1, 1, 1], '']])] },
+    { ask: { q: '"deal" and "lead" each have their own array with the same 26 counts. Can this array itself be the key in the map?', right: 'No, the map sees two different keys', wrong: ['Yes, the map compares the numbers inside', 'No, an array cannot be a key at all'] },
+      note: 'A Map asks "is it the same array?", not "does it hold the same numbers?". Text is compared by its content. So we turn the counts into text.', panels: [G('as an array and as text', [[{ v: 'array 1', c: 'bad' }, { v: '1#0#0#1#1…', c: 'hit' }], [{ v: 'array 2', c: 'bad' }, { v: '1#0#0#1#1…', c: 'hit' }]], { rh: ['"deal"', '"lead"'], ch: ['array', 'text'] })] },
     { ask: { q: 'Without a gap, counts 1, 11 and 11, 1 gave the same text. Now we write a # between the counts. What can we read back from the text?', right: 'All 26 counts', wrong: ['Only which letters appear', 'Only how many letters there are'] },
       note: 'Each # shows where one count ends. So different counts always give different text, and two groups can never share a key by accident.', panels: [G('the counts of b and c as text', [[{ v: 1, c: '' }, { v: 11, c: '' }, { v: '111', c: 'bad' }, { v: '1#11', c: 'hit' }], [{ v: 11, c: '' }, { v: 1, c: '' }, { v: '111', c: 'bad' }, { v: '11#1', c: 'hit' }]], { rh: ['word 1', 'word 2'], ch: ['b', 'c', 'no gap', 'with #'] })] },
-    { note: 'Back to example 1, after "eat", "tea" and "tan". The map g has one line per key. Here the keys are written in a short form: only the letters with a count above 0.', panels: [groups('g after three words', [['a1 e1 t1', ['eat', 'tea']], ['a1 n1 t1', ['tan']]])] },
-    { ask: { q: 'The next word is "ate". How many of the stored words does the code compare it with?', right: 'None', wrong: ['One from each group', 'All three'] },
-      note: 'The key is computed from "ate" alone, and the map leads directly to its group. This is why the work grows with the number of words, and not with the number of pairs.', panels: [groups('"ate" joins its group', [['a1 e1 t1', ['eat', 'tea', 'ate']], ['a1 n1 t1', ['tan']]], 0)] },
+    { note: 'Back to example 1, after "deal", "lead" and "lane". The map g has one line per key. Here the keys are written in a short form: only the letters with a count above 0.', panels: [groups('g after three words', [['a1 d1 e1 l1', ['deal', 'lead']], ['a1 e1 l1 n1', ['lane']]])] },
+    { ask: { q: 'The next word is "dale". How many of the stored words does the code compare it with?', right: 'None', wrong: ['One from each group', 'All three'] },
+      note: 'The key is computed from "dale" alone, and the map leads directly to its group. This is why the work grows with the number of words, and not with the number of pairs.', panels: [groups('"dale" joins its group', [['a1 d1 e1 l1', ['deal', 'lead', 'dale']], ['a1 e1 l1 n1', ['lane']]], 0)] },
   ],
   parts: [
     { name: 'The groups', lines: [2, 2], what: 'Make a map from key to a list of words.', why: 'One lookup then finds the right group, however many groups there are.' },
@@ -139,19 +139,19 @@ DSA.lesson(49, {
 
 // ---------- 128 ----------
 // RUN: the set of example 1 in its real order. walks: which values are read when we count from each start.
-const RUN = [100, 4, 200, 1, 3, 2];
+const RUN = [20, 8, 7, 12, 5, 13, 6];
 const set = (label, on, cls = {}) => A(label, RUN, { cls: (i, v) => cls[v] || (v === on ? 'on' : '') });
-const walks = (label, cls) => G(label, [4, 1, 3, 2].map(x => [1, 2, 3, 4].map(v => (v < x ? { v: '', c: 'out' } : { v, c: cls(x) }))), { rh: ['from 4', 'from 1', 'from 3', 'from 2'] });
-const line = (label, cls, ptrs) => A(label, [1, 2, 3, 4], { cls: (_, v) => cls[v] || '', ptrs });
+const walks = (label, cls) => G(label, [8, 7, 5, 6].map(x => [5, 6, 7, 8].map(v => (v < x ? { v: '', c: 'out' } : { v, c: cls(x) }))), { rh: ['from 8', 'from 7', 'from 5', 'from 6'] });
+const line = (label, cls, ptrs) => A(label, [5, 6, 7, 8], { cls: (_, v) => cls[v] || '', ptrs });
 
 DSA.lesson(128, {
   call: (f, d) => f(d.a),
   hand: {
     ask: 'How many values does the longest run have, counted in steps of 1?',
-    why: '1, 2, 3 and 4 are all in the array. Their places do not matter. No other run is longer, so the answer is 4.',
+    why: '5, 6, 7 and 8 are all in the array. Their places do not matter. No other run is longer, so the answer is 4.',
     wrong: [
-      [2, 'This sees only 3 and 2, which stand side by side. The values of a run may stand anywhere in the array.'],
-      [[1, 2, 3, 4], 'This is the run itself. The task asks for its length.'],
+      [2, 'This sees only 8 and 7, which stand side by side. The values of a run may stand anywhere in the array.'],
+      [[5, 6, 7, 8], 'This is the run itself. The task asks for its length.'],
     ],
   },
   ideas: [
@@ -172,15 +172,15 @@ DSA.lesson(128, {
   ],
   best: { name: 'Count from the start', cx: ['O(n)', 'O(n)'], steps: n => 2 * n }, sizes: { of: 'values', n: [10, 1000, 100000] },
   see: () => [
-    { ask: { q: 'These are the walks from 4, 1, 3 and 2 in example 1. Which of them do we need for the answer?', right: 'Only the walk from 1', wrong: ['Only the walk from 4, it comes first', 'All four, to compare their lengths'], show: [walks('four walks through one run', () => '')] },
-      note: 'The other three walks are only the last part of the walk from 1. They can never be longer. So we count only from the start of a run, its smallest value.', panels: [walks('one walk contains the others', x => (x === 1 ? 'hit' : 'out'))] },
-    { ask: { q: 'The loop stands at x = 4. The set is not sorted. How can one lookup tell us if 4 is the start of its run?', right: 'Ask if 3 is in the set', wrong: ['Ask if 5 is in the set', 'It cannot: we must find the smallest value first'], show: [set('the set, in the order of the loop', 4)] },
-      note: '3 is there, so the run of 4 began earlier. We skip 4 at once. Nothing is lost: this run has a start, and the loop will reach it.', panels: [set('4 is not a start, because 3 is there', 4, { 3: 'hit' })] },
-    { ask: { q: 'We test all six values in this way. Which of them are starts?', right: '100, 200 and 1', wrong: ['Only 1', '100, 4 and 200'] },
-      note: 'For 100 there is no 99, for 200 no 199, and for 1 no 0. Every run has exactly one start, so three starts mean three runs.', panels: [set('three starts, three runs', null, { 100: 'hit', 200: 'hit', 1: 'hit', 4: 'out', 3: 'out', 2: 'out' })] },
-    { note: 'At the start x = 1, a second variable y walks up while the next number is there. It stops at 4, because 5 is missing. The run has y − x + 1 = 4 − 1 + 1 = 4 values. For 100, y never moves, so the length is 1.', panels: [line('x stays, y walks', { 1: 'hit', 2: 'sel', 3: 'sel', 4: 'on' }, [{ n: 'x', i: 0, c: 'p1' }, { n: 'y', i: 3, c: 'p2' }])] },
+    { ask: { q: 'These are the walks from 8, 7, 5 and 6 in example 1. Which of them do we need for the answer?', right: 'Only the walk from 5', wrong: ['Only the walk from 8, it comes first', 'All four, to compare their lengths'], show: [walks('four walks through one run', () => '')] },
+      note: 'The other three walks are only the last part of the walk from 5. They can never be longer. So we count only from the start of a run, its smallest value.', panels: [walks('one walk contains the others', x => (x === 5 ? 'hit' : 'out'))] },
+    { ask: { q: 'The loop stands at x = 8. The set is not sorted. How can one lookup tell us if 8 is the start of its run?', right: 'Ask if 7 is in the set', wrong: ['Ask if 9 is in the set', 'It cannot: we must find the smallest value first'], show: [set('the set, in the order of the loop', 8)] },
+      note: '7 is there, so the run of 8 began earlier. We skip 8 at once. Nothing is lost: this run has a start, and the loop will reach it.', panels: [set('8 is not a start, because 7 is there', 8, { 7: 'hit' })] },
+    { ask: { q: 'We test all seven values in this way. Which of them are starts?', right: '20, 12 and 5', wrong: ['Only 5', '20, 8 and 12'] },
+      note: 'For 20 there is no 19, for 12 no 11, and for 5 no 4. Every run has exactly one start, so three starts mean three runs.', panels: [set('three starts, three runs', null, { 20: 'hit', 12: 'hit', 5: 'hit', 8: 'out', 7: 'out', 13: 'out', 6: 'out' })] },
+    { note: 'At the start x = 5, a second variable y walks up while the next number is there. It stops at 8, because 9 is missing. The run has y − x + 1 = 8 − 5 + 1 = 4 values. For 20, y never moves, so the length is 1.', panels: [line('x stays, y walks', { 5: 'hit', 6: 'sel', 7: 'sel', 8: 'on' }, [{ n: 'x', i: 0, c: 'p1' }, { n: 'y', i: 3, c: 'p2' }])] },
     { ask: { q: 'The code has a while loop inside a for loop. With n different values, how often can y++ run in total?', right: 'Fewer than n times', wrong: ['About n times for each start', 'About n² / 2 times'] },
-      note: 'y steps on a value only in the one walk of its own run. So each value gets one test from the for loop and at most one step from y. Here that is 6 tests and 3 steps. This is O(n).', panels: [G('the work for each value', [[1, 1, 1, 1, 1, 1].map(v => ({ v, c: '' })), [0, 1, 1, 1, 0, 0].map(v => ({ v, c: v ? 'sel' : '' }))], { rh: ['test', 'y step'], ch: [1, 2, 3, 4, 100, 200] })] },
+      note: 'y steps on a value only in the one walk of its own run. So each value gets one test from the for loop and at most one step from y. Here that is 7 tests and 4 steps. This is O(n).', panels: [G('the work for each value', [[1, 1, 1, 1, 1, 1, 1].map(v => ({ v, c: '' })), [0, 1, 1, 1, 0, 1, 0].map(v => ({ v, c: v ? 'sel' : '' }))], { rh: ['test', 'y step'], ch: [5, 6, 7, 8, 12, 13, 20] })] },
     { ask: { q: 'Another array: [1, 1, 1, 2, 3]. What changes if the for loop goes over the array and not over the set?', right: 'The answer stays right, but a run is walked again', wrong: ['The answer becomes wrong: 1 counts three times', 'Nothing changes, not even the work'], show: [A('the array has three copies of 1', [1, 1, 1, 2, 3], { cls: i => (i < 3 ? 'on' : '') })] },
       note: 'Each copy of 1 is a start and would walk 1, 2, 3 again. With many copies and a long run, this is O(n²) again. The set holds each value once.', panels: [A('the set holds 1 only once', [1, 2, 3], { cls: i => (i ? '' : 'hit') })] },
   ],

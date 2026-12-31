@@ -240,7 +240,7 @@ DSA.lesson(494, {
   build: {
     gaps: [
       { line: 3, q: 'When is the answer 0 without any counting?', wrong: ['if (Math.abs(target) > total) return 0;', 'if (total % 2 !== 0) return 0;'], why: ['When total + target is odd, need is not a whole number, and the row cannot be made.', 'An odd total is fine when the target is odd too. Only the sum of both must be even.'] },
-      { line: 4, q: 'Which sum must the plus numbers have?', wrong: ['const need = target;', 'const need = total - target;'], why: ['This forgets that the other numbers are taken away. The plus group must be larger than the target to pay for them.', 'This is two times the minus group. It must still be divided by 2.'] },
+      { line: 4, q: 'Which sum must the plus numbers have?', wrong: ['const need = target;', 'const need = total - target;'], why: ['This forgets the numbers with a minus. The plus group must also make up for them.', 'This is two times the minus group. It must still be divided by 2.'] },
       { line: 8, q: 'How does the number x change the counts?', wrong: ['for (let s = x; s <= need; s++) dp[s] += dp[s - x];', 'for (let s = need; s >= x; s--) dp[s] = dp[s - x];', 'for (let s = need; s > x; s--) dp[s] += dp[s - x];'], why: ['Walking up reads counts that already contain x. The same number is then picked more than once.', 'This keeps only the ways that take x. The ways that skip it are lost.', 'The step s = x is missing. So no pick can ever begin, because only that step reads dp[0].'] },
     ],
   },

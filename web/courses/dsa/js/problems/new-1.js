@@ -387,6 +387,7 @@ DSA.problem({
     return { init: [], ops };
   },
   tests: [
+    [{ init: [], ops: [['push', 4], ['push', 7], ['pop'], ['empty'], ['pop'], ['empty']] }, [null, null, 4, false, 7, true]],
     [{ init: [], ops: [['push', 4], ['push', 7], ['peek'], ['push', 2], ['pop'], ['pop'], ['pop'], ['empty']] }, [null, null, 4, null, 4, 7, 2, true]],
     [{ init: [], ops: [['empty']] }, [true]],
     [{ init: [], ops: [['push', 1], ['empty'], ['pop'], ['empty']] }, [null, false, 1, true]],

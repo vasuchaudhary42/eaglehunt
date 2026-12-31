@@ -52,7 +52,7 @@ DSA.problem({
     limits: ['1 ≤ s.length, t.length ≤ 10⁵', 'Both strings use only English letters, uppercase or lowercase.', 'The shortest piece is unique, or there is none.'],
     fits: d => { const has = w => [...new Set(d.t)].every(c => w.split(c).length >= d.t.split(c).length); if (![d.s, d.t].every(w => w.length <= 1e5 && /^[A-Za-z]+$/.test(w))) return false; for (let n = 1; n <= d.s.length; n++) { let hits = 0; for (let i = 0; i + n <= d.s.length; i++) if (has(d.s.slice(i, i + n))) hits++; if (hits) return hits === 1; } return true; },
     notes: [
-      '"BANC" holds an A, a B and a C. No shorter piece does. "ADOBEC" holds all three too, but it is longer.',
+      '"ACHT" holds a C, an A and a T. No shorter piece does. "CRAFT" holds all three too, but it is longer.',
       'The last three letters, "cab", hold a, b and c, each once. No piece can be shorter than 3, because three letters are needed.',
       't needs two a, but s has only one. No piece can work, so the answer is the empty string.',
     ],
@@ -65,7 +65,7 @@ DSA.problem({
   key: 'Grow until every needed letter is inside, then shrink as long as it stays complete.',
   recap: ['Count the needed letters: also keep how many different letters are still missing.', 'Grow to the right: lower the need of the new letter.', 'Nothing is missing: save the window if it is the shortest, then drop its left letter.', 'Repeat shrinking: until a letter is missing again, then grow again.'],
   cx: 'O(n + m) time for lengths n and m of s and t: t is counted once, and both ends of the window only move forward. O(m) space for the map.',
-  traps: ['Recording a window only once, when it becomes complete, and not before every drop. In example 1 that gives "ADOBEC".', 'Lowering a count only while it is above 0. Extra copies are then forgotten, and dropping one of them looks like a loss. In example 1 this also gives "ADOBEC".', 'Comparing two whole maps at every step. That is one check for each different letter of t; the missing counter needs only one.'],
+  traps: ['Recording a window only once, when it becomes complete, and not before every drop. In example 1 that gives "CRAFT".', 'Lowering a count only while it is above 0. Extra copies are then forgotten, and dropping one of them looks like a loss. In example 1 this also gives "CRAFT".', 'Comparing two whole maps at every step. That is one check for each different letter of t; the missing counter needs only one.'],
   follow: 'Shortest subarray with sum at least target (209) is the same loop with a sum in place of the map. They may also ask why it is O(n): l and r each move forward at most n times.',
 });
 

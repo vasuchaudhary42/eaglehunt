@@ -52,7 +52,7 @@ DSA.lesson(202, {
       note: 'Here 4 comes a second time. The same number always has the same next number, so from there everything repeats. The chain has run into a circle.', panels: [circle('the chain of 2', { 4: 'on' })] },
     { ask: { q: 'Now a happy number: 7, 49, 97, 130, 10, 1. We go on with the rule. What comes after 1?', right: '1 again, for ever', wrong: ['0, because no digits are left', 'Nothing, the chain has an end'] },
       note: '1² is 1, so the 1 leads to itself. This is a circle too, with only one number in it. So every chain ends in a circle. The question is only: is it the circle of 1?', panels: [happy('the chain of 7', { 5: 'hit' })] },
-    { note: 'So we can use the two runners from Linked List Cycle (141). Slow takes one step per round, fast takes two. There is no list here: "one step" means calling next. After one round, slow enters the circle at 4 and fast is on 37.', panels: [circle('the chain of 2, after one round', { 4: 'sel', 37: 'r2' }, { 4: 'slow', 37: 'fast' })] },
+    { note: 'So we send two runners along the chain. Slow takes one step per round, fast takes two. Here "one step" means calling next. After one round, slow enters the circle at 4 and fast is on 37.', panels: [circle('the chain of 2, after one round', { 4: 'sel', 37: 'r2' }, { 4: 'slow', 37: 'fast' })] },
     { ask: { q: 'Follow the arrows: fast needs 6 steps to reach the place of slow. Both keep running. After how many more rounds do they meet?', right: '6', wrong: ['3', 'Perhaps never: fast may jump over slow'] },
       note: 'Slow goes away by one step and fast comes closer by two. So the way gets shorter by exactly one in each round: 6, 5, 4, 3, 2, 1, 0. It cannot leave out the 0, so fast never jumps over slow. They meet on 42. That is not 1, so 2 is not happy.', panels: [circle('the chain of 2, after seven rounds', { 42: 'hit' }, { 42: 'both' })] },
     { ask: { q: 'Back to 7, a happy number. When is the answer sure?', right: 'When fast is on 1', wrong: ['When slow is on 1 too', 'When fast has left 1 and come back'] },
@@ -75,7 +75,7 @@ DSA.lesson(202, {
   say: [
     'After a few steps the number is at most 243, so the chain must repeat a value. It always ends in a circle.',
     'A happy number ends in the circle of 1, because 1 leads to itself. All others go round without a 1.',
-    'I could keep a set of seen numbers. Without a set, I use the slow and fast runners of linked list cycle.',
+    'I could keep a set of seen numbers. Without a set, I use a slow and a fast runner, as for a loop in a linked list.',
     'If fast reaches 1, the answer is true. If they meet on another number, it is false. That is O(log n) time and O(1) space.',
   ],
 });

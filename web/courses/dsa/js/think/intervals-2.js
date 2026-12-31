@@ -17,7 +17,7 @@ DSA.think(452, [
 ]);
 DSA.think(986, [
   { at: 0, q: 'Comparing every pair of intervals is O(n × m). Which fact saves most of that work?', right: 'After each comparison, one interval has nothing left to meet', wrong: ['Each interval can overlap at most one interval of the other list', 'Intervals with the same index belong together'], why: 'Each step drops one interval for good. So there are at most n + m steps.' },
-  { at: 8, q: 'Suppose [0, 2] in the first list ends before [1, 5] in the second list. Why must [1, 5] stay?', right: 'It may also overlap the next interval of the first list', wrong: ['Its overlap with [0, 2] is not saved yet', 'It must be compared with [0, 2] once more'], why: 'If the next interval of the first list is [5, 10], it shares the point 5 with [1, 5]. A late end means that an interval still has chances.' },
+  { at: 8, q: 'Suppose [1, 4] in the first list ends before [2, 7] in the second list. Why must [2, 7] stay?', right: 'It may also overlap the next interval of the first list', wrong: ['Its overlap with [1, 4] is not saved yet', 'It must be compared with [1, 4] once more'], why: 'If the next interval of the first list is [7, 12], it shares the point 7 with [2, 7]. A late end means that an interval still has chances.' },
   { at: 'end', q: 'The code drops the interval that starts first, not the one that ends first. What do [[1, 9]] and [[2, 3], [4, 5]] give?', right: '[[2, 3]]', wrong: ['[[2, 3], [4, 5]]', '[]'], why: '[1, 9] is dropped too early, although it also covers [4, 5]. Only its end tells you that an interval is finished.', proof: { swap: ['first[i][1] < second[j][1]', 'first[i][0] < second[j][0]'], run: f => f([[1, 9]], [[2, 3], [4, 5]]), gives: [[2, 3]] } },
 ]);
 DSA.think(1851, [

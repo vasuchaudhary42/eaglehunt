@@ -472,7 +472,7 @@ DSA.problem({
   key: 'Go level by level from the entrance. The first border cell is the nearest exit.',
   recap: ['Mark the entrance as visited: it does not count as an exit.', 'Each level is one step: look at the four neighbours of every cell.', 'Open cell on the border: return the number of steps.', 'Other open cell: mark it at once and add it to the next level.', 'No level left: return −1.'],
   cx: 'O(rows × columns) time: each cell is added to a level at most once and looks at four neighbours. O(rows × columns) space: in a maze with many branches, one level can hold a large part of the cells.',
-  traps: ['Testing for an exit when a cell is taken from the level. The start is the first cell taken, so a start on the border returns 0.', 'Not marking the start. The search can step back onto it in round 2 and take it for an exit.', 'Marking a cell when it is taken from the level, not when it is found. The answer stays right, but cells are added many times. In an open maze the level almost doubles in every round.'],
+  traps: ['Testing for an exit when a cell is taken from the level. The start is the first cell taken, so a start on the border returns 0.', 'Not marking the start. The search can step back onto it in round 2 and take it for an exit.', 'Marking a cell when it is taken from the level, not when it is found. The answer stays right, but cells are added many times. In an open maze the level about doubles in every round.'],
   follow: 'What if the maze must stay unchanged? Keep a separate visited grid. What if you need the answer for every inner cell? Start one BFS from all exits together: each inner cell then gets the distance to its nearest exit.',
   fn: 'nearestExit',
   code: [

@@ -38,8 +38,8 @@ DSA.problem({
     limits: ['1 ≤ k ≤ nums.length ≤ 10⁵', '−10⁴ ≤ nums[i] ≤ 10⁴'],
     fits: d => d.k >= 1 && d.k <= d.a.length && d.a.length <= 1e5 && d.a.every(v => Number.isInteger(v) && Math.abs(v) <= 1e4),
     notes: [
-      'From large to small the values are 6, 5, 4, 3, 2, 1. The value at place 2 is 5.',
-      'From large to small the values begin with 6, 5, 5, 4. Both 5s count, so the value at place 4 is 4.',
+      'From large to small the values are 20, 14, 11, 8, 5, 3. The value at place 2 is 14.',
+      'From large to small the values begin with 9, 9, 7, 7. Both 9s and both 7s count, so the value at place 4 is 7.',
       'There are 5 values, so the 5th largest is the smallest one: 1.',
     ],
   },
