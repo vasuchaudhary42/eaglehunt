@@ -397,6 +397,10 @@ details.strat{background:var(--surface);border:1px solid var(--line);border-radi
 @media(max-width:700px){.srow{grid-template-columns:minmax(0,1fr)}.sps a{padding:6px 8px 6px 0}}
 .code .cm{color:var(--muted);font-style:italic}
 
+/* Solved problems of a topic: a ring, then easy, medium, hard. */
+.pring{display:flex;align-items:center;gap:28px;margin:16px 0 4px}.pring svg{width:68px;height:68px;flex:none}.pring circle{fill:none;stroke:var(--line);stroke-width:5}.pring .on{stroke:var(--good);stroke-linecap:round;transform:rotate(-90deg);transform-origin:center}
+.pring text{fill:var(--ink);font-size:14px;font-weight:700;text-anchor:middle;dominant-baseline:middle}.pring .diff{display:block;font-size:13px}.pring b{font-size:15px}.pring i{font-style:normal;font-weight:400;color:var(--muted)}
+@media(max-width:420px){.pring{gap:20px}}
 /* The strategy tree at the top of a topic. */
 .stree{margin:14px 0 8px;font-size:14px;--ln:1.5px solid var(--muted)}.troot{position:relative;width:max-content;max-width:100%;margin:0 auto;border:1.5px solid var(--ink);border-radius:8px;padding:8px 20px;background:var(--surface);font-weight:700}
 .troot::after{content:"";position:absolute;left:50%;top:100%;height:18px;border-left:var(--ln)}

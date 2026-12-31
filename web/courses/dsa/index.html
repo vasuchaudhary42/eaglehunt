@@ -433,12 +433,17 @@ function treeHTML(t, order) {
   const cols = Math.min(t.groups.length, 3);
   return `<div class="stree" style="--cols:${cols}"><div class="troot">${esc(t.n)}</div><div class="tfams">${t.groups.map((g, n) => `<div class="tfam${n >= cols ? ' low' : ''}"><div class="tbox"><h3>${esc(g.n)}</h3>${g.hint ? `<p>${esc(g.hint)}</p>` : ''}<ul>${g.s.map(k => `<li><a class="tst" href="#t-${t.id}" data-goto="${t.id}:${k}">${order.indexOf(k) + 1}. ${esc(t.strat[k].n)}</a><span class="tcue">${esc(t.strat[k].cue)}</span><div class="tps">${trainedBy(t.id, k).map(p => `<a href="#p-${p.slug}" class="${solved(p) ? 'ok' : ''}">${solved(p) ? '✓ ' : ''}${p.num}. ${esc(p.title)}</a>`).join('')}</div></li>`).join('')}</ul></div></div>`).join('')}</div></div>`;
 }
+// Solved problems as a ring, and by level.
+function progressRing(ps) {
+  const d = ps.filter(solved).length, lv = ['Easy', 'Medium', 'Hard'].map(x => [x, ps.filter(p => p.diff === x)]).filter(x => x[1].length);
+  return `<div class="pring" role="img" aria-label="${d} of ${ps.length} solved"><svg viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="28"/>${d ? `<circle class="on" cx="32" cy="32" r="28" pathLength="100" stroke-dasharray="${d / ps.length * 100} 100"/>` : ''}<text x="32" y="33">${d}/${ps.length}</text></svg>${lv.map(([n, x]) => `<div><span class="diff ${n}">${n}</span><b>${x.filter(solved).length}<i>/${x.length}</i></b></div>`).join('')}</div>`;
+}
 // The page of a topic whose cards all have their own steps (Arrays is the first): the tree, then the cards. Nothing else (the owner).
 function topicByStrategy(t) {
   const id = t.id, i = ORDER.indexOf(id), ps = byTopic(id), s = topicStats(id), prev = ORDER[i - 1], next = ORDER[i + 1], order = t.groups.flatMap(g => g.s);
   return `<div class="muted" style="margin-top:22px">Topic ${i + 1} of ${TOPICS.length}</div><h1 style="margin-top:6px">${esc(t.n)}</h1>
   <p class="lede">${ps.length ? `${order.length} ${order.length > 1 ? 'strategies cover' : 'strategy covers'} the ${ps.length} problems of this topic. Learn a strategy, then solve its problems.` : `${order.length} habits that every later topic needs. Read them once, then start with arrays.`}</p>
-  ${ps.length ? `<div class="tgo"><span class="muted">${s.coreDone} of ${s.core.length} core solved · ${s.d} of ${s.n} in all</span></div>` : ''}
+  ${progressRing(ps)}
   <h2 id="pats">Strategies</h2>${treeHTML(t, order)}
   ${order.map((k, n) => patternHTML(id, k, n + 1)).join('')}
   <div class="filters" style="margin-top:24px">${prev ? `<a class="chip" href="#t-${prev}">Previous: ${esc(TOPIC[prev].n)}</a>` : ''}${next ? `<a class="chip primary" href="#t-${next}">Next: ${esc(TOPIC[next].n)}</a>` : ''}</div>`;
