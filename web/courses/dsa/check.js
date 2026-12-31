@@ -331,6 +331,32 @@ function runIssues(p, ctx, rPanel) {
 function TPLCODE(ctx, key) { const t = ctx.__TPL[key]; if (!t) throw new Error('uses: unknown helper ' + key); return t.code; }
 
 // Famous algorithms (js/famous.js, section 3f of the skill).
+// The other versions of an algorithm (`more`) are run against the slow answer; the common bug (`bug`) must really give the wrong answer it names.
+function moreIssues(x, base, ctx) {
+  const out = [], comp = (code, fn, uses) => vm.runInContext(`(() => { ${(uses || []).map(u => TPLCODE(ctx, u)).join('\n')}\n${code}\n; return ${fn}; })()`, ctx, { timeout: 5000 });
+  const safe = fn => { ctx.__job = fn; return vm.runInContext('__job()', ctx, { timeout: 3000 }); }, J = v => JSON.stringify(v);
+  for (const m of x.more || []) {
+    const L = `more "${m.n}"`, call = m.call || base.call, brute = m.brute || base.brute, gen = m.gen || base.gen, tests = m.tests || base.tests, same = m.same || base.same || ((a, b) => J(a) === J(b));
+    textIssues(L, m.p, 40).forEach(t => out.push(t)); if (!m.n || m.n.length > 60) out.push(`${L}: needs a name of at most 60 letters`);
+    if (!Array.isArray(m.code) || m.code.length > 45 || m.code.some(l => l.length > 92)) { out.push(`${L}: code needs at most 45 lines of 92 characters`); continue; }
+    if (!m.fn || !call || !brute || !gen || !tests || tests.length < 3) { out.push(`${L}: needs fn, and call, brute, gen and 3 tests (its own, or those of the animation)`); continue; }
+    try {
+      const f = comp(m.code.join('\n'), m.fn, m.uses);
+      for (const [d, want] of tests) { const got = safe(() => call(f, clone(d))); if (!same(got, want, d)) out.push(`${L}: ${J(d)} gives ${J(got)}, expected ${J(want)}`); }
+      for (let i = 0; i < RUNS && out.length < 4; i++) { const d = safe(() => gen()), want = safe(() => brute(clone(d))), got = safe(() => call(f, clone(d))); if (!same(got, want, d)) out.push(`${L}: ${J(d).slice(0, 90)} gives ${J(got)}, the slow way gives ${J(want)}`); }
+    } catch (e) { out.push(`${L}: ${e.message}`); }
+  }
+  const b = x.bug; if (!b) return out;
+  const src = (base.code || []).join('\n'), call = b.call || base.call, fn = b.fn || base.fn, uses = [...new Set([...(x.uses || []), ...(base.uses || [])])];
+  if (!Array.isArray(b.swap) || src.split(b.swap[0]).length !== 2) return out.concat('bug: swap[0] must stand exactly once in the shown code');
+  if (!call || !fn || b.in === undefined) return out.concat('bug: needs `in` (the input), and call and fn when the animation has none');
+  if (!b.d || !b.gives || !b.right) return out.concat('bug: needs d, gives and right, as shown to the learner');
+  const go = code => { try { const v = safe(() => call(comp(code, fn, uses), clone(b.in))); return typeof v === 'string' ? v : J(v); } catch (e) { return /timed out/.test(e.message) ? 'never ends' : 'an error'; } }, plain = t => String(t).replace(/[\s"]/g, '').replace(/−/g, '-'), good = go(src), wrong = go(src.replace(b.swap[0], () => b.swap[1]));
+  if (plain(good) !== plain(b.right)) out.push(`bug: the shown code gives ${good}, but right says ${b.right}`);
+  if (plain(wrong) !== plain(b.gives)) out.push(`bug: with the change it gives ${wrong}, but gives says ${b.gives}`);
+  if (plain(wrong) === plain(good)) out.push('bug: the change does no harm on this input');
+  return out;
+}
 function famousIssues(ctx, rPanel, all) {
   vm.runInContext('self = globalThis', ctx); vm.runInContext(fs.readFileSync(path.join(ROOT, 'js/famous.js'), 'utf8'), ctx, { filename: 'js/famous.js' });
   const list = vm.runInContext('FAMOUS', ctx), bank = new Set(ctx.__BANK.map(b => b.num)), ids = new Set(), out = []; let own = 0;
@@ -342,8 +368,16 @@ function famousIssues(ctx, rPanel, all) {
     if (![1, 2, 3].includes(x.lv) || !x.g || !x.n || !x.t || !x.s) bad('needs g, n, lv 1 to 3, t and s');
     for (const [id, t] of x.vs || []) { if (!ids.has(id) || id === x.id) bad(`vs names "${id}", which is not another algorithm here`); textIssues('vs', t, 18).forEach(bad); }
     for (const n of x.ps || []) if (!bank.has(n)) bad(`problem ${n} is not in the course`);
-    if (!(x.ps || []).length) bad('needs at least one problem to practise');
+    if (!(x.ps || []).length && !(x.ext || []).length) bad('needs at least one problem to practise');
     if ([x.num, x.anim, x.own].filter(Boolean).length !== 1) bad('needs exactly one of num, anim and own');
+    textIssues('key', x.key, 26).forEach(bad); if (x.first) textIssues('first', x.first, 25).forEach(bad);
+    for (const n of x.ps || []) if (!x.pw || !x.pw[n]) bad(`pw has no line for problem ${n}: what does it train here?`); else textIssues(`pw ${n}`, x.pw[n], 14).forEach(bad);
+    for (const e of x.ext || []) if (e.length !== 5 || !Number.isInteger(e[0]) || bank.has(e[0]) || !(/^https:\/\/cses\.fi\/problemset\/task\/\d+$/.test(e[3]) ? e[2] === '' : /^(Easy|Medium|Hard)$/.test(e[2]) && /^[a-z0-9-]+$/.test(e[3]))) bad(`ext ${e[0]}: needs [number, title, level, slug, what it trains], and a problem that is not in the course`); else textIssues('ext', e[4], 14).forEach(bad);
+    if ((x.ps || []).length + (x.ext || []).length < 3) bad('needs 3 problems to practise (ps and ext together)');
+    if (x.go && x.go.slice().sort().join() !== [...(x.ps || []), ...(x.ext || []).map(e => e[0])].sort().join()) bad('go must name every number of ps and ext once, in the order to solve them');
+    for (const u of x.uses || []) if (!ctx.__TPL[u]) bad(`uses "${u}", which is not a helper`);
+    ctx.__x = x; const base = vm.runInContext('famousAlgo(__x)', ctx) || {};
+    moreIssues(x, base, ctx).forEach(bad);
     if (x.own) { own++; runIssues(x.own, ctx, rPanel).forEach(bad); }
     if (!x.own && !all) continue;
     ctx.__x = x; const a = vm.runInContext('famousAlgo(__x)', ctx); if (!a) { bad('its animation was not found'); continue; }
@@ -367,6 +401,17 @@ function topicIssues(t, ctx, rPanel) {
     say(at + ' cue', c.cue, 12);
     for (const k of ['n', 'when', 'idea', 'ex', 'cx', 'trap']) say(`${at} ${k}`, k === 'ex' ? String(c[k] || '').replace(/[.:;]\s/g, '. ') : c[k], 70);
     if (!Array.isArray(c.steps) || c.steps.length < 3 || c.steps.length > 6) out.push(`${at}: 3 to 6 steps`); else c.steps.forEach((x, n) => say(`${at} step ${n + 1}`, x.replace(/[.:;]\s/g, '. '), 60));
+    if (c.go) { const own = mine.filter(b => strat[b.num][1] === t.strat.indexOf(c)).map(b => b.num); if (c.go.length !== own.length || new Set(c.go).size !== own.length || c.go.some(x => !own.includes(x))) out.push(`${at}.go: every problem of this card once (${own.join(', ')})`); }
+    if (c.show) {   // the first idea and the better one: both run; a wrong first idea must really give what the page says
+      const w = c.show; say(`${at} show.task`, w.task, 25); say(`${at} show.first`, w.first.say, 25); say(`${at} show.best`, w.best.say, 32);
+      if ((w.tests || []).length < 3) out.push(`${at} show: 3 or more tests`);
+      for (const lv of [...(w.pics || []), ...(w.picOut ? [w.picOut] : [])]) if (!Array.isArray(lv) || !lv.length) out.push(`${at} show: pics holds trees in level order`); if ((w.pics || []).some(lv => !JSON.stringify(w.tests[0][0]).includes(JSON.stringify(lv)))) out.push(`${at} show: the drawn tree is not the one of tests[0]`);
+      if (w.call && !(w.in && w.out)) out.push(`${at} show: with call, write in and out as the learner reads them`); for (const u of w.uses || []) if (!TPL[u]) out.push(`${at} show: no helper ${u}`);
+      for (const [name, v] of [['first', w.first], ['best', w.best]]) {
+        if (v.lines.length > 20 || v.lines.some(x => x.length > 84)) out.push(`${at} show.${name}: at most 20 lines of 84 characters`);
+        try { const f = vm.runInContext(`(() => { ${(w.uses || []).map(u => TPL[u].code).join('\n')}\n${v.lines.join('\n')}\n; return ${w.fn}; })()`, ctx, { timeout: 2000 }); (w.tests || []).forEach(([args, want], n) => { const wrong = name === 'first' && v.gives !== undefined; if (wrong && n) return; ctx.__job = () => (w.call ? w.call(f, ...clone(args)) : f(...clone(args))); let got; try { got = JSON.stringify(vm.runInContext('__job()', ctx, { timeout: 1000 })); } catch (e) { if (!wrong) throw e; got = JSON.stringify(/timed out/.test(e.message) ? 'never ends' : 'an error'); } const exp = JSON.stringify(wrong ? v.gives : want); if (got !== exp) out.push(`${at} show.${name}: ${JSON.stringify(args)} gives ${got}, not ${exp}`); if (wrong && exp === JSON.stringify(want)) out.push(`${at} show.first is not wrong here`); }); } catch (e) { out.push(`${at} show.${name}: ${e.message}`); }
+      }
+    }
     if (c.tpl && !TPL[c.tpl]) out.push(`${at}: no template ${c.tpl}`);
     if (c.anim && !XA.some(a => a.id === c.anim)) out.push(`${at}: no animation ${c.anim}`);
   });

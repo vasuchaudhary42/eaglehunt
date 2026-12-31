@@ -104,6 +104,23 @@ ALG.push({ id: 'lsub', topic: 'sw', name: 'Longest substring without repeats', l
     }
     s(9, `Return ${best}. Each index enters the window once and left only moves forward: O(n).`, show(str.length - 1), [['best', best]], { end: true }); F.res = best; return F; },
   check: (d, F, T) => F.res === T.longestUnique(d.s) });
+// The same task with the shrinking loop that most window problems use: the topic card of the longest window plays it.
+ALG.push({ id: 'lsubset', topic: 'sw', name: 'Longest piece without repeats, shrinking', lc: 0,
+  code: ['function longestUnique(s) {', '  const inside = new Set();', '  let left = 0, best = 0;', '  for (let i = 0; i < s.length; i++) {', '    while (inside.has(s[i])) {', '      inside.delete(s[left]);', '      left++;', '    }', '    inside.add(s[i]);', '    best = Math.max(best, i - left + 1);', '  }', '  return best;', '}'],
+  presets: [{ s: 'abcbad' }, { s: 'pwwkew' }], gen: () => ({ s: R(8, 0, 3).map(x => 'abcd'[x]).join('') }),
+  run(d) { const str = d.s, F = [], s = rec(F), inside = new Set(); let left = 0, best = 0;
+    const show = i => [A('s', str.split(''), { cls: x => x >= left && x < left + inside.size ? 'sel' : x === i ? 'on' : '', ptrs: [{ n: 'left', i: Math.min(left, str.length - 1), c: 'p1' }, ...(i >= 0 ? [{ n: 'i', i, c: 'p2' }] : [])] }), L('inside (letters in the window)', [...inside], 'map')];
+    const vars = () => [['left', left], ['best', best]];
+    s(3, 'The window is empty. The set inside will hold its letters.', show(-1), vars());
+    for (let i = 0; i < str.length; i++) {
+      const c = str[i], bad = inside.has(c);
+      s(5, bad ? `'${c}' is already in the window. It must shrink from the left until the old '${c}' is out.` : `'${c}' is not in the window. It can come in.`, show(i), vars(), { ask: { q: `'${c}' comes next. What happens?`, opts: ['It comes in at once', 'The window shrinks first'], ans: bad ? 1 : 0 } });
+      while (inside.has(c)) { const out = str[left]; inside.delete(out); left++; s(7, `'${out}' leaves, left moves to ${left}. ${inside.has(c) ? `'${c}' is still inside: go on.` : `Now no '${c}' is inside.`}`, show(i), vars()); }
+      inside.add(c); const now = i - left + 1, old = best; best = Math.max(best, now);
+      s(10, `'${c}' comes in: "${str.slice(left, i + 1)}" has length ${now}. ${now > old ? `New best: ${best}.` : `best stays ${best}.`}`, show(i), vars());
+    }
+    s(12, `Return ${best}. Every letter comes in once and leaves at most once: O(n).`, show(str.length - 1), vars(), { end: true }); F.res = best; return F; },
+  check: (d, F, T) => F.res === T.longestUnique(d.s) });
 ALG.push({ id: 'minwin', topic: 'sw', name: 'Minimum window substring', lc: 76,
   code: ['function minWindow(s, t) {', '  const need = countChars(t); let missing = need.size, l = 0, best = [0, Infinity];', '  for (let r = 0; r < s.length; r++) {', '    if (need.has(s[r])) { need.set(s[r], need.get(s[r]) - 1); if (need.get(s[r]) === 0) missing--; }', '    while (missing === 0) {', '      if (r - l < best[1] - best[0]) best = [l, r];', '      if (need.has(s[l])) { need.set(s[l], need.get(s[l]) + 1); if (need.get(s[l]) > 0) missing++; }', '      l++;', '    }', '  }', '  return best[1] === Infinity ? "" : s.slice(best[0], best[1] + 1);', '}'],
   presets: [{ s: 'CRAFTYYACHT', t: 'CAT' }, { s: 'aabdcab', t: 'abc' }, { s: 'abcb', t: 'aa' }], gen: () => {   // the shortest piece must be the only one of its length
@@ -176,17 +193,22 @@ ALG.push({ id: 'msort', topic: 'sort', name: 'Merge sort, bottom-up', lc: 912,
     s(5, passes ? `One run covers the whole array: [${a.join(', ')}]. It took ${passes} pass${passes === 1 ? '' : 'es'} over ${n} values.` : `Nothing to merge. The answer is [${a.join(', ')}].`, [A('a', a, { cls: () => 'hit' })], [], { end: true }); F.res = a; return F; },
   check: (d, F, T) => JSON.stringify(F.res) === JSON.stringify(T.mergeSort(d.a)) });
 ALG.push({ id: 'qsel', topic: 'sort', name: 'Quickselect: k-th largest', lc: 215,
-  code: ['function findKthLargest(a, k) {', '  let lo = 0, hi = a.length - 1; const target = a.length - k;', '  while (true) {', '    const p = a[hi]; let w = lo;', '    for (let i = lo; i < hi; i++)', '      if (a[i] < p) { [a[i], a[w]] = [a[w], a[i]]; w++; }', '    [a[w], a[hi]] = [a[hi], a[w]];', '    if (w === target) return a[w];', '    if (w < target) lo = w + 1; else hi = w - 1;', '  }', '}'],
+  code: ['function findKthLargest(a, k) {', '  const swap = (i, j) => { [a[i], a[j]] = [a[j], a[i]]; };', '  const target = a.length - k;', '  let lo = 0, hi = a.length - 1;', '  while (true) {', '    const pivot = a[lo + Math.floor(Math.random() * (hi - lo + 1))];', '    let left = lo, i = lo, right = hi;', '    while (i <= right) {', '      if (a[i] < pivot) swap(left++, i++);', '      else if (a[i] > pivot) swap(i, right--);', '      else i++;', '    }', '    if (target < left) hi = left - 1;', '    else if (target > right) lo = right + 1;', '    else return pivot;', '  }', '}'],
   presets: [{ a: [8, 3, 14, 5, 20, 11], k: 2 }, { a: [7, 4, 9, 2, 7, 9, 5, 4], k: 4 }, { a: [1, 2, 3, 4, 5], k: 5 }], gen: () => { const a = R(8, 1, 20); return { a, k: 1 + Math.floor(Math.random() * a.length) }; },
-  run(d) { const a = d.a.slice(), F = [], s = rec(F); let lo = 0, hi = a.length - 1; const target = a.length - d.k;
-    const show = (w, i) => [A('a', a, { cls: x => x < lo || x > hi ? 'out' : x === hi ? 'r2' : x < w ? 'sel' : '', ptrs: [{ n: 'w', i: w, c: 'p1' }].concat(i !== undefined ? [{ n: 'i', i, c: 'p2' }] : []) })];
-    s(2, `In sorted order, the answer for k = ${d.k} stands at index n − k = ${target}. So the task is to find out which value belongs at index ${target}.`, show(lo), [['target', target]]);
-    while (true) { const p = a[hi]; let w = lo; s(4, lo === hi ? `Only index ${lo} is left. Its value ${p} is the pivot.` : `The pivot is the last value of the range ${lo} to ${hi}: ${p}. Values smaller than ${p} will go in front of w.`, show(w), [['lo', lo], ['hi', hi], ['pivot', p]]);
-      for (let i = lo; i < hi; i++) { const v = a[i], sm = v < p; if (sm) { [a[i], a[w]] = [a[w], a[i]]; w++; } s(6, sm ? `${v} < ${p}: move it into the smaller part. That part now ends before w = ${w}.` : `${v} ≥ ${p}: leave it. It stays behind the smaller part.`, show(w, i), [['pivot', p], ['w', w]]); }
-      [a[w], a[hi]] = [a[hi], a[w]]; s(7, `Put the pivot ${p} at index ${w}. ${w > lo ? 'The values before it in the range are smaller' : 'No value of the range is smaller'}, and ${w < hi ? `the values after it are at least ${p}` : 'no value of the range stands after it'}. So ${p} is in its final place.`, show(w), [['pivot', p], ['w', w]]);
-      const opts = ['Return the pivot', 'Search only to the right of it', 'Search only to the left of it'], k = w === target ? 0 : w < target ? 1 : 2, ask = { ask: { q: `The pivot ${p} is in its final place, index ${w}. The answer belongs at index ${target}. What now?`, right: opts[k], wrong: opts.filter((_, x) => x !== k) } };
-      if (w === target) { s(8, `Index ${w} is the target, so the pivot ${p} is the answer for k = ${d.k}. The rest never had to be sorted.`, [A('a', a, { cls: x => x === w ? 'hit' : 'out' })], [['answer', p]], Object.assign({ end: true }, ask)); F.res = p; return F; }
-      if (w < target) lo = w + 1; else hi = w - 1; s(9, `The target ${target} is to the ${w < target ? 'right' : 'left'} of ${w}. Keep only ${lo === hi ? `index ${lo}` : `indexes ${lo} to ${hi}`}. The rest can never hold the answer.`, show(lo), [['lo', lo], ['hi', hi]], ask); } },
+  run(d) { const a = d.a.slice(), n = a.length, F = [], s = rec(F), target = n - d.k; let lo = 0, hi = n - 1;
+    const part = () => [A('a (grey = ruled out)', a, { cls: x => x < lo || x > hi ? 'out' : '', ptrs: [{ n: 'target', i: target, c: 'p1' }] })];
+    const show = (l, i, r) => [A('before left: smaller. After right: larger', a, { cls: x => x < lo || x > hi ? 'out' : x < l ? 'sel' : x > r ? 'r2' : x < i ? 'hit' : x === i ? 'on' : '', ptrs: [{ n: 'left', i: l, c: 'p1' }, { n: 'i', i, c: 'p2' }, { n: 'right', i: r, c: 'p3' }].filter(q => q.i >= 0 && q.i < n) })];
+    s(3, `In sorted order, the answer for k = ${d.k} stands at index n − k = ${target}. So find out which value belongs at index ${target}.`, part(), [['target', target]]);
+    while (true) { const at = lo + ((hi - lo + 1) >> 1), p = a[at]; let l = lo, i = lo, r = hi;
+      s(7, lo === hi ? `Only index ${lo} is left. Its value ${p} is the pivot.` : `Look at the indexes ${lo} to ${hi}. The random pick is index ${at} this time, so the pivot is ${p}.`, show(l, i, r), [['lo', lo], ['hi', hi], ['pivot', p]]);
+      while (i <= r) { const v = a[i];
+        if (v < p) { [a[i], a[l]] = [a[l], a[i]]; l++; i++; s(9, `${v} < ${p}: it goes to index ${l - 1}, with the smaller values. left and i move on.`, show(l, i, r), [['pivot', p], ['left', l], ['i', i], ['right', r]]); }
+        else if (v > p) { [a[i], a[r]] = [a[r], a[i]]; r--; s(10, `${v} > ${p}: it goes to index ${r + 1}, with the larger values.${i <= r ? ` Now ${a[i]} is at index ${i}. It was not read yet, so i stays.` : ''}`, show(l, i, r), [['pivot', p], ['left', l], ['i', i], ['right', r]]); }
+        else { i++; s(11, `${v} is equal to the pivot. It stays in the middle.`, show(l, i, r), [['pivot', p], ['left', l], ['i', i], ['right', r]]); } }
+      const opts = ['Search only the smaller values', 'Search only the larger values', 'Return the pivot'], k = target < l ? 0 : target > r ? 1 : 2, ask = { q: `The pivot ${p} fills ${l === r ? `index ${l}` : `the indexes ${l} to ${r}`}. The answer belongs at index ${target}. What now?`, right: opts[k], wrong: opts.filter((_, x) => x !== k) }, vars = [['target', target], ['left', l], ['right', r]];
+      if (k === 2) { s(15, `Index ${target} holds the pivot, so ${p} is the answer for k = ${d.k}. The rest never had to be sorted.`, [A('a', a, { cls: x => x >= l && x <= r ? 'hit' : 'out' })], [['answer', p]], { end: true, ask }); F.res = p; return F; }
+      if (k) lo = r + 1; else hi = l - 1;
+      s(k ? 14 : 13, `Index ${target} is ${k ? `right of ${r}` : `left of ${l}`}. Keep only ${lo === hi ? `index ${lo}` : `the indexes ${lo} to ${hi}`}. The rest can never hold the answer.`, part(), [['lo', lo], ['hi', hi]], { ask }); } },
   check: (d, F, T) => F.res === T.quickselect(d.a, d.k) });
 
 

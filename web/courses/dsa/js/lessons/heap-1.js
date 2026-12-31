@@ -6,7 +6,7 @@ const heap = (label, arr, cls = {}, lab = []) => TR(label, buildTree(arr), i => 
 // ---------- 215 ----------
 // One round of the partition: lo..hi is the open range, the pivot stands at hi.
 const row = (label, a, cls = {}, ptrs = []) => A(label, a, { cls: i => cls[i] || '', ptrs });
-const wi = (w, i) => [{ n: 'w', i: w, c: 'p1' }, { n: 'i', i, c: 'p2' }];
+const lir = (l, i, r) => [{ n: 'left', i: l, c: 'p1' }, { n: 'i', i, c: 'p2' }, { n: 'right', i: r, c: 'p3' }];
 
 DSA.lesson(215, {
   call: (f, d) => f(d.a, d.k),
@@ -46,34 +46,33 @@ DSA.lesson(215, {
       note: 'The smallest of the 2 largest values is the 2nd largest. So the top is the answer. The topic Heaps comes back to this picture. Now we look for a way that needs no heap at all.', panels: [heap('the 2 largest values', [14, 20], { 0: 'hit' })] },
     { ask: { q: 'Think of the six values sorted from small to large. At which index does the 2nd largest stand?', right: 'Index 4', wrong: ['Index 5', 'Index 1'], show: [row('the same six values in another order', [14, 5, 20, 3, 8, 11])] },
       note: 'The largest stands at the last index, 5. The 2nd largest stands one before it. In general this is index n − k, and the code calls it target. We need the right value at this one index.', panels: [row('sorted, small to large: only one place matters', ['', '', '', '', '?', ''], { 4: 'on' }, [{ n: 'target', i: 4, c: 'p3' }])] },
-    { ask: { q: 'Take the last value, 11, and call it the pivot p. Three values are smaller than 11. Where will the 11 stand in the sorted order?', right: 'At index 3', wrong: ['At index 4', 'We only know it after sorting'], show: [row('the pivot is the last value', [14, 5, 20, 3, 8, 11], { 5: 'r2' })] },
-      note: 'The three smaller values fill the indexes 0, 1 and 2, in any order. So 11 belongs at index 3. One pass moves the smaller values to the front and puts 11 behind them. The 11 is now at its final place, and nothing was sorted.', panels: [row('after one pass', [5, 3, 8, 11, 20, 14], { 0: 'sel', 1: 'sel', 2: 'sel', 3: 'hit' })] },
-    { note: 'How does the pass do that? Here we are in the middle of it. i walks over the values. w is the place for the next smaller value. Before w stand the smaller ones. From w up to i stand those that are not smaller: 14 and 20. Now i has found the 3.', panels: [row('i looks at the 3', [5, 14, 20, 3, 8, 11], { 0: 'sel', 5: 'r2', 3: 'on' }, wi(1, 3))] },
-    { ask: { q: 'The 3 is smaller than the pivot, so it belongs in the front part. Which value does it change places with?', right: 'With the 14, at w', wrong: ['With the 20, its neighbour', 'With the 11, the pivot'] },
-      note: 'The 14 is not smaller than 11, so it may stand further right. Then w moves one step. At the end of the pass w is 3, because it moved once for each smaller value. The pivot goes to that place.', panels: [row('3 and 14 changed places', [5, 3, 20, 14, 8, 11], { 0: 'sel', 1: 'sel', 5: 'r2' }, wi(2, 3))] },
-    { ask: { q: 'The pivot 11 stands at index 3, and target is 4. Where do we look now?', right: 'Only right of the 11', wrong: ['Only left of the 11', 'On both sides, they are not sorted'], show: [row('after one pass', [5, 3, 8, 11, 20, 14], { 0: 'sel', 1: 'sel', 2: 'sel', 3: 'hit' }, [{ n: 'w', i: 3, c: 'p1' }, { n: 'target', i: 4, c: 'p3' }])] },
-      note: 'Index 4 lies to the right, so four values drop out at once. In the next round the pivot 14 lands at index 4: done. Each round reads only the part that is left. On average that part shrinks so fast that all rounds together cost O(n).', panels: [row('the second round has only two values', [5, 3, 8, 11, 14, 20], { 0: 'out', 1: 'out', 2: 'out', 3: 'out', 4: 'hit' }, [{ n: 'target', i: 4, c: 'p3' }])] },
+    { ask: { q: 'Take any value, say 11, and call it the pivot. Three values are smaller than 11. Where will the 11 stand in the sorted order?', right: 'At index 3', wrong: ['At index 4', 'We only know it after sorting'], show: [row('the pivot is 11', [14, 5, 20, 3, 8, 11], { 5: 'hit' })] },
+      note: 'The three smaller values fill the indexes 0, 1 and 2, in any order. So 11 belongs at index 3. One pass moves the smaller values to the front and the larger ones to the end. The 11 is now at its final place, and nothing was sorted.', panels: [row('after one pass', [5, 8, 3, 11, 20, 14], { 0: 'sel', 1: 'sel', 2: 'sel', 3: 'hit', 4: 'r2', 5: 'r2' })] },
+    { note: 'How does the pass do that? Here we are in the middle of it. i walks over the values. Before left stand the smaller ones. From left up to i stand the values equal to the pivot. After right stand the larger ones. Now i has found the 20.', panels: [row('i looks at the 20', [5, 11, 20, 3, 8, 14], { 0: 'sel', 1: 'hit', 2: 'on', 5: 'r2' }, lir(1, 2, 4))] },
+    { ask: { q: 'The 20 is larger than the pivot. It changes places with the 8, at right. What does i do now?', right: 'It stays: the 8 was not read yet', wrong: ['It moves on to the 3', 'It goes back to left'] },
+      note: 'The 8 came from the part that nobody has read. So i stays and looks at it next. After a swap with left, i may move on, because the value that comes from there was read before.', panels: [row('20 and 8 changed places', [5, 11, 8, 3, 20, 14], { 0: 'sel', 1: 'hit', 2: 'on', 4: 'r2', 5: 'r2' }, lir(1, 2, 3))] },
+    { ask: { q: 'The pivot 11 stands at index 3, and target is 4. Where do we look now?', right: 'Only right of the 11', wrong: ['Only left of the 11', 'On both sides, they are not sorted'], show: [row('after one pass', [5, 8, 3, 11, 20, 14], { 0: 'sel', 1: 'sel', 2: 'sel', 3: 'hit' }, [{ n: 'target', i: 4, c: 'p3' }])] },
+      note: 'Index 4 lies to the right, so four values drop out at once. In the next round the pivot 14 lands at index 4: done. Each round reads only the part that is left. On average that part shrinks so fast that all rounds together cost O(n).', panels: [row('the second round has only two values', [5, 8, 3, 11, 14, 20], { 0: 'out', 1: 'out', 2: 'out', 3: 'out', 4: 'hit' }, [{ n: 'target', i: 4, c: 'p3' }])] },
   ],
   parts: [
-    { name: 'The index we want', lines: [2, 2], what: 'The open range is the whole array. target is n − k.', why: 'Places count from the largest value, but indexes count from the smallest.' },
-    { name: 'Take a pivot', lines: [3, 4], what: 'Take the last value of the range. w starts at the front of the range.', why: 'No smaller value has been found yet, so the first one will go to lo.' },
-    { name: 'Smaller ones first', lines: [5, 6], what: 'Walk over the range. Swap each smaller value to w and move w on.', why: 'A swap keeps both values. Writing over the one at w would lose it.' },
-    { name: 'Place the pivot', lines: [7, 7], what: 'Swap the pivot with the value at w.', why: 'Everything before w is smaller. So w is the final place of the pivot.' },
-    { name: 'Stop or cut', lines: [8, 9], what: 'If w is the target, return the value. Else keep only the side with the target.', why: 'The pivot is settled, so the new range starts or ends beside it: w + 1 or w − 1.' },
+    { name: 'The index we want', lines: [2, 4], what: 'target is n − k. The open range is the whole array. swap is a small helper.', why: 'Places count from the largest value, but indexes count from the smallest.' },
+    { name: 'Take a pivot', lines: [5, 7], what: 'Take a random value of the range. left and i start at the front, right at the end.', why: 'With a fixed choice, a sorted input would drop only one value in each round.' },
+    { name: 'Split into three groups', lines: [8, 11], what: 'Smaller values go to the front, larger ones to the end. Equal ones stay in the middle.', why: 'All copies of the pivot are settled at once. So many equal values are no problem.' },
+    { name: 'Cut or stop', lines: [13, 15], what: 'Keep only the side with the target. If the middle holds it, return the pivot.', why: 'left to right are the final places of the pivot, so the new range starts or ends beside them.' },
   ],
   build: {
     gaps: [
-      { line: 2, q: 'Which range do we start with, and which index do we want?', wrong: ['let lo = 0, hi = a.length - 1; const target = k - 1;', 'let lo = 0, hi = a.length - 1; const target = a.length - k - 1;'], why: ['Small values go to the front here, so index k − 1 holds the k-th smallest value.', 'Place 1 is index n − 1, so this is one index too far left. For k = n it is even −1, and no pivot ever lands there.'] },
-      { line: 6, q: 'What do we do with the value at i?', wrong: ['if (a[i] > p) { [a[i], a[w]] = [a[w], a[i]]; w++; }', 'if (a[i] < p) { a[w] = a[i]; w++; }'], why: ['This puts the large values first. But target counts from the small end.', 'The value that stood at w is written over and lost.'] },
-      { line: 9, q: 'The pivot is not at the target. Which part do we keep?', wrong: ['if (w < target) hi = w - 1; else lo = w + 1;', 'if (w < target) lo = w; else hi = w;'], why: ['This throws away the side that holds the target. No later pivot can land on the target, and only that ends the loop.', 'After hi = w the old pivot is the pivot again, and the largest value in the range. It lands at hi again. Nothing is cut off, so this round repeats forever.'] },
+      { line: 3, q: 'Which index holds the answer in sorted order?', wrong: ['const target = k - 1;', 'const target = a.length - k - 1;'], why: ['Small values go to the front here, so index k − 1 holds the k-th smallest value.', 'Place 1 is index n − 1, so this is one index too far left. For k = n it is even −1.'] },
+      { line: 10, q: 'What do we do with a value larger than the pivot?', wrong: ['else if (a[i] > pivot) swap(i++, right--);', 'else if (a[i] > pivot) right--;'], why: ['The value that came from the right end is skipped, and nobody has read it.', 'The larger value stays where it is, but the end part grows over a value that was never read.'] },
+      { line: 13, q: 'When do we go on with the smaller values?', wrong: ['if (target <= left) hi = left - 1;', 'if (target < left) lo = right + 1;'], why: ['Index left holds the pivot. If it is the target, the answer is thrown away.', 'This throws away the side that holds the target.'] },
     ],
   },
   say: [
     'Sorting works in O(n log n), but I need only one place of the sorted order: index n minus k.',
     'One option is a min-heap with the k largest values. Its top is the smallest of them, so it is the answer. That is O(n log k).',
-    'Quickselect is faster on average. I partition around a pivot, and then the pivot is at its final index.',
-    'If that index is the target, I am done. If not, I continue only on the side that holds the target.',
-    'That is O(n) on average and O(1) space. The worst case is O(n²). A random pivot makes it very unlikely, unless many values are equal.',
+    'Quickselect is faster on average. I split around a random pivot into smaller, equal and larger values. Then the equal ones are at their final places.',
+    'If they hold the target, I am done. If not, I continue only on the side that holds the target.',
+    'That is O(n) on average and O(1) space. The worst case is O(n²), but a random pivot makes it very unlikely, also when many values are equal.',
   ],
 });
 
