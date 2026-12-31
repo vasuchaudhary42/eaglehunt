@@ -321,7 +321,7 @@ function runIssues(p, ctx, rPanel) {
       if (ln === undefined) out.push(`frame line ${fr.line} is outside the code`);
       else if (!/[A-Za-z0-9]/.test(ln.replace(/\/\/.*$/, ''))) out.push(`frame points at line ${fr.line}, which has no statement ("${ln.trim()}")`);
       if (!fr.note) out.push('frame with an empty note'); else if (fr.note.length > 260) out.push(`note over 260 characters: "${fr.note.slice(0, 50)}…"`);
-      if (fr.ask) { asks++; const k = fr.ask; if (!k.q || k.right === undefined || !Array.isArray(k.wrong) || !k.wrong.length) out.push('ask must be { q, right, wrong: [...] }'); }
+      if (fr.ask) { asks++; const k = fr.ask; if (!k.q || k.right === undefined || !Array.isArray(k.wrong) || !k.wrong.length) out.push('ask must be { q, right, wrong: [...] }'); else if (new Set([k.right, ...k.wrong].map(String)).size <= k.wrong.length) out.push(`a question has two equal answers for ${tag}: "${k.q}"`); }
       for (const pn of fr.panels || []) { let h = ''; try { h = rPanel(pn); } catch (e) { out.push(`renderer threw on a "${pn.t}" panel: ${e.message}`); continue; } if (!h) out.push(`unknown panel type "${pn.t}"`); if (/undefined|NaN/.test(h)) out.push(`"${pn.t}" panel "${pn.label}" renders undefined or NaN for ${tag}`); }
     });
   }
@@ -337,7 +337,7 @@ function famousIssues(ctx, rPanel, all) {
   for (const x of list) { if (ids.has(x.id) || !/^[a-z0-9-]+$/.test(x.id)) out.push(`${x.id}: the id is used twice or has other signs than a-z, 0-9 and -`); ids.add(x.id); }
   for (const x of list) {
     const bad = t => out.push(`${x.id}: ${t}`);
-    for (const [k, max] of [['one', 20], ['when', 30], ['idea', 45], ['trap', 32], ['say', 32]]) textIssues(k, x[k], max).forEach(bad);
+    for (const [k, max] of [['one', 20], ['when', 30], ['idea', 60], ['why', 45], ['trap', 32], ['say', 32]]) textIssues(k, x[k], max).forEach(bad);
     if (!Array.isArray(x.steps) || x.steps.length < 3 || x.steps.length > 5) bad('needs 3 to 5 steps'); else x.steps.forEach((t, i) => textIssues(`steps[${i}]`, t, 22).forEach(bad));
     if (![1, 2, 3].includes(x.lv) || !x.g || !x.n || !x.t || !x.s) bad('needs g, n, lv 1 to 3, t and s');
     for (const [id, t] of x.vs || []) { if (!ids.has(id) || id === x.id) bad(`vs names "${id}", which is not another algorithm here`); textIssues('vs', t, 18).forEach(bad); }
@@ -349,7 +349,7 @@ function famousIssues(ctx, rPanel, all) {
     ctx.__x = x; const a = vm.runInContext('famousAlgo(__x)', ctx); if (!a) { bad('its animation was not found'); continue; }
     for (const d of a.presets) { const F = a.run(clone(d)), ex = ctx.__DSA.example(a, d, F), h = ctx.__DSA.exampleHTML(ex) + ctx.__DSA.exampleLine(ex, false); if (/undefined|NaN/.test(h)) bad('its example text shows undefined or NaN'); }
   }
-  console.log(`${list.length} famous algorithms checked, ${own} with their own code.`);
+  console.log(`${list.length} algorithms checked, ${own} with their own code.`);
   return out;
 }
 // Topic pages (js/topics/<id>.js, section 3g of the skill).

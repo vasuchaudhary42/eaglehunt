@@ -1,6 +1,6 @@
 // Offline support for every Interview Hunt page. Bump VERSION whenever you deploy changed files.
 // Then run `node tools/stamp.js`: it writes the list of files with their fingerprints.
-const VERSION = 'eaglehunt-v67';
+const VERSION = 'eaglehunt-v68';
 // <files> written by tools/stamp.js, do not edit
 const FILES = {
   "index.html": 'cc2222546413e5fc',
@@ -9,7 +9,7 @@ const FILES = {
   "account.html": 'e153481efc8197b8',
   "manifest.webmanifest": '3c705ef53aef27d8',
   "courses/registry.js": '84eb58e5dd02657f',
-  "core/style.css": '2fed9ba13b924034',
+  "core/style.css": 'ee8fd37fbedf8c67',
   "core/pages.css": '114271e9d6d1b8ab',
   "core/course.css": '8a31879693ae9208',
   "core/shell.js": 'b5e75ff44f264e42',
@@ -26,11 +26,11 @@ const FILES = {
   "core/icons/favicon-32.png": 'ebae464af34fb091',
   "core/icons/icon-192.png": '64ab30025a895b50',
   "core/icons/icon-512.png": 'c942614c67212dc1',
-  "courses/dsa/index.html": 'c12311162e867fcf',
+  "courses/dsa/index.html": '1bdd045a2fa5456e',
   "courses/dsa/css/shell.css": '95614a204495c7f2',
   "courses/dsa/js/data.js": '88484acdc1443512',
   "courses/dsa/js/engine.js": '504f5ced63aa0935',
-  "courses/dsa/js/algos.js": 'bda7b20c69c0bf4f',
+  "courses/dsa/js/algos.js": 'ac9c3df8eb9305a0',
   "courses/dsa/js/examples.js": '6688e07ec0f2af9f',
   "courses/dsa/js/topics/found.js": 'e1f69edcd298d6b4',
   "courses/dsa/js/topics/arrays.js": 'dd37640016c49e28',
@@ -52,7 +52,7 @@ const FILES = {
   "courses/dsa/js/topics/trie.js": 'dc805537b755178a',
   "courses/dsa/js/topics/math.js": '865444ea6e2672d8',
   "courses/dsa/js/lesson.js": '290cd9c18f0e28d3',
-  "courses/dsa/js/famous.js": '7c77823c003c0329',
+  "courses/dsa/js/famous.js": 'cb51605f1f35fffc',
   "courses/dsa/js/runner.js": 'be105a83c54a1811',
   "courses/dsa/js/lessons/index.js": 'dce4ae1527f916ca',
   "courses/dsa/js/lessons/arrays-1.js": '78a505cd070305b2',
@@ -152,7 +152,7 @@ const FILES = {
   "courses/dsa/js/problems/intervals-2.js": '0d9301fa1248bbb1',
   "courses/dsa/js/problems/ll-1.js": 'a583b5fac80d7c48',
   "courses/dsa/js/problems/ll-2.js": '4f109a99274a8d49',
-  "courses/dsa/js/problems/ll-3.js": 'b650bac8a2162eb8',
+  "courses/dsa/js/problems/ll-3.js": 'f670887b1d112bb8',
   "courses/dsa/js/problems/math-1.js": 'eef419daa5b0a4d5',
   "courses/dsa/js/problems/math-2.js": '5c0b548281eb821d',
   "courses/dsa/js/problems/math-3.js": 'eec13664eaff9174',

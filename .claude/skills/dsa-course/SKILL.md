@@ -227,14 +227,15 @@ The page draws the structure; authors write plain fields. Jump bar; Problem (tas
 - `steps` are actions, one per step. `traps` are one bug each. Rules in `full.text` go in a list, not in a long paragraph.
 - Costs, `nums[i]` and camelCase names inside a sentence are shown as code by `codeText`.
 
-### 3f. Famous algorithms (`js/famous.js`, `#algos`, `#a-<id>`)
+### 3f. Algorithms (`js/famous.js`, `#algos`, `#a-<id>`)
 
-One entry per algorithm an interviewer may ask for by name: `id`, `n` (name), `lv` (1 must know, 2 good to know, 3 advanced), `t` and `s` (time, extra memory), `one` (one line), `when`, `idea` (why it is right), `steps` (3 to 5), `trap`, `say` (one line for the interview), `vs` (pairs `[id, difference]` of algorithms that are easy to mix up) and `ps` (problems to practise).
+One entry per algorithm an interviewer may ask for by name: `id`, `n` (name), `lv` (1 must know, 2 good to know, 3 advanced), `t` and `s` (time, extra memory), `one` (one line), `when`, `idea` (why it is right), `why` (where the time and the memory come from, for “why is it O(n log n)?”), `steps` (3 to 5), `trap`, `say` (one line for the interview), `vs` (pairs `[id, difference]` of algorithms that are easy to mix up) and `ps` (problems to practise).
 
 - The animation and the code come from exactly one of: `num` (a problem with a page), `anim` (an id in `XALG`), `own` (its own `fn, code, call, presets, gen, tests, brute, run`, the same contract as section 2). Use `num` when a problem's page already plays the algorithm; write `own` only when no problem does.
 - An `own` algorithm is run like a problem: typed tests, 300 random inputs against `brute`, and the animation against both. Check: `node tools/check.js dsa --file js/famous.js`.
-- A problem page links to its algorithms by itself (`algosOf`): the same `num`, or an `own` algorithm that lists it in `ps`.
+- A problem page links to its algorithms by itself (`algosOf`): the same `num`, or any algorithm that lists it in `ps`.
 - Never change an `id`: it is the address of the page.
+- The page is called **Algorithms** and has its own place in the menu (the owner, 2026-12-31: "Rename it from Famous Algorithm, put it on front"). On a phone the five tabs are Learn, Problems, Algorithms, Progress and More; Interview stands under More there.
 
 ### 3g. Topic pages (`js/topics/<id>.js`, since v67)
 
@@ -295,7 +296,7 @@ What it cannot check, so a reviewer must: that the explanation is correct and cl
 ## 8. Known gaps
 
 - The older animations' shown code was repaired by the "Listing fixes" block at the end of `js/algos.js` (a line replaced in place, helpers added after the last line). Change a listing there, not in the animation, and the check runs it on the presets.
-- `#selftest` was last run on 2026-12-31: 356 pages, 1265 examples, 0 errors. Run it after any large change.
+- `#selftest` was last run on 2026-12-31: 356 pages, 73 algorithms, 1289 examples, 0 errors. Run it after any large change.
 - The `key` and `recap` texts were written from each page's own idea and steps and re-read once by the same author. The check proves their form, not their meaning.
 - A few problems sit under a strategy that fits loosely (reviewers named 217 and 383). `STRAT` in `js/data.js` is the place to change that.
 - **S. No.** (the owner, 2026-12-28: "in more than 300 problems it is hard to identify or refer to any problem"): the field `no` of a problem in `BANK`. It never changes; a new problem goes to the end of `BANK` with the next number. The Problems page is sorted by it.
@@ -306,7 +307,7 @@ What it cannot check, so a reviewer must: that the explanation is correct and cl
 ## The page frame (2026-12-30)
 
 - `css/shell.css` holds the top bar, the phone tabs, the overview, the search box and the phone form of the problem table. The content classes stay in `core/style.css`.
-- Five places, the same on a computer (top bar) and a phone (tabs at the bottom): Learn `#home`, Problems `#bank`, Interview, Progress `#progress`, More `#more`. A new page goes under More and into `PLACES` (search), `known` in `route()` and the `more` pattern in `renderSide()`.
+- The places, in the top bar on a computer: Learn `#home`, Problems `#bank`, Algorithms `#algos`, Interview (on a phone under More), Progress `#progress`, More `#more`. A new page goes under More and into `PLACES` (search), `known` in `route()` and the `more` pattern in `renderSide()`.
 - `#home` = `heroHome()` (the name and two numbers) and `viewHome()` (the topics as a path). It has no side list, because the page is the list.
 - A topic page has no table of problems and no picker of animations: the problems stand inside their strategy, and "Watch it run" opens the player there. The strategy with the next problem is open; `OPENED` remembers what the learner opened.
 - `#maps` starts with "Which technique fits?" (`WHICH` in `data.js`), then one row a strategy with its `cue` and core problems. `#interview` ends with how to run the 45 minutes. `#cheat` builds its first table from `sig` of the topics and its algorithm table from `FAMOUS`.

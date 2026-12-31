@@ -23,7 +23,7 @@
 <header class="top"><div class="top-in">
   <a class="mark" href="../../index.html" title="All courses" aria-label="Interview Hunt, all courses"></a><a class="cname" href="#home">DSA</a>
   <nav class="tnav" aria-label="Course">
-    <a href="#home" data-n="home">Learn<span class="due" data-due-n hidden></span></a><a href="#bank" data-n="bank">Problems</a><a href="#interview" data-n="interview">Interview</a><a href="#progress" data-n="progress">Progress</a><a href="#more" data-n="more">More</a>
+    <a href="#home" data-n="home">Learn<span class="due" data-due-n hidden></span></a><a href="#bank" data-n="bank">Problems</a><a href="#algos" data-n="algos">Algorithms</a><a href="#interview" data-n="interview">Interview</a><a href="#progress" data-n="progress">Progress</a><a href="#more" data-n="more">More</a>
   </nav>
   <button class="tfind" id="find" type="button" aria-label="Find a problem, a topic or a strategy"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg><span>Find a problem</span><kbd>/</kbd></button>
   <button class="ttheme" id="theme" type="button"></button>
@@ -36,7 +36,7 @@
 <nav class="tabs5" aria-label="Course">
   <a href="#home" data-n="home"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h10"/></svg>Learn<span class="due" data-due-n hidden></span></a>
   <a href="#bank" data-n="bank"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6h11M9 12h11M9 18h11M4 6h.01M4 12h.01M4 18h.01"/></svg>Problems</a>
-  <a href="#interview" data-n="interview"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 7v5l3 2M12 3a9 9 0 100 18 9 9 0 000-18"/></svg>Interview</a>
+  <a href="#algos" data-n="algos"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9.5 3.5h5v5h-5zM3.5 15.5h5v5h-5zM15.5 15.5h5v5h-5zM12 8.5V12M6 15.5V12h12v3.5"/></svg>Algorithms</a>
   <a href="#progress" data-n="progress"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 20v-7M12 20V5M19 20v-10"/></svg>Progress</a>
   <a href="#more" data-n="more"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h.01M12 12h.01M19 12h.01" stroke-width="3.6"/></svg>More</a>
 </nav>
@@ -283,38 +283,39 @@ function viewHome() {
   <ol class="path">${TOPICS.map((t, i) => { const s = topicStats(t.id), all = s.n && s.coreDone === s.core.length; return `<li><a href="#t-${t.id}" class="${t.id === at ? 'now' : ''}"><span class="pn ${all ? 'all' : s.d ? 'some' : ''}" aria-hidden="true">${all ? '✓' : i + 1}</span><span class="pt"><strong>${esc(t.n)}</strong><span>${s.n ? `Core ${s.coreDone} of ${s.core.length} · ${s.d} of ${s.n} in all` : 'Read first'}</span></span>${s.n ? `<span class="bar2" aria-hidden="true"><i style="width:${s.coreDone / s.core.length * 100}%"></i></span>` : ''}</a></li>`; }).join('')}</ol>
   <p class="muted" style="margin-top:12px">Solve the core of every topic first: it trains each main strategy at least once. The other problems are for more practice.</p>`;
 }
-/* ---------------- famous algorithms (js/famous.js) ---------------- */
+/* ---------------- algorithms (js/famous.js) ---------------- */
 const FAMID = Object.fromEntries(FAMOUS.map(x => [x.id, x])), LEVEL = ['', 'Must know', 'Good to know', 'Advanced'];
 let FV = 'all';
 const alink = x => `<a href="#a-${x.id}">${esc(x.n)}</a>`;
-// The algorithms a problem belongs to: its own page plays the animation, or the algorithm names it for practice.
-const algosOf = p => FAMOUS.filter(x => x.num === p.num || (x.own && x.ps.includes(p.num)));
+// The algorithms a problem trains: first the one whose page plays this problem, then those that name it for practice.
+const algosOf = p => FAMOUS.filter(x => x.num === p.num || x.ps.includes(p.num)).sort((a, b) => (b.num === p.num) - (a.num === p.num));
 function viewAlgos() {
   const show = FAMOUS.filter(x => FV === 'all' || x.lv === Number(FV)), groups = [...new Set(show.map(x => x.g))];
-  return `<h1>Famous algorithms</h1><p class="lede">The algorithms interviewers ask for by name. Each page has the idea, the steps, tested code and an animation.</p>
+  return `<h1>Algorithms</h1><p class="lede">The algorithms interviewers ask for by name, from easy to hard in each group. Start with “Must know”.</p>
   <div class="filters">${[['all', 'All'], ['1', LEVEL[1]], ['2', LEVEL[2]], ['3', LEVEL[3]]].map(([k, n]) => `<button class="chip" type="button" data-fa="${k}" aria-pressed="${FV === k}">${n}</button>`).join('')}<span class="muted">${show.length} algorithms</span></div>
   ${groups.map(g => `<h2>${esc(g)}</h2><div class="alist">${show.filter(x => x.g === g).map(x => `<a href="#a-${x.id}"><b>${esc(x.n)}</b><span>${esc(x.one)}</span><i>${esc(x.t.split(/,| on average| to build| for /)[0])}</i></a>`).join('')}</div>`).join('')}`;
 }
 function viewAlgo(id) {
   const x = FAMID[id]; if (!x) return viewAlgos();
   const a = famousAlgo(x), i = FAMOUS.indexOf(x), prev = FAMOUS[i - 1], next = FAMOUS[i + 1], ps = x.ps.map(n => BYNUM[n]);
-  return `<p class="muted" style="margin:0"><a href="#algos">Famous algorithms</a> · ${esc(x.g)}</p><h1>${esc(x.n)}</h1><p class="lede">${tip(esc(x.one))}</p>
-  <div class="costs"><div class="cost"><span>Time</span><b>${esc(x.t)}</b></div><div class="cost"><span>Extra memory</span><b>${esc(x.s)}</b></div></div>
-  <h2>When to use it</h2><p class="whybox">${tip(esc(x.when))}</p>
+  return `<p class="muted" style="margin:0"><a href="#algos">Algorithms</a> · ${esc(x.g)} · ${LEVEL[x.lv]}</p><h1>${esc(x.n)}</h1><p class="lede">${tip(esc(x.one))}</p>
+  <nav class="jump" aria-label="Parts of this page">${[['idea', 'Idea'], ['steps', 'Steps'], ['playground', 'Watch it run'], ['code', 'Code'], ['say', 'In the interview'], ['practise', 'Practise']].map(([k, n]) => `<button type="button" data-jump="${k}">${n}</button>`).join('')}</nav>
+  <h2 id="idea">When to use it</h2><p class="whybox">${tip(esc(x.when))}</p>
   <h2>Why it works</h2><p class="whybox">${tip(esc(x.idea))}</p>
-  <h2>The steps</h2><ol class="stepcards">${x.steps.map(t => `<li>${esc(t)}</li>`).join('')}</ol>
-  <h2>The code</h2><div class="codebox"><button class="chip copy" type="button" data-copya="${x.id}">Copy</button><pre class="code">${hl(a.code.join('\n'))}</pre></div>${(a.uses || []).includes('DSU') ? '<p class="muted">DSU is the Union-Find helper: <a href="#a-union-find">see how it works</a>.</p>' : ''}
+  <h2>What it costs</h2><div class="costs"><div class="cost"><span>Time</span><b>${esc(x.t)}</b></div><div class="cost"><span>Extra memory</span><b>${esc(x.s)}</b></div></div><p class="whybox">${tip(esc(x.why || ''))}</p>
+  <h2 id="steps">The steps</h2><ol class="stepcards">${x.steps.map(t => `<li>${esc(t)}</li>`).join('')}</ol>
   ${labHTML([a])}
+  <h2 id="code">The code</h2><div class="codebox"><button class="chip copy" type="button" data-copya="${x.id}">Copy</button><pre class="code">${hl(a.code.join('\n'))}</pre></div>${(a.uses || []).includes('DSU') ? '<p class="muted">DSU is the Union-Find helper: <a href="#a-union-find">see how it works</a>.</p>' : ''}
   <h2>Common bug</h2><ul class="bugs"><li>${tip(esc(x.trap))}</li></ul>
-  <h2>What to say in the interview</h2><p class="whybox">${tip(esc(x.say))}</p>
+  <h2 id="say">What to say in the interview</h2><p class="whybox">${tip(esc(x.say))}</p>
   ${x.vs ? `<h2>Do not mix it up with</h2><ul class="plain">${x.vs.map(([k, t]) => `<li>${alink(FAMID[k])}: ${esc(t)}</li>`).join('')}</ul>` : ''}
-  <h2>Practise it</h2><ul class="plain">${ps.map(p => `<li>${plink(p)} <span class="diff ${p.diff}">${p.diff}</span></li>`).join('')}</ul>
+  <h2 id="practise">Practise it</h2><ul class="plain">${ps.map(p => `<li>${plink(p)} <span class="diff ${p.diff}">${p.diff}</span></li>`).join('')}</ul>
   <div class="filters" style="margin-top:24px">${prev ? `<a class="chip" href="#a-${prev.id}">Previous: ${esc(prev.n)}</a>` : ''}${next ? `<a class="chip primary" href="#a-${next.id}">Next: ${esc(next.n)}</a>` : ''}</div>`;
 }
 function viewMore() {
   const c = (h, n, d) => `<a class="card tcard" href="${h}"><h3>${n}</h3><p>${d}</p></a>`;
   return `<h1>More</h1>
-  <div class="grid2">${c('#algos', 'Famous algorithms', `${FAMOUS.length} algorithms by name, from binary search to segment tree.`)}${c('#revise', 'Revision sheet', 'Every method in a few plain steps.')}${c('#maps', 'Strategy maps', 'Find the technique for a problem, and every strategy on one page.')}${c('#cheat', 'Cheat sheet', 'Signals, techniques and costs on one page.')}</div>`;
+  <div class="grid2"><a class="card tcard ponly" href="#interview"><h3>Interview mode</h3><p>A random problem with its topic hidden, and a timer.</p></a>${c('#revise', 'Revision sheet', 'Every method in a few plain steps.')}${c('#maps', 'Strategy maps', 'Find the technique for a problem, and every strategy on one page.')}${c('#cheat', 'Cheat sheet', 'Signals, techniques and costs on one page.')}</div>`;
 }
 
 /* ---------------- topic page (content: js/topics/<id>.js) ---------------- */
@@ -432,11 +433,13 @@ function viewCheat() {
 /* ---------------- shell ---------------- */
 function renderSide(cur) {
   const link = (h, label, extra = '') => `<a href="#${h}" ${cur === h ? 'aria-current="page"' : ''}>${label}${extra}</a>`;
-  $('side').innerHTML = `<div class="grp">Topics in order</div>` + TOPICS.map((t, i) => { const s = topicStats(t.id); return link('t-' + t.id, `${i + 1}. ${esc(t.n)}`, s.n ? `<span class="cnt">${s.coreDone}/${s.core.length}</span><span class="mini"><i style="width:${s.coreDone / s.core.length * 100}%"></i></span>` : ''); }).join('') + `<div class="grp">Look up</div>` + link('algos', 'Famous algorithms') + link('revise', 'Revision sheet') + link('progress', 'Progress') + link('maps', 'Strategy maps') + link('cheat', 'Cheat sheet');
+  const onA = cur === 'algos' || cur.startsWith('a-');
+  $('side').innerHTML = onA ? [...new Set(FAMOUS.map(x => x.g))].map(g => `<div class="grp">${esc(g)}</div>` + FAMOUS.filter(x => x.g === g).map(x => link('a-' + x.id, esc(x.n.replace(/ \(.*\)$/, '')))).join('')).join('') : `<div class="grp">Topics in order</div>` + TOPICS.map((t, i) => { const s = topicStats(t.id); return link('t-' + t.id, `${i + 1}. ${esc(t.n)}`, s.n ? `<span class="cnt">${s.coreDone}/${s.core.length}</span><span class="mini"><i style="width:${s.coreDone / s.core.length * 100}%"></i></span>` : ''); }).join('') + `<div class="grp">Look up</div>` + link('revise', 'Revision sheet') + link('progress', 'Progress') + link('maps', 'Strategy maps') + link('cheat', 'Cheat sheet');
   // On a problem page its topic is the open one in the list.
   const p = cur.startsWith('p-') && BYSLUG[cur.slice(2)], on = p && $('side').querySelector(`a[href="#t-${p.topic}"]`); if (on) on.setAttribute('aria-current', 'true');
-  const tab = ['bank', 'interview', 'progress'].includes(cur) ? cur : /^(more|revise|maps|cheat|algos|(rev|a)-.*)$/.test(cur) ? 'more' : 'home', n = dueList().length;
-  document.querySelectorAll('[data-n]').forEach(a => { if (a.dataset.n === tab) a.setAttribute('aria-current', a.hash === '#' + cur ? 'page' : 'true'); else a.removeAttribute('aria-current'); });
+  const sel = $('side').querySelector('[aria-current]'), box = $('side'); if (sel && box.scrollHeight > box.clientHeight) { const r = sel.getBoundingClientRect(), b = box.getBoundingClientRect(); if (r.top < b.top || r.bottom > b.bottom) box.scrollTop += r.top - b.top - box.clientHeight / 3; }
+  const tab = ['bank', 'interview', 'progress'].includes(cur) ? cur : onA ? 'algos' : /^(more|revise|maps|cheat|rev-.*)$/.test(cur) ? 'more' : 'home', n = dueList().length;
+  document.querySelectorAll('[data-n]').forEach(a => { if (a.dataset.n === tab || (tab === 'interview' && a.dataset.n === 'more' && a.closest('.tabs5'))) a.setAttribute('aria-current', a.hash === '#' + cur ? 'page' : 'true'); else a.removeAttribute('aria-current'); });
   document.querySelectorAll('[data-due-n]').forEach(x => { x.hidden = !n; x.textContent = n > 99 ? '99+' : n; x.setAttribute('aria-label', `${n} due`); });
 }
 /* ---------------- chooser and quiz (moved in from the old lab pages) ---------------- */
@@ -484,7 +487,7 @@ function viewSelftest() {
     a.presets.forEach((d, k) => { try { if (/undefined|NaN|\[object/.test(exampleOf(a, d, DSA.exampleHTML))) throw new Error('bad text'); } catch (e) { errs.push(`${p.num} ${p.title}, input and output of example ${k + 1}: ${e.message}`); } });
     try { viewProblem(p.slug); } catch (e) { errs.push(`${p.num} ${p.title}: page fails: ${e.message}`); }
   }
-  for (const x of FAMOUS) { try { const a = famousAlgo(x); a.presets.forEach(d => { const F = a.run(JSON.parse(JSON.stringify(d))); played++; F.forEach(f => { frames++; if (/undefined|NaN/.test(f.panels.map(rPanel).join(''))) throw new Error('bad frame at line ' + f.line); }); }); if (/undefined|NaN/.test(viewAlgo(x.id))) throw new Error('bad text'); } catch (e) { errs.push(`${x.n}: ${e.message}`); } }
+  for (const x of FAMOUS) { try { const a = famousAlgo(x); a.presets.forEach(d => { const F = a.run(JSON.parse(JSON.stringify(d))); played++; F.forEach(f => { frames++; if (/undefined|NaN/.test(f.panels.map(rPanel).join(''))) throw new Error('bad frame at line ' + f.line); }); }); if (/undefined|NaN/.test(viewAlgo(x.id)) && !/undefined|NaN/.test([x.when, x.idea, x.why, x.trap, x.say, ...x.steps].join(' '))) throw new Error('bad text'); } catch (e) { errs.push(`${x.n}: ${e.message}`); } }
   return `<h1>Self test</h1><p class="lede" id="stSummary">${BANK.length} problems, ${pages} with a written page, ${played} examples played, ${frames} frames drawn, ${errs.length} errors.</p>${errs.length ? `<div class="card"><ul class="sig">${errs.map(x => `<li>${esc(x)}</li>`).join('')}</ul></div>` : ''}`;
 }
 
@@ -853,7 +856,7 @@ function ivRender() {
 
 /* ---------------- find: problems, topics, strategies ---------------- */
 const FB = $('fbox');
-const PLACES = [['Famous algorithms', 'algos'], ['Problem bank', 'bank'], ['Interview mode', 'interview'], ['Revision sheet', 'revise'], ['Progress', 'progress'], ['Strategy maps', 'maps'], ['Cheat sheet', 'cheat']];
+const PLACES = [['Algorithms', 'algos'], ['Problem bank', 'bank'], ['Interview mode', 'interview'], ['Revision sheet', 'revise'], ['Progress', 'progress'], ['Strategy maps', 'maps'], ['Cheat sheet', 'cheat']];
 function findAll(q) {
   q = q.trim().toLowerCase().replace(/^#/, ''); if (!q) return [];
   const words = q.split(/\s+/), has = s => words.every(w => s.toLowerCase().includes(w)), whole = s => { const l = s.toLowerCase().split(/[^a-z0-9]+/); return words.every(w => l.includes(w)); }, at = p => (String(p.num) === q ? 0 : p.title.toLowerCase() === q ? 1 : whole(p.title) ? (p.core ? 2 : 2.1) : p.title.toLowerCase().startsWith(q) ? 3 : 4);

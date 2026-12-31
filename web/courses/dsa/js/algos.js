@@ -209,7 +209,7 @@ ALG.push({ id: 'koko', topic: 'bs', name: 'Binary search on the answer', lc: 875
   presets: [{ p: [8, 3, 14, 8], h: 6 }, { p: [4, 9, 6], h: 3 }, { p: [3, 5, 2], h: 20 }], gen: () => { const p = R(4, 2, 15); return { p, h: p.length + Math.floor(Math.random() * 6) }; },
   run(d) { const p = d.p, F = [], s = rec(F), each = k => p.map(x => Math.ceil(x / k)); let lo = 1, hi = Math.max(...p); const sp = Array.from({ length: hi }, (_, i) => i + 1), known = new Map();
     const show = mid => [L('piles', p), A('candidate speeds', sp, { cls: i => known.has(i + 1) ? (known.get(i + 1) ? 'hit' : 'bad') : (i + 1 < lo || i + 1 > hi) ? 'out' : i + 1 === mid ? 'on' : '', ptrs: [{ n: 'lo', i: lo - 1, c: 'p1' }, { n: 'hi', i: hi - 1, c: 'p2' }].concat(mid ? [{ n: 'mid', i: mid - 1, c: 'p3' }] : []) })];
-    s(2, `The answer is a speed from 1 to ${hi}, the largest pile. “Can she finish within ${d.h} hours?” is no for slow speeds and yes for fast ones, so binary search the first yes.`, show(), [['h', d.h], ['lo', lo], ['hi', hi]]);
+    s(2, `The answer is a speed from 1 to ${hi}, the largest pile. “Can Koko finish within ${d.h} hours?” is no for slow speeds and yes for fast ones, so binary search the first yes.`, show(), [['h', d.h], ['lo', lo], ['hi', hi]]);
     while (lo < hi) { const mid = Math.floor((lo + hi) / 2), e = each(mid), t = e.reduce((x, y) => x + y, 0);
       s(4, `The middle of ${lo} and ${hi} is ${mid}. How many hours does speed ${mid} need?`, show(mid), [['h', d.h], ['lo', lo], ['hi', hi], ['mid', mid]]);
       s(11, `Speed ${mid}: divide each pile by ${mid} and round up. ${e.length > 1 ? `The piles need ${e.join(' + ')} = ${t} hours` : `The pile needs ${t} hours`}.`, show(mid), [['h', d.h], ['speed', mid], ['hours', t]]);
