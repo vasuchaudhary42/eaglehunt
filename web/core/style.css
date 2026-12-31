@@ -397,6 +397,11 @@ details.strat{background:var(--surface);border:1px solid var(--line);border-radi
 @media(max-width:700px){.srow{grid-template-columns:minmax(0,1fr)}.sps a{padding:6px 8px 6px 0}}
 .code .cm{color:var(--muted);font-style:italic}
 
+/* One strategy, one card: a title bar, then the parts. */
+.pat.scard{margin-top:32px;padding:0 20px 14px;border:1px solid var(--line);border-radius:10px;background:var(--surface);scroll-margin-top:72px}
+.pat.scard>h3{margin:0 -20px 16px;padding:12px 20px;background:var(--soft);border-bottom:1px solid var(--line);border-radius:10px 10px 0 0;font-size:19px}.pat.scard .pn{background:var(--surface)}
+.scard .vs2 pre.code,.scard .klines pre.code{background:var(--paper)}
+@media(max-width:600px){.pat.scard{margin-left:-8px;margin-right:-8px;padding:0 12px 10px}.pat.scard>h3{margin:0 -12px 14px;padding:11px 12px;font-size:17px}}
 /* Solved problems of a topic: a ring, then easy, medium, hard. */
 .pring{display:flex;align-items:center;gap:28px;margin:16px 0 4px}.pring svg{width:68px;height:68px;flex:none}.pring circle{fill:none;stroke:var(--line);stroke-width:5}.pring .on{stroke:var(--good);stroke-linecap:round;transform:rotate(-90deg);transform-origin:center}
 .pring text{fill:var(--ink);font-size:14px;font-weight:700;text-anchor:middle;dominant-baseline:middle}.pring .diff{display:block;font-size:13px}.pring b{font-size:15px}.pring i{font-style:normal;font-weight:400;color:var(--muted)}

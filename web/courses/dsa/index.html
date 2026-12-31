@@ -419,7 +419,7 @@ function strategyHTML(id, k, w, st, ps, bad) {
 }
 function patternHTML(id, k, no) {
   const st = TOPIC[id].strat[k], w = st.show, ps = trainedBy(id, k), [args, want] = w.tests[0], bad = w.first.gives !== undefined;
-  return `<section class="pat" id="s-${k}"><h3><span class="pn ${ps.length && ps.every(solved) ? 'all' : ps.some(solved) ? 'some' : ''}" aria-hidden="true">${no}</span>${esc(st.n)}</h3>
+  return `<section class="pat${w.steps ? ' scard' : ''}" id="s-${k}"><h3><span class="pn ${ps.length && ps.every(solved) ? 'all' : ps.some(solved) ? 'some' : ''}" aria-hidden="true">${no}</span>${esc(st.n)}</h3>
     ${w.steps ? `<p class="usewhen"><b>Use it when:</b> ${tip(esc(st.when))}</p>` : ''}<p class="task">${w.steps ? '<b>Task:</b> ' : ''}${tick(w.task)}</p><p class="tio"><span>Input</span><code>${esc(w.in || argText(w.fn, args))}</code><span>Output</span><code>${esc(w.out || valText(want))}</code></p>${(w.pics || []).length || w.picOut ? `<div class="tpics">${(w.pics || []).map(lv => rPanel(TR('', buildTree(lv)))).join('')}${w.picOut ? rPanel(TR('', buildTree(w.picOut))) : ''}</div>` : ''}
     ` + (w.steps ? strategyHTML(id, k, w, st, ps, bad) : `<div class="vs2"><div><h4>First idea</h4><pre class="code">${hangCode(w.first.lines)}</pre><p>${tick(w.first.say)}${bad ? ` It gives <code>${esc(w.first.shown || valText(w.first.gives))}</code>.` : ''}</p></div>
     <div class="good"><h4>Better</h4><div class="codebox"><button class="chip copy" type="button" data-copyshow="${id}:${k}">Copy</button><pre class="code">${hangCode(w.best.lines)}</pre></div><p>${tick(w.best.say)}</p></div></div>
