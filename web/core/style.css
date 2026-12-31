@@ -409,7 +409,7 @@ details.strat{background:var(--surface);border:1px solid var(--line);border-radi
 @media(max-width:820px){.troot{margin:0}.troot::after,.tfams::before{display:none}.tfams{grid-template-columns:minmax(0,1fr);gap:12px;margin:0 0 0 18px;padding:12px 0 0 18px;border-left:var(--ln)}.tfam::before{left:-18px;top:24px;height:0;width:18px;border-left:0;border-top:var(--ln)}.tps a{padding:7px 0}}
 
 /* A topic page by patterns: a task, the first idea beside the better one, then the problems */
-.pmap td:first-child{color:var(--muted)}.pmap .sps a{display:block;margin:0;padding:2px 0;text-decoration:none}.pmap .sps a:hover{text-decoration:underline}.pmap td{vertical-align:top}.pmap th:last-child{width:44%}.pmap .sps a.ok{color:var(--good)}
+.pmap td:first-child{color:var(--muted)}.pmap .sps a{text-decoration:none}.pmap .sps a.ok{color:var(--good)}
 .pat{margin-top:34px;padding-top:22px;border-top:1px solid var(--line);scroll-margin-top:100px}
 .pat>h3{display:flex;align-items:center;gap:10px;margin:0 0 8px;font-size:18px}.pat h4{margin:0 0 6px;font-size:14px}.pat .plist{margin-top:0}
 .pat .task{margin:0;max-width:72ch}.pat .tio{display:grid;grid-template-columns:auto minmax(0,1fr);gap:2px 14px;margin:6px 0 12px;font-size:14px;overflow-wrap:anywhere}.pat .tio span{color:var(--muted);font-size:13px}
@@ -422,6 +422,6 @@ details.strat{background:var(--surface);border:1px solid var(--line);border-radi
 .pat .twist li{flex-wrap:wrap;gap:2px 10px;padding:9px 0}.pat .twist .pw{flex:1 0 100%;padding-left:28px;color:var(--muted);font-size:13px;overflow-wrap:anywhere}
 .pat .pbug{margin:14px 0;max-width:80ch;font-size:14px}.pat .pbug b{color:var(--bad)}.pat .stlab{margin:0 0 6px}.pat details.fold{margin:0 0 14px}
 @media (max-width:900px){.vs2{grid-template-columns:minmax(0,1fr)}}
-@media (max-width:600px){.pmap thead{display:none}.pmap tr{display:block;padding:8px 0;border-bottom:1px solid var(--line)}.pmap td{display:block;border:0;padding:2px 0}.pmap .sps a{padding:7px 0}}
+@media (max-width:600px){.pmap thead{display:none}.pmap tr{display:block;padding:8px 0;border-bottom:1px solid var(--line)}.pmap td{display:block;border:0;padding:2px 0}.pmap .sps a{padding:6px 8px 6px 0}}
 .tpics{display:flex;flex-wrap:wrap;gap:4px 28px;margin:0 0 6px}.tpics .panel{margin:0}
 .nb{white-space:nowrap}

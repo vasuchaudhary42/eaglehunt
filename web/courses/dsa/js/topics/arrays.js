@@ -196,7 +196,7 @@ DSA.topic('arrays', {
           ],
         },
         best: {
-          say: 'O(rows × cols), no copies: after each side, its border moves in.',
+          say: 'O(rows × cols) time. O(1) memory besides the answer: after each side, its border moves in.',
           lines: [
             'function spiral(g) {',
             '  const out = [];',
@@ -242,8 +242,8 @@ DSA.topic('arrays', {
         why: 'There are n places and n possible values, so every value has its own place. The minus sign hides nothing: the size is still readable.',
         num: 448,
         keys: { 41: [[2, 13]] },
-        draw: () => { const w = (label, a, k, c) => A(label, a, { cls: i => (i === k ? c : '') }); return [w('Read 3: mark index 2', [3, 1, -3, 4], 2, 'sel'), w('Read 1: mark index 0', [-3, 1, -3, 4], 0, 'sel'), w('Read 3 again: no change', [-3, 1, -3, 4], 2, 'pre'), w('Read 4: mark index 3', [-3, 1, -3, -4], 3, 'sel'), w('Index 1 is still positive: 2 is missing', [-3, 1, -3, -4], 1, 'hit')]; },
-        pw: { 448: 'This is the task above.', 41: 'Other values can appear, so do not mark. Swap each v from 1 to n to index v − 1. The first wrong place is the answer. If every place is right, it is n + 1.' },
+        draw: () => { const w = (label, a, k, c) => A(label, a, { cls: i => (i === k ? c : '') }); return [w('Read 3: mark index 2', [3, 1, -3, 4], 2, 'sel'), w('Read 1: mark index 0', [-3, 1, -3, 4], 0, 'sel'), w('Read −3: v = |−3| = 3. No change', [-3, 1, -3, 4], 2, 'pre'), w('Read 4: mark index 3', [-3, 1, -3, -4], 3, 'sel'), w('Index 1 is still positive: 2 is missing', [-3, 1, -3, -4], 1, 'hit')]; },
+        pw: { 448: 'This is the task above.', 41: 'Swap each v from 1 to n to index v − 1. The first index i that does not hold i + 1 gives the answer i + 1. If every place is right, it is n + 1.' },
         task: 'The values go from 1 to n. Which of them are missing?',
         fn: 'missing',
         first: {
@@ -295,7 +295,7 @@ DSA.topic('arrays', {
         steps: ['Remember in two flags: does row 0 have a zero? Does column 0? The marks will hide this later.', 'Look at the cells outside row 0 and column 0. For each 0, set the first cell of its row and of its column to 0. These are the marks.', 'Look at the same cells again: if one of its two marks is 0, set the cell to 0.', 'Last, clear row 0 and column 0 if their flags say so.'],
         why: 'First decide, then change. A marked row or column becomes 0 anyway, so the marks destroy nothing we still need.',
         num: 73,
-        keys: { 289: [[5, 13], [16, 18]] },
+        keys: { 289: [[2, 18]] },
         draw: () => { const w = (label, g, f) => G(label, g.map((row, r) => row.map((v, c) => ({ v, c: f(r, c, v) })))); return [w('Start', [[1, 2, 3], [4, 0, 6], [7, 8, 9]], (r, c, v) => (v === 0 ? 'on' : '')), w('Mark row 1 and column 1', [[1, 0, 3], [0, 0, 6], [7, 8, 9]], (r, c) => (r + c === 1 ? 'sel' : r + c === 2 && r === c ? 'on' : '')), w('Change what is marked', [[1, 0, 3], [0, 0, 0], [7, 0, 9]], (r, c, v) => (v === 0 ? 'hit' : ''))]; },
         pw: { 73: 'This is the task above.', 289: 'One number holds two states: 2 = was alive, now dead. 3 = was dead, now alive. When you count neighbours, 1 and 2 count as alive. At the end take value % 2.' },
         task: 'If a cell is 0, its whole row and column become 0. In place.',
@@ -380,7 +380,7 @@ DSA.topic('arrays', {
           say: 'O(n): to sell today, you only need the cheapest day before it. O(1) memory: two variables.',
           lines: [
             'function maxProfit(prices) {',
-            '  let low = Infinity, best = 0;',
+            '  let low = prices[0], best = 0;',
             '  for (const p of prices) {',
             '    best = Math.max(best, p - low);   // sell today',
             '    low = Math.min(low, p);           // cheapest day so far',
@@ -410,12 +410,12 @@ DSA.topic('arrays', {
       cue: 'Read words, a number or a common start from texts',
       go: [58, 14, 151, 8, 271],
       show: {
-        steps: ['Start at the last character and go left. Then the last word comes first.', 'Skip the spaces: `i--`. Nothing left? Stop.', '`i` is now the end of a word. Let `j` go left until a space or the start of the text.', 'Save the word: `s.slice(j + 1, i + 1)`. Go on from `j`.', 'Join the words with one space.'],
+        steps: ['Start with `i` at the last character and go left. Then the last word comes first.', 'Skip the spaces: `i--`. Nothing left? Go to step 5.', '`i` is now the end of a word. Let `j` go left until a space or the start of the text.', 'Save the word: `s.slice(j + 1, i + 1)`. Set `i = j` and repeat from step 2.', 'When nothing is left, join the words with one space.'],
         why: 'Only a space or the edge of the text ends a word. So one pass finds every word, however many spaces there are.',
         num: 151,
-        keys: { 58: [[2, 6]], 14: [[2, 9]], 8: [[2, 15]], 271: [[3, 5], [8, 17]] },
+        keys: { 58: [[2, 6]], 14: [[2, 9]], 8: [[2, 15]], 271: [[2, 18]] },
         draw: () => { const t = [...'up  to me'].map(c => c === ' ' ? '␣' : c), w = (label, a, b) => G(label, [t.map((v, i) => ({ v, c: i >= a && i <= b ? 'sel' : i > b ? 'pre' : '' })), t.map((_, i) => ({ v: i === b ? 'i' : i === a - 1 ? 'j' : '', c: '' }))], { ch: t.map((_, i) => i) }); return [w('Save "me"', 7, 8), w('Save "to"', 4, 5), w('Skip two spaces, save "up". j is −1 now', 0, 1)]; },
-        pw: { 58: 'Skip the spaces at the end. Then count letters until a space or the start.', 14: 'Compare letter i of all words. Stop at the first difference.', 151: 'This is the task above.', 8: 'Skip spaces, read one sign, then num = num * 10 + digit. If the number would pass the 32-bit limit, return the limit.', 271: 'Write length + # + text. To read: take the digits up to #, then exactly that many characters. So a text may hold any character.' },
+        pw: { 58: 'Skip the spaces at the end. Then count letters until a space or the start.', 14: 'Compare letter i of all words. Stop at the first difference.', 151: 'This is the task above.', 8: 'Skip spaces and read one sign. For each digit, num = num * 10 + digit. Stop at the first other character. If the number would pass the 32-bit limit, return the limit.', 271: 'Write length + # + text. To read: take the digits up to #, then exactly that many characters. So a text may hold any character.' },
         task: 'Write the words in the opposite order, with one space between them.',
         fn: 'reverseWords',
         first: {
@@ -428,7 +428,7 @@ DSA.topic('arrays', {
           ],
         },
         best: {
-          say: 'O(n) time: each character is read once or twice. Interviewers ask for this loop. The short form is `s.trim().split(/\\s+/).reverse().join(\' \')`',
+          say: 'O(n) time: each character is read once or twice. O(n) memory for the words. Interviewers ask for this loop. The short form is `s.trim().split(/\\s+/).reverse().join(\' \')`',
           lines: [
             'function reverseWords(s) {',
             '  const out = [];',
@@ -470,7 +470,7 @@ DSA.topic('arrays', {
         num: 13,
         keys: { 12: [[2, 13]] },
         draw: () => [G('Compare each symbol with the next one', [['X', 'I', 'V'], [10, 1, 5], [1, 5, '–'], ['+10', '−1', '+5'], [10, 9, 14]].map((row, r) => row.map((v, c) => ({ v, c: r === 3 && c === 1 ? 'bad' : r === 4 && c === 2 ? 'hit' : '' }))), { rh: ['symbol', 'value', 'next', 'do', 'sum'] })],
-        pw: { 13: 'This is the task above.', 12: 'The other way: go through a table from 1000 down to 1, with CM, CD, XC, XL, IX and IV. Take the largest value that fits.' },
+        pw: { 13: 'This is the task above.', 12: 'The other way: go through a table from 1000 down to 1, with CM, CD, XC, XL, IX and IV. While the value fits, write its symbol and subtract the value. Without the six pairs, 4 becomes IIII.' },
         task: 'Read a Roman number.',
         fn: 'romanToInt',
         first: {
@@ -486,7 +486,7 @@ DSA.topic('arrays', {
           ],
         },
         best: {
-          say: 'O(n): look one symbol ahead. A smaller symbol before a bigger one is subtracted.',
+          say: 'O(n): look one symbol ahead. A smaller symbol before a bigger one is subtracted. O(1) memory.',
           lines: [
             'function romanToInt(s) {',
             '  const val = { I: 1, V: 5, X: 10, L: 50, C: 100, D: 500, M: 1000 };',
@@ -506,7 +506,7 @@ DSA.topic('arrays', {
       idea: 'Put the fixed pairs in a table. Roman symbols go from big to small. A smaller symbol before a bigger one breaks this order, so it must be subtracted. In the other direction, taking the largest entry that fits writes the symbols in the right order.',
       ex: '"XIV": X = 10, add. I = 1 stands before V = 5, subtract. V = 5, add → 14. Back: 14 takes X, 4 is left, 4 takes IV → "XIV".',
       cx: 'O(n) time for n symbols, one lookup each. O(1) space, because the table has a fixed size.',
-      trap: 'In problem 12, number to Roman: using only the seven symbols. Then 4 becomes IIII and 9 becomes VIIII. Put the six pairs in the table too, such as 900 = CM and 4 = IV. Then always take the largest entry that fits.',
+      trap: 'Using <= instead of <. Then equal symbols are subtracted too: "III" gives −1, not 3.',
       steps: [
         'Write the table once. For number to symbol, include the six pairs, such as 900 = CM and 4 = IV.',
         'Symbol to number: compare each value with the next one. After the last symbol, the next value is 0.',
@@ -524,7 +524,7 @@ DSA.topic('arrays', {
         num: 28,
         keys: { 1071: [[2, 5]] },
         draw: () => { const w = (label, rows, f) => G(label, rows.map((row, r) => row.map((v, c) => ({ v, c: v === '' ? '' : f(c) }))), { rh: ['text', 'word'], ch: [0, 1, 2, 3] }); return [w('Start 0: b does not fit', [['a', 'a', 'a', 'b'], ['a', 'a', 'b', '']], c => (c < 2 ? 'pre' : c === 2 ? 'bad' : '')), w('Start 1: all letters fit', [['a', 'a', 'a', 'b'], ['', 'a', 'a', 'b']], c => (c > 0 ? 'hit' : ''))]; },
-        pw: { 28: 'This is the task above.', 1071: 'Find the longest block that builds both texts a and b. If a + b and b + a differ, there is none. Otherwise it is the first gcd(a.length, b.length) letters.' },
+        pw: { 28: 'This is the task above.', 1071: 'Find the longest block that builds both texts. If str1 + str2 and str2 + str1 differ, there is none. Otherwise it is the first g letters, where g is the greatest common divisor (gcd) of the two lengths.' },
         task: 'Where does the word start in the text? −1 if it is not there.',
         fn: 'find',
         first: {
@@ -542,7 +542,7 @@ DSA.topic('arrays', {
           ],
         },
         best: {
-          say: 'O(n × m) for n letters of text and m of word: every start gets its own try. KMP, a harder method, needs O(n + m).',
+          say: 'O(n × m) for n letters of text and m of word: every start gets its own try. O(1) memory. KMP, a harder method, needs O(n + m).',
           lines: [
             'function find(text, word) {',
             '  for (let i = 0; i + word.length <= text.length; i++) {',
@@ -576,13 +576,13 @@ DSA.topic('arrays', {
         steps: ['With 1 row, return the text.', 'Make one empty string for each row. Start with `r = 0` and `step = 1`, which means down.', 'For each letter: add it to row `r`.', 'In the top row set `step = 1`, in the bottom row `step = −1`. Then `r += step`.', 'After the last letter, join the rows.'],
         why: 'Letters come in reading order, so every row is in the right order by itself. You only need to know which row comes next.',
         num: 6,
-        keys: { 68: [[5, 21]] },
+        keys: { 68: [[3, 24]] },
         draw: () => [G('Go down, turn, go up, turn. Each row collects its letters', [['I', '', '', '', 'R', '', '', '', 'W'], ['', 'N', '', 'E', '', 'V', '', 'E', ''], ['', '', 'T', '', '', '', 'I', '', '']].map((row, r) => row.map(v => ({ v, c: v ? ['sel', 'pre', 'hit'][r] : '' }))), { rh: ['IRW', 'NEVE', 'TI'] })],
-        pw: { 6: 'This is the task above.', 68: 'First pack words while they fit. Then share the spaces between the gaps: the left gaps get one more. The last line, and a line with one word, stay left.' },
+        pw: { 6: 'This is the task above.', 68: 'First pack words while they fit. Then share the spaces between the gaps. If they do not divide evenly, the left gaps get one more. The last line, and a line with one word, stay left.' },
         task: 'Write the text in a zigzag over 3 rows, then read row by row.',
         fn: 'zigzag',
         first: {
-          say: 'Right, but the grid has about n × rows / 2 cells, most of them empty. The column is not needed.',
+          say: 'Right, but the grid has about n × rows / 2 cells, and many stay empty. The column is not needed.',
           lines: [
             'function zigzag(s, rows) {',
             '  if (rows === 1) return s;',
@@ -598,7 +598,7 @@ DSA.topic('arrays', {
           ],
         },
         best: {
-          say: 'O(n): only ask which row comes next. The order in a row is right by itself.',
+          say: 'O(n) time and memory: only ask which row comes next. The order in a row is right by itself.',
           lines: [
             'function zigzag(s, rows) {',
             '  if (rows === 1) return s;',
@@ -635,7 +635,7 @@ DSA.topic('arrays', {
   traps: [
     'A string cannot be changed. s[i] = "x" does nothing, and in strict mode (every module and every class) it throws an error. Work on [...s] and join at the end',
     'Long text: collect the parts in an array and use join(""). A loop with += may copy the whole text at each step. Engines often avoid that copy, but nothing promises it',
-    's.split("") breaks an emoji into two halves. [...s] keeps it whole',
+    's.split("") breaks an emoji into two halves. [...s] keeps a simple emoji whole',
     'new Array(3).fill([]) puts the same row in all three places. Use Array.from({ length: 3 }, () => [])',
     'a[-1] is undefined. Use a.at(-1) for the last value',
   ],
