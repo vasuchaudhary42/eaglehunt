@@ -370,7 +370,7 @@ function ideaInit(t) { for (const k of Object.keys(IDEA)) delete IDEA[k]; t.idea
 document.addEventListener('click', e => { const b = e.target.closest('[data-seeto]'); if (!b) return; const [n, d] = b.dataset.seeto.split(',').map(Number), x = IDEA[n]; x.k = Math.max(0, Math.min(x.l.length - 1, x.k + d)); seeDraw(n); const again = document.querySelector(`[data-seeto="${n},${d}"]`); if (again && !again.disabled) again.focus(); });
 
 // The animation of a strategy: its own, else the first problem of the strategy that has one.
-function stratAlgo(id, k) { const st = TOPIC[id].strat[k], a = st.anim && XALG.find(x => x.id === st.anim), p = a && BYNUM[a.lc]; return (p && entryFor(p)) || (a && Object.assign({}, a, { title: a.name })) || trainedBy(id, k).map(entryFor).find(Boolean) || null; }
+function stratAlgo(id, k) { const st = TOPIC[id].strat[k], own = st.show && st.show.num; if (own) return entryFor(BYNUM[own]); const a = st.anim && XALG.find(x => x.id === st.anim), p = a && BYNUM[a.lc]; return (p && entryFor(p)) || (a && Object.assign({}, a, { title: a.name })) || trainedBy(id, k).map(entryFor).find(Boolean) || null; }
 const prow = p => `<li class="${solved(p) ? 'done' : ''}"><input type="checkbox" data-slug="${p.slug}" data-f="s" ${solved(p) ? 'checked' : ''} aria-label="Solved ${esc(p.title)}">${plink(p)}${p.prem ? '<span class="prem">Premium</span>' : ''}<span class="diff ${p.diff}">${p.diff}</span></li>`;
 const OPENED = {};   // the strategies the learner has open, by topic, so a tick does not close them
 function stratHTML(id, k, no, open) {
@@ -398,24 +398,33 @@ const above = lines => lines.flatMap(l => { const m = l.match(/^(\s*)(\S.*?)\s+(
 const tick = t => esc(t).replace(/`([^`]+)`/g, '<code>$1</code>');
 // A line too long for its box goes on two signs further in.
 const hangCode = lines => hl(above(lines)).split('\n').map(l => `<span class="cw" style="--i:${l.search(/\S|$/) + 2}ch">${l || ' '}</span>`).join('');
+// A strategy card with its own steps: task, first idea | the strategy, code | why, bug and animation, then what changes in each problem.
+function strategyHTML(id, k, w, st, ps, bad) {
+  return `<div class="vs2"><div><h4>First idea</h4><pre class="code">${hangCode(w.first.lines)}</pre><p>${tick(w.first.say)}${bad ? ` It gives <code>${esc(w.first.shown || valText(w.first.gives))}</code>.` : ''}</p></div>
+    <div class="plan"><h4>The strategy</h4><ol class="steps">${w.steps.map(x => `<li>${tick(x)}</li>`).join('')}</ol><p><b>Why it works:</b> ${tick(w.why)}</p></div></div>
+    <div class="vs2"><div class="good"><h4>The code</h4><div class="codebox"><button class="chip copy" type="button" data-copyshow="${id}:${k}">Copy</button><pre class="code">${hangCode(w.best.lines)}</pre></div></div>
+    <div><h4>Cost</h4><p>${tick(w.best.say)}</p><p class="pbug"><b>Common bug:</b> ${tick(st.trap)}</p></div></div>
+    ${stratAlgo(id, k) ? `<div class="stlab"><button class="chip" type="button" data-watch="${id}:${k}">▶ Watch it run</button></div>` : ''}
+    <h4>Problems</h4><ul class="plist twist">${ps.map(p => prow(p).replace('</li>', `<span class="pw">${esc(w.pw[p.num])}</span></li>`)).join('')}</ul></section>`;
+}
 function patternHTML(id, k, no) {
   const st = TOPIC[id].strat[k], w = st.show, ps = trainedBy(id, k), [args, want] = w.tests[0], bad = w.first.gives !== undefined;
   return `<section class="pat" id="s-${k}"><h3><span class="pn ${ps.length && ps.every(solved) ? 'all' : ps.some(solved) ? 'some' : ''}" aria-hidden="true">${no}</span>${esc(st.n)}</h3>
-    <p class="task">${tick(w.task)}</p><p class="tio"><span>Input</span><code>${esc(w.in || argText(w.fn, args))}</code><span>Output</span><code>${esc(w.out || valText(want))}</code></p>${(w.pics || []).length || w.picOut ? `<div class="tpics">${(w.pics || []).map(lv => rPanel(TR('', buildTree(lv)))).join('')}${w.picOut ? rPanel(TR('', buildTree(w.picOut))) : ''}</div>` : ''}
-    <div class="vs2"><div><h4>First idea</h4><pre class="code">${hangCode(w.first.lines)}</pre><p>${tick(w.first.say)}${bad ? ` It gives <code>${esc(w.first.shown || valText(w.first.gives))}</code>.` : ''}</p></div>
+    ${w.steps ? `<p class="usewhen"><b>Use it when:</b> ${tip(esc(st.when))}</p>` : ''}<p class="task">${w.steps ? '<b>Task:</b> ' : ''}${tick(w.task)}</p><p class="tio"><span>Input</span><code>${esc(w.in || argText(w.fn, args))}</code><span>Output</span><code>${esc(w.out || valText(want))}</code></p>${(w.pics || []).length || w.picOut ? `<div class="tpics">${(w.pics || []).map(lv => rPanel(TR('', buildTree(lv)))).join('')}${w.picOut ? rPanel(TR('', buildTree(w.picOut))) : ''}</div>` : ''}
+    ` + (w.steps ? strategyHTML(id, k, w, st, ps, bad) : `<div class="vs2"><div><h4>First idea</h4><pre class="code">${hangCode(w.first.lines)}</pre><p>${tick(w.first.say)}${bad ? ` It gives <code>${esc(w.first.shown || valText(w.first.gives))}</code>.` : ''}</p></div>
     <div class="good"><h4>Better</h4><div class="codebox"><button class="chip copy" type="button" data-copyshow="${id}:${k}">Copy</button><pre class="code">${hangCode(w.best.lines)}</pre></div><p>${tick(w.best.say)}</p></div></div>
     <p class="pbug"><b>Common bug:</b> ${tip(esc(st.trap))}</p>
     ${stratAlgo(id, k) ? `<div class="stlab"><button class="chip" type="button" data-watch="${id}:${k}">▶ Watch it run</button></div>` : ''}
-    <details class="fold small"><summary>Steps, and why it works</summary><ol class="steps">${st.steps.map(x => `<li>${esc(x)}</li>`).join('')}</ol><p>${tip(esc(st.idea))}</p><p class="muted">${esc(st.cx)}</p></details>
-    ${ps.length ? `<h4>Problems</h4><ul class="plist">${ps.map(prow).join('')}</ul>` : ''}</section>`;
+    <details class="fold small"><summary>The strategy in steps, and why it works</summary><ol class="steps">${st.steps.map(x => `<li>${esc(x)}</li>`).join('')}</ol><p>${tip(esc(st.idea))}</p><p class="muted">${esc(st.cx)}</p></details>
+    ${ps.length ? `<h4>Problems</h4><ul class="plist">${ps.map(prow).join('')}</ul>` : ''}</section>`);
 }
 function topicByPattern(t) {
   const id = t.id, i = ORDER.indexOf(id), ps = byTopic(id), s = topicStats(id), nx = nextIn(id), prev = ORDER[i - 1], next = ORDER[i + 1], order = t.groups.flatMap(g => g.s);
   return `<div class="muted" style="margin-top:22px">Topic ${i + 1} of ${TOPICS.length}</div><h1 style="margin-top:6px">${esc(t.n)}</h1>
-  <p class="lede">${ps.length ? `${order.length} pattern${order.length > 1 ? 's cover' : ' covers'} the ${ps.length} problems of this topic. Learn a pattern, then solve its problems.` : `${order.length} habits that every later topic needs. Read them once, then start with arrays.`}</p>
-  ${ps.length ? `<div class="tgo">${nx ? `<a class="chip primary" href="#p-${nx.slug}">${s.d ? 'Next' : 'First problem'}: ${nx.num}. ${esc(nx.title)}</a>` : ''}<a class="chip" href="#rev-${id}">Revision sheet</a><span class="muted">${s.d} of ${s.n} solved</span></div>` : ''}
-  <nav class="jump" aria-label="Parts of this page">${[['pats', ps.length ? 'All patterns' : 'All habits'], ['s-' + order[0], 'Learn'], t.which && ['chooser', 'Which one fits?'], ['quiz', 'Quiz'], ['basics', 'Basics']].filter(Boolean).map(([k, n]) => `<button type="button" data-jump="${k}">${n}</button>`).join('')}</nav>
-  <h2 id="pats">${ps.length ? 'All patterns' : 'All habits'} on one screen</h2><div class="tw"><table class="tbl pmap"><thead><tr><th>${ps.length ? 'The problem says' : 'Use it when'}</th><th>${ps.length ? 'Pattern' : 'Habit'}</th>${ps.length ? '<th>Problems</th>' : ''}</tr></thead><tbody>${order.map((k, n) => `<tr><td>${esc(t.strat[k].cue)}</td><td><a href="#t-${id}" data-goto="${id}:${k}">${n + 1}. ${esc(t.strat[k].n)}</a></td>${ps.length ? `<td class="sps">${trainedBy(id, k).map(p => `<a href="#p-${p.slug}" title="${esc(p.title)}" class="${solved(p) ? 'ok' : ''}">${solved(p) ? '✓ ' : ''}${p.num}</a>`).join(' ')}</td>` : ''}</tr>`).join('')}</tbody></table></div>
+  <p class="lede">${ps.length ? `${order.length} ${order.length > 1 ? 'strategies cover' : 'strategy covers'} the ${ps.length} problems of this topic. Learn a strategy, then solve its problems.` : `${order.length} habits that every later topic needs. Read them once, then start with arrays.`}</p>
+  ${ps.length ? `<div class="tgo">${nx ? `<a class="chip primary" href="#p-${nx.slug}">${s.d ? 'Next' : 'First problem'}: ${nx.num}. ${esc(nx.title)}</a>` : ''}<a class="chip" href="#rev-${id}">Revision sheet</a><span class="muted">${s.coreDone} of ${s.core.length} core solved · ${s.d} of ${s.n} in all</span></div>` : ''}
+  <nav class="jump" aria-label="Parts of this page">${[['pats', ps.length ? 'Strategies' : 'All habits'], t.which && ['chooser', 'Which one fits?'], ['quiz', 'Quiz'], ['basics', 'Basics']].filter(Boolean).map(([k, n]) => `<button type="button" data-jump="${k}">${n}</button>`).join('')}</nav>
+  <h2 id="pats">${ps.length ? 'Strategies' : 'All habits on one screen'}</h2><div class="tw"><table class="tbl pmap"><thead><tr><th>${ps.length ? 'The problem says' : 'Use it when'}</th><th>${ps.length ? 'Strategy' : 'Habit'}</th>${ps.length ? '<th>Problems</th>' : ''}</tr></thead><tbody>${order.map((k, n) => `<tr><td>${esc(t.strat[k].cue)}</td><td><a href="#t-${id}" data-goto="${id}:${k}">${n + 1}. ${esc(t.strat[k].n)}</a></td>${ps.length ? `<td class="sps">${trainedBy(id, k).map(p => `<a href="#p-${p.slug}" title="${esc(p.title)}" class="${solved(p) ? 'ok' : ''}">${solved(p) ? '✓ ' : ''}${p.num}</a>`).join(' ')}</td>` : ''}</tr>`).join('')}</tbody></table></div>
   ${order.map((k, n) => patternHTML(id, k, n + 1)).join('')}
   ${t.which ? '<h2 id="chooser">Which one fits?</h2><p class="lede">Read a problem, then answer from what it says.</p><div class="card" id="chBox"></div>' : ''}
   <h2 id="quiz">Quick quiz</h2><div class="card" id="qzBox"></div>

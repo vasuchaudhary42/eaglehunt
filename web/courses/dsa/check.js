@@ -405,6 +405,10 @@ function topicIssues(t, ctx, rPanel) {
     if (c.show) {   // the first idea and the better one: both run; a wrong first idea must really give what the page says
       const w = c.show; say(`${at} show.task`, w.task, 25); say(`${at} show.first`, w.first.say, 25); say(`${at} show.best`, w.best.say, 32);
       if ((w.tests || []).length < 3) out.push(`${at} show: 3 or more tests`);
+      if (w.steps) {   // the strategy in steps for exactly this code, and one line per problem: what changes there
+        if (w.steps.length < 3 || w.steps.length > 5) out.push(`${at} show.steps: 3 to 5`); w.steps.forEach((x, n) => say(`${at} show.steps ${n + 1}`, x, 24)); say(`${at} show.why`, w.why, 32);
+        const own = mine.filter(b => strat[b.num][1] === t.strat.indexOf(c)).map(b => b.num); if (!own.includes(w.num)) out.push(`${at} show.num: the problem that the task and the animation are about`); own.forEach(n => w.pw && w.pw[n] ? say(`${at} show.pw ${n}`, w.pw[n], 32) : out.push(`${at} show.pw: a line for problem ${n}`)); Object.keys(w.pw || {}).forEach(n => { if (!own.includes(+n)) out.push(`${at} show.pw: ${n} is not a problem of this card`); });
+      }
       for (const lv of [...(w.pics || []), ...(w.picOut ? [w.picOut] : [])]) if (!Array.isArray(lv) || !lv.length) out.push(`${at} show: pics holds trees in level order`); if ((w.pics || []).some(lv => !JSON.stringify(w.tests[0][0]).includes(JSON.stringify(lv)))) out.push(`${at} show: the drawn tree is not the one of tests[0]`);
       if (w.call && !(w.in && w.out)) out.push(`${at} show: with call, write in and out as the learner reads them`); for (const u of w.uses || []) if (!TPL[u]) out.push(`${at} show: no helper ${u}`);
       for (const [name, v] of [['first', w.first], ['best', w.best]]) {

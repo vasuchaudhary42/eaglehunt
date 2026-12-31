@@ -405,6 +405,9 @@ details.strat{background:var(--surface);border:1px solid var(--line);border-radi
 .cw{display:block;padding-left:var(--i);text-indent:calc(-1 * var(--i))}
 .vs2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px}.vs2 pre.code{margin:0;font-size:12.5px;white-space:pre-wrap;overflow-wrap:anywhere}.vs2 p{margin:8px 0 0;font-size:14px}
 .vs2>div>h4{color:var(--muted)}.vs2>.good>h4{color:var(--good)}.vs2 .codebox pre.code{padding-top:12px}
+.pat .usewhen{margin:0 0 6px;max-width:80ch;color:var(--muted);font-size:14px}.pat .usewhen b{color:var(--ink)}.pat .tio code,.pat .vs2 code{white-space:pre-wrap}.pat .vs2 p code,.pat .plan li code{display:inline-block;max-width:100%}
+.pat .plan .steps{margin:0 0 10px}.pat .plan>p{margin:0}.pat .vs2+.vs2{margin-top:20px}.pat .vs2 h4+p{margin-top:0}.pat .vs2+.stlab{margin:14px 0 18px}
+.pat .twist li{flex-wrap:wrap;gap:2px 10px;padding:9px 0}.pat .twist .pw{flex:1 0 100%;padding-left:28px;color:var(--muted);font-size:13px;overflow-wrap:anywhere}
 .pat .pbug{margin:14px 0;max-width:80ch;font-size:14px}.pat .pbug b{color:var(--bad)}.pat .stlab{margin:0 0 6px}.pat details.fold{margin:0 0 14px}
 @media (max-width:900px){.vs2{grid-template-columns:minmax(0,1fr)}}
 @media (max-width:600px){.pmap thead{display:none}.pmap tr{display:block;padding:8px 0;border-bottom:1px solid var(--line)}.pmap td{display:block;border:0;padding:2px 0}.pmap .sps a{padding:6px 8px 6px 0}}

@@ -118,6 +118,10 @@ DSA.topic('arrays', {
       cue: 'Rotate an array or turn a grid, in place',
       go: [189, 48],
       show: {
+        steps: ['Set `k = k % n`, because n moves change nothing.', 'Reverse the whole array. The last k values are in front now, but backwards.', 'Reverse the first k values.', 'Reverse the rest.'],
+        why: 'Reversing a part a second time puts it back in order. So only the two parts have changed places.',
+        num: 189,
+        pw: { 189: 'This is the task above.', 48: 'Two steps for a grid: swap over the diagonal, then reverse each row.' },
         task: 'Move the last k values to the front, in place.',
         fn: 'rotate',
         first: {
@@ -167,6 +171,10 @@ DSA.topic('arrays', {
       n: 'Shrink the borders',
       cue: 'Spiral order',
       show: {
+        steps: ['Keep four borders: `top`, `bottom`, `left`, `right`.', 'Walk the top row to the right, then `top++`. Walk the right column down, then `right−−`.', 'If a row is left, walk the bottom row to the left, then `bottom−−`.', 'If a column is left, walk the left column up, then `left++`.', 'Repeat until the borders cross.'],
+        why: 'The borders always hold exactly the cells not read yet. After a side is read, its border moves in, so no cell is read twice.',
+        num: 54,
+        pw: { 54: 'This is the task above.' },
         task: 'Read the grid in a spiral, from the outside in.',
         fn: 'spiral',
         first: {
@@ -227,6 +235,10 @@ DSA.topic('arrays', {
       cue: 'Missing or repeated values from 1 to n',
       go: [448, 41],
       show: {
+        steps: ['Value `v` owns index `v − 1`.', 'For each `x`, take `v = |x|`, because `x` may already be negative.', 'Make the number at index `v − 1` negative. This means: v was seen.', 'Second pass: a number at index `i` that is still positive means `i + 1` is missing.'],
+        why: 'There are n places and n possible values, so every value has its own place. The minus sign hides nothing: the size is still readable.',
+        num: 448,
+        pw: { 448: 'This is the task above.', 41: 'Other values can appear, so do not mark. Swap each v from 1 to n to index v − 1. The first wrong place is the answer.' },
         task: 'The values go from 1 to n. Which of them are missing?',
         fn: 'missing',
         first: {
@@ -275,6 +287,10 @@ DSA.topic('arrays', {
       n: 'Store marks inside the matrix',
       cue: 'A grid changes, and its own cells decide how',
       show: {
+        steps: ['Remember in two flags: does row 0 have a zero? Does column 0?', 'For every other 0, set the first cell of its row and of its column to 0. These are the marks.', 'For every other cell: if one of its two marks is 0, set it to 0.', 'Last, clear row 0 and column 0 if their flags say so.'],
+        why: 'First decide, then change. A marked row or column becomes 0 anyway, so the marks destroy nothing we still need.',
+        num: 73,
+        pw: { 73: 'This is the task above.', 289: 'One number holds two states: 2 = was alive, now dead. 3 = was dead, now alive. At the end take value % 2.' },
         task: 'If a cell is 0, its whole row and column become 0. In place.',
         fn: 'setZeroes',
         first: {
@@ -294,7 +310,7 @@ DSA.topic('arrays', {
           ],
         },
         best: {
-          say: 'O(rows × cols) time, O(1) memory: first mark in row 0 and column 0, then change. In Game of Life, one number holds a cell’s old and new state.',
+          say: 'O(rows × cols) time, O(1) memory: first mark in row 0 and column 0, then change.',
           lines: [
             'function setZeroes(g) {',
             '  const row0 = g[0].includes(0), col0 = g.some(row => row[0] === 0);',
@@ -331,6 +347,10 @@ DSA.topic('arrays', {
       cue: 'Best profit, largest value, majority',
       go: [121, 1431, 169],
       show: {
+        steps: ['Keep two numbers: `low`, the cheapest price so far, and `best`, the best profit so far.', 'For each price, sell today: `best = max(best, price − low)`.', 'Then update `low` with the price of today.', 'After the last price, `best` is the answer.'],
+        why: 'To sell today, only the cheapest earlier day matters. So one number replaces the whole past.',
+        num: 121,
+        pw: { 121: 'This is the task above.', 1431: 'First find the largest value. Then ask for each child: candies + extra >= largest?', 169: 'Keep a candidate and a count. Same value: +1. Other value: −1. At 0, take a new candidate.' },
         task: 'Buy on one day, sell on a later day. What is the most you can earn?',
         fn: 'maxProfit',
         first: {
@@ -348,7 +368,7 @@ DSA.topic('arrays', {
           ],
         },
         best: {
-          say: 'O(n): to sell today, you only need the cheapest day before it. One variable holds that. For a majority, keep two: the candidate and its count.',
+          say: 'O(n): to sell today, you only need the cheapest day before it. O(1) memory: two variables.',
           lines: [
             'function maxProfit(prices) {',
             '  let low = Infinity, best = 0;',
@@ -381,6 +401,10 @@ DSA.topic('arrays', {
       cue: 'Read words, a number or a common start from texts',
       go: [58, 14, 151, 8, 271],
       show: {
+        steps: ['Start at the last character and go left. Then the last word comes first.', 'Skip the spaces: `i--`. Nothing left? Stop.', '`i` is now the end of a word. Let `j` go left until a space or the start of the text.', 'Save the word: `s.slice(j + 1, i + 1)`. Go on from `j`.', 'Join the words with one space.'],
+        why: 'Only a space or the edge of the text ends a word. So one pass finds every word, however many spaces there are.',
+        num: 151,
+        pw: { 58: 'Stop after the first word you find, and return its length i − j.', 14: 'Compare letter i of all words. Stop at the first difference.', 151: 'This is the task above.', 8: 'Skip spaces, read one sign, then num = num * 10 + digit. Watch the limit.', 271: 'Write length + # + text. Then a text may hold any character.' },
         task: 'Write the words in the opposite order, with one space between them.',
         fn: 'reverseWords',
         first: {
@@ -393,19 +417,20 @@ DSA.topic('arrays', {
           ],
         },
         best: {
-          say: 'O(n): a space, or the end, ends a word. Short form: s.trim().split(/\\s+/).reverse().join(\' \'). Learn the loop too: interviewers ask for it.',
+          say: 'O(n) time: each character is read once or twice. Interviewers ask for this loop. The short form is `s.trim().split(/\\s+/).reverse().join(\' \')`',
           lines: [
             'function reverseWords(s) {',
-            '  const words = [];',
-            '  let i = 0;',
-            '  while (i < s.length) {',
-            '    if (s[i] === \' \') { i++; continue; }          // between words',
+            '  const out = [];',
+            '  let i = s.length - 1;',
+            '  while (i >= 0) {',
+            '    while (i >= 0 && s[i] === \' \') i--;     // skip spaces',
+            '    if (i < 0) break;                      // no more word',
             '    let j = i;',
-            '    while (j < s.length && s[j] !== \' \') j++;     // j stops after the word',
-            '    words.push(s.slice(i, j));',
+            '    while (j >= 0 && s[j] !== \' \') j--;     // to the start of the word',
+            '    out.push(s.slice(j + 1, i + 1));',
             '    i = j;',
             '  }',
-            '  return words.reverse().join(\' \');',
+            '  return out.join(\' \');',
             '}',
           ],
         },
@@ -415,7 +440,7 @@ DSA.topic('arrays', {
       idea: 'At every moment you read one piece. A character belongs to it or ends it, so one pass is enough. Know what ends a piece: a space, a character that is not a digit, a difference, or a known length. If the answer needs the last word first, read from the right.',
       ex: '" red apple  " from the right: skip 2 spaces, read "apple", skip 1 space, read "red", skip 1 space. The pieces are ["apple", "red"], joined: "apple red".',
       cx: 'O(n) time, where n is the number of all characters: each one is read a fixed number of times. O(n) space for the pieces, O(1) if you only count.',
-      trap: 'Saving a word only when a space comes after it. The last word has no space after it, so "a bc" gives only ["a"]. The end of the string must end a word too.',
+      trap: 'Forgetting to stop after the spaces: `if (i < 0) break`. For " a" the code then saves one more word, an empty one, and returns "a " with a space at the end.',
       steps: [
         'Words from the right: start at i = s.length − 1. Skip the spaces: while i >= 0 and s[i] is a space, i--. If i < 0, there is no more word.',
         'Read the word: j = i, and j-- while j >= 0 and s[j] is not a space. The word is s.slice(j + 1, i + 1), with length i − j.',
@@ -429,6 +454,10 @@ DSA.topic('arrays', {
       n: 'Convert with a value table',
       cue: 'Roman numerals and numbers',
       show: {
+        steps: ['Write a table from symbol to value.', 'Look at each symbol and at the one after it.', 'Smaller than the next one: subtract it.', 'Otherwise add it. The last symbol is always added.'],
+        why: 'Symbols normally go from big to small. A smaller one before a bigger one breaks that order, and this means minus.',
+        num: 13,
+        pw: { 13: 'This is the task above.', 12: 'The other way: go through a table from 1000 down to 1, with CM, CD, XC, XL, IX and IV. Take the largest value that fits.' },
         task: 'Read a Roman number.',
         fn: 'romanToInt',
         first: {
@@ -477,6 +506,10 @@ DSA.topic('arrays', {
       n: 'Find a pattern in a string',
       cue: 'One text inside another, or a repeated block',
       show: {
+        steps: ['Try every start `i` from 0 to `text.length − word.length`.', 'Compare letter by letter, with `k` from 0.', 'At the first difference, leave this start and try the next one.', 'If all letters fit, return `i`. If no start works, return −1.'],
+        why: 'A match must start somewhere. Going from left to right finds the first one.',
+        num: 28,
+        pw: { 28: 'This is the task above.', 1071: 'If a + b and b + a differ, the answer is empty. Otherwise it is the first gcd(a.length, b.length) letters.' },
         task: 'Where does the word start in the text? −1 if it is not there.',
         fn: 'find',
         first: {
@@ -525,6 +558,10 @@ DSA.topic('arrays', {
       n: 'Fill rows, then join them',
       cue: 'Zigzag, or lines of a fixed width',
       show: {
+        steps: ['With 1 row, return the text.', 'Make one empty string for each row. Start in row 0.', 'Add each letter to the current row, then go one row on.', 'Turn round in the top row and in the bottom row.', 'Join the rows.'],
+        why: 'Letters come in reading order, so every row is in the right order by itself. You only need to know which row comes next.',
+        num: 6,
+        pw: { 6: 'This is the task above.', 68: 'First pack words while they fit. Then share the spaces between the gaps: the left gaps get one more. The last line stays left.' },
         task: 'Write the text in a zigzag over 3 rows, then read row by row.',
         fn: 'zigzag',
         first: {
