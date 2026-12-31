@@ -402,6 +402,15 @@ details.strat{background:var(--surface);border:1px solid var(--line);border-radi
 .pat.scard>h3{margin:0 -20px 16px;padding:12px 20px;background:var(--soft);border-bottom:1px solid var(--line);border-radius:10px 10px 0 0;font-size:19px}.pat.scard .pn{background:var(--surface)}
 .scard .vs2 pre.code,.scard .klines pre.code{background:var(--paper)}
 @media(max-width:600px){.pat.scard{margin-left:-8px;margin-right:-8px;padding:0 12px 10px}.pat.scard>h3{margin:0 -12px 14px;padding:11px 12px;font-size:17px}}
+.pat[hidden]{display:none}.tst[aria-current]{color:var(--ink);text-decoration-thickness:3px;text-decoration-color:var(--p2)}
+.nocode .labcode,.nocode .lnow{display:none}.nocode .labgrid{grid-template-columns:minmax(0,1fr)}
+.scard .stlab{margin:0 0 18px}.scard>.vs2+h4{margin-top:18px}.scard details.fold:not(.small){margin:18px 0 14px}
+.tryit textarea{box-sizing:border-box;display:block;width:100%;min-height:200px;resize:vertical;padding:12px 14px;border:1.5px solid var(--line);border-radius:8px;background:var(--paper);color:var(--ink);font-family:"JetBrains Mono",ui-monospace,Menlo,monospace;font-size:13px;line-height:1.5;tab-size:2;white-space:pre;overflow:auto}
+.tryit .filters{margin:10px 0 0;align-items:center}.tryout p{margin:10px 0 6px;font-size:14px}.tryout .yes b{color:var(--good)}.tryout .no b{color:var(--bad)}
+.tryout dl{display:grid;grid-template-columns:auto minmax(0,1fr);gap:3px 14px;margin:0 0 6px;font-size:13px}.tryout dt{color:var(--muted)}.tryout dd{margin:0;font-family:"JetBrains Mono",ui-monospace,Menlo,monospace;white-space:pre-wrap;overflow-wrap:anywhere}
+.mainp{font-size:12px;color:var(--p1);border:1px solid var(--line);border-radius:6px;padding:1px 8px}
+.snav{display:flex;justify-content:space-between;gap:10px;margin:20px -20px -14px;padding:14px 20px;border-top:1px solid var(--line)}
+@media(max-width:600px){.tryit textarea{font-size:16px}.scard .plist li>a{flex:1 1 0;min-width:calc(100% - 100px)}.snav{flex-direction:column-reverse;margin:16px -12px -10px;padding:12px}.snav .chip{text-align:center}}
 /* Solved problems of a topic: a ring, then easy, medium, hard. */
 .pring{display:flex;align-items:center;gap:28px;margin:16px 0 4px}.pring svg{width:68px;height:68px;flex:none}.pring circle{fill:none;stroke:var(--line);stroke-width:5}.pring .on{stroke:var(--good);stroke-linecap:round;transform:rotate(-90deg);transform-origin:center}
 .pring text{fill:var(--ink);font-size:14px;font-weight:700;text-anchor:middle;dominant-baseline:middle}.pring .diff{display:block;font-size:13px}.pring b{font-size:15px}.pring i{font-style:normal;font-weight:400;color:var(--muted)}

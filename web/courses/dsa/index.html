@@ -370,7 +370,7 @@ function ideaInit(t) { for (const k of Object.keys(IDEA)) delete IDEA[k]; t.idea
 document.addEventListener('click', e => { const b = e.target.closest('[data-seeto]'); if (!b) return; const [n, d] = b.dataset.seeto.split(',').map(Number), x = IDEA[n]; x.k = Math.max(0, Math.min(x.l.length - 1, x.k + d)); seeDraw(n); const again = document.querySelector(`[data-seeto="${n},${d}"]`); if (again && !again.disabled) again.focus(); });
 
 // The animation of a strategy: its own, else the first problem of the strategy that has one.
-function stratAlgo(id, k) { const st = TOPIC[id].strat[k], own = st.show && st.show.num; if (own) return entryFor(BYNUM[own]); const a = st.anim && XALG.find(x => x.id === st.anim), p = a && BYNUM[a.lc]; return (p && entryFor(p)) || (a && Object.assign({}, a, { title: a.name })) || trainedBy(id, k).map(entryFor).find(Boolean) || null; }
+function stratAlgo(id, k) { const st = TOPIC[id].strat[k], own = st.show && st.show.num; if (own) { const a = entryFor(BYNUM[own]), p = st.show.play, J = JSON.stringify; return Object.assign({}, a, { presets: [p, ...a.presets.filter(x => J(x) !== J(p))].slice(0, 3) }); } const a = st.anim && XALG.find(x => x.id === st.anim), p = a && BYNUM[a.lc]; return (p && entryFor(p)) || (a && Object.assign({}, a, { title: a.name })) || trainedBy(id, k).map(entryFor).find(Boolean) || null; }
 const prow = p => `<li class="${solved(p) ? 'done' : ''}"><input type="checkbox" data-slug="${p.slug}" data-f="s" ${solved(p) ? 'checked' : ''} aria-label="Solved ${esc(p.title)}">${plink(p)}${p.prem ? '<span class="prem">Premium</span>' : ''}<span class="diff ${p.diff}">${p.diff}</span></li>`;
 const OPENED = {};   // the strategies the learner has open, by topic, so a tick does not close them
 function stratHTML(id, k, no, open) {
@@ -388,7 +388,9 @@ function stratHTML(id, k, no, open) {
     ${core.length ? `<h4>Core problems</h4><ul class="plist">${core.map(prow).join('')}</ul>` : ''}
     ${more.length ? `<details class="more"${core.length ? '' : ' open'}><summary>More practice (${more.length})</summary><ul class="plist">${more.map(prow).join('')}</ul></details>` : ''}</div></details>`;
 }
-function openStrat(k) { const el = $('s-' + k); if (!el) return; el.open = true; el.scrollIntoView({ block: 'start', behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' }); el.classList.add('flash'); setTimeout(() => el.classList.remove('flash'), 1600); }
+function openStrat(k) { const el = $('s-' + k); if (!el) return;
+  if (el.classList.contains('scard')) { const id = el.querySelector('[data-try]').dataset.try.split(':')[0]; SHOWN[id] = Number(k); document.querySelectorAll('.scard').forEach(x => { x.hidden = x !== el; }); document.querySelectorAll('.tst').forEach(x => (x.dataset.goto === `${id}:${k}` ? x.setAttribute('aria-current', 'true') : x.removeAttribute('aria-current'))); labStop(); }
+  el.open = true; el.scrollIntoView({ block: 'start', behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' }); el.classList.add('flash'); setTimeout(() => el.classList.remove('flash'), 1600); }
 document.addEventListener('toggle', e => { const d = e.target; if (!d.dataset || !d.dataset.st) return; const [id, k] = d.dataset.st.split(':'); (OPENED[id] = OPENED[id] || new Set())[d.open ? 'add' : 'delete'](Number(k)); }, true);
 
 // A pattern of a topic: a real task, the first idea beside the better one, the common bug, then every problem. All open.
@@ -400,27 +402,68 @@ const tick = t => esc(t).replace(/`([^`]+)`/g, '<code>$1</code>');
 const hangCode = lines => hl(above(lines)).split('\n').map(l => `<span class="cw" style="--i:${l.search(/\S|$/) + 2}ch">${l || ' '}</span>`).join('');
 // A strategy card with its own steps: task, first idea | the strategy, pictures, then the learner writes the code and compares, then what changes in each problem.
 const CODEOPEN = new Set();   // the cards whose code is open, so a tick does not close them
-document.addEventListener('toggle', e => { const c = e.target.dataset && e.target.dataset.sc; if (c) CODEOPEN[e.target.open ? 'add' : 'delete'](c); }, true);
+document.addEventListener('toggle', e => { const c = e.target.dataset && e.target.dataset.sc; if (!c) return; CODEOPEN[e.target.open ? 'add' : 'delete'](c); if (c.split(':').length === 2) e.target.closest('.pat').querySelector('.stlab').classList.toggle('nocode', !e.target.open); }, true);
 // Lines of a problem's tested code: [[from, to], …], moved to the left edge.
 function keyLines(num, parts) {
   const cut = parts.map(([a, b]) => { const ls = playCode(num).slice(a - 1, b), left = Math.min(...ls.filter(x => x.trim()).map(x => x.search(/\S/))); return ls.map(x => x.slice(left).replace(/ {2,}\/\//, '  //')); });
   return cut.map(ls => ls.join('\n')).join('\n// …\n').split('\n');
 }
 function strategyHTML(id, k, w, st, ps, bad) {
-  const main = BYNUM[w.num], key = `${id}:${k}`;
+  const main = BYNUM[w.num], key = `${id}:${k}`, code = playCode(w.num), open = x => (CODEOPEN.has(x) ? ' open' : '');
   return `<div class="vs2"><div><h4>First idea</h4><pre class="code">${hangCode(w.first.lines)}</pre><p>${tick(w.first.say)}${bad ? ` It gives <code>${esc(w.first.shown || valText(w.first.gives))}</code>.` : ''}</p></div>
     <div class="plan"><h4>The strategy</h4><ol class="steps">${w.steps.map(x => `<li>${tick(x)}</li>`).join('')}</ol><p><b>Why it works:</b> ${tick(w.why)}</p></div></div>
     <h4>See it</h4><div class="tpics">${w.draw().map(rPanel).join('')}</div>
-    ${stratAlgo(id, k) ? `<div class="stlab"><button class="chip" type="button" data-watch="${key}">▶ Watch it run</button></div>` : ''}
-    <p class="turn"><b>Your turn:</b> write the code from the steps, on paper or on ${LCX(main.slug, 'LeetCode ↗')}. Then compare.</p>
-    <details class="fold" data-sc="${key}"${CODEOPEN.has(key) ? ' open' : ''}><summary>Show the code</summary><div class="vs2"><div class="good"><div class="codebox"><button class="chip copy" type="button" data-copyshow="${key}">Copy</button><pre class="code">${hangCode(w.best.lines)}</pre></div></div>
+    <div class="stlab${CODEOPEN.has(key) ? '' : ' nocode'}"><button class="chip" type="button" data-watch="${key}">▶ Watch it run</button></div>
+    <h4>Your turn: write the code from the steps</h4>
+    <div class="tryit" data-try="${key}"><textarea spellcheck="false" autocapitalize="off" autocomplete="off" aria-label="Your code for ${esc(main.title)}">${esc(TRY.src[w.num] || tryStart(w.num))}</textarea>
+      <div class="filters"><button class="chip primary" type="button" data-tryrun>Run my code</button><button class="chip" type="button" data-tryreset>Start again</button>${LCX(main.slug, 'Open on LeetCode ↗')}</div><div class="tryout" aria-live="polite">${TRY.out[w.num] || ''}</div></div>
+    <details class="fold" data-sc="${key}"${open(key)}><summary>Show the code</summary><div class="vs2"><div class="good"><div class="codebox"><button class="chip copy" type="button" data-copyshow="${key}">Copy</button><pre class="code">${hangCode(code)}</pre></div></div>
     <div><h4>Cost</h4><p>${tick(w.best.say)}</p><p class="pbug"><b>Common bug:</b> ${tick(st.trap)}</p></div></div></details>
-    <h4>Problems</h4><ul class="plist twist">${ps.map(p => prow(p).replace('</li>', `<span class="pw">${esc(w.pw[p.num])}</span>${(w.keys || {})[p.num] ? `<details class="fold small klines" data-sc="${key}:${p.num}"${CODEOPEN.has(`${key}:${p.num}`) ? ' open' : ''}><summary>Key lines</summary><pre class="code">${hangCode(keyLines(p.num, w.keys[p.num]))}</pre></details>` : ''}</li>`)).join('')}</ul></section>`;
+    <h4>Problems</h4><ul class="plist twist">${ps.map(p => { const h = `${key}:${p.num}`; return prow(p).replace('<span class="diff', `${p === main ? '<span class="mainp">Main problem</span>' : ''}<span class="diff`).replace('</li>', p === main ? '</li>' : `<details class="fold small klines" data-sc="${h}"${open(h)}><summary>Hint</summary><p class="pw">${esc(w.pw[p.num])}</p><details class="fold small" data-sc="${h}:c"${open(h + ':c')}><summary>Key lines</summary><pre class="code">${hangCode(keyLines(p.num, w.keys[p.num]))}</pre></details></details></li>`); }).join('')}</ul></section>`;
 }
+// "Your turn": the learner's code runs in js/runner.js (a Worker, stopped after 3 seconds) on the card's example, the problem's examples and random inputs.
+const TRY = { src: store.get('dsa.try', {}), out: {}, w: null };   // the drafts stay on this device
+const tryStart = num => { const c = playCode(num); return `${c[0]}\n  \n}`; };
+function tryRun(box) {
+  const [id, k] = box.dataset.try.split(':'), w = TOPIC[id].strat[k].show, num = w.num, src = box.querySelector('textarea').value;
+  const inputs = [w.play, ...DSA.inputsOf(num, 60)], args = inputs.map(d => w.args(d)), same = DSA.playable(num) && DSA.playable(num).same || DSA.sameOf(num); let i = 0, timer;
+  const show = h => { TRY.out[num] = h; const el = document.querySelector(`[data-try="${id}:${k}"] .tryout`); if (el) el.innerHTML = h; };
+  if (TRY.w) TRY.w.terminate();
+  const wk = TRY.w = new Worker('js/runner.js');
+  const end = h => { clearTimeout(timer); wk.terminate(); if (TRY.w === wk) { TRY.w = null; show(h); } };
+  const at = got => `<dl><dt>Input</dt><dd>${esc(argText(w.fn, args[i]))}</dd><dt>Expected</dt><dd>${esc(valText(DSA.truth(num, inputs[i])))}</dd>${got === undefined ? '' : `<dt>Your answer</dt><dd>${esc(got)}</dd>`}</dl>`;
+  const wait = () => { clearTimeout(timer); timer = setTimeout(() => end(`<p class="no"><b>Your code did not stop.</b> Look at the loop: does it always move on?</p>${at()}`), 3000); };
+  show('<p class="muted">Running…</p>'); wait();
+  wk.onerror = () => end('<p class="no"><b>The code could not start.</b></p>');
+  wk.onmessage = ({ data: m }) => {
+    if (m.done) return end(`<p class="yes"><b>Right. All ${inputs.length} tests passed.</b> Now compare it with our code below.</p>${solved(BYNUM[num]) ? '' : `<button class="chip" type="button" data-trysolved="${BYNUM[num].slug}">Mark ${num} as solved</button>`}`);
+    if (m.stop) return end(`<p class="no"><b>The code has an error:</b> ${esc(m.e)}</p>`);
+    if (m.e) return end(`<p class="no"><b>The code stopped with an error:</b> ${esc(m.e)}</p>${at()}`);
+    if (!same(m.v, DSA.truth(num, inputs[i]), inputs[i])) return end(`<p class="no"><b>Not yet.</b> ${i ? `${i} test${i > 1 ? 's' : ''} passed, then this one failed.` : 'The first test failed.'}</p>${at(m.v === null ? 'nothing was returned' : valText(m.v))}`);
+    i++; wait();
+  };
+  wk.postMessage({ src, name: w.fn, call: `(f, a) => { const r = f(...a); return r === undefined && ${!!w.mut} ? a[0] : r; }`, inputs: args });
+}
+document.addEventListener('click', e => {
+  const b = e.target.closest('[data-tryrun],[data-tryreset],[data-trysolved],[data-step]'); if (!b) return;
+  if (b.dataset.step) { openStrat(b.dataset.step); return; }
+  if (b.dataset.trysolved) { const c = document.querySelector(`.pat:not([hidden]) input[data-slug="${b.dataset.trysolved}"][data-f="s"]`); b.remove(); if (c && !c.checked) c.click(); return; }
+  const box = b.closest('[data-try]'); if (b.dataset.tryrun !== undefined) return tryRun(box);
+  const [id, k] = box.dataset.try.split(':'), num = TOPIC[id].strat[k].show.num; delete TRY.src[num]; delete TRY.out[num]; store.set('dsa.try', TRY.src); box.querySelector('textarea').value = tryStart(num); box.querySelector('.tryout').innerHTML = '';
+});
+document.addEventListener('input', e => { const box = e.target.closest && e.target.closest('[data-try]'); if (!box) return; const [id, k] = box.dataset.try.split(':'); TRY.src[TOPIC[id].strat[k].show.num] = e.target.value; store.set('dsa.try', TRY.src); });
+// In the code box Tab adds two spaces and Enter keeps the indent. Escape leaves the box.
+document.addEventListener('keydown', e => {
+  const t = e.target; if (!t.closest || !t.closest('[data-try]') || t.tagName !== 'TEXTAREA') return;
+  if (e.key === 'Escape') { t.blur(); return; } if (e.shiftKey || e.isComposing || (e.key !== 'Tab' && e.key !== 'Enter')) return;
+  if (e.key === 'Enter' && (e.metaKey || e.ctrlKey)) { e.preventDefault(); tryRun(t.closest('[data-try]')); return; }
+  const line = t.value.slice(0, t.selectionStart).split('\n').pop(), add = e.key === 'Tab' ? '  ' : '\n' + line.match(/^ */)[0] + (/[{([]\s*$/.test(line) ? '  ' : '');
+  e.preventDefault(); t.setRangeText(add, t.selectionStart, t.selectionEnd, 'end'); t.dispatchEvent(new Event('input', { bubbles: true }));
+});
 function patternHTML(id, k, no) {
   const st = TOPIC[id].strat[k], w = st.show, ps = trainedBy(id, k), [args, want] = w.tests[0], bad = w.first.gives !== undefined;
-  return `<section class="pat${w.steps ? ' scard' : ''}" id="s-${k}"><h3><span class="pn ${ps.length && ps.every(solved) ? 'all' : ps.some(solved) ? 'some' : ''}" aria-hidden="true">${no}</span>${esc(st.n)}</h3>
-    ${w.steps ? `<p class="usewhen"><b>Use it when:</b> ${tip(esc(st.when))}</p>` : ''}<p class="task">${w.steps ? '<b>Task:</b> ' : ''}${tick(w.task)}</p><p class="tio"><span>Input</span><code>${esc(w.in || argText(w.fn, args))}</code><span>Output</span><code>${esc(w.out || valText(want))}</code></p>${(w.pics || []).length || w.picOut ? `<div class="tpics">${(w.pics || []).map(lv => rPanel(TR('', buildTree(lv)))).join('')}${w.picOut ? rPanel(TR('', buildTree(w.picOut))) : ''}</div>` : ''}
+  return `<section class="pat${w.steps ? ' scard' : ''}" id="s-${k}"${w.steps && SHOWN[id] !== k ? ' hidden' : ''}><h3><span class="pn ${ps.length && ps.every(solved) ? 'all' : ps.some(solved) ? 'some' : ''}" aria-hidden="true">${no}</span>${esc(st.n)}</h3>
+    ${w.steps ? `<p class="usewhen"><b>In interviews:</b> ${esc(w.aka)}</p><p class="usewhen"><b>Use it when:</b> ${tip(esc(st.when))}</p>` : ''}<p class="task">${w.steps ? '<b>Task:</b> ' : ''}${tick(w.task)}</p><p class="tio"><span>Input</span><code>${esc(w.in || argText(w.fn, args))}</code><span>Output</span><code>${esc(w.out || valText(want))}</code></p>${(w.pics || []).length || w.picOut ? `<div class="tpics">${(w.pics || []).map(lv => rPanel(TR('', buildTree(lv)))).join('')}${w.picOut ? rPanel(TR('', buildTree(w.picOut))) : ''}</div>` : ''}
     ` + (w.steps ? strategyHTML(id, k, w, st, ps, bad) : `<div class="vs2"><div><h4>First idea</h4><pre class="code">${hangCode(w.first.lines)}</pre><p>${tick(w.first.say)}${bad ? ` It gives <code>${esc(w.first.shown || valText(w.first.gives))}</code>.` : ''}</p></div>
     <div class="good"><h4>Better</h4><div class="codebox"><button class="chip copy" type="button" data-copyshow="${id}:${k}">Copy</button><pre class="code">${hangCode(w.best.lines)}</pre></div><p>${tick(w.best.say)}</p></div></div>
     <p class="pbug"><b>Common bug:</b> ${tip(esc(st.trap))}</p>
@@ -431,7 +474,7 @@ function patternHTML(id, k, no) {
 // The strategy tree: the topic, its families, their strategies, and the problems of each.
 function treeHTML(t, order) {
   const cols = Math.min(t.groups.length, 3);
-  return `<div class="stree" style="--cols:${cols}"><div class="troot">${esc(t.n)}</div><div class="tfams">${t.groups.map((g, n) => `<div class="tfam${n >= cols ? ' low' : ''}"><div class="tbox"><h3>${esc(g.n)}</h3>${g.hint ? `<p>${esc(g.hint)}</p>` : ''}<ul>${g.s.map(k => `<li><a class="tst" href="#t-${t.id}" data-goto="${t.id}:${k}">${order.indexOf(k) + 1}. ${esc(t.strat[k].n)}</a><span class="tcue">${esc(t.strat[k].cue)}</span><div class="tps">${trainedBy(t.id, k).map(p => `<a href="#p-${p.slug}" class="${solved(p) ? 'ok' : ''}">${solved(p) ? '✓ ' : ''}${p.num}. ${esc(p.title)}</a>`).join('')}</div></li>`).join('')}</ul></div></div>`).join('')}</div></div>`;
+  return `<div class="stree" style="--cols:${cols}"><div class="troot">${esc(t.n)}</div><div class="tfams">${t.groups.map((g, n) => `<div class="tfam${n >= cols ? ' low' : ''}"><div class="tbox"><h3>${esc(g.n)}</h3>${g.hint ? `<p>${esc(g.hint)}</p>` : ''}<ul>${g.s.map(k => `<li><a class="tst" href="#t-${t.id}" data-goto="${t.id}:${k}"${SHOWN[t.id] === k ? ' aria-current="true"' : ''}>${order.indexOf(k) + 1}. ${esc(t.strat[k].n)}</a><span class="tcue">${esc(t.strat[k].cue)}</span><div class="tps">${trainedBy(t.id, k).map(p => `<a href="#p-${p.slug}" class="${solved(p) ? 'ok' : ''}">${solved(p) ? '✓ ' : ''}${p.num}. ${esc(p.title)}</a>`).join('')}</div></li>`).join('')}</ul></div></div>`).join('')}</div></div>`;
 }
 // Solved problems as a ring, and by level.
 function progressRing(ps) {
@@ -439,14 +482,19 @@ function progressRing(ps) {
   return `<div class="pring" role="img" aria-label="${d} of ${ps.length} solved"><svg viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="28"/>${d ? `<circle class="on" cx="32" cy="32" r="28" pathLength="100" stroke-dasharray="${d / ps.length * 100} 100"/>` : ''}<text x="32" y="33">${d}/${ps.length}</text></svg>${lv.map(([n, x]) => `<div><span class="diff ${n}">${n}</span><b>${x.filter(solved).length}<i>/${x.length}</i></b></div>`).join('')}</div>`;
 }
 // The page of a topic whose cards all have their own steps (Arrays is the first): the tree, then the cards. Nothing else (the owner).
+const SHOWN = {};   // the strategy on screen, by topic
+function stepNav(t, order, n, prev, next) {
+  const go = (k, cls, x) => `<button class="chip ${cls}" type="button" data-step="${k}">${x}</button>`, a = order[n - 1], z = order[n + 1];
+  return `<nav class="snav" aria-label="Other strategies">${n ? go(a, '', `← ${n}. ${esc(t.strat[a].n)}`) : prev ? `<a class="chip" href="#t-${prev}">← Topic: ${esc(TOPIC[prev].n)}</a>` : '<span></span>'}${z !== undefined ? go(z, 'primary', `${n + 2}. ${esc(t.strat[z].n)} →`) : next ? `<a class="chip primary" href="#t-${next}">Topic: ${esc(TOPIC[next].n)} →</a>` : ''}</nav>`;
+}
 function topicByStrategy(t) {
   const id = t.id, i = ORDER.indexOf(id), ps = byTopic(id), s = topicStats(id), prev = ORDER[i - 1], next = ORDER[i + 1], order = t.groups.flatMap(g => g.s);
+  if (!order.includes(SHOWN[id])) { const nx = nextIn(id); SHOWN[id] = nx ? STRAT[nx.num][1] : order[0]; }
   return `<div class="muted" style="margin-top:22px">Topic ${i + 1} of ${TOPICS.length}</div><h1 style="margin-top:6px">${esc(t.n)}</h1>
   <p class="lede">${ps.length ? `${order.length} ${order.length > 1 ? 'strategies cover' : 'strategy covers'} the ${ps.length} problems of this topic. Learn a strategy, then solve its problems.` : `${order.length} habits that every later topic needs. Read them once, then start with arrays.`}</p>
   ${progressRing(ps)}
   <h2 id="pats">Strategies</h2>${treeHTML(t, order)}
-  ${order.map((k, n) => patternHTML(id, k, n + 1)).join('')}
-  <div class="filters" style="margin-top:24px">${prev ? `<a class="chip" href="#t-${prev}">Previous: ${esc(TOPIC[prev].n)}</a>` : ''}${next ? `<a class="chip primary" href="#t-${next}">Next: ${esc(TOPIC[next].n)}</a>` : ''}</div>`;
+  <div id="cards">${order.map((k, n) => patternHTML(id, k, n + 1).replace('</section>', `${stepNav(t, order, n, prev, next)}</section>`)).join('')}</div>`;
 }
 function topicByPattern(t) {
   const id = t.id, i = ORDER.indexOf(id), ps = byTopic(id), s = topicStats(id), nx = nextIn(id), prev = ORDER[i - 1], next = ORDER[i + 1], order = t.groups.flatMap(g => g.s);
@@ -462,7 +510,7 @@ function topicByPattern(t) {
   <h2>In JavaScript</h2><div class="card"><ul class="sig">${t.traps.map(x => `<li>${tip(esc(x))}</li>`).join('')}</ul></div>
   <div class="filters" style="margin-top:24px">${prev ? `<a class="chip" href="#t-${prev}">Previous: ${esc(TOPIC[prev].n)}</a>` : ''}${next ? `<a class="chip primary" href="#t-${next}">Next: ${esc(TOPIC[next].n)}</a>` : ''}</div>`;
 }
-document.addEventListener('click', async e => { const b = e.target.closest('[data-copyshow]'); if (!b) return; const [id, k] = b.dataset.copyshow.split(':'); try { await navigator.clipboard.writeText(TOPIC[id].strat[k].show.best.lines.join('\n')); b.textContent = 'Copied'; } catch (err) { b.textContent = 'Select the code to copy'; } setTimeout(() => { b.textContent = 'Copy'; }, 1500); });
+document.addEventListener('click', async e => { const b = e.target.closest('[data-copyshow]'); if (!b) return; const [id, k] = b.dataset.copyshow.split(':'); try { await navigator.clipboard.writeText(TOPIC[id].strat[k].show.steps ? playCode(TOPIC[id].strat[k].show.num).join('\n') : TOPIC[id].strat[k].show.best.lines.join('\n')); b.textContent = 'Copied'; } catch (err) { b.textContent = 'Select the code to copy'; } setTimeout(() => { b.textContent = 'Copy'; }, 1500); });
 document.addEventListener('toggle', e => { if (e.target.id === 'basicsBox' && e.target.open) Object.keys(IDEA).forEach(n => seeDraw(n)); }, true);
 function viewTopic(id) {
   const t = TOPIC[id]; if (!t) return viewHome();
@@ -540,7 +588,7 @@ function viewCheat() {
 function renderSide(cur) {
   const link = (h, label, extra = '') => `<a href="#${h}" ${cur === h ? 'aria-current="page"' : ''}>${label}${extra}</a>`;
   const onA = cur === 'algos' || cur.startsWith('a-');
-  $('side').innerHTML = onA ? [...new Set(FAMOUS.map(x => x.g))].map(g => `<div class="grp">${esc(g)}</div>` + FAMOUS.filter(x => x.g === g).map(x => link('a-' + x.id, esc(x.n.replace(/ \(.*\)$/, '')))).join('')).join('') : `<div class="grp">Topics in order</div>` + TOPICS.map((t, i) => { const s = topicStats(t.id); return link('t-' + t.id, `${i + 1}. ${esc(t.n)}`, s.n ? `<span class="cnt">${s.coreDone}/${s.core.length}</span><span class="mini"><i style="width:${s.coreDone / s.core.length * 100}%"></i></span>` : ''); }).join('') + `<div class="grp">Look up</div>` + link('revise', 'Revision sheet') + link('progress', 'Progress') + link('maps', 'Strategy maps') + link('cheat', 'Cheat sheet');
+  $('side').innerHTML = onA ? [...new Set(FAMOUS.map(x => x.g))].map(g => `<div class="grp">${esc(g)}</div>` + FAMOUS.filter(x => x.g === g).map(x => link('a-' + x.id, esc(x.n.replace(/ \(.*\)$/, '')))).join('')).join('') : `<div class="grp">Topics in order</div>` + TOPICS.map((t, i) => { const s = topicStats(t.id); return link('t-' + t.id, `${i + 1}. ${esc(t.n)}`, s.n ? (([d, n]) => `<span class="cnt">${d}/${n}</span><span class="mini"><i style="width:${d / n * 100}%"></i></span>`)(t.strat.every(x => x.show && x.show.steps) ? [s.d, s.n] : [s.coreDone, s.core.length]) : ''); }).join('') + `<div class="grp">Look up</div>` + link('revise', 'Revision sheet') + link('progress', 'Progress') + link('maps', 'Strategy maps') + link('cheat', 'Cheat sheet');
   // On a problem page its topic is the open one in the list.
   const p = cur.startsWith('p-') && BYSLUG[cur.slice(2)], on = p && $('side').querySelector(`a[href="#t-${p.topic}"]`); if (on) on.setAttribute('aria-current', 'true');
   const sel = $('side').querySelector('[aria-current]'), box = $('side'); if (sel && box.scrollHeight > box.clientHeight) { const r = sel.getBoundingClientRect(), b = box.getBoundingClientRect(); if (r.top < b.top || r.bottom > b.bottom) box.scrollTop += r.top - b.top - box.clientHeight / 3; }
@@ -776,7 +824,7 @@ function labHTML(algos, bare) {   // bare: inside a strategy, without the headin
   <div class="legend" style="margin-top:10px;font-size:13px"><span><i class="lk on"></i> current</span><span><i class="lk sel"></i> chosen</span><span><i class="lk hit"></i> done or best</span><span><i class="lk r2"></i> second part</span><span><i class="lk out"></i> ruled out</span></div></div>`;
 }
 function labLoad(i, d) {
-  labStop(); LS.ai = i; const a = LS.algos[i]; LS.d = d || a.presets[0]; LS.F = a.run(JSON.parse(JSON.stringify(LS.d))); LS.Q = DSA.questions(a.num, LS.F); $('labEdit').innerHTML = ''; LS.k = 0; LS.asked = null; LS.stats = null; LS.ex = DSA.example(a, LS.d, LS.F);
+  labStop(); LS.ai = i; const a = LS.algos[i]; LS.d = d || a.presets[0]; LS.F = a.run(JSON.parse(JSON.stringify(LS.d))); LS.Q = DSA.questions(a.num, LS.F); if ($('lab').closest('.nocode')) LS.Q = Object.fromEntries(Object.entries(LS.Q).map(([n, l]) => [n, (l || []).filter(x => !(x.proof && x.proof.swap))]).filter(x => x[1].length)); $('labEdit').innerHTML = ''; LS.k = 0; LS.asked = null; LS.stats = null; LS.ex = DSA.example(a, LS.d, LS.F);
   $('labInputs').innerHTML = a.presets.map((p, k) => `<button class="chip" type="button" data-lp="${k}" aria-pressed="${p === LS.d}">Example ${k + 1}</button>`).join('') + `<button class="chip" type="button" id="lbRand">Random input</button><button class="chip" type="button" id="lbPredict" aria-pressed="${LS.predict}" title="Stops before each decision and asks what happens next">Questions: ${LS.predict ? 'on' : 'off'}</button><button class="chip" type="button" id="lbEdit">Edit input</button>${a.num && BYNUM[a.num] && location.hash.startsWith('#a-') ? `<a class="chip" href="#p-${BYNUM[a.num].slug}">The whole problem</a>` : ''}`;
   $('labCode').innerHTML = a.code.map((ln, k) => `<div class="cl" data-l="${k + 1}"><i>${k + 1}</i><span style="--i:${ln.search(/\S|$/) + 2}ch">${hl(ln)}</span></div>`).join('');
   $('lbScrub').max = LS.F.length - 1; labRender();
