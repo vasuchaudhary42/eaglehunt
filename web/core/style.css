@@ -406,7 +406,7 @@ details.strat{background:var(--surface);border:1px solid var(--line);border-radi
 .nocode .labcode,.nocode .lnow{display:none}.nocode .labgrid{grid-template-columns:minmax(0,1fr)}
 .scard .stlab{margin:0 0 18px}.scard>.vs2+h4{margin-top:18px}.scard details.fold:not(.small){margin:18px 0 14px}
 .tryit textarea{box-sizing:border-box;display:block;width:100%;min-height:200px;resize:vertical;padding:12px 14px;border:1.5px solid var(--line);border-radius:8px;background:var(--paper);color:var(--ink);font-family:"JetBrains Mono",ui-monospace,Menlo,monospace;font-size:13px;line-height:1.5;tab-size:2;white-space:pre;overflow:auto}
-.tryit .filters{margin:10px 0 0;align-items:center}.tryout p{margin:10px 0 6px;font-size:14px}.tryout .yes b{color:var(--good)}.tryout .no b{color:var(--bad)}
+.given{margin:0 0 8px;font-size:14px;color:var(--muted)}.tryit .filters{margin:10px 0 0;align-items:center}.tryout p{margin:10px 0 6px;font-size:14px}.tryout .yes b{color:var(--good)}.tryout .no b{color:var(--bad)}
 .tryout dl{display:grid;grid-template-columns:auto minmax(0,1fr);gap:3px 14px;margin:0 0 6px;font-size:13px}.tryout dt{color:var(--muted)}.tryout dd{margin:0;font-family:"JetBrains Mono",ui-monospace,Menlo,monospace;white-space:pre-wrap;overflow-wrap:anywhere}
 .mainp{font-size:12px;color:var(--p1);border:1px solid var(--line);border-radius:6px;padding:1px 8px}
 .snav{display:flex;justify-content:space-between;gap:10px;margin:20px -20px -14px;padding:14px 20px;border-top:1px solid var(--line)}
@@ -441,5 +441,5 @@ details.strat{background:var(--surface);border:1px solid var(--line);border-radi
 .pat .pbug{margin:14px 0;max-width:80ch;font-size:14px}.pat .pbug b{color:var(--bad)}.pat .stlab{margin:0 0 6px}.pat details.fold{margin:0 0 14px}
 @media (max-width:900px){.vs2{grid-template-columns:minmax(0,1fr)}}
 @media (max-width:600px){.pmap thead{display:none}.pmap tr{display:block;padding:8px 0;border-bottom:1px solid var(--line)}.pmap td{display:block;border:0;padding:2px 0}.pmap .sps a{padding:6px 8px 6px 0}}
-.tpics{display:flex;flex-wrap:wrap;gap:4px 28px;margin:0 0 6px}.tpics .panel{margin:0}
+.tpics{display:flex;flex-wrap:wrap;gap:4px 28px;margin:0 0 6px}.tpics .panel{margin:0;max-width:100%}.tpics .panel:has(.ltime){flex:0 1 420px}
 .nb{white-space:nowrap}

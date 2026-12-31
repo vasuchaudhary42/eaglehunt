@@ -407,21 +407,27 @@ function topicIssues(t, ctx, rPanel) {
       if ((w.tests || []).length < 3) out.push(`${at} show: 3 or more tests`);
       if (w.steps) {   // the strategy in steps for exactly this code, and one line per problem: what changes there
         if (w.steps.length < 3 || w.steps.length > 5) out.push(`${at} show.steps: 3 to 5`); w.steps.forEach((x, n) => say(`${at} show.steps ${n + 1}`, x, 34)); say(`${at} show.why`, w.why, 32);
-        const own = mine.filter(b => strat[b.num][1] === t.strat.indexOf(c)).map(b => b.num); if (!own.includes(w.num)) out.push(`${at} show.num: the problem that the task and the animation are about`); let dr = []; try { dr = w.draw(); } catch (e) { out.push(`${at} show.draw throws: ${e.message}`); } if (!dr.length || dr.length > 5) out.push(`${at} show.draw: 1 to 5 pictures`); dr.forEach(p => { if (/undefined|NaN/.test(rPanel(p))) out.push(`${at} show.draw shows undefined or NaN`); });
+        const own = mine.filter(b => strat[b.num][1] === t.strat.indexOf(c)).map(b => b.num); if (own.length ? !own.includes(w.num) : w.num) out.push(`${at} show.num: the problem that the task and the animation are about`); let dr = []; try { dr = w.draw(); } catch (e) { out.push(`${at} show.draw throws: ${e.message}`); } if (!dr.length || dr.length > 5) out.push(`${at} show.draw: 1 to 5 pictures`); dr.forEach(p => { if (/undefined|NaN/.test(rPanel(p))) out.push(`${at} show.draw shows undefined or NaN`); });
         const P = vm.runInContext('DSA.problems', ctx); own.filter(n => n !== w.num).forEach(n => { const ks = (w.keys || {})[n]; if (!ks) return out.push(`${at} show.keys: the lines of problem ${n}`); const pg = P[n], code = pg && (pg.code || (XA.find(a => a.id === pg.anim) || {}).code); if (code) ks.forEach(([a, b]) => { if (!(a >= 1 && a <= b && b <= code.length) || !code[a - 1].trim()) out.push(`${at} show.keys ${n}: lines ${a} to ${b} do not exist`); }); });
         if (!w.aka || w.aka.length > 60) out.push(`${at} show.aka: the name an interviewer uses`);
-        const mp = P[w.num]; if (mp && !mp.lessonOnly) try {   // "Run my code" and the animation: the card's example is the first test, and the shown code passes every input
-          const f = vm.runInContext(`(() => { ${(mp.code || (XA.find(a => a.id === mp.anim) || {}).code).join('\n')}\n; return ${w.fn}; })()`, ctx, { timeout: 2000 }), same = vm.runInContext('DSA', ctx).playable(w.num).same || vm.runInContext('DSA', ctx).sameOf(w.num);
-          if (JSON.stringify(w.args(clone(w.play))) !== JSON.stringify(w.tests[0][0])) out.push(`${at} show.play and args must give tests[0]`);
-          const go = args => { ctx.__job = () => { const a = clone(args), v = f(...a); return v === undefined && w.mut ? a[0] : v; }; return clone(vm.runInContext('__job()', ctx, { timeout: 1000 })); };
-          for (const d of [w.play, ...vm.runInContext('DSA', ctx).inputsOf(w.num, 60)]) { const got = go(w.args(clone(d))), want = clone(vm.runInContext('DSA', ctx).truth(w.num, d)); if (!same(got, want, d)) { out.push(`${at} run: ${JSON.stringify(d)} gives ${JSON.stringify(got)}, not ${JSON.stringify(want)}`); break; } }
-          for (const [args, want] of w.tests) { const got = go(args); if (JSON.stringify(got) !== JSON.stringify(want)) out.push(`${at} run: ${JSON.stringify(args)} gives ${JSON.stringify(got)}, not ${JSON.stringify(want)}`); }
+        if (w.given) say(`${at} show.given`, w.given, 30);
+        const D = vm.runInContext('DSA', ctx), pl = w.num && D.playable(w.num);
+        if (w.num) try {   // "Run my code" and the animation: the card's example is the first test, and the shown code passes every input
+          const f = vm.runInContext(`(() => { ${D.source(w.num, pl.code).src}\n; return ${w.fn}; })()`, ctx, { timeout: 2000 }), same = pl.same || D.sameOf(w.num);
+          if (w.args && JSON.stringify(w.args(clone(w.play))) !== JSON.stringify(w.tests[0][0])) out.push(`${at} show.play and args must give tests[0]`);
+          const call = w.args ? null : vm.runInContext(`(${w.run ? String(w.run) : D.callOf(w.num)})`, ctx); if (!w.args && typeof call !== 'function') out.push(`${at}: write show.args or show.run, problem ${w.num} has no call`);
+          const job = fn => { ctx.__job = fn; const v = vm.runInContext('__job()', ctx, { timeout: 1000 }); return v === undefined ? null : clone(v); };
+          const go = args => job(() => { const a = clone(args), v = f(...a); return v === undefined && w.mut ? a[0] : v; }), one = d => (w.args ? go(w.args(clone(d))) : job(() => call(f, clone(d))));
+          for (const d of [w.play, ...D.inputsOf(w.num, 60)]) { const got = one(d), want = clone(D.truth(w.num, d)); if (!same(got, want, d)) { out.push(`${at} run: ${JSON.stringify(d)} gives ${JSON.stringify(got)}, not ${JSON.stringify(want)}`); break; } }
+          if (!w.args && !same(clone(D.truth(w.num, w.play)), clone(w.tests[0][1]), w.play)) out.push(`${at}: show.play gives ${JSON.stringify(D.truth(w.num, w.play))}, tests[0] says ${JSON.stringify(w.tests[0][1])}`);
+          if (w.args) for (const [args, want] of w.tests) { const got = go(args); let ok = JSON.stringify(got) === JSON.stringify(want); if (!ok) try { ok = same(got, want, {}); } catch (e) { /* this problem compares with its input */ } if (!ok) out.push(`${at} run: ${JSON.stringify(args)} gives ${JSON.stringify(got)}, not ${JSON.stringify(want)}`); }
+          const F = pl.run(clone(w.play)); if (F.length > 80) out.push(`${at} show.play: ${F.length} steps in the animation, 80 at most`); if (/undefined|NaN/.test(JSON.stringify(D.example(pl, w.play, F)))) out.push(`${at} show.play: the example line shows undefined`);
         } catch (e) { out.push(`${at} run: ${e.message}`); }
         own.filter(n => n !== w.num).forEach(n => w.pw && w.pw[n] ? say(`${at} show.pw ${n}`, w.pw[n], 45) : out.push(`${at} show.pw: a line for problem ${n}`)); Object.keys(w.pw || {}).forEach(n => { if (!own.includes(+n)) out.push(`${at} show.pw: ${n} is not a problem of this card`); });
       }
       for (const lv of [...(w.pics || []), ...(w.picOut ? [w.picOut] : [])]) if (!Array.isArray(lv) || !lv.length) out.push(`${at} show: pics holds trees in level order`); if ((w.pics || []).some(lv => !JSON.stringify(w.tests[0][0]).includes(JSON.stringify(lv)))) out.push(`${at} show: the drawn tree is not the one of tests[0]`);
       if (w.call && !(w.in && w.out)) out.push(`${at} show: with call, write in and out as the learner reads them`); for (const u of w.uses || []) if (!TPL[u]) out.push(`${at} show: no helper ${u}`);
-      for (const [name, v] of w.steps ? [['first', w.first]] : [['first', w.first], ['best', w.best]]) {
+      for (const [name, v] of w.steps && w.num ? [['first', w.first]] : [['first', w.first], ['best', w.best]]) {
         if (v.lines.length > 20 || v.lines.some(x => x.length > 84)) out.push(`${at} show.${name}: at most 20 lines of 84 characters`);
         try { const f = vm.runInContext(`(() => { ${(w.uses || []).map(u => TPL[u].code).join('\n')}\n${v.lines.join('\n')}\n; return ${w.fn}; })()`, ctx, { timeout: 2000 }); (w.tests || []).forEach(([args, want], n) => { const wrong = name === 'first' && v.gives !== undefined; if (wrong && n) return; ctx.__job = () => (w.call ? w.call(f, ...clone(args)) : f(...clone(args))); let got; try { got = JSON.stringify(vm.runInContext('__job()', ctx, { timeout: 1000 })); } catch (e) { if (!wrong) throw e; got = JSON.stringify(/timed out/.test(e.message) ? 'never ends' : 'an error'); } const exp = JSON.stringify(wrong ? v.gives : want); if (got !== exp) out.push(`${at} show.${name}: ${JSON.stringify(args)} gives ${got}, not ${exp}`); if (wrong && exp === JSON.stringify(want)) out.push(`${at} show.first is not wrong here`); }); } catch (e) { out.push(`${at} show.${name}: ${e.message}`); }
       }
@@ -480,7 +486,7 @@ function main() {
       for (const d of al.presets) { try { const got = LISTING[al.id](f, clone(d)), want = al.run(clone(d)).res; const norm = v => JSON.stringify(Array.isArray(v) && al.id === 'wsearch2' ? v.slice().sort() : v); if (norm(got) !== norm(want)) { bad++; console.log(`FAIL ${al.id}: shown code gives ${JSON.stringify(got)}, animation gives ${JSON.stringify(want)}`); } } catch (e) { bad++; console.log(`FAIL ${al.id}: shown code threw ${e.message}`); } }
     }
   }
-  const lp = loadProblems(ctx, only);
+  const lp = loadProblems(ctx, only && /topics\//.test(arg('file')) ? null : only);
   lp.issues.forEach(x => { bad++; console.log('FAIL ' + x); });
   const probs = vm.runInContext('DSA.problems', ctx); let pc = 0, pbad = 0;
   for (const num of Object.keys(probs)) {

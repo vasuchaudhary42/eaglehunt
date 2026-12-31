@@ -370,7 +370,7 @@ function ideaInit(t) { for (const k of Object.keys(IDEA)) delete IDEA[k]; t.idea
 document.addEventListener('click', e => { const b = e.target.closest('[data-seeto]'); if (!b) return; const [n, d] = b.dataset.seeto.split(',').map(Number), x = IDEA[n]; x.k = Math.max(0, Math.min(x.l.length - 1, x.k + d)); seeDraw(n); const again = document.querySelector(`[data-seeto="${n},${d}"]`); if (again && !again.disabled) again.focus(); });
 
 // The animation of a strategy: its own, else the first problem of the strategy that has one.
-function stratAlgo(id, k) { const st = TOPIC[id].strat[k], own = st.show && st.show.num; if (own) { const a = entryFor(BYNUM[own]), p = st.show.play, J = JSON.stringify; return Object.assign({}, a, { presets: [p, ...a.presets.filter(x => J(x) !== J(p))].slice(0, 3) }); } const a = st.anim && XALG.find(x => x.id === st.anim), p = a && BYNUM[a.lc]; return (p && entryFor(p)) || (a && Object.assign({}, a, { title: a.name })) || trainedBy(id, k).map(entryFor).find(Boolean) || null; }
+function stratAlgo(id, k) { const st = TOPIC[id].strat[k], own = st.show && st.show.num; if (st.show && st.show.steps && !own && !st.anim) return null; if (own) { const a = entryFor(BYNUM[own]), p = st.show.play, J = JSON.stringify; return Object.assign({}, a, { presets: [p, ...a.presets.filter(x => J(x) !== J(p))].slice(0, 3) }); } const a = st.anim && XALG.find(x => x.id === st.anim), p = a && BYNUM[a.lc]; return (p && entryFor(p)) || (a && Object.assign({}, a, { title: a.name })) || trainedBy(id, k).map(entryFor).find(Boolean) || null; }
 const prow = p => `<li class="${solved(p) ? 'done' : ''}"><input type="checkbox" data-slug="${p.slug}" data-f="s" ${solved(p) ? 'checked' : ''} aria-label="Solved ${esc(p.title)}">${plink(p)}${p.prem ? '<span class="prem">Premium</span>' : ''}<span class="diff ${p.diff}">${p.diff}</span></li>`;
 const OPENED = {};   // the strategies the learner has open, by topic, so a tick does not close them
 function stratHTML(id, k, no, open) {
@@ -402,56 +402,81 @@ const tick = t => esc(t).replace(/`([^`]+)`/g, '<code>$1</code>');
 const hangCode = lines => hl(above(lines)).split('\n').map(l => `<span class="cw" style="--i:${l.search(/\S|$/) + 2}ch">${l || ' '}</span>`).join('');
 // A strategy card with its own steps: task, first idea | the strategy, pictures, then the learner writes the code and compares, then what changes in each problem.
 const CODEOPEN = new Set();   // the cards whose code is open, so a tick does not close them
-document.addEventListener('toggle', e => { const c = e.target.dataset && e.target.dataset.sc; if (!c) return; CODEOPEN[e.target.open ? 'add' : 'delete'](c); if (c.split(':').length === 2) e.target.closest('.pat').querySelector('.stlab').classList.toggle('nocode', !e.target.open); }, true);
+document.addEventListener('toggle', e => { const c = e.target.dataset && e.target.dataset.sc; if (!c) return; CODEOPEN[e.target.open ? 'add' : 'delete'](c); const l = c.split(':').length === 2 && e.target.closest('.pat').querySelector('.stlab'); if (l) l.classList.toggle('nocode', !e.target.open); }, true);
 // Lines of a problem's tested code: [[from, to], …], moved to the left edge.
 function keyLines(num, parts) {
   const cut = parts.map(([a, b]) => { const ls = playCode(num).slice(a - 1, b), left = Math.min(...ls.filter(x => x.trim()).map(x => x.search(/\S/))); return ls.map(x => x.slice(left).replace(/ {2,}\/\//, '  //')); });
   return cut.map(ls => ls.join('\n')).join('\n// …\n').split('\n');
 }
+// Pictures fit a phone: ROOM is the width inside a card there.
+function drawFit(list) { ROOM = innerWidth <= 760 ? innerWidth - 54 : 0; const h = list.map(rPanel).join(''); ROOM = 0; return h; }
 function strategyHTML(id, k, w, st, ps, bad) {
-  const main = BYNUM[w.num], key = `${id}:${k}`, code = playCode(w.num), open = x => (CODEOPEN.has(x) ? ' open' : '');
+  const main = BYNUM[w.num], key = `${id}:${k}`, code = cardCode(w), algo = stratAlgo(id, k), tk = w.num || key, open = x => (CODEOPEN.has(x) ? ' open' : '');
   return `<div class="vs2"><div><h4>First idea</h4><pre class="code">${hangCode(w.first.lines)}</pre><p>${tick(w.first.say)}${bad ? ` It gives <code>${esc(w.first.shown || valText(w.first.gives))}</code>.` : ''}</p></div>
     <div class="plan"><h4>The strategy</h4><ol class="steps">${w.steps.map(x => `<li>${tick(x)}</li>`).join('')}</ol><p><b>Why it works:</b> ${tick(w.why)}</p></div></div>
-    <h4>See it</h4><div class="tpics">${w.draw().map(rPanel).join('')}</div>
-    <div class="stlab${CODEOPEN.has(key) ? '' : ' nocode'}"><button class="chip" type="button" data-watch="${key}">▶ Watch it run</button></div>
-    <h4>Your turn: write the code from the steps</h4>
-    <div class="tryit" data-try="${key}"><textarea spellcheck="false" autocapitalize="off" autocomplete="off" aria-label="Your code for ${esc(main.title)}">${esc(TRY.src[w.num] || tryStart(w.num))}</textarea>
-      <div class="filters"><button class="chip primary" type="button" data-tryrun>Run my code</button><button class="chip" type="button" data-tryreset>Start again</button>${LCX(main.slug, 'Open on LeetCode ↗')}</div><div class="tryout" aria-live="polite">${TRY.out[w.num] || ''}</div></div>
+    <h4>See it</h4><div class="tpics">${drawFit(w.draw())}</div>
+    ${algo ? `<div class="stlab${CODEOPEN.has(key) ? '' : ' nocode'}"><button class="chip" type="button" data-watch="${key}">▶ Watch it run</button></div>` : ''}
+    <h4>Your turn: write the code from the steps</h4>${w.given ? `<p class="given">${tick(w.given)}</p>` : ''}
+    <div class="tryit" data-try="${key}"><textarea spellcheck="false" autocapitalize="off" autocomplete="off" aria-label="Your code for ${esc(main ? main.title : st.n)}">${esc(TRY.src[tk] || tryStart(w))}</textarea>
+      <div class="filters"><button class="chip primary" type="button" data-tryrun>Run my code</button><button class="chip" type="button" data-tryreset>Start again</button>${main ? LCX(main.slug, 'Open on LeetCode ↗') : ''}</div><div class="tryout" aria-live="polite">${TRY.out[tk] || ''}</div></div>
     <details class="fold" data-sc="${key}"${open(key)}><summary>Show the code</summary><div class="vs2"><div class="good"><div class="codebox"><button class="chip copy" type="button" data-copyshow="${key}">Copy</button><pre class="code">${hangCode(code)}</pre></div></div>
     <div><h4>Cost</h4><p>${tick(w.best.say)}</p><p class="pbug"><b>Common bug:</b> ${tick(st.trap)}</p></div></div></details>
-    <h4>Problems</h4><ul class="plist twist">${ps.map(p => { const h = `${key}:${p.num}`; return prow(p).replace('<span class="diff', `${p === main ? '<span class="mainp">Main problem</span>' : ''}<span class="diff`).replace('</li>', p === main ? '</li>' : `<details class="fold small klines" data-sc="${h}"${open(h)}><summary>Hint</summary><p class="pw">${esc(w.pw[p.num])}</p><details class="fold small" data-sc="${h}:c"${open(h + ':c')}><summary>Key lines</summary><pre class="code">${hangCode(keyLines(p.num, w.keys[p.num]))}</pre></details></details></li>`); }).join('')}</ul></section>`;
+    ${ps.length ? `<h4>Problems</h4><ul class="plist twist">${ps.map(p => { const h = `${key}:${p.num}`; return prow(p).replace('<span class="diff', `${p === main ? '<span class="mainp">Main problem</span>' : ''}<span class="diff`).replace('</li>', p === main ? '</li>' : `<details class="fold small klines" data-sc="${h}"${open(h)}><summary>Hint</summary><p class="pw">${esc(w.pw[p.num])}</p><details class="fold small" data-sc="${h}:c"${open(h + ':c')}><summary>Key lines</summary><pre class="code">${hangCode(keyLines(p.num, w.keys[p.num]))}</pre></details></details></li>`); }).join('')}</ul>` : ''}</section>`;
 }
 // "Your turn": the learner's code runs in js/runner.js (a Worker, stopped after 3 seconds) on the card's example, the problem's examples and random inputs.
 const TRY = { src: store.get('dsa.try', {}), out: {}, w: null };   // the drafts stay on this device
-const tryStart = num => { const c = playCode(num); return `${c[0]}\n  \n}`; };
+const cardCode = w => (w.num ? playCode(w.num) : w.best.lines);   // a card without a problem has its own code
+// The empty function, or the class with its empty methods.
+function tryStart(w) {
+  const c = cardCode(w), at = Math.max(0, c.findIndex(x => new RegExp(`^(async )?(function\\*?|class) +${w.fn}\\b`).test(x))), head = c[at].replace(/ *\/\/.*$/, '');
+  if (!/^class /.test(head)) return `${head}\n  \n}`;
+  const out = [head]; for (const x of c.slice(at + 1)) { if (/^}/.test(x)) break; const m = x.match(/^  (?!if\b|for\b|while\b)((?:get |static )?\*?\w+\()/); if (!m) continue;
+    let i = 2 + m[1].length, deep = 1; while (deep && i < x.length) { deep += x[i] === '(' ? 1 : x[i] === ')' ? -1 : 0; i++; } if (/^ *\{/.test(x.slice(i))) out.push(`${x.slice(0, i)} {\n    \n  }`); }
+  return out.concat('}').join('\n');
+}
+// The tests of a card: what the learner's code gets, how it is called, the right answers, and the input as text.
+function tryPlan(w) {
+  const num = w.num;
+  if (!num) return { pre: (w.uses || []).map(u => TPL[u].code).join('\n'), inputs: w.tests.map(t => t[0]), call: w.call ? `(f, a) => (${w.call})(f, ...a)` : '(f, a) => f(...a)', want: i => w.tests[i][1], same: (a, b) => JSON.stringify(a) === JSON.stringify(b), text: i => (i || !w.in ? w.tests[i][0].map(x => valText(x)).join(', ') : w.in) };
+  const code = playCode(num), all = DSA.source(num, code).src, raw = [w.play, ...DSA.inputsOf(num, 60)], a = DSA.playable(num);
+  const io = i => DSA.example(a, raw[i], a.run(JSON.parse(JSON.stringify(raw[i])))), flat = x => String(x).replace(/\n\s*/g, ' ');
+  return {
+    pre: all.slice(0, all.length - code.join('\n').length), inputs: w.args ? raw.map(d => w.args(d)) : raw, want: i => DSA.truth(num, raw[i]), same: (x, y, i) => (a.same || DSA.sameOf(num))(x, y, raw[i]),
+    call: w.args ? `(f, a) => { const r = f(...a); return r === undefined && ${!!w.mut} ? a[0] : r; }` : w.run ? String(w.run) : DSA.callOf(num),
+    text: i => { if (w.args) return argText(w.fn, w.args(raw[i])); const x = io(i); return x.calls ? x.calls.map(c => c[0]).join('; ') : x.input.map(([n, v]) => `${n} = ${flat(v)}`).join(', '); },
+  };
+}
 function tryRun(box) {
-  const [id, k] = box.dataset.try.split(':'), w = TOPIC[id].strat[k].show, num = w.num, src = box.querySelector('textarea').value;
-  const inputs = [w.play, ...DSA.inputsOf(num, 60)], args = inputs.map(d => w.args(d)), same = DSA.playable(num) && DSA.playable(num).same || DSA.sameOf(num); let i = 0, timer;
-  const show = h => { TRY.out[num] = h; const el = document.querySelector(`[data-try="${id}:${k}"] .tryout`); if (el) el.innerHTML = h; };
+  const [id, k] = box.dataset.try.split(':'), w = TOPIC[id].strat[k].show, num = w.num, tk = num || box.dataset.try, src = box.querySelector('textarea').value, T = tryPlan(w), n = T.inputs.length; let i = 0, timer;
+  const show = h => { TRY.out[tk] = h; const el = document.querySelector(`[data-try="${id}:${k}"] .tryout`); if (el) el.innerHTML = h; };
   if (TRY.w) TRY.w.terminate();
   const wk = TRY.w = new Worker('js/runner.js');
   const end = h => { clearTimeout(timer); wk.terminate(); if (TRY.w === wk) { TRY.w = null; show(h); } };
-  const at = got => `<dl><dt>Input</dt><dd>${esc(argText(w.fn, args[i]))}</dd><dt>Expected</dt><dd>${esc(valText(DSA.truth(num, inputs[i])))}</dd>${got === undefined ? '' : `<dt>Your answer</dt><dd>${esc(got)}</dd>`}</dl>`;
+  const at = got => `<dl><dt>Input</dt><dd>${esc(T.text(i))}</dd><dt>Expected</dt><dd>${esc(valText(T.want(i)))}</dd>${got === undefined ? '' : `<dt>Your answer</dt><dd>${esc(got)}</dd>`}</dl>`;
   const wait = () => { clearTimeout(timer); timer = setTimeout(() => end(`<p class="no"><b>Your code did not stop.</b> Look at the loop: does it always move on?</p>${at()}`), 3000); };
-  show('<p class="muted">Running…</p>'); wait();
+  show('<p class="muted">Running…</p>'); timer = setTimeout(() => end('<p class="no"><b>The code could not start.</b> Try again.</p>'), 20000);
   wk.onerror = () => end('<p class="no"><b>The code could not start.</b></p>');
   wk.onmessage = ({ data: m }) => {
-    if (m.done) return end(`<p class="yes"><b>Right. All ${inputs.length} tests passed.</b> Now compare it with our code below.</p>${solved(BYNUM[num]) ? '' : `<button class="chip" type="button" data-trysolved="${BYNUM[num].slug}">Mark ${num} as solved</button>`}`);
+    if (m.ready) return wait();   // the 3 seconds start when loading is over
+    if (m.done) return end(`<p class="yes"><b>Right. All ${n} tests passed.</b> Now compare it with our code below.</p>${!num || solved(BYNUM[num]) ? '' : `<button class="chip" type="button" data-trysolved="${BYNUM[num].slug}">Mark ${num} as solved</button>`}`);
     if (m.stop) return end(`<p class="no"><b>The code has an error:</b> ${esc(m.e)}</p>`);
     if (m.e) return end(`<p class="no"><b>The code stopped with an error:</b> ${esc(m.e)}</p>${at()}`);
-    if (!same(m.v, DSA.truth(num, inputs[i]), inputs[i])) return end(`<p class="no"><b>Not yet.</b> ${i ? `${i} test${i > 1 ? 's' : ''} passed, then this one failed.` : 'The first test failed.'}</p>${at(m.v === null ? 'nothing was returned' : valText(m.v))}`);
+    let ok = false; try { ok = T.same(m.v, T.want(i), i); } catch (e) { /* an answer of the wrong kind */ }
+    if (!ok) return end(`<p class="no"><b>Not yet.</b> ${i ? `${i} test${i > 1 ? 's' : ''} passed, then this one failed.` : 'The first test failed.'}</p>${at(m.v === null ? 'null, or nothing was returned' : valText(m.v))}`);
     i++; wait();
   };
-  wk.postMessage({ src, name: w.fn, call: `(f, a) => { const r = f(...a); return r === undefined && ${!!w.mut} ? a[0] : r; }`, inputs: args });
+  // A function that returned nothing gives a plain "nothing was returned", not an error from the lines that read its answer.
+  const cls = new RegExp(`^class +${w.fn}\\b`, 'm').test(src), call = cls ? T.call : `(f, d) => { let done = false, got; const g = (...x) => { got = f(...x); done = true; return got; }; try { return (${T.call})(g, d); } catch (e) { if (done && got === undefined) return null; throw e; } }`;
+  wk.postMessage({ src: `${T.pre}\n${src}`, name: w.fn, call, inputs: T.inputs });
 }
 document.addEventListener('click', e => {
   const b = e.target.closest('[data-tryrun],[data-tryreset],[data-trysolved],[data-step]'); if (!b) return;
   if (b.dataset.step) { openStrat(b.dataset.step); return; }
   if (b.dataset.trysolved) { const c = document.querySelector(`.pat:not([hidden]) input[data-slug="${b.dataset.trysolved}"][data-f="s"]`); b.remove(); if (c && !c.checked) c.click(); return; }
   const box = b.closest('[data-try]'); if (b.dataset.tryrun !== undefined) return tryRun(box);
-  const [id, k] = box.dataset.try.split(':'), num = TOPIC[id].strat[k].show.num; delete TRY.src[num]; delete TRY.out[num]; store.set('dsa.try', TRY.src); box.querySelector('textarea').value = tryStart(num); box.querySelector('.tryout').innerHTML = '';
+  const [id, k] = box.dataset.try.split(':'), w = TOPIC[id].strat[k].show, tk = w.num || box.dataset.try; delete TRY.src[tk]; delete TRY.out[tk]; store.set('dsa.try', TRY.src); box.querySelector('textarea').value = tryStart(w); box.querySelector('.tryout').innerHTML = '';
 });
-document.addEventListener('input', e => { const box = e.target.closest && e.target.closest('[data-try]'); if (!box) return; const [id, k] = box.dataset.try.split(':'); TRY.src[TOPIC[id].strat[k].show.num] = e.target.value; store.set('dsa.try', TRY.src); });
+document.addEventListener('input', e => { const box = e.target.closest && e.target.closest('[data-try]'); if (!box) return; const [id, k] = box.dataset.try.split(':'); TRY.src[TOPIC[id].strat[k].show.num || box.dataset.try] = e.target.value; store.set('dsa.try', TRY.src); });
 // In the code box Tab adds two spaces and Enter keeps the indent. Escape leaves the box.
 document.addEventListener('keydown', e => {
   const t = e.target; if (!t.closest || !t.closest('[data-try]') || t.tagName !== 'TEXTAREA') return;
@@ -463,7 +488,7 @@ document.addEventListener('keydown', e => {
 function patternHTML(id, k, no) {
   const st = TOPIC[id].strat[k], w = st.show, ps = trainedBy(id, k), [args, want] = w.tests[0], bad = w.first.gives !== undefined;
   return `<section class="pat${w.steps ? ' scard' : ''}" id="s-${k}"${w.steps && SHOWN[id] !== k ? ' hidden' : ''}><h3><span class="pn ${ps.length && ps.every(solved) ? 'all' : ps.some(solved) ? 'some' : ''}" aria-hidden="true">${no}</span>${esc(st.n)}</h3>
-    ${w.steps ? `<p class="usewhen"><b>In interviews:</b> ${esc(w.aka)}</p><p class="usewhen"><b>Use it when:</b> ${tip(esc(st.when))}</p>` : ''}<p class="task">${w.steps ? '<b>Task:</b> ' : ''}${tick(w.task)}</p><p class="tio"><span>Input</span><code>${esc(w.in || argText(w.fn, args))}</code><span>Output</span><code>${esc(w.out || valText(want))}</code></p>${(w.pics || []).length || w.picOut ? `<div class="tpics">${(w.pics || []).map(lv => rPanel(TR('', buildTree(lv)))).join('')}${w.picOut ? rPanel(TR('', buildTree(w.picOut))) : ''}</div>` : ''}
+    ${w.steps ? `<p class="usewhen"><b>In interviews:</b> ${esc(w.aka)}</p><p class="usewhen"><b>Use it when:</b> ${tip(esc(st.when))}</p>` : ''}<p class="task">${w.steps ? '<b>Task:</b> ' : ''}${tick(w.task)}</p><p class="tio"><span>Input</span><code>${esc(w.in || argText(w.fn, args))}</code><span>Output</span><code>${esc(w.out || valText(want))}</code></p>${(w.pics || []).length || w.picOut ? `<div class="tpics">${drawFit((w.pics || []).concat(w.picOut ? [w.picOut] : []).map(lv => TR('', buildTree(lv))))}</div>` : ''}
     ` + (w.steps ? strategyHTML(id, k, w, st, ps, bad) : `<div class="vs2"><div><h4>First idea</h4><pre class="code">${hangCode(w.first.lines)}</pre><p>${tick(w.first.say)}${bad ? ` It gives <code>${esc(w.first.shown || valText(w.first.gives))}</code>.` : ''}</p></div>
     <div class="good"><h4>Better</h4><div class="codebox"><button class="chip copy" type="button" data-copyshow="${id}:${k}">Copy</button><pre class="code">${hangCode(w.best.lines)}</pre></div><p>${tick(w.best.say)}</p></div></div>
     <p class="pbug"><b>Common bug:</b> ${tip(esc(st.trap))}</p>
@@ -492,7 +517,7 @@ function topicByStrategy(t) {
   if (!order.includes(SHOWN[id])) { const nx = nextIn(id); SHOWN[id] = nx ? STRAT[nx.num][1] : order[0]; }
   return `<div class="muted" style="margin-top:22px">Topic ${i + 1} of ${TOPICS.length}</div><h1 style="margin-top:6px">${esc(t.n)}</h1>
   <p class="lede">${ps.length ? `${order.length} ${order.length > 1 ? 'strategies cover' : 'strategy covers'} the ${ps.length} problems of this topic. Learn a strategy, then solve its problems.` : `${order.length} habits that every later topic needs. Read them once, then start with arrays.`}</p>
-  ${progressRing(ps)}
+  ${ps.length ? progressRing(ps) : ''}
   <h2 id="pats">Strategies</h2>${treeHTML(t, order)}
   <div id="cards">${order.map((k, n) => patternHTML(id, k, n + 1).replace('</section>', `${stepNav(t, order, n, prev, next)}</section>`)).join('')}</div>`;
 }
@@ -510,7 +535,7 @@ function topicByPattern(t) {
   <h2>In JavaScript</h2><div class="card"><ul class="sig">${t.traps.map(x => `<li>${tip(esc(x))}</li>`).join('')}</ul></div>
   <div class="filters" style="margin-top:24px">${prev ? `<a class="chip" href="#t-${prev}">Previous: ${esc(TOPIC[prev].n)}</a>` : ''}${next ? `<a class="chip primary" href="#t-${next}">Next: ${esc(TOPIC[next].n)}</a>` : ''}</div>`;
 }
-document.addEventListener('click', async e => { const b = e.target.closest('[data-copyshow]'); if (!b) return; const [id, k] = b.dataset.copyshow.split(':'); try { await navigator.clipboard.writeText(TOPIC[id].strat[k].show.steps ? playCode(TOPIC[id].strat[k].show.num).join('\n') : TOPIC[id].strat[k].show.best.lines.join('\n')); b.textContent = 'Copied'; } catch (err) { b.textContent = 'Select the code to copy'; } setTimeout(() => { b.textContent = 'Copy'; }, 1500); });
+document.addEventListener('click', async e => { const b = e.target.closest('[data-copyshow]'); if (!b) return; const [id, k] = b.dataset.copyshow.split(':'); try { await navigator.clipboard.writeText(TOPIC[id].strat[k].show.steps ? cardCode(TOPIC[id].strat[k].show).join('\n') : TOPIC[id].strat[k].show.best.lines.join('\n')); b.textContent = 'Copied'; } catch (err) { b.textContent = 'Select the code to copy'; } setTimeout(() => { b.textContent = 'Copy'; }, 1500); });
 document.addEventListener('toggle', e => { if (e.target.id === 'basicsBox' && e.target.open) Object.keys(IDEA).forEach(n => seeDraw(n)); }, true);
 function viewTopic(id) {
   const t = TOPIC[id]; if (!t) return viewHome();

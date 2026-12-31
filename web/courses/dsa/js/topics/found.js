@@ -1,7 +1,7 @@
 // Foundations: how to count the cost of code, and how to solve a problem: everything on the topic page but the problems. The rules are in the dsa-course skill, section 3g.
 DSA.topic('found', {
   n: 'Foundations: speed, memory and method',
-  sum: 'Start here. You learn to say how fast a piece of code is and how much memory it needs, without running it. You learn to read from the problem how fast your code must be. And you get six steps for every new problem.',
+  sum: 'Start here. You learn to say how fast a piece of code is and how much memory it needs, without running it. You learn to read from the problem how fast your code must be. And you get a method for every new problem: say the slow way first, then remove the repeated work.',
   sig: [
     'How the number of steps grows when the input grows: O(1), O(log n), O(n), O(n log n), O(n²), O(2ⁿ)',
     'How to count the steps of loops and of recursion',
@@ -98,9 +98,13 @@ DSA.topic('found', {
   core: [],
   strat: [
     {
-      n: 'Read the speed limit from n',
+      n: 'Read the limit of n',
       cue: 'A new problem, before you pick a method',
       show: {
+        steps: ['Read the limit: up to 100,000 prices. All pairs are about 5 billion: too slow. Sorting takes about 1.7 million steps, so you may sort.', 'Sort `prices` from small to large, as numbers: `(a, b) => a - b`.', 'Start with `best = Infinity`.', 'Go from index 1 to the last one. Take the difference to the price before: `prices[i] - prices[i - 1]`. If it is smaller than `best`, it is the new `best`.', 'Return `best`.'],
+        why: 'In sorted order, two prices with others between them are never closer than two neighbours. So the neighbours are enough.',
+        aka: 'use the constraints; here: sort, then compare neighbours',
+        draw: () => [G('What does each idea cost for 100,000 prices?', [['all pairs', '5 billion', 'too slow'], ['sort first', '1.7 million', 'fine']].map((row, r) => row.map((v, c) => ({ v, c: c === 2 ? (r ? 'hit' : 'bad') : '' }))), { ch: ['idea', 'steps', ''] }), A('The prices', [30, 8, 19, 12]), A('Sorted: the closest two are neighbours, 12 − 8 = 4', [8, 12, 19, 30], { cls: i => (i < 2 ? 'hit' : '') })],
         task: 'What is the smallest difference between two of the prices? There are 2 to 100,000 prices.',
         fn: 'smallestGap',
         first: {
@@ -130,7 +134,7 @@ DSA.topic('found', {
             '}',
           ],
         },
-        tests: [[[[30, 8, 19, 12]], 4], [[[5, 5]], 0], [[[1, 100]], 99], [[[-3, 10, -1]], 2]],
+        tests: [[[[30, 8, 19, 12]], 4], [[[5, 5]], 0], [[[1, 100]], 99], [[[-3, 10, -1]], 2], [[[10, 9, 100]], 1], [[[7, 1, 20, 14, 40]], 6]],
       },
       when: 'Always, before you pick a method. Look for the lines with the limits, such as “1 ≤ n ≤ 10^5”. 10^5 means 100,000. In an interview, ask for them.',
       idea: 'Problems are made so that the good method fits the limits and the slow one does not. So the largest n tells you which cost you need. Plan with 100 million simple steps in one second. Real steps can be faster or slower, but the wrong cost is not a little too slow. It is often a thousand times too slow.',
@@ -146,9 +150,13 @@ DSA.topic('found', {
       anim: null,
     },
     {
-      n: 'Count the steps in your code',
+      n: 'Count the steps in code',
       cue: 'Your code works, and you must say its cost',
       show: {
+        steps: ['Count the first idea: its inner line runs 1 + 2 + … + n times. That is O(n²), because the same days are added again for each total.', 'Keep the total: start with `sum = 0` and an empty list `out`.', 'For each day, add `sales[i]` to `sum`. Then push `sum` to `out`.', 'Return `out`. Count again: n rounds with two small steps each. That is 2n, so O(n).'],
+        why: 'The total of a day is the total of the day before, plus one value. So no earlier day must be read again.',
+        aka: 'time complexity, big O; here: a running total',
+        draw: () => [G('First idea: every coloured cell is one addition. 10 for 4 days', [0, 1, 2, 3].map(i => [5, 2, 4, 1].map((v, j) => ({ v: j <= i ? v : '', c: j <= i ? 'sel' : '' }))), { rh: ['day 1', 'day 2', 'day 3', 'day 4'] }), G('Keep the total: one addition for each day. 4 for 4 days', [[5, 2, 4, 1], [5, 7, 11, 12]].map((row, r) => row.map(v => ({ v, c: r ? 'hit' : '' }))), { rh: ['sales', 'sum'] })],
         task: 'You get the sales of each day. Return the total so far after each day.',
         fn: 'totals',
         first: {
@@ -181,7 +189,7 @@ DSA.topic('found', {
             '}',
           ],
         },
-        tests: [[[[5, 2, 4, 1]], [5, 7, 11, 12]], [[[]], []], [[[3, -3]], [3, 0]]],
+        tests: [[[[5, 2, 4, 1]], [5, 7, 11, 12]], [[[]], []], [[[3, -3]], [3, 0]], [[[7]], [7]], [[[0, 1, 1, 1]], [0, 1, 2, 3]]],
       },
       when: 'After you write any solution, and before you say its cost out loud.',
       idea: 'The line that runs most often decides the cost, because everything else adds less. A constant such as 2 or 10 is dropped, because it does not change what happens when n doubles. For the same reason only the largest part stays: for a large n, n² is far more than 3n.',
@@ -199,9 +207,13 @@ DSA.topic('found', {
       anim: null,
     },
     {
-      n: 'Six steps for every problem',
+      n: 'Remove the repeated work',
       cue: 'A new problem, and no idea yet',
       show: {
+        steps: ['Say the task with an example, and ask: what if there is no such letter? Then the answer is `""`.', 'Say the slow way and its cost: for each letter, count it in the whole text. O(n²).', 'Name the repeated work: the same letters are counted again and again. So count all letters once, in a map `count`.', 'Go through the text a second time, from the start. Return the first letter whose count is 1.', 'No such letter? Return `""`. At the end, try the example and the smallest input, `""`, by hand.'],
+        why: 'The counts do not change while you search, so counting once is enough. The second walk keeps the order of the text, so it finds the first one.',
+        aka: 'brute force first, then optimize; here: count, then search',
+        draw: () => [L('First walk: count each letter once', ['n → 2', 'o → 2', 't → 1', 'i → 1', 'm → 1', 'e → 1'], 'map'), A('Second walk: t is the first letter with the count 1', [...'noontime'], { cls: i => (i < 4 ? 'pre' : i === 4 ? 'hit' : '') })],
         task: 'Return the first letter that appears only once in a text, or "" if there is none.',
         fn: 'firstSingle',
         first: {
@@ -230,7 +242,7 @@ DSA.topic('found', {
             '}',
           ],
         },
-        tests: [[['noontime'], 't'], [[''], ''], [['aabb'], ''], [['level'], 'v']],
+        tests: [[['noontime'], 't'], [[''], ''], [['aabb'], ''], [['level'], 'v'], [['z'], 'z'], [['abcab'], 'c']],
       },
       when: 'Every problem, at home and in the interview. Say the steps out loud: the interviewer can only judge what they hear.',
       idea: 'The slow solution is not a waste. It shows that you understood the problem, and its repeated work shows you what to improve. Most fast methods in this course are the slow one without the repeated work.',
@@ -248,9 +260,13 @@ DSA.topic('found', {
       anim: null,
     },
     {
-      n: 'Hidden costs in JavaScript',
+      n: 'Look for hidden loops',
       cue: 'A built-in call inside a loop',
       show: {
+        steps: ['Look at each built-in call inside a loop. `yesterday.includes(id)` can walk over the whole list, and it does so for each id of `today`.', 'Do that walk only once, before the loop: put all ids of `yesterday` into a set `seen`.', 'Go through `today` and keep each id that `seen` has. `filter` does this, and it keeps the order.', 'Return the list of ids you kept.'],
+        why: 'A set finds an id in one step on average, however many ids it holds. So the hidden loop is gone, and the answer stays the same.',
+        aka: 'hidden O(n) calls; here: a hash set in place of includes',
+        draw: () => [G('How many ids are read for each user of today?', [[7, 3, 9, 4], [3, 3, 3, 1], [1, 1, 1, 1]].map((row, r) => row.map(v => ({ v, c: r === 1 && v > 1 ? 'bad' : r === 2 ? 'hit' : '' }))), { rh: ['today', 'includes', 'set'] }), L('yesterday: with includes, 7 is found at the end, and 3 and 9 never', [4, 8, 7], 'list')],
         task: 'Which of today’s users were also here yesterday? Return their ids.',
         fn: 'cameBack',
         first: {
@@ -270,9 +286,9 @@ DSA.topic('found', {
             '}',
           ],
         },
-        tests: [[[[7, 3, 9, 4], [4, 8, 7]], [7, 4]], [[[], [1]], []], [[[1, 2], []], []]],
+        tests: [[[[7, 3, 9, 4], [4, 8, 7]], [7, 4]], [[[], [1]], []], [[[1, 2], []], []], [[[5, 5], [5]], [5, 5]], [[[2, 1], [1, 2]], [2, 1]]],
       },
-      when: 'A built-in call stands inside a loop, or you sort, or you use deep recursion.',
+      when: 'A built-in call stands inside a loop: `includes`, `indexOf`, `slice`, `shift`. Each of them can walk over the whole list.',
       idea: 'A short call can hide a whole loop. On an array of n values, shift, unshift, splice, includes, indexOf and slice can each cost n steps. Inside a loop you pay that again and again. sort costs O(n log n). A lookup in a Map or a Set costs O(1) on average.',
       ex: 'A queue of 160,000 values. Emptying it with shift() moves the other values forward each time, and took about 2 seconds in our test. Reading it with a head index took about 1 millisecond.',
       cx: 'One O(n) call inside a loop of n rounds makes O(n²). In our test, 100,000 calls of includes took about 1 second, and a Set took 4 milliseconds.',

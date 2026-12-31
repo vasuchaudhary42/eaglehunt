@@ -121,9 +121,9 @@ function lnRun() {
   const w = LN.run = new Worker('js/runner.js');
   const end = r => { clearTimeout(timer); w.terminate(); if (LN.run !== w || LN.num !== num || !$('lessonBox')) return; LN.run = null; if (r.ok) r.n = inputs.length; else { r.d = inputs[i]; r.want = DSA.truth(num, inputs[i]); r.tip = lnTip(b, pick); } LN.res = r; if (LN.tabs[LN.t][0] === 'build') lnDraw(); };
   const wait = () => { clearTimeout(timer); timer = setTimeout(() => end({ stuck: true }), 3000); };
-  LN.res = 'run'; lnDraw(); wait();
+  LN.res = 'run'; lnDraw(); timer = setTimeout(() => end({ e: 'The code could not start. Try again.' }), 20000);
   w.onerror = () => end({ e: 'The code could not start.' });
-  w.onmessage = ({ data: r }) => { if (r.done) return end({ ok: true }); if (r.e) return end({ e: r.e }); if (!same(r.v, DSA.truth(num, inputs[i]), inputs[i])) return end({ v: r.v }); i++; wait(); };
+  w.onmessage = ({ data: r }) => { if (r.ready) return wait(); if (r.done) return end({ ok: true }); if (r.e) return end({ e: r.e }); if (!same(r.v, DSA.truth(num, inputs[i]), inputs[i])) return end({ v: r.v }); i++; wait(); };
   w.postMessage({ src: s.src, name: s.name, call: DSA.callOf(num), inputs });
 }
 function lnTip(b, pick) {
